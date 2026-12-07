@@ -1,0 +1,3231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SceneFlow - Photo &amp; Wallpaper Studio</title>
+<style>
+  :root {
+    --bg: #0b0f19;
+    --surface: #131926;
+    --surface-2: #1c2436;
+    --surface-3: #253047;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --primary-soft: rgba(59, 130, 246, 0.16);
+    --secondary: #06b6d4;
+    --accent: #8b5cf6;
+    --danger: #ef4444;
+    --success: #10b981;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #263148;
+    --border-light: #334155;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --nav-h: 60px;
+    --header-h: 56px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(11, 15, 25, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    height: var(--header-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 12px; gap: 8px; width: 100%; max-width: 100vw;
+  }
+  .header-left { display: flex; align-items: center; min-width: 0; flex-shrink: 1; }
+  .brand {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 800; font-size: 1.04rem; letter-spacing: 0.02em;
+    color: var(--text); white-space: nowrap;
+  }
+  .brand-icon {
+    width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; box-shadow: 0 0 14px rgba(59, 130, 246, 0.4);
+  }
+  .brand-icon svg { width: 17px; height: 17px; }
+
+  .header-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; min-width: 0; }
+  .desktop-nav { display: none; gap: 4px; margin-left: 18px; }
+  .desktop-nav button {
+    border: none; background: transparent; padding: 7px 13px;
+    border-radius: var(--radius-sm); font-weight: 600; font-size: 0.86rem;
+    color: var(--text-muted); cursor: pointer; transition: 0.18s;
+  }
+  .desktop-nav button.active { background: var(--primary-soft); color: #60a5fa; }
+  .desktop-nav button:hover:not(.active) { background: var(--surface-2); color: var(--text); }
+
+  .header-pill-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    border-radius: 7px; padding: 5px 9px; font-size: 0.72rem;
+    font-weight: 700; color: var(--secondary); cursor: pointer; transition: 0.15s;
+    white-space: nowrap; max-width: 170px; overflow: hidden; text-overflow: ellipsis;
+  }
+  .header-pill-btn:hover { border-color: var(--secondary); background: var(--surface-3); }
+
+  /* Main Container */
+  main {
+    max-width: 1240px; margin: 0 auto;
+    padding: 12px 12px calc(var(--nav-h) + 24px);
+    width: 100%;
+  }
+  .view { display: none; animation: fadeIn 0.18s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Toolbar / Filter */
+  .toolbar {
+    display: flex; flex-direction: column; gap: 8px;
+    margin-bottom: 12px; background: var(--surface); padding: 10px;
+    border-radius: var(--radius); border: 1px solid var(--border);
+  }
+  .tab-group {
+    display: flex; gap: 5px; overflow-x: auto; padding-bottom: 1px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .tab-group::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: 1px solid var(--border); background: var(--surface-2);
+    padding: 5px 10px; border-radius: 6px; font-size: 0.73rem;
+    font-weight: 700; color: var(--text-muted); cursor: pointer;
+    white-space: nowrap; transition: 0.15s; flex-shrink: 0;
+  }
+  .tab-btn:hover { border-color: var(--border-light); color: var(--text); }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .filter-right {
+    display: flex; gap: 6px; align-items: center; flex-wrap: nowrap;
+    width: 100%; min-width: 0;
+  }
+  .search-box { flex: 1 1 auto; min-width: 0; position: relative; }
+  .search-box input {
+    width: 100%; min-width: 0; padding: 6px 8px 6px 26px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--bg);
+    font-size: 0.78rem; color: var(--text); outline: none;
+  }
+  .search-box input:focus { border-color: var(--primary); }
+  .search-box::before {
+    content: "⌕"; position: absolute; left: 8px; top: 50%;
+    transform: translateY(-52%); font-size: 0.92rem; color: var(--text-muted);
+    pointer-events: none;
+  }
+  .trigger-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    border-radius: 6px; padding: 6px 8px; font-size: 0.72rem;
+    font-weight: 700; color: var(--text); cursor: pointer; transition: 0.15s;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .trigger-btn:hover { border-color: var(--secondary); background: var(--surface-3); }
+  .trigger-btn .caret { color: var(--secondary); font-size: 0.7rem; }
+
+  /* Gallery Grid */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .scene-card {
+    background: var(--surface); border-radius: var(--radius);
+    border: 1px solid var(--border); padding: 8px;
+    display: flex; flex-direction: column;
+    position: relative; transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+    cursor: pointer; user-select: none; min-width: 0;
+  }
+  .scene-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--primary); }
+  .scene-card:active { transform: scale(0.98); }
+  .scene-thumb-wrap {
+    width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; position: relative;
+    background: #090d16; border: 1px solid rgba(38, 49, 72, 0.7);
+  }
+  .scene-thumb-wrap img {
+    width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;
+  }
+  .fav-badge {
+    position: absolute; top: 6px; right: 6px; z-index: 2;
+    width: 26px; height: 26px; border-radius: 6px;
+    border: 1px solid var(--border); background: rgba(11, 15, 25, 0.82);
+    color: var(--text-muted); cursor: pointer; font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .fav-badge.is-fav { color: #fbbf24; border-color: rgba(251, 191, 36, 0.45); }
+  .ratio-badge {
+    position: absolute; top: 6px; left: 6px; z-index: 2;
+    background: rgba(11, 15, 25, 0.84); color: var(--secondary);
+    border: 1px solid rgba(6, 182, 212, 0.35);
+    font-size: 0.62rem; font-weight: 800; padding: 2px 6px; border-radius: 5px;
+    letter-spacing: 0.02em;
+  }
+  .cat-tag {
+    position: absolute; bottom: 5px; right: 5px; z-index: 2;
+    font-size: 0.59rem; font-weight: 800; padding: 2px 6px;
+    border-radius: 4px; background: rgba(139, 92, 246, 0.9); color: #fff;
+    max-width: 72%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .scene-label {
+    margin-top: 7px; font-size: 0.78rem; font-weight: 700; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;
+  }
+  .scene-sub {
+    margin-top: 2px; font-size: 0.67rem; color: var(--text-muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;
+  }
+  .card-actions { display: flex; gap: 5px; width: 100%; margin-top: 7px; }
+  .mini-btn {
+    flex: 1; min-width: 0; border: 1px solid var(--border); background: var(--surface-2);
+    border-radius: 6px; padding: 5px 4px; font-size: 0.69rem; font-weight: 600;
+    cursor: pointer; color: var(--text-muted); transition: 0.15s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .mini-btn:hover { background: var(--surface-3); color: var(--text); border-color: var(--border-light); }
+  .copy-flash {
+    position: absolute; inset: 0; border-radius: var(--radius);
+    background: rgba(6, 182, 212, 0.22); border: 2px solid var(--secondary);
+    pointer-events: none; animation: flashOut 0.45s ease forwards;
+  }
+  @keyframes flashOut { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+  /* Studio & Settings Grid */
+  .studio-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; width: 100%;
+  }
+  .studio-grid > * { min-width: 0; max-width: 100%; }
+  .panel {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 14px; border: 1px solid var(--border);
+    min-width: 0; max-width: 100%; width: 100%; overflow: hidden;
+  }
+  .panel h2 {
+    margin: 0 0 11px; font-size: 0.98rem; font-weight: 700; display: flex;
+    align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .panel h3 {
+    margin: 13px 0 7px; font-size: 0.77rem; color: var(--text-muted);
+    font-weight: 700; letter-spacing: 0.03em;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    flex-wrap: wrap;
+  }
+  .panel h3 span { white-space: nowrap; }
+
+  /* Mode Cards (Realism Modes) */
+  .mode-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+    margin-bottom: 10px;
+  }
+  .mode-card {
+    background: var(--bg); border: 1.5px solid var(--border);
+    border-radius: 9px; padding: 9px 10px; text-align: left;
+    cursor: pointer; transition: 0.15s; min-width: 0;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .mode-card:hover { border-color: var(--border-light); background: var(--surface-2); }
+  .mode-card.active {
+    border-color: var(--primary); background: var(--primary-soft);
+    box-shadow: 0 0 0 1px var(--primary) inset;
+  }
+  .mode-card-title {
+    font-size: 0.78rem; font-weight: 800; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .mode-card-desc {
+    font-size: 0.67rem; color: var(--text-muted); line-height: 1.35;
+  }
+
+  /* Aspect Ratio Pills */
+  .ratio-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+    margin-bottom: 8px;
+  }
+  .ratio-btn {
+    border: 1.5px solid var(--border); background: var(--bg);
+    border-radius: 8px; padding: 7px 6px; cursor: pointer; transition: 0.15s;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; min-width: 0; text-align: center;
+  }
+  .ratio-btn:hover { border-color: var(--border-light); background: var(--surface-2); }
+  .ratio-btn.active {
+    border-color: var(--secondary); background: rgba(6, 182, 212, 0.14);
+    box-shadow: 0 0 0 1px var(--secondary) inset;
+  }
+  .ratio-btn-name {
+    font-size: 0.72rem; font-weight: 800; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  }
+  .ratio-btn-dim {
+    font-size: 0.64rem; font-weight: 700; color: var(--secondary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* Chips */
+  .chip-cat-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 9px 0 5px; font-size: 0.73rem; color: var(--text-muted); font-weight: 700;
+  }
+  .chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    border: 1px solid var(--border); background: var(--surface-2);
+    padding: 5px 9px; border-radius: 6px; font-size: 0.73rem;
+    font-weight: 600; color: var(--text-muted); cursor: pointer; transition: 0.14s;
+    display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
+  }
+  .chip:hover { border-color: var(--border-light); color: var(--text); }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .chip-del-x { display: none; font-size: 0.82rem; font-weight: 800; color: #f87171; padding: 0 2px; line-height: 1; }
+  .edit-chips-mode .chip-del-x { display: inline; }
+  .edit-chips-mode .chip { border-color: rgba(239, 68, 68, 0.45); }
+
+  /* Reference Image Box */
+  .ref-box {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg); border: 1px solid var(--border);
+    padding: 8px 10px; border-radius: var(--radius-sm);
+    min-width: 0;
+  }
+  .ref-thumb {
+    width: 52px; height: 52px; border-radius: 6px; object-fit: cover;
+    background: var(--surface-2); border: 1px solid var(--border); flex-shrink: 0;
+  }
+
+  /* Forms & Buttons */
+  textarea, input[type="text"], input[type="password"], select { font-family: inherit; }
+  .form-input, .form-textarea {
+    width: 100%; padding: 8px 11px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--bg);
+    font-size: 0.85rem; color: var(--text); outline: none;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--primary); }
+  .form-textarea { resize: vertical; min-height: 76px; line-height: 1.5; }
+
+  .btn {
+    border: none; border-radius: var(--radius-sm); padding: 9px 13px;
+    font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 5px; transition: 0.15s; white-space: nowrap; flex-shrink: 0;
+  }
+  .btn-sm { padding: 6px 10px; font-size: 0.74rem; border-radius: 6px; }
+  .btn-xs { padding: 4px 8px; font-size: 0.7rem; border-radius: 5px; }
+  .btn-full { width: 100%; }
+  .btn-primary {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: #fff; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-secondary { background: var(--secondary); color: #0b0f19; }
+  .btn-secondary:hover:not(:disabled) { filter: brightness(1.08); }
+  .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover:not(:disabled) { filter: brightness(1.08); }
+  .btn-success { background: var(--success); color: #06281e; }
+  .btn-outline { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+  .btn-outline:hover:not(:disabled) { background: var(--surface-3); border-color: var(--border-light); }
+  .btn-outline:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-danger { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+  .btn-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.25); }
+  .btn-danger:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-grid-2 {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px; width: 100%;
+  }
+  .btn-grid-2 .btn { width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+  .btn-mini-spinner {
+    width: 13px; height: 13px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: currentColor; border-radius: 50%;
+    animation: spin 0.7s linear infinite; display: inline-block; flex-shrink: 0;
+  }
+  .btn.is-busy {
+    opacity: 0.88 !important; cursor: wait !important; pointer-events: none;
+    box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.45);
+  }
+
+  /* Toggle Rows */
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 0; border-bottom: 1px solid var(--border);
+    font-size: 0.79rem; font-weight: 600; gap: 10px; transition: opacity 0.15s;
+  }
+  .toggle-row.is-disabled { opacity: 0.45; }
+  .toggle-row.is-disabled .switch { pointer-events: none; }
+  .toggle-label-stack { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .toggle-sub-hint { font-size: 0.68rem; font-weight: 500; color: var(--text-muted); line-height: 1.4; }
+  .switch { position: relative; display: inline-block; width: 40px; height: 22px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background-color: var(--surface-3); transition: .2s; border-radius: 22px;
+  }
+  .slider:before {
+    position: absolute; content: ""; height: 16px; width: 16px;
+    left: 3px; bottom: 3px; background-color: #cbd5e1;
+    transition: .2s; border-radius: 50%;
+  }
+  input:checked + .slider { background-color: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); background-color: #fff; }
+
+  /* Preview Stage (Dynamic Aspect Ratio) */
+  .preview-wrap {
+    width: 100%; display: flex; align-items: center; justify-content: center;
+    background: #070a12; border-radius: var(--radius);
+    border: 1px solid var(--border); padding: 12px;
+    margin-bottom: 10px; min-height: 240px;
+  }
+  .preview-stage {
+    width: 100%; max-width: 100%; max-height: 460px;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px; border: 1.5px solid var(--border-light);
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+    position: relative; background: #0e1422;
+    transition: aspect-ratio 0.2s ease, max-width 0.2s ease;
+  }
+  .preview-stage.ratio-portrait {
+    width: auto; height: 420px; max-height: 58vh; max-width: 100%;
+  }
+  .preview-stage img {
+    width: 100%; height: 100%; object-fit: contain; display: none; position: relative; z-index: 2;
+  }
+  .preview-empty {
+    text-align: center; color: var(--text-muted); padding: 20px;
+    font-size: 0.8rem; line-height: 1.65; z-index: 2;
+  }
+  .safe-zone-guide {
+    position: absolute; inset: 0; pointer-events: none; z-index: 3;
+    display: none; flex-direction: column; justify-content: space-between;
+  }
+  .safe-zone-guide.visible { display: flex; }
+  .safe-zone-bar {
+    background: rgba(6, 182, 212, 0.14);
+    border-color: rgba(6, 182, 212, 0.45);
+    color: #67e8f9; font-size: 0.62rem; font-weight: 700;
+    text-align: center; padding: 4px 6px; letter-spacing: 0.03em;
+  }
+  .safe-zone-top { height: 18%; border-bottom: 1px dashed rgba(6, 182, 212, 0.55); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; }
+  .safe-zone-bottom { height: 14%; border-top: 1px dashed rgba(6, 182, 212, 0.55); display: flex; align-items: flex-start; justify-content: center; padding-top: 4px; }
+
+  .meta-pill-row {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+    font-size: 0.72rem; color: var(--text-muted); align-items: center;
+    justify-content: space-between;
+  }
+  .meta-badge {
+    background: var(--bg); border: 1px solid var(--border);
+    padding: 3px 8px; border-radius: 6px; font-weight: 700;
+    color: var(--secondary); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.69rem;
+  }
+
+  .prompt-preview-box {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 8px 10px; margin-top: 8px;
+  }
+  .prompt-preview-box summary {
+    font-size: 0.73rem; font-weight: 700; color: var(--text-muted);
+    cursor: pointer; user-select: none;
+  }
+  .prompt-preview-text {
+    margin-top: 6px; font-size: 0.72rem; color: #cbd5e1; line-height: 1.5;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    word-break: break-word; white-space: pre-wrap;
+  }
+
+  /* Provider Settings & Models */
+  .provider-segment {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+    background: var(--bg); padding: 4px; border-radius: 9px;
+    border: 1px solid var(--border); margin-bottom: 14px;
+  }
+  .provider-segment button {
+    border: none; background: transparent; padding: 8px 4px; min-width: 0;
+    border-radius: 6px; font-size: 0.75rem; font-weight: 700;
+    color: var(--text-muted); cursor: pointer; transition: 0.15s;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .provider-segment button:hover:not(.active) { color: var(--text); background: var(--surface-2); }
+  .provider-segment button.active {
+    background: var(--primary); color: #fff;
+    box-shadow: 0 2px 10px rgba(59, 130, 246, 0.35);
+  }
+  .segment-2 {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;
+    background: var(--bg); padding: 3px; border-radius: 8px;
+    border: 1px solid var(--border); margin-top: 4px; margin-bottom: 8px;
+  }
+  .segment-2 button {
+    border: none; background: transparent; padding: 7px 4px; min-width: 0;
+    border-radius: 6px; font-size: 0.73rem; font-weight: 700;
+    color: var(--text-muted); cursor: pointer; transition: 0.15s;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .segment-2 button.active { background: var(--primary); color: #fff; }
+
+  .api-key-row { display: flex; gap: 6px; margin-bottom: 10px; min-width: 0; }
+  .api-key-row .form-input { flex: 1; min-width: 0; }
+  .settings-sub-box {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 10px 11px; margin-top: 12px;
+  }
+  .settings-sub-box-title {
+    font-size: 0.76rem; font-weight: 700; color: var(--text);
+    margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .settings-sub-desc {
+    font-size: 0.71rem; color: var(--text-muted); line-height: 1.48; margin: 0 0 8px;
+  }
+  .endpoint-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.68rem; color: var(--secondary);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 3px 7px; border-radius: 5px; display: inline-block;
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+
+  .model-item {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); margin-bottom: 8px;
+    background: var(--bg); cursor: pointer; transition: 0.15s;
+  }
+  .model-item:hover { border-color: var(--border-light); }
+  .model-item.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .model-info { flex: 1; min-width: 0; }
+  .model-name { font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .model-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.73rem; color: var(--secondary); margin-top: 2px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .model-desc { font-size: 0.73rem; color: var(--text-muted); margin-top: 2px; }
+  .rec-badge {
+    font-size: 0.61rem; background: rgba(6, 182, 212, 0.2); color: #22d3ee;
+    border: 1px solid rgba(6, 182, 212, 0.35); padding: 1px 6px; border-radius: 4px; font-weight: 700;
+    white-space: nowrap;
+  }
+  .custom-model-inputs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .custom-model-inputs .form-input { flex: 1; min-width: 130px; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .stat-card {
+    background: var(--bg); border: 1px solid var(--border);
+    padding: 10px 6px; border-radius: var(--radius-sm); text-align: center;
+  }
+  .stat-num { font-size: 1.12rem; font-weight: 800; color: var(--secondary); font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    height: var(--nav-h); background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(14px); border-top: 1px solid var(--border);
+    display: flex; justify-content: space-around; align-items: center;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bottom-nav button {
+    border: none; background: transparent; flex: 1; height: 100%;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 3px; color: var(--text-muted);
+    font-size: 0.7rem; font-weight: 700; cursor: pointer;
+  }
+  .bottom-nav button svg { width: 20px; height: 20px; }
+  .bottom-nav button.active { color: #60a5fa; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76);
+    backdrop-filter: blur(6px); z-index: 200;
+    display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--surface); border: 1px solid var(--border-light);
+    border-radius: 16px; width: 100%; max-width: 500px; max-height: 90vh;
+    overflow-y: auto; padding: 18px; box-shadow: var(--shadow-lg);
+    animation: popIn 0.16s ease;
+  }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
+  .modal-header h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+  .close-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 1rem; flex-shrink: 0;
+  }
+  .detail-img-box {
+    width: 100%; max-height: 46vh; border-radius: 10px;
+    background: #070a12; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; margin-bottom: 10px; padding: 6px;
+  }
+  .detail-img-box img {
+    max-width: 100%; max-height: 44vh; object-fit: contain; border-radius: 6px; cursor: zoom-in;
+  }
+  .error-detail-pre {
+    margin: 0; padding: 10px 11px; border-radius: var(--radius-sm);
+    background: var(--bg); border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #fecaca; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.73rem; line-height: 1.5;
+    white-space: pre-wrap; word-break: break-all; overflow-wrap: anywhere;
+    max-height: 46vh; overflow-y: auto; user-select: text; -webkit-user-select: text;
+  }
+  .choice-card-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px;
+  }
+  .choice-card {
+    background: var(--bg); border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 11px 12px; text-align: left;
+    cursor: pointer; transition: 0.15s; display: flex; flex-direction: column; gap: 3px;
+  }
+  .choice-card:hover { border-color: var(--border-light); background: var(--surface-2); }
+  .choice-card.active {
+    border-color: var(--secondary); background: rgba(6, 182, 212, 0.12);
+    box-shadow: 0 0 0 1px var(--secondary) inset;
+  }
+  .choice-card-title { font-size: 0.84rem; font-weight: 800; color: var(--text); }
+  .choice-card-desc { font-size: 0.7rem; color: var(--text-muted); }
+
+  /* Fullscreen Lightbox */
+  .lightbox-backdrop {
+    position: fixed; inset: 0; background: rgba(5, 8, 15, 0.94);
+    z-index: 280; display: none; align-items: center; justify-content: center;
+    padding: 16px; cursor: zoom-out;
+  }
+  .lightbox-backdrop.open { display: flex; }
+  .lightbox-backdrop img {
+    max-width: 96vw; max-height: 92vh; object-fit: contain;
+    border-radius: 8px; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(var(--nav-h) + 14px);
+    transform: translateX(-50%) translateY(20px);
+    background: #1e293b; color: #f8fafc; border: 1px solid #334155;
+    padding: 9px 16px; border-radius: 8px; font-size: 0.81rem; font-weight: 700;
+    z-index: 300; opacity: 0; pointer-events: none; transition: 0.22s;
+    white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Spinner & Loading Overlay */
+  .spinner {
+    width: 28px; height: 28px; border: 3px solid var(--surface-3);
+    border-top-color: var(--secondary); border-radius: 50%;
+    animation: spin 0.75s linear infinite; display: inline-block;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-overlay {
+    position: absolute; inset: 0; background: rgba(11, 15, 25, 0.86);
+    display: none; flex-direction: column; align-items: center;
+    justify-content: center; gap: 10px; font-weight: 700;
+    font-size: 0.83rem; color: var(--secondary); z-index: 10;
+    text-align: center; padding: 14px;
+  }
+  .loading-overlay.active { display: flex; }
+
+  .warn-banner {
+    display: none; margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+    background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.35);
+    color: #fde68a; font-size: 0.75rem; font-weight: 600; line-height: 1.45;
+  }
+  .warn-banner button {
+    border: none; background: transparent; color: #38bdf8;
+    font-weight: 800; cursor: pointer; padding: 0; text-decoration: underline; font-size: 0.75rem;
+  }
+
+  .control-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 8px; font-size: 0.79rem; min-width: 0;
+  }
+  .control-row label { font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+
+  @media (max-width: 430px) {
+    .panel { padding: 11px; }
+    .provider-segment button { font-size: 0.69rem; padding: 7px 2px; }
+    .ratio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .btn-grid-2 { gap: 6px; }
+    .btn-grid-2 .btn { padding: 8px 6px; font-size: 0.75rem; }
+    .mode-card { padding: 8px; }
+    .mode-card-title { font-size: 0.74rem; }
+    .header-pill-btn { max-width: 145px; font-size: 0.68rem; padding: 4px 7px; }
+  }
+
+  @media (min-width: 820px) {
+    header { padding: 0 20px; }
+    .desktop-nav { display: flex; }
+    .bottom-nav { display: none; }
+    main { padding-bottom: 40px; }
+    .toast { bottom: 26px; }
+    .toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
+    .filter-right { width: auto; flex-shrink: 0; }
+    .search-box { min-width: 180px; }
+    .studio-grid { grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); align-items: start; }
+    .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+    .ratio-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="3"/>
+          <circle cx="9" cy="10" r="1.8"/>
+          <path d="M21 15l-4.5-4.5L9 18"/>
+        </svg>
+      </div>
+      <span>SceneFlow</span>
+    </div>
+    <nav class="desktop-nav">
+      <button type="button" class="active" data-view="studio" onclick="switchView('studio')">生成スタジオ</button>
+      <button type="button" data-view="gallery" onclick="switchView('gallery')">ギャラリー</button>
+      <button type="button" data-view="settings" onclick="switchView('settings')">設定・バックアップ</button>
+    </nav>
+  </div>
+  <div class="header-controls">
+    <button type="button" id="headerModelPill" class="header-pill-btn" onclick="switchView('settings')" title="AIプロバイダ・モデルを変更"></button>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== VIEW 1: GALLERY ==================== -->
+  <section id="view-gallery" class="view">
+    <div class="toolbar">
+      <div class="tab-group" id="galleryCatTabs">
+        <button type="button" class="tab-btn active" data-cat="all" onclick="setGalleryCategory('all')">すべて <span id="galleryCountAll"></span></button>
+        <button type="button" class="tab-btn" data-cat="fav" onclick="setGalleryCategory('fav')">★ お気に入り</button>
+        <button type="button" class="tab-btn" data-cat="portrait" onclick="setGalleryCategory('portrait')">人物</button>
+        <button type="button" class="tab-btn" data-cat="landscape" onclick="setGalleryCategory('landscape')">風景</button>
+        <button type="button" class="tab-btn" data-cat="pc_wall" onclick="setGalleryCategory('pc_wall')">PC壁紙</button>
+        <button type="button" class="tab-btn" data-cat="mobile_wall" onclick="setGalleryCategory('mobile_wall')">スマホ待受</button>
+      </div>
+      <div class="filter-right">
+        <div class="search-box">
+          <input type="text" id="gallerySearchInput" placeholder="プロンプト・名前で検索…" oninput="renderGallery()">
+        </div>
+        <button type="button" class="trigger-btn" onclick="openSortModal()" title="並び順を変更">
+          <span id="sortTriggerLabel">新しい順</span>
+          <span class="caret">▾</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="galleryGrid" class="gallery-grid"></div>
+  </section>
+
+  <!-- ==================== VIEW 2: STUDIO ==================== -->
+  <section id="view-studio" class="view active">
+    <div class="studio-grid">
+      <!-- Left Panel: Controls -->
+      <div class="panel">
+        <h2>
+          <span>生成スタジオ</span>
+          <span id="activeModelPill" style="font-size:0.71rem; background:var(--bg); border:1px solid var(--border); padding:4px 9px; border-radius:6px; color:var(--secondary); cursor:pointer; font-weight:700; max-width:58%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" onclick="switchView('settings')"></span>
+        </h2>
+
+        <h3 style="margin-top:4px;"><span>リアル表現モード</span></h3>
+        <div id="realismModeGrid" class="mode-grid"></div>
+
+        <h3>
+          <span>アスペクト比プリセット</span>
+          <span id="activeResBadge" class="meta-badge">1664×928</span>
+        </h3>
+        <div id="aspectRatioGrid" class="ratio-grid"></div>
+
+        <div id="safeMarginRow" class="toggle-row">
+          <span class="toggle-label-stack">
+            <span>スマホ待受 安全余白（9:16専用）</span>
+            <span id="safeMarginHint" class="toggle-sub-hint">縦長スマホの時計・通知・ドック領域を避け、被写体を中央付近に収めます</span>
+          </span>
+          <label class="switch">
+            <input type="checkbox" id="safeMarginToggle" checked onchange="onSafeMarginToggle(this.checked)">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <h3><span>参照画像（任意・派生生成）</span></h3>
+        <div class="ref-box">
+          <img id="refImgThumb" class="ref-thumb" src="" alt="" style="display:none;">
+          <div style="flex:1; min-width:0;">
+            <div id="refImgStatus" style="font-size:0.74rem; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">参照画像なし（テキストのみで生成）</div>
+            <div style="display:flex; gap:5px; margin-top:6px; flex-wrap:wrap;">
+              <label class="btn btn-outline btn-xs" style="cursor:pointer;">
+                端末から選択
+                <input type="file" id="refFileInput" accept="image/*" style="display:none;" onchange="handleRefImageUpload(event)">
+              </label>
+              <button type="button" id="useCurrentAsRefBtn" class="btn btn-outline btn-xs" onclick="useCurrentStudioAsRef()" disabled>直前生成をセット</button>
+              <button type="button" id="clearRefBtn" class="btn btn-danger btn-xs" style="display:none;" onclick="clearRefImage()">解除</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>
+          <span>プリセットチップ（任意・未選択OK）</span>
+          <div style="display:flex; gap:5px;">
+            <button type="button" id="toggleChipEditBtn" class="btn btn-outline btn-xs" onclick="toggleChipEditMode()">削除モード</button>
+            <button type="button" class="btn btn-outline btn-xs" onclick="clearAllStudioChips()">全解除</button>
+          </div>
+        </h3>
+
+        <div id="chipsContainer">
+          <div class="chip-cat-head">
+            <span>人物シチュエーション</span>
+            <button type="button" class="btn btn-outline btn-xs" onclick="openAddChipModal('portraits')">＋ 追加</button>
+          </div>
+          <div class="chip-list" id="portraitChips"></div>
+
+          <div class="chip-cat-head">
+            <span>風景シチュエーション</span>
+            <button type="button" class="btn btn-outline btn-xs" onclick="openAddChipModal('landscapes')">＋ 追加</button>
+          </div>
+          <div class="chip-list" id="landscapeChips"></div>
+
+          <div class="chip-cat-head">
+            <span>カメラ・光ディテール（複数選択可）</span>
+            <button type="button" class="btn btn-outline btn-xs" onclick="openAddChipModal('cameras')">＋ 追加</button>
+          </div>
+          <div class="chip-list" id="cameraChips"></div>
+        </div>
+
+        <h3><span>プロンプト（日本語OK・自由入力のみ可）</span></h3>
+        <textarea id="scenePromptInput" class="form-textarea" placeholder="例：雨上がりの渋谷の裏通り、水たまりに映るネオン、傘をさす後ろ姿 / 朝焼けの富士山と湖面の逆さ富士" oninput="updatePromptPreview()"></textarea>
+
+        <div class="toggle-row" style="margin-top:4px; border-bottom:none;">
+          <span class="toggle-label-stack">
+            <span>リアル描写自動補完（推奨）</span>
+            <span class="toggle-sub-hint">質感・光学描写・比率・余白指定を自然な英語プロンプトに自動組み立てします</span>
+          </span>
+          <label class="switch">
+            <input type="checkbox" id="autoEnhanceToggle" checked onchange="onAutoEnhanceToggle(this.checked)">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <details class="prompt-preview-box">
+          <summary>送信プロンプトプレビューを確認</summary>
+          <div id="assembledPromptPreview" class="prompt-preview-text"></div>
+        </details>
+
+        <div style="margin-top:12px; display:flex; flex-direction:column; gap:7px;">
+          <button type="button" id="generateBtn" class="btn btn-primary btn-full" onclick="generateScene(false)">
+            Alibabaで画像を生成
+          </button>
+          <button type="button" id="regenBtn" class="btn btn-secondary btn-full" onclick="generateScene(true)" disabled>
+            同じ条件で再生成
+          </button>
+        </div>
+
+        <div id="apiKeyWarn" class="warn-banner">
+          <span id="apiKeyWarnText">APIキーが未設定です。</span>
+          <button type="button" onclick="switchView('settings')">設定画面へ</button>
+        </div>
+      </div>
+
+      <!-- Right Panel: Preview & Export -->
+      <div class="panel" id="studioPreviewPanel">
+        <h2>
+          <span>プレビュー &amp; 書き出し</span>
+          <span id="previewRatioLabel" class="meta-badge">16:9</span>
+        </h2>
+
+        <div class="preview-wrap">
+          <div id="studioPreviewStage" class="preview-stage">
+            <div id="safeZoneGuide" class="safe-zone-guide">
+              <div class="safe-zone-bar safe-zone-top">時計・通知余白</div>
+              <div class="safe-zone-bar safe-zone-bottom">ドック余白</div>
+            </div>
+            <div id="studioLoading" class="loading-overlay">
+              <div class="spinner"></div>
+              <span id="studioLoadingText">画像を生成中…</span>
+            </div>
+            <img id="studioPreviewImg" src="" alt="Generated Scene" onclick="openLightbox(this.src)" style="cursor:zoom-in;">
+            <div id="studioEmpty" class="preview-empty">
+              表現モード・アスペクト比・プロンプトを設定して<br>「画像を生成」を押してください<br>
+              <span style="font-size:0.72rem; opacity:0.8;">※生成画像はタップで拡大表示できます</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta-pill-row">
+          <span id="studioImageMeta">出力待機中</span>
+          <span id="studioProviderMeta" style="font-size:0.7rem;"></span>
+        </div>
+
+        <div class="control-row" style="margin-bottom:10px;">
+          <label>保存カテゴリ</label>
+          <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openCategoryModal('studio')">
+            <span id="studioSaveCatLabel">PC壁紙</span>
+            <span class="caret">▾</span>
+          </button>
+        </div>
+
+        <div class="btn-grid-2">
+          <button type="button" id="saveGalleryBtn" class="btn btn-primary" onclick="saveCurrentToGallery()" disabled>ギャラリー保存</button>
+          <button type="button" id="copyStudioBtn" class="btn btn-secondary" onclick="copyCurrentImage()" disabled>クリップボードコピー</button>
+          <button type="button" id="savePngBtn" class="btn btn-outline" onclick="downloadCurrentImage('png')" disabled>PNG保存</button>
+          <button type="button" id="saveJpgBtn" class="btn btn-outline" onclick="downloadCurrentImage('jpg')" disabled>JPG保存</button>
+          <button type="button" id="shareStudioBtn" class="btn btn-outline" onclick="shareCurrentImage()" disabled>OS共有</button>
+          <button type="button" id="setRefStudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsRef()" disabled>参照画像にセット</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: SETTINGS ==================== -->
+  <section id="view-settings" class="view">
+    <div class="studio-grid">
+      <!-- Provider & API Settings -->
+      <div class="panel">
+        <h2>AIプロバイダ &amp; API設定</h2>
+
+        <div id="aiProviderSegment" class="provider-segment" role="tablist" aria-label="AIプロバイダ選択">
+          <button type="button" data-provider="alibaba" class="active" onclick="selectAiProvider('alibaba')">Alibaba (Qwen)</button>
+          <button type="button" data-provider="gemini" onclick="selectAiProvider('gemini')">Gemini (Google)</button>
+          <button type="button" data-provider="fal" onclick="selectAiProvider('fal')">fal.ai (FLUX)</button>
+        </div>
+
+        <!-- ALIBABA -->
+        <div id="providerSettingsAlibaba">
+          <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0; line-height:1.48;">
+            Alibaba Cloud（阿里云百炼 / Model Studio）のAPIキーはブラウザ内（localStorage）のみに保存され、JSONバックアップには含まれません。
+          </p>
+          <div class="api-key-row">
+            <input type="password" id="alibabaApiKeyInput" class="form-input" placeholder="sk-...（DashScope APIキーを入力）">
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleKeyVis('alibabaApiKeyInput')">表示</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveProviderApiKey('alibaba')">Alibaba APIキーを保存</button>
+
+          <h3><span>接続リージョン（標準エンドポイント）</span></h3>
+          <div id="alibabaRegionSegment" class="segment-2">
+            <button type="button" data-region="cn" class="active" onclick="selectAlibabaRegion('cn')">中国国内（北京）</button>
+            <button type="button" data-region="intl" onclick="selectAlibabaRegion('intl')">国際版（シンガポール）</button>
+          </div>
+
+          <div class="settings-sub-box" style="margin-top:8px;">
+            <div class="settings-sub-box-title">
+              <span>専用ベースURL / API Host（任意）</span>
+              <span style="font-size:0.66rem; color:var(--text-muted);">空欄＝標準URL</span>
+            </div>
+            <p class="settings-sub-desc">
+              <code>qwen-image-3.0</code> 等で専用ドメインを使う場合に入力します。<code>https://</code> 補完と末尾スラッシュ除去を自動で行います。
+            </p>
+            <div class="api-key-row" style="margin-bottom:7px;">
+              <input type="text" id="alibabaBaseUrlInput" class="form-input" placeholder="https://ws-xxxx.cn-beijing.maas.aliyuncs.com">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="saveAlibabaBaseUrl()">保存</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="clearAlibabaBaseUrl()">消去</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span style="font-size:0.68rem; color:var(--text-muted); font-weight:700;">現在の接続先:</span>
+              <span id="alibabaEndpointPill" class="endpoint-pill">https://dashscope.aliyuncs.com</span>
+            </div>
+          </div>
+
+          <div class="toggle-row" style="margin-top:6px;">
+            <span class="toggle-label-stack">
+              <span>プロンプト自動拡張（prompt_extend）</span>
+              <span class="toggle-sub-hint">※OFF推奨：構図・比率・リアル描写の指定をそのまま忠実に反映します</span>
+            </span>
+            <label class="switch">
+              <input type="checkbox" id="alibabaPromptExtendToggle" onchange="toggleAlibabaPromptExtend(this.checked)">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <h3><span>モデル一覧（切替）</span></h3>
+          <div id="alibabaModelList"></div>
+
+          <h3><span>＋ カスタムモデルを追加</span></h3>
+          <div class="custom-model-inputs">
+            <input type="text" id="alibabaCustomModelId" class="form-input" placeholder="モデルID（例：qwen-image-3.0）">
+            <input type="text" id="alibabaCustomModelLabel" class="form-input" placeholder="表示名">
+            <button type="button" class="btn btn-accent btn-sm" onclick="addCustomModel('alibaba')">追加</button>
+          </div>
+        </div>
+
+        <!-- GEMINI -->
+        <div id="providerSettingsGemini" style="display:none;">
+          <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0; line-height:1.48;">
+            Google Gemini APIキーはブラウザ内（localStorage）のみに保存され、JSONバックアップには含まれません。
+          </p>
+          <div class="api-key-row">
+            <input type="password" id="geminiApiKeyInput" class="form-input" placeholder="AIzaSy...（Gemini APIキーを入力）">
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleKeyVis('geminiApiKeyInput')">表示</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveProviderApiKey('gemini')">Gemini APIキーを保存</button>
+
+          <h3><span>モデル一覧（切替）</span></h3>
+          <div id="geminiModelList"></div>
+
+          <h3><span>＋ カスタムモデルを追加</span></h3>
+          <div class="custom-model-inputs">
+            <input type="text" id="geminiCustomModelId" class="form-input" placeholder="モデルID（例：gemini-3.1-flash-lite-image）">
+            <input type="text" id="geminiCustomModelLabel" class="form-input" placeholder="表示名">
+            <button type="button" class="btn btn-accent btn-sm" onclick="addCustomModel('gemini')">追加</button>
+          </div>
+        </div>
+
+        <!-- FAL.AI -->
+        <div id="providerSettingsFal" style="display:none;">
+          <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0; line-height:1.48;">
+            fal.ai のAPIキー（<code>Key ...</code> 認証）はブラウザ内（localStorage）のみに保存され、JSONバックアップには含まれません。
+          </p>
+          <div class="api-key-row">
+            <input type="password" id="falApiKeyInput" class="form-input" placeholder="fal.ai APIキーを入力">
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleKeyVis('falApiKeyInput')">表示</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveProviderApiKey('fal')">fal.ai APIキーを保存</button>
+
+          <h3><span>モデル一覧（切替）</span></h3>
+          <div id="falModelList"></div>
+
+          <h3><span>＋ カスタムモデルを追加</span></h3>
+          <div class="custom-model-inputs">
+            <input type="text" id="falCustomModelId" class="form-input" placeholder="モデルID（例：fal-ai/flux-2-pro）">
+            <input type="text" id="falCustomModelLabel" class="form-input" placeholder="表示名">
+            <button type="button" class="btn btn-accent btn-sm" onclick="addCustomModel('fal')">追加</button>
+          </div>
+        </div>
+
+        <!-- SHARED CORS PROXY -->
+        <div class="settings-sub-box">
+          <div class="settings-sub-box-title">
+            <span>CORS対策用 プロキシURL（任意）</span>
+            <span style="font-size:0.66rem; color:var(--text-muted);">空欄＝直接通信</span>
+          </div>
+          <p class="settings-sub-desc">
+            ブラウザからAPIや返却画像URLへの直接通信がCORS制限される場合に設定します。<br>
+            <code>{url}</code> 置換、末尾 <code>=</code> ならエンコード付与、末尾 <code>/</code> ならパス連結で中継します。
+          </p>
+          <div class="api-key-row" style="margin-bottom:0;">
+            <input type="text" id="corsProxyUrlInput" class="form-input" placeholder="https://your-worker.workers.dev/?url=">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="saveCorsProxyUrl()">保存</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="clearCorsProxyUrl()">消去</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats & Backup -->
+      <div class="panel">
+        <h2>利用状況 &amp; バックアップ</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num" id="statGalleryCount">0</div>
+            <div class="stat-lbl">保存画像数</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="statGenCount">0</div>
+            <div class="stat-lbl">AI生成回数</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="statEstCost">$0.00</div>
+            <div class="stat-lbl">概算コスト</div>
+          </div>
+        </div>
+        <div style="text-align:right; margin-bottom:14px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetGenStats()">利用状況をリセット</button>
+        </div>
+
+        <h3><span>JSONバックアップ / 復元</span></h3>
+        <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0; line-height:1.5;">
+          ギャラリー画像・お気に入り・カスタムチップ・モデル設定・プロバイダ設定をJSONで書き出し／復元できます。（APIキーは含まれません）
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportBackupJson()">JSONバックアップ</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            JSONから復元
+            <input type="file" id="importJsonInput" accept=".json" style="display:none;" onchange="importBackupJson(event)">
+          </label>
+        </div>
+
+        <h3><span>プリセットチップの初期化</span></h3>
+        <button type="button" class="btn btn-outline btn-sm" style="margin-bottom:18px;" onclick="confirmAction('プリセットチップ（人物・風景・カメラ）をすべて初期状態に戻しますか？', resetAllChipsToDefault)">
+          チップをデフォルトに戻す
+        </button>
+
+        <h3><span>ギャラリーデータ管理</span></h3>
+        <button type="button" class="btn btn-danger btn-sm" onclick="confirmAction('ギャラリーに保存されたすべての画像を削除しますか？この操作は取り消せません。', clearAllGallery)">
+          ギャラリー画像をすべて削除
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom Navigation (Mobile) -->
+<nav class="bottom-nav">
+  <button type="button" class="active" data-view="studio" onclick="switchView('studio')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3z"/></svg>
+    <span>スタジオ</span>
+  </button>
+  <button type="button" data-view="gallery" onclick="switchView('gallery')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>ギャラリー</span>
+  </button>
+  <button type="button" data-view="settings" onclick="switchView('settings')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    <span>設定</span>
+  </button>
+</nav>
+
+<!-- ==================== MODAL: GALLERY DETAIL ==================== -->
+<div id="detailModal" class="modal-backdrop" onclick="if(event.target===this) closeDetailModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="detailTitle" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">画像詳細</h3>
+      <button type="button" class="close-btn" onclick="closeDetailModal()">×</button>
+    </div>
+    <div class="detail-img-box">
+      <img id="detailImg" src="" alt="scene" onclick="openLightbox(this.src)">
+    </div>
+    <div id="detailMetaLine" style="font-size:0.72rem; color:var(--secondary); text-align:center; margin-bottom:10px; font-weight:700;"></div>
+
+    <div class="control-row">
+      <label>タイトル</label>
+      <input type="text" id="detailNameInput" class="form-input" style="padding:5px 8px; font-size:0.8rem; flex:1;" onkeydown="if(event.key==='Enter'){renameDetailScene();}">
+      <button type="button" class="btn btn-secondary btn-xs" onclick="renameDetailScene()">更新</button>
+    </div>
+    <div class="control-row" style="margin-bottom:10px;">
+      <label>カテゴリ</label>
+      <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openCategoryModal('detail')">
+        <span id="detailCatLabel">風景</span>
+        <span class="caret">▾</span>
+      </button>
+    </div>
+
+    <details class="prompt-preview-box" style="margin-top:0; margin-bottom:12px;">
+      <summary>生成プロンプトを確認</summary>
+      <div id="detailPromptText" class="prompt-preview-text"></div>
+    </details>
+
+    <div class="btn-grid-2">
+      <button type="button" class="btn btn-primary" onclick="detailAction('copy')">コピー</button>
+      <button type="button" class="btn btn-secondary" onclick="detailAction('use_ref')">参照画像にセット</button>
+      <button type="button" class="btn btn-outline" onclick="detailAction('png')">PNG保存</button>
+      <button type="button" class="btn btn-outline" onclick="detailAction('jpg')">JPG保存</button>
+      <button type="button" class="btn btn-outline" onclick="detailAction('share')">OS共有</button>
+      <button type="button" class="btn btn-outline" onclick="openLightbox(document.getElementById('detailImg').src)">拡大表示</button>
+      <button type="button" class="btn btn-danger" style="grid-column:1/-1;" onclick="detailAction('delete')">この画像を削除</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: CATEGORY PICKER ==================== -->
+<div id="categoryModal" class="modal-backdrop" style="z-index:220;" onclick="if(event.target===this) closeCategoryModal()">
+  <div class="modal-box" style="max-width:400px;">
+    <div class="modal-header">
+      <h3>カテゴリを選択</h3>
+      <button type="button" class="close-btn" onclick="closeCategoryModal()">×</button>
+    </div>
+    <div id="categoryCardGrid" class="choice-card-grid"></div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: SORT PICKER ==================== -->
+<div id="sortModal" class="modal-backdrop" onclick="if(event.target===this) closeSortModal()">
+  <div class="modal-box" style="max-width:400px;">
+    <div class="modal-header">
+      <h3>並び順を選択</h3>
+      <button type="button" class="close-btn" onclick="closeSortModal()">×</button>
+    </div>
+    <div id="sortCardGrid" class="choice-card-grid"></div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: ADD CUSTOM CHIP ==================== -->
+<div id="addChipModal" class="modal-backdrop" onclick="if(event.target===this) closeAddChipModal()">
+  <div class="modal-box" style="max-width:420px;">
+    <div class="modal-header">
+      <h3 id="addChipTitle">チップを追加</h3>
+      <button type="button" class="close-btn" onclick="closeAddChipModal()">×</button>
+    </div>
+    <div style="margin-bottom:10px;">
+      <label style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">表示名</label>
+      <input type="text" id="newChipLabel" class="form-input" placeholder="例：雨の京都・石畳 / 50mm F1.4">
+    </div>
+    <div style="margin-bottom:14px;">
+      <label style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">AI用プロンプト（任意・空欄なら表示名をそのまま使用）</label>
+      <textarea id="newChipPrompt" class="form-textarea" placeholder="例：traditional Kyoto cobblestone alley after rain, warm lantern reflections"></textarea>
+    </div>
+    <button type="button" class="btn btn-primary btn-full" onclick="saveNewChip()">追加する</button>
+  </div>
+</div>
+
+<!-- ==================== MODAL: CONFIRMATION ==================== -->
+<div id="confirmModal" class="modal-backdrop" style="z-index:250;" onclick="if(event.target===this) closeConfirmModal()">
+  <div class="modal-box" style="max-width:400px;">
+    <div class="modal-header">
+      <h3>確認</h3>
+      <button type="button" class="close-btn" onclick="closeConfirmModal()">×</button>
+    </div>
+    <p id="confirmModalMessage" style="font-size:0.84rem; color:var(--text); line-height:1.6; margin:0 0 16px;"></p>
+    <div class="btn-grid-2">
+      <button type="button" class="btn btn-outline" onclick="closeConfirmModal()">キャンセル</button>
+      <button type="button" class="btn btn-danger" onclick="executeConfirmAction()">実行する</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: AI ERROR DETAIL ==================== -->
+<div id="aiErrorModal" class="modal-backdrop" style="z-index:260;" onclick="if(event.target===this) closeAiErrorModal()">
+  <div class="modal-box" style="max-width:520px;">
+    <div class="modal-header">
+      <h3 id="aiErrorModalTitle" style="color:#f87171;">AIエラー詳細</h3>
+      <button type="button" class="close-btn" onclick="closeAiErrorModal()">×</button>
+    </div>
+    <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:8px; line-height:1.45;">
+      通信エラー・APIレスポンスの詳細です。原因確認やサポート共有にご利用ください。
+    </div>
+    <pre id="aiErrorDetailPre" class="error-detail-pre"></pre>
+    <div class="btn-grid-2" style="margin-top:12px;">
+      <button type="button" class="btn btn-primary" onclick="copyAiErrorDetail()">エラー全文をコピー</button>
+      <button type="button" class="btn btn-outline" onclick="closeAiErrorModal()">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LIGHTBOX ==================== -->
+<div id="lightboxModal" class="lightbox-backdrop" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="Enlarged Preview">
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* ==========================================================================
+   1. CONSTANTS & PRESETS
+   ========================================================================== */
+const AI_PROVIDERS = {
+  alibaba: { id: 'alibaba', name: 'Alibaba', fullName: 'Alibaba (Qwen)', btnLabel: 'Alibabaで画像を生成' },
+  gemini:  { id: 'gemini',  name: 'Gemini',  fullName: 'Gemini (Google)', btnLabel: 'Geminiで画像を生成' },
+  fal:     { id: 'fal',     name: 'fal.ai',  fullName: 'fal.ai (FLUX)',   btnLabel: 'fal.aiで画像を生成' }
+};
+
+const ALIBABA_REGIONS = {
+  cn:   { label: '中国国内（北京）',       baseUrl: 'https://dashscope.aliyuncs.com' },
+  intl: { label: '国際版（シンガポール）', baseUrl: 'https://dashscope-intl.aliyuncs.com' }
+};
+
+const DEFAULT_ALIBABA_MODELS = [
+  { id: 'qwen-image-3.0',       name: 'Qwen-Image 3.0',       desc: '最新標準モデル（高精細・自然な描写・参照画像対応）', estCost: 0.025, recommended: true },
+  { id: 'qwen-image-3.0-pro',   name: 'Qwen-Image 3.0 Pro',   desc: '最高画質・繊細な光と質感表現向け',                     estCost: 0.045, recommended: true },
+  { id: 'qwen-image-2.1-turbo', name: 'Qwen-Image 2.1 Turbo', desc: '高速・低コスト生成向け',                               estCost: 0.015, recommended: false },
+  { id: 'qwen-image-2.1-pro',   name: 'Qwen-Image 2.1 Pro',   desc: '高精細バランス型モデル',                               estCost: 0.035, recommended: false }
+];
+
+const DEFAULT_GEMINI_MODELS = [
+  { id: 'gemini-3.1-flash-lite-image', name: 'Gemini 3.1 Flash Lite Image', desc: '超高速・低コストな画像生成モデル',           estCost: 0.025, recommended: true },
+  { id: 'gemini-nano-banana-2.1',      name: 'Nano Banana 2.1',             desc: '最新世代・画質と指示追従のバランスが優秀',   estCost: 0.039, recommended: true },
+  { id: 'gemini-3.1-flash-image',      name: 'Gemini 3.1 Flash Image',      desc: '高効率・高品質な標準モデル',                 estCost: 0.034, recommended: false },
+  { id: 'gemini-3-pro-image',          name: 'Gemini 3 Pro Image',          desc: '最高品質・繊細な光と構図の表現向け',         estCost: 0.067, recommended: false }
+];
+
+const DEFAULT_FAL_MODELS = [
+  { id: 'fal-ai/flux-2-pro',    name: 'FLUX 2 Pro',    desc: '最新プロ品質・フォトリアル人物＆風景向け', estCost: 0.050, recommended: true },
+  { id: 'fal-ai/flux-pro/v1.1', name: 'FLUX Pro v1.1', desc: '高精細・安定した光とディテール描写',       estCost: 0.040, recommended: true },
+  { id: 'fal-ai/flux/schnell',  name: 'FLUX Schnell',  desc: '超高速・低コストのラフ＆量産向け',         estCost: 0.008, recommended: false }
+];
+
+const REALISM_MODES = [
+  {
+    id: 'photo_hd',
+    label: '写真のような高精細',
+    desc: '実写カメラ・自然光・肌や素材のリアリティ重視',
+    prompt: 'Ultra-photorealistic candid photograph captured on a full-frame flagship digital camera, natural true-to-life lighting, authentic skin texture and fine surface micro-details, realistic optical depth of field, natural atmospheric perspective, crisp focus, unretouched editorial realism.'
+  },
+  {
+    id: 'cinematic_art',
+    label: 'ミッドジャーニー風',
+    desc: 'ドラマチックな光・映画的構図・深みのある色調',
+    prompt: 'Cinematic fine-art photography with dramatic sculptural chiaroscuro lighting, striking purposeful composition, rich deep atmospheric color grading, volumetric light shafts, hyper-detailed tactile textures, evocative mood and filmic visual depth.'
+  },
+  {
+    id: 'film_photo',
+    label: 'フィルム写真',
+    desc: '35mm/中判フィルムの自然な階調・粒状感・落ち着いた色味',
+    prompt: 'Authentic 35mm and medium-format analog film photograph, gentle natural highlight roll-off, subtle organic fine film grain, nuanced muted nostalgic color palette, soft halation around bright highlights, timeless documentary photography look.'
+  },
+  {
+    id: 'editorial_arch',
+    label: '建築・エディトリアル',
+    desc: '写真集・雑誌のような整った構図と光と影のバランス',
+    prompt: 'High-end architectural and magazine editorial photography, disciplined geometric composition, refined balance of crisp natural light and clean architectural shadows, sophisticated neutral tonal harmony, art-book print quality.'
+  }
+];
+
+const ASPECT_PRESETS = [
+  {
+    id: '16:9',
+    label: 'PC壁紙',
+    ratio: '16:9',
+    cssRatio: '16 / 9',
+    isPortrait: false,
+    alibabaSize: '1664*928',
+    falWidth: 1920,
+    falHeight: 1088,
+    defaultCat: 'pc_wall',
+    promptHint: 'wide 16:9 horizontal desktop wallpaper framing'
+  },
+  {
+    id: '9:16',
+    label: 'スマホ待受',
+    ratio: '9:16',
+    cssRatio: '9 / 16',
+    isPortrait: true,
+    alibabaSize: '928*1664',
+    falWidth: 1088,
+    falHeight: 1920,
+    defaultCat: 'mobile_wall',
+    promptHint: 'tall 9:16 vertical smartphone lockscreen wallpaper framing'
+  },
+  {
+    id: '3:4',
+    label: 'ポートレート',
+    ratio: '3:4',
+    cssRatio: '3 / 4',
+    isPortrait: true,
+    alibabaSize: '1024*1360',
+    falWidth: 1152,
+    falHeight: 1536,
+    defaultCat: 'portrait',
+    promptHint: 'classic 3:4 vertical portrait photography framing'
+  },
+  {
+    id: '21:9',
+    label: 'シネマ風景',
+    ratio: '21:9',
+    cssRatio: '21 / 9',
+    isPortrait: false,
+    alibabaSize: '1792*768',
+    falWidth: 2560,
+    falHeight: 1088,
+    defaultCat: 'landscape',
+    promptHint: 'ultra-wide 21:9 anamorphic cinematic panoramic framing'
+  },
+  {
+    id: '1:1',
+    label: 'スクエア',
+    ratio: '1:1',
+    cssRatio: '1 / 1',
+    isPortrait: false,
+    alibabaSize: '1024*1024',
+    falWidth: 1024,
+    falHeight: 1024,
+    defaultCat: 'landscape',
+    promptHint: 'balanced 1:1 square medium-format framing'
+  }
+];
+
+const DEFAULT_PORTRAIT_CHIPS = [
+  { label: 'カフェで一息・自然光', prompt: 'a person relaxing at a cozy window-side cafe table with a warm coffee cup, soft natural window light illuminating the scene' },
+  { label: '朝の散歩・柔らかい光', prompt: 'a candid portrait during a quiet morning walk along a tree-lined street, gentle warm morning sunlight filtering through leaves' },
+  { label: '夕暮れの街角・ゴールデンアワー', prompt: 'a natural street portrait at a city corner during golden hour sunset, warm amber sunlight and long soft shadows' },
+  { label: '夜のネオン・雨上がりの反射', prompt: 'a cinematic night portrait on a rain-slicked city street, colorful neon reflections glowing softly on wet asphalt and bokeh lights' },
+  { label: '落ち着いたスタジオ・ポートレート', prompt: 'a calm refined studio portrait with soft directional key light, subtle shadow falloff, minimal textured neutral backdrop' },
+  { label: 'アウトドア・山や海辺の風', prompt: 'a natural outdoor portrait in open mountain or coastal scenery, gentle breeze moving hair and clothing, fresh open-air light' },
+  { label: '読書・作業中の集中シーン', prompt: 'a candid environmental portrait of someone quietly focused on reading or creative work at a wooden desk in soft natural light' },
+  { label: '後ろ姿・振り返りスナップ', prompt: 'an authentic candid over-the-shoulder glance-back snapshot captured naturally in motion with atmospheric background depth' }
+];
+
+const DEFAULT_LANDSCAPE_CHIPS = [
+  { label: 'ゴールデンアワーの絶景・稜線', prompt: 'breathtaking mountain ridge panorama bathed in warm golden hour sunlight, layered misty valleys and glowing horizon' },
+  { label: '朝霧の湖畔・静寂の夜明け', prompt: 'serene tranquil lakeside at dawn with delicate morning mist drifting over mirror-like calm water and pastel sunrise sky' },
+  { label: '雨上がりの石畳・路地裏', prompt: 'atmospheric narrow cobblestone backstreet right after rain, glistening wet stones reflecting warm streetlamp light' },
+  { label: 'サイバー・ネオンの都市夜景', prompt: 'vibrant futuristic metropolitan night cityscape, glowing neon signs, towering skyscrapers, rich atmospheric haze and wet reflections' },
+  { label: '海辺の水平線・夕焼け空', prompt: 'expansive ocean horizon at sunset with gentle rolling waves, dramatic glowing clouds in amber, coral, and deep twilight blue' },
+  { label: '森の木漏れ日・新緑と光条', prompt: 'lush tranquil forest filled with fresh green foliage and delicate volumetric sunbeams filtering through the canopy' },
+  { label: 'ミニマルな現代建築・光と影', prompt: 'minimalist contemporary concrete and glass architecture featuring clean geometric lines and dramatic diagonal sunlight and shadows' },
+  { label: '雪景色の静かな町並み', prompt: 'quiet snow-covered town street in crisp winter twilight, soft untouched snow on rooftops and warm glowing window lights' }
+];
+
+const DEFAULT_CAMERA_CHIPS = [
+  { label: '85mm単焦点・背景ボケ', prompt: 'shot on 85mm f/1.4 prime lens, creamy shallow depth of field, smooth natural background bokeh' },
+  { label: '24mm広角・ダイナミック構図', prompt: 'shot on 24mm wide-angle lens, expansive perspective with strong foreground depth and dynamic leading lines' },
+  { label: '逆光・リムライト', prompt: 'natural backlighting creating delicate luminous rim light along edges and subtle atmospheric lens glow' },
+  { label: '曇天のやわらかい拡散光', prompt: 'soft diffused overcast daylight with gentle even illumination, smooth shadow transitions, and rich natural colors' }
+];
+
+const GALLERY_CATEGORIES = [
+  { id: 'portrait',    label: '人物',       desc: 'ポートレート・スナップ写真' },
+  { id: 'landscape',   label: '風景',       desc: '自然・都市・建築の風景写真' },
+  { id: 'pc_wall',     label: 'PC壁紙',     desc: 'デスクトップ向け横長壁紙 (16:9 / 21:9)' },
+  { id: 'mobile_wall', label: 'スマホ待受', desc: 'スマートフォン向け縦長待受 (9:16)' }
+];
+
+const SORT_OPTIONS = [
+  { value: 'newest', label: '新しい順',     desc: '最近保存した画像を先に表示' },
+  { value: 'oldest', label: '古い順',       desc: '過去に保存した画像を先に表示' },
+  { value: 'fav',    label: 'お気に入り優先', desc: '★お気に入り画像を上位に表示' }
+];
+
+/* ==========================================================================
+   2. APP STATE & STORAGE (localStorage prefix: sc_ / IndexedDB: SceneFlowDB)
+   ========================================================================== */
+let appState = {
+  view: 'studio',
+  galleryCategory: 'all',
+  gallerySort: 'newest',
+  scenes: [],
+  favorites: {},
+
+  aiProvider: 'alibaba',
+  alibabaApiKey: '',
+  alibabaRegion: 'cn',
+  alibabaBaseUrl: '',
+  alibabaPromptExtend: false,
+  alibabaModels: [],
+  alibabaModelId: DEFAULT_ALIBABA_MODELS[0].id,
+
+  geminiApiKey: '',
+  geminiModels: [],
+  geminiModelId: DEFAULT_GEMINI_MODELS[0].id,
+
+  falApiKey: '',
+  falModels: [],
+  falModelId: DEFAULT_FAL_MODELS[0].id,
+
+  corsProxyUrl: '',
+  genCount: 0,
+  estCost: 0,
+
+  realismMode: 'photo_hd',
+  aspectId: '16:9',
+  safeMargin: true,
+  autoEnhance: true,
+  saveCategory: 'pc_wall',
+
+  portraitChips: [],
+  landscapeChips: [],
+  cameraChips: [],
+  selectedPortraitIdx: null,
+  selectedLandscapeIdx: null,
+  selectedCameraIdxs: [],
+  chipEditMode: false,
+  addingChipCategory: null,
+
+  refImageDataUrl: null,
+  refImageLabel: '',
+
+  currentResult: null, // { dataUrl, width, height, aspectId, prompt, provider, model, createdAt }
+  isBusy: false,
+
+  detailSceneId: null,
+  categoryModalTarget: 'studio',
+  pendingConfirmFn: null
+};
+
+function safeGetLS(key, fallback = '') {
+  try {
+    const v = localStorage.getItem(key);
+    return v === null ? fallback : v;
+  } catch (e) { return fallback; }
+}
+
+function safeSetLS(key, val) {
+  try { localStorage.setItem(key, val); } catch (e) {}
+}
+
+function normalizeAlibabaBaseUrl(raw) {
+  let s = String(raw || '').trim();
+  if (!s) return '';
+  if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+  return s.replace(/\/+$/, '');
+}
+
+function getAlibabaBaseUrl() {
+  const custom = normalizeAlibabaBaseUrl(appState.alibabaBaseUrl || '');
+  if (custom) return custom;
+  return (ALIBABA_REGIONS[appState.alibabaRegion] || ALIBABA_REGIONS.cn).baseUrl;
+}
+
+function sanitizeCustomModels(storageKey, defaults) {
+  const defIds = new Set(defaults.map(d => d.id));
+  let arr = [];
+  try {
+    const parsed = JSON.parse(safeGetLS(storageKey, '[]'));
+    arr = Array.isArray(parsed) ? parsed : [];
+  } catch (e) { arr = []; }
+  const seen = new Set();
+  const out = [];
+  for (const item of arr) {
+    if (!item || typeof item.id !== 'string' || !item.id.trim()) continue;
+    const id = item.id.trim();
+    if (defIds.has(id) || seen.has(id)) continue;
+    seen.add(id);
+    out.push({ ...item, id });
+  }
+  return out;
+}
+
+function loadSettings() {
+  const prov = safeGetLS('sc_aiProvider', 'alibaba');
+  appState.aiProvider = AI_PROVIDERS[prov] ? prov : 'alibaba';
+
+  appState.alibabaApiKey = safeGetLS('sc_alibabaApiKey', '');
+  const reg = safeGetLS('sc_alibabaRegion', 'cn');
+  appState.alibabaRegion = ALIBABA_REGIONS[reg] ? reg : 'cn';
+  appState.alibabaBaseUrl = normalizeAlibabaBaseUrl(safeGetLS('sc_alibabaBaseUrl', ''));
+  appState.alibabaPromptExtend = safeGetLS('sc_alibabaPromptExtend', 'false') === 'true';
+  const aliCustom = sanitizeCustomModels('sc_alibabaCustomModels', DEFAULT_ALIBABA_MODELS);
+  appState.alibabaModels = [...DEFAULT_ALIBABA_MODELS, ...aliCustom];
+  const savedAliModel = safeGetLS('sc_alibabaModelId', DEFAULT_ALIBABA_MODELS[0].id);
+  appState.alibabaModelId = appState.alibabaModels.some(m => m.id === savedAliModel) ? savedAliModel : DEFAULT_ALIBABA_MODELS[0].id;
+
+  appState.geminiApiKey = safeGetLS('sc_geminiApiKey', '');
+  const gemCustom = sanitizeCustomModels('sc_geminiCustomModels', DEFAULT_GEMINI_MODELS);
+  appState.geminiModels = [...DEFAULT_GEMINI_MODELS, ...gemCustom];
+  const savedGemModel = safeGetLS('sc_geminiModelId', DEFAULT_GEMINI_MODELS[0].id);
+  appState.geminiModelId = appState.geminiModels.some(m => m.id === savedGemModel) ? savedGemModel : DEFAULT_GEMINI_MODELS[0].id;
+
+  appState.falApiKey = safeGetLS('sc_falApiKey', '');
+  const falCustom = sanitizeCustomModels('sc_falCustomModels', DEFAULT_FAL_MODELS);
+  appState.falModels = [...DEFAULT_FAL_MODELS, ...falCustom];
+  const savedFalModel = safeGetLS('sc_falModelId', DEFAULT_FAL_MODELS[0].id);
+  appState.falModelId = appState.falModels.some(m => m.id === savedFalModel) ? savedFalModel : DEFAULT_FAL_MODELS[0].id;
+
+  appState.corsProxyUrl = safeGetLS('sc_corsProxyUrl', '');
+  appState.genCount = parseInt(safeGetLS('sc_genCount', '0'), 10) || 0;
+  appState.estCost = parseFloat(safeGetLS('sc_estCost', '0')) || 0;
+
+  try { appState.favorites = JSON.parse(safeGetLS('sc_favorites', '{}')) || {}; } catch (e) { appState.favorites = {}; }
+
+  const loadChips = (key, def) => {
+    try {
+      const p = JSON.parse(safeGetLS(key, 'null'));
+      return Array.isArray(p) ? p : JSON.parse(JSON.stringify(def));
+    } catch (e) { return JSON.parse(JSON.stringify(def)); }
+  };
+  appState.portraitChips  = loadChips('sc_portraitChips',  DEFAULT_PORTRAIT_CHIPS);
+  appState.landscapeChips = loadChips('sc_landscapeChips', DEFAULT_LANDSCAPE_CHIPS);
+  appState.cameraChips    = loadChips('sc_cameraChips',    DEFAULT_CAMERA_CHIPS);
+
+  const savedMode = safeGetLS('sc_realismMode', 'photo_hd');
+  appState.realismMode = REALISM_MODES.some(m => m.id === savedMode) ? savedMode : 'photo_hd';
+  const savedAspect = safeGetLS('sc_aspectId', '16:9');
+  appState.aspectId = ASPECT_PRESETS.some(a => a.id === savedAspect) ? savedAspect : '16:9';
+  appState.safeMargin = safeGetLS('sc_safeMargin', 'true') !== 'false';
+  appState.autoEnhance = safeGetLS('sc_autoEnhance', 'true') !== 'false';
+  const aspObj = getActiveAspect();
+  appState.saveCategory = aspObj.defaultCat;
+}
+
+function saveMeta() {
+  safeSetLS('sc_aiProvider', appState.aiProvider);
+  safeSetLS('sc_alibabaRegion', appState.alibabaRegion);
+  safeSetLS('sc_alibabaBaseUrl', appState.alibabaBaseUrl);
+  safeSetLS('sc_alibabaPromptExtend', String(!!appState.alibabaPromptExtend));
+  safeSetLS('sc_alibabaModelId', appState.alibabaModelId);
+  safeSetLS('sc_geminiModelId', appState.geminiModelId);
+  safeSetLS('sc_falModelId', appState.falModelId);
+  safeSetLS('sc_corsProxyUrl', appState.corsProxyUrl);
+  safeSetLS('sc_genCount', String(appState.genCount));
+  safeSetLS('sc_estCost', String(appState.estCost.toFixed(4)));
+  safeSetLS('sc_favorites', JSON.stringify(appState.favorites));
+  safeSetLS('sc_portraitChips', JSON.stringify(appState.portraitChips));
+  safeSetLS('sc_landscapeChips', JSON.stringify(appState.landscapeChips));
+  safeSetLS('sc_cameraChips', JSON.stringify(appState.cameraChips));
+  safeSetLS('sc_realismMode', appState.realismMode);
+  safeSetLS('sc_aspectId', appState.aspectId);
+  safeSetLS('sc_safeMargin', String(!!appState.safeMargin));
+  safeSetLS('sc_autoEnhance', String(!!appState.autoEnhance));
+}
+
+/* ==========================================================================
+   3. INDEXEDDB (SceneFlowDB)
+   ========================================================================== */
+const DB_NAME = 'SceneFlowDB';
+const DB_VER = 1;
+const STORE_NAME = 'scenes';
+let db = null;
+
+function openDB() {
+  return new Promise((resolve) => {
+    try {
+      const req = indexedDB.open(DB_NAME, DB_VER);
+      req.onupgradeneeded = (e) => {
+        const d = e.target.result;
+        if (!d.objectStoreNames.contains(STORE_NAME)) {
+          d.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+      req.onerror = () => resolve(null);
+    } catch (e) { resolve(null); }
+  });
+}
+
+function dbGetAll() {
+  if (!db) return Promise.resolve([]);
+  return new Promise((res) => {
+    try {
+      const req = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).getAll();
+      req.onsuccess = () => res(req.result || []);
+      req.onerror = () => res([]);
+    } catch (e) { res([]); }
+  });
+}
+
+function dbPut(item) {
+  if (!db) return Promise.resolve();
+  return new Promise((res, rej) => {
+    try {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).put(item);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    } catch (e) { res(); }
+  });
+}
+
+function dbDelete(id) {
+  if (!db) return Promise.resolve();
+  return new Promise((res, rej) => {
+    try {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).delete(id);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    } catch (e) { res(); }
+  });
+}
+
+function dbClear() {
+  if (!db) return Promise.resolve();
+  return new Promise((res, rej) => {
+    try {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).clear();
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    } catch (e) { res(); }
+  });
+}
+
+/* ==========================================================================
+   4. PROVIDER HELPERS & API LAYER (Alibaba / Gemini / fal.ai)
+   ========================================================================== */
+function getActiveProviderId() {
+  return AI_PROVIDERS[appState.aiProvider] ? appState.aiProvider : 'alibaba';
+}
+
+function getActiveProviderMeta(pid = getActiveProviderId()) {
+  return AI_PROVIDERS[pid] || AI_PROVIDERS.alibaba;
+}
+
+function getActiveApiKey(pid = getActiveProviderId()) {
+  if (pid === 'gemini') return (appState.geminiApiKey || '').trim();
+  if (pid === 'fal') return (appState.falApiKey || '').trim();
+  return (appState.alibabaApiKey || '').trim();
+}
+
+function getProviderModels(pid = getActiveProviderId()) {
+  if (pid === 'gemini') return appState.geminiModels.length ? appState.geminiModels : DEFAULT_GEMINI_MODELS;
+  if (pid === 'fal') return appState.falModels.length ? appState.falModels : DEFAULT_FAL_MODELS;
+  return appState.alibabaModels.length ? appState.alibabaModels : DEFAULT_ALIBABA_MODELS;
+}
+
+function getActiveModelId(pid = getActiveProviderId()) {
+  if (pid === 'gemini') return appState.geminiModelId || DEFAULT_GEMINI_MODELS[0].id;
+  if (pid === 'fal') return appState.falModelId || DEFAULT_FAL_MODELS[0].id;
+  return appState.alibabaModelId || DEFAULT_ALIBABA_MODELS[0].id;
+}
+
+function getActiveModelObj(pid = getActiveProviderId()) {
+  const list = getProviderModels(pid);
+  const id = getActiveModelId(pid);
+  return list.find(m => m.id === id) || list[0] || { id, name: id, estCost: 0.03 };
+}
+
+function getActiveAspect() {
+  return ASPECT_PRESETS.find(a => a.id === appState.aspectId) || ASPECT_PRESETS[0];
+}
+
+function applyCorsProxy(targetUrl) {
+  const proxy = (appState.corsProxyUrl || '').trim();
+  if (!proxy) return targetUrl;
+  if (proxy.includes('{url}')) {
+    return proxy.replace(/\{url\}/g, encodeURIComponent(targetUrl));
+  }
+  if (/[=?&]$/.test(proxy)) {
+    return proxy + encodeURIComponent(targetUrl);
+  }
+  return (proxy.endsWith('/') ? proxy : proxy + '/') + targetUrl;
+}
+
+function sanitizeErrorUrl(rawUrl) {
+  return String(rawUrl || '').replace(/([?&]key=)[^&]+/gi, '$1***');
+}
+
+function buildCorsFriendlyError(err, providerId) {
+  const msg = String(err && err.message ? err.message : err || '');
+  const isNetworkOrCors = (err instanceof TypeError) || /failed to fetch|load failed|networkerror|cors|network request failed/i.test(msg);
+  if (isNetworkOrCors && providerId !== 'gemini') {
+    return new Error('CORS制限またはネットワークエラーにより直接接続できませんでした。設定画面の「CORS対策用 プロキシURL」を設定するか、別プロバイダをお試しください。');
+  }
+  return err instanceof Error ? err : new Error(msg || '通信エラーが発生しました');
+}
+
+async function safeFetchJson(url, options, providerId = getActiveProviderId()) {
+  const finalUrl = providerId === 'gemini' ? url : applyCorsProxy(url);
+  const safeUrl = sanitizeErrorUrl(finalUrl);
+  let resp;
+  try {
+    resp = await fetch(finalUrl, options);
+  } catch (err) {
+    const friendly = buildCorsFriendlyError(err, providerId);
+    friendly.httpStatus = 'Network / CORS Error';
+    friendly.requestUrl = safeUrl;
+    friendly.apiCode = '';
+    friendly.apiMessage = friendly.message;
+    friendly.rawResponse = String(err && err.message ? err.message : err || '');
+    friendly.providerId = providerId;
+    throw friendly;
+  }
+  const statusText = `${resp.status}${resp.statusText ? ' ' + resp.statusText : ''}`;
+  let rawText = '';
+  try { rawText = await resp.text(); } catch (e) { rawText = ''; }
+  let data = null;
+  let jsonOk = false;
+  if (rawText) {
+    try { data = JSON.parse(rawText); jsonOk = true; } catch (e) { data = null; }
+  }
+  if (!resp.ok) {
+    const apiCodeRaw = data?.error?.code ?? data?.code ?? data?.error?.status ?? '';
+    const apiCode = apiCodeRaw !== undefined && apiCodeRaw !== null ? String(apiCodeRaw) : '';
+    const apiMsg = data?.error?.message
+      || data?.message
+      || data?.detail
+      || data?.msg
+      || (typeof data?.error === 'string' ? data.error : '')
+      || (rawText ? rawText.slice(0, 1000) : '')
+      || `HTTP ${statusText}`;
+    const apiErr = new Error(typeof apiMsg === 'string' ? apiMsg : JSON.stringify(apiMsg));
+    apiErr.httpStatus = statusText;
+    apiErr.requestUrl = safeUrl;
+    apiErr.apiCode = apiCode;
+    apiErr.apiMessage = apiErr.message;
+    apiErr.rawResponse = jsonOk ? JSON.stringify(data, null, 2) : rawText;
+    apiErr.providerId = providerId;
+    throw apiErr;
+  }
+  if (!jsonOk) {
+    const parseErr = new Error('APIレスポンスのJSON解析に失敗しました');
+    parseErr.httpStatus = statusText;
+    parseErr.requestUrl = safeUrl;
+    parseErr.apiCode = 'JSON_PARSE_ERROR';
+    parseErr.apiMessage = parseErr.message;
+    parseErr.rawResponse = rawText;
+    parseErr.providerId = providerId;
+    throw parseErr;
+  }
+  return data;
+}
+
+function readBlobAsDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(fr.result);
+    fr.onerror = () => reject(new Error('画像データの読み込みに失敗しました'));
+    fr.readAsDataURL(blob);
+  });
+}
+
+async function fetchImageUrlAsSafeDataUrl(imageUrl, providerId = getActiveProviderId()) {
+  if (!imageUrl) throw new Error('画像URLが空です');
+  if (imageUrl.startsWith('data:image/')) return imageUrl;
+  const finalUrl = providerId === 'gemini' ? imageUrl : applyCorsProxy(imageUrl);
+  const safeUrl = sanitizeErrorUrl(finalUrl);
+  let resp;
+  try {
+    resp = await fetch(finalUrl);
+  } catch (err) {
+    const imgErr = new Error('返却画像の読み込みがCORS制限でブロックされました。設定画面の「CORS対策用 プロキシURL」を設定してください。');
+    imgErr.httpStatus = 'Network / CORS Error';
+    imgErr.requestUrl = safeUrl;
+    imgErr.apiMessage = imgErr.message;
+    imgErr.rawResponse = String(err && err.message ? err.message : err || '');
+    imgErr.providerId = providerId;
+    throw imgErr;
+  }
+  if (!resp.ok) {
+    const statusText = `${resp.status}${resp.statusText ? ' ' + resp.statusText : ''}`;
+    const imgErr = new Error(`返却画像の取得に失敗しました (HTTP ${statusText})`);
+    imgErr.httpStatus = statusText;
+    imgErr.requestUrl = safeUrl;
+    imgErr.apiMessage = imgErr.message;
+    imgErr.rawResponse = '';
+    imgErr.providerId = providerId;
+    throw imgErr;
+  }
+  const blob = await resp.blob();
+  return await readBlobAsDataUrl(blob);
+}
+
+function extractAlibabaImageFromOutput(output) {
+  if (!output) return null;
+  if (Array.isArray(output.choices)) {
+    for (const ch of output.choices) {
+      const content = ch?.message?.content;
+      if (Array.isArray(content)) {
+        for (const item of content) {
+          if (item?.image) return item.image;
+          if (item?.image_url?.url) return item.image_url.url;
+          if (typeof item?.image_url === 'string') return item.image_url;
+        }
+      }
+    }
+  }
+  if (Array.isArray(output.results)) {
+    for (const r of output.results) {
+      if (r?.url) return r.url;
+      if (r?.b64_image) return r.b64_image.startsWith('data:') ? r.b64_image : `data:image/png;base64,${r.b64_image}`;
+    }
+  }
+  if (output.result_image) return output.result_image;
+  if (output.image_url) return output.image_url;
+  return null;
+}
+
+async function pollAlibabaTask(baseUrl, apiKey, taskId, onStatus) {
+  const resolved = normalizeAlibabaBaseUrl(baseUrl) || getAlibabaBaseUrl();
+  for (let i = 0; i < 45; i++) {
+    await new Promise(r => setTimeout(r, 2000));
+    const taskUrl = `${resolved}/api/v1/tasks/${encodeURIComponent(taskId)}`;
+    const data = await safeFetchJson(taskUrl, {
+      method: 'GET',
+      headers: { 'Authorization': `Bearer ${apiKey}` }
+    }, 'alibaba');
+    const st = data?.output?.task_status || '';
+    if (onStatus) onStatus(`Alibaba タスク処理中… (${st || 'WAIT'})`);
+    if (st === 'SUCCEEDED') return data.output;
+    if (st === 'FAILED' || st === 'CANCELED' || st === 'UNKNOWN') {
+      throw new Error(data?.output?.message || data?.message || `Alibaba タスクが失敗しました (${st})`);
+    }
+  }
+  throw new Error('Alibaba 画像生成タスクがタイムアウトしました。時間をおいて再度お試しください。');
+}
+
+async function callAlibabaApi({ modelId, apiKey, prompt, refImageDataUrl, aspect, onStatus }) {
+  const baseUrl = getAlibabaBaseUrl();
+  const endpoint = `${baseUrl}/api/v1/services/aigc/multimodal-generation/generation`;
+  const content = [];
+  if (refImageDataUrl) content.push({ image: refImageDataUrl });
+  content.push({ text: prompt });
+
+  const data = await safeFetchJson(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${apiKey}`
+    },
+    body: JSON.stringify({
+      model: modelId,
+      input: { messages: [{ role: 'user', content }] },
+      parameters: {
+        prompt_extend: Boolean(appState.alibabaPromptExtend),
+        size: aspect.alibabaSize
+      }
+    })
+  }, 'alibaba');
+
+  let output = data?.output || null;
+  let imgSrc = extractAlibabaImageFromOutput(output);
+  if (!imgSrc && output?.task_id) {
+    if (onStatus) onStatus('Alibaba 非同期タスクの完了を待機中…');
+    output = await pollAlibabaTask(baseUrl, apiKey, output.task_id, onStatus);
+    imgSrc = extractAlibabaImageFromOutput(output);
+  }
+  if (!imgSrc) throw new Error('Alibaba APIから画像が返されませんでした。モデルIDやプロンプトを確認してください。');
+  if (/^https?:\/\//i.test(imgSrc)) {
+    if (onStatus) onStatus('生成画像を読み込み中…');
+    return await fetchImageUrlAsSafeDataUrl(imgSrc, 'alibaba');
+  }
+  return imgSrc.startsWith('data:') ? imgSrc : `data:image/png;base64,${imgSrc}`;
+}
+
+async function callGeminiApi({ modelId, apiKey, prompt, refImageDataUrl }) {
+  const parts = [];
+  if (refImageDataUrl) {
+    const m = refImageDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+    if (m) parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
+  }
+  parts.push({ text: prompt });
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const data = await safeFetchJson(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts }],
+      generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
+    })
+  }, 'gemini');
+
+  let imgPart = null;
+  for (const cand of (data.candidates || [])) {
+    for (const p of (cand.content?.parts || [])) {
+      if (p.inlineData?.data) { imgPart = p.inlineData; break; }
+      if (p.inline_data?.data) { imgPart = p.inline_data; break; }
+    }
+    if (imgPart) break;
+  }
+  if (!imgPart) throw new Error('Gemini APIから画像が返されませんでした。プロンプトを変えてお試しください。');
+  const mime = imgPart.mimeType || imgPart.mime_type || 'image/png';
+  return `data:${mime};base64,${imgPart.data}`;
+}
+
+async function callFalApi({ modelId, apiKey, prompt, refImageDataUrl, aspect, onStatus }) {
+  const cleanModel = String(modelId || '').replace(/^\/+/, '');
+  const endpoint = `https://fal.run/${cleanModel}`;
+  const payload = {
+    prompt,
+    image_size: { width: aspect.falWidth, height: aspect.falHeight },
+    num_images: 1
+  };
+  if (refImageDataUrl) {
+    payload.image_url = refImageDataUrl;
+  }
+  const data = await safeFetchJson(endpoint, {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Key ' + apiKey,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(payload)
+  }, 'fal');
+
+  let imgSrc = null;
+  if (Array.isArray(data?.images) && data.images[0]) {
+    imgSrc = data.images[0].url || data.images[0].image_url || null;
+  } else if (data?.image?.url) {
+    imgSrc = data.image.url;
+  } else if (data?.output?.url) {
+    imgSrc = data.output.url;
+  }
+  if (!imgSrc) throw new Error('fal.ai APIから画像が返されませんでした。モデルIDやプロンプトを確認してください。');
+  if (/^https?:\/\//i.test(imgSrc)) {
+    if (onStatus) onStatus('生成画像を読み込み中…');
+    return await fetchImageUrlAsSafeDataUrl(imgSrc, 'fal');
+  }
+  return imgSrc.startsWith('data:') ? imgSrc : `data:image/png;base64,${imgSrc}`;
+}
+
+/* ==========================================================================
+   5. PROMPT BUILDER & GENERATION FLOW
+   ========================================================================== */
+function buildAssembledPrompt() {
+  const mode = REALISM_MODES.find(m => m.id === appState.realismMode) || REALISM_MODES[0];
+  const aspect = getActiveAspect();
+  const portraitChip = appState.selectedPortraitIdx !== null ? appState.portraitChips[appState.selectedPortraitIdx] : null;
+  const landscapeChip = appState.selectedLandscapeIdx !== null ? appState.landscapeChips[appState.selectedLandscapeIdx] : null;
+  const cameraChips = appState.selectedCameraIdxs.map(i => appState.cameraChips[i]).filter(Boolean);
+  const userText = (document.getElementById('scenePromptInput')?.value || '').trim();
+
+  if (!appState.autoEnhance) {
+    const rawParts = [];
+    if (portraitChip) rawParts.push(portraitChip.prompt);
+    if (landscapeChip) rawParts.push(landscapeChip.prompt);
+    if (cameraChips.length) rawParts.push(cameraChips.map(c => c.prompt).join(', '));
+    if (userText) rawParts.push(userText);
+    if (aspect.id === '9:16' && appState.safeMargin) {
+      rawParts.push('Compose with the main subject centered in the middle safe zone, leaving clean breathing space at the top and bottom edges for smartphone lockscreen clock and dock.');
+    }
+    return rawParts.join('. ');
+  }
+
+  const parts = [];
+  parts.push(mode.prompt);
+
+  if (appState.refImageDataUrl) {
+    parts.push('Use the attached reference image for visual consistency in subject likeness, lighting atmosphere, and color harmony while creating a refined high-resolution scene matching the prompt.');
+  }
+
+  const subjectParts = [];
+  if (portraitChip) subjectParts.push(portraitChip.prompt);
+  if (landscapeChip) subjectParts.push(landscapeChip.prompt);
+  if (userText) subjectParts.push(userText);
+  if (subjectParts.length) {
+    parts.push('Subject and scene: ' + subjectParts.join(', ') + '.');
+  }
+
+  if (cameraChips.length) {
+    parts.push('Camera and lighting: ' + cameraChips.map(c => c.prompt).join(', ') + '.');
+  }
+
+  parts.push(`Framing and aspect ratio: ${aspect.promptHint} (${aspect.ratio} aspect ratio), balanced full-bleed photograph with no borders, no frames, no text, and no watermarks.`);
+
+  if (aspect.id === '9:16' && appState.safeMargin) {
+    parts.push('Smartphone lockscreen safe-margin composition: keep the primary subject and focal point cleanly framed in the central vertical region, with calm unobstructed negative space near the top edge (for clock and notifications) and bottom edge (for dock and taller modern smartphone screen cropping).');
+  }
+
+  return parts.join(' ');
+}
+
+function updatePromptPreview() {
+  const el = document.getElementById('assembledPromptPreview');
+  if (!el) return;
+  const prompt = buildAssembledPrompt();
+  el.textContent = prompt || '（チップを選ぶかプロンプトを入力してください）';
+}
+
+function setBusyState(busy, activeBtnId = null, label = '生成中…') {
+  appState.isBusy = !!busy;
+  const genBtn = document.getElementById('generateBtn');
+  const regenBtn = document.getElementById('regenBtn');
+  [genBtn, regenBtn].forEach(btn => {
+    if (!btn) return;
+    if (busy) {
+      btn.disabled = true;
+      if (btn.id === activeBtnId) {
+        if (btn.dataset.origHtml === undefined) btn.dataset.origHtml = btn.innerHTML;
+        btn.classList.add('is-busy');
+        btn.innerHTML = `<span class="btn-mini-spinner"></span><span>${escapeHtml(label)}</span>`;
+      }
+    } else {
+      btn.classList.remove('is-busy');
+      if (btn.dataset.origHtml !== undefined) {
+        btn.innerHTML = btn.dataset.origHtml;
+        delete btn.dataset.origHtml;
+      }
+      btn.disabled = false;
+    }
+  });
+  if (!busy) {
+    updateStudioButtons();
+    updateProviderStudioUI();
+  }
+}
+
+async function generateScene(isRegen = false) {
+  if (appState.isBusy) return;
+  const pid = getActiveProviderId();
+  const apiKey = getActiveApiKey(pid);
+  if (!apiKey) {
+    updateProviderStudioUI();
+    showToast(`設定画面で ${getActiveProviderMeta(pid).fullName} のAPIキーを登録してください`);
+    return;
+  }
+
+  const userText = (document.getElementById('scenePromptInput').value || '').trim();
+  const hasChip = appState.selectedPortraitIdx !== null || appState.selectedLandscapeIdx !== null || appState.selectedCameraIdxs.length > 0;
+  if (!userText && !hasChip && !appState.refImageDataUrl) {
+    showToast('プロンプトを入力するか、チップ・参照画像を選択してください');
+    return;
+  }
+
+  const prompt = buildAssembledPrompt();
+  const aspect = getActiveAspect();
+  const modelObj = getActiveModelObj(pid);
+  const loading = document.getElementById('studioLoading');
+  const loadingText = document.getElementById('studioLoadingText');
+
+  setBusyState(true, isRegen ? 'regenBtn' : 'generateBtn', isRegen ? '再生成中…' : '生成中…');
+  loading.classList.add('active');
+  loadingText.textContent = `[${getActiveProviderMeta(pid).name}] ${modelObj.name} で生成中…`;
+
+  try {
+    let dataUrl;
+    const onStatus = (msg) => { loadingText.textContent = msg; };
+    if (pid === 'alibaba') {
+      dataUrl = await callAlibabaApi({ modelId: modelObj.id, apiKey, prompt, refImageDataUrl: appState.refImageDataUrl, aspect, onStatus });
+    } else if (pid === 'gemini') {
+      dataUrl = await callGeminiApi({ modelId: modelObj.id, apiKey, prompt, refImageDataUrl: appState.refImageDataUrl });
+    } else {
+      dataUrl = await callFalApi({ modelId: modelObj.id, apiKey, prompt, refImageDataUrl: appState.refImageDataUrl, aspect, onStatus });
+    }
+
+    const img = await loadImage(dataUrl);
+    appState.genCount += 1;
+    appState.estCost += (typeof modelObj.estCost === 'number' ? modelObj.estCost : 0.03);
+    saveMeta();
+    updateStatsUI();
+
+    appState.currentResult = {
+      dataUrl,
+      width: img.naturalWidth || img.width,
+      height: img.naturalHeight || img.height,
+      aspectId: aspect.id,
+      prompt,
+      userPrompt: userText,
+      provider: getActiveProviderMeta(pid).name,
+      model: modelObj.name,
+      createdAt: Date.now()
+    };
+
+    const previewImg = document.getElementById('studioPreviewImg');
+    previewImg.src = dataUrl;
+    previewImg.style.display = 'block';
+    document.getElementById('studioEmpty').style.display = 'none';
+    document.getElementById('studioImageMeta').textContent = `${appState.currentResult.width}×${appState.currentResult.height}px (${aspect.ratio})`;
+    document.getElementById('studioProviderMeta').textContent = `${appState.currentResult.provider} / ${appState.currentResult.model}`;
+
+    autoSuggestSaveCategory();
+    updateStudioButtons();
+    if (window.innerWidth < 820) {
+      setTimeout(() => document.getElementById('studioPreviewPanel')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+    }
+    showToast('画像を生成しました！');
+  } catch (err) {
+    console.error(err);
+    showToast('生成エラー: ' + (err.message || '通信に失敗しました'));
+    showAiErrorModal('画像生成エラー', err);
+  } finally {
+    loading.classList.remove('active');
+    setBusyState(false);
+  }
+}
+
+/* ==========================================================================
+   6. STUDIO UI: MODES, ASPECTS, CHIPS, REF IMAGE, EXPORT
+   ========================================================================== */
+function renderRealismModes() {
+  const el = document.getElementById('realismModeGrid');
+  el.innerHTML = REALISM_MODES.map(m => `
+    <button type="button" class="mode-card ${appState.realismMode === m.id ? 'active' : ''}" onclick="selectRealismMode('${m.id}')">
+      <span class="mode-card-title">${escapeHtml(m.label)}</span>
+      <span class="mode-card-desc">${escapeHtml(m.desc)}</span>
+    </button>
+  `).join('');
+}
+
+function selectRealismMode(id) {
+  if (!REALISM_MODES.some(m => m.id === id)) return;
+  appState.realismMode = id;
+  saveMeta();
+  renderRealismModes();
+  updatePromptPreview();
+}
+
+function getTargetResolutionText(aspect) {
+  const pid = getActiveProviderId();
+  if (pid === 'fal') return `${aspect.falWidth}×${aspect.falHeight}`;
+  if (pid === 'alibaba') return aspect.alibabaSize.replace('*', '×');
+  return `${aspect.ratio} 比率`;
+}
+
+function renderAspectPresets() {
+  const el = document.getElementById('aspectRatioGrid');
+  const pid = getActiveProviderId();
+  el.innerHTML = ASPECT_PRESETS.map(a => {
+    const dim = pid === 'fal' ? `${a.falWidth}×${a.falHeight}` : a.alibabaSize.replace('*', '×');
+    return `
+      <button type="button" class="ratio-btn ${appState.aspectId === a.id ? 'active' : ''}" onclick="selectAspectPreset('${a.id}')">
+        <span class="ratio-btn-name">${escapeHtml(a.label)}</span>
+        <span class="ratio-btn-dim">${escapeHtml(a.ratio)}</span>
+      </button>
+    `;
+  }).join('');
+  applyAspectToPreviewStage();
+}
+
+function selectAspectPreset(id) {
+  const asp = ASPECT_PRESETS.find(a => a.id === id);
+  if (!asp) return;
+  appState.aspectId = asp.id;
+  autoSuggestSaveCategory();
+  saveMeta();
+  renderAspectPresets();
+  updateSafeMarginUI();
+  updatePromptPreview();
+}
+
+function applyAspectToPreviewStage() {
+  const asp = getActiveAspect();
+  const stage = document.getElementById('studioPreviewStage');
+  if (stage) {
+    stage.style.aspectRatio = asp.cssRatio;
+    stage.classList.toggle('ratio-portrait', !!asp.isPortrait);
+  }
+  const badge = document.getElementById('activeResBadge');
+  if (badge) badge.textContent = getTargetResolutionText(asp);
+  const pLbl = document.getElementById('previewRatioLabel');
+  if (pLbl) pLbl.textContent = `${asp.label} (${asp.ratio})`;
+  updateSafeMarginUI();
+}
+
+function updateSafeMarginUI() {
+  const is916 = appState.aspectId === '9:16';
+  const row = document.getElementById('safeMarginRow');
+  const toggle = document.getElementById('safeMarginToggle');
+  const guide = document.getElementById('safeZoneGuide');
+  if (row) row.classList.toggle('is-disabled', !is916);
+  if (toggle) {
+    toggle.checked = !!appState.safeMargin;
+    toggle.disabled = !is916;
+  }
+  if (guide) {
+    guide.classList.toggle('visible', is916 && !!appState.safeMargin);
+  }
+}
+
+function onSafeMarginToggle(val) {
+  appState.safeMargin = !!val;
+  saveMeta();
+  updateSafeMarginUI();
+  updatePromptPreview();
+}
+
+function onAutoEnhanceToggle(val) {
+  appState.autoEnhance = !!val;
+  saveMeta();
+  updatePromptPreview();
+}
+
+function autoSuggestSaveCategory() {
+  const asp = getActiveAspect();
+  if (asp.id === '16:9') appState.saveCategory = 'pc_wall';
+  else if (asp.id === '9:16') appState.saveCategory = 'mobile_wall';
+  else if (appState.selectedPortraitIdx !== null) appState.saveCategory = 'portrait';
+  else if (appState.selectedLandscapeIdx !== null) appState.saveCategory = 'landscape';
+  else appState.saveCategory = asp.defaultCat;
+  updateSaveCategoryLabel();
+}
+
+function updateSaveCategoryLabel() {
+  const cat = GALLERY_CATEGORIES.find(c => c.id === appState.saveCategory) || GALLERY_CATEGORIES[1];
+  const el = document.getElementById('studioSaveCatLabel');
+  if (el) el.textContent = cat.label;
+}
+
+function renderAllChips() {
+  renderSingleChipGroup('portraitChips', appState.portraitChips, 'portraits', appState.selectedPortraitIdx);
+  renderSingleChipGroup('landscapeChips', appState.landscapeChips, 'landscapes', appState.selectedLandscapeIdx);
+  renderMultiChipGroup('cameraChips', appState.cameraChips, 'cameras', appState.selectedCameraIdxs);
+
+  document.getElementById('chipsContainer').classList.toggle('edit-chips-mode', appState.chipEditMode);
+  const editBtn = document.getElementById('toggleChipEditBtn');
+  editBtn.textContent = appState.chipEditMode ? '削除完了' : '削除モード';
+  editBtn.classList.toggle('btn-danger', appState.chipEditMode);
+  updatePromptPreview();
+}
+
+function renderSingleChipGroup(elId, list, catKey, selectedIdx) {
+  document.getElementById(elId).innerHTML = list.map((item, idx) => `
+    <button type="button" class="chip ${selectedIdx === idx ? 'active' : ''}" onclick="handleChipClick('${catKey}', ${idx})">
+      <span>${escapeHtml(item.label)}</span><span class="chip-del-x">×</span>
+    </button>
+  `).join('');
+}
+
+function renderMultiChipGroup(elId, list, catKey, selectedIdxs) {
+  document.getElementById(elId).innerHTML = list.map((item, idx) => `
+    <button type="button" class="chip ${selectedIdxs.includes(idx) ? 'active' : ''}" onclick="handleChipClick('${catKey}', ${idx})">
+      <span>${escapeHtml(item.label)}</span><span class="chip-del-x">×</span>
+    </button>
+  `).join('');
+}
+
+function handleChipClick(catKey, idx) {
+  if (appState.chipEditMode) {
+    if (catKey === 'portraits') {
+      appState.portraitChips.splice(idx, 1);
+      if (appState.selectedPortraitIdx === idx) appState.selectedPortraitIdx = null;
+      else if (appState.selectedPortraitIdx > idx) appState.selectedPortraitIdx--;
+    } else if (catKey === 'landscapes') {
+      appState.landscapeChips.splice(idx, 1);
+      if (appState.selectedLandscapeIdx === idx) appState.selectedLandscapeIdx = null;
+      else if (appState.selectedLandscapeIdx > idx) appState.selectedLandscapeIdx--;
+    } else if (catKey === 'cameras') {
+      appState.cameraChips.splice(idx, 1);
+      appState.selectedCameraIdxs = appState.selectedCameraIdxs
+        .filter(i => i !== idx)
+        .map(i => (i > idx ? i - 1 : i));
+    }
+    saveMeta();
+    renderAllChips();
+    return;
+  }
+
+  if (catKey === 'portraits') {
+    appState.selectedPortraitIdx = appState.selectedPortraitIdx === idx ? null : idx;
+    if (appState.selectedPortraitIdx !== null && appState.aspectId !== '16:9' && appState.aspectId !== '9:16') {
+      appState.saveCategory = 'portrait';
+      updateSaveCategoryLabel();
+    }
+  } else if (catKey === 'landscapes') {
+    appState.selectedLandscapeIdx = appState.selectedLandscapeIdx === idx ? null : idx;
+    if (appState.selectedLandscapeIdx !== null && appState.aspectId !== '16:9' && appState.aspectId !== '9:16') {
+      appState.saveCategory = 'landscape';
+      updateSaveCategoryLabel();
+    }
+  } else if (catKey === 'cameras') {
+    const pos = appState.selectedCameraIdxs.indexOf(idx);
+    if (pos >= 0) appState.selectedCameraIdxs.splice(pos, 1);
+    else appState.selectedCameraIdxs.push(idx);
+  }
+  renderAllChips();
+}
+
+function toggleChipEditMode() {
+  appState.chipEditMode = !appState.chipEditMode;
+  renderAllChips();
+}
+
+function clearAllStudioChips() {
+  appState.selectedPortraitIdx = null;
+  appState.selectedLandscapeIdx = null;
+  appState.selectedCameraIdxs = [];
+  renderAllChips();
+  showToast('チップの選択をすべて解除しました');
+}
+
+function openAddChipModal(catKey) {
+  appState.addingChipCategory = catKey;
+  const titles = {
+    portraits: '人物シチュエーションを追加',
+    landscapes: '風景シチュエーションを追加',
+    cameras: 'カメラ・光ディテールを追加'
+  };
+  document.getElementById('addChipTitle').textContent = titles[catKey] || 'チップを追加';
+  document.getElementById('newChipLabel').value = '';
+  document.getElementById('newChipPrompt').value = '';
+  document.getElementById('addChipModal').classList.add('open');
+}
+
+function closeAddChipModal() {
+  document.getElementById('addChipModal').classList.remove('open');
+}
+
+function saveNewChip() {
+  const label = document.getElementById('newChipLabel').value.trim();
+  const promptTxt = document.getElementById('newChipPrompt').value.trim() || label;
+  if (!label) { showToast('表示名を入力してください'); return; }
+  if (appState.addingChipCategory === 'portraits') appState.portraitChips.push({ label, prompt: promptTxt });
+  else if (appState.addingChipCategory === 'landscapes') appState.landscapeChips.push({ label, prompt: promptTxt });
+  else if (appState.addingChipCategory === 'cameras') appState.cameraChips.push({ label, prompt: promptTxt });
+  saveMeta();
+  renderAllChips();
+  closeAddChipModal();
+  showToast(`「${label}」を追加しました`);
+}
+
+function resetAllChipsToDefault() {
+  appState.portraitChips = JSON.parse(JSON.stringify(DEFAULT_PORTRAIT_CHIPS));
+  appState.landscapeChips = JSON.parse(JSON.stringify(DEFAULT_LANDSCAPE_CHIPS));
+  appState.cameraChips = JSON.parse(JSON.stringify(DEFAULT_CAMERA_CHIPS));
+  appState.selectedPortraitIdx = null;
+  appState.selectedLandscapeIdx = null;
+  appState.selectedCameraIdxs = [];
+  appState.chipEditMode = false;
+  saveMeta();
+  renderAllChips();
+  showToast('プリセットチップを初期状態に戻しました');
+}
+
+/* --- Reference Image --- */
+function setRefImage(dataUrl, label = '参照画像セット済み') {
+  appState.refImageDataUrl = dataUrl;
+  appState.refImageLabel = label;
+  const thumb = document.getElementById('refImgThumb');
+  thumb.src = dataUrl;
+  thumb.style.display = 'block';
+  document.getElementById('refImgStatus').textContent = label;
+  document.getElementById('clearRefBtn').style.display = 'inline-flex';
+  updatePromptPreview();
+}
+
+function clearRefImage() {
+  appState.refImageDataUrl = null;
+  appState.refImageLabel = '';
+  const thumb = document.getElementById('refImgThumb');
+  thumb.src = '';
+  thumb.style.display = 'none';
+  document.getElementById('refImgStatus').textContent = '参照画像なし（テキストのみで生成）';
+  document.getElementById('clearRefBtn').style.display = 'none';
+  updatePromptPreview();
+}
+
+async function handleRefImageUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const dataUrl = await resizeFileToDataUrl(file, 1024);
+    setRefImage(dataUrl, `参照: ${file.name}`);
+    showToast('参照画像をセットしました');
+  } catch (err) {
+    showToast('参照画像の読み込みに失敗しました');
+  }
+  e.target.value = '';
+}
+
+function useCurrentStudioAsRef() {
+  if (!appState.currentResult || !appState.currentResult.dataUrl) {
+    showToast('先に画像を生成してください');
+    return;
+  }
+  setRefImage(appState.currentResult.dataUrl, `参照: 直前生成 (${appState.currentResult.aspectId})`);
+  showToast('直前生成画像を参照画像にセットしました');
+}
+
+function updateStudioButtons() {
+  const has = !!(appState.currentResult && appState.currentResult.dataUrl);
+  const busy = appState.isBusy;
+  const ids = ['saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'useCurrentAsRefBtn'];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = !has;
+  });
+  const regen = document.getElementById('regenBtn');
+  if (regen) regen.disabled = busy || !has;
+}
+
+/* ==========================================================================
+   7. IMAGE CONVERSION (PNG / JPG / CLIPBOARD / SHARE)
+   ========================================================================== */
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    if (!src.startsWith('data:') && !src.startsWith('blob:')) img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('画像の読み込みに失敗しました'));
+    img.src = src;
+  });
+}
+
+async function resizeFileToDataUrl(file, maxDim = 1024) {
+  const rawUrl = await readBlobAsDataUrl(file);
+  const img = await loadImage(rawUrl);
+  const w = img.naturalWidth || img.width;
+  const h = img.naturalHeight || img.height;
+  const sc = (w > maxDim || h > maxDim) ? Math.min(maxDim / w, maxDim / h) : 1;
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w * sc));
+  c.height = Math.max(1, Math.round(h * sc));
+  const ctx = c.getContext('2d');
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.92);
+}
+
+async function dataUrlToFormatBlob(dataUrl, format = 'png') {
+  const img = await loadImage(dataUrl);
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth || img.width;
+  c.height = img.naturalHeight || img.height;
+  const ctx = c.getContext('2d');
+  if (format === 'jpg') {
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0);
+    return await new Promise(res => c.toBlob(res, 'image/jpeg', 0.94));
+  }
+  ctx.drawImage(img, 0, 0);
+  return await new Promise(res => c.toBlob(res, 'image/png'));
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2500);
+  showToast(`${filename} を保存しました`);
+}
+
+async function copyImageDataUrl(dataUrl) {
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      const pngBlob = await dataUrlToFormatBlob(dataUrl, 'png');
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
+      showToast(`クリップボードにコピーしました (${Math.round(pngBlob.size / 1024)}KB)`);
+      return true;
+    }
+    throw new Error('unsupported');
+  } catch (e) {
+    showToast('直接コピー非対応の環境です。詳細画面から保存・共有してください');
+    return false;
+  }
+}
+
+async function shareImageDataUrl(dataUrl, baseName = 'sceneflow_image') {
+  const blob = await dataUrlToFormatBlob(dataUrl, 'png');
+  const filename = `${baseName}.png`;
+  const file = new File([blob], filename, { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: 'SceneFlow Image' });
+      return true;
+    } catch (e) {
+      if (e.name !== 'AbortError') showToast('共有をキャンセルしました');
+      return false;
+    }
+  } else {
+    showToast('OS共有非対応のためPNG保存を実行します');
+    downloadBlob(blob, filename);
+    return false;
+  }
+}
+
+async function saveCurrentToGallery() {
+  if (!appState.currentResult) return;
+  const r = appState.currentResult;
+  const pChip = appState.selectedPortraitIdx !== null ? appState.portraitChips[appState.selectedPortraitIdx]?.label : '';
+  const lChip = appState.selectedLandscapeIdx !== null ? appState.landscapeChips[appState.selectedLandscapeIdx]?.label : '';
+  const defaultTitle = (r.userPrompt ? r.userPrompt.slice(0, 18) : '') || pChip || lChip || `${r.aspectId} シーン`;
+  const item = {
+    id: 'sc_' + Date.now(),
+    title: defaultTitle,
+    category: appState.saveCategory || 'landscape',
+    aspectId: r.aspectId,
+    width: r.width,
+    height: r.height,
+    prompt: r.prompt,
+    provider: r.provider,
+    model: r.model,
+    dataUrl: r.dataUrl,
+    createdAt: Date.now()
+  };
+  await dbPut(item);
+  appState.scenes.unshift(item);
+  updateStatsUI();
+  renderGallery();
+  const catLabel = GALLERY_CATEGORIES.find(c => c.id === item.category)?.label || item.category;
+  showToast(`ギャラリー（${catLabel}）に保存しました`);
+}
+
+async function copyCurrentImage() {
+  if (!appState.currentResult) return;
+  await copyImageDataUrl(appState.currentResult.dataUrl);
+}
+
+async function downloadCurrentImage(format) {
+  if (!appState.currentResult) return;
+  const ext = format === 'jpg' ? 'jpg' : 'png';
+  const blob = await dataUrlToFormatBlob(appState.currentResult.dataUrl, ext);
+  const stamp = new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '');
+  downloadBlob(blob, `SceneFlow_${appState.currentResult.aspectId.replace(':', 'x')}_${stamp}.${ext}`);
+}
+
+async function shareCurrentImage() {
+  if (!appState.currentResult) return;
+  await shareImageDataUrl(appState.currentResult.dataUrl, `SceneFlow_${appState.currentResult.aspectId.replace(':', 'x')}`);
+}
+
+/* ==========================================================================
+   8. GALLERY VIEW & DETAIL MODAL
+   ========================================================================== */
+function setGalleryCategory(cat) {
+  appState.galleryCategory = cat;
+  document.querySelectorAll('#galleryCatTabs .tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.cat === cat);
+  });
+  renderGallery();
+}
+
+function getCategoryLabel(catId) {
+  return GALLERY_CATEGORIES.find(c => c.id === catId)?.label || '風景';
+}
+
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  const countBadge = document.getElementById('galleryCountAll');
+  if (countBadge) countBadge.textContent = appState.scenes.length ? `(${appState.scenes.length})` : '';
+
+  const q = (document.getElementById('gallerySearchInput')?.value || '').trim().toLowerCase();
+  const cat = appState.galleryCategory;
+
+  let list = appState.scenes.filter(s => {
+    if (cat === 'fav' && !appState.favorites[s.id]) return false;
+    if (cat !== 'all' && cat !== 'fav' && s.category !== cat) return false;
+    if (q) {
+      const hay = `${s.title || ''} ${s.prompt || ''} ${getCategoryLabel(s.category)} ${s.aspectId || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (appState.gallerySort === 'oldest') {
+    list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  } else if (appState.gallerySort === 'fav') {
+    list.sort((a, b) => {
+      const fa = appState.favorites[a.id] ? 1 : 0;
+      const fb = appState.favorites[b.id] ? 1 : 0;
+      if (fb !== fa) return fb - fa;
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+  } else {
+    list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  }
+
+  if (!list.length) {
+    grid.innerHTML = `
+      <div style="grid-column:1/-1; text-align:center; padding:52px 16px; color:var(--text-muted); font-size:0.84rem; line-height:1.7;">
+        保存された画像がありません。<br>
+        <button type="button" class="btn btn-primary btn-sm" style="margin-top:14px;" onclick="switchView('studio')">生成スタジオで作成する</button>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(s => {
+    const isFav = !!appState.favorites[s.id];
+    const dims = (s.width && s.height) ? `${s.width}×${s.height}` : (s.aspectId || '');
+    return `
+      <div class="scene-card" onclick="handleGalleryCardTap(event, '${escapeAttr(s.id)}')">
+        <span class="ratio-badge">${escapeHtml(s.aspectId || 'IMG')}</span>
+        <button type="button" class="fav-badge ${isFav ? 'is-fav' : ''}" onclick="toggleFavorite(event, '${escapeAttr(s.id)}')" title="お気に入り">${isFav ? '★' : '☆'}</button>
+        <div class="scene-thumb-wrap">
+          <img src="${s.dataUrl}" alt="${escapeHtml(s.title || 'scene')}" loading="lazy">
+          <span class="cat-tag">${escapeHtml(getCategoryLabel(s.category))}</span>
+        </div>
+        <div class="scene-label">${escapeHtml(s.title || '無題のシーン')}</div>
+        <div class="scene-sub">${escapeHtml(dims)}${s.provider ? ' / ' + escapeHtml(s.provider) : ''}</div>
+        <div class="card-actions">
+          <button type="button" class="mini-btn" onclick="openDetailModal(event, '${escapeAttr(s.id)}')">詳細・保存</button>
+          <button type="button" class="mini-btn" onclick="setSceneAsRefFromCard(event, '${escapeAttr(s.id)}')">参照セット</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function handleGalleryCardTap(e, id) {
+  if (e.target.closest('button')) return;
+  const scene = appState.scenes.find(x => x.id === id);
+  if (!scene) return;
+  const flash = document.createElement('div');
+  flash.className = 'copy-flash';
+  e.currentTarget.appendChild(flash);
+  setTimeout(() => flash.remove(), 480);
+  const ok = await copyImageDataUrl(scene.dataUrl);
+  if (!ok) openDetailModal(null, id);
+}
+
+function toggleFavorite(e, id) {
+  if (e) e.stopPropagation();
+  if (appState.favorites[id]) delete appState.favorites[id];
+  else appState.favorites[id] = true;
+  saveMeta();
+  renderGallery();
+}
+
+function setSceneAsRefFromCard(e, id) {
+  if (e) e.stopPropagation();
+  const scene = appState.scenes.find(x => x.id === id);
+  if (!scene) return;
+  setRefImage(scene.dataUrl, `参照: ${scene.title || 'ギャラリー画像'}`);
+  switchView('studio');
+  showToast('参照画像にセットしました');
+}
+
+function openDetailModal(e, id) {
+  if (e) e.stopPropagation();
+  const scene = appState.scenes.find(x => x.id === id);
+  if (!scene) return;
+  appState.detailSceneId = scene.id;
+  document.getElementById('detailTitle').textContent = scene.title || '画像詳細';
+  document.getElementById('detailImg').src = scene.dataUrl;
+  document.getElementById('detailNameInput').value = scene.title || '';
+  document.getElementById('detailCatLabel').textContent = getCategoryLabel(scene.category);
+  const dims = (scene.width && scene.height) ? `${scene.width}×${scene.height}px` : '';
+  const metaParts = [dims, scene.aspectId, scene.provider, scene.model].filter(Boolean);
+  document.getElementById('detailMetaLine').textContent = metaParts.join(' / ');
+  document.getElementById('detailPromptText').textContent = scene.prompt || '（プロンプト情報なし）';
+  document.getElementById('detailModal').classList.add('open');
+}
+
+function closeDetailModal() {
+  document.getElementById('detailModal').classList.remove('open');
+  appState.detailSceneId = null;
+}
+
+async function renameDetailScene() {
+  const scene = appState.scenes.find(x => x.id === appState.detailSceneId);
+  if (!scene) return;
+  const val = document.getElementById('detailNameInput').value.trim();
+  if (!val) { showToast('タイトルを入力してください'); return; }
+  scene.title = val;
+  await dbPut(scene);
+  document.getElementById('detailTitle').textContent = val;
+  renderGallery();
+  showToast('タイトルを更新しました');
+}
+
+async function detailAction(act) {
+  const scene = appState.scenes.find(x => x.id === appState.detailSceneId);
+  if (!scene) return;
+  if (act === 'copy') {
+    await copyImageDataUrl(scene.dataUrl);
+  } else if (act === 'png' || act === 'jpg') {
+    const blob = await dataUrlToFormatBlob(scene.dataUrl, act);
+    downloadBlob(blob, `${scene.id}.${act}`);
+  } else if (act === 'share') {
+    await shareImageDataUrl(scene.dataUrl, scene.id);
+  } else if (act === 'use_ref') {
+    setRefImage(scene.dataUrl, `参照: ${scene.title || 'ギャラリー画像'}`);
+    closeDetailModal();
+    switchView('studio');
+    showToast('参照画像にセットしました');
+  } else if (act === 'delete') {
+    const targetId = scene.id;
+    const targetTitle = scene.title || 'この画像';
+    confirmAction(`「${targetTitle}」をギャラリーから削除しますか？`, async () => {
+      await dbDelete(targetId);
+      appState.scenes = appState.scenes.filter(x => x.id !== targetId);
+      delete appState.favorites[targetId];
+      saveMeta();
+      updateStatsUI();
+      renderGallery();
+      closeDetailModal();
+      showToast('画像を削除しました');
+    });
+  }
+}
+
+/* ==========================================================================
+   9. MODALS (CATEGORY, SORT, CONFIRM, LIGHTBOX, ERROR)
+   ========================================================================== */
+function openCategoryModal(target) {
+  appState.categoryModalTarget = target === 'detail' ? 'detail' : 'studio';
+  const cur = appState.categoryModalTarget === 'detail'
+    ? (appState.scenes.find(x => x.id === appState.detailSceneId)?.category || 'landscape')
+    : appState.saveCategory;
+  const grid = document.getElementById('categoryCardGrid');
+  grid.innerHTML = GALLERY_CATEGORIES.map(c => `
+    <div class="choice-card ${c.id === cur ? 'active' : ''}" onclick="selectCategoryFromModal('${c.id}')">
+      <div class="choice-card-title">${escapeHtml(c.label)}</div>
+      <div class="choice-card-desc">${escapeHtml(c.desc)}</div>
+    </div>
+  `).join('');
+  document.getElementById('categoryModal').classList.add('open');
+}
+
+function closeCategoryModal() {
+  document.getElementById('categoryModal').classList.remove('open');
+}
+
+async function selectCategoryFromModal(catId) {
+  if (appState.categoryModalTarget === 'detail') {
+    const scene = appState.scenes.find(x => x.id === appState.detailSceneId);
+    if (scene) {
+      scene.category = catId;
+      await dbPut(scene);
+      document.getElementById('detailCatLabel').textContent = getCategoryLabel(catId);
+      renderGallery();
+      showToast(`カテゴリを「${getCategoryLabel(catId)}」に変更しました`);
+    }
+  } else {
+    appState.saveCategory = catId;
+    updateSaveCategoryLabel();
+  }
+  closeCategoryModal();
+}
+
+function openSortModal() {
+  const grid = document.getElementById('sortCardGrid');
+  grid.innerHTML = SORT_OPTIONS.map(o => `
+    <div class="choice-card ${o.value === appState.gallerySort ? 'active' : ''}" onclick="selectGallerySort('${o.value}')">
+      <div class="choice-card-title">${escapeHtml(o.label)}</div>
+      <div class="choice-card-desc">${escapeHtml(o.desc)}</div>
+    </div>
+  `).join('');
+  document.getElementById('sortModal').classList.add('open');
+}
+
+function closeSortModal() {
+  document.getElementById('sortModal').classList.remove('open');
+}
+
+function selectGallerySort(val) {
+  appState.gallerySort = SORT_OPTIONS.some(o => o.value === val) ? val : 'newest';
+  const opt = SORT_OPTIONS.find(o => o.value === appState.gallerySort) || SORT_OPTIONS[0];
+  document.getElementById('sortTriggerLabel').textContent = opt.label;
+  closeSortModal();
+  renderGallery();
+}
+
+function confirmAction(message, onConfirm) {
+  appState.pendingConfirmFn = onConfirm;
+  document.getElementById('confirmModalMessage').textContent = message;
+  document.getElementById('confirmModal').classList.add('open');
+}
+
+function closeConfirmModal() {
+  document.getElementById('confirmModal').classList.remove('open');
+  appState.pendingConfirmFn = null;
+}
+
+async function executeConfirmAction() {
+  const fn = appState.pendingConfirmFn;
+  closeConfirmModal();
+  if (typeof fn === 'function') await fn();
+}
+
+function openLightbox(src) {
+  if (!src) return;
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightboxModal').classList.add('open');
+}
+
+function closeLightbox() {
+  document.getElementById('lightboxModal').classList.remove('open');
+}
+
+function formatAiErrorDetail(title, err) {
+  const pid = err?.providerId || getActiveProviderId();
+  const provName = getActiveProviderMeta(pid).fullName;
+  const modelObj = getActiveModelObj(pid);
+  const modelLbl = modelObj ? `${modelObj.name} (${modelObj.id})` : getActiveModelId(pid);
+  const lines = [
+    `【エラー種別】${title || 'AIエラー'}`,
+    `【プロバイダ / モデル】${provName} / ${modelLbl}`
+  ];
+  if (err?.httpStatus) lines.push(`【HTTPステータス】${err.httpStatus}`);
+  if (err?.requestUrl) lines.push(`【接続先URL】${err.requestUrl}`);
+  if (err?.apiCode) lines.push(`【エラーコード】${err.apiCode}`);
+  lines.push(`【エラーメッセージ】${err?.apiMessage || err?.message || String(err || '不明なエラー')}`);
+  if (err?.rawResponse) {
+    lines.push('【APIレスポンス全文】');
+    lines.push(err.rawResponse);
+  }
+  return lines.join('\n');
+}
+
+function showAiErrorModal(title, err) {
+  document.getElementById('aiErrorModalTitle').textContent = title || 'AIエラー詳細';
+  document.getElementById('aiErrorDetailPre').textContent = formatAiErrorDetail(title, err);
+  document.getElementById('aiErrorModal').classList.add('open');
+}
+
+function closeAiErrorModal() {
+  document.getElementById('aiErrorModal').classList.remove('open');
+}
+
+async function copyAiErrorDetail() {
+  const text = document.getElementById('aiErrorDetailPre').textContent || '';
+  if (!text) return;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      showToast('エラー全文をコピーしました');
+      return;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast('エラー全文をコピーしました');
+  } catch (e) {
+    showToast('コピーに失敗しました。手動で選択してコピーしてください');
+  }
+}
+
+/* ==========================================================================
+   10. SETTINGS, MODELS, BACKUP & NAVIGATION
+   ========================================================================== */
+function updateProviderSettingsUI() {
+  const pid = getActiveProviderId();
+  document.querySelectorAll('#aiProviderSegment button').forEach(b => {
+    b.classList.toggle('active', b.dataset.provider === pid);
+  });
+  document.getElementById('providerSettingsAlibaba').style.display = pid === 'alibaba' ? 'block' : 'none';
+  document.getElementById('providerSettingsGemini').style.display = pid === 'gemini' ? 'block' : 'none';
+  document.getElementById('providerSettingsFal').style.display = pid === 'fal' ? 'block' : 'none';
+
+  document.querySelectorAll('#alibabaRegionSegment button').forEach(b => {
+    b.classList.toggle('active', b.dataset.region === appState.alibabaRegion);
+  });
+  document.getElementById('alibabaEndpointPill').textContent = getAlibabaBaseUrl();
+  document.getElementById('alibabaPromptExtendToggle').checked = !!appState.alibabaPromptExtend;
+
+  updateProviderStudioUI();
+  renderAspectPresets();
+}
+
+function updateProviderStudioUI() {
+  const pid = getActiveProviderId();
+  const meta = getActiveProviderMeta(pid);
+  const m = getActiveModelObj(pid);
+  const pillText = `[${meta.name}] ${m.name}`;
+  document.getElementById('activeModelPill').textContent = pillText;
+  document.getElementById('headerModelPill').textContent = pillText;
+
+  const genBtn = document.getElementById('generateBtn');
+  if (genBtn && !appState.isBusy) genBtn.textContent = meta.btnLabel;
+
+  const hasKey = !!getActiveApiKey(pid);
+  const warn = document.getElementById('apiKeyWarn');
+  document.getElementById('apiKeyWarnText').textContent = `${meta.fullName} のAPIキーが未設定です。`;
+  warn.style.display = hasKey ? 'none' : 'block';
+}
+
+function selectAiProvider(pid) {
+  if (!AI_PROVIDERS[pid]) return;
+  appState.aiProvider = pid;
+  saveMeta();
+  updateProviderSettingsUI();
+  renderAllModelLists();
+  showToast(`プロバイダを ${AI_PROVIDERS[pid].fullName} に切り替えました`);
+}
+
+function selectAlibabaRegion(reg) {
+  if (!ALIBABA_REGIONS[reg]) return;
+  appState.alibabaRegion = reg;
+  saveMeta();
+  updateProviderSettingsUI();
+  showToast(`Alibaba リージョンを ${ALIBABA_REGIONS[reg].label} に変更しました`);
+}
+
+function saveAlibabaBaseUrl() {
+  const el = document.getElementById('alibabaBaseUrlInput');
+  const norm = normalizeAlibabaBaseUrl(el.value);
+  appState.alibabaBaseUrl = norm;
+  el.value = norm;
+  saveMeta();
+  updateProviderSettingsUI();
+  showToast(norm ? `専用ベースURLを保存しました` : '標準リージョンURLを使用します');
+}
+
+function clearAlibabaBaseUrl() {
+  document.getElementById('alibabaBaseUrlInput').value = '';
+  appState.alibabaBaseUrl = '';
+  saveMeta();
+  updateProviderSettingsUI();
+  showToast('専用ベースURLを消去しました');
+}
+
+function toggleAlibabaPromptExtend(val) {
+  appState.alibabaPromptExtend = !!val;
+  saveMeta();
+  showToast(appState.alibabaPromptExtend ? 'prompt_extend をONにしました' : 'prompt_extend をOFFにしました');
+}
+
+function toggleKeyVis(inputId) {
+  const el = document.getElementById(inputId);
+  if (el) el.type = el.type === 'password' ? 'text' : 'password';
+}
+
+function saveProviderApiKey(pid) {
+  const map = {
+    alibaba: { input: 'alibabaApiKeyInput', key: 'sc_alibabaApiKey', prop: 'alibabaApiKey' },
+    gemini:  { input: 'geminiApiKeyInput',  key: 'sc_geminiApiKey',  prop: 'geminiApiKey' },
+    fal:     { input: 'falApiKeyInput',     key: 'sc_falApiKey',     prop: 'falApiKey' }
+  };
+  const cfg = map[pid];
+  if (!cfg) return;
+  const val = (document.getElementById(cfg.input).value || '').trim();
+  appState[cfg.prop] = val;
+  safeSetLS(cfg.key, val);
+  updateProviderStudioUI();
+  showToast(val ? `${AI_PROVIDERS[pid].fullName} のAPIキーを保存しました` : `${AI_PROVIDERS[pid].fullName} のAPIキーをクリアしました`);
+}
+
+function renderModelListFor(pid) {
+  const cfg = {
+    alibaba: { el: 'alibabaModelList', list: appState.alibabaModels, defs: DEFAULT_ALIBABA_MODELS, cur: appState.alibabaModelId },
+    gemini:  { el: 'geminiModelList',  list: appState.geminiModels,  defs: DEFAULT_GEMINI_MODELS,  cur: appState.geminiModelId },
+    fal:     { el: 'falModelList',     list: appState.falModels,     defs: DEFAULT_FAL_MODELS,     cur: appState.falModelId }
+  }[pid];
+  const container = document.getElementById(cfg.el);
+  if (!container) return;
+  container.innerHTML = cfg.list.map(m => {
+    const isSel = m.id === cfg.cur;
+    const isDef = cfg.defs.some(d => d.id === m.id);
+    return `
+      <div class="model-item ${isSel ? 'selected' : ''}" onclick="selectProviderModel('${pid}', '${escapeAttr(m.id)}')">
+        <div class="model-info">
+          <div class="model-name">
+            <span>${isSel ? '●' : '○'} ${escapeHtml(m.name)}</span>
+            ${m.recommended ? '<span class="rec-badge">推奨</span>' : ''}
+          </div>
+          <div class="model-id">${escapeHtml(m.id)}</div>
+          <div class="model-desc">${escapeHtml(m.desc || 'カスタム登録モデル')}</div>
+        </div>
+        ${!isDef ? `<button type="button" class="btn btn-danger btn-xs" onclick="deleteCustomModel(event, '${pid}', '${escapeAttr(m.id)}')">削除</button>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function renderAllModelLists() {
+  renderModelListFor('alibaba');
+  renderModelListFor('gemini');
+  renderModelListFor('fal');
+  updateProviderStudioUI();
+}
+
+function selectProviderModel(pid, modelId) {
+  if (pid === 'alibaba') appState.alibabaModelId = modelId;
+  else if (pid === 'gemini') appState.geminiModelId = modelId;
+  else if (pid === 'fal') appState.falModelId = modelId;
+  saveMeta();
+  renderAllModelLists();
+  showToast('モデルを切り替えました');
+}
+
+function addCustomModel(pid) {
+  const cfg = {
+    alibaba: { idIn: 'alibabaCustomModelId', lblIn: 'alibabaCustomModelLabel', ls: 'sc_alibabaCustomModels', defs: DEFAULT_ALIBABA_MODELS, prop: 'alibabaModels', sel: 'alibabaModelId' },
+    gemini:  { idIn: 'geminiCustomModelId',  lblIn: 'geminiCustomModelLabel',  ls: 'sc_geminiCustomModels',  defs: DEFAULT_GEMINI_MODELS,  prop: 'geminiModels',  sel: 'geminiModelId' },
+    fal:     { idIn: 'falCustomModelId',     lblIn: 'falCustomModelLabel',     ls: 'sc_falCustomModels',     defs: DEFAULT_FAL_MODELS,     prop: 'falModels',     sel: 'falModelId' }
+  }[pid];
+  const idEl = document.getElementById(cfg.idIn);
+  const lblEl = document.getElementById(cfg.lblIn);
+  const id = (idEl.value || '').trim();
+  const name = (lblEl.value || '').trim() || id;
+  if (!id || appState[cfg.prop].some(m => m.id === id)) {
+    showToast('有効な新しいモデルIDを入力してください');
+    return;
+  }
+  const cm = sanitizeCustomModels(cfg.ls, cfg.defs);
+  cm.push({ id, name, desc: 'ユーザー追加モデル', estCost: 0.035, recommended: false });
+  safeSetLS(cfg.ls, JSON.stringify(cm));
+  appState[cfg.prop] = [...cfg.defs, ...cm];
+  appState[cfg.sel] = id;
+  saveMeta();
+  idEl.value = '';
+  lblEl.value = '';
+  renderAllModelLists();
+  showToast(`モデル「${name}」を追加しました`);
+}
+
+function deleteCustomModel(e, pid, id) {
+  if (e) e.stopPropagation();
+  const cfg = {
+    alibaba: { ls: 'sc_alibabaCustomModels', defs: DEFAULT_ALIBABA_MODELS, prop: 'alibabaModels', sel: 'alibabaModelId' },
+    gemini:  { ls: 'sc_geminiCustomModels',  defs: DEFAULT_GEMINI_MODELS,  prop: 'geminiModels',  sel: 'geminiModelId' },
+    fal:     { ls: 'sc_falCustomModels',     defs: DEFAULT_FAL_MODELS,     prop: 'falModels',     sel: 'falModelId' }
+  }[pid];
+  const cm = sanitizeCustomModels(cfg.ls, cfg.defs).filter(m => m.id !== id);
+  safeSetLS(cfg.ls, JSON.stringify(cm));
+  appState[cfg.prop] = [...cfg.defs, ...cm];
+  if (appState[cfg.sel] === id) appState[cfg.sel] = cfg.defs[0].id;
+  saveMeta();
+  renderAllModelLists();
+  showToast('カスタムモデルを削除しました');
+}
+
+function saveCorsProxyUrl() {
+  const val = (document.getElementById('corsProxyUrlInput').value || '').trim();
+  appState.corsProxyUrl = val;
+  saveMeta();
+  showToast(val ? 'CORSプロキシURLを保存しました' : 'CORSプロキシURLをクリアしました');
+}
+
+function clearCorsProxyUrl() {
+  document.getElementById('corsProxyUrlInput').value = '';
+  appState.corsProxyUrl = '';
+  saveMeta();
+  showToast('CORSプロキシURLを消去しました');
+}
+
+function updateStatsUI() {
+  document.getElementById('statGalleryCount').textContent = appState.scenes.length;
+  document.getElementById('statGenCount').textContent = appState.genCount;
+  document.getElementById('statEstCost').textContent = '$' + appState.estCost.toFixed(2);
+}
+
+function resetGenStats() {
+  appState.genCount = 0;
+  appState.estCost = 0;
+  saveMeta();
+  updateStatsUI();
+  showToast('利用状況をリセットしました');
+}
+
+function exportBackupJson() {
+  const payload = {
+    app: 'SceneFlow',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    aiProvider: appState.aiProvider,
+    alibabaRegion: appState.alibabaRegion,
+    alibabaBaseUrl: appState.alibabaBaseUrl,
+    alibabaPromptExtend: !!appState.alibabaPromptExtend,
+    alibabaModelId: appState.alibabaModelId,
+    alibabaCustomModels: sanitizeCustomModels('sc_alibabaCustomModels', DEFAULT_ALIBABA_MODELS),
+    geminiModelId: appState.geminiModelId,
+    geminiCustomModels: sanitizeCustomModels('sc_geminiCustomModels', DEFAULT_GEMINI_MODELS),
+    falModelId: appState.falModelId,
+    falCustomModels: sanitizeCustomModels('sc_falCustomModels', DEFAULT_FAL_MODELS),
+    corsProxyUrl: appState.corsProxyUrl,
+    favorites: appState.favorites,
+    portraitChips: appState.portraitChips,
+    landscapeChips: appState.landscapeChips,
+    cameraChips: appState.cameraChips,
+    scenes: appState.scenes
+  };
+  downloadBlob(
+    new Blob([JSON.stringify(payload)], { type: 'application/json' }),
+    `SceneFlow_backup_${new Date().toISOString().slice(0, 10)}.json`
+  );
+}
+
+async function importBackupJson(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (data.app !== 'SceneFlow') throw new Error('SceneFlowのバックアップファイルではありません');
+    if (data.aiProvider && AI_PROVIDERS[data.aiProvider]) appState.aiProvider = data.aiProvider;
+    if (data.alibabaRegion && ALIBABA_REGIONS[data.alibabaRegion]) appState.alibabaRegion = data.alibabaRegion;
+    if (typeof data.alibabaBaseUrl === 'string') appState.alibabaBaseUrl = normalizeAlibabaBaseUrl(data.alibabaBaseUrl);
+    if (typeof data.alibabaPromptExtend === 'boolean') appState.alibabaPromptExtend = data.alibabaPromptExtend;
+    if (Array.isArray(data.alibabaCustomModels)) {
+      safeSetLS('sc_alibabaCustomModels', JSON.stringify(data.alibabaCustomModels));
+      appState.alibabaModels = [...DEFAULT_ALIBABA_MODELS, ...sanitizeCustomModels('sc_alibabaCustomModels', DEFAULT_ALIBABA_MODELS)];
+    }
+    if (data.alibabaModelId) appState.alibabaModelId = data.alibabaModelId;
+    if (Array.isArray(data.geminiCustomModels)) {
+      safeSetLS('sc_geminiCustomModels', JSON.stringify(data.geminiCustomModels));
+      appState.geminiModels = [...DEFAULT_GEMINI_MODELS, ...sanitizeCustomModels('sc_geminiCustomModels', DEFAULT_GEMINI_MODELS)];
+    }
+    if (data.geminiModelId) appState.geminiModelId = data.geminiModelId;
+    if (Array.isArray(data.falCustomModels)) {
+      safeSetLS('sc_falCustomModels', JSON.stringify(data.falCustomModels));
+      appState.falModels = [...DEFAULT_FAL_MODELS, ...sanitizeCustomModels('sc_falCustomModels', DEFAULT_FAL_MODELS)];
+    }
+    if (data.falModelId) appState.falModelId = data.falModelId;
+    if (typeof data.corsProxyUrl === 'string') appState.corsProxyUrl = data.corsProxyUrl;
+    if (data.favorites && typeof data.favorites === 'object') appState.favorites = { ...appState.favorites, ...data.favorites };
+    if (Array.isArray(data.portraitChips)) appState.portraitChips = data.portraitChips;
+    if (Array.isArray(data.landscapeChips)) appState.landscapeChips = data.landscapeChips;
+    if (Array.isArray(data.cameraChips)) appState.cameraChips = data.cameraChips;
+
+    let restoredCount = 0;
+    if (Array.isArray(data.scenes)) {
+      for (const s of data.scenes) {
+        if (s && s.id && s.dataUrl) {
+          await dbPut(s);
+          restoredCount++;
+        }
+      }
+      appState.scenes = (await dbGetAll()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
+    document.getElementById('alibabaBaseUrlInput').value = appState.alibabaBaseUrl;
+    document.getElementById('corsProxyUrlInput').value = appState.corsProxyUrl;
+    saveMeta();
+    updateProviderSettingsUI();
+    renderAllModelLists();
+    renderAllChips();
+    updateStatsUI();
+    renderGallery();
+    showToast(`復元完了（画像 ${restoredCount}件）`);
+  } catch (err) {
+    showToast('復元エラー: ' + (err.message || 'JSONの読み込みに失敗しました'));
+  } finally {
+    event.target.value = '';
+  }
+}
+
+async function clearAllGallery() {
+  await dbClear();
+  appState.scenes = [];
+  appState.favorites = {};
+  saveMeta();
+  updateStatsUI();
+  renderGallery();
+  showToast('ギャラリー画像をすべて削除しました');
+}
+
+function switchView(viewName) {
+  appState.view = viewName;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + viewName).classList.add('active');
+  document.querySelectorAll('[data-view]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === viewName);
+  });
+  if (viewName === 'studio') updateProviderStudioUI();
+  if (viewName === 'gallery') renderGallery();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+}
+
+function escapeAttr(str) {
+  return String(str).replace(/['"\\]/g, '');
+}
+
+/* ==========================================================================
+   11. INIT & KEYBOARD
+   ========================================================================== */
+window.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (document.getElementById('lightboxModal').classList.contains('open')) { closeLightbox(); return; }
+  const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
+  if (!openModals.length) return;
+  const topModal = openModals[openModals.length - 1];
+  const closer = {
+    detailModal: closeDetailModal,
+    categoryModal: closeCategoryModal,
+    sortModal: closeSortModal,
+    addChipModal: closeAddChipModal,
+    confirmModal: closeConfirmModal,
+    aiErrorModal: closeAiErrorModal
+  }[topModal.id];
+  if (closer) closer();
+  else topModal.classList.remove('open');
+});
+
+async function initApp() {
+  loadSettings();
+  await openDB();
+  appState.scenes = (await dbGetAll()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+  document.getElementById('alibabaApiKeyInput').value = appState.alibabaApiKey;
+  document.getElementById('alibabaBaseUrlInput').value = appState.alibabaBaseUrl;
+  document.getElementById('geminiApiKeyInput').value = appState.geminiApiKey;
+  document.getElementById('falApiKeyInput').value = appState.falApiKey;
+  document.getElementById('corsProxyUrlInput').value = appState.corsProxyUrl;
+  document.getElementById('safeMarginToggle').checked = appState.safeMargin;
+  document.getElementById('autoEnhanceToggle').checked = appState.autoEnhance;
+
+  renderRealismModes();
+  renderAspectPresets();
+  renderAllChips();
+  updateSaveCategoryLabel();
+  updateSafeMarginUI();
+  updateProviderSettingsUI();
+  renderAllModelLists();
+  updateStudioButtons();
+  updateStatsUI();
+  renderGallery();
+  updatePromptPreview();
+}
+
+window.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
