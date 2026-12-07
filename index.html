@@ -784,6 +784,60 @@
   }
 
 
+
+  /* Session Generation History Strip */
+  .session-history-wrap {
+    margin-bottom: 10px;
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .session-history-wrap.visible { display: flex; }
+  .session-history-head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.7rem; font-weight: 700; color: var(--text-muted);
+  }
+  .session-history-strip {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .session-history-strip::-webkit-scrollbar { display: none; }
+  .history-thumb-btn {
+    position: relative; width: 58px; height: 58px; flex-shrink: 0;
+    border-radius: 8px; overflow: hidden; padding: 0;
+    border: 2px solid var(--border); background: #070a12;
+    cursor: pointer; transition: 0.14s;
+  }
+  .history-thumb-btn:hover { border-color: var(--border-light); }
+  .history-thumb-btn.active {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.35);
+  }
+  .history-thumb-btn img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .history-thumb-num {
+    position: absolute; bottom: 2px; right: 2px;
+    background: rgba(11, 15, 25, 0.85); color: var(--secondary);
+    font-size: 0.58rem; font-weight: 800; padding: 1px 4px;
+    border-radius: 4px; line-height: 1.1;
+  }
+
+  /* Editor View Controls Always Visible */
+  #view-editor .adjust-controls-wrap {
+    display: flex;
+    margin-bottom: 0;
+  }
+  .adjust-toolbar-5 {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    width: 100%;
+  }
+  .adjust-toolbar-5 .btn { width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .adjust-toolbar-5 .btn.is-comparing {
+    background: rgba(245, 158, 11, 0.22); border-color: #f59e0b; color: #fcd34d;
+  }
+  .adjust-toolbar-5 .btn-span-2 { grid-column: 1 / -1; }
+
   /* Snapseed-style Develop Studio */
   .snapseed-tool-grid {
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
@@ -978,6 +1032,7 @@
     </div>
     <nav class="desktop-nav">
       <button type="button" class="active" data-view="studio" onclick="switchView('studio')">生成スタジオ</button>
+      <button type="button" data-view="editor" onclick="switchView('editor')">画像編集</button>
       <button type="button" data-view="gallery" onclick="switchView('gallery')">ギャラリー</button>
       <button type="button" data-view="settings" onclick="switchView('settings')">設定・バックアップ</button>
     </nav>
@@ -1096,6 +1151,11 @@
         <h3><span>プロンプト（日本語OK・自由入力のみ可）</span></h3>
         <textarea id="scenePromptInput" class="form-textarea" placeholder="例：雨上がりの渋谷の裏通り、水たまりに映るネオン、傘をさす後ろ姿 / 朝焼けの富士山と湖面の逆さ富士" oninput="updatePromptPreview()"></textarea>
 
+        <details class="prompt-preview-box" style="margin-top:8px;">
+          <summary>ネガティブプロンプト（除外したい要素・任意）</summary>
+          <textarea id="negativePromptInput" class="form-textarea" style="margin-top:7px; min-height:58px;" placeholder="例：文字、UI、アイコン、ステータスバー、余計な人物、透かし、ぼやけ" oninput="updatePromptPreview()"></textarea>
+        </details>
+
         <div class="toggle-row" style="margin-top:4px; border-bottom:none;">
           <span class="toggle-label-stack">
             <span>リアル描写自動補完（推奨）</span>
@@ -1127,39 +1187,27 @@
         </div>
       </div>
 
-      <!-- Right Panel: Preview, Pure Image Adjustment & Export -->
+      <!-- Right Panel: Generation Preview & Export -->
       <div class="panel" id="studioPreviewPanel">
         <h2>
-          <span>プレビュー &amp; 書き出し</span>
+          <span>生成プレビュー &amp; 書き出し</span>
           <span id="previewRatioLabel" class="meta-badge">16:9</span>
         </h2>
 
-        <div class="preview-mode-switch" role="tablist" aria-label="プレビューモード切替">
-          <button type="button" id="modeTabPreviewBtn" class="active" onclick="setPreviewMode('preview')">プレビュー</button>
-          <button type="button" id="modeTabAdjustBtn" onclick="setPreviewMode('adjust')">画像補正モード</button>
-        </div>
-
         <div class="preview-wrap">
           <div id="studioPreviewStage" class="preview-stage">
-            <div id="compareBeforeBadge" class="compare-badge">補正前（元画像）</div>
             <div id="safeZoneGuide" class="safe-zone-guide">
-              <div class="safe-zone-bar safe-zone-top">時計・通知余白</div>
-              <div class="safe-zone-bar safe-zone-bottom">ドック余白</div>
+              <div class="safe-zone-bar safe-zone-top">上部余白ガイド</div>
+              <div class="safe-zone-bar safe-zone-bottom">下部余白ガイド</div>
             </div>
             <div id="studioLoading" class="loading-overlay">
               <div class="spinner"></div>
               <span id="studioLoadingText">画像を生成中…</span>
             </div>
             <img id="studioPreviewImg" src="" alt="Generated Scene" onclick="openCurrentPreviewLightbox()" style="cursor:zoom-in;">
-            <canvas id="adjustPreviewCanvas" onclick="handleAdjustCanvasClick(event)" style="cursor:zoom-in;"></canvas>
-            <div id="stageInteractLayer" class="stage-interact-layer">
-              <div id="focusReticle" class="focus-reticle"></div>
-              <div id="spotPinsContainer"></div>
-            </div>
-            <div id="stageTapHint" class="stage-tap-hint"></div>
             <div id="studioEmpty" class="preview-empty">
               表現モード・アスペクト比・プロンプトを設定して<br>「画像を生成」を押してください<br>
-              <span style="font-size:0.72rem; opacity:0.8;">※画像補正モードから端末の写真を直接読み込むこともできます</span>
+              <span style="font-size:0.72rem; opacity:0.8;">※端末の写真を直接補正したい場合は「画像編集」タブから読み込めます</span>
             </div>
           </div>
         </div>
@@ -1169,14 +1217,105 @@
           <span id="studioProviderMeta" style="font-size:0.7rem;"></span>
         </div>
 
-        <!-- Snapseed-Style Non-Destructive Develop Studio -->
-        <div id="adjustControlsWrap" class="adjust-controls-wrap">
-          <div class="adjust-toolbar">
+        <!-- Session Generation History Strip (Max 6) -->
+        <div id="sessionHistoryWrap" class="session-history-wrap">
+          <div class="session-history-head">
+            <span id="sessionHistoryTitle">このセッションの生成履歴 (0/6)</span>
+            <span style="font-size:0.65rem;">タップで切替比較</span>
+          </div>
+          <div id="sessionHistoryStrip" class="session-history-strip"></div>
+        </div>
+
+        <div class="control-row" style="margin-bottom:10px;">
+          <label>保存カテゴリ</label>
+          <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openCategoryModal('studio')">
+            <span id="studioSaveCatLabel">PC壁紙</span>
+            <span class="caret">▾</span>
+          </button>
+        </div>
+
+        <div class="btn-grid-2">
+          <button type="button" id="openInEditorBtn" class="btn btn-accent" onclick="openCurrentStudioInEditor()" disabled style="grid-column: 1 / -1;">画像編集で開く</button>
+          <button type="button" id="saveGalleryBtn" class="btn btn-primary" onclick="saveCurrentToGallery(false)" disabled>ギャラリー新規保存</button>
+          <button type="button" id="copyStudioBtn" class="btn btn-secondary" onclick="copyCurrentImage()" disabled>クリップボードコピー</button>
+          <button type="button" id="savePngBtn" class="btn btn-outline" onclick="downloadCurrentImage('png')" disabled>PNG保存</button>
+          <button type="button" id="saveJpgBtn" class="btn btn-outline" onclick="downloadCurrentImage('jpg')" disabled>JPG保存</button>
+          <button type="button" id="shareStudioBtn" class="btn btn-outline" onclick="shareCurrentImage()" disabled>OS共有</button>
+          <button type="button" id="setRefStudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsRef()" disabled>参照画像にセット</button>
+          <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" onclick="sendCurrentToStampFlow()" disabled style="grid-column: 1 / -1;">StampFlowへ送る</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2.5: IMAGE EDITOR ==================== -->
+  <section id="view-editor" class="view">
+    <div class="studio-grid">
+      <!-- Left Panel: Editor Preview Canvas & Export -->
+      <div class="panel" id="editorPreviewPanel">
+        <h2>
+          <span>画像編集（非破壊現像）</span>
+          <span id="editorRatioLabel" class="meta-badge">未読込</span>
+        </h2>
+
+        <div class="preview-wrap">
+          <div id="editorPreviewStage" class="preview-stage">
+            <div id="compareBeforeBadge" class="compare-badge">補正前（元画像）</div>
+            <img id="editorPreviewImg" src="" alt="Original Scene" onclick="openEditorPreviewLightbox()" style="cursor:zoom-in;">
+            <canvas id="adjustPreviewCanvas" onclick="handleAdjustCanvasClick(event)" style="cursor:zoom-in;"></canvas>
+            <div id="stageInteractLayer" class="stage-interact-layer">
+              <div id="focusReticle" class="focus-reticle"></div>
+              <div id="spotPinsContainer"></div>
+            </div>
+            <div id="stageTapHint" class="stage-tap-hint"></div>
+            <div id="editorEmpty" class="preview-empty">
+              編集する画像がありません<br>
+              「元画像（端末から読込）」で写真を選ぶか、<br>
+              生成スタジオ／ギャラリーから「画像編集で開く」を押してください
+            </div>
+          </div>
+        </div>
+
+        <div class="meta-pill-row">
+          <span id="editorImageMeta">画像未読込</span>
+          <span id="editorProviderMeta" style="font-size:0.7rem;"></span>
+        </div>
+
+        <div class="control-row" style="margin-bottom:10px;">
+          <label>保存カテゴリ</label>
+          <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openCategoryModal('editor')">
+            <span id="editorSaveCatLabel">PC壁紙</span>
+            <span class="caret">▾</span>
+          </button>
+        </div>
+
+        <div class="btn-grid-2">
+          <button type="button" id="editorSaveGalleryBtn" class="btn btn-primary" onclick="saveEditorToGallery(false)" disabled>ギャラリー新規保存</button>
+          <button type="button" id="editorOverwriteGalleryBtn" class="btn btn-accent" onclick="saveEditorToGallery(true)" style="display:none;" disabled>ギャラリー上書き保存</button>
+          <button type="button" id="editorCopyBtn" class="btn btn-secondary" onclick="copyEditorImage()" disabled>クリップボードコピー</button>
+          <button type="button" id="editorSavePngBtn" class="btn btn-outline" onclick="downloadEditorImage('png')" disabled>PNG保存</button>
+          <button type="button" id="editorSaveJpgBtn" class="btn btn-outline" onclick="downloadEditorImage('jpg')" disabled>JPG保存</button>
+          <button type="button" id="editorShareBtn" class="btn btn-outline" onclick="shareEditorImage()" disabled>OS共有</button>
+          <button type="button" id="editorSetRefBtn" class="btn btn-outline" onclick="useEditorImageAsRef()" disabled>参照画像にセット</button>
+          <button type="button" id="editorSendStampFlowBtn" class="btn btn-secondary" onclick="sendEditorToStampFlow()" disabled style="grid-column: 1 / -1;">StampFlowへ送る</button>
+        </div>
+      </div>
+
+      <!-- Right Panel: Snapseed-Style Develop Tools -->
+      <div class="panel" id="editorToolsPanel">
+        <h2>
+          <span>現像ツール</span>
+          <span style="font-size:0.71rem; color:var(--text-muted); font-weight:600;">元解像度・非破壊</span>
+        </h2>
+
+        <div id="adjustControlsWrap" class="adjust-controls-wrap active">
+          <div class="adjust-toolbar-5">
             <label class="btn btn-outline btn-xs" style="cursor:pointer;">
               元画像（端末から読込）
               <input type="file" id="adjustLocalFileInput" accept="image/*,.heic,.heif" style="display:none;" onchange="handleAdjustLocalUpload(event)">
             </label>
-            <button type="button" id="compareBeforeBtn" class="btn btn-outline btn-xs"
+            <button type="button" id="autoEnhanceEditorBtn" class="btn btn-secondary btn-xs" onclick="autoEnhanceEditorImage()" disabled>✨ 自動補正（オート）</button>
+            <button type="button" id="compareBeforeBtn" class="btn btn-outline btn-xs btn-span-2"
               onpointerdown="onCompareHoldStart()" onpointerup="onCompareHoldEnd()" onpointerleave="onCompareHoldEnd()" onpointercancel="onCompareHoldEnd()"
               onclick="toggleCompareBefore()" disabled>比較（長押し/切替）</button>
             <button type="button" id="adjustUndoBtn" class="btn btn-outline btn-xs" onclick="undoAdjust()" disabled>↩ 1手戻す</button>
@@ -1241,6 +1380,11 @@
               <label for="adjTemperature">色温度</label>
               <input type="range" id="adjTemperature" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('temperature', this.value)">
               <span id="adjTemperatureVal" class="adjust-slider-val">0</span>
+            </div>
+            <div class="adjust-slider-row">
+              <label for="adjTint">ティント</label>
+              <input type="range" id="adjTint" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('tint', this.value)">
+              <span id="adjTintVal" class="adjust-slider-val">0</span>
             </div>
             <div class="adjust-slider-row">
               <label for="adjFade">フェード</label>
@@ -1359,13 +1503,18 @@
             </div>
           </div>
 
-          <!-- TOOL 7: CROP & ROTATE -->
+          <!-- TOOL 7: CROP & ROTATE (+ Tilt Straighten) -->
           <div id="toolPanel-crop" class="adjust-section tool-panel">
             <div class="adjust-section-title">
-              <span>切り抜き &amp; 回転</span>
+              <span>切り抜き &amp; 回転・傾き補正</span>
               <span id="adjCropDimNote" style="font-size:0.67rem; color:var(--text-muted); font-weight:600;">元比率維持</span>
             </div>
             <div id="cropRatioGrid" class="crop-ratio-grid"></div>
+            <div class="adjust-slider-row">
+              <label for="adjTilt">傾き補正</label>
+              <input type="range" id="adjTilt" class="adjust-range" min="-15" max="15" step="0.5" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('tilt', this.value)">
+              <span id="adjTiltVal" class="adjust-slider-val">0°</span>
+            </div>
             <div id="cropOffsetXRow" class="adjust-slider-row is-disabled">
               <label for="adjCropX">横オフセット</label>
               <input type="range" id="adjCropX" class="adjust-range" min="-100" max="100" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('cropOffsetX', this.value)">
@@ -1390,25 +1539,6 @@
             <div id="editStackList" class="edit-stack-list"></div>
           </div>
         </div>
-
-        <div class="control-row" style="margin-bottom:10px;">
-          <label>保存カテゴリ</label>
-          <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openCategoryModal('studio')">
-            <span id="studioSaveCatLabel">PC壁紙</span>
-            <span class="caret">▾</span>
-          </button>
-        </div>
-
-        <div class="btn-grid-2">
-          <button type="button" id="saveGalleryBtn" class="btn btn-primary" onclick="saveCurrentToGallery(false)" disabled>ギャラリー新規保存</button>
-          <button type="button" id="overwriteGalleryBtn" class="btn btn-accent" onclick="saveCurrentToGallery(true)" style="display:none;" disabled>ギャラリー上書き保存</button>
-          <button type="button" id="copyStudioBtn" class="btn btn-secondary" onclick="copyCurrentImage()" disabled>クリップボードコピー</button>
-          <button type="button" id="savePngBtn" class="btn btn-outline" onclick="downloadCurrentImage('png')" disabled>PNG保存</button>
-          <button type="button" id="saveJpgBtn" class="btn btn-outline" onclick="downloadCurrentImage('jpg')" disabled>JPG保存</button>
-          <button type="button" id="shareStudioBtn" class="btn btn-outline" onclick="shareCurrentImage()" disabled>OS共有</button>
-          <button type="button" id="setRefStudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsRef()" disabled>参照画像にセット</button>
-          <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" onclick="sendCurrentToStampFlow()" disabled style="grid-column: 1 / -1;">StampFlowへ送る</button>
-        </div>
       </div>
     </div>
   </section>
@@ -1421,8 +1551,8 @@
         <h2>AIプロバイダ &amp; API設定</h2>
 
         <div id="aiProviderSegment" class="provider-segment" role="tablist" aria-label="AIプロバイダ選択">
-          <button type="button" data-provider="alibaba" class="active" onclick="selectAiProvider('alibaba')">Alibaba (Qwen)</button>
           <button type="button" data-provider="gemini" onclick="selectAiProvider('gemini')">Gemini (Google)</button>
+          <button type="button" data-provider="alibaba" class="active" onclick="selectAiProvider('alibaba')">Alibaba (Qwen)</button>
           <button type="button" data-provider="fal" onclick="selectAiProvider('fal')">fal.ai (FLUX)</button>
         </div>
 
@@ -1616,6 +1746,10 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3z"/></svg>
     <span>スタジオ</span>
   </button>
+  <button type="button" data-view="editor" onclick="switchView('editor')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+    <span>画像編集</span>
+  </button>
   <button type="button" data-view="gallery" onclick="switchView('gallery')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
     <span>ギャラリー</span>
@@ -1798,8 +1932,8 @@
    1. CONSTANTS & PRESETS
    ========================================================================== */
 const AI_PROVIDERS = {
-  alibaba: { id: 'alibaba', name: 'Alibaba', fullName: 'Alibaba (Qwen)', btnLabel: 'Alibabaで画像を生成' },
   gemini:  { id: 'gemini',  name: 'Gemini',  fullName: 'Gemini (Google)', btnLabel: 'Geminiで画像を生成' },
+  alibaba: { id: 'alibaba', name: 'Alibaba', fullName: 'Alibaba (Qwen)', btnLabel: 'Alibabaで画像を生成' },
   fal:     { id: 'fal',     name: 'fal.ai',  fullName: 'fal.ai (FLUX)',   btnLabel: 'fal.aiで画像を生成' }
 };
 
@@ -1866,7 +2000,7 @@ const ASPECT_PRESETS = [
     falWidth: 1920,
     falHeight: 1088,
     defaultCat: 'pc_wall',
-    promptHint: 'wide 16:9 horizontal desktop wallpaper framing'
+    promptHint: 'wide 16:9 horizontal widescreen full-bleed framing'
   },
   {
     id: '9:16',
@@ -1878,7 +2012,7 @@ const ASPECT_PRESETS = [
     falWidth: 1088,
     falHeight: 1920,
     defaultCat: 'mobile_wall',
-    promptHint: 'tall 9:16 vertical smartphone lockscreen wallpaper framing'
+    promptHint: 'tall 9:16 vertical full-bleed framing'
   },
   {
     id: '3:4',
@@ -1890,7 +2024,7 @@ const ASPECT_PRESETS = [
     falWidth: 1152,
     falHeight: 1536,
     defaultCat: 'portrait',
-    promptHint: 'classic 3:4 vertical portrait photography framing'
+    promptHint: 'classic 3:4 vertical portrait framing'
   },
   {
     id: '21:9',
@@ -1902,7 +2036,7 @@ const ASPECT_PRESETS = [
     falWidth: 2560,
     falHeight: 1088,
     defaultCat: 'landscape',
-    promptHint: 'ultra-wide 21:9 anamorphic cinematic panoramic framing'
+    promptHint: 'ultra-wide 21:9 anamorphic panoramic framing'
   },
   {
     id: '1:1',
@@ -1990,6 +2124,7 @@ function createDefaultAdjust() {
     highlights: 0,
     shadows: 0,
     temperature: 0,
+    tint: 0,
     fade: 0,
     vignette: 0,
     structure: 0,
@@ -2009,6 +2144,7 @@ function createDefaultAdjust() {
     cropOffsetY: 0,
     flipX: false,
     rotation: 0,
+    tilt: 0,
     disabledTools: {}
   };
 }
@@ -2086,8 +2222,10 @@ let appState = {
   refImageDataUrl: null,
   refImageLabel: '',
 
-  currentResult: null, // { dataUrl, width, height, aspectId, prompt, provider, model, createdAt, sourceSceneId?, title? }
-  previewMode: 'preview', // 'preview' | 'adjust'
+  currentResult: null, // Studio preview result
+  sessionHistory: [],  // Up to 6 recent generated results in this session
+  editorResult: null,  // Independent Editor image record
+  editorSaveCategory: 'pc_wall',
   activeAdjustTool: 'look',
   adjust: createDefaultAdjust(),
   adjustUndoStack: [],
@@ -2450,11 +2588,13 @@ function buildStudioDraftSnapshot() {
     id: STUDIO_DRAFT_ID,
     updatedAt: Date.now(),
     promptInput: document.getElementById('scenePromptInput')?.value || '',
+    negativePrompt: document.getElementById('negativePromptInput')?.value || '',
     realismMode: appState.realismMode,
     aspectId: appState.aspectId,
     safeMargin: !!appState.safeMargin,
     autoEnhance: !!appState.autoEnhance,
     saveCategory: appState.saveCategory,
+    editorSaveCategory: appState.editorSaveCategory,
     selectedPortraitIdx: appState.selectedPortraitIdx,
     selectedLandscapeIdx: appState.selectedLandscapeIdx,
     selectedCameraIdxs: [...appState.selectedCameraIdxs],
@@ -2462,7 +2602,7 @@ function buildStudioDraftSnapshot() {
     refImageDataUrl: appState.refImageDataUrl || null,
     refImageLabel: appState.refImageLabel || '',
     currentResult: appState.currentResult ? { ...appState.currentResult } : null,
-    previewMode: appState.previewMode,
+    editorResult: appState.editorResult ? { ...appState.editorResult } : null,
     activeAdjustTool: appState.activeAdjustTool,
     adjust: JSON.parse(JSON.stringify(appState.adjust))
   };
@@ -2492,11 +2632,16 @@ async function restoreStudioDraftIfAvailable() {
       const pi = document.getElementById('scenePromptInput');
       if (pi) pi.value = draft.promptInput;
     }
+    if (typeof draft.negativePrompt === 'string') {
+      const ni = document.getElementById('negativePromptInput');
+      if (ni) ni.value = draft.negativePrompt;
+    }
     if (draft.realismMode && REALISM_MODES.some(m => m.id === draft.realismMode)) appState.realismMode = draft.realismMode;
     if (draft.aspectId && ASPECT_PRESETS.some(a => a.id === draft.aspectId)) appState.aspectId = draft.aspectId;
     if (typeof draft.safeMargin === 'boolean') appState.safeMargin = draft.safeMargin;
     if (typeof draft.autoEnhance === 'boolean') appState.autoEnhance = draft.autoEnhance;
     if (draft.saveCategory && getAllCategories().some(c => c.id === draft.saveCategory)) appState.saveCategory = draft.saveCategory;
+    if (draft.editorSaveCategory && getAllCategories().some(c => c.id === draft.editorSaveCategory)) appState.editorSaveCategory = draft.editorSaveCategory;
 
     appState.selectedPortraitIdx = (typeof draft.selectedPortraitIdx === 'number' && appState.portraitChips[draft.selectedPortraitIdx]) ? draft.selectedPortraitIdx : null;
     appState.selectedLandscapeIdx = (typeof draft.selectedLandscapeIdx === 'number' && appState.landscapeChips[draft.selectedLandscapeIdx]) ? draft.selectedLandscapeIdx : null;
@@ -2514,12 +2659,17 @@ async function restoreStudioDraftIfAvailable() {
     if (draft.activeAdjustTool) appState.activeAdjustTool = draft.activeAdjustTool;
 
     if (draft.currentResult && draft.currentResult.dataUrl) {
+      appState.currentResult = { ...draft.currentResult };
+    }
+
+    const edSrc = (draft.editorResult && draft.editorResult.dataUrl) ? draft.editorResult : null;
+    if (edSrc) {
       try {
-        const img = await loadImage(draft.currentResult.dataUrl);
-        appState.currentResult = { ...draft.currentResult };
+        const img = await loadImage(edSrc.dataUrl);
+        appState.editorResult = { ...edSrc };
         appState.adjustSourceImg = img;
       } catch (e) {
-        appState.currentResult = null;
+        appState.editorResult = null;
         appState.adjustSourceImg = null;
       }
     }
@@ -2531,12 +2681,15 @@ async function restoreStudioDraftIfAvailable() {
     renderMySubjects();
     renderAllChips();
     updateSaveCategoryLabel();
+    updateEditorSaveCategoryLabel();
     updateSafeMarginUI();
     syncAdjustControlsUI();
     selectAdjustTool(appState.activeAdjustTool || 'look', true);
-    setPreviewMode(draft.previewMode === 'adjust' && appState.currentResult ? 'adjust' : 'preview', true);
     renderStudioPreviewStage();
+    renderEditorPreviewStage();
+    renderSessionHistory();
     updateStudioButtons();
+    updateEditorButtons();
     updatePromptPreview();
     return true;
   } catch (e) {
@@ -2547,6 +2700,8 @@ async function restoreStudioDraftIfAvailable() {
 async function clearStudioDraftManual() {
   await dbDeleteDraft(STUDIO_DRAFT_ID);
   appState.currentResult = null;
+  appState.sessionHistory = [];
+  appState.editorResult = null;
   appState.adjustSourceImg = null;
   appState.adjust = createDefaultAdjust();
   appState.adjustUndoStack = [];
@@ -2556,13 +2711,17 @@ async function clearStudioDraftManual() {
   appState.activeSubjectId = null;
   const pi = document.getElementById('scenePromptInput');
   if (pi) pi.value = '';
+  const ni = document.getElementById('negativePromptInput');
+  if (ni) ni.value = '';
   clearRefImage(true);
   renderMySubjects();
   renderAllChips();
   syncAdjustControlsUI();
-  setPreviewMode('preview', true);
   renderStudioPreviewStage();
+  renderEditorPreviewStage();
+  renderSessionHistory();
   updateStudioButtons();
+  updateEditorButtons();
   updatePromptPreview();
   showToast('作業中ドラフトをクリアしました');
 }
@@ -2784,12 +2943,17 @@ async function pollAlibabaTask(baseUrl, apiKey, taskId, onStatus) {
   throw new Error('Alibaba 画像生成タスクがタイムアウトしました。時間をおいて再度お試しください。');
 }
 
-async function callAlibabaApi({ modelId, apiKey, prompt, refImageDataUrl, aspect, onStatus }) {
+async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, aspect, onStatus }) {
   const baseUrl = getAlibabaBaseUrl();
   const endpoint = `${baseUrl}/api/v1/services/aigc/multimodal-generation/generation`;
   const content = [];
   if (refImageDataUrl) content.push({ image: refImageDataUrl });
   content.push({ text: prompt });
+  const parameters = {
+    prompt_extend: Boolean(appState.alibabaPromptExtend),
+    size: aspect.alibabaSize
+  };
+  if (negativePrompt) parameters.negative_prompt = negativePrompt;
 
   const data = await safeFetchJson(endpoint, {
     method: 'POST',
@@ -2800,10 +2964,7 @@ async function callAlibabaApi({ modelId, apiKey, prompt, refImageDataUrl, aspect
     body: JSON.stringify({
       model: modelId,
       input: { messages: [{ role: 'user', content }] },
-      parameters: {
-        prompt_extend: Boolean(appState.alibabaPromptExtend),
-        size: aspect.alibabaSize
-      }
+      parameters
     })
   }, 'alibaba');
 
@@ -2907,7 +3068,7 @@ async function pollFalQueue({ cleanModel, apiKey, statusUrl, responseUrl, reques
   throw timeoutErr;
 }
 
-async function callFalApi({ modelId, apiKey, prompt, refImageDataUrl, aspect, onStatus }) {
+async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, aspect, onStatus }) {
   const cleanModel = String(modelId || '').replace(/^\/+/, '');
   const endpoint = `https://fal.run/${cleanModel}`;
   const payload = {
@@ -2915,6 +3076,9 @@ async function callFalApi({ modelId, apiKey, prompt, refImageDataUrl, aspect, on
     image_size: { width: aspect.falWidth, height: aspect.falHeight },
     num_images: 1
   };
+  if (negativePrompt) {
+    payload.negative_prompt = negativePrompt;
+  }
   if (refImageDataUrl) {
     payload.image_url = refImageDataUrl;
   }
@@ -2964,7 +3128,10 @@ function buildAssembledPrompt() {
   const landscapeChip = appState.selectedLandscapeIdx !== null ? appState.landscapeChips[appState.selectedLandscapeIdx] : null;
   const cameraChips = appState.selectedCameraIdxs.map(i => appState.cameraChips[i]).filter(Boolean);
   const userText = (document.getElementById('scenePromptInput')?.value || '').trim();
+  const negText = (document.getElementById('negativePromptInput')?.value || '').trim();
   const activeSubj = appState.activeSubjectId ? appState.mySubjects.find(s => s.id === appState.activeSubjectId) : null;
+
+  const safeMarginInstruction = 'Composition with clean, calm, unobstructed negative space near the top and bottom edges, keeping the main subject centered in the middle region. Pure full-bleed photograph with absolutely no smartphone UI, no icons, no status bar, no clock, and no screen overlays.';
 
   if (!appState.autoEnhance) {
     const rawParts = [];
@@ -2974,7 +3141,10 @@ function buildAssembledPrompt() {
     if (cameraChips.length) rawParts.push(cameraChips.map(c => c.prompt).join(', '));
     if (userText) rawParts.push(userText);
     if (aspect.id === '9:16' && appState.safeMargin) {
-      rawParts.push('Compose with the main subject centered in the middle safe zone, leaving clean breathing space at the top and bottom edges for smartphone lockscreen clock and dock.');
+      rawParts.push(safeMarginInstruction);
+    }
+    if (negText) {
+      rawParts.push(`Avoid and exclude: ${negText}.`);
     }
     return rawParts.join('. ');
   }
@@ -3002,7 +3172,11 @@ function buildAssembledPrompt() {
   parts.push(`Framing and aspect ratio: ${aspect.promptHint} (${aspect.ratio} aspect ratio), balanced full-bleed photograph with no borders, no frames, no text, and no watermarks.`);
 
   if (aspect.id === '9:16' && appState.safeMargin) {
-    parts.push('Smartphone lockscreen safe-margin composition: keep the primary subject and focal point cleanly framed in the central vertical region, with calm unobstructed negative space near the top edge (for clock and notifications) and bottom edge (for dock and taller modern smartphone screen cropping).');
+    parts.push(safeMarginInstruction);
+  }
+
+  if (negText) {
+    parts.push(`Avoid and exclude: ${negText}.`);
   }
 
   return parts.join(' ');
@@ -3062,6 +3236,7 @@ async function generateScene(isRegen = false) {
   }
 
   const prompt = buildAssembledPrompt();
+  const negativePrompt = (document.getElementById('negativePromptInput')?.value || '').trim();
   const aspect = getActiveAspect();
   const modelObj = getActiveModelObj(pid);
   const loading = document.getElementById('studioLoading');
@@ -3075,11 +3250,11 @@ async function generateScene(isRegen = false) {
     let dataUrl;
     const onStatus = (msg) => { loadingText.textContent = msg; };
     if (pid === 'alibaba') {
-      dataUrl = await callAlibabaApi({ modelId: modelObj.id, apiKey, prompt, refImageDataUrl: appState.refImageDataUrl, aspect, onStatus });
+      dataUrl = await callAlibabaApi({ modelId: modelObj.id, apiKey, prompt, negativePrompt, refImageDataUrl: appState.refImageDataUrl, aspect, onStatus });
     } else if (pid === 'gemini') {
       dataUrl = await callGeminiApi({ modelId: modelObj.id, apiKey, prompt, refImageDataUrl: appState.refImageDataUrl });
     } else {
-      dataUrl = await callFalApi({ modelId: modelObj.id, apiKey, prompt, refImageDataUrl: appState.refImageDataUrl, aspect, onStatus });
+      dataUrl = await callFalApi({ modelId: modelObj.id, apiKey, prompt, negativePrompt, refImageDataUrl: appState.refImageDataUrl, aspect, onStatus });
     }
 
     const img = await loadImage(dataUrl);
@@ -3088,28 +3263,28 @@ async function generateScene(isRegen = false) {
     saveMeta();
     updateStatsUI();
 
-    appState.currentResult = {
+    const genRecord = {
+      id: 'gen_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
       dataUrl,
       width: img.naturalWidth || img.width,
       height: img.naturalHeight || img.height,
       aspectId: aspect.id,
       prompt,
       userPrompt: userText,
+      negativePrompt,
       provider: getActiveProviderMeta(pid).name,
       model: modelObj.name,
       createdAt: Date.now(),
       sourceSceneId: null,
       title: ''
     };
-    appState.adjustSourceImg = img;
-    appState.adjust = createDefaultAdjust();
-    appState.adjustUndoStack = [];
-    appState.adjustComparing = false;
-    appState.adjustHoldComparing = false;
+    appState.currentResult = genRecord;
+    appState.sessionHistory.unshift(genRecord);
+    if (appState.sessionHistory.length > 6) appState.sessionHistory.length = 6;
 
     autoSuggestSaveCategory();
-    syncAdjustControlsUI();
     renderStudioPreviewStage();
+    renderSessionHistory();
     updateStudioButtons();
     saveStudioDraftNow();
     if (window.innerWidth < 820) {
@@ -3241,6 +3416,45 @@ function updateSaveCategoryLabel() {
   const cat = all.find(c => c.id === appState.saveCategory) || all[1] || GALLERY_CATEGORIES[1];
   const el = document.getElementById('studioSaveCatLabel');
   if (el) el.textContent = cat.label;
+}
+
+function updateEditorSaveCategoryLabel() {
+  const all = getAllCategories();
+  const cat = all.find(c => c.id === appState.editorSaveCategory) || all[1] || GALLERY_CATEGORIES[1];
+  const el = document.getElementById('editorSaveCatLabel');
+  if (el) el.textContent = cat.label;
+}
+
+function renderSessionHistory() {
+  const wrap = document.getElementById('sessionHistoryWrap');
+  const strip = document.getElementById('sessionHistoryStrip');
+  const title = document.getElementById('sessionHistoryTitle');
+  if (!wrap || !strip) return;
+  const list = appState.sessionHistory || [];
+  if (!list.length) {
+    wrap.classList.remove('visible');
+    strip.innerHTML = '';
+    return;
+  }
+  wrap.classList.add('visible');
+  if (title) title.textContent = `このセッションの生成履歴 (${list.length}/6)`;
+  const curId = appState.currentResult?.id || '';
+  strip.innerHTML = list.map((item, idx) => `
+    <button type="button" class="history-thumb-btn ${item.id === curId ? 'active' : ''}" onclick="selectSessionHistoryItem(${idx})" title="生成 #${list.length - idx}">
+      <img src="${item.dataUrl}" alt="history ${idx + 1}">
+      <span class="history-thumb-num">#${list.length - idx}</span>
+    </button>
+  `).join('');
+}
+
+function selectSessionHistoryItem(idx) {
+  const item = appState.sessionHistory[idx];
+  if (!item) return;
+  appState.currentResult = item;
+  renderStudioPreviewStage();
+  renderSessionHistory();
+  updateStudioButtons();
+  scheduleDraftSave(400);
 }
 
 /* --- My Subjects (マイ被写体) --- */
@@ -3562,27 +3776,67 @@ async function handleRefImageUpload(e) {
 
 async function useCurrentStudioAsRef() {
   if (!appState.currentResult || !appState.currentResult.dataUrl) {
-    showToast('先に画像を生成または読み込んでください');
+    showToast('先に画像を生成してください');
     return;
   }
-  const out = await getEffectiveCurrentImage('png');
-  setRefImage(out.dataUrl, `参照: ${appState.currentResult.title || '直前生成'} (${out.aspectId})`);
-  showToast('現在の画像を参照画像にセットしました');
+  const r = appState.currentResult;
+  setRefImage(r.dataUrl, `参照: ${r.title || '直前生成'} (${r.aspectId || 'IMG'})`);
+  showToast('生成画像を参照画像にセットしました');
+}
+
+async function openCurrentStudioInEditor() {
+  if (!appState.currentResult || !appState.currentResult.dataUrl) {
+    showToast('先に画像を生成してください');
+    return;
+  }
+  try {
+    const r = appState.currentResult;
+    const img = await loadImage(r.dataUrl);
+    appState.editorResult = { ...r };
+    appState.editorSaveCategory = appState.saveCategory || 'landscape';
+    appState.adjustSourceImg = img;
+    appState.adjust = createDefaultAdjust();
+    appState.adjustUndoStack = [];
+    appState.adjustComparing = false;
+    appState.adjustHoldComparing = false;
+    updateEditorSaveCategoryLabel();
+    syncAdjustControlsUI();
+    renderEditorPreviewStage();
+    updateEditorButtons();
+    switchView('editor');
+    saveStudioDraftNow();
+    showToast('生成画像を「画像編集」タブで開きました');
+  } catch (err) {
+    showToast('画像編集への読み込みに失敗しました');
+  }
 }
 
 function updateStudioButtons() {
   const has = !!(appState.currentResult && appState.currentResult.dataUrl);
   const busy = appState.isBusy;
-  const ids = ['saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'sendStampFlowBtn', 'useCurrentAsRefBtn', 'compareBeforeBtn'];
+  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'sendStampFlowBtn', 'useCurrentAsRefBtn'];
   ids.forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = !has;
   });
   const regen = document.getElementById('regenBtn');
   if (regen) regen.disabled = busy || !has;
-  const overwriteBtn = document.getElementById('overwriteGalleryBtn');
+}
+
+function updateEditorButtons() {
+  const has = !!(appState.editorResult && appState.editorResult.dataUrl && appState.adjustSourceImg);
+  const ids = [
+    'editorSaveGalleryBtn', 'editorCopyBtn', 'editorSavePngBtn', 'editorSaveJpgBtn',
+    'editorShareBtn', 'editorSetRefBtn', 'editorSendStampFlowBtn',
+    'compareBeforeBtn', 'autoEnhanceEditorBtn'
+  ];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = !has;
+  });
+  const overwriteBtn = document.getElementById('editorOverwriteGalleryBtn');
   if (overwriteBtn) {
-    const canOverwrite = has && !!appState.currentResult.sourceSceneId && appState.scenes.some(s => s.id === appState.currentResult.sourceSceneId);
+    const canOverwrite = has && !!appState.editorResult.sourceSceneId && appState.scenes.some(s => s.id === appState.editorResult.sourceSceneId);
     overwriteBtn.style.display = canOverwrite ? 'inline-flex' : 'none';
     overwriteBtn.disabled = !canOverwrite;
   }
@@ -3776,13 +4030,13 @@ function isToolModified(adj, toolKey) {
   if (toolKey === 'tune') {
     return adj.brightness !== 100 || adj.contrast !== 100 || adj.saturation !== 100 ||
       (adj.ambience || 0) !== 0 || (adj.highlights || 0) !== 0 || (adj.shadows || 0) !== 0 ||
-      (adj.temperature || 0) !== 0 || (adj.fade || 0) !== 0 || (adj.vignette || 0) !== 0 || !!adj.splitTone;
+      (adj.temperature || 0) !== 0 || (adj.tint || 0) !== 0 || (adj.fade || 0) !== 0 || (adj.vignette || 0) !== 0 || !!adj.splitTone;
   }
   if (toolKey === 'detail') return (adj.structure || 0) > 0 || (adj.sharpness || 0) > 0 || (adj.grain || 0) > 0;
   if (toolKey === 'drama') return (adj.dramaStrength || 0) > 0 || (adj.dramaSat || 0) !== 0;
   if (toolKey === 'blur') return (adj.blurStrength || 0) > 0;
   if (toolKey === 'selective') return Array.isArray(adj.spots) && adj.spots.length > 0;
-  if (toolKey === 'crop') return (adj.cropRatio && adj.cropRatio !== 'orig') || !!adj.flipX || ((adj.rotation || 0) % 360) !== 0;
+  if (toolKey === 'crop') return (adj.cropRatio && adj.cropRatio !== 'orig') || !!adj.flipX || ((adj.rotation || 0) % 360) !== 0 || (Number(adj.tilt) || 0) !== 0;
   return false;
 }
 
@@ -3812,6 +4066,7 @@ function getActiveEditStack(adj = appState.adjust) {
     if (adj.cropRatio && adj.cropRatio !== 'orig') parts.push(adj.cropRatio);
     if (adj.flipX) parts.push('反転');
     if (adj.rotation % 360) parts.push(`${adj.rotation}°`);
+    if (Number(adj.tilt) || 0) parts.push(`傾き${Number(adj.tilt) > 0 ? '+' : ''}${adj.tilt}°`);
     stack.push({ key: 'crop', label: `切り抜き & 回転（${parts.join('・')}）`, enabled: isToolEnabled(adj, 'crop') });
   }
   return stack;
@@ -3827,7 +4082,7 @@ function hasAnyAdjustmentData(adj = appState.adjust) {
 
 function getEffectiveAspectLabel(adj = appState.adjust) {
   if (adj && isToolEnabled(adj, 'crop') && adj.cropRatio && adj.cropRatio !== 'orig') return adj.cropRatio;
-  return (appState.currentResult && appState.currentResult.aspectId) || appState.aspectId || '16:9';
+  return (appState.editorResult && appState.editorResult.aspectId) || appState.aspectId || '16:9';
 }
 
 function computeAdjustedGeometry(imgW, imgH, adj = appState.adjust) {
@@ -3880,7 +4135,7 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
   const blurOn = isToolEnabled(adj, 'blur');
   const selectiveOn = isToolEnabled(adj, 'selective');
 
-  // Step 1: Rotation & Flip
+  // Step 1: 90° Rotation & Flip
   const rotCanvas = document.createElement('canvas');
   const scaledRotW = Math.max(1, Math.round(geom.rotW * scale));
   const scaledRotH = Math.max(1, Math.round(geom.rotH * scale));
@@ -3898,6 +4153,32 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
   rctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
   rctx.restore();
 
+  // Step 1.5: Fine Tilt Straighten (-15°..+15°) with Inscribed Auto-Zoom (no black corners)
+  const tiltDeg = cropOn ? (Number(adj.tilt) || 0) : 0;
+  let sourceForCrop = rotCanvas;
+  if (tiltDeg !== 0) {
+    const rad = Math.abs(tiltDeg) * Math.PI / 180;
+    const sinA = Math.sin(rad);
+    const cosA = Math.cos(rad);
+    const zoom = Math.max(
+      (scaledRotW * cosA + scaledRotH * sinA) / Math.max(1, scaledRotW),
+      (scaledRotW * sinA + scaledRotH * cosA) / Math.max(1, scaledRotH)
+    );
+    const tiltCanvas = document.createElement('canvas');
+    tiltCanvas.width = scaledRotW;
+    tiltCanvas.height = scaledRotH;
+    const tctx = tiltCanvas.getContext('2d');
+    tctx.imageSmoothingEnabled = true;
+    tctx.imageSmoothingQuality = 'high';
+    tctx.save();
+    tctx.translate(scaledRotW / 2, scaledRotH / 2);
+    tctx.rotate((tiltDeg * Math.PI) / 180);
+    tctx.scale(zoom, zoom);
+    tctx.drawImage(rotCanvas, -scaledRotW / 2, -scaledRotH / 2);
+    tctx.restore();
+    sourceForCrop = tiltCanvas;
+  }
+
   // Step 2: Crop + Hardware-Accelerated Base Filter
   const outCanvas = document.createElement('canvas');
   outCanvas.width = outW;
@@ -3913,7 +4194,7 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
   const sy = Math.round(geom.cropY * scale);
   const sw = Math.min(scaledRotW - sx, Math.max(1, Math.round(geom.cropW * scale)));
   const sh = Math.min(scaledRotH - sy, Math.max(1, Math.round(geom.cropH * scale)));
-  ctx.drawImage(rotCanvas, sx, sy, sw, sh, 0, 0, outW, outH);
+  ctx.drawImage(sourceForCrop, sx, sy, sw, sh, 0, 0, outW, outH);
   ctx.filter = 'none';
 
   // Step 3: Pixel-level Develop Pipeline
@@ -3921,6 +4202,7 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
   const hi = tuneOn ? (adj.highlights || 0) : 0;
   const shd = tuneOn ? (adj.shadows || 0) : 0;
   const temp = tuneOn ? (adj.temperature || 0) : 0;
+  const tint = tuneOn ? (adj.tint || 0) : 0;
   const fade = tuneOn ? (adj.fade || 0) : 0;
   const splitTone = tuneOn ? (adj.splitTone || '') : '';
   const struct = detailOn ? (adj.structure || 0) : 0;
@@ -3932,7 +4214,7 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
     ? adj.spots.filter(sp => sp.brightness !== 0 || sp.contrast !== 0 || sp.saturation !== 0)
     : [];
 
-  const needsPixelPass = amb !== 0 || hi !== 0 || shd !== 0 || temp !== 0 || fade > 0 || !!splitTone ||
+  const needsPixelPass = amb !== 0 || hi !== 0 || shd !== 0 || temp !== 0 || tint !== 0 || fade > 0 || !!splitTone ||
     struct > 0 || sharp > 0 || grain > 0 || dramaStr > 0 || dramaSat !== 0 || activeSpots.length > 0;
 
   if (needsPixelPass) {
@@ -3971,10 +4253,10 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
       }
     }
 
-    // 3b. Tone, Ambience, Highlights/Shadows, Drama, Temperature, Fade, Grain
-    const rShift = temp * 0.85;
-    const gShift = temp * 0.16;
-    const bShift = -temp * 0.80;
+    // 3b. Tone, Ambience, Highlights/Shadows, Drama, Temperature, Tint, Fade, Grain
+    const rShift = temp * 0.85 + tint * 0.34;
+    const gShift = temp * 0.16 - tint * 0.78;
+    const bShift = -temp * 0.80 + tint * 0.34;
     const lift = fade * 1.12;
     const fadeScale = 1 - (lift / 255) * 0.88;
     const grainAmp = grain * 0.42;
@@ -4042,8 +4324,8 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
         b = gray + (b - gray) * dramaSatFactor;
       }
 
-      // Temperature
-      if (temp !== 0) {
+      // Temperature & Tint
+      if (temp !== 0 || tint !== 0) {
         r += rShift; g += gShift; b += bShift;
       }
 
@@ -4167,7 +4449,7 @@ function scheduleAdjustPreviewRender() {
   if (adjustRafId) cancelAnimationFrame(adjustRafId);
   adjustRafId = requestAnimationFrame(() => {
     adjustRafId = null;
-    renderStudioPreviewStage();
+    renderEditorPreviewStage();
   });
 }
 
@@ -4179,8 +4461,8 @@ function updateStageInteractiveOverlay() {
   const canvas = document.getElementById('adjustPreviewCanvas');
   if (!layer || !reticle || !pinsEl || !hint) return;
 
-  const has = !!(appState.currentResult && appState.adjustSourceImg);
-  const inAdjust = has && appState.previewMode === 'adjust' && !(appState.adjustComparing || appState.adjustHoldComparing);
+  const has = !!(appState.editorResult && appState.adjustSourceImg);
+  const inAdjust = has && !(appState.adjustComparing || appState.adjustHoldComparing);
   const tool = appState.activeAdjustTool;
 
   if (!inAdjust || (tool !== 'blur' && tool !== 'selective')) {
@@ -4216,8 +4498,8 @@ function updateStageInteractiveOverlay() {
 }
 
 function handleAdjustCanvasClick(e) {
-  if (!appState.currentResult) return;
-  const inAdjust = appState.previewMode === 'adjust' && !(appState.adjustComparing || appState.adjustHoldComparing);
+  if (!appState.editorResult) return;
+  const inAdjust = !(appState.adjustComparing || appState.adjustHoldComparing);
   if (inAdjust && (appState.activeAdjustTool === 'blur' || appState.activeAdjustTool === 'selective')) {
     const canvas = document.getElementById('adjustPreviewCanvas');
     const rect = canvas.getBoundingClientRect();
@@ -4231,7 +4513,7 @@ function handleAdjustCanvasClick(e) {
         if ((appState.adjust.blurStrength || 0) === 0) appState.adjust.blurStrength = 35;
         delete appState.adjust.disabledTools.blur;
         syncAdjustControlsUI();
-        renderStudioPreviewStage();
+        renderEditorPreviewStage();
         scheduleDraftSave(500);
         return;
       } else if (appState.activeAdjustTool === 'selective') {
@@ -4240,45 +4522,84 @@ function handleAdjustCanvasClick(e) {
       }
     }
   }
-  openCurrentPreviewLightbox();
+  openEditorPreviewLightbox();
 }
 
 function renderStudioPreviewStage() {
   const previewImg = document.getElementById('studioPreviewImg');
-  const adjCanvas = document.getElementById('adjustPreviewCanvas');
   const emptyEl = document.getElementById('studioEmpty');
-  const cmpBadge = document.getElementById('compareBeforeBadge');
   const metaEl = document.getElementById('studioImageMeta');
   const provEl = document.getElementById('studioProviderMeta');
   const stage = document.getElementById('studioPreviewStage');
 
-  const has = !!(appState.currentResult && appState.adjustSourceImg);
-  if (!has) {
-    previewImg.style.display = 'none';
-    adjCanvas.style.display = 'none';
-    emptyEl.style.display = 'block';
-    cmpBadge.classList.remove('visible');
-    metaEl.textContent = '出力待機中';
-    provEl.textContent = '';
+  const r = appState.currentResult;
+  if (!r || !r.dataUrl) {
+    if (previewImg) previewImg.style.display = 'none';
+    if (emptyEl) emptyEl.style.display = 'block';
+    if (metaEl) metaEl.textContent = '出力待機中';
+    if (provEl) provEl.textContent = '';
     applyAspectToPreviewStage();
-    updateCropOffsetUI();
-    updateStageInteractiveOverlay();
+    updateStudioButtons();
     return;
   }
 
-  emptyEl.style.display = 'none';
+  if (emptyEl) emptyEl.style.display = 'none';
+  if (previewImg) {
+    previewImg.src = r.dataUrl;
+    previewImg.style.display = 'block';
+  }
+  if (stage && r.width && r.height) {
+    stage.style.aspectRatio = `${r.width} / ${r.height}`;
+    stage.classList.toggle('ratio-portrait', r.height > r.width);
+  }
+  if (metaEl) metaEl.textContent = `${r.width}×${r.height}px (${r.aspectId || 'IMG'})`;
+  if (provEl) provEl.textContent = [r.provider, r.model].filter(Boolean).join(' / ');
+  const pLbl = document.getElementById('previewRatioLabel');
+  if (pLbl) pLbl.textContent = r.aspectId || 'IMG';
+  updateStudioButtons();
+}
+
+function renderEditorPreviewStage() {
+  const previewImg = document.getElementById('editorPreviewImg');
+  const adjCanvas = document.getElementById('adjustPreviewCanvas');
+  const emptyEl = document.getElementById('editorEmpty');
+  const cmpBadge = document.getElementById('compareBeforeBadge');
+  const metaEl = document.getElementById('editorImageMeta');
+  const provEl = document.getElementById('editorProviderMeta');
+  const stage = document.getElementById('editorPreviewStage');
+  const rLbl = document.getElementById('editorRatioLabel');
+
+  const has = !!(appState.editorResult && appState.adjustSourceImg);
+  if (!has) {
+    if (previewImg) previewImg.style.display = 'none';
+    if (adjCanvas) adjCanvas.style.display = 'none';
+    if (emptyEl) emptyEl.style.display = 'block';
+    if (cmpBadge) cmpBadge.classList.remove('visible');
+    if (metaEl) metaEl.textContent = '画像未読込';
+    if (provEl) provEl.textContent = '';
+    if (rLbl) rLbl.textContent = '未読込';
+    if (stage) {
+      stage.style.aspectRatio = '16 / 9';
+      stage.classList.remove('ratio-portrait');
+    }
+    updateCropOffsetUI();
+    updateStageInteractiveOverlay();
+    updateEditorButtons();
+    return;
+  }
+
+  if (emptyEl) emptyEl.style.display = 'none';
   const img = appState.adjustSourceImg;
-  const r = appState.currentResult;
-  const isComparing = appState.previewMode === 'adjust' && (appState.adjustComparing || appState.adjustHoldComparing);
+  const r = appState.editorResult;
+  const isComparing = !!(appState.adjustComparing || appState.adjustHoldComparing);
   const activeAdj = hasActiveAdjustments(appState.adjust);
-  const useCanvas = !isComparing && (appState.previewMode === 'adjust' || activeAdj);
 
   if (cmpBadge) cmpBadge.classList.toggle('visible', isComparing);
 
   const geom = computeAdjustedGeometry(img.naturalWidth || img.width, img.naturalHeight || img.height, appState.adjust);
   const effAspectId = getEffectiveAspectLabel(appState.adjust);
 
-  if (useCanvas) {
+  if (!isComparing) {
     const res = renderAdjustedCanvas(img, appState.adjust, 860);
     adjCanvas.width = res.canvas.width;
     adjCanvas.height = res.canvas.height;
@@ -4303,28 +4624,79 @@ function renderStudioPreviewStage() {
     : `${r.width}×${r.height}px (${effAspectId})${adjTag}`;
   metaEl.textContent = sizeText;
   provEl.textContent = [r.provider, r.model].filter(Boolean).join(' / ');
-  const pLbl = document.getElementById('previewRatioLabel');
-  if (pLbl) pLbl.textContent = activeAdj ? `${effAspectId} (補正)` : effAspectId;
+  if (rLbl) rLbl.textContent = activeAdj ? `${effAspectId} (補正)` : effAspectId;
   const dimNote = document.getElementById('adjCropDimNote');
   if (dimNote) dimNote.textContent = `${geom.cropW}×${geom.cropH}px`;
 
   updateCropOffsetUI();
   updateStageInteractiveOverlay();
-  updateStudioButtons();
+  updateEditorButtons();
 }
 
-function setPreviewMode(mode, silent = false) {
-  appState.previewMode = mode === 'adjust' ? 'adjust' : 'preview';
-  document.getElementById('modeTabPreviewBtn').classList.toggle('active', appState.previewMode === 'preview');
-  document.getElementById('modeTabAdjustBtn').classList.toggle('active', appState.previewMode === 'adjust');
-  document.getElementById('adjustControlsWrap').classList.toggle('active', appState.previewMode === 'adjust');
-  if (appState.previewMode !== 'adjust') {
-    appState.adjustComparing = false;
-    appState.adjustHoldComparing = false;
-    updateCompareBtnUI();
+function autoEnhanceEditorImage() {
+  if (!appState.adjustSourceImg) {
+    showToast('先に編集する画像を読み込んでください');
+    return;
   }
-  renderStudioPreviewStage();
-  if (!silent) scheduleDraftSave(500);
+  pushAdjustUndo();
+  try {
+    const img = appState.adjustSourceImg;
+    const c = document.createElement('canvas');
+    c.width = 128;
+    c.height = 128;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, 128, 128);
+    const data = ctx.getImageData(0, 0, 128, 128).data;
+    const hist = new Uint32Array(256);
+    let lumSum = 0;
+    let satSum = 0;
+    const total = 128 * 128;
+    for (let i = 0; i < data.length; i += 4) {
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      const lum = Math.min(255, Math.max(0, Math.round(0.299 * r + 0.587 * g + 0.114 * b)));
+      hist[lum]++;
+      lumSum += lum;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      satSum += mx > 0 ? (mx - mn) / mx : 0;
+    }
+    const meanLum = lumSum / total;
+    const meanSat = satSum / total;
+    let acc = 0, p2 = 0, p98 = 255;
+    for (let i = 0; i < 256; i++) {
+      acc += hist[i];
+      if (acc >= total * 0.02) { p2 = i; break; }
+    }
+    acc = 0;
+    for (let i = 255; i >= 0; i--) {
+      acc += hist[i];
+      if (acc >= total * 0.02) { p98 = i; break; }
+    }
+    const dynRange = Math.max(30, p98 - p2);
+
+    // Balanced, natural auto-develop values
+    const targetBright = Math.round(Math.max(92, Math.min(116, 100 + (126 - meanLum) * 0.18)));
+    const targetContrast = Math.round(Math.max(102, Math.min(118, 104 + Math.max(0, (215 - dynRange) * 0.09))));
+    const targetSat = Math.round(Math.max(102, Math.min(118, 106 + Math.max(0, (0.38 - meanSat) * 28))));
+    const targetShadows = meanLum < 118 ? Math.round(Math.min(24, (118 - meanLum) * 0.35 + 8)) : 10;
+    const targetHighlights = p98 > 240 ? -10 : -4;
+    const targetAmbience = 12;
+
+    appState.adjust.brightness = targetBright;
+    appState.adjust.contrast = targetContrast;
+    appState.adjust.saturation = targetSat;
+    appState.adjust.shadows = targetShadows;
+    appState.adjust.highlights = targetHighlights;
+    appState.adjust.ambience = targetAmbience;
+    appState.adjust.preset = 'custom';
+    delete appState.adjust.disabledTools.tune;
+
+    syncAdjustControlsUI();
+    renderEditorPreviewStage();
+    scheduleDraftSave(500);
+    showToast('自動補正（オート）を適用しました');
+  } catch (err) {
+    showToast('自動補正の計算に失敗しました');
+  }
 }
 
 function selectAdjustTool(toolKey, silent = false) {
@@ -4344,14 +4716,14 @@ function selectAdjustTool(toolKey, silent = false) {
 function pushAdjustUndo() {
   if (appState.adjustUndoStack.length >= 25) appState.adjustUndoStack.shift();
   appState.adjustUndoStack.push(JSON.parse(JSON.stringify(appState.adjust)));
-  updateStudioButtons();
+  updateEditorButtons();
 }
 
 function undoAdjust() {
   if (!appState.adjustUndoStack.length) return;
   appState.adjust = normalizeAdjustState(appState.adjustUndoStack.pop());
   syncAdjustControlsUI();
-  renderStudioPreviewStage();
+  renderEditorPreviewStage();
   scheduleDraftSave(500);
   showToast('1手前の補正に戻しました');
 }
@@ -4363,7 +4735,7 @@ function resetAdjustments() {
   appState.adjustComparing = false;
   appState.adjustHoldComparing = false;
   syncAdjustControlsUI();
-  renderStudioPreviewStage();
+  renderEditorPreviewStage();
   scheduleDraftSave(500);
   showToast('すべての補正をリセットしました');
 }
@@ -4375,7 +4747,7 @@ function resetSingleTool(toolKey) {
     appState.adjust.preset = 'none';
     appState.adjust.splitTone = '';
   } else if (toolKey === 'tune') {
-    ['brightness', 'contrast', 'saturation', 'ambience', 'highlights', 'shadows', 'temperature', 'fade', 'vignette', 'splitTone'].forEach(k => { appState.adjust[k] = def[k]; });
+    ['brightness', 'contrast', 'saturation', 'ambience', 'highlights', 'shadows', 'temperature', 'tint', 'fade', 'vignette', 'splitTone'].forEach(k => { appState.adjust[k] = def[k]; });
   } else if (toolKey === 'detail') {
     ['structure', 'sharpness', 'grain'].forEach(k => { appState.adjust[k] = def[k]; });
   } else if (toolKey === 'drama') {
@@ -4386,11 +4758,11 @@ function resetSingleTool(toolKey) {
     appState.adjust.spots = [];
     appState.adjust.selectedSpotId = null;
   } else if (toolKey === 'crop') {
-    ['cropRatio', 'cropOffsetX', 'cropOffsetY', 'flipX', 'rotation'].forEach(k => { appState.adjust[k] = def[k]; });
+    ['cropRatio', 'cropOffsetX', 'cropOffsetY', 'flipX', 'rotation', 'tilt'].forEach(k => { appState.adjust[k] = def[k]; });
   }
   delete appState.adjust.disabledTools[toolKey];
   syncAdjustControlsUI();
-  renderStudioPreviewStage();
+  renderEditorPreviewStage();
   scheduleDraftSave(500);
   showToast('ツールをリセットしました');
 }
@@ -4401,7 +4773,7 @@ function toggleStackToolEnabled(toolKey, e) {
   if (appState.adjust.disabledTools[toolKey]) delete appState.adjust.disabledTools[toolKey];
   else appState.adjust.disabledTools[toolKey] = true;
   syncAdjustControlsUI();
-  renderStudioPreviewStage();
+  renderEditorPreviewStage();
   scheduleDraftSave(500);
 }
 
@@ -4440,10 +4812,10 @@ function onAdjustSliderStart() {
 }
 
 function onAdjustSliderInput(key, rawVal) {
-  const val = parseInt(rawVal, 10);
+  const val = key === 'tilt' ? parseFloat(rawVal) : parseInt(rawVal, 10);
   if (isNaN(val)) return;
   appState.adjust[key] = val;
-  if (['brightness', 'contrast', 'saturation', 'ambience', 'highlights', 'shadows', 'temperature', 'fade', 'vignette'].includes(key)) {
+  if (['brightness', 'contrast', 'saturation', 'ambience', 'highlights', 'shadows', 'temperature', 'tint', 'fade', 'vignette'].includes(key)) {
     delete appState.adjust.disabledTools.tune;
     appState.adjust.preset = 'custom';
     appState.adjust.splitTone = '';
@@ -4454,7 +4826,7 @@ function onAdjustSliderInput(key, rawVal) {
     delete appState.adjust.disabledTools.drama;
   } else if (['blurStrength', 'blurTransition'].includes(key)) {
     delete appState.adjust.disabledTools.blur;
-  } else if (['cropOffsetX', 'cropOffsetY'].includes(key)) {
+  } else if (['cropOffsetX', 'cropOffsetY', 'tilt'].includes(key)) {
     delete appState.adjust.disabledTools.crop;
   }
   syncAdjustSliderLabels();
@@ -4468,7 +4840,7 @@ function resetFocusCenter() {
   appState.adjust.focusX = 0.5;
   appState.adjust.focusY = 0.5;
   syncAdjustControlsUI();
-  renderStudioPreviewStage();
+  renderEditorPreviewStage();
   scheduleDraftSave(500);
   showToast('ピント中心を中央に戻しました');
 }
@@ -4493,7 +4865,7 @@ function addSelectiveSpot(nx = 0.5, ny = 0.5) {
   appState.adjust.selectedSpotId = id;
   delete appState.adjust.disabledTools.selective;
   syncAdjustControlsUI();
-  renderStudioPreviewStage();
+  renderEditorPreviewStage();
   scheduleDraftSave(500);
 }
 
@@ -4524,7 +4896,7 @@ function deleteSelectedSpot() {
   appState.adjust.spots = (appState.adjust.spots || []).filter(s => s.id !== id);
   appState.adjust.selectedSpotId = appState.adjust.spots[0]?.id || null;
   syncAdjustControlsUI();
-  renderStudioPreviewStage();
+  renderEditorPreviewStage();
   scheduleDraftSave(500);
   showToast('スポットを削除しました');
 }
@@ -4578,7 +4950,7 @@ function applyDevelopPreset(presetId) {
   delete appState.adjust.disabledTools.detail;
   delete appState.adjust.disabledTools.drama;
   syncAdjustControlsUI();
-  renderStudioPreviewStage();
+  renderEditorPreviewStage();
   scheduleDraftSave(500);
   showToast(`ルック「${p.label}」を適用しました`);
 }
@@ -4592,7 +4964,7 @@ function setAdjustCropRatio(ratioId) {
   appState.adjust.cropOffsetY = 0;
   delete appState.adjust.disabledTools.crop;
   syncAdjustControlsUI();
-  renderStudioPreviewStage();
+  renderEditorPreviewStage();
   scheduleDraftSave(500);
 }
 
@@ -4601,7 +4973,7 @@ function toggleAdjustFlip() {
   appState.adjust.flipX = !appState.adjust.flipX;
   delete appState.adjust.disabledTools.crop;
   syncAdjustControlsUI();
-  renderStudioPreviewStage();
+  renderEditorPreviewStage();
   scheduleDraftSave(500);
 }
 
@@ -4612,7 +4984,7 @@ function rotateAdjust90() {
   appState.adjust.cropOffsetY = 0;
   delete appState.adjust.disabledTools.crop;
   syncAdjustControlsUI();
-  renderStudioPreviewStage();
+  renderEditorPreviewStage();
   scheduleDraftSave(500);
 }
 
@@ -4626,7 +4998,7 @@ function onCompareHoldStart() {
     compareHeld = true;
     appState.adjustHoldComparing = true;
     updateCompareBtnUI();
-    renderStudioPreviewStage();
+    renderEditorPreviewStage();
   }, 160);
 }
 function onCompareHoldEnd() {
@@ -4634,7 +5006,7 @@ function onCompareHoldEnd() {
   if (appState.adjustHoldComparing) {
     appState.adjustHoldComparing = false;
     updateCompareBtnUI();
-    renderStudioPreviewStage();
+    renderEditorPreviewStage();
   }
 }
 function toggleCompareBefore() {
@@ -4642,7 +5014,7 @@ function toggleCompareBefore() {
   if (!appState.adjustSourceImg) return;
   appState.adjustComparing = !appState.adjustComparing;
   updateCompareBtnUI();
-  renderStudioPreviewStage();
+  renderEditorPreviewStage();
 }
 function updateCompareBtnUI() {
   const btn = document.getElementById('compareBeforeBtn');
@@ -4697,6 +5069,7 @@ function syncAdjustSliderLabels() {
   document.getElementById('adjHighlightsVal').textContent = fmtSigned(a.highlights || 0);
   document.getElementById('adjShadowsVal').textContent = fmtSigned(a.shadows || 0);
   document.getElementById('adjTemperatureVal').textContent = fmtSigned(a.temperature || 0);
+  document.getElementById('adjTintVal').textContent = fmtSigned(a.tint || 0);
   document.getElementById('adjFadeVal').textContent = String(a.fade || 0);
   document.getElementById('adjVignetteVal').textContent = `${a.vignette || 0}%`;
   document.getElementById('adjStructureVal').textContent = `${a.structure || 0}%`;
@@ -4706,6 +5079,8 @@ function syncAdjustSliderLabels() {
   document.getElementById('adjDramaSatVal').textContent = fmtSigned(a.dramaSat || 0);
   document.getElementById('adjBlurStrengthVal').textContent = `${a.blurStrength || 0}%`;
   document.getElementById('adjBlurTransitionVal').textContent = `${a.blurTransition || 45}%`;
+  const tVal = Number(a.tilt) || 0;
+  document.getElementById('adjTiltVal').textContent = `${tVal > 0 ? '+' : ''}${tVal}°`;
   document.getElementById('adjCropXVal').textContent = `${(a.cropOffsetX || 0) > 0 ? '+' : ''}${a.cropOffsetX || 0}%`;
   document.getElementById('adjCropYVal').textContent = `${(a.cropOffsetY || 0) > 0 ? '+' : ''}${a.cropOffsetY || 0}%`;
 }
@@ -4719,6 +5094,7 @@ function syncAdjustControlsUI() {
   document.getElementById('adjHighlights').value = a.highlights || 0;
   document.getElementById('adjShadows').value = a.shadows || 0;
   document.getElementById('adjTemperature').value = a.temperature || 0;
+  document.getElementById('adjTint').value = a.tint || 0;
   document.getElementById('adjFade').value = a.fade || 0;
   document.getElementById('adjVignette').value = a.vignette || 0;
   document.getElementById('adjStructure').value = a.structure || 0;
@@ -4728,6 +5104,7 @@ function syncAdjustControlsUI() {
   document.getElementById('adjDramaSat').value = a.dramaSat || 0;
   document.getElementById('adjBlurStrength').value = a.blurStrength || 0;
   document.getElementById('adjBlurTransition').value = a.blurTransition || 45;
+  document.getElementById('adjTilt').value = Number(a.tilt) || 0;
   document.getElementById('adjCropX').value = a.cropOffsetX || 0;
   document.getElementById('adjCropY').value = a.cropOffsetY || 0;
   syncAdjustSliderLabels();
@@ -4741,7 +5118,7 @@ function syncAdjustControlsUI() {
   if (flipBtn) flipBtn.classList.toggle('active-toggle', !!a.flipX);
   const rotBtn = document.getElementById('adjRotateBtn');
   if (rotBtn) rotBtn.textContent = `↻ 90°回転 (${a.rotation || 0}°)`;
-  updateStudioButtons();
+  updateEditorButtons();
 }
 
 async function handleAdjustLocalUpload(e) {
@@ -4758,7 +5135,7 @@ async function handleAdjustLocalUpload(e) {
       : Math.abs(w / h - 3 / 4) < 0.08 ? '3:4'
       : Math.abs(w / h - 21 / 9) < 0.12 ? '21:9'
       : Math.abs(w / h - 1) < 0.06 ? '1:1' : `${w}:${h}`;
-    appState.currentResult = {
+    appState.editorResult = {
       dataUrl: decoded.dataUrl,
       width: w,
       height: h,
@@ -4776,12 +5153,13 @@ async function handleAdjustLocalUpload(e) {
     appState.adjustUndoStack = [];
     appState.adjustComparing = false;
     appState.adjustHoldComparing = false;
-    if (ratioGuess === '16:9') appState.saveCategory = 'pc_wall';
-    else if (ratioGuess === '9:16') appState.saveCategory = 'mobile_wall';
-    else appState.saveCategory = 'landscape';
-    updateSaveCategoryLabel();
+    if (ratioGuess === '16:9') appState.editorSaveCategory = 'pc_wall';
+    else if (ratioGuess === '9:16') appState.editorSaveCategory = 'mobile_wall';
+    else appState.editorSaveCategory = 'landscape';
+    updateEditorSaveCategoryLabel();
     syncAdjustControlsUI();
-    setPreviewMode('adjust');
+    renderEditorPreviewStage();
+    updateEditorButtons();
     saveStudioDraftNow();
     showToast(`「${file.name}」を元解像度（${w}×${h}）で読み込みました`);
   } catch (err) {
@@ -4796,7 +5174,7 @@ async function openSceneInAdjustMode(sceneId) {
   if (!scene) return;
   try {
     const img = await loadImage(scene.dataUrl);
-    appState.currentResult = {
+    appState.editorResult = {
       dataUrl: scene.dataUrl,
       width: img.naturalWidth || img.width,
       height: img.naturalHeight || img.height,
@@ -4809,27 +5187,27 @@ async function openSceneInAdjustMode(sceneId) {
       sourceSceneId: scene.id,
       title: scene.title || ''
     };
-    appState.saveCategory = scene.category || 'landscape';
-    updateSaveCategoryLabel();
+    appState.editorSaveCategory = scene.category || 'landscape';
+    updateEditorSaveCategoryLabel();
     appState.adjustSourceImg = img;
     appState.adjust = createDefaultAdjust();
     appState.adjustUndoStack = [];
     appState.adjustComparing = false;
     appState.adjustHoldComparing = false;
     closeDetailModal();
-    switchView('studio');
     syncAdjustControlsUI();
-    setPreviewMode('adjust');
+    renderEditorPreviewStage();
+    updateEditorButtons();
+    switchView('editor');
     saveStudioDraftNow();
-    setTimeout(() => document.getElementById('studioPreviewPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
-    showToast(`「${scene.title || '画像'}」を画像補正モードで開きました`);
+    showToast(`「${scene.title || '画像'}」を画像編集タブで開きました`);
   } catch (err) {
     showToast('画像の読み込みに失敗しました');
   }
 }
 
-async function getEffectiveCurrentImage(format = 'png') {
-  const r = appState.currentResult;
+async function getEffectiveEditorImage(format = 'png') {
+  const r = appState.editorResult;
   const ext = format === 'jpg' ? 'jpg' : 'png';
   const mime = ext === 'jpg' ? 'image/jpeg' : 'image/png';
   const quality = ext === 'jpg' ? 0.94 : undefined;
@@ -4874,51 +5252,43 @@ async function getEffectiveCurrentImage(format = 'png') {
   };
 }
 
-async function openCurrentPreviewLightbox() {
-  if (!appState.currentResult) return;
+async function getEffectiveCurrentImage(format = 'png') {
+  const r = appState.currentResult;
+  const ext = format === 'jpg' ? 'jpg' : 'png';
+  const blob = await dataUrlToFormatBlob(r.dataUrl, ext);
+  return {
+    blob,
+    dataUrl: r.dataUrl,
+    width: r.width,
+    height: r.height,
+    aspectId: r.aspectId || '16:9'
+  };
+}
+
+function openCurrentPreviewLightbox() {
+  if (!appState.currentResult || !appState.currentResult.dataUrl) return;
+  openLightbox(appState.currentResult.dataUrl);
+}
+
+function openEditorPreviewLightbox() {
+  if (!appState.editorResult) return;
   if (appState.adjustSourceImg && hasActiveAdjustments(appState.adjust) && !(appState.adjustComparing || appState.adjustHoldComparing)) {
     const rendered = renderAdjustedCanvas(appState.adjustSourceImg, appState.adjust, 1920);
     openLightbox(rendered.canvas.toDataURL('image/png'));
   } else {
-    openLightbox(appState.currentResult.dataUrl);
+    openLightbox(appState.editorResult.dataUrl);
   }
 }
 
+/* --- Studio Export Actions --- */
 async function saveCurrentToGallery(overwrite = false) {
   if (!appState.currentResult) return;
   const r = appState.currentResult;
   const out = await getEffectiveCurrentImage('png');
 
-  if (overwrite && r.sourceSceneId) {
-    const existing = appState.scenes.find(s => s.id === r.sourceSceneId);
-    if (existing) {
-      existing.dataUrl = out.dataUrl;
-      existing.width = out.width;
-      existing.height = out.height;
-      existing.aspectId = out.aspectId;
-      existing.category = appState.saveCategory || existing.category;
-      await dbPut(existing);
-      const newImg = await loadImage(out.dataUrl);
-      appState.currentResult = { ...r, dataUrl: out.dataUrl, width: out.width, height: out.height, aspectId: out.aspectId };
-      appState.adjustSourceImg = newImg;
-      appState.adjust = createDefaultAdjust();
-      appState.adjustUndoStack = [];
-      syncAdjustControlsUI();
-      renderStudioPreviewStage();
-      updateStatsUI();
-      renderGallery();
-      saveStudioDraftNow();
-      showToast(`「${existing.title || '画像'}」を上書き保存しました（${out.width}×${out.height}px）`);
-      return;
-    }
-  }
-
   const pChip = appState.selectedPortraitIdx !== null ? appState.portraitChips[appState.selectedPortraitIdx]?.label : '';
   const lChip = appState.selectedLandscapeIdx !== null ? appState.landscapeChips[appState.selectedLandscapeIdx]?.label : '';
-  const baseTitle = r.title || (r.userPrompt ? r.userPrompt.slice(0, 18) : '') || pChip || lChip || `${out.aspectId} シーン`;
-  const title = (overwrite === false && r.sourceSceneId && hasActiveAdjustments(appState.adjust))
-    ? `${baseTitle}（補正）`
-    : baseTitle;
+  const title = r.title || (r.userPrompt ? r.userPrompt.slice(0, 18) : '') || pChip || lChip || `${out.aspectId} シーン`;
 
   const item = {
     id: 'sc_' + Date.now(),
@@ -4978,6 +5348,122 @@ async function shareCurrentImage() {
   } else {
     showToast('OS共有非対応のためPNG保存を実行します');
     downloadBlob(out.blob, filename);
+  }
+}
+
+/* --- Editor Export Actions --- */
+async function saveEditorToGallery(overwrite = false) {
+  if (!appState.editorResult) return;
+  const r = appState.editorResult;
+  const out = await getEffectiveEditorImage('png');
+
+  if (overwrite && r.sourceSceneId) {
+    const existing = appState.scenes.find(s => s.id === r.sourceSceneId);
+    if (existing) {
+      existing.dataUrl = out.dataUrl;
+      existing.width = out.width;
+      existing.height = out.height;
+      existing.aspectId = out.aspectId;
+      existing.category = appState.editorSaveCategory || existing.category;
+      await dbPut(existing);
+      const newImg = await loadImage(out.dataUrl);
+      appState.editorResult = { ...r, dataUrl: out.dataUrl, width: out.width, height: out.height, aspectId: out.aspectId };
+      appState.adjustSourceImg = newImg;
+      appState.adjust = createDefaultAdjust();
+      appState.adjustUndoStack = [];
+      syncAdjustControlsUI();
+      renderEditorPreviewStage();
+      updateStatsUI();
+      renderGallery();
+      saveStudioDraftNow();
+      showToast(`「${existing.title || '画像'}」を上書き保存しました（${out.width}×${out.height}px）`);
+      return;
+    }
+  }
+
+  const baseTitle = r.title || (r.userPrompt ? r.userPrompt.slice(0, 18) : '') || `${out.aspectId} シーン`;
+  const title = hasActiveAdjustments(appState.adjust) ? `${baseTitle}（編集）` : baseTitle;
+
+  const item = {
+    id: 'sc_' + Date.now(),
+    title,
+    category: appState.editorSaveCategory || 'landscape',
+    aspectId: out.aspectId,
+    width: out.width,
+    height: out.height,
+    prompt: r.prompt || '',
+    provider: r.provider || '画像編集',
+    model: r.model || '',
+    dataUrl: out.dataUrl,
+    createdAt: Date.now()
+  };
+  await dbPut(item);
+  appState.scenes.unshift(item);
+  updateStatsUI();
+  renderGallery();
+  const catLabel = getCategoryLabel(item.category);
+  showToast(`ギャラリー（${catLabel}）に新規保存しました（${out.width}×${out.height}px）`);
+}
+
+async function copyEditorImage() {
+  if (!appState.editorResult) return;
+  const out = await getEffectiveEditorImage('png');
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': out.blob })]);
+      showToast(`クリップボードにコピーしました (${out.width}×${out.height} / ${Math.round(out.blob.size / 1024)}KB)`);
+      return;
+    }
+    throw new Error('unsupported');
+  } catch (e) {
+    showToast('直接コピー非対応の環境です。PNG/JPG保存をご利用ください');
+  }
+}
+
+async function downloadEditorImage(format) {
+  if (!appState.editorResult) return;
+  const ext = format === 'jpg' ? 'jpg' : 'png';
+  const out = await getEffectiveEditorImage(ext);
+  const stamp = new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '');
+  downloadBlob(out.blob, `SceneFlow_edit_${out.aspectId.replace(':', 'x')}_${out.width}x${out.height}_${stamp}.${ext}`);
+}
+
+async function shareEditorImage() {
+  if (!appState.editorResult) return;
+  const out = await getEffectiveEditorImage('png');
+  const filename = `SceneFlow_edit_${out.aspectId.replace(':', 'x')}.png`;
+  const file = new File([out.blob], filename, { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: 'SceneFlow Edited Image' });
+    } catch (e) {
+      if (e.name !== 'AbortError') showToast('共有をキャンセルしました');
+    }
+  } else {
+    showToast('OS共有非対応のためPNG保存を実行します');
+    downloadBlob(out.blob, filename);
+  }
+}
+
+async function useEditorImageAsRef() {
+  if (!appState.editorResult) return;
+  const out = await getEffectiveEditorImage('png');
+  setRefImage(out.dataUrl, `参照: ${appState.editorResult.title || '編集画像'} (${out.aspectId})`);
+  switchView('studio');
+  showToast('編集画像を参照画像にセットしました');
+}
+
+async function sendEditorToStampFlow() {
+  if (!appState.editorResult) {
+    showToast('送信する画像がありません', true);
+    return;
+  }
+  try {
+    const eff = await getEffectiveEditorImage('png');
+    const title = appState.editorResult.title || appState.editorResult.prompt || 'SceneFlow編集画像';
+    await sendToStampFlow(eff.dataUrl, title);
+  } catch (e) {
+    showToast('送信画像の準備に失敗しました: ' + (e.message || e), true);
   }
 }
 
@@ -5176,7 +5662,8 @@ async function detailAction(act) {
 function renderCategoryModalList() {
   const cur = appState.categoryModalTarget === 'detail'
     ? (appState.scenes.find(x => x.id === appState.detailSceneId)?.category || 'landscape')
-    : (appState.categoryModalTarget === 'manage' ? appState.galleryCategory : appState.saveCategory);
+    : (appState.categoryModalTarget === 'manage' ? appState.galleryCategory
+      : (appState.categoryModalTarget === 'editor' ? appState.editorSaveCategory : appState.saveCategory));
   const builtInIds = new Set(GALLERY_CATEGORIES.map(c => c.id));
   const grid = document.getElementById('categoryCardGrid');
   grid.innerHTML = getAllCategories().map(c => {
@@ -5193,7 +5680,7 @@ function renderCategoryModalList() {
 }
 
 function openCategoryModal(target) {
-  appState.categoryModalTarget = target === 'detail' ? 'detail' : (target === 'manage' ? 'manage' : 'studio');
+  appState.categoryModalTarget = ['detail', 'manage', 'editor'].includes(target) ? target : 'studio';
   const inp = document.getElementById('newCustomCatInput');
   if (inp) inp.value = '';
   renderCategoryModalList();
@@ -5234,9 +5721,11 @@ function deleteCustomCategory(catId, e) {
       }
     }
     if (appState.saveCategory === catId) appState.saveCategory = 'landscape';
+    if (appState.editorSaveCategory === catId) appState.editorSaveCategory = 'landscape';
     if (appState.galleryCategory === catId) appState.galleryCategory = 'all';
     saveMeta();
     updateSaveCategoryLabel();
+    updateEditorSaveCategoryLabel();
     renderCategoryModalList();
     renderGallery();
     showToast(`カテゴリ「${target.label}」を削除しました`);
@@ -5255,6 +5744,10 @@ async function selectCategoryFromModal(catId) {
     }
   } else if (appState.categoryModalTarget === 'manage') {
     setGalleryCategory(catId);
+  } else if (appState.categoryModalTarget === 'editor') {
+    appState.editorSaveCategory = catId;
+    updateEditorSaveCategoryLabel();
+    scheduleDraftSave(400);
   } else {
     appState.saveCategory = catId;
     updateSaveCategoryLabel();
@@ -5704,12 +6197,13 @@ async function clearAllGallery() {
   await dbDeleteDraft(STUDIO_DRAFT_ID);
   appState.scenes = [];
   appState.favorites = {};
-  if (appState.currentResult && appState.currentResult.sourceSceneId) {
-    appState.currentResult.sourceSceneId = null;
+  if (appState.editorResult && appState.editorResult.sourceSceneId) {
+    appState.editorResult.sourceSceneId = null;
   }
   saveMeta();
   updateStatsUI();
   updateStudioButtons();
+  updateEditorButtons();
   renderGallery();
   showToast('ギャラリー画像とドラフトをすべて削除しました');
 }
@@ -5722,6 +6216,7 @@ function switchView(viewName) {
     btn.classList.toggle('active', btn.dataset.view === viewName);
   });
   if (viewName === 'studio') updateProviderStudioUI();
+  if (viewName === 'editor') renderEditorPreviewStage();
   if (viewName === 'gallery') renderGallery();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -5792,12 +6287,17 @@ async function initApp() {
   renderMySubjects();
   renderAllChips();
   updateSaveCategoryLabel();
+  updateEditorSaveCategoryLabel();
   updateSafeMarginUI();
   updateProviderSettingsUI();
   renderAllModelLists();
   syncAdjustControlsUI();
   selectAdjustTool('look', true);
+  renderStudioPreviewStage();
+  renderEditorPreviewStage();
+  renderSessionHistory();
   updateStudioButtons();
+  updateEditorButtons();
   updateStatsUI();
   renderGallery();
   updatePromptPreview();
