@@ -678,7 +678,7 @@
     box-shadow: 0 2px 8px rgba(59, 130, 246, 0.35);
   }
   .preview-stage canvas {
-    max-width: 100%; max-height: 100%; width: auto; height: auto;
+    width: 100%; height: 100%; max-width: 100%; max-height: 100%;
     object-fit: contain; display: none; position: relative; z-index: 2;
   }
   .compare-badge {
@@ -781,6 +781,159 @@
   .adjust-transform-row .btn { width: 100%; min-width: 0; }
   .btn-outline.active-toggle {
     background: var(--primary-soft); border-color: var(--primary); color: #60a5fa;
+  }
+
+
+  /* Snapseed-style Develop Studio */
+  .snapseed-tool-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
+    width: 100%;
+  }
+  .snapseed-tool-btn {
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text-muted); border-radius: 8px; padding: 7px 4px;
+    font-size: 0.69rem; font-weight: 700; cursor: pointer; transition: 0.14s;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; min-width: 0; text-align: center; position: relative;
+  }
+  .snapseed-tool-btn:hover { border-color: var(--border-light); color: var(--text); }
+  .snapseed-tool-btn.active {
+    background: var(--primary-soft); border-color: var(--primary); color: #93c5fd;
+    box-shadow: 0 0 0 1px var(--primary) inset;
+  }
+  .snapseed-tool-btn .tool-ico { font-size: 0.92rem; line-height: 1; }
+  .snapseed-tool-btn .tool-lbl {
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  }
+  .snapseed-tool-btn .tool-dot {
+    position: absolute; top: 4px; right: 4px; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--secondary); display: none;
+  }
+  .snapseed-tool-btn.has-edit .tool-dot { display: block; }
+
+  .tool-panel { display: none; flex-direction: column; gap: 7px; min-width: 0; }
+  .tool-panel.active { display: flex; }
+
+  /* Interactive Focus / Spot Overlay on Preview Stage */
+  .stage-interact-layer {
+    position: absolute; inset: 0; z-index: 6; pointer-events: none;
+    display: none;
+  }
+  .stage-interact-layer.active { display: block; }
+  .focus-reticle {
+    position: absolute; width: 42px; height: 42px; border-radius: 50%;
+    border: 2px solid #22d3ee; background: rgba(6, 182, 212, 0.14);
+    transform: translate(-50%, -50%); pointer-events: none;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 0 12px rgba(6, 182, 212, 0.45);
+    display: none;
+  }
+  .focus-reticle::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 6px; height: 6px; border-radius: 50%; background: #22d3ee;
+    transform: translate(-50%, -50%);
+  }
+  .spot-pin {
+    position: absolute; width: 24px; height: 24px; border-radius: 50%;
+    border: 2px solid #f1f5f9; background: rgba(59, 130, 246, 0.88);
+    color: #fff; font-size: 0.68rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    transform: translate(-50%, -50%); pointer-events: auto; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+  .spot-pin.selected {
+    border-color: #fbbf24; background: #f59e0b; color: #0b0f19;
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.35), 0 2px 10px rgba(0, 0, 0, 0.6);
+  }
+  .stage-tap-hint {
+    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    z-index: 6; background: rgba(11, 15, 25, 0.86); color: #67e8f9;
+    border: 1px solid rgba(6, 182, 212, 0.45);
+    padding: 3px 10px; border-radius: 999px; font-size: 0.67rem; font-weight: 700;
+    pointer-events: none; white-space: nowrap; max-width: 92%;
+    overflow: hidden; text-overflow: ellipsis; display: none;
+  }
+  .stage-tap-hint.visible { display: block; }
+
+  /* Edit Stack (Layer History) */
+  .edit-stack-list { display: flex; flex-direction: column; gap: 5px; }
+  .edit-stack-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 7px; padding: 6px 8px; font-size: 0.72rem; min-width: 0;
+  }
+  .edit-stack-item.is-off { opacity: 0.5; }
+  .edit-stack-main {
+    flex: 1; min-width: 0; cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .edit-stack-name {
+    font-weight: 700; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .edit-stack-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .stack-toggle-btn {
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--secondary); border-radius: 5px; padding: 2px 6px;
+    font-size: 0.65rem; font-weight: 800; cursor: pointer;
+  }
+  .stack-toggle-btn.off { color: var(--text-muted); }
+
+  /* Spot Chips */
+  .spot-chip-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+
+  /* My Subjects Strip */
+  .my-subjects-strip {
+    display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 4px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .my-subjects-strip::-webkit-scrollbar { display: none; }
+  .subject-card {
+    display: flex; align-items: center; gap: 7px; flex-shrink: 0;
+    background: var(--bg); border: 1.5px solid var(--border);
+    border-radius: 8px; padding: 5px 8px; cursor: pointer; transition: 0.14s;
+    max-width: 210px; min-width: 0;
+  }
+  .subject-card:hover { border-color: var(--border-light); background: var(--surface-2); }
+  .subject-card.active {
+    border-color: var(--secondary); background: rgba(6, 182, 212, 0.14);
+    box-shadow: 0 0 0 1px var(--secondary) inset;
+  }
+  .subject-thumb {
+    width: 34px; height: 34px; border-radius: 6px; object-fit: cover;
+    background: var(--surface-2); border: 1px solid var(--border); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: var(--text-muted);
+  }
+  .subject-info { flex: 1; min-width: 0; }
+  .subject-name {
+    font-size: 0.74rem; font-weight: 800; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .subject-sub {
+    font-size: 0.64rem; color: var(--text-muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .subject-edit-btn {
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text-muted); border-radius: 5px; padding: 2px 5px;
+    font-size: 0.64rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .subject-edit-btn:hover { color: var(--text); border-color: var(--border-light); }
+
+  /* Custom Category Row in Modal */
+  .cat-choice-row {
+    display: flex; align-items: stretch; gap: 6px;
+  }
+  .cat-choice-row .choice-card { flex: 1; min-width: 0; }
+  .cat-add-row {
+    display: flex; gap: 6px; margin-top: 12px; padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .cat-add-row .form-input { flex: 1; min-width: 0; }
+
+  @media (max-width: 430px) {
+    .snapseed-tool-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+    .snapseed-tool-btn { padding: 6px 2px; font-size: 0.64rem; }
+    .adjust-slider-row { grid-template-columns: 72px minmax(0, 1fr) 40px; gap: 6px; }
   }
 
   @media (max-width: 430px) {
@@ -890,7 +1043,13 @@
           </label>
         </div>
 
-        <h3><span>参照画像（任意・派生生成）</span></h3>
+        <h3>
+          <span>マイ被写体（人物・ペット・愛車など）</span>
+          <button type="button" class="btn btn-outline btn-xs" onclick="openMySubjectModal(null)">＋ 被写体を登録</button>
+        </h3>
+        <div id="mySubjectsStrip" class="my-subjects-strip"></div>
+
+        <h3><span>参照画像（任意・派生生成 / HEIC対応）</span></h3>
         <div class="ref-box">
           <img id="refImgThumb" class="ref-thumb" src="" alt="" style="display:none;">
           <div style="flex:1; min-width:0;">
@@ -898,7 +1057,7 @@
             <div style="display:flex; gap:5px; margin-top:6px; flex-wrap:wrap;">
               <label class="btn btn-outline btn-xs" style="cursor:pointer;">
                 端末から選択
-                <input type="file" id="refFileInput" accept="image/*" style="display:none;" onchange="handleRefImageUpload(event)">
+                <input type="file" id="refFileInput" accept="image/*,.heic,.heif" style="display:none;" onchange="handleRefImageUpload(event)">
               </label>
               <button type="button" id="useCurrentAsRefBtn" class="btn btn-outline btn-xs" onclick="useCurrentStudioAsRef()" disabled>直前生成をセット</button>
               <button type="button" id="clearRefBtn" class="btn btn-danger btn-xs" style="display:none;" onclick="clearRefImage()">解除</button>
@@ -992,7 +1151,12 @@
               <span id="studioLoadingText">画像を生成中…</span>
             </div>
             <img id="studioPreviewImg" src="" alt="Generated Scene" onclick="openCurrentPreviewLightbox()" style="cursor:zoom-in;">
-            <canvas id="adjustPreviewCanvas" onclick="openCurrentPreviewLightbox()" style="cursor:zoom-in;"></canvas>
+            <canvas id="adjustPreviewCanvas" onclick="handleAdjustCanvasClick(event)" style="cursor:zoom-in;"></canvas>
+            <div id="stageInteractLayer" class="stage-interact-layer">
+              <div id="focusReticle" class="focus-reticle"></div>
+              <div id="spotPinsContainer"></div>
+            </div>
+            <div id="stageTapHint" class="stage-tap-hint"></div>
             <div id="studioEmpty" class="preview-empty">
               表現モード・アスペクト比・プロンプトを設定して<br>「画像を生成」を押してください<br>
               <span style="font-size:0.72rem; opacity:0.8;">※画像補正モードから端末の写真を直接読み込むこともできます</span>
@@ -1005,12 +1169,12 @@
           <span id="studioProviderMeta" style="font-size:0.7rem;"></span>
         </div>
 
-        <!-- Pure Image Adjustment Controls (Non-Destructive) -->
+        <!-- Snapseed-Style Non-Destructive Develop Studio -->
         <div id="adjustControlsWrap" class="adjust-controls-wrap">
           <div class="adjust-toolbar">
             <label class="btn btn-outline btn-xs" style="cursor:pointer;">
               元画像（端末から読込）
-              <input type="file" id="adjustLocalFileInput" accept="image/*" style="display:none;" onchange="handleAdjustLocalUpload(event)">
+              <input type="file" id="adjustLocalFileInput" accept="image/*,.heic,.heif" style="display:none;" onchange="handleAdjustLocalUpload(event)">
             </label>
             <button type="button" id="compareBeforeBtn" class="btn btn-outline btn-xs"
               onpointerdown="onCompareHoldStart()" onpointerup="onCompareHoldEnd()" onpointerleave="onCompareHoldEnd()" onpointercancel="onCompareHoldEnd()"
@@ -1019,13 +1183,30 @@
             <button type="button" id="adjustResetBtn" class="btn btn-danger btn-xs" onclick="resetAdjustments()" disabled>補正リセット</button>
           </div>
 
-          <div class="adjust-section" style="border-top:none; padding-top:2px;">
-            <div class="adjust-section-title"><span>ワンタップ現像プリセット</span></div>
+          <!-- Snapseed Tool Selector -->
+          <div id="snapseedToolGrid" class="snapseed-tool-grid" role="tablist" aria-label="現像ツール選択">
+            <button type="button" class="snapseed-tool-btn active" data-tool="look" onclick="selectAdjustTool('look')"><span class="tool-ico">✦</span><span class="tool-lbl">ルック</span><span class="tool-dot"></span></button>
+            <button type="button" class="snapseed-tool-btn" data-tool="tune" onclick="selectAdjustTool('tune')"><span class="tool-ico">◐</span><span class="tool-lbl">調整</span><span class="tool-dot"></span></button>
+            <button type="button" class="snapseed-tool-btn" data-tool="detail" onclick="selectAdjustTool('detail')"><span class="tool-ico">◈</span><span class="tool-lbl">ディテール</span><span class="tool-dot"></span></button>
+            <button type="button" class="snapseed-tool-btn" data-tool="drama" onclick="selectAdjustTool('drama')"><span class="tool-ico">⚡</span><span class="tool-lbl">ドラマ</span><span class="tool-dot"></span></button>
+            <button type="button" class="snapseed-tool-btn" data-tool="blur" onclick="selectAdjustTool('blur')"><span class="tool-ico">◎</span><span class="tool-lbl">焦点ぼかし</span><span class="tool-dot"></span></button>
+            <button type="button" class="snapseed-tool-btn" data-tool="selective" onclick="selectAdjustTool('selective')"><span class="tool-ico">⊕</span><span class="tool-lbl">部分補正</span><span class="tool-dot"></span></button>
+            <button type="button" class="snapseed-tool-btn" data-tool="crop" onclick="selectAdjustTool('crop')"><span class="tool-ico">⌗</span><span class="tool-lbl">切抜・回転</span><span class="tool-dot"></span></button>
+            <button type="button" class="snapseed-tool-btn" data-tool="stack" onclick="selectAdjustTool('stack')"><span class="tool-ico">☰</span><span class="tool-lbl" id="stackToolCountLbl">履歴(0)</span><span class="tool-dot"></span></button>
+          </div>
+
+          <!-- TOOL 1: LOOK (Presets) -->
+          <div id="toolPanel-look" class="adjust-section tool-panel active">
+            <div class="adjust-section-title"><span>ルック（ワンタップ現像プリセット）</span></div>
             <div id="adjustPresetGrid" class="adjust-preset-grid"></div>
           </div>
 
-          <div class="adjust-section">
-            <div class="adjust-section-title"><span>トーン &amp; カラー補正</span></div>
+          <!-- TOOL 2: TUNE (Basic Tone & Develop) -->
+          <div id="toolPanel-tune" class="adjust-section tool-panel">
+            <div class="adjust-section-title">
+              <span>調整（基本トーン＆現像）</span>
+              <button type="button" class="btn btn-outline btn-xs" onclick="resetSingleTool('tune')">初期化</button>
+            </div>
             <div class="adjust-slider-row">
               <label for="adjBrightness">明るさ</label>
               <input type="range" id="adjBrightness" class="adjust-range" min="50" max="150" value="100" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('brightness', this.value)">
@@ -1042,6 +1223,21 @@
               <span id="adjSaturationVal" class="adjust-slider-val">100%</span>
             </div>
             <div class="adjust-slider-row">
+              <label for="adjAmbience">アンビエンス</label>
+              <input type="range" id="adjAmbience" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('ambience', this.value)">
+              <span id="adjAmbienceVal" class="adjust-slider-val">0</span>
+            </div>
+            <div class="adjust-slider-row">
+              <label for="adjHighlights">ハイライト</label>
+              <input type="range" id="adjHighlights" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('highlights', this.value)">
+              <span id="adjHighlightsVal" class="adjust-slider-val">0</span>
+            </div>
+            <div class="adjust-slider-row">
+              <label for="adjShadows">シャドウ</label>
+              <input type="range" id="adjShadows" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('shadows', this.value)">
+              <span id="adjShadowsVal" class="adjust-slider-val">0</span>
+            </div>
+            <div class="adjust-slider-row">
               <label for="adjTemperature">色温度</label>
               <input type="range" id="adjTemperature" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('temperature', this.value)">
               <span id="adjTemperatureVal" class="adjust-slider-val">0</span>
@@ -1051,30 +1247,122 @@
               <input type="range" id="adjFade" class="adjust-range" min="0" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('fade', this.value)">
               <span id="adjFadeVal" class="adjust-slider-val">0</span>
             </div>
-          </div>
-
-          <div class="adjust-section">
-            <div class="adjust-section-title"><span>写真質感・光学仕上げ</span></div>
             <div class="adjust-slider-row">
               <label for="adjVignette">周辺減光</label>
               <input type="range" id="adjVignette" class="adjust-range" min="0" max="100" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('vignette', this.value)">
               <span id="adjVignetteVal" class="adjust-slider-val">0%</span>
+            </div>
+          </div>
+
+          <!-- TOOL 3: DETAIL -->
+          <div id="toolPanel-detail" class="adjust-section tool-panel">
+            <div class="adjust-section-title">
+              <span>ディテール（質感・シャープ・粒状）</span>
+              <button type="button" class="btn btn-outline btn-xs" onclick="resetSingleTool('detail')">初期化</button>
+            </div>
+            <div class="adjust-slider-row">
+              <label for="adjStructure">ストラクチャ</label>
+              <input type="range" id="adjStructure" class="adjust-range" min="0" max="100" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('structure', this.value)">
+              <span id="adjStructureVal" class="adjust-slider-val">0%</span>
+            </div>
+            <div class="adjust-slider-row">
+              <label for="adjSharpness">シャープネス</label>
+              <input type="range" id="adjSharpness" class="adjust-range" min="0" max="100" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('sharpness', this.value)">
+              <span id="adjSharpnessVal" class="adjust-slider-val">0%</span>
             </div>
             <div class="adjust-slider-row">
               <label for="adjGrain">グレイン</label>
               <input type="range" id="adjGrain" class="adjust-range" min="0" max="100" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('grain', this.value)">
               <span id="adjGrainVal" class="adjust-slider-val">0%</span>
             </div>
+          </div>
+
+          <!-- TOOL 4: DRAMA -->
+          <div id="toolPanel-drama" class="adjust-section tool-panel">
+            <div class="adjust-section-title">
+              <span>ドラマ（力強い階調・コントラスト）</span>
+              <button type="button" class="btn btn-outline btn-xs" onclick="resetSingleTool('drama')">初期化</button>
+            </div>
             <div class="adjust-slider-row">
-              <label for="adjSharpness">シャープ</label>
-              <input type="range" id="adjSharpness" class="adjust-range" min="0" max="100" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('sharpness', this.value)">
-              <span id="adjSharpnessVal" class="adjust-slider-val">0%</span>
+              <label for="adjDramaStrength">ドラマ強さ</label>
+              <input type="range" id="adjDramaStrength" class="adjust-range" min="0" max="100" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('dramaStrength', this.value)">
+              <span id="adjDramaStrengthVal" class="adjust-slider-val">0%</span>
+            </div>
+            <div class="adjust-slider-row">
+              <label for="adjDramaSat">ドラマ彩度</label>
+              <input type="range" id="adjDramaSat" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('dramaSat', this.value)">
+              <span id="adjDramaSatVal" class="adjust-slider-val">0</span>
             </div>
           </div>
 
-          <div class="adjust-section">
+          <!-- TOOL 5: LENS BLUR -->
+          <div id="toolPanel-blur" class="adjust-section tool-panel">
             <div class="adjust-section-title">
-              <span>構図・トリミング &amp; 向き</span>
+              <span>焦点ぼかし（レンズぼかし）</span>
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="btn btn-outline btn-xs" onclick="resetFocusCenter()">中央リセット</button>
+                <button type="button" class="btn btn-outline btn-xs" onclick="resetSingleTool('blur')">初期化</button>
+              </div>
+            </div>
+            <div style="font-size:0.69rem; color:var(--text-muted); line-height:1.4;">
+              プレビュー画像をタップ／クリックするとピント中心位置を指定できます。
+            </div>
+            <div class="adjust-slider-row">
+              <label for="adjBlurStrength">ぼかし強さ</label>
+              <input type="range" id="adjBlurStrength" class="adjust-range" min="0" max="100" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('blurStrength', this.value)">
+              <span id="adjBlurStrengthVal" class="adjust-slider-val">0%</span>
+            </div>
+            <div class="adjust-slider-row">
+              <label for="adjBlurTransition">遷移幅</label>
+              <input type="range" id="adjBlurTransition" class="adjust-range" min="10" max="100" value="45" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('blurTransition', this.value)">
+              <span id="adjBlurTransitionVal" class="adjust-slider-val">45%</span>
+            </div>
+          </div>
+
+          <!-- TOOL 6: SELECTIVE SPOT ADJUST -->
+          <div id="toolPanel-selective" class="adjust-section tool-panel">
+            <div class="adjust-section-title">
+              <span>部分補正（スポット調整）</span>
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="btn btn-secondary btn-xs" onclick="addSelectiveSpot(0.5, 0.5)">＋ 追加</button>
+                <button type="button" class="btn btn-outline btn-xs" onclick="resetSingleTool('selective')">全削除</button>
+              </div>
+            </div>
+            <div style="font-size:0.69rem; color:var(--text-muted); line-height:1.4;">
+              プレビュー画像をタップ／クリックして補正ポイントを追加・移動できます。
+            </div>
+            <div id="selectiveSpotList" class="spot-chip-row"></div>
+            <div id="selectiveSpotSliders" style="display:none; flex-direction:column; gap:5px;">
+              <div class="adjust-slider-row">
+                <label for="adjSpotBright">明るさ</label>
+                <input type="range" id="adjSpotBright" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onSelectiveSliderInput('brightness', this.value)">
+                <span id="adjSpotBrightVal" class="adjust-slider-val">0</span>
+              </div>
+              <div class="adjust-slider-row">
+                <label for="adjSpotContrast">コントラスト</label>
+                <input type="range" id="adjSpotContrast" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onSelectiveSliderInput('contrast', this.value)">
+                <span id="adjSpotContrastVal" class="adjust-slider-val">0</span>
+              </div>
+              <div class="adjust-slider-row">
+                <label for="adjSpotSat">彩度</label>
+                <input type="range" id="adjSpotSat" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onSelectiveSliderInput('saturation', this.value)">
+                <span id="adjSpotSatVal" class="adjust-slider-val">0</span>
+              </div>
+              <div class="adjust-slider-row">
+                <label for="adjSpotRadius">影響半径</label>
+                <input type="range" id="adjSpotRadius" class="adjust-range" min="10" max="60" value="28" onpointerdown="onAdjustSliderStart()" oninput="onSelectiveSliderInput('radius', this.value)">
+                <span id="adjSpotRadiusVal" class="adjust-slider-val">28%</span>
+              </div>
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="button" class="btn btn-danger btn-xs" onclick="deleteSelectedSpot()">このスポットを削除</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOOL 7: CROP & ROTATE -->
+          <div id="toolPanel-crop" class="adjust-section tool-panel">
+            <div class="adjust-section-title">
+              <span>切り抜き &amp; 回転</span>
               <span id="adjCropDimNote" style="font-size:0.67rem; color:var(--text-muted); font-weight:600;">元比率維持</span>
             </div>
             <div id="cropRatioGrid" class="crop-ratio-grid"></div>
@@ -1092,6 +1380,14 @@
               <button type="button" id="adjFlipBtn" class="btn btn-outline btn-xs" onclick="toggleAdjustFlip()">⇄ 左右反転</button>
               <button type="button" id="adjRotateBtn" class="btn btn-outline btn-xs" onclick="rotateAdjust90()">↻ 90°回転 (0°)</button>
             </div>
+          </div>
+
+          <!-- TOOL 8: EDIT STACK (Layer History) -->
+          <div id="toolPanel-stack" class="adjust-section tool-panel">
+            <div class="adjust-section-title">
+              <span>編集履歴スタック（ON/OFF・個別削除）</span>
+            </div>
+            <div id="editStackList" class="edit-stack-list"></div>
           </div>
         </div>
 
@@ -1300,10 +1596,15 @@
           チップをデフォルトに戻す
         </button>
 
-        <h3><span>ギャラリーデータ管理</span></h3>
-        <button type="button" class="btn btn-danger btn-sm" onclick="confirmAction('ギャラリーに保存されたすべての画像を削除しますか？この操作は取り消せません。', clearAllGallery)">
-          ギャラリー画像をすべて削除
-        </button>
+        <h3><span>スタジオドラフト・ギャラリー管理</span></h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="confirmAction('自動保存されたスタジオの作業中ドラフトをクリアしますか？', clearStudioDraftManual)">
+            作業中ドラフトをクリア
+          </button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="confirmAction('ギャラリーに保存されたすべての画像を削除しますか？この操作は取り消せません。', clearAllGallery)">
+            ギャラリー画像をすべて削除
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -1371,12 +1672,54 @@
 
 <!-- ==================== MODAL: CATEGORY PICKER ==================== -->
 <div id="categoryModal" class="modal-backdrop" style="z-index:220;" onclick="if(event.target===this) closeCategoryModal()">
-  <div class="modal-box" style="max-width:400px;">
+  <div class="modal-box" style="max-width:420px;">
     <div class="modal-header">
-      <h3>カテゴリを選択</h3>
+      <h3>カテゴリを選択・管理</h3>
       <button type="button" class="close-btn" onclick="closeCategoryModal()">×</button>
     </div>
     <div id="categoryCardGrid" class="choice-card-grid"></div>
+    <div class="cat-add-row">
+      <input type="text" id="newCustomCatInput" class="form-input" placeholder="新しいカテゴリ名（例：旅行・愛車）" onkeydown="if(event.key==='Enter'){addCustomCategory();}">
+      <button type="button" class="btn btn-primary btn-sm" onclick="addCustomCategory()">追加</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: MY SUBJECT ==================== -->
+<div id="mySubjectModal" class="modal-backdrop" style="z-index:215;" onclick="if(event.target===this) closeMySubjectModal()">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="modal-header">
+      <h3 id="mySubjectModalTitle">マイ被写体を登録</h3>
+      <button type="button" class="close-btn" onclick="closeMySubjectModal()">×</button>
+    </div>
+    <div style="margin-bottom:10px;">
+      <label style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">被写体名（例：愛犬ポチ・愛車・自分のポートレート）</label>
+      <input type="text" id="mySubjectNameInput" class="form-input" placeholder="被写体名を入力">
+    </div>
+    <div style="margin-bottom:10px;">
+      <label style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">特徴プロンプト（外見・色・雰囲気など・日本語OK）</label>
+      <textarea id="mySubjectPromptInput" class="form-textarea" placeholder="例：白と茶色の柴犬、赤い首輪、元気な表情"></textarea>
+    </div>
+    <div style="margin-bottom:14px;">
+      <label style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:6px;">参照画像（任意・HEIC対応）</label>
+      <div class="ref-box">
+        <img id="mySubjectImgPreview" class="ref-thumb" src="" alt="" style="display:none;">
+        <div style="flex:1; min-width:0;">
+          <div id="mySubjectImgStatus" style="font-size:0.72rem; color:var(--text-muted);">未選択</div>
+          <div style="display:flex; gap:5px; margin-top:6px; flex-wrap:wrap;">
+            <label class="btn btn-outline btn-xs" style="cursor:pointer;">
+              画像を選択
+              <input type="file" id="mySubjectImgInput" accept="image/*,.heic,.heif" style="display:none;" onchange="handleMySubjectImgUpload(event)">
+            </label>
+            <button type="button" id="mySubjectClearImgBtn" class="btn btn-danger btn-xs" style="display:none;" onclick="clearMySubjectModalImg()">画像解除</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button type="button" id="mySubjectDeleteBtn" class="btn btn-danger" style="display:none;" onclick="deleteEditingMySubject()">削除</button>
+      <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveMySubject()">保存する</button>
+    </div>
   </div>
 </div>
 
@@ -1618,13 +1961,14 @@ const SORT_OPTIONS = [
 ];
 
 const DEVELOP_PRESETS = [
-  { id: 'none',        label: 'なし（リセット）',            values: { brightness: 100, contrast: 100, saturation: 100, temperature: 0,   fade: 0,  vignette: 0,  grain: 0,  sharpness: 0,  splitTone: '' } },
-  { id: 'clear',       label: 'クリア・鮮明',               values: { brightness: 104, contrast: 112, saturation: 112, temperature: 4,   fade: 0,  vignette: 10, grain: 0,  sharpness: 35, splitTone: '' } },
-  { id: 'film35',      label: '35mmフィルム',               values: { brightness: 102, contrast: 106, saturation: 92,  temperature: 10,  fade: 18, vignette: 26, grain: 32, sharpness: 10, splitTone: '' } },
-  { id: 'teal_orange', label: 'シネマ・ティール＆オレンジ', values: { brightness: 98,  contrast: 118, saturation: 114, temperature: -8,  fade: 10, vignette: 34, grain: 14, sharpness: 20, splitTone: 'teal_orange' } },
-  { id: 'mono',        label: 'モノクロ',                   values: { brightness: 102, contrast: 122, saturation: 0,   temperature: 0,   fade: 12, vignette: 28, grain: 24, sharpness: 25, splitTone: '' } },
-  { id: 'pastel',      label: 'ソフト・パステル',           values: { brightness: 108, contrast: 88,  saturation: 86,  temperature: 6,   fade: 24, vignette: 8,  grain: 6,  sharpness: 0,  splitTone: '' } },
-  { id: 'golden',      label: '暖色ゴールデン',             values: { brightness: 105, contrast: 108, saturation: 116, temperature: 28,  fade: 8,  vignette: 22, grain: 10, sharpness: 15, splitTone: '' } }
+  { id: 'none',        label: 'なし（リセット）',            values: { brightness: 100, contrast: 100, saturation: 100, ambience: 0,  highlights: 0,  shadows: 0,  temperature: 0,   fade: 0,  vignette: 0,  grain: 0,  structure: 0,  sharpness: 0,  dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
+  { id: 'clear',       label: 'クリア・鮮明',               values: { brightness: 104, contrast: 112, saturation: 112, ambience: 12, highlights: -6, shadows: 10, temperature: 4,   fade: 0,  vignette: 10, grain: 0,  structure: 24, sharpness: 35, dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
+  { id: 'film35',      label: '35mmフィルム',               values: { brightness: 102, contrast: 106, saturation: 92,  ambience: 6,  highlights: -8, shadows: 8,  temperature: 10,  fade: 18, vignette: 26, grain: 32, structure: 8,  sharpness: 10, dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
+  { id: 'teal_orange', label: 'シネマ・ティール＆オレンジ', values: { brightness: 98,  contrast: 118, saturation: 114, ambience: 14, highlights: -10,shadows: 6,  temperature: -8,  fade: 10, vignette: 34, grain: 14, structure: 18, sharpness: 20, dramaStrength: 18, dramaSat: -6,  splitTone: 'teal_orange' } },
+  { id: 'mono',        label: 'モノクロ',                   values: { brightness: 102, contrast: 122, saturation: 0,   ambience: 16, highlights: -6, shadows: 10, temperature: 0,   fade: 12, vignette: 28, grain: 24, structure: 26, sharpness: 25, dramaStrength: 20, dramaSat: 0,   splitTone: '' } },
+  { id: 'pastel',      label: 'ソフト・パステル',           values: { brightness: 108, contrast: 88,  saturation: 86,  ambience: -6, highlights: 10, shadows: 18, temperature: 6,   fade: 24, vignette: 8,  grain: 6,  structure: 0,  sharpness: 0,  dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
+  { id: 'golden',      label: '暖色ゴールデン',             values: { brightness: 105, contrast: 108, saturation: 116, ambience: 10, highlights: 6,  shadows: 10, temperature: 28,  fade: 8,  vignette: 22, grain: 10, structure: 10, sharpness: 15, dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
+  { id: 'dramatic',    label: 'ドラマチック現像',           values: { brightness: 96,  contrast: 120, saturation: 94,  ambience: 26, highlights: -18,shadows: 14, temperature: -4,  fade: 4,  vignette: 36, grain: 12, structure: 36, sharpness: 22, dramaStrength: 58, dramaSat: -14, splitTone: '' } }
 ];
 
 const CROP_RATIO_OPTIONS = [
@@ -1642,18 +1986,48 @@ function createDefaultAdjust() {
     brightness: 100,
     contrast: 100,
     saturation: 100,
+    ambience: 0,
+    highlights: 0,
+    shadows: 0,
     temperature: 0,
     fade: 0,
     vignette: 0,
-    grain: 0,
+    structure: 0,
     sharpness: 0,
+    grain: 0,
+    dramaStrength: 0,
+    dramaSat: 0,
+    blurStrength: 0,
+    blurTransition: 45,
+    focusX: 0.5,
+    focusY: 0.5,
+    spots: [],
+    selectedSpotId: null,
     splitTone: '',
     cropRatio: 'orig',
     cropOffsetX: 0,
     cropOffsetY: 0,
     flipX: false,
-    rotation: 0
+    rotation: 0,
+    disabledTools: {}
   };
+}
+
+function normalizeAdjustState(raw) {
+  const def = createDefaultAdjust();
+  if (!raw || typeof raw !== 'object') return def;
+  const out = { ...def, ...raw };
+  out.spots = Array.isArray(raw.spots) ? raw.spots.map(s => ({
+    id: String(s.id || ('sp_' + Math.random().toString(36).slice(2, 8))),
+    x: Math.max(0.02, Math.min(0.98, Number(s.x) || 0.5)),
+    y: Math.max(0.02, Math.min(0.98, Number(s.y) || 0.5)),
+    radius: Math.max(10, Math.min(60, Number(s.radius) || 28)),
+    brightness: Math.max(-50, Math.min(50, Number(s.brightness) || 0)),
+    contrast: Math.max(-50, Math.min(50, Number(s.contrast) || 0)),
+    saturation: Math.max(-50, Math.min(50, Number(s.saturation) || 0))
+  })) : [];
+  out.disabledTools = (raw.disabledTools && typeof raw.disabledTools === 'object') ? { ...raw.disabledTools } : {};
+  return out;
 }
 
 /* ==========================================================================
@@ -1702,11 +2076,19 @@ let appState = {
   chipEditMode: false,
   addingChipCategory: null,
 
+  mySubjects: [],
+  activeSubjectId: null,
+  editingSubjectId: null,
+  mySubjectPendingImg: null,
+
+  customCategories: [],
+
   refImageDataUrl: null,
   refImageLabel: '',
 
   currentResult: null, // { dataUrl, width, height, aspectId, prompt, provider, model, createdAt, sourceSceneId?, title? }
   previewMode: 'preview', // 'preview' | 'adjust'
+  activeAdjustTool: 'look',
   adjust: createDefaultAdjust(),
   adjustUndoStack: [],
   adjustComparing: false,
@@ -1794,6 +2176,14 @@ function loadSettings() {
   appState.estCost = parseFloat(safeGetLS('sc_estCost', '0')) || 0;
 
   try { appState.favorites = JSON.parse(safeGetLS('sc_favorites', '{}')) || {}; } catch (e) { appState.favorites = {}; }
+  try {
+    const ms = JSON.parse(safeGetLS('sc_mySubjects', '[]'));
+    appState.mySubjects = Array.isArray(ms) ? ms.filter(x => x && x.id && x.name) : [];
+  } catch (e) { appState.mySubjects = []; }
+  try {
+    const cc = JSON.parse(safeGetLS('sc_customCategories', '[]'));
+    appState.customCategories = Array.isArray(cc) ? cc.filter(x => x && x.id && x.label) : [];
+  } catch (e) { appState.customCategories = []; }
 
   const loadChips = (key, def) => {
     try {
@@ -1828,6 +2218,8 @@ function saveMeta() {
   safeSetLS('sc_genCount', String(appState.genCount));
   safeSetLS('sc_estCost', String(appState.estCost.toFixed(4)));
   safeSetLS('sc_favorites', JSON.stringify(appState.favorites));
+  safeSetLS('sc_mySubjects', JSON.stringify(appState.mySubjects));
+  safeSetLS('sc_customCategories', JSON.stringify(appState.customCategories));
   safeSetLS('sc_portraitChips', JSON.stringify(appState.portraitChips));
   safeSetLS('sc_landscapeChips', JSON.stringify(appState.landscapeChips));
   safeSetLS('sc_cameraChips', JSON.stringify(appState.cameraChips));
@@ -1841,9 +2233,13 @@ function saveMeta() {
    3. INDEXEDDB (SceneFlowDB)
    ========================================================================== */
 const DB_NAME = 'SceneFlowDB';
-const DB_VER = 1;
+const DB_VER = 2;
 const STORE_NAME = 'scenes';
+const DRAFT_STORE_NAME = 'studio_drafts';
+const STUDIO_DRAFT_ID = 'current_studio';
 let db = null;
+let draftSaveTimer = null;
+let lifecycleHooksBound = false;
 
 const FLOW_BRIDGE_DB_NAME = 'FlowBridgeDB';
 const FLOW_BRIDGE_DB_VER = 1;
@@ -1957,6 +2353,9 @@ function openDB() {
         if (!d.objectStoreNames.contains(STORE_NAME)) {
           d.createObjectStore(STORE_NAME, { keyPath: 'id' });
         }
+        if (!d.objectStoreNames.contains(DRAFT_STORE_NAME)) {
+          d.createObjectStore(DRAFT_STORE_NAME, { keyPath: 'id' });
+        }
       };
       req.onsuccess = (e) => { db = e.target.result; resolve(db); };
       req.onerror = () => resolve(null);
@@ -2008,6 +2407,176 @@ function dbClear() {
       tx.oncomplete = () => res();
       tx.onerror = () => rej(tx.error);
     } catch (e) { res(); }
+  });
+}
+
+function dbPutDraft(draftObj) {
+  if (!db || !db.objectStoreNames.contains(DRAFT_STORE_NAME)) return Promise.resolve(false);
+  return new Promise((res) => {
+    try {
+      const tx = db.transaction(DRAFT_STORE_NAME, 'readwrite');
+      tx.objectStore(DRAFT_STORE_NAME).put(draftObj);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    } catch (e) { res(false); }
+  });
+}
+
+function dbGetDraft(id = STUDIO_DRAFT_ID) {
+  if (!db || !db.objectStoreNames.contains(DRAFT_STORE_NAME)) return Promise.resolve(null);
+  return new Promise((res) => {
+    try {
+      const req = db.transaction(DRAFT_STORE_NAME, 'readonly').objectStore(DRAFT_STORE_NAME).get(id);
+      req.onsuccess = () => res(req.result || null);
+      req.onerror = () => res(null);
+    } catch (e) { res(null); }
+  });
+}
+
+function dbDeleteDraft(id = STUDIO_DRAFT_ID) {
+  if (!db || !db.objectStoreNames.contains(DRAFT_STORE_NAME)) return Promise.resolve(false);
+  return new Promise((res) => {
+    try {
+      const tx = db.transaction(DRAFT_STORE_NAME, 'readwrite');
+      tx.objectStore(DRAFT_STORE_NAME).delete(id);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    } catch (e) { res(false); }
+  });
+}
+
+function buildStudioDraftSnapshot() {
+  return {
+    id: STUDIO_DRAFT_ID,
+    updatedAt: Date.now(),
+    promptInput: document.getElementById('scenePromptInput')?.value || '',
+    realismMode: appState.realismMode,
+    aspectId: appState.aspectId,
+    safeMargin: !!appState.safeMargin,
+    autoEnhance: !!appState.autoEnhance,
+    saveCategory: appState.saveCategory,
+    selectedPortraitIdx: appState.selectedPortraitIdx,
+    selectedLandscapeIdx: appState.selectedLandscapeIdx,
+    selectedCameraIdxs: [...appState.selectedCameraIdxs],
+    activeSubjectId: appState.activeSubjectId,
+    refImageDataUrl: appState.refImageDataUrl || null,
+    refImageLabel: appState.refImageLabel || '',
+    currentResult: appState.currentResult ? { ...appState.currentResult } : null,
+    previewMode: appState.previewMode,
+    activeAdjustTool: appState.activeAdjustTool,
+    adjust: JSON.parse(JSON.stringify(appState.adjust))
+  };
+}
+
+function saveStudioDraftNow() {
+  clearTimeout(draftSaveTimer);
+  try {
+    const snap = buildStudioDraftSnapshot();
+    return dbPutDraft(snap);
+  } catch (e) {
+    return Promise.resolve(false);
+  }
+}
+
+function scheduleDraftSave(delay = 450) {
+  clearTimeout(draftSaveTimer);
+  draftSaveTimer = setTimeout(() => { saveStudioDraftNow(); }, delay);
+}
+
+async function restoreStudioDraftIfAvailable() {
+  try {
+    const draft = await dbGetDraft(STUDIO_DRAFT_ID);
+    if (!draft) return false;
+
+    if (typeof draft.promptInput === 'string') {
+      const pi = document.getElementById('scenePromptInput');
+      if (pi) pi.value = draft.promptInput;
+    }
+    if (draft.realismMode && REALISM_MODES.some(m => m.id === draft.realismMode)) appState.realismMode = draft.realismMode;
+    if (draft.aspectId && ASPECT_PRESETS.some(a => a.id === draft.aspectId)) appState.aspectId = draft.aspectId;
+    if (typeof draft.safeMargin === 'boolean') appState.safeMargin = draft.safeMargin;
+    if (typeof draft.autoEnhance === 'boolean') appState.autoEnhance = draft.autoEnhance;
+    if (draft.saveCategory && getAllCategories().some(c => c.id === draft.saveCategory)) appState.saveCategory = draft.saveCategory;
+
+    appState.selectedPortraitIdx = (typeof draft.selectedPortraitIdx === 'number' && appState.portraitChips[draft.selectedPortraitIdx]) ? draft.selectedPortraitIdx : null;
+    appState.selectedLandscapeIdx = (typeof draft.selectedLandscapeIdx === 'number' && appState.landscapeChips[draft.selectedLandscapeIdx]) ? draft.selectedLandscapeIdx : null;
+    appState.selectedCameraIdxs = Array.isArray(draft.selectedCameraIdxs) ? draft.selectedCameraIdxs.filter(i => typeof i === 'number' && appState.cameraChips[i]) : [];
+
+    appState.activeSubjectId = (draft.activeSubjectId && appState.mySubjects.some(s => s.id === draft.activeSubjectId)) ? draft.activeSubjectId : null;
+
+    if (draft.refImageDataUrl) {
+      setRefImage(draft.refImageDataUrl, draft.refImageLabel || '参照画像（復元）', true);
+    }
+
+    if (draft.adjust) {
+      appState.adjust = normalizeAdjustState(draft.adjust);
+    }
+    if (draft.activeAdjustTool) appState.activeAdjustTool = draft.activeAdjustTool;
+
+    if (draft.currentResult && draft.currentResult.dataUrl) {
+      try {
+        const img = await loadImage(draft.currentResult.dataUrl);
+        appState.currentResult = { ...draft.currentResult };
+        appState.adjustSourceImg = img;
+      } catch (e) {
+        appState.currentResult = null;
+        appState.adjustSourceImg = null;
+      }
+    }
+
+    document.getElementById('safeMarginToggle').checked = appState.safeMargin;
+    document.getElementById('autoEnhanceToggle').checked = appState.autoEnhance;
+    renderRealismModes();
+    renderAspectPresets();
+    renderMySubjects();
+    renderAllChips();
+    updateSaveCategoryLabel();
+    updateSafeMarginUI();
+    syncAdjustControlsUI();
+    selectAdjustTool(appState.activeAdjustTool || 'look', true);
+    setPreviewMode(draft.previewMode === 'adjust' && appState.currentResult ? 'adjust' : 'preview', true);
+    renderStudioPreviewStage();
+    updateStudioButtons();
+    updatePromptPreview();
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function clearStudioDraftManual() {
+  await dbDeleteDraft(STUDIO_DRAFT_ID);
+  appState.currentResult = null;
+  appState.adjustSourceImg = null;
+  appState.adjust = createDefaultAdjust();
+  appState.adjustUndoStack = [];
+  appState.selectedPortraitIdx = null;
+  appState.selectedLandscapeIdx = null;
+  appState.selectedCameraIdxs = [];
+  appState.activeSubjectId = null;
+  const pi = document.getElementById('scenePromptInput');
+  if (pi) pi.value = '';
+  clearRefImage(true);
+  renderMySubjects();
+  renderAllChips();
+  syncAdjustControlsUI();
+  setPreviewMode('preview', true);
+  renderStudioPreviewStage();
+  updateStudioButtons();
+  updatePromptPreview();
+  showToast('作業中ドラフトをクリアしました');
+}
+
+function initAppLifecycleHooks() {
+  if (lifecycleHooksBound) return;
+  lifecycleHooksBound = true;
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      saveStudioDraftNow();
+    }
+  });
+  window.addEventListener('pagehide', () => {
+    saveStudioDraftNow();
   });
 }
 
@@ -2283,6 +2852,61 @@ async function callGeminiApi({ modelId, apiKey, prompt, refImageDataUrl }) {
   return `data:${mime};base64,${imgPart.data}`;
 }
 
+function extractFalImageSrc(data) {
+  if (!data) return null;
+  if (Array.isArray(data.images) && data.images[0]) {
+    return data.images[0].url || data.images[0].image_url || (typeof data.images[0] === 'string' ? data.images[0] : null);
+  }
+  if (data.image?.url) return data.image.url;
+  if (typeof data.image === 'string') return data.image;
+  if (data.output?.url) return data.output.url;
+  if (Array.isArray(data.output?.images) && data.output.images[0]) {
+    return data.output.images[0].url || data.output.images[0].image_url || null;
+  }
+  if (data.response) return extractFalImageSrc(data.response);
+  return null;
+}
+
+async function pollFalQueue({ cleanModel, apiKey, statusUrl, responseUrl, requestId, onStatus }) {
+  const resolvedStatusUrl = statusUrl || (requestId ? `https://queue.fal.run/${cleanModel}/requests/${encodeURIComponent(requestId)}/status` : '');
+  const resolvedResponseUrl = responseUrl || (requestId ? `https://queue.fal.run/${cleanModel}/requests/${encodeURIComponent(requestId)}` : '');
+  if (!resolvedStatusUrl || !resolvedResponseUrl) {
+    throw new Error('fal.ai キューのステータスURLが取得できませんでした');
+  }
+
+  for (let i = 0; i < 60; i++) {
+    await new Promise(r => setTimeout(r, 2000));
+    const stData = await safeFetchJson(resolvedStatusUrl, {
+      method: 'GET',
+      headers: { 'Authorization': 'Key ' + apiKey }
+    }, 'fal');
+    const st = String(stData?.status || '').toUpperCase();
+    const pos = typeof stData?.queue_position === 'number' ? ` / 待機位置: ${stData.queue_position}` : '';
+    if (onStatus) onStatus(`fal.ai キュー処理中… (${st || 'IN_QUEUE'}${pos})`);
+    if (st === 'COMPLETED') {
+      if (onStatus) onStatus('fal.ai 生成結果を取得中…');
+      const finalResUrl = stData?.response_url || resolvedResponseUrl;
+      return await safeFetchJson(finalResUrl, {
+        method: 'GET',
+        headers: { 'Authorization': 'Key ' + apiKey }
+      }, 'fal');
+    }
+    if (st === 'FAILED' || st === 'ERROR' || st === 'CANCELLED') {
+      const err = new Error(stData?.error || stData?.message || `fal.ai キュー処理が失敗しました (${st})`);
+      err.providerId = 'fal';
+      err.httpStatus = st;
+      err.requestUrl = sanitizeErrorUrl(resolvedStatusUrl);
+      err.rawResponse = JSON.stringify(stData, null, 2);
+      throw err;
+    }
+  }
+  const timeoutErr = new Error('fal.ai 非同期キュー処理がタイムアウトしました。時間をおいて再度お試しください。');
+  timeoutErr.providerId = 'fal';
+  timeoutErr.httpStatus = 'TIMEOUT';
+  timeoutErr.requestUrl = sanitizeErrorUrl(resolvedStatusUrl);
+  throw timeoutErr;
+}
+
 async function callFalApi({ modelId, apiKey, prompt, refImageDataUrl, aspect, onStatus }) {
   const cleanModel = String(modelId || '').replace(/^\/+/, '');
   const endpoint = `https://fal.run/${cleanModel}`;
@@ -2294,7 +2918,7 @@ async function callFalApi({ modelId, apiKey, prompt, refImageDataUrl, aspect, on
   if (refImageDataUrl) {
     payload.image_url = refImageDataUrl;
   }
-  const data = await safeFetchJson(endpoint, {
+  let data = await safeFetchJson(endpoint, {
     method: 'POST',
     headers: {
       'Authorization': 'Key ' + apiKey,
@@ -2303,15 +2927,26 @@ async function callFalApi({ modelId, apiKey, prompt, refImageDataUrl, aspect, on
     body: JSON.stringify(payload)
   }, 'fal');
 
-  let imgSrc = null;
-  if (Array.isArray(data?.images) && data.images[0]) {
-    imgSrc = data.images[0].url || data.images[0].image_url || null;
-  } else if (data?.image?.url) {
-    imgSrc = data.image.url;
-  } else if (data?.output?.url) {
-    imgSrc = data.output.url;
+  let imgSrc = extractFalImageSrc(data);
+  if (!imgSrc && (data?.status_url || data?.response_url || data?.request_id)) {
+    if (onStatus) onStatus('fal.ai 非同期キューの完了を待機中…');
+    data = await pollFalQueue({
+      cleanModel,
+      apiKey,
+      statusUrl: data.status_url,
+      responseUrl: data.response_url,
+      requestId: data.request_id,
+      onStatus
+    });
+    imgSrc = extractFalImageSrc(data);
   }
-  if (!imgSrc) throw new Error('fal.ai APIから画像が返されませんでした。モデルIDやプロンプトを確認してください。');
+
+  if (!imgSrc) {
+    const err = new Error('fal.ai APIから画像が返されませんでした。モデルIDやプロンプトを確認してください。');
+    err.providerId = 'fal';
+    err.rawResponse = JSON.stringify(data, null, 2);
+    throw err;
+  }
   if (/^https?:\/\//i.test(imgSrc)) {
     if (onStatus) onStatus('生成画像を読み込み中…');
     return await fetchImageUrlAsSafeDataUrl(imgSrc, 'fal');
@@ -2329,9 +2964,11 @@ function buildAssembledPrompt() {
   const landscapeChip = appState.selectedLandscapeIdx !== null ? appState.landscapeChips[appState.selectedLandscapeIdx] : null;
   const cameraChips = appState.selectedCameraIdxs.map(i => appState.cameraChips[i]).filter(Boolean);
   const userText = (document.getElementById('scenePromptInput')?.value || '').trim();
+  const activeSubj = appState.activeSubjectId ? appState.mySubjects.find(s => s.id === appState.activeSubjectId) : null;
 
   if (!appState.autoEnhance) {
     const rawParts = [];
+    if (activeSubj && activeSubj.prompt) rawParts.push(activeSubj.prompt);
     if (portraitChip) rawParts.push(portraitChip.prompt);
     if (landscapeChip) rawParts.push(landscapeChip.prompt);
     if (cameraChips.length) rawParts.push(cameraChips.map(c => c.prompt).join(', '));
@@ -2350,6 +2987,7 @@ function buildAssembledPrompt() {
   }
 
   const subjectParts = [];
+  if (activeSubj && activeSubj.prompt) subjectParts.push(activeSubj.prompt);
   if (portraitChip) subjectParts.push(portraitChip.prompt);
   if (landscapeChip) subjectParts.push(landscapeChip.prompt);
   if (userText) subjectParts.push(userText);
@@ -2375,6 +3013,7 @@ function updatePromptPreview() {
   if (!el) return;
   const prompt = buildAssembledPrompt();
   el.textContent = prompt || '（チップを選ぶかプロンプトを入力してください）';
+  scheduleDraftSave(600);
 }
 
 function setBusyState(busy, activeBtnId = null, label = '生成中…') {
@@ -2416,7 +3055,7 @@ async function generateScene(isRegen = false) {
   }
 
   const userText = (document.getElementById('scenePromptInput').value || '').trim();
-  const hasChip = appState.selectedPortraitIdx !== null || appState.selectedLandscapeIdx !== null || appState.selectedCameraIdxs.length > 0;
+  const hasChip = appState.selectedPortraitIdx !== null || appState.selectedLandscapeIdx !== null || appState.selectedCameraIdxs.length > 0 || !!appState.activeSubjectId;
   if (!userText && !hasChip && !appState.refImageDataUrl) {
     showToast('プロンプトを入力するか、チップ・参照画像を選択してください');
     return;
@@ -2472,6 +3111,7 @@ async function generateScene(isRegen = false) {
     syncAdjustControlsUI();
     renderStudioPreviewStage();
     updateStudioButtons();
+    saveStudioDraftNow();
     if (window.innerWidth < 820) {
       setTimeout(() => document.getElementById('studioPreviewPanel')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
     }
@@ -2592,10 +3232,169 @@ function autoSuggestSaveCategory() {
   updateSaveCategoryLabel();
 }
 
+function getAllCategories() {
+  return [...GALLERY_CATEGORIES, ...(Array.isArray(appState.customCategories) ? appState.customCategories : [])];
+}
+
 function updateSaveCategoryLabel() {
-  const cat = GALLERY_CATEGORIES.find(c => c.id === appState.saveCategory) || GALLERY_CATEGORIES[1];
+  const all = getAllCategories();
+  const cat = all.find(c => c.id === appState.saveCategory) || all[1] || GALLERY_CATEGORIES[1];
   const el = document.getElementById('studioSaveCatLabel');
   if (el) el.textContent = cat.label;
+}
+
+/* --- My Subjects (マイ被写体) --- */
+function renderMySubjects() {
+  const el = document.getElementById('mySubjectsStrip');
+  if (!el) return;
+  if (!appState.mySubjects.length) {
+    el.innerHTML = `<div style="font-size:0.72rem; color:var(--text-muted); padding:4px 2px;">未登録（「＋ 被写体を登録」でお気に入りの人物・ペット・愛車を保存できます）</div>`;
+    return;
+  }
+  el.innerHTML = appState.mySubjects.map(s => {
+    const active = appState.activeSubjectId === s.id;
+    const thumb = s.imageDataUrl
+      ? `<img class="subject-thumb" src="${s.imageDataUrl}" alt="${escapeHtml(s.name)}">`
+      : `<div class="subject-thumb">★</div>`;
+    return `
+      <div class="subject-card ${active ? 'active' : ''}" onclick="toggleSelectMySubject('${escapeAttr(s.id)}')">
+        ${thumb}
+        <div class="subject-info">
+          <div class="subject-name">${escapeHtml(s.name)}</div>
+          <div class="subject-sub">${escapeHtml(s.prompt || '参照画像のみ')}</div>
+        </div>
+        <button type="button" class="subject-edit-btn" onclick="openMySubjectModal('${escapeAttr(s.id)}', event)">編集</button>
+      </div>`;
+  }).join('');
+}
+
+function toggleSelectMySubject(id) {
+  if (appState.activeSubjectId === id) {
+    appState.activeSubjectId = null;
+    renderMySubjects();
+    updatePromptPreview();
+    showToast('マイ被写体の選択を解除しました');
+    return;
+  }
+  const subj = appState.mySubjects.find(s => s.id === id);
+  if (!subj) return;
+  appState.activeSubjectId = subj.id;
+  if (subj.imageDataUrl) {
+    setRefImage(subj.imageDataUrl, `マイ被写体: ${subj.name}`);
+  }
+  renderMySubjects();
+  updatePromptPreview();
+  showToast(`マイ被写体「${subj.name}」を選択しました`);
+}
+
+function openMySubjectModal(id, e) {
+  if (e) e.stopPropagation();
+  const existing = id ? appState.mySubjects.find(s => s.id === id) : null;
+  appState.editingSubjectId = existing ? existing.id : null;
+  appState.mySubjectPendingImg = existing ? (existing.imageDataUrl || null) : null;
+
+  document.getElementById('mySubjectModalTitle').textContent = existing ? 'マイ被写体を編集' : 'マイ被写体を登録';
+  document.getElementById('mySubjectNameInput').value = existing ? existing.name : '';
+  document.getElementById('mySubjectPromptInput').value = existing ? (existing.prompt || '') : '';
+  document.getElementById('mySubjectDeleteBtn').style.display = existing ? 'inline-flex' : 'none';
+  updateMySubjectModalImgUI();
+  document.getElementById('mySubjectModal').classList.add('open');
+}
+
+function closeMySubjectModal() {
+  document.getElementById('mySubjectModal').classList.remove('open');
+  appState.editingSubjectId = null;
+  appState.mySubjectPendingImg = null;
+}
+
+function updateMySubjectModalImgUI() {
+  const prev = document.getElementById('mySubjectImgPreview');
+  const st = document.getElementById('mySubjectImgStatus');
+  const clr = document.getElementById('mySubjectClearImgBtn');
+  if (appState.mySubjectPendingImg) {
+    prev.src = appState.mySubjectPendingImg;
+    prev.style.display = 'block';
+    st.textContent = '参照画像セット済み';
+    clr.style.display = 'inline-flex';
+  } else {
+    prev.src = '';
+    prev.style.display = 'none';
+    st.textContent = '未選択（任意）';
+    clr.style.display = 'none';
+  }
+}
+
+function clearMySubjectModalImg() {
+  appState.mySubjectPendingImg = null;
+  updateMySubjectModalImgUI();
+}
+
+async function handleMySubjectImgUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    showToast('画像を読み込み中…');
+    const decoded = await decodeUploadedImageFile(file, 768);
+    appState.mySubjectPendingImg = decoded.dataUrl;
+    updateMySubjectModalImgUI();
+    showToast('参照画像を読み込みました');
+  } catch (err) {
+    showToast('画像の読み込みに失敗しました: ' + (err.message || ''));
+  } finally {
+    e.target.value = '';
+  }
+}
+
+function saveMySubject() {
+  const name = (document.getElementById('mySubjectNameInput').value || '').trim();
+  const promptTxt = (document.getElementById('mySubjectPromptInput').value || '').trim();
+  if (!name) { showToast('被写体名を入力してください'); return; }
+  if (!promptTxt && !appState.mySubjectPendingImg) {
+    showToast('特徴プロンプトか参照画像のどちらかを入力してください');
+    return;
+  }
+
+  if (appState.editingSubjectId) {
+    const target = appState.mySubjects.find(s => s.id === appState.editingSubjectId);
+    if (target) {
+      target.name = name;
+      target.prompt = promptTxt;
+      target.imageDataUrl = appState.mySubjectPendingImg || '';
+      if (appState.activeSubjectId === target.id && target.imageDataUrl) {
+        setRefImage(target.imageDataUrl, `マイ被写体: ${target.name}`);
+      }
+    }
+    showToast(`「${name}」を更新しました`);
+  } else {
+    const item = {
+      id: 'subj_' + Date.now(),
+      name,
+      prompt: promptTxt,
+      imageDataUrl: appState.mySubjectPendingImg || '',
+      createdAt: Date.now()
+    };
+    appState.mySubjects.unshift(item);
+    showToast(`「${name}」を登録しました`);
+  }
+  saveMeta();
+  renderMySubjects();
+  updatePromptPreview();
+  closeMySubjectModal();
+}
+
+function deleteEditingMySubject() {
+  const id = appState.editingSubjectId;
+  if (!id) return;
+  const target = appState.mySubjects.find(s => s.id === id);
+  confirmAction(`マイ被写体「${target ? target.name : ''}」を削除しますか？`, () => {
+    appState.mySubjects = appState.mySubjects.filter(s => s.id !== id);
+    if (appState.activeSubjectId === id) appState.activeSubjectId = null;
+    saveMeta();
+    renderMySubjects();
+    updatePromptPreview();
+    closeMySubjectModal();
+    showToast('マイ被写体を削除しました');
+  });
 }
 
 function renderAllChips() {
@@ -2724,7 +3523,7 @@ function resetAllChipsToDefault() {
 }
 
 /* --- Reference Image --- */
-function setRefImage(dataUrl, label = '参照画像セット済み') {
+function setRefImage(dataUrl, label = '参照画像セット済み', silent = false) {
   appState.refImageDataUrl = dataUrl;
   appState.refImageLabel = label;
   const thumb = document.getElementById('refImgThumb');
@@ -2732,10 +3531,10 @@ function setRefImage(dataUrl, label = '参照画像セット済み') {
   thumb.style.display = 'block';
   document.getElementById('refImgStatus').textContent = label;
   document.getElementById('clearRefBtn').style.display = 'inline-flex';
-  updatePromptPreview();
+  if (!silent) updatePromptPreview();
 }
 
-function clearRefImage() {
+function clearRefImage(silent = false) {
   appState.refImageDataUrl = null;
   appState.refImageLabel = '';
   const thumb = document.getElementById('refImgThumb');
@@ -2743,20 +3542,22 @@ function clearRefImage() {
   thumb.style.display = 'none';
   document.getElementById('refImgStatus').textContent = '参照画像なし（テキストのみで生成）';
   document.getElementById('clearRefBtn').style.display = 'none';
-  updatePromptPreview();
+  if (!silent) updatePromptPreview();
 }
 
 async function handleRefImageUpload(e) {
   const file = e.target.files[0];
   if (!file) return;
   try {
-    const dataUrl = await resizeFileToDataUrl(file, 1024);
-    setRefImage(dataUrl, `参照: ${file.name}`);
+    showToast('参照画像を読み込み中…');
+    const decoded = await decodeUploadedImageFile(file, 1024);
+    setRefImage(decoded.dataUrl, `参照: ${file.name}`);
     showToast('参照画像をセットしました');
   } catch (err) {
-    showToast('参照画像の読み込みに失敗しました');
+    showToast('参照画像の読み込みに失敗しました: ' + (err.message || ''));
+  } finally {
+    e.target.value = '';
   }
-  e.target.value = '';
 }
 
 async function useCurrentStudioAsRef() {
@@ -2788,7 +3589,7 @@ function updateStudioButtons() {
   const undoBtn = document.getElementById('adjustUndoBtn');
   if (undoBtn) undoBtn.disabled = appState.adjustUndoStack.length === 0;
   const resetBtn = document.getElementById('adjustResetBtn');
-  if (resetBtn) resetBtn.disabled = !has || !hasActiveAdjustments(appState.adjust);
+  if (resetBtn) resetBtn.disabled = !has || !hasAnyAdjustmentData(appState.adjust);
 }
 
 /* ==========================================================================
@@ -2804,12 +3605,66 @@ function loadImage(src) {
   });
 }
 
-async function resizeFileToDataUrl(file, maxDim = 1024) {
-  const rawUrl = await readBlobAsDataUrl(file);
+let heic2anyLoadPromise = null;
+function ensureHeic2AnyLoaded() {
+  if (typeof window.heic2any === 'function') return Promise.resolve(window.heic2any);
+  if (heic2anyLoadPromise) return heic2anyLoadPromise;
+  heic2anyLoadPromise = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+    s.async = true;
+    s.onload = () => {
+      if (typeof window.heic2any === 'function') resolve(window.heic2any);
+      else reject(new Error('heic2any の初期化に失敗しました'));
+    };
+    s.onerror = () => {
+      heic2anyLoadPromise = null;
+      reject(new Error('HEIC変換ライブラリの読み込みに失敗しました（ネットワーク接続を確認してください）'));
+    };
+    document.head.appendChild(s);
+  });
+  return heic2anyLoadPromise;
+}
+
+function isHeicFile(file) {
+  const name = String(file?.name || '').toLowerCase();
+  const type = String(file?.type || '').toLowerCase();
+  return /\.(heic|heif)$/i.test(name) || type.includes('heic') || type.includes('heif');
+}
+
+async function bitmapOrBlobToCanvasDataUrl(blob, maxDim = null) {
+  // Stage 1: createImageBitmap (handles EXIF orientation & high-res photos efficiently)
+  if (typeof createImageBitmap === 'function') {
+    try {
+      const bmp = await createImageBitmap(blob);
+      try {
+        const w = bmp.width;
+        const h = bmp.height;
+        const cap = maxDim || 4096;
+        const sc = (w > cap || h > cap) ? Math.min(cap / w, cap / h) : 1;
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(w * sc));
+        c.height = Math.max(1, Math.round(h * sc));
+        const ctx = c.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(bmp, 0, 0, c.width, c.height);
+        const mime = maxDim ? 'image/jpeg' : 'image/png';
+        const dataUrl = maxDim ? c.toDataURL(mime, 0.92) : c.toDataURL(mime);
+        return { dataUrl, width: c.width, height: c.height };
+      } finally {
+        if (typeof bmp.close === 'function') bmp.close();
+      }
+    } catch (_) {}
+  }
+
+  // Stage 2: FileReader + HTMLImageElement fallback
+  const rawUrl = await readBlobAsDataUrl(blob);
   const img = await loadImage(rawUrl);
   const w = img.naturalWidth || img.width;
   const h = img.naturalHeight || img.height;
-  const sc = (w > maxDim || h > maxDim) ? Math.min(maxDim / w, maxDim / h) : 1;
+  const cap = maxDim || 4096;
+  const sc = (w > cap || h > cap) ? Math.min(cap / w, cap / h) : 1;
   const c = document.createElement('canvas');
   c.width = Math.max(1, Math.round(w * sc));
   c.height = Math.max(1, Math.round(h * sc));
@@ -2817,7 +3672,33 @@ async function resizeFileToDataUrl(file, maxDim = 1024) {
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(img, 0, 0, c.width, c.height);
-  return c.toDataURL('image/jpeg', 0.92);
+  const mime = maxDim ? 'image/jpeg' : 'image/png';
+  const dataUrl = maxDim ? c.toDataURL(mime, 0.92) : c.toDataURL(mime);
+  return { dataUrl, width: c.width, height: c.height };
+}
+
+async function decodeUploadedImageFile(file, maxDim = null) {
+  let targetBlob = file;
+  if (!isHeicFile(file)) {
+    try {
+      return await bitmapOrBlobToCanvasDataUrl(targetBlob, maxDim);
+    } catch (_) {
+      // Fallback to HEIC converter if browser failed native decode
+    }
+  }
+  const heic2anyFn = await ensureHeic2AnyLoaded();
+  const converted = await heic2anyFn({
+    blob: file,
+    toType: maxDim ? 'image/jpeg' : 'image/png',
+    quality: 0.94
+  });
+  targetBlob = Array.isArray(converted) ? converted[0] : converted;
+  return await bitmapOrBlobToCanvasDataUrl(targetBlob, maxDim);
+}
+
+async function resizeFileToDataUrl(file, maxDim = 1024) {
+  const res = await decodeUploadedImageFile(file, maxDim);
+  return res.dataUrl;
 }
 
 async function dataUrlToFormatBlob(dataUrl, format = 'png') {
@@ -2883,27 +3764,79 @@ async function shareImageDataUrl(dataUrl, baseName = 'sceneflow_image') {
 }
 
 /* ==========================================================================
-   7.5 PURE NON-DESTRUCTIVE IMAGE ADJUSTMENT ENGINE
+   7.5 SNAPSEED-STYLE NON-DESTRUCTIVE DEVELOP & ADJUSTMENT ENGINE
    ========================================================================== */
-function hasActiveAdjustments(adj = appState.adjust) {
+function isToolEnabled(adj, toolKey) {
+  return !(adj && adj.disabledTools && adj.disabledTools[toolKey]);
+}
+
+function isToolModified(adj, toolKey) {
   if (!adj) return false;
-  return adj.brightness !== 100 || adj.contrast !== 100 || adj.saturation !== 100 ||
-    adj.temperature !== 0 || adj.fade !== 0 || adj.vignette !== 0 ||
-    adj.grain !== 0 || adj.sharpness !== 0 || !!adj.splitTone ||
-    adj.cropRatio !== 'orig' || adj.cropOffsetX !== 0 || adj.cropOffsetY !== 0 ||
-    !!adj.flipX || (adj.rotation % 360) !== 0;
+  if (toolKey === 'look') return !!adj.preset && adj.preset !== 'none' && adj.preset !== 'custom';
+  if (toolKey === 'tune') {
+    return adj.brightness !== 100 || adj.contrast !== 100 || adj.saturation !== 100 ||
+      (adj.ambience || 0) !== 0 || (adj.highlights || 0) !== 0 || (adj.shadows || 0) !== 0 ||
+      (adj.temperature || 0) !== 0 || (adj.fade || 0) !== 0 || (adj.vignette || 0) !== 0 || !!adj.splitTone;
+  }
+  if (toolKey === 'detail') return (adj.structure || 0) > 0 || (adj.sharpness || 0) > 0 || (adj.grain || 0) > 0;
+  if (toolKey === 'drama') return (adj.dramaStrength || 0) > 0 || (adj.dramaSat || 0) !== 0;
+  if (toolKey === 'blur') return (adj.blurStrength || 0) > 0;
+  if (toolKey === 'selective') return Array.isArray(adj.spots) && adj.spots.length > 0;
+  if (toolKey === 'crop') return (adj.cropRatio && adj.cropRatio !== 'orig') || !!adj.flipX || ((adj.rotation || 0) % 360) !== 0;
+  return false;
+}
+
+function getActiveEditStack(adj = appState.adjust) {
+  const stack = [];
+  if (isToolModified(adj, 'look')) {
+    const p = DEVELOP_PRESETS.find(x => x.id === adj.preset);
+    stack.push({ key: 'look', label: `ルック: ${p ? p.label : adj.preset}`, enabled: isToolEnabled(adj, 'look') });
+  }
+  if (isToolModified(adj, 'tune')) {
+    stack.push({ key: 'tune', label: '調整（基本トーン＆現像）', enabled: isToolEnabled(adj, 'tune') });
+  }
+  if (isToolModified(adj, 'detail')) {
+    stack.push({ key: 'detail', label: 'ディテール（質感・シャープ）', enabled: isToolEnabled(adj, 'detail') });
+  }
+  if (isToolModified(adj, 'drama')) {
+    stack.push({ key: 'drama', label: `ドラマ（強さ ${adj.dramaStrength}%）`, enabled: isToolEnabled(adj, 'drama') });
+  }
+  if (isToolModified(adj, 'blur')) {
+    stack.push({ key: 'blur', label: `焦点ぼかし（${adj.blurStrength}%）`, enabled: isToolEnabled(adj, 'blur') });
+  }
+  if (isToolModified(adj, 'selective')) {
+    stack.push({ key: 'selective', label: `部分補正（${adj.spots.length}ポイント）`, enabled: isToolEnabled(adj, 'selective') });
+  }
+  if (isToolModified(adj, 'crop')) {
+    const parts = [];
+    if (adj.cropRatio && adj.cropRatio !== 'orig') parts.push(adj.cropRatio);
+    if (adj.flipX) parts.push('反転');
+    if (adj.rotation % 360) parts.push(`${adj.rotation}°`);
+    stack.push({ key: 'crop', label: `切り抜き & 回転（${parts.join('・')}）`, enabled: isToolEnabled(adj, 'crop') });
+  }
+  return stack;
+}
+
+function hasActiveAdjustments(adj = appState.adjust) {
+  return getActiveEditStack(adj).some(s => s.enabled);
+}
+
+function hasAnyAdjustmentData(adj = appState.adjust) {
+  return getActiveEditStack(adj).length > 0;
 }
 
 function getEffectiveAspectLabel(adj = appState.adjust) {
-  if (adj && adj.cropRatio && adj.cropRatio !== 'orig') return adj.cropRatio;
+  if (adj && isToolEnabled(adj, 'crop') && adj.cropRatio && adj.cropRatio !== 'orig') return adj.cropRatio;
   return (appState.currentResult && appState.currentResult.aspectId) || appState.aspectId || '16:9';
 }
 
 function computeAdjustedGeometry(imgW, imgH, adj = appState.adjust) {
-  const rot90 = ((adj.rotation || 0) % 180) !== 0;
+  const cropOn = isToolEnabled(adj, 'crop');
+  const rotDeg = cropOn ? (adj.rotation || 0) : 0;
+  const rot90 = (rotDeg % 180) !== 0;
   const rotW = rot90 ? imgH : imgW;
   const rotH = rot90 ? imgW : imgH;
-  const opt = CROP_RATIO_OPTIONS.find(o => o.id === adj.cropRatio);
+  const opt = cropOn ? CROP_RATIO_OPTIONS.find(o => o.id === adj.cropRatio) : null;
   if (!opt || !opt.ratioVal) {
     return { rotW, rotH, cropX: 0, cropY: 0, cropW: rotW, cropH: rotH, slackX: 0, slackY: 0 };
   }
@@ -2940,7 +3873,14 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
     outH = Math.max(1, Math.round(outH * scale));
   }
 
-  // Step 1: Rotation & Flip onto intermediate canvas (scaled to preview if previewing)
+  const cropOn = isToolEnabled(adj, 'crop');
+  const tuneOn = isToolEnabled(adj, 'tune');
+  const detailOn = isToolEnabled(adj, 'detail');
+  const dramaOn = isToolEnabled(adj, 'drama');
+  const blurOn = isToolEnabled(adj, 'blur');
+  const selectiveOn = isToolEnabled(adj, 'selective');
+
+  // Step 1: Rotation & Flip
   const rotCanvas = document.createElement('canvas');
   const scaledRotW = Math.max(1, Math.round(geom.rotW * scale));
   const scaledRotH = Math.max(1, Math.round(geom.rotH * scale));
@@ -2951,23 +3891,23 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
   rctx.imageSmoothingQuality = 'high';
   rctx.save();
   rctx.translate(scaledRotW / 2, scaledRotH / 2);
-  if (adj.rotation) rctx.rotate((adj.rotation * Math.PI) / 180);
-  if (adj.flipX) rctx.scale(-1, 1);
+  if (cropOn && adj.rotation) rctx.rotate((adj.rotation * Math.PI) / 180);
+  if (cropOn && adj.flipX) rctx.scale(-1, 1);
   const drawW = Math.max(1, Math.round(srcW * scale));
   const drawH = Math.max(1, Math.round(srcH * scale));
   rctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
   rctx.restore();
 
-  // Step 2: Crop + CSS hardware-accelerated tone filters
+  // Step 2: Crop + Hardware-Accelerated Base Filter
   const outCanvas = document.createElement('canvas');
   outCanvas.width = outW;
   outCanvas.height = outH;
   const ctx = outCanvas.getContext('2d', { willReadFrequently: true });
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  const br = adj.brightness !== undefined ? adj.brightness : 100;
-  const ct = adj.contrast !== undefined ? adj.contrast : 100;
-  const sat = adj.saturation !== undefined ? adj.saturation : 100;
+  const br = tuneOn && adj.brightness !== undefined ? adj.brightness : 100;
+  const ct = tuneOn && adj.contrast !== undefined ? adj.contrast : 100;
+  const sat = tuneOn && adj.saturation !== undefined ? adj.saturation : 100;
   ctx.filter = `brightness(${br}%) contrast(${ct}%) saturate(${sat}%)`;
   const sx = Math.round(geom.cropX * scale);
   const sy = Math.round(geom.cropY * scale);
@@ -2976,95 +3916,236 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
   ctx.drawImage(rotCanvas, sx, sy, sw, sh, 0, 0, outW, outH);
   ctx.filter = 'none';
 
-  // Step 3: Pixel-level adjustments (Sharpness, Temperature, Split-Tone, Fade, Grain)
-  const temp = adj.temperature || 0;
-  const fade = adj.fade || 0;
-  const grain = adj.grain || 0;
-  const sharp = adj.sharpness || 0;
-  const splitTone = adj.splitTone || '';
+  // Step 3: Pixel-level Develop Pipeline
+  const amb = tuneOn ? (adj.ambience || 0) : 0;
+  const hi = tuneOn ? (adj.highlights || 0) : 0;
+  const shd = tuneOn ? (adj.shadows || 0) : 0;
+  const temp = tuneOn ? (adj.temperature || 0) : 0;
+  const fade = tuneOn ? (adj.fade || 0) : 0;
+  const splitTone = tuneOn ? (adj.splitTone || '') : '';
+  const struct = detailOn ? (adj.structure || 0) : 0;
+  const sharp = detailOn ? (adj.sharpness || 0) : 0;
+  const grain = detailOn ? (adj.grain || 0) : 0;
+  const dramaStr = dramaOn ? (adj.dramaStrength || 0) : 0;
+  const dramaSat = dramaOn ? (adj.dramaSat || 0) : 0;
+  const activeSpots = (selectiveOn && Array.isArray(adj.spots))
+    ? adj.spots.filter(sp => sp.brightness !== 0 || sp.contrast !== 0 || sp.saturation !== 0)
+    : [];
 
-  if (sharp > 0 || temp !== 0 || fade > 0 || grain > 0 || splitTone) {
+  const needsPixelPass = amb !== 0 || hi !== 0 || shd !== 0 || temp !== 0 || fade > 0 || !!splitTone ||
+    struct > 0 || sharp > 0 || grain > 0 || dramaStr > 0 || dramaSat !== 0 || activeSpots.length > 0;
+
+  if (needsPixelPass) {
     const imgData = ctx.getImageData(0, 0, outW, outH);
     const d = imgData.data;
 
-    // 3a. Sharpness (3x3 Unsharp Mask)
-    if (sharp > 0 && outW >= 3 && outH >= 3) {
+    // 3a. Structure (5x5 local detail) + Sharpness (3x3 unsharp mask)
+    if ((sharp > 0 || struct > 0) && outW >= 5 && outH >= 5) {
       const copy = new Uint8ClampedArray(d);
-      const amt = (sharp / 100) * 1.15;
+      const sharpAmt = (sharp / 100) * 1.15;
+      const structAmt = (struct / 100) * 0.92;
       const rowBytes = outW * 4;
-      for (let y = 1; y < outH - 1; y++) {
+      const r2 = rowBytes * 2;
+      for (let y = 2; y < outH - 2; y++) {
         const rowOff = y * rowBytes;
-        for (let x = 1; x < outW - 1; x++) {
+        for (let x = 2; x < outW - 2; x++) {
           const idx = rowOff + x * 4;
-          const up = idx - rowBytes;
-          const dn = idx + rowBytes;
-          const lt = idx - 4;
-          const rt = idx + 4;
           for (let c = 0; c < 3; c++) {
             const center = copy[idx + c];
-            const blur = (copy[up + c] + copy[dn + c] + copy[lt + c] + copy[rt + c]) * 0.25;
-            const val = center + (center - blur) * amt;
+            let val = center;
+            if (sharp > 0) {
+              const blur3 = (copy[idx - rowBytes + c] + copy[idx + rowBytes + c] + copy[idx - 4 + c] + copy[idx + 4 + c]) * 0.25;
+              val += (center - blur3) * sharpAmt;
+            }
+            if (struct > 0) {
+              const blur5 = (
+                copy[idx - r2 + c] + copy[idx + r2 + c] + copy[idx - 8 + c] + copy[idx + 8 + c] +
+                copy[idx - rowBytes - 4 + c] + copy[idx - rowBytes + 4 + c] +
+                copy[idx + rowBytes - 4 + c] + copy[idx + rowBytes + 4 + c]
+              ) * 0.125;
+              val += (center - blur5) * structAmt;
+            }
             d[idx + c] = val < 0 ? 0 : (val > 255 ? 255 : val);
           }
         }
       }
     }
 
-    // 3b. Temperature, Split-Tone, Fade, Film Grain in single pass
-    if (temp !== 0 || fade > 0 || grain > 0 || splitTone) {
-      const rShift = temp * 0.85;
-      const gShift = temp * 0.16;
-      const bShift = -temp * 0.80;
-      const lift = fade * 1.12;
-      const fadeScale = 1 - (lift / 255) * 0.88;
-      const grainAmp = grain * 0.42;
-      let seed = 133791;
+    // 3b. Tone, Ambience, Highlights/Shadows, Drama, Temperature, Fade, Grain
+    const rShift = temp * 0.85;
+    const gShift = temp * 0.16;
+    const bShift = -temp * 0.80;
+    const lift = fade * 1.12;
+    const fadeScale = 1 - (lift / 255) * 0.88;
+    const grainAmp = grain * 0.42;
+    const dramaAmt = dramaStr / 100;
+    const dramaSatFactor = 1 + (dramaSat / 100) * 1.1 - dramaAmt * 0.22;
+    const ambFactor = amb / 50;
+    let seed = 133791;
 
-      for (let i = 0; i < d.length; i += 4) {
-        let r = d[i];
-        let g = d[i + 1];
-        let b = d[i + 2];
+    // Precompute spot pixel coordinates
+    const maxDim = Math.max(outW, outH);
+    const spotPre = activeSpots.map(sp => ({
+      px: sp.x * outW,
+      py: sp.y * outH,
+      radSq: Math.pow((sp.radius / 100) * maxDim, 2),
+      invRad: 1 / Math.max(1, (sp.radius / 100) * maxDim),
+      br: sp.brightness * 1.4,
+      ct: 1 + (sp.contrast / 100) * 1.1,
+      sat: 1 + (sp.saturation / 100) * 1.4
+    }));
 
-        if (temp !== 0) {
-          r += rShift;
-          g += gShift;
-          b += bShift;
+    for (let i = 0; i < d.length; i += 4) {
+      let r = d[i];
+      let g = d[i + 1];
+      let b = d[i + 2];
+
+      // Highlights & Shadows + Ambience
+      if (hi !== 0 || shd !== 0 || amb !== 0) {
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        let delta = 0;
+        if (hi !== 0) {
+          const hiMask = lum > 0.5 ? Math.pow((lum - 0.5) * 2, 1.35) : 0;
+          delta += hi * 1.35 * hiMask;
         }
-
-        if (splitTone === 'teal_orange') {
-          const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-          const shW = Math.max(0, 1 - lum * 1.85);
-          const hiW = Math.max(0, (lum - 0.42) * 1.72);
-          r += hiW * 20 - shW * 16;
-          g += hiW * 6 + shW * 7;
-          b += -hiW * 16 + shW * 22;
+        if (shd !== 0) {
+          const shMask = lum < 0.5 ? Math.pow((0.5 - lum) * 2, 1.35) : 0;
+          delta += shd * 1.35 * shMask;
         }
-
-        if (fade > 0) {
-          r = lift + r * fadeScale;
-          g = lift + g * fadeScale;
-          b = lift + b * fadeScale;
+        if (amb !== 0) {
+          const midBell = 4 * lum * (1 - lum);
+          delta += ambFactor * 26 * midBell * (lum >= 0.5 ? 0.65 : -0.45);
+          // Subtle vibrance boost on ambience
+          const avg = (r + g + b) / 3;
+          const vib = 1 + ambFactor * 0.22 * midBell;
+          r = avg + (r - avg) * vib;
+          g = avg + (g - avg) * vib;
+          b = avg + (b - avg) * vib;
         }
-
-        if (grain > 0) {
-          seed = (seed * 1664525 + 1013904223) | 0;
-          const n = (((seed >>> 16) & 0xffff) / 32768 - 1) * grainAmp;
-          r += n;
-          g += n;
-          b += n;
-        }
-
-        d[i]     = r < 0 ? 0 : (r > 255 ? 255 : r);
-        d[i + 1] = g < 0 ? 0 : (g > 255 ? 255 : g);
-        d[i + 2] = b < 0 ? 0 : (b > 255 ? 255 : b);
+        r += delta; g += delta; b += delta;
       }
+
+      // Drama (Punchy S-curve contrast + moody saturation)
+      if (dramaStr > 0 || dramaSat !== 0) {
+        if (dramaStr > 0) {
+          const nr = Math.max(0, Math.min(1, r / 255));
+          const ng = Math.max(0, Math.min(1, g / 255));
+          const nb = Math.max(0, Math.min(1, b / 255));
+          const sc = (v) => v + dramaAmt * 0.42 * (v * (1 - v) * (v - 0.5) * 4);
+          r = sc(nr) * 255;
+          g = sc(ng) * 255;
+          b = sc(nb) * 255;
+        }
+        const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+        r = gray + (r - gray) * dramaSatFactor;
+        g = gray + (g - gray) * dramaSatFactor;
+        b = gray + (b - gray) * dramaSatFactor;
+      }
+
+      // Temperature
+      if (temp !== 0) {
+        r += rShift; g += gShift; b += bShift;
+      }
+
+      // Split-Tone (Teal & Orange)
+      if (splitTone === 'teal_orange') {
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        const shW = Math.max(0, 1 - lum * 1.85);
+        const hiW = Math.max(0, (lum - 0.42) * 1.72);
+        r += hiW * 20 - shW * 16;
+        g += hiW * 6 + shW * 7;
+        b += -hiW * 16 + shW * 22;
+      }
+
+      // Selective Spots
+      if (spotPre.length) {
+        const pIdx = i >> 2;
+        const px = pIdx % outW;
+        const py = (pIdx - px) / outW;
+        for (let s = 0; s < spotPre.length; s++) {
+          const sp = spotPre[s];
+          const dx = px - sp.px;
+          const dy = py - sp.py;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < sp.radSq) {
+            const t = 1 - Math.sqrt(distSq) * sp.invRad;
+            const w = t * t * (3 - 2 * t); // smoothstep falloff
+            if (sp.br !== 0) {
+              const bAdd = sp.br * w;
+              r += bAdd; g += bAdd; b += bAdd;
+            }
+            if (sp.ct !== 1) {
+              const cf = 1 + (sp.ct - 1) * w;
+              r = 128 + (r - 128) * cf;
+              g = 128 + (g - 128) * cf;
+              b = 128 + (b - 128) * cf;
+            }
+            if (sp.sat !== 1) {
+              const sf = 1 + (sp.sat - 1) * w;
+              const gr = 0.299 * r + 0.587 * g + 0.114 * b;
+              r = gr + (r - gr) * sf;
+              g = gr + (g - gr) * sf;
+              b = gr + (b - gr) * sf;
+            }
+          }
+        }
+      }
+
+      // Fade
+      if (fade > 0) {
+        r = lift + r * fadeScale;
+        g = lift + g * fadeScale;
+        b = lift + b * fadeScale;
+      }
+
+      // Film Grain
+      if (grain > 0) {
+        seed = (seed * 1664525 + 1013904223) | 0;
+        const n = (((seed >>> 16) & 0xffff) / 32768 - 1) * grainAmp;
+        r += n; g += n; b += n;
+      }
+
+      d[i]     = r < 0 ? 0 : (r > 255 ? 255 : r);
+      d[i + 1] = g < 0 ? 0 : (g > 255 ? 255 : g);
+      d[i + 2] = b < 0 ? 0 : (b > 255 ? 255 : b);
     }
 
     ctx.putImageData(imgData, 0, 0);
   }
 
-  // Step 4: Radial Vignette
-  const vig = adj.vignette || 0;
+  // Step 4: Lens Blur (Radial Focus Blur)
+  const blurStr = blurOn ? (adj.blurStrength || 0) : 0;
+  if (blurStr > 0) {
+    const blurPx = Math.max(1, Math.round((blurStr / 100) * Math.max(outW, outH) * 0.018));
+    const blurCanvas = document.createElement('canvas');
+    blurCanvas.width = outW;
+    blurCanvas.height = outH;
+    const bctx = blurCanvas.getContext('2d');
+    bctx.filter = `blur(${blurPx}px)`;
+    bctx.drawImage(outCanvas, 0, 0);
+    bctx.filter = 'none';
+
+    // Radial transparency hole at focus center so center stays razor sharp
+    const fx = (adj.focusX !== undefined ? adj.focusX : 0.5) * outW;
+    const fy = (adj.focusY !== undefined ? adj.focusY : 0.5) * outH;
+    const maxR = Math.hypot(Math.max(fx, outW - fx), Math.max(fy, outH - fy));
+    const trans = Math.max(10, Math.min(100, adj.blurTransition || 45)) / 100;
+    const innerR = Math.max(1, maxR * (0.14 + trans * 0.14));
+    const outerR = Math.max(innerR + 4, maxR * (0.34 + trans * 0.52));
+
+    bctx.globalCompositeOperation = 'destination-in';
+    const maskGrad = bctx.createRadialGradient(fx, fy, innerR, fx, fy, outerR);
+    maskGrad.addColorStop(0, 'rgba(0,0,0,0)');
+    maskGrad.addColorStop(1, 'rgba(0,0,0,1)');
+    bctx.fillStyle = maskGrad;
+    bctx.fillRect(0, 0, outW, outH);
+    bctx.globalCompositeOperation = 'source-over';
+
+    ctx.drawImage(blurCanvas, 0, 0);
+  }
+
+  // Step 5: Radial Vignette
+  const vig = tuneOn ? (adj.vignette || 0) : 0;
   if (vig > 0) {
     const cx = outW / 2;
     const cy = outH / 2;
@@ -3090,6 +4171,78 @@ function scheduleAdjustPreviewRender() {
   });
 }
 
+function updateStageInteractiveOverlay() {
+  const layer = document.getElementById('stageInteractLayer');
+  const reticle = document.getElementById('focusReticle');
+  const pinsEl = document.getElementById('spotPinsContainer');
+  const hint = document.getElementById('stageTapHint');
+  const canvas = document.getElementById('adjustPreviewCanvas');
+  if (!layer || !reticle || !pinsEl || !hint) return;
+
+  const has = !!(appState.currentResult && appState.adjustSourceImg);
+  const inAdjust = has && appState.previewMode === 'adjust' && !(appState.adjustComparing || appState.adjustHoldComparing);
+  const tool = appState.activeAdjustTool;
+
+  if (!inAdjust || (tool !== 'blur' && tool !== 'selective')) {
+    layer.classList.remove('active');
+    reticle.style.display = 'none';
+    pinsEl.innerHTML = '';
+    hint.classList.remove('visible');
+    if (canvas) canvas.style.cursor = 'zoom-in';
+    return;
+  }
+
+  layer.classList.add('active');
+  if (canvas) canvas.style.cursor = 'crosshair';
+
+  if (tool === 'blur') {
+    reticle.style.display = 'block';
+    reticle.style.left = `${(appState.adjust.focusX * 100).toFixed(1)}%`;
+    reticle.style.top = `${(appState.adjust.focusY * 100).toFixed(1)}%`;
+    pinsEl.innerHTML = '';
+    hint.textContent = 'タップでピント中心を移動';
+    hint.classList.add('visible');
+  } else {
+    reticle.style.display = 'none';
+    const spots = appState.adjust.spots || [];
+    pinsEl.innerHTML = spots.map((sp, i) => `
+      <div class="spot-pin ${sp.id === appState.adjust.selectedSpotId ? 'selected' : ''}"
+        style="left:${(sp.x * 100).toFixed(1)}%; top:${(sp.y * 100).toFixed(1)}%;"
+        onclick="selectSelectiveSpot('${escapeAttr(sp.id)}', event)">${i + 1}</div>
+    `).join('');
+    hint.textContent = spots.length ? 'タップでスポット追加 / ピン選択' : '画像をタップして部分補正ポイントを追加';
+    hint.classList.add('visible');
+  }
+}
+
+function handleAdjustCanvasClick(e) {
+  if (!appState.currentResult) return;
+  const inAdjust = appState.previewMode === 'adjust' && !(appState.adjustComparing || appState.adjustHoldComparing);
+  if (inAdjust && (appState.activeAdjustTool === 'blur' || appState.activeAdjustTool === 'selective')) {
+    const canvas = document.getElementById('adjustPreviewCanvas');
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      const nx = Math.max(0.02, Math.min(0.98, (e.clientX - rect.left) / rect.width));
+      const ny = Math.max(0.02, Math.min(0.98, (e.clientY - rect.top) / rect.height));
+      if (appState.activeAdjustTool === 'blur') {
+        pushAdjustUndo();
+        appState.adjust.focusX = nx;
+        appState.adjust.focusY = ny;
+        if ((appState.adjust.blurStrength || 0) === 0) appState.adjust.blurStrength = 35;
+        delete appState.adjust.disabledTools.blur;
+        syncAdjustControlsUI();
+        renderStudioPreviewStage();
+        scheduleDraftSave(500);
+        return;
+      } else if (appState.activeAdjustTool === 'selective') {
+        addSelectiveSpot(nx, ny);
+        return;
+      }
+    }
+  }
+  openCurrentPreviewLightbox();
+}
+
 function renderStudioPreviewStage() {
   const previewImg = document.getElementById('studioPreviewImg');
   const adjCanvas = document.getElementById('adjustPreviewCanvas');
@@ -3109,6 +4262,7 @@ function renderStudioPreviewStage() {
     provEl.textContent = '';
     applyAspectToPreviewStage();
     updateCropOffsetUI();
+    updateStageInteractiveOverlay();
     return;
   }
 
@@ -3125,7 +4279,7 @@ function renderStudioPreviewStage() {
   const effAspectId = getEffectiveAspectLabel(appState.adjust);
 
   if (useCanvas) {
-    const res = renderAdjustedCanvas(img, appState.adjust, 900);
+    const res = renderAdjustedCanvas(img, appState.adjust, 860);
     adjCanvas.width = res.canvas.width;
     adjCanvas.height = res.canvas.height;
     const actx = adjCanvas.getContext('2d');
@@ -3143,7 +4297,7 @@ function renderStudioPreviewStage() {
     stage.classList.toggle('ratio-portrait', r.height > r.width);
   }
 
-  const adjTag = activeAdj ? (isComparing ? '・補正前表示' : '・補正適用中') : '';
+  const adjTag = activeAdj ? (isComparing ? '・補正前表示' : '・現像適用中') : '';
   const sizeText = (geom.cropW !== r.width || geom.cropH !== r.height)
     ? `${r.width}×${r.height} → ${geom.cropW}×${geom.cropH}px (${effAspectId})${adjTag}`
     : `${r.width}×${r.height}px (${effAspectId})${adjTag}`;
@@ -3155,10 +4309,11 @@ function renderStudioPreviewStage() {
   if (dimNote) dimNote.textContent = `${geom.cropW}×${geom.cropH}px`;
 
   updateCropOffsetUI();
+  updateStageInteractiveOverlay();
   updateStudioButtons();
 }
 
-function setPreviewMode(mode) {
+function setPreviewMode(mode, silent = false) {
   appState.previewMode = mode === 'adjust' ? 'adjust' : 'preview';
   document.getElementById('modeTabPreviewBtn').classList.toggle('active', appState.previewMode === 'preview');
   document.getElementById('modeTabAdjustBtn').classList.toggle('active', appState.previewMode === 'adjust');
@@ -3169,6 +4324,21 @@ function setPreviewMode(mode) {
     updateCompareBtnUI();
   }
   renderStudioPreviewStage();
+  if (!silent) scheduleDraftSave(500);
+}
+
+function selectAdjustTool(toolKey, silent = false) {
+  const valid = ['look', 'tune', 'detail', 'drama', 'blur', 'selective', 'crop', 'stack'];
+  appState.activeAdjustTool = valid.includes(toolKey) ? toolKey : 'look';
+  document.querySelectorAll('#snapseedToolGrid .snapseed-tool-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tool === appState.activeAdjustTool);
+  });
+  document.querySelectorAll('#adjustControlsWrap .tool-panel').forEach(p => {
+    p.classList.toggle('active', p.id === 'toolPanel-' + appState.activeAdjustTool);
+  });
+  if (appState.activeAdjustTool === 'stack') renderEditStackUI();
+  updateStageInteractiveOverlay();
+  if (!silent) scheduleDraftSave(500);
 }
 
 function pushAdjustUndo() {
@@ -3179,21 +4349,90 @@ function pushAdjustUndo() {
 
 function undoAdjust() {
   if (!appState.adjustUndoStack.length) return;
-  appState.adjust = appState.adjustUndoStack.pop();
+  appState.adjust = normalizeAdjustState(appState.adjustUndoStack.pop());
   syncAdjustControlsUI();
   renderStudioPreviewStage();
+  scheduleDraftSave(500);
   showToast('1手前の補正に戻しました');
 }
 
 function resetAdjustments() {
-  if (!hasActiveAdjustments(appState.adjust)) return;
+  if (!hasAnyAdjustmentData(appState.adjust)) return;
   pushAdjustUndo();
   appState.adjust = createDefaultAdjust();
   appState.adjustComparing = false;
   appState.adjustHoldComparing = false;
   syncAdjustControlsUI();
   renderStudioPreviewStage();
+  scheduleDraftSave(500);
   showToast('すべての補正をリセットしました');
+}
+
+function resetSingleTool(toolKey) {
+  pushAdjustUndo();
+  const def = createDefaultAdjust();
+  if (toolKey === 'look') {
+    appState.adjust.preset = 'none';
+    appState.adjust.splitTone = '';
+  } else if (toolKey === 'tune') {
+    ['brightness', 'contrast', 'saturation', 'ambience', 'highlights', 'shadows', 'temperature', 'fade', 'vignette', 'splitTone'].forEach(k => { appState.adjust[k] = def[k]; });
+  } else if (toolKey === 'detail') {
+    ['structure', 'sharpness', 'grain'].forEach(k => { appState.adjust[k] = def[k]; });
+  } else if (toolKey === 'drama') {
+    ['dramaStrength', 'dramaSat'].forEach(k => { appState.adjust[k] = def[k]; });
+  } else if (toolKey === 'blur') {
+    ['blurStrength', 'blurTransition', 'focusX', 'focusY'].forEach(k => { appState.adjust[k] = def[k]; });
+  } else if (toolKey === 'selective') {
+    appState.adjust.spots = [];
+    appState.adjust.selectedSpotId = null;
+  } else if (toolKey === 'crop') {
+    ['cropRatio', 'cropOffsetX', 'cropOffsetY', 'flipX', 'rotation'].forEach(k => { appState.adjust[k] = def[k]; });
+  }
+  delete appState.adjust.disabledTools[toolKey];
+  syncAdjustControlsUI();
+  renderStudioPreviewStage();
+  scheduleDraftSave(500);
+  showToast('ツールをリセットしました');
+}
+
+function toggleStackToolEnabled(toolKey, e) {
+  if (e) e.stopPropagation();
+  pushAdjustUndo();
+  if (appState.adjust.disabledTools[toolKey]) delete appState.adjust.disabledTools[toolKey];
+  else appState.adjust.disabledTools[toolKey] = true;
+  syncAdjustControlsUI();
+  renderStudioPreviewStage();
+  scheduleDraftSave(500);
+}
+
+function renderEditStackUI() {
+  const stack = getActiveEditStack(appState.adjust);
+  const lbl = document.getElementById('stackToolCountLbl');
+  if (lbl) lbl.textContent = `履歴(${stack.length})`;
+
+  document.querySelectorAll('#snapseedToolGrid .snapseed-tool-btn').forEach(b => {
+    const t = b.dataset.tool;
+    if (t === 'stack') b.classList.toggle('has-edit', stack.length > 0);
+    else b.classList.toggle('has-edit', isToolModified(appState.adjust, t) && isToolEnabled(appState.adjust, t));
+  });
+
+  const el = document.getElementById('editStackList');
+  if (!el) return;
+  if (!stack.length) {
+    el.innerHTML = `<div style="font-size:0.73rem; color:var(--text-muted); text-align:center; padding:12px 4px;">適用中の補正ステップはありません</div>`;
+    return;
+  }
+  el.innerHTML = stack.map(item => `
+    <div class="edit-stack-item ${item.enabled ? '' : 'is-off'}">
+      <div class="edit-stack-main" onclick="selectAdjustTool('${item.key}')">
+        <span class="edit-stack-name">${escapeHtml(item.label)}</span>
+      </div>
+      <div class="edit-stack-actions">
+        <button type="button" class="stack-toggle-btn ${item.enabled ? '' : 'off'}" onclick="toggleStackToolEnabled('${item.key}', event)">${item.enabled ? 'ON' : 'OFF'}</button>
+        <button type="button" class="btn btn-danger btn-xs" onclick="resetSingleTool('${item.key}')">×</button>
+      </div>
+    </div>
+  `).join('');
 }
 
 function onAdjustSliderStart() {
@@ -3204,13 +4443,125 @@ function onAdjustSliderInput(key, rawVal) {
   const val = parseInt(rawVal, 10);
   if (isNaN(val)) return;
   appState.adjust[key] = val;
-  if (key !== 'cropOffsetX' && key !== 'cropOffsetY') {
+  if (['brightness', 'contrast', 'saturation', 'ambience', 'highlights', 'shadows', 'temperature', 'fade', 'vignette'].includes(key)) {
+    delete appState.adjust.disabledTools.tune;
     appState.adjust.preset = 'custom';
     appState.adjust.splitTone = '';
     renderAdjustPresetsUI();
+  } else if (['structure', 'sharpness', 'grain'].includes(key)) {
+    delete appState.adjust.disabledTools.detail;
+  } else if (['dramaStrength', 'dramaSat'].includes(key)) {
+    delete appState.adjust.disabledTools.drama;
+  } else if (['blurStrength', 'blurTransition'].includes(key)) {
+    delete appState.adjust.disabledTools.blur;
+  } else if (['cropOffsetX', 'cropOffsetY'].includes(key)) {
+    delete appState.adjust.disabledTools.crop;
   }
   syncAdjustSliderLabels();
+  renderEditStackUI();
   scheduleAdjustPreviewRender();
+  scheduleDraftSave(600);
+}
+
+function resetFocusCenter() {
+  pushAdjustUndo();
+  appState.adjust.focusX = 0.5;
+  appState.adjust.focusY = 0.5;
+  syncAdjustControlsUI();
+  renderStudioPreviewStage();
+  scheduleDraftSave(500);
+  showToast('ピント中心を中央に戻しました');
+}
+
+/* --- Selective Spots --- */
+function addSelectiveSpot(nx = 0.5, ny = 0.5) {
+  if (!appState.adjustSourceImg) {
+    showToast('先に画像を生成または読み込んでください');
+    return;
+  }
+  pushAdjustUndo();
+  const id = 'sp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+  appState.adjust.spots.push({
+    id,
+    x: nx,
+    y: ny,
+    radius: 28,
+    brightness: 12,
+    contrast: 0,
+    saturation: 0
+  });
+  appState.adjust.selectedSpotId = id;
+  delete appState.adjust.disabledTools.selective;
+  syncAdjustControlsUI();
+  renderStudioPreviewStage();
+  scheduleDraftSave(500);
+}
+
+function selectSelectiveSpot(id, e) {
+  if (e) e.stopPropagation();
+  appState.adjust.selectedSpotId = id;
+  renderSelectiveSpotsUI();
+  updateStageInteractiveOverlay();
+}
+
+function onSelectiveSliderInput(prop, rawVal) {
+  const val = parseInt(rawVal, 10);
+  if (isNaN(val)) return;
+  const sp = (appState.adjust.spots || []).find(s => s.id === appState.adjust.selectedSpotId);
+  if (!sp) return;
+  sp[prop] = val;
+  delete appState.adjust.disabledTools.selective;
+  syncSelectiveSpotSliders();
+  renderEditStackUI();
+  scheduleAdjustPreviewRender();
+  scheduleDraftSave(600);
+}
+
+function deleteSelectedSpot() {
+  const id = appState.adjust.selectedSpotId;
+  if (!id) return;
+  pushAdjustUndo();
+  appState.adjust.spots = (appState.adjust.spots || []).filter(s => s.id !== id);
+  appState.adjust.selectedSpotId = appState.adjust.spots[0]?.id || null;
+  syncAdjustControlsUI();
+  renderStudioPreviewStage();
+  scheduleDraftSave(500);
+  showToast('スポットを削除しました');
+}
+
+function renderSelectiveSpotsUI() {
+  const listEl = document.getElementById('selectiveSpotList');
+  const slidersEl = document.getElementById('selectiveSpotSliders');
+  if (!listEl || !slidersEl) return;
+  const spots = appState.adjust.spots || [];
+  if (!spots.length) {
+    listEl.innerHTML = `<span style="font-size:0.7rem; color:var(--text-muted);">ポイント未追加</span>`;
+    slidersEl.style.display = 'none';
+    return;
+  }
+  if (!spots.some(s => s.id === appState.adjust.selectedSpotId)) {
+    appState.adjust.selectedSpotId = spots[0].id;
+  }
+  listEl.innerHTML = spots.map((sp, i) => `
+    <button type="button" class="chip ${sp.id === appState.adjust.selectedSpotId ? 'active' : ''}" onclick="selectSelectiveSpot('${escapeAttr(sp.id)}')">
+      スポット ${i + 1}
+    </button>
+  `).join('');
+  slidersEl.style.display = 'flex';
+  syncSelectiveSpotSliders();
+}
+
+function syncSelectiveSpotSliders() {
+  const sp = (appState.adjust.spots || []).find(s => s.id === appState.adjust.selectedSpotId);
+  if (!sp) return;
+  document.getElementById('adjSpotBright').value = sp.brightness;
+  document.getElementById('adjSpotContrast').value = sp.contrast;
+  document.getElementById('adjSpotSat').value = sp.saturation;
+  document.getElementById('adjSpotRadius').value = sp.radius;
+  document.getElementById('adjSpotBrightVal').textContent = sp.brightness > 0 ? `+${sp.brightness}` : String(sp.brightness);
+  document.getElementById('adjSpotContrastVal').textContent = sp.contrast > 0 ? `+${sp.contrast}` : String(sp.contrast);
+  document.getElementById('adjSpotSatVal').textContent = sp.saturation > 0 ? `+${sp.saturation}` : String(sp.saturation);
+  document.getElementById('adjSpotRadiusVal').textContent = `${sp.radius}%`;
 }
 
 function applyDevelopPreset(presetId) {
@@ -3222,9 +4573,14 @@ function applyDevelopPreset(presetId) {
     ...p.values,
     preset: p.id
   };
+  delete appState.adjust.disabledTools.look;
+  delete appState.adjust.disabledTools.tune;
+  delete appState.adjust.disabledTools.detail;
+  delete appState.adjust.disabledTools.drama;
   syncAdjustControlsUI();
   renderStudioPreviewStage();
-  showToast(`プリセット「${p.label}」を適用しました`);
+  scheduleDraftSave(500);
+  showToast(`ルック「${p.label}」を適用しました`);
 }
 
 function setAdjustCropRatio(ratioId) {
@@ -3234,15 +4590,19 @@ function setAdjustCropRatio(ratioId) {
   appState.adjust.cropRatio = ratioId;
   appState.adjust.cropOffsetX = 0;
   appState.adjust.cropOffsetY = 0;
+  delete appState.adjust.disabledTools.crop;
   syncAdjustControlsUI();
   renderStudioPreviewStage();
+  scheduleDraftSave(500);
 }
 
 function toggleAdjustFlip() {
   pushAdjustUndo();
   appState.adjust.flipX = !appState.adjust.flipX;
+  delete appState.adjust.disabledTools.crop;
   syncAdjustControlsUI();
   renderStudioPreviewStage();
+  scheduleDraftSave(500);
 }
 
 function rotateAdjust90() {
@@ -3250,8 +4610,10 @@ function rotateAdjust90() {
   appState.adjust.rotation = ((appState.adjust.rotation || 0) + 90) % 360;
   appState.adjust.cropOffsetX = 0;
   appState.adjust.cropOffsetY = 0;
+  delete appState.adjust.disabledTools.crop;
   syncAdjustControlsUI();
   renderStudioPreviewStage();
+  scheduleDraftSave(500);
 }
 
 let compareHoldTimer = null;
@@ -3314,7 +4676,7 @@ function updateCropOffsetUI() {
   const rowX = document.getElementById('cropOffsetXRow');
   const rowY = document.getElementById('cropOffsetYRow');
   if (!rowX || !rowY) return;
-  if (!appState.adjustSourceImg || appState.adjust.cropRatio === 'orig') {
+  if (!appState.adjustSourceImg || appState.adjust.cropRatio === 'orig' || !isToolEnabled(appState.adjust, 'crop')) {
     rowX.classList.add('is-disabled');
     rowY.classList.add('is-disabled');
     return;
@@ -3327,16 +4689,25 @@ function updateCropOffsetUI() {
 
 function syncAdjustSliderLabels() {
   const a = appState.adjust;
+  const fmtSigned = (v) => v > 0 ? `+${v}` : String(v);
   document.getElementById('adjBrightnessVal').textContent = `${a.brightness}%`;
   document.getElementById('adjContrastVal').textContent = `${a.contrast}%`;
   document.getElementById('adjSaturationVal').textContent = `${a.saturation}%`;
-  document.getElementById('adjTemperatureVal').textContent = a.temperature > 0 ? `+${a.temperature}` : String(a.temperature);
-  document.getElementById('adjFadeVal').textContent = String(a.fade);
-  document.getElementById('adjVignetteVal').textContent = `${a.vignette}%`;
-  document.getElementById('adjGrainVal').textContent = `${a.grain}%`;
-  document.getElementById('adjSharpnessVal').textContent = `${a.sharpness}%`;
-  document.getElementById('adjCropXVal').textContent = `${a.cropOffsetX > 0 ? '+' : ''}${a.cropOffsetX}%`;
-  document.getElementById('adjCropYVal').textContent = `${a.cropOffsetY > 0 ? '+' : ''}${a.cropOffsetY}%`;
+  document.getElementById('adjAmbienceVal').textContent = fmtSigned(a.ambience || 0);
+  document.getElementById('adjHighlightsVal').textContent = fmtSigned(a.highlights || 0);
+  document.getElementById('adjShadowsVal').textContent = fmtSigned(a.shadows || 0);
+  document.getElementById('adjTemperatureVal').textContent = fmtSigned(a.temperature || 0);
+  document.getElementById('adjFadeVal').textContent = String(a.fade || 0);
+  document.getElementById('adjVignetteVal').textContent = `${a.vignette || 0}%`;
+  document.getElementById('adjStructureVal').textContent = `${a.structure || 0}%`;
+  document.getElementById('adjSharpnessVal').textContent = `${a.sharpness || 0}%`;
+  document.getElementById('adjGrainVal').textContent = `${a.grain || 0}%`;
+  document.getElementById('adjDramaStrengthVal').textContent = `${a.dramaStrength || 0}%`;
+  document.getElementById('adjDramaSatVal').textContent = fmtSigned(a.dramaSat || 0);
+  document.getElementById('adjBlurStrengthVal').textContent = `${a.blurStrength || 0}%`;
+  document.getElementById('adjBlurTransitionVal').textContent = `${a.blurTransition || 45}%`;
+  document.getElementById('adjCropXVal').textContent = `${(a.cropOffsetX || 0) > 0 ? '+' : ''}${a.cropOffsetX || 0}%`;
+  document.getElementById('adjCropYVal').textContent = `${(a.cropOffsetY || 0) > 0 ? '+' : ''}${a.cropOffsetY || 0}%`;
 }
 
 function syncAdjustControlsUI() {
@@ -3344,16 +4715,26 @@ function syncAdjustControlsUI() {
   document.getElementById('adjBrightness').value = a.brightness;
   document.getElementById('adjContrast').value = a.contrast;
   document.getElementById('adjSaturation').value = a.saturation;
-  document.getElementById('adjTemperature').value = a.temperature;
-  document.getElementById('adjFade').value = a.fade;
-  document.getElementById('adjVignette').value = a.vignette;
-  document.getElementById('adjGrain').value = a.grain;
-  document.getElementById('adjSharpness').value = a.sharpness;
-  document.getElementById('adjCropX').value = a.cropOffsetX;
-  document.getElementById('adjCropY').value = a.cropOffsetY;
+  document.getElementById('adjAmbience').value = a.ambience || 0;
+  document.getElementById('adjHighlights').value = a.highlights || 0;
+  document.getElementById('adjShadows').value = a.shadows || 0;
+  document.getElementById('adjTemperature').value = a.temperature || 0;
+  document.getElementById('adjFade').value = a.fade || 0;
+  document.getElementById('adjVignette').value = a.vignette || 0;
+  document.getElementById('adjStructure').value = a.structure || 0;
+  document.getElementById('adjSharpness').value = a.sharpness || 0;
+  document.getElementById('adjGrain').value = a.grain || 0;
+  document.getElementById('adjDramaStrength').value = a.dramaStrength || 0;
+  document.getElementById('adjDramaSat').value = a.dramaSat || 0;
+  document.getElementById('adjBlurStrength').value = a.blurStrength || 0;
+  document.getElementById('adjBlurTransition').value = a.blurTransition || 45;
+  document.getElementById('adjCropX').value = a.cropOffsetX || 0;
+  document.getElementById('adjCropY').value = a.cropOffsetY || 0;
   syncAdjustSliderLabels();
   renderAdjustPresetsUI();
   renderCropRatioUI();
+  renderSelectiveSpotsUI();
+  renderEditStackUI();
   updateCropOffsetUI();
   updateCompareBtnUI();
   const flipBtn = document.getElementById('adjFlipBtn');
@@ -3367,17 +4748,18 @@ async function handleAdjustLocalUpload(e) {
   const file = e.target.files[0];
   if (!file) return;
   try {
-    const dataUrl = await readBlobAsDataUrl(file);
-    const img = await loadImage(dataUrl);
-    const w = img.naturalWidth || img.width;
-    const h = img.naturalHeight || img.height;
+    showToast('元画像を読み込み中…');
+    const decoded = await decodeUploadedImageFile(file, null);
+    const img = await loadImage(decoded.dataUrl);
+    const w = decoded.width;
+    const h = decoded.height;
     const ratioGuess = Math.abs(w / h - 16 / 9) < 0.08 ? '16:9'
       : Math.abs(w / h - 9 / 16) < 0.08 ? '9:16'
       : Math.abs(w / h - 3 / 4) < 0.08 ? '3:4'
       : Math.abs(w / h - 21 / 9) < 0.12 ? '21:9'
       : Math.abs(w / h - 1) < 0.06 ? '1:1' : `${w}:${h}`;
     appState.currentResult = {
-      dataUrl,
+      dataUrl: decoded.dataUrl,
       width: w,
       height: h,
       aspectId: ratioGuess,
@@ -3400,9 +4782,10 @@ async function handleAdjustLocalUpload(e) {
     updateSaveCategoryLabel();
     syncAdjustControlsUI();
     setPreviewMode('adjust');
+    saveStudioDraftNow();
     showToast(`「${file.name}」を元解像度（${w}×${h}）で読み込みました`);
   } catch (err) {
-    showToast('画像の読み込みに失敗しました');
+    showToast('画像の読み込みに失敗しました: ' + (err.message || ''));
   } finally {
     e.target.value = '';
   }
@@ -3437,6 +4820,7 @@ async function openSceneInAdjustMode(sceneId) {
     switchView('studio');
     syncAdjustControlsUI();
     setPreviewMode('adjust');
+    saveStudioDraftNow();
     setTimeout(() => document.getElementById('studioPreviewPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
     showToast(`「${scene.title || '画像'}」を画像補正モードで開きました`);
   } catch (err) {
@@ -3523,6 +4907,7 @@ async function saveCurrentToGallery(overwrite = false) {
       renderStudioPreviewStage();
       updateStatsUI();
       renderGallery();
+      saveStudioDraftNow();
       showToast(`「${existing.title || '画像'}」を上書き保存しました（${out.width}×${out.height}px）`);
       return;
     }
@@ -3552,7 +4937,7 @@ async function saveCurrentToGallery(overwrite = false) {
   appState.scenes.unshift(item);
   updateStatsUI();
   renderGallery();
-  const catLabel = GALLERY_CATEGORIES.find(c => c.id === item.category)?.label || item.category;
+  const catLabel = getCategoryLabel(item.category);
   showToast(`ギャラリー（${catLabel}）に新規保存しました（${out.width}×${out.height}px）`);
 }
 
@@ -3599,22 +4984,33 @@ async function shareCurrentImage() {
 /* ==========================================================================
    8. GALLERY VIEW & DETAIL MODAL
    ========================================================================== */
+function renderGalleryCategoryTabs() {
+  const el = document.getElementById('galleryCatTabs');
+  if (!el) return;
+  const allCats = getAllCategories();
+  const countStr = appState.scenes.length ? `(${appState.scenes.length})` : '';
+  const tabs = [
+    `<button type="button" class="tab-btn ${appState.galleryCategory === 'all' ? 'active' : ''}" data-cat="all" onclick="setGalleryCategory('all')">すべて <span id="galleryCountAll">${countStr}</span></button>`,
+    `<button type="button" class="tab-btn ${appState.galleryCategory === 'fav' ? 'active' : ''}" data-cat="fav" onclick="setGalleryCategory('fav')">★ お気に入り</button>`,
+    ...allCats.map(c => `<button type="button" class="tab-btn ${appState.galleryCategory === c.id ? 'active' : ''}" data-cat="${escapeAttr(c.id)}" onclick="setGalleryCategory('${escapeAttr(c.id)}')">${escapeHtml(c.label)}</button>`),
+    `<button type="button" class="tab-btn" style="border-style:dashed; color:var(--secondary);" onclick="openCategoryModal('manage')">＋ カテゴリ</button>`
+  ];
+  el.innerHTML = tabs.join('');
+}
+
 function setGalleryCategory(cat) {
   appState.galleryCategory = cat;
-  document.querySelectorAll('#galleryCatTabs .tab-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.cat === cat);
-  });
+  renderGalleryCategoryTabs();
   renderGallery();
 }
 
 function getCategoryLabel(catId) {
-  return GALLERY_CATEGORIES.find(c => c.id === catId)?.label || '風景';
+  return getAllCategories().find(c => c.id === catId)?.label || '風景';
 }
 
 function renderGallery() {
+  renderGalleryCategoryTabs();
   const grid = document.getElementById('galleryGrid');
-  const countBadge = document.getElementById('galleryCountAll');
-  if (countBadge) countBadge.textContent = appState.scenes.length ? `(${appState.scenes.length})` : '';
 
   const q = (document.getElementById('gallerySearchInput')?.value || '').trim().toLowerCase();
   const cat = appState.galleryCategory;
@@ -3777,23 +5173,74 @@ async function detailAction(act) {
 /* ==========================================================================
    9. MODALS (CATEGORY, SORT, CONFIRM, LIGHTBOX, ERROR)
    ========================================================================== */
-function openCategoryModal(target) {
-  appState.categoryModalTarget = target === 'detail' ? 'detail' : 'studio';
+function renderCategoryModalList() {
   const cur = appState.categoryModalTarget === 'detail'
     ? (appState.scenes.find(x => x.id === appState.detailSceneId)?.category || 'landscape')
-    : appState.saveCategory;
+    : (appState.categoryModalTarget === 'manage' ? appState.galleryCategory : appState.saveCategory);
+  const builtInIds = new Set(GALLERY_CATEGORIES.map(c => c.id));
   const grid = document.getElementById('categoryCardGrid');
-  grid.innerHTML = GALLERY_CATEGORIES.map(c => `
-    <div class="choice-card ${c.id === cur ? 'active' : ''}" onclick="selectCategoryFromModal('${c.id}')">
-      <div class="choice-card-title">${escapeHtml(c.label)}</div>
-      <div class="choice-card-desc">${escapeHtml(c.desc)}</div>
-    </div>
-  `).join('');
+  grid.innerHTML = getAllCategories().map(c => {
+    const isCustom = !builtInIds.has(c.id);
+    return `
+      <div class="cat-choice-row">
+        <div class="choice-card ${c.id === cur ? 'active' : ''}" onclick="selectCategoryFromModal('${escapeAttr(c.id)}')">
+          <div class="choice-card-title">${escapeHtml(c.label)}</div>
+          <div class="choice-card-desc">${escapeHtml(c.desc || 'カスタムカテゴリ')}</div>
+        </div>
+        ${isCustom ? `<button type="button" class="btn btn-danger btn-xs" onclick="deleteCustomCategory('${escapeAttr(c.id)}', event)">削除</button>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function openCategoryModal(target) {
+  appState.categoryModalTarget = target === 'detail' ? 'detail' : (target === 'manage' ? 'manage' : 'studio');
+  const inp = document.getElementById('newCustomCatInput');
+  if (inp) inp.value = '';
+  renderCategoryModalList();
   document.getElementById('categoryModal').classList.add('open');
 }
 
 function closeCategoryModal() {
   document.getElementById('categoryModal').classList.remove('open');
+}
+
+function addCustomCategory() {
+  const inp = document.getElementById('newCustomCatInput');
+  const label = (inp ? inp.value : '').trim();
+  if (!label) { showToast('カテゴリ名を入力してください'); return; }
+  if (getAllCategories().some(c => c.label === label)) {
+    showToast('同名のカテゴリがすでに存在します');
+    return;
+  }
+  const newCat = { id: 'cat_' + Date.now(), label, desc: 'カスタムカテゴリ' };
+  appState.customCategories.push(newCat);
+  saveMeta();
+  if (inp) inp.value = '';
+  renderCategoryModalList();
+  renderGalleryCategoryTabs();
+  showToast(`カテゴリ「${label}」を追加しました`);
+}
+
+function deleteCustomCategory(catId, e) {
+  if (e) e.stopPropagation();
+  const target = appState.customCategories.find(c => c.id === catId);
+  if (!target) return;
+  confirmAction(`カスタムカテゴリ「${target.label}」を削除しますか？（このカテゴリの画像は「風景」へ移動します）`, async () => {
+    appState.customCategories = appState.customCategories.filter(c => c.id !== catId);
+    for (const s of appState.scenes) {
+      if (s.category === catId) {
+        s.category = 'landscape';
+        await dbPut(s);
+      }
+    }
+    if (appState.saveCategory === catId) appState.saveCategory = 'landscape';
+    if (appState.galleryCategory === catId) appState.galleryCategory = 'all';
+    saveMeta();
+    updateSaveCategoryLabel();
+    renderCategoryModalList();
+    renderGallery();
+    showToast(`カテゴリ「${target.label}」を削除しました`);
+  });
 }
 
 async function selectCategoryFromModal(catId) {
@@ -3806,9 +5253,12 @@ async function selectCategoryFromModal(catId) {
       renderGallery();
       showToast(`カテゴリを「${getCategoryLabel(catId)}」に変更しました`);
     }
+  } else if (appState.categoryModalTarget === 'manage') {
+    setGalleryCategory(catId);
   } else {
     appState.saveCategory = catId;
     updateSaveCategoryLabel();
+    scheduleDraftSave(400);
   }
   closeCategoryModal();
 }
@@ -4165,6 +5615,8 @@ function exportBackupJson() {
     corsProxyUrl: appState.corsProxyUrl,
     stampFlowUrl: appState.stampFlowUrl,
     favorites: appState.favorites,
+    mySubjects: appState.mySubjects,
+    customCategories: appState.customCategories,
     portraitChips: appState.portraitChips,
     landscapeChips: appState.landscapeChips,
     cameraChips: appState.cameraChips,
@@ -4208,6 +5660,12 @@ async function importBackupJson(event) {
       if (sfUrlEl) sfUrlEl.value = appState.stampFlowUrl;
     }
     if (data.favorites && typeof data.favorites === 'object') appState.favorites = { ...appState.favorites, ...data.favorites };
+    if (Array.isArray(data.mySubjects)) {
+      appState.mySubjects = data.mySubjects.filter(x => x && x.id && x.name);
+    }
+    if (Array.isArray(data.customCategories)) {
+      appState.customCategories = data.customCategories.filter(x => x && x.id && x.label);
+    }
     if (Array.isArray(data.portraitChips)) appState.portraitChips = data.portraitChips;
     if (Array.isArray(data.landscapeChips)) appState.landscapeChips = data.landscapeChips;
     if (Array.isArray(data.cameraChips)) appState.cameraChips = data.cameraChips;
@@ -4228,7 +5686,9 @@ async function importBackupJson(event) {
     saveMeta();
     updateProviderSettingsUI();
     renderAllModelLists();
+    renderMySubjects();
     renderAllChips();
+    updateSaveCategoryLabel();
     updateStatsUI();
     renderGallery();
     showToast(`復元完了（画像 ${restoredCount}件）`);
@@ -4241,12 +5701,17 @@ async function importBackupJson(event) {
 
 async function clearAllGallery() {
   await dbClear();
+  await dbDeleteDraft(STUDIO_DRAFT_ID);
   appState.scenes = [];
   appState.favorites = {};
+  if (appState.currentResult && appState.currentResult.sourceSceneId) {
+    appState.currentResult.sourceSceneId = null;
+  }
   saveMeta();
   updateStatsUI();
+  updateStudioButtons();
   renderGallery();
-  showToast('ギャラリー画像をすべて削除しました');
+  showToast('ギャラリー画像とドラフトをすべて削除しました');
 }
 
 function switchView(viewName) {
@@ -4286,9 +5751,11 @@ window.addEventListener('keydown', (e) => {
   if (document.getElementById('lightboxModal').classList.contains('open')) { closeLightbox(); return; }
   const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
   if (!openModals.length) return;
+  openModals.sort((a, b) => (parseInt(getComputedStyle(a).zIndex, 10) || 200) - (parseInt(getComputedStyle(b).zIndex, 10) || 200));
   const topModal = openModals[openModals.length - 1];
   const closer = {
     detailModal: closeDetailModal,
+    mySubjectModal: closeMySubjectModal,
     categoryModal: closeCategoryModal,
     sortModal: closeSortModal,
     addChipModal: closeAddChipModal,
@@ -4298,6 +5765,12 @@ window.addEventListener('keydown', (e) => {
   if (closer) closer();
   else topModal.classList.remove('open');
 });
+
+function initSliderScrollGuards() {
+  document.querySelectorAll('input[type="range"].adjust-range').forEach(el => {
+    el.addEventListener('touchmove', (e) => { e.stopPropagation(); }, { passive: true });
+  });
+}
 
 async function initApp() {
   loadSettings();
@@ -4316,16 +5789,21 @@ async function initApp() {
 
   renderRealismModes();
   renderAspectPresets();
+  renderMySubjects();
   renderAllChips();
   updateSaveCategoryLabel();
   updateSafeMarginUI();
   updateProviderSettingsUI();
   renderAllModelLists();
   syncAdjustControlsUI();
+  selectAdjustTool('look', true);
   updateStudioButtons();
   updateStatsUI();
   renderGallery();
   updatePromptPreview();
+  initSliderScrollGuards();
+  initAppLifecycleHooks();
+  await restoreStudioDraftIfAvailable();
 }
 
 window.addEventListener('DOMContentLoaded', initApp);
