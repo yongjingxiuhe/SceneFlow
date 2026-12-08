@@ -4343,7 +4343,234 @@ function getDualCompositeInstruction(modeId, isSideBySide) {
     : 'Composite the main subject from Image 1 seamlessly into the environment and background of Image 2. Match perspective, lighting direction, shadows, color temperature, and atmospheric depth to produce one cohesive natural image.';
 }
 
-function buildAssembledPrompt() {
+const USER_PROMPT_TRANSLATION_CACHE = new Map();
+
+const TRANSLATE_USER_PROMPT_INSTRUCTION = [
+  'Translate the following user prompt into natural, vivid English optimized for AI image generation models (FLUX, Qwen-Image, Gemini).',
+  'Preserve every nuance faithfully without omitting or altering anything: main subject, person\'s age/gender/appearance/outfit, pose, facial expression, gaze direction, framing/composition (such as bust-up, close-up, medium shot, full-body), background/environment, props, lighting, and atmosphere.',
+  'Output ONLY the translated English prompt text itself. Do not include any preamble, labels, quotes, bullet points, markdown, or explanations.'
+].join(' ');
+
+function needsEnglishTranslation(text) {
+  return /[^\x00-\x7F]/.test(String(text || '').trim());
+}
+
+function getTranslationCandidateProviders() {
+  const active = getActiveProviderId();
+  const order = [active, 'gemini', 'alibaba', 'fal'];
+  const seen = new Set();
+  const candidates = [];
+  for (const pid of order) {
+    if (!pid || seen.has(pid) || !AI_PROVIDERS[pid]) continue;
+    seen.add(pid);
+    if (getActiveApiKey(pid)) candidates.push(pid);
+  }
+  return candidates;
+}
+
+function getCachedUserPromptTranslation(rawText, preferredProvider = getActiveProviderId()) {
+  const trimmed = String(rawText || '').trim();
+  if (!trimmed) return null;
+  const order = [preferredProvider, 'gemini', 'alibaba', 'fal'];
+  const seen = new Set();
+  for (const pid of order) {
+    if (!pid || seen.has(pid)) continue;
+    seen.add(pid);
+    const key = `${pid}::${trimmed}`;
+    if (USER_PROMPT_TRANSLATION_CACHE.has(key)) {
+      return { text: USER_PROMPT_TRANSLATION_CACHE.get(key), provider: pid };
+    }
+  }
+  return null;
+}
+
+function cleanTranslatedPromptOutput(raw) {
+  let s = String(raw || '').trim();
+  if (!s) return '';
+  s = s.replace(/^```[a-zA-Z]*\s*/i, '').replace(/\s*```$/i, '').trim();
+  s = s.replace(/^(?:english\s+prompt|translated\s+prompt|prompt)\s*[:：]\s*/i, '').trim();
+  if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
+    s = s.slice(1, -1).trim();
+  }
+  s = s.replace(/\s*\r?\n\s*/g, ' ').replace(/\s{2,}/g, ' ').trim();
+  return s;
+}
+
+async function callProviderTextTranslation(pid, trimmedText, onStatus) {
+  const apiKey = getActiveApiKey(pid);
+  if (!apiKey) throw new Error(`${getActiveProviderMeta(pid).fullName} のAPIキーが未設定です`);
+
+  if (pid === 'gemini') {
+    const modelId = 'gemini-2.5-flash';
+    if (onStatus) onStatus('Gemini (gemini-2.5-flash) で入力プロンプトを英語へ翻訳中…');
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{
+          parts: [{ text: `${TRANSLATE_USER_PROMPT_INSTRUCTION}\n\nUser prompt:\n${trimmedText}` }]
+        }],
+        generationConfig: { temperature: 0.2 }
+      })
+    }, 'gemini');
+    const parts = data?.candidates?.[0]?.content?.parts || [];
+    const text = cleanTranslatedPromptOutput(parts.map(p => p.text || '').join(' '));
+    if (!text) throw new Error('Gemini から翻訳テキストを取得できませんでした');
+    return text;
+  }
+
+  if (pid === 'alibaba') {
+    const baseUrl = getAlibabaBaseUrl();
+    if (onStatus) onStatus('Alibaba (qwen-plus) で入力プロンプトを英語へ翻訳中…');
+    const extractAlibabaText = (data) => {
+      const rawContent = data?.output?.choices?.[0]?.message?.content;
+      if (typeof rawContent === 'string') return cleanTranslatedPromptOutput(rawContent);
+      if (Array.isArray(rawContent)) {
+        return cleanTranslatedPromptOutput(rawContent.map(c => (typeof c === 'string' ? c : (c?.text || ''))).join(' '));
+      }
+      if (data?.output?.text) return cleanTranslatedPromptOutput(data.output.text);
+      return '';
+    };
+    try {
+      const endpoint = `${baseUrl}/api/v1/services/aigc/text-generation/generation`;
+      const data = await safeFetchJson(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          model: 'qwen-plus',
+          input: {
+            messages: [
+              { role: 'system', content: TRANSLATE_USER_PROMPT_INSTRUCTION },
+              { role: 'user', content: trimmedText }
+            ]
+          },
+          parameters: { result_format: 'message', temperature: 0.2 }
+        })
+      }, 'alibaba');
+      const text = extractAlibabaText(data);
+      if (text) return text;
+    } catch (primaryErr) {
+      console.warn('[SceneFlow] Alibaba text-generation translation failed, trying multimodal fallback:', primaryErr);
+    }
+    const fallbackEndpoint = `${baseUrl}/api/v1/services/aigc/multimodal-generation/generation`;
+    const fbData = await safeFetchJson(fallbackEndpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model: 'qwen-vl-max',
+        input: {
+          messages: [{
+            role: 'user',
+            content: [{ text: `${TRANSLATE_USER_PROMPT_INSTRUCTION}\n\nUser prompt:\n${trimmedText}` }]
+          }]
+        }
+      })
+    }, 'alibaba');
+    const fbText = extractAlibabaText(fbData);
+    if (!fbText) throw new Error('Alibaba から翻訳テキストを取得できませんでした');
+    return fbText;
+  }
+
+  // fal.ai text generation endpoint
+  const cleanModel = 'fal-ai/any-llm';
+  if (onStatus) onStatus('fal.ai で入力プロンプトを英語へ翻訳中…');
+  const endpoint = `https://fal.run/${cleanModel}`;
+  let data = await safeFetchJson(endpoint, {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Key ' + apiKey,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      model: 'google/gemini-2.5-flash',
+      system_prompt: TRANSLATE_USER_PROMPT_INSTRUCTION,
+      prompt: trimmedText
+    })
+  }, 'fal');
+  if (!data?.output && !data?.text && (data?.status_url || data?.response_url || data?.request_id)) {
+    data = await pollFalQueue({
+      cleanModel,
+      apiKey,
+      statusUrl: data.status_url,
+      responseUrl: data.response_url,
+      requestId: data.request_id,
+      onStatus
+    });
+  }
+  const rawRes = data?.output ?? data?.text ?? data?.response?.output ?? '';
+  const text = cleanTranslatedPromptOutput(typeof rawRes === 'string' ? rawRes : '');
+  if (!text) throw new Error('fal.ai から翻訳テキストを取得できませんでした');
+  return text;
+}
+
+async function translateUserPromptToEnglish(rawText, options = {}) {
+  const trimmed = String(rawText || '').trim();
+  if (!trimmed) return '';
+  if (!needsEnglishTranslation(trimmed)) return trimmed;
+
+  const activePid = getActiveProviderId();
+  const activeKey = `${activePid}::${trimmed}`;
+  if (USER_PROMPT_TRANSLATION_CACHE.has(activeKey)) {
+    return USER_PROMPT_TRANSLATION_CACHE.get(activeKey);
+  }
+
+  const candidates = getTranslationCandidateProviders();
+  if (!candidates.length) {
+    console.warn('[SceneFlow] No API key configured for prompt translation; using original input.');
+    showToast('翻訳用APIキーが未設定のため、元の入力テキストのまま生成します');
+    return trimmed;
+  }
+
+  for (const pid of candidates) {
+    const cacheKey = `${pid}::${trimmed}`;
+    if (USER_PROMPT_TRANSLATION_CACHE.has(cacheKey)) {
+      const cached = USER_PROMPT_TRANSLATION_CACHE.get(cacheKey);
+      USER_PROMPT_TRANSLATION_CACHE.set(activeKey, cached);
+      return cached;
+    }
+  }
+
+  let lastErr = null;
+  for (const pid of candidates) {
+    try {
+      const translated = await callProviderTextTranslation(pid, trimmed, options.onStatus);
+      if (translated) {
+        USER_PROMPT_TRANSLATION_CACHE.set(`${pid}::${trimmed}`, translated);
+        USER_PROMPT_TRANSLATION_CACHE.set(activeKey, translated);
+        return translated;
+      }
+    } catch (err) {
+      lastErr = err;
+      console.warn(`[SceneFlow] Prompt translation via ${pid} failed:`, err);
+    }
+  }
+
+  console.warn('[SceneFlow] All prompt translation attempts failed; using original input.', lastErr);
+  showToast('プロンプトの英語翻訳に失敗したため、元の入力のまま生成を続行します');
+  return trimmed;
+}
+
+function ensurePromptSentenceEnd(text) {
+  const s = String(text || '').trim();
+  if (!s) return '';
+  return /[.!?。！？]$/.test(s) ? s : `${s}.`;
+}
+
+function joinPromptSegments(segments, sep = ' ') {
+  return segments
+    .map(s => String(s || '').trim())
+    .filter(Boolean)
+    .join(sep);
+}
+
+function buildAssembledPrompt(options = {}) {
   const isLogo = isLogoModeActive();
   const mode = getActiveExpressionMode();
   const aspect = getActiveAspect();
@@ -4351,79 +4578,108 @@ function buildAssembledPrompt() {
   const landscapeChip = appState.selectedLandscapeIdx !== null ? appState.landscapeChips[appState.selectedLandscapeIdx] : null;
   const objectChips = appState.selectedObjectIdxs.map(i => appState.objectChips[i]).filter(Boolean);
   const cameraChips = appState.selectedCameraIdxs.map(i => appState.cameraChips[i]).filter(Boolean);
-  const userText = (document.getElementById('scenePromptInput')?.value || '').trim();
+  const rawUserText = (document.getElementById('scenePromptInput')?.value || '').trim();
   const negText = (document.getElementById('negativePromptInput')?.value || '').trim();
   const activeSubj = appState.activeSubjectId ? appState.mySubjects.find(s => s.id === appState.activeSubjectId) : null;
   const hasDualRef = !!(appState.refImageDataUrl && appState.refImage2DataUrl);
   const hasSingleRef = !hasDualRef && !!(appState.refImageDataUrl || appState.refImage2DataUrl);
   const isFalSideBySide = hasDualRef && getActiveProviderId() === 'fal';
 
+  let primaryUserText = '';
+  if (typeof options.translatedUserText === 'string') {
+    primaryUserText = options.translatedUserText.trim();
+  } else if (rawUserText) {
+    if (needsEnglishTranslation(rawUserText)) {
+      const cached = getCachedUserPromptTranslation(rawUserText);
+      if (cached && cached.text) {
+        primaryUserText = cached.text;
+      } else if (options.forPreview) {
+        primaryUserText = `（生成時に英語翻訳して先頭配置）${rawUserText}`;
+      } else {
+        primaryUserText = rawUserText;
+      }
+    } else {
+      primaryUserText = rawUserText;
+    }
+  }
+
   const safeMarginInstruction = 'Composition with clean, calm, unobstructed negative space near the top and bottom edges, keeping the main subject centered in the middle region. Pure full-bleed photograph with absolutely no smartphone UI, no icons, no status bar, no clock, and no screen overlays.';
 
   if (isLogo) {
     const bgWord = appState.logoBg === 'black' ? 'pure solid black (#000000)' : 'pure solid white (#FFFFFF)';
     const logoParts = [];
+    if (primaryUserText) {
+      logoParts.push(ensurePromptSentenceEnd(primaryUserText));
+    }
+    const extraConceptParts = [];
+    if (activeSubj && activeSubj.prompt) extraConceptParts.push(activeSubj.prompt);
+    if (objectChips.length) extraConceptParts.push(objectChips.map(c => c.prompt).join(', '));
+    if (extraConceptParts.length) {
+      const prefix = primaryUserText
+        ? 'Additional subject details (preserving the primary concept above): '
+        : 'Logo subject and concept: ';
+      logoParts.push(prefix + extraConceptParts.join(', ') + '.');
+    }
     if (appState.autoEnhance) {
-      logoParts.push(mode.prompt);
+      logoParts.push(primaryUserText ? `Logo style: ${mode.prompt}` : mode.prompt);
     }
     if (hasDualRef) {
       logoParts.push(getDualCompositeInstruction(appState.compositeMode, isFalSideBySide));
     } else if (hasSingleRef) {
       logoParts.push('Use the attached reference image as design inspiration for shape, motif, and brand identity while creating a crisp standalone logo.');
     }
-    const conceptParts = [];
-    if (activeSubj && activeSubj.prompt) conceptParts.push(activeSubj.prompt);
-    if (objectChips.length) conceptParts.push(objectChips.map(c => c.prompt).join(', '));
-    if (userText) conceptParts.push(userText);
-    if (conceptParts.length) {
-      logoParts.push('Logo subject and concept: ' + conceptParts.join(', ') + '.');
-    }
     logoParts.push(`Logo presentation rules: isolated centered on a clean uniform ${bgWord} background ideal for easy background removal and transparency extraction, generous balanced margins, razor-sharp crisp edges, zero background scenery, zero 3D room/paper/signage mockups, zero photographic camera bokeh or depth-of-field blur, no watermarks (${aspect.ratio} aspect ratio).`);
     if (negText) {
       logoParts.push(`Avoid and exclude: ${negText}.`);
     }
-    return logoParts.join(' ');
+    return joinPromptSegments(logoParts, ' ');
   }
 
   if (!appState.autoEnhance) {
     const rawParts = [];
+    if (primaryUserText) rawParts.push(ensurePromptSentenceEnd(primaryUserText));
+    if (activeSubj && activeSubj.prompt) rawParts.push(ensurePromptSentenceEnd(activeSubj.prompt));
+    if (portraitChip) rawParts.push(ensurePromptSentenceEnd(portraitChip.prompt));
+    if (landscapeChip) rawParts.push(ensurePromptSentenceEnd(landscapeChip.prompt));
+    if (objectChips.length) rawParts.push(ensurePromptSentenceEnd(objectChips.map(c => c.prompt).join(', ')));
+    if (cameraChips.length) rawParts.push(ensurePromptSentenceEnd(cameraChips.map(c => c.prompt).join(', ')));
     if (hasDualRef) rawParts.push(getDualCompositeInstruction(appState.compositeMode, isFalSideBySide));
-    if (activeSubj && activeSubj.prompt) rawParts.push(activeSubj.prompt);
-    if (portraitChip) rawParts.push(portraitChip.prompt);
-    if (landscapeChip) rawParts.push(landscapeChip.prompt);
-    if (objectChips.length) rawParts.push(objectChips.map(c => c.prompt).join(', '));
-    if (cameraChips.length) rawParts.push(cameraChips.map(c => c.prompt).join(', '));
-    if (userText) rawParts.push(userText);
     if (aspect.id === '9:16' && appState.safeMargin) {
       rawParts.push(safeMarginInstruction);
     }
     if (negText) {
       rawParts.push(`Avoid and exclude: ${negText}.`);
     }
-    return rawParts.join('. ');
+    return joinPromptSegments(rawParts, ' ');
   }
 
   const parts = [];
-  parts.push(mode.prompt);
-
-  if (hasDualRef) {
-    parts.push(getDualCompositeInstruction(appState.compositeMode, isFalSideBySide));
-  } else if (hasSingleRef) {
-    parts.push('Use the attached reference image for visual consistency in subject likeness, lighting atmosphere, and color harmony while creating a refined high-resolution scene matching the prompt.');
+  if (primaryUserText) {
+    parts.push(ensurePromptSentenceEnd(primaryUserText));
   }
 
-  const subjectParts = [];
-  if (activeSubj && activeSubj.prompt) subjectParts.push(activeSubj.prompt);
-  if (portraitChip) subjectParts.push(portraitChip.prompt);
-  if (landscapeChip) subjectParts.push(landscapeChip.prompt);
-  if (objectChips.length) subjectParts.push(objectChips.map(c => c.prompt).join(', '));
-  if (userText) subjectParts.push(userText);
-  if (subjectParts.length) {
-    parts.push('Subject and scene: ' + subjectParts.join(', ') + '.');
+  const supportingSubjectParts = [];
+  if (activeSubj && activeSubj.prompt) supportingSubjectParts.push(activeSubj.prompt);
+  if (portraitChip) supportingSubjectParts.push(portraitChip.prompt);
+  if (landscapeChip) supportingSubjectParts.push(landscapeChip.prompt);
+  if (objectChips.length) supportingSubjectParts.push(objectChips.map(c => c.prompt).join(', '));
+  if (supportingSubjectParts.length) {
+    const prefix = primaryUserText
+      ? 'Supporting scene and subject details (preserving the primary subject, age/gender, pose, expression, gaze, and framing above): '
+      : 'Subject and scene: ';
+    parts.push(prefix + supportingSubjectParts.join(', ') + '.');
   }
 
   if (cameraChips.length) {
     parts.push('Camera and lighting: ' + cameraChips.map(c => c.prompt).join(', ') + '.');
+  }
+
+  parts.push(primaryUserText ? `Visual style and rendering: ${mode.prompt}` : mode.prompt);
+
+  if (hasDualRef) {
+    parts.push(getDualCompositeInstruction(appState.compositeMode, isFalSideBySide));
+  } else if (hasSingleRef) {
+    parts.push('Use the attached reference image for visual consistency in subject likeness, lighting atmosphere, and color harmony while faithfully following the primary prompt.');
   }
 
   parts.push(`Framing and aspect ratio: ${aspect.promptHint} (${aspect.ratio} aspect ratio), balanced full-bleed photograph with no borders, no frames, no text, and no watermarks.`);
@@ -4436,14 +4692,38 @@ function buildAssembledPrompt() {
     parts.push(`Avoid and exclude: ${negText}.`);
   }
 
-  return parts.join(' ');
+  return joinPromptSegments(parts, ' ');
+}
+
+async function buildFinalPromptForGeneration(onStatus) {
+  const rawUserText = (document.getElementById('scenePromptInput')?.value || '').trim();
+  const translatedUserText = rawUserText
+    ? await translateUserPromptToEnglish(rawUserText, { onStatus })
+    : '';
+  const prompt = buildAssembledPrompt({ translatedUserText, forPreview: false });
+  return { prompt, rawUserText, translatedUserText };
 }
 
 function updatePromptPreview() {
   const el = document.getElementById('assembledPromptPreview');
   if (el) {
-    const prompt = buildAssembledPrompt();
-    el.textContent = prompt || '（チップを選ぶかプロンプトを入力してください）';
+    const rawUserText = (document.getElementById('scenePromptInput')?.value || '').trim();
+    const isNonAscii = !!rawUserText && needsEnglishTranslation(rawUserText);
+    const cached = isNonAscii ? getCachedUserPromptTranslation(rawUserText) : null;
+    const prompt = buildAssembledPrompt({
+      translatedUserText: cached ? cached.text : undefined,
+      forPreview: true
+    });
+    if (!prompt) {
+      el.textContent = '（チップを選ぶかプロンプトを入力してください）';
+    } else if (isNonAscii && cached) {
+      const provName = getActiveProviderMeta(cached.provider).name;
+      el.textContent = `【英語翻訳キャッシュ反映済（${provName}）・最優先先頭配置】\n${prompt}`;
+    } else if (isNonAscii) {
+      el.textContent = `【日本語入力：生成時に英語翻訳して最優先先頭配置】\n${prompt}`;
+    } else {
+      el.textContent = prompt;
+    }
   }
   updateStudioSectionSummaries();
   scheduleDraftSave(600);
@@ -4511,7 +4791,6 @@ async function generateScene(isRegen = false) {
     return;
   }
 
-  const prompt = buildAssembledPrompt();
   const negativePrompt = (document.getElementById('negativePromptInput')?.value || '').trim();
   const aspect = getActiveAspect();
   const modelObj = getActiveModelObj(pid);
@@ -4525,6 +4804,15 @@ async function generateScene(isRegen = false) {
 
   let succeeded = 0;
   try {
+    loadingText.textContent = userText && needsEnglishTranslation(userText)
+      ? '入力プロンプトを英語へ翻訳中…'
+      : '送信プロンプトを組み立て中…';
+    const built = await buildFinalPromptForGeneration((msg) => {
+      loadingText.textContent = msg;
+    });
+    const prompt = built.prompt;
+    updatePromptPreview();
+
     for (let i = 0; i < totalCount; i++) {
       const iterSeed = (baseSeed + i) % 2147483647;
       const prefix = totalCount > 1 ? `(${i + 1}/${totalCount}) ` : '';
@@ -4568,6 +4856,7 @@ async function generateScene(isRegen = false) {
         aspectId: aspect.id,
         prompt,
         userPrompt: userText,
+        translatedUserPrompt: built.translatedUserText,
         negativePrompt,
         seed: iterSeed,
         provider: getActiveProviderMeta(pid).name,
@@ -7983,6 +8272,7 @@ function selectAiProvider(pid) {
   saveMeta();
   updateProviderSettingsUI();
   renderAllModelLists();
+  updatePromptPreview();
   showToast(`プロバイダを ${AI_PROVIDERS[pid].fullName} に切り替えました`);
 }
 
