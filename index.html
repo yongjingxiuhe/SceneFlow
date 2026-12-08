@@ -1239,6 +1239,146 @@
     overflow: hidden;
   }
   .scene-meta-sub span { overflow: hidden; text-overflow: ellipsis; }
+
+  /* Studio Collapsible Accordion & Quick Summary Bar */
+  .studio-quick-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px; padding: 7px 9px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .studio-quick-summary {
+    font-size: 0.72rem; font-weight: 700; color: var(--secondary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    min-width: 0; flex: 1;
+  }
+  .studio-acc-sec {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: rgba(11, 15, 25, 0.35);
+    margin-bottom: 9px;
+    overflow: hidden;
+  }
+  .studio-acc-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; padding: 8px 10px; cursor: pointer; user-select: none;
+    background: rgba(28, 36, 54, 0.42);
+    transition: background 0.14s;
+  }
+  .studio-acc-head:hover { background: rgba(37, 48, 71, 0.55); }
+  .studio-acc-left {
+    display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1;
+  }
+  .studio-acc-caret {
+    display: inline-block; width: 12px; color: var(--secondary);
+    font-size: 0.78rem; transition: transform 0.15s; flex-shrink: 0;
+  }
+  .studio-acc-sec.collapsed .studio-acc-caret { transform: rotate(-90deg); }
+  .studio-acc-title {
+    font-size: 0.77rem; font-weight: 800; color: var(--text);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .studio-acc-summary {
+    font-size: 0.67rem; font-weight: 700; color: var(--text-muted);
+    background: var(--bg); border: 1px solid var(--border);
+    padding: 1px 6px; border-radius: 999px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    max-width: 170px;
+  }
+  .studio-acc-body {
+    padding: 9px 10px 10px;
+    border-top: 1px solid rgba(38, 49, 72, 0.65);
+  }
+  .studio-acc-sec.collapsed .studio-acc-body { display: none; }
+
+  /* Logo Mode Background Picker */
+  .logo-bg-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; margin-top: 6px; padding: 6px 8px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 7px; font-size: 0.72rem;
+  }
+  .logo-bg-btns { display: flex; gap: 5px; }
+  .logo-bg-btn {
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text-muted); border-radius: 6px; padding: 4px 8px;
+    font-size: 0.69rem; font-weight: 700; cursor: pointer; transition: 0.14s;
+  }
+  .logo-bg-btn.active {
+    background: var(--primary); border-color: var(--primary); color: #fff;
+  }
+
+  /* Dual Reference Image Slots & Composite Mode */
+  .ref-slots-stack { display: flex; flex-direction: column; gap: 8px; }
+  .ref-slot-label {
+    font-size: 0.68rem; font-weight: 800; color: var(--secondary);
+    margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .composite-mode-wrap {
+    margin-top: 8px; padding: 8px 9px;
+    background: rgba(6, 182, 212, 0.08);
+    border: 1px solid rgba(6, 182, 212, 0.35);
+    border-radius: var(--radius-sm);
+    display: none;
+  }
+  .composite-mode-wrap.visible { display: block; }
+  .composite-mode-title {
+    font-size: 0.71rem; font-weight: 800; color: var(--secondary);
+    margin-bottom: 6px;
+  }
+
+  /* Seed Control & Batch Count Row */
+  .seed-control-row {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    margin-top: 8px; padding: 7px 9px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .seed-control-row label {
+    font-size: 0.72rem; font-weight: 700; color: var(--text-muted); white-space: nowrap;
+  }
+  .seed-control-row input[type="number"] {
+    flex: 1; min-width: 100px; padding: 5px 8px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); font-size: 0.76rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    outline: none;
+  }
+  .seed-control-row input[type="number"]:focus { border-color: var(--primary); }
+  .gen-action-row {
+    display: flex; align-items: stretch; gap: 7px; width: 100%;
+  }
+  .batch-seg {
+    display: inline-flex; background: var(--bg);
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 3px; gap: 2px; flex-shrink: 0; align-items: center;
+  }
+  .batch-seg button {
+    border: none; background: transparent; color: var(--text-muted);
+    padding: 6px 8px; border-radius: 6px; font-size: 0.73rem;
+    font-weight: 800; cursor: pointer; transition: 0.14s; white-space: nowrap;
+  }
+  .batch-seg button.active {
+    background: var(--secondary); color: #0b0f19;
+  }
+  .gen-action-row .btn-primary { flex: 1; min-width: 0; }
+
+  /* 10-tool Snapseed Grid (5x2) & New Tool Controls */
+  .snapseed-tool-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  @media (max-width: 430px) {
+    .snapseed-tool-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+    .snapseed-tool-btn { padding: 5px 2px; font-size: 0.6rem; }
+    .studio-acc-summary { max-width: 115px; }
+  }
+  .frame-style-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+  }
+  .grad-preset-row {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px;
+  }
+
 </style>
 </head>
 <body>
@@ -1278,6 +1418,7 @@
         <button type="button" class="tab-btn" data-cat="landscape" onclick="setGalleryCategory('landscape')">風景</button>
         <button type="button" class="tab-btn" data-cat="pc_wall" onclick="setGalleryCategory('pc_wall')">PC壁紙</button>
         <button type="button" class="tab-btn" data-cat="mobile_wall" onclick="setGalleryCategory('mobile_wall')">スマホ待受</button>
+        <button type="button" class="tab-btn" data-cat="logo" onclick="setGalleryCategory('logo')">ロゴ・素材</button>
       </div>
       <div class="filter-right">
         <div class="search-box">
@@ -1303,134 +1444,252 @@
           <span id="activeModelPill" style="font-size:0.71rem; background:var(--bg); border:1px solid var(--border); padding:4px 9px; border-radius:6px; color:var(--secondary); cursor:pointer; font-weight:700; max-width:58%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" onclick="switchView('settings')"></span>
         </h2>
 
-        <h3 style="margin-top:4px;"><span>リアル表現モード</span></h3>
-        <div id="realismModeGrid" class="mode-grid"></div>
-
-        <h3>
-          <span>アスペクト比プリセット</span>
-          <span id="activeResBadge" class="meta-badge">1664×928</span>
-        </h3>
-        <div id="aspectRatioGrid" class="ratio-grid"></div>
-
-        <div id="safeMarginRow" class="toggle-row">
-          <span class="toggle-label-stack">
-            <span>スマホ待受 安全余白（9:16専用）</span>
-            <span id="safeMarginHint" class="toggle-sub-hint">縦長スマホの時計・通知・ドック領域を避け、被写体を中央付近に収めます</span>
-          </span>
-          <label class="switch">
-            <input type="checkbox" id="safeMarginToggle" checked onchange="onSafeMarginToggle(this.checked)">
-            <span class="slider"></span>
-          </label>
+        <div class="studio-quick-bar">
+          <span id="studioQuickSummary" class="studio-quick-summary">写真高精細 / 16:9</span>
+          <button type="button" id="toggleAllStudioSecBtn" class="btn btn-outline btn-xs" onclick="toggleAllStudioSections()">すべて折りたたむ</button>
         </div>
 
-        <h3>
-          <span>マイ被写体（人物・ペット・愛車など）</span>
-          <button type="button" class="btn btn-outline btn-xs" onclick="openMySubjectModal(null)">＋ 被写体を登録</button>
-        </h3>
-        <div id="mySubjectsStrip" class="my-subjects-strip"></div>
+        <!-- Section 1: 表現モード -->
+        <div id="studioSec-mode" class="studio-acc-sec">
+          <div class="studio-acc-head" onclick="toggleStudioSection('mode')">
+            <div class="studio-acc-left">
+              <span class="studio-acc-caret">▾</span>
+              <span class="studio-acc-title">表現モード</span>
+              <span id="studioSum-mode" class="studio-acc-summary">写真高精細</span>
+            </div>
+          </div>
+          <div class="studio-acc-body">
+            <div id="modeTabSegment" class="segment-2" style="margin-top:0; margin-bottom:8px;">
+              <button type="button" data-modetab="real" class="active" onclick="selectModeTab('real')">写真・リアル系</button>
+              <button type="button" data-modetab="logo" onclick="selectModeTab('logo')">ロゴ・デザイン系</button>
+            </div>
+            <div id="realismModeGrid" class="mode-grid"></div>
+            <div id="logoBgControl" class="logo-bg-row" style="display:none;">
+              <span style="font-weight:700; color:var(--text-muted);">単色背景（透過加工向け）</span>
+              <div class="logo-bg-btns">
+                <button type="button" class="logo-bg-btn active" data-logobg="white" onclick="selectLogoBg('white')">白背景</button>
+                <button type="button" class="logo-bg-btn" data-logobg="black" onclick="selectLogoBg('black')">黒背景</button>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        <h3><span>参照画像（任意・派生生成 / HEIC対応）</span></h3>
-        <div class="ref-box">
-          <img id="refImgThumb" class="ref-thumb" src="" alt="" style="display:none;">
-          <div style="flex:1; min-width:0;">
-            <div id="refImgStatus" style="font-size:0.74rem; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">参照画像なし（テキストのみで生成）</div>
-            <div style="display:flex; gap:5px; margin-top:6px; flex-wrap:wrap;">
-              <label class="btn btn-outline btn-xs" style="cursor:pointer;">
-                端末から選択
-                <input type="file" id="refFileInput" accept="image/*,.heic,.heif" style="display:none;" onchange="handleRefImageUpload(event)">
+        <!-- Section 2: アスペクト比・安全余白 -->
+        <div id="studioSec-aspect" class="studio-acc-sec">
+          <div class="studio-acc-head" onclick="toggleStudioSection('aspect')">
+            <div class="studio-acc-left">
+              <span class="studio-acc-caret">▾</span>
+              <span class="studio-acc-title">アスペクト比・安全余白</span>
+              <span id="studioSum-aspect" class="studio-acc-summary">16:9 / PC壁紙</span>
+            </div>
+            <span id="activeResBadge" class="meta-badge" onclick="event.stopPropagation()">1664×928</span>
+          </div>
+          <div class="studio-acc-body">
+            <div id="aspectRatioGrid" class="ratio-grid"></div>
+            <div id="safeMarginRow" class="toggle-row" style="border-bottom:none; padding-bottom:2px;">
+              <span class="toggle-label-stack">
+                <span>スマホ待受 安全余白（9:16専用）</span>
+                <span id="safeMarginHint" class="toggle-sub-hint">縦長スマホの時計・通知・ドック領域を避け、被写体を中央付近に収めます</span>
+              </span>
+              <label class="switch">
+                <input type="checkbox" id="safeMarginToggle" checked onchange="onSafeMarginToggle(this.checked)">
+                <span class="slider"></span>
               </label>
-              <button type="button" id="useCurrentAsRefBtn" class="btn btn-outline btn-xs" onclick="useCurrentStudioAsRef()" disabled>直前生成をセット</button>
-              <button type="button" id="clearRefBtn" class="btn btn-danger btn-xs" style="display:none;" onclick="clearRefImage()">解除</button>
             </div>
           </div>
         </div>
 
-        <h3>
-          <span>プリセットチップ（任意・未選択OK）</span>
-          <div style="display:flex; gap:5px;">
-            <button type="button" id="toggleChipEditBtn" class="btn btn-outline btn-xs" onclick="toggleChipEditMode()">削除モード</button>
-            <button type="button" class="btn btn-outline btn-xs" onclick="clearAllStudioChips()">全解除</button>
-          </div>
-        </h3>
-
-        <div id="chipsContainer">
-          <div id="chipSec-portraits" class="chip-cat-section">
-            <div class="chip-cat-head" onclick="toggleChipSection('portraits')">
-              <button type="button" class="chip-cat-toggle">
-                <span class="chip-cat-caret">▾</span>
-                <span>人物シチュエーション</span>
-                <span id="chipCount-portraits" class="chip-cat-count" style="display:none;"></span>
-              </button>
-              <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); openAddChipModal('portraits')">＋ 追加</button>
+        <!-- Section 3: マイ被写体 -->
+        <div id="studioSec-subject" class="studio-acc-sec">
+          <div class="studio-acc-head" onclick="toggleStudioSection('subject')">
+            <div class="studio-acc-left">
+              <span class="studio-acc-caret">▾</span>
+              <span class="studio-acc-title">マイ被写体</span>
+              <span id="studioSum-subject" class="studio-acc-summary">未選択</span>
             </div>
-            <div class="chip-list-wrap"><div class="chip-list" id="portraitChips"></div></div>
+            <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); openMySubjectModal(null)">＋ 被写体を登録</button>
           </div>
-
-          <div id="chipSec-landscapes" class="chip-cat-section">
-            <div class="chip-cat-head" onclick="toggleChipSection('landscapes')">
-              <button type="button" class="chip-cat-toggle">
-                <span class="chip-cat-caret">▾</span>
-                <span>風景シチュエーション</span>
-                <span id="chipCount-landscapes" class="chip-cat-count" style="display:none;"></span>
-              </button>
-              <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); openAddChipModal('landscapes')">＋ 追加</button>
-            </div>
-            <div class="chip-list-wrap"><div class="chip-list" id="landscapeChips"></div></div>
-          </div>
-
-          <div id="chipSec-objects" class="chip-cat-section">
-            <div class="chip-cat-head" onclick="toggleChipSection('objects')">
-              <button type="button" class="chip-cat-toggle">
-                <span class="chip-cat-caret">▾</span>
-                <span>物の状態シチュエーション（複数選択可）</span>
-                <span id="chipCount-objects" class="chip-cat-count" style="display:none;"></span>
-              </button>
-              <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); openAddChipModal('objects')">＋ 追加</button>
-            </div>
-            <div class="chip-list-wrap"><div class="chip-list" id="objectChips"></div></div>
-          </div>
-
-          <div id="chipSec-cameras" class="chip-cat-section">
-            <div class="chip-cat-head" onclick="toggleChipSection('cameras')">
-              <button type="button" class="chip-cat-toggle">
-                <span class="chip-cat-caret">▾</span>
-                <span>カメラ・光ディテール（複数選択可）</span>
-                <span id="chipCount-cameras" class="chip-cat-count" style="display:none;"></span>
-              </button>
-              <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); openAddChipModal('cameras')">＋ 追加</button>
-            </div>
-            <div class="chip-list-wrap"><div class="chip-list" id="cameraChips"></div></div>
+          <div class="studio-acc-body">
+            <div id="mySubjectsStrip" class="my-subjects-strip"></div>
           </div>
         </div>
 
-        <h3><span>プロンプト（日本語OK・自由入力のみ可）</span></h3>
-        <textarea id="scenePromptInput" class="form-textarea" placeholder="例：雨上がりの渋谷の裏通り、水たまりに映るネオン、傘をさす後ろ姿 / 朝焼けの富士山と湖面の逆さ富士" oninput="updatePromptPreview()"></textarea>
+        <!-- Section 4: 参照画像（2スロット・2枚合成対応） -->
+        <div id="studioSec-ref" class="studio-acc-sec">
+          <div class="studio-acc-head" onclick="toggleStudioSection('ref')">
+            <div class="studio-acc-left">
+              <span class="studio-acc-caret">▾</span>
+              <span class="studio-acc-title">参照画像</span>
+              <span id="studioSum-ref" class="studio-acc-summary">なし</span>
+            </div>
+          </div>
+          <div class="studio-acc-body">
+            <div class="ref-slots-stack">
+              <div>
+                <div class="ref-slot-label"><span>画像1（ベース・主被写体 / HEIC対応）</span></div>
+                <div class="ref-box">
+                  <img id="refImgThumb" class="ref-thumb" src="" alt="" style="display:none;">
+                  <div style="flex:1; min-width:0;">
+                    <div id="refImgStatus" style="font-size:0.74rem; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">参照画像1なし（テキストのみで生成）</div>
+                    <div style="display:flex; gap:5px; margin-top:6px; flex-wrap:wrap;">
+                      <label class="btn btn-outline btn-xs" style="cursor:pointer;">
+                        端末から選択
+                        <input type="file" id="refFileInput" accept="image/*,.heic,.heif" style="display:none;" onchange="handleRefImageUpload(event)">
+                      </label>
+                      <button type="button" id="useCurrentAsRefBtn" class="btn btn-outline btn-xs" onclick="useCurrentStudioAsRef()" disabled>直前生成をセット</button>
+                      <button type="button" id="ref1Img2PromptBtn" class="btn btn-secondary btn-xs" style="display:none;" onclick="analyzeImageToPrompt('ref1')">🔍 画像からプロンプト作成</button>
+                      <button type="button" id="clearRefBtn" class="btn btn-danger btn-xs" style="display:none;" onclick="clearRefImage()">解除</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-        <details class="prompt-preview-box" style="margin-top:8px;">
-          <summary>ネガティブプロンプト（除外したい要素・任意）</summary>
-          <textarea id="negativePromptInput" class="form-textarea" style="margin-top:7px; min-height:58px;" placeholder="例：文字、UI、アイコン、ステータスバー、余計な人物、透かし、ぼやけ" oninput="updatePromptPreview()"></textarea>
-        </details>
+              <div>
+                <div class="ref-slot-label"><span>画像2（合成要素・背景・スタイル／任意）</span></div>
+                <div class="ref-box">
+                  <img id="refImg2Thumb" class="ref-thumb" src="" alt="" style="display:none;">
+                  <div style="flex:1; min-width:0;">
+                    <div id="refImg2Status" style="font-size:0.74rem; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">参照画像2なし（2枚合成する場合にセット）</div>
+                    <div style="display:flex; gap:5px; margin-top:6px; flex-wrap:wrap;">
+                      <label class="btn btn-outline btn-xs" style="cursor:pointer;">
+                        端末から選択
+                        <input type="file" id="refFile2Input" accept="image/*,.heic,.heif" style="display:none;" onchange="handleRefImage2Upload(event)">
+                      </label>
+                      <button type="button" id="useCurrentAsRef2Btn" class="btn btn-outline btn-xs" onclick="useCurrentStudioAsRef2()" disabled>直前生成をセット</button>
+                      <button type="button" id="ref2Img2PromptBtn" class="btn btn-secondary btn-xs" style="display:none;" onclick="analyzeImageToPrompt('ref2')">🔍 画像からプロンプト作成</button>
+                      <button type="button" id="clearRef2Btn" class="btn btn-danger btn-xs" style="display:none;" onclick="clearRefImage2()">解除</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-        <div class="toggle-row" style="margin-top:4px; border-bottom:none;">
-          <span class="toggle-label-stack">
-            <span>リアル描写自動補完（推奨）</span>
-            <span class="toggle-sub-hint">質感・光学描写・比率・余白指定を自然な英語プロンプトに自動組み立てします</span>
-          </span>
-          <label class="switch">
-            <input type="checkbox" id="autoEnhanceToggle" checked onchange="onAutoEnhanceToggle(this.checked)">
-            <span class="slider"></span>
-          </label>
+            <div id="compositeModeWrap" class="composite-mode-wrap">
+              <div class="composite-mode-title">2枚合成モード（画像1 × 画像2）</div>
+              <div id="compositeModeChips" class="chip-list"></div>
+            </div>
+          </div>
         </div>
 
-        <details class="prompt-preview-box">
-          <summary>送信プロンプトプレビューを確認</summary>
-          <div id="assembledPromptPreview" class="prompt-preview-text"></div>
-        </details>
+        <!-- Section 5: プリセットチップ -->
+        <div id="studioSec-chips" class="studio-acc-sec">
+          <div class="studio-acc-head" onclick="toggleStudioSection('chips')">
+            <div class="studio-acc-left">
+              <span class="studio-acc-caret">▾</span>
+              <span class="studio-acc-title">プリセットチップ</span>
+              <span id="studioSum-chips" class="studio-acc-summary">未選択</span>
+            </div>
+            <div style="display:flex; gap:4px;" onclick="event.stopPropagation()">
+              <button type="button" id="toggleChipEditBtn" class="btn btn-outline btn-xs" onclick="toggleChipEditMode()">削除モード</button>
+              <button type="button" class="btn btn-outline btn-xs" onclick="clearAllStudioChips()">全解除</button>
+            </div>
+          </div>
+          <div class="studio-acc-body">
+            <div id="chipsContainer">
+              <div id="chipSec-portraits" class="chip-cat-section">
+                <div class="chip-cat-head" onclick="toggleChipSection('portraits')">
+                  <button type="button" class="chip-cat-toggle">
+                    <span class="chip-cat-caret">▾</span>
+                    <span>人物シチュエーション</span>
+                    <span id="chipCount-portraits" class="chip-cat-count" style="display:none;"></span>
+                  </button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); openAddChipModal('portraits')">＋ 追加</button>
+                </div>
+                <div class="chip-list-wrap"><div class="chip-list" id="portraitChips"></div></div>
+              </div>
 
-        <div style="margin-top:12px; display:flex; flex-direction:column; gap:7px;">
-          <button type="button" id="generateBtn" class="btn btn-primary btn-full" onclick="generateScene(false)">
-            Alibabaで画像を生成
-          </button>
+              <div id="chipSec-landscapes" class="chip-cat-section">
+                <div class="chip-cat-head" onclick="toggleChipSection('landscapes')">
+                  <button type="button" class="chip-cat-toggle">
+                    <span class="chip-cat-caret">▾</span>
+                    <span>風景シチュエーション</span>
+                    <span id="chipCount-landscapes" class="chip-cat-count" style="display:none;"></span>
+                  </button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); openAddChipModal('landscapes')">＋ 追加</button>
+                </div>
+                <div class="chip-list-wrap"><div class="chip-list" id="landscapeChips"></div></div>
+              </div>
+
+              <div id="chipSec-objects" class="chip-cat-section">
+                <div class="chip-cat-head" onclick="toggleChipSection('objects')">
+                  <button type="button" class="chip-cat-toggle">
+                    <span class="chip-cat-caret">▾</span>
+                    <span>物の状態シチュエーション（複数選択可）</span>
+                    <span id="chipCount-objects" class="chip-cat-count" style="display:none;"></span>
+                  </button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); openAddChipModal('objects')">＋ 追加</button>
+                </div>
+                <div class="chip-list-wrap"><div class="chip-list" id="objectChips"></div></div>
+              </div>
+
+              <div id="chipSec-cameras" class="chip-cat-section" style="margin-bottom:0;">
+                <div class="chip-cat-head" onclick="toggleChipSection('cameras')">
+                  <button type="button" class="chip-cat-toggle">
+                    <span class="chip-cat-caret">▾</span>
+                    <span>カメラ・光ディテール（複数選択可）</span>
+                    <span id="chipCount-cameras" class="chip-cat-count" style="display:none;"></span>
+                  </button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); openAddChipModal('cameras')">＋ 追加</button>
+                </div>
+                <div class="chip-list-wrap"><div class="chip-list" id="cameraChips"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 6: プロンプト入力 -->
+        <div id="studioSec-prompt" class="studio-acc-sec">
+          <div class="studio-acc-head" onclick="toggleStudioSection('prompt')">
+            <div class="studio-acc-left">
+              <span class="studio-acc-caret">▾</span>
+              <span class="studio-acc-title">プロンプト入力</span>
+              <span id="studioSum-prompt" class="studio-acc-summary">未入力</span>
+            </div>
+          </div>
+          <div class="studio-acc-body">
+            <textarea id="scenePromptInput" class="form-textarea" placeholder="例：雨上がりの渋谷の裏通り、水たまりに映るネオン、傘をさす後ろ姿 / 朝焼けの富士山と湖面の逆さ富士" oninput="updatePromptPreview()"></textarea>
+
+            <details class="prompt-preview-box" style="margin-top:8px;">
+              <summary>ネガティブプロンプト（除外したい要素・任意）</summary>
+              <textarea id="negativePromptInput" class="form-textarea" style="margin-top:7px; min-height:58px;" placeholder="例：文字、UI、アイコン、ステータスバー、余計な人物、透かし、ぼやけ" oninput="updatePromptPreview()"></textarea>
+            </details>
+
+            <div class="seed-control-row">
+              <label for="seedInput">Seed値</label>
+              <input type="number" id="seedInput" min="0" max="2147483647" placeholder="ランダム（空欄）" oninput="onSeedInputChange(this.value)">
+              <button type="button" class="btn btn-outline btn-xs" onclick="randomizeSeed()" title="ランダムなSeed値を生成">🎲 ランダム</button>
+              <button type="button" id="seedLockBtn" class="btn btn-outline btn-xs" onclick="toggleSeedLock()" title="同じSeed値を固定して再現性を高める">🔓 固定OFF</button>
+            </div>
+
+            <div class="toggle-row" style="margin-top:4px; border-bottom:none;">
+              <span class="toggle-label-stack">
+                <span id="autoEnhanceTitle">リアル描写自動補完（推奨）</span>
+                <span id="autoEnhanceSubHint" class="toggle-sub-hint">質感・光学描写・比率・余白指定を自然な英語プロンプトに自動組み立てします</span>
+              </span>
+              <label class="switch">
+                <input type="checkbox" id="autoEnhanceToggle" checked onchange="onAutoEnhanceToggle(this.checked)">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <details class="prompt-preview-box">
+              <summary>送信プロンプトプレビューを確認</summary>
+              <div id="assembledPromptPreview" class="prompt-preview-text"></div>
+            </details>
+          </div>
+        </div>
+
+        <div style="margin-top:10px; display:flex; flex-direction:column; gap:7px;">
+          <div class="gen-action-row">
+            <div id="batchCountSeg" class="batch-seg" role="group" aria-label="生成枚数">
+              <button type="button" data-batch="1" class="active" onclick="selectBatchCount(1)">1枚</button>
+              <button type="button" data-batch="2" onclick="selectBatchCount(2)">2枚</button>
+              <button type="button" data-batch="4" onclick="selectBatchCount(4)">4枚</button>
+            </div>
+            <button type="button" id="generateBtn" class="btn btn-primary" onclick="generateScene(false)">
+              Alibabaで画像を生成
+            </button>
+          </div>
           <button type="button" id="regenBtn" class="btn btn-secondary btn-full" onclick="generateScene(true)" disabled>
             同じ条件で再生成
           </button>
@@ -1475,7 +1734,7 @@
         <!-- Session Generation History Strip (Max 6) -->
         <div id="sessionHistoryWrap" class="session-history-wrap">
           <div class="session-history-head">
-            <span id="sessionHistoryTitle">このセッションの生成履歴 (0/6)</span>
+            <span id="sessionHistoryTitle">このセッションの生成履歴 (0/12)</span>
             <span style="font-size:0.65rem;">タップで切替比較</span>
           </div>
           <div id="sessionHistoryStrip" class="session-history-strip"></div>
@@ -1561,6 +1820,7 @@
           <button type="button" id="editorSaveJpgBtn" class="btn btn-outline" onclick="downloadEditorImage('jpg')" disabled>JPG保存</button>
           <button type="button" id="editorShareBtn" class="btn btn-outline" onclick="shareEditorImage()" disabled>OS共有</button>
           <button type="button" id="editorSetRefBtn" class="btn btn-outline" onclick="useEditorImageAsRef()" disabled>参照画像にセット</button>
+          <button type="button" id="editorImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('editor')" disabled style="grid-column: 1 / -1;">🔍 画像からプロンプト作成</button>
           <button type="button" id="editorSendStampFlowBtn" class="btn btn-secondary" onclick="sendEditorToStampFlow()" disabled style="grid-column: 1 / -1;">StampFlowへ送る</button>
         </div>
       </div>
@@ -1597,6 +1857,8 @@
             <button type="button" class="snapseed-tool-btn" data-tool="drama" onclick="selectAdjustTool('drama')"><span class="tool-ico">⚡</span><span class="tool-lbl">ドラマ</span><span class="tool-dot"></span></button>
             <button type="button" class="snapseed-tool-btn" data-tool="blur" onclick="selectAdjustTool('blur')"><span class="tool-ico">◎</span><span class="tool-lbl">焦点ぼかし</span><span class="tool-dot"></span></button>
             <button type="button" class="snapseed-tool-btn" data-tool="selective" onclick="selectAdjustTool('selective')"><span class="tool-ico">⊕</span><span class="tool-lbl">部分補正</span><span class="tool-dot"></span></button>
+            <button type="button" class="snapseed-tool-btn" data-tool="grad" onclick="selectAdjustTool('grad')"><span class="tool-ico">◧</span><span class="tool-lbl">グラデND</span><span class="tool-dot"></span></button>
+            <button type="button" class="snapseed-tool-btn" data-tool="frame" onclick="selectAdjustTool('frame')"><span class="tool-ico">▣</span><span class="tool-lbl">フレーム</span><span class="tool-dot"></span></button>
             <button type="button" class="snapseed-tool-btn" data-tool="crop" onclick="selectAdjustTool('crop')"><span class="tool-ico">⌗</span><span class="tool-lbl">切抜・回転</span><span class="tool-dot"></span></button>
             <button type="button" class="snapseed-tool-btn" data-tool="stack" onclick="selectAdjustTool('stack')"><span class="tool-ico">☰</span><span class="tool-lbl" id="stackToolCountLbl">履歴(0)</span><span class="tool-dot"></span></button>
           </div>
@@ -1665,9 +1927,29 @@
               <span id="adjFadeVal" class="adjust-slider-val">0</span>
             </div>
             <div class="adjust-slider-row">
+              <label for="adjVibrance">自然な彩度</label>
+              <input type="range" id="adjVibrance" class="adjust-range" min="-100" max="100" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('vibrance', this.value)">
+              <span id="adjVibranceVal" class="adjust-slider-val">0</span>
+            </div>
+            <div class="adjust-slider-row">
+              <label for="adjWhites">白レベル</label>
+              <input type="range" id="adjWhites" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('whites', this.value)">
+              <span id="adjWhitesVal" class="adjust-slider-val">0</span>
+            </div>
+            <div class="adjust-slider-row">
+              <label for="adjBlacks">黒レベル</label>
+              <input type="range" id="adjBlacks" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('blacks', this.value)">
+              <span id="adjBlacksVal" class="adjust-slider-val">0</span>
+            </div>
+            <div class="adjust-slider-row">
               <label for="adjVignette">周辺減光</label>
               <input type="range" id="adjVignette" class="adjust-range" min="0" max="100" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('vignette', this.value)">
               <span id="adjVignetteVal" class="adjust-slider-val">0%</span>
+            </div>
+            <div class="adjust-slider-row">
+              <label for="adjCenterBright">中心明るさ</label>
+              <input type="range" id="adjCenterBright" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('centerBrightness', this.value)">
+              <span id="adjCenterBrightVal" class="adjust-slider-val">0</span>
             </div>
           </div>
           </div>
@@ -1775,6 +2057,67 @@
               <div style="display:flex; justify-content:flex-end;">
                 <button type="button" class="btn btn-danger btn-xs" onclick="deleteSelectedSpot()">このスポットを削除</button>
               </div>
+            </div>
+          </div>
+          </div>
+
+          <!-- TOOL 6.5: LINEAR GRADIENT ND -->
+          <div id="toolPanel-grad" class="adjust-section tool-panel">
+            <div class="adjust-section-title">
+              <button type="button" class="sec-toggle-btn" onclick="toggleAdjustSection('toolPanel-grad')"><span class="sec-caret">▾</span> <span>グラデーション（線形NDフィルター）</span></button>
+              <button type="button" class="btn btn-outline btn-xs" onclick="resetSingleTool('grad')">初期化</button>
+            </div>
+            <div class="adjust-section-body">
+            <div class="grad-preset-row">
+              <button type="button" class="adjust-preset-btn" onclick="applyGradPreset('sky_nd')">空を暗く (上ND)</button>
+              <button type="button" class="adjust-preset-btn" onclick="applyGradPreset('ground_lift')">地面を明るく (下ND)</button>
+              <button type="button" class="adjust-preset-btn" onclick="applyGradPreset('sunset_sky')">夕焼け空 (上暖色)</button>
+            </div>
+            <div class="adjust-slider-row">
+              <label for="adjGradAngle">角度・方向</label>
+              <input type="range" id="adjGradAngle" class="adjust-range" min="-180" max="180" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('gradAngle', this.value)">
+              <span id="adjGradAngleVal" class="adjust-slider-val">0°</span>
+            </div>
+            <div class="adjust-slider-row">
+              <label for="adjGradPos">境界位置</label>
+              <input type="range" id="adjGradPos" class="adjust-range" min="10" max="90" value="50" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('gradPos', this.value)">
+              <span id="adjGradPosVal" class="adjust-slider-val">50%</span>
+            </div>
+            <div class="adjust-slider-row">
+              <label for="adjGradFeather">ぼかし幅</label>
+              <input type="range" id="adjGradFeather" class="adjust-range" min="10" max="100" value="40" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('gradFeather', this.value)">
+              <span id="adjGradFeatherVal" class="adjust-slider-val">40%</span>
+            </div>
+            <div class="adjust-slider-row">
+              <label for="adjGradExposure">露出補正</label>
+              <input type="range" id="adjGradExposure" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('gradExposure', this.value)">
+              <span id="adjGradExposureVal" class="adjust-slider-val">0</span>
+            </div>
+            <div class="adjust-slider-row">
+              <label for="adjGradSat">彩度補正</label>
+              <input type="range" id="adjGradSat" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('gradSat', this.value)">
+              <span id="adjGradSatVal" class="adjust-slider-val">0</span>
+            </div>
+            <div class="adjust-slider-row">
+              <label for="adjGradTemp">色温度</label>
+              <input type="range" id="adjGradTemp" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('gradTemp', this.value)">
+              <span id="adjGradTempVal" class="adjust-slider-val">0</span>
+            </div>
+          </div>
+          </div>
+
+          <!-- TOOL 6.8: FRAME (BORDER) -->
+          <div id="toolPanel-frame" class="adjust-section tool-panel">
+            <div class="adjust-section-title">
+              <button type="button" class="sec-toggle-btn" onclick="toggleAdjustSection('toolPanel-frame')"><span class="sec-caret">▾</span> <span>フレーム（余白枠）</span></button>
+              <button type="button" class="btn btn-outline btn-xs" onclick="resetSingleTool('frame')">初期化</button>
+            </div>
+            <div class="adjust-section-body">
+            <div id="frameStyleGrid" class="frame-style-grid"></div>
+            <div id="frameWidthRow" class="adjust-slider-row is-disabled">
+              <label for="adjFrameWidth">枠幅</label>
+              <input type="range" id="adjFrameWidth" class="adjust-range" min="1" max="20" value="6" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('frameWidth', this.value)">
+              <span id="adjFrameWidthVal" class="adjust-slider-val">6%</span>
             </div>
           </div>
           </div>
@@ -2080,6 +2423,7 @@
       <button type="button" class="btn btn-outline" onclick="detailAction('share')">OS共有</button>
       <button type="button" class="btn btn-outline" onclick="detailAction('png')">PNG保存</button>
       <button type="button" class="btn btn-outline" onclick="detailAction('jpg')">JPG保存</button>
+      <button type="button" class="btn btn-accent" onclick="detailAction('img2prompt')" style="grid-column: 1 / -1;">🔍 画像からプロンプト作成</button>
       <button type="button" class="btn btn-accent" onclick="detailAction('apply_studio')">スタジオに条件反映</button>
       <button type="button" class="btn btn-danger" onclick="detailAction('delete')">削除</button>
     </div>
@@ -2202,6 +2546,36 @@
   </div>
 </div>
 
+<!-- ==================== MODAL: IMAGE-TO-PROMPT ==================== -->
+<div id="img2PromptModal" class="modal-backdrop" style="z-index:255;" onclick="if(event.target===this) closeImg2PromptModal()">
+  <div class="modal-box" style="max-width:500px;">
+    <div class="modal-header">
+      <h3>🔍 画像からプロンプト作成</h3>
+      <button type="button" class="close-btn" onclick="closeImg2PromptModal()">×</button>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+      <img id="img2PromptThumb" class="ref-thumb" src="" alt="analyzed image" style="width:60px; height:60px;">
+      <div style="flex:1; min-width:0;">
+        <div id="img2PromptProviderMeta" style="font-size:0.75rem; font-weight:700; color:var(--secondary);">解析中…</div>
+        <div style="font-size:0.69rem; color:var(--text-muted); margin-top:2px;">抽出された英語プロンプトを編集してからスタジオへ反映できます</div>
+      </div>
+    </div>
+    <div id="img2PromptLoading" style="display:none; align-items:center; justify-content:center; gap:10px; padding:26px 10px; color:var(--secondary); font-size:0.82rem; font-weight:700;">
+      <div class="spinner"></div>
+      <span id="img2PromptLoadingText">マルチモーダルAIで画像を解析中…</span>
+    </div>
+    <div id="img2PromptBody">
+      <textarea id="img2PromptResultText" class="form-textarea" style="min-height:130px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;"></textarea>
+      <div class="btn-grid-2" style="margin-top:10px;">
+        <button type="button" class="btn btn-primary" onclick="applyExtractedPrompt('replace')">置換して反映</button>
+        <button type="button" class="btn btn-secondary" onclick="applyExtractedPrompt('append')">末尾に追記して反映</button>
+        <button type="button" class="btn btn-outline" onclick="copyExtractedPrompt()">コピー</button>
+        <button type="button" class="btn btn-outline" onclick="closeImg2PromptModal()">閉じる</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== LIGHTBOX ==================== -->
 <div id="lightboxModal" class="lightbox-backdrop" onclick="if(event.target===this) closeLightbox()">
   <div class="lightbox-toolbar" onclick="event.stopPropagation()">
@@ -2306,6 +2680,51 @@ const REALISM_MODES = [
     desc: '暗所低ノイズ・濡れた反射・立体的な街灯グロー',
     prompt: 'Atmospheric night photography with clean low-noise shadow detail, glowing neon and warm streetlamp illumination, glistening wet reflections on dark surfaces, rich moody night-time contrast.'
   }
+];
+
+const LOGO_MODES = [
+  {
+    id: 'logo_minimal',
+    label: 'ミニマル・ベクターロゴ',
+    desc: 'フラットデザイン・幾何学シンボル・単色〜2色・クリーンな白背景',
+    prompt: 'Minimalist flat vector logo design, geometric abstract brand symbol, ultra-clean sharp vector paths, refined monochrome or two-tone color palette, modern Swiss graphic identity mark, zero gradients, zero shadows.'
+  },
+  {
+    id: 'logo_emblem',
+    label: 'エンブレム・紋章ロゴ',
+    desc: 'チーム/クラブバッジ・対称構図・重厚な縁取り・単色背景',
+    prompt: 'Bold symmetrical emblem and crest badge logo design, classic club shield silhouette, thick crisp outer border, balanced heraldic graphic symmetry, high-contrast clean vector illustration.'
+  },
+  {
+    id: 'logo_typography',
+    label: 'タイポグラフィ・文字ロゴ',
+    desc: '洗練されたレタリング・モノグラム中心・単色背景',
+    prompt: 'Sophisticated custom typography and monogram wordmark logo design, bespoke letterforms with precision kerning and clean vector curves, refined luxury editorial brand logotype.'
+  },
+  {
+    id: 'logo_3d_metal',
+    label: '3D・メタリック立体ロゴ',
+    desc: '光沢メタル/ガラス質感・スタジオ照明・単色背景',
+    prompt: 'Sleek 3D metallic and sculpted glass emblem logo, polished brushed chrome and anodized metal finish, crisp sculptural bevels, controlled studio specular highlights, clean isolated 3D brand icon.'
+  },
+  {
+    id: 'logo_mascot',
+    label: 'マスコット・イラストロゴ',
+    desc: 'スポーツ/eスポーツ風・力強いアウトライン・単色背景',
+    prompt: 'Dynamic sports and esports mascot illustration logo, bold thick clean vector outlines, expressive stylized character emblem, punchy high-contrast cel shading and cohesive brand palette.'
+  },
+  {
+    id: 'logo_japanese',
+    label: '和風・筆文字・印章ロゴ',
+    desc: '墨絵タッチ・家紋/落款風・和紙または単色背景',
+    prompt: 'Traditional Japanese calligraphy brushwork, kamon family crest or hanko seal stamp logo design, expressive sumi-e ink strokes with crisp edges, classic vermilion red seal accent or monochrome ink aesthetic.'
+  }
+];
+
+const COMPOSITE_MODES = [
+  { id: 'subject_bg',      label: '被写体＋背景合成',         desc: '画像1の主被写体を画像2の背景へ自然に統合' },
+  { id: 'creative_fusion', label: '2要素のクリエイティブ融合', desc: '画像1と画像2の要素を創造的に1枚へ融合' },
+  { id: 'style_transfer',  label: '構図×スタイル転写',        desc: '画像1の構図・被写体に画像2の画風・光・色調を転写' }
 ];
 
 const ASPECT_PRESETS = [
@@ -2440,14 +2859,33 @@ const DEFAULT_CAMERA_CHIPS = [
   { label: 'ソフトボックス・スタジオ光', prompt: 'soft wraparound studio softbox lighting with smooth tonal roll-off and clean catchlights' },
   { label: 'ハードライト・くっきりした影', prompt: 'crisp directional hard sunlight casting sharp dramatic geometric shadows and high micro-contrast' },
   { label: '木漏れ日・斑模様の光', prompt: 'dappled sunlight filtering through foliage creating organic patterns of warm light and soft shade' },
-  { label: 'マジックアワー・黄金色の斜光', prompt: 'warm low-angle golden magic-hour sunlight bathing surfaces in rich amber glow' }
+  { label: 'マジックアワー・黄金色の斜光', prompt: 'warm low-angle golden magic-hour sunlight bathing surfaces in rich amber glow' },
+  { label: '超広角14mm・迫力の遠近感', prompt: 'shot on ultra-wide 14mm lens, dramatic sweeping perspective and expansive architectural or scenic depth' },
+  { label: '超望遠200mm・強い圧縮効果', prompt: 'shot on 200mm f/2.8 super-telephoto lens, intense spatial compression pulling background close with velvety blur' },
+  { label: 'アナモルフィックレンズフレア', prompt: 'cinematic anamorphic lens rendering with subtle horizontal blue-amber streak lens flare and oval bokeh' },
+  { label: 'ティルトシフト（ミニチュア風）', prompt: 'tilt-shift lens effect with selective razor-thin focal plane creating a charming miniature diorama look' },
+  { label: 'F1.2開放・とろける玉ボケ', prompt: 'shot wide open at f/1.2 aperture, ultra-shallow depth of field with dreamy melting circular bokeh orbs' },
+  { label: 'F11パンフォーカス・全域鮮明', prompt: 'shot at f/11 deep focus aperture, crisp front-to-back sharpness across foreground, midground, and distant horizon' },
+  { label: 'レンブラントライティング', prompt: 'classic Rembrandt studio portrait lighting with sculpted side key light and subtle luminous triangle on the shadowed cheek' },
+  { label: 'ネオンバイカラー照明（青×赤）', prompt: 'dramatic dual-tone neon bicolor lighting combining cool cyan-blue and vibrant crimson-red rim illumination' },
+  { label: '窓際のゴッドレイ（光条）', prompt: 'luminous volumetric god rays and sunbeams streaming diagonally through a window with illuminated dust motes' },
+  { label: 'ブルーアワー・蒼い薄暮', prompt: 'serene blue hour twilight atmosphere with deep cobalt-blue sky and warm glowing practical city lights' },
+  { label: '霧・ボリュメトリックライト', prompt: 'atmospheric mist and volumetric light scattering through fog, creating soft layered depth and ethereal light shafts' },
+  { label: '1/4000秒・高速シャッター静止', prompt: 'ultra-fast 1/4000s high-speed shutter freezing water splashes, fabric, and crisp mid-air motion with zero blur' },
+  { label: 'スローシャッター・動感ブレ', prompt: 'artistic slow-shutter long exposure capturing silky flowing motion blur and dynamic streaks of movement' },
+  { label: 'HDR・広ダイナミックレンジ', prompt: 'natural high dynamic range photography preserving luminous highlight detail and rich clean shadow gradations' },
+  { label: 'ハイキー・透明感のある光', prompt: 'bright airy high-key lighting with soft luminous whites, delicate pastel tones, and minimal gentle shadows' },
+  { label: 'ローキー・重厚な陰影ドラマ', prompt: 'moody low-key chiaroscuro lighting with deep velvety shadows and selective highlights sculpting the subject' },
+  { label: '水面コースティクス・揺らぐ光紋', prompt: 'shimmering caustic light patterns refracted from water rippling softly across surfaces' },
+  { label: 'シネレンズ・柔らかい階調', prompt: 'vintage cinema prime lens rendering with gentle highlight roll-off, rich micro-contrast, and organic optical character' }
 ];
 
 const GALLERY_CATEGORIES = [
   { id: 'portrait',    label: '人物',       desc: 'ポートレート・スナップ写真' },
   { id: 'landscape',   label: '風景',       desc: '自然・都市・建築の風景写真' },
   { id: 'pc_wall',     label: 'PC壁紙',     desc: 'デスクトップ向け横長壁紙 (16:9 / 21:9)' },
-  { id: 'mobile_wall', label: 'スマホ待受', desc: 'スマートフォン向け縦長待受 (9:16)' }
+  { id: 'mobile_wall', label: 'スマホ待受', desc: 'スマートフォン向け縦長待受 (9:16)' },
+  { id: 'logo',        label: 'ロゴ・素材', desc: 'ロゴ・アイコン・デザイン素材' }
 ];
 
 const SORT_OPTIONS = [
@@ -2464,7 +2902,17 @@ const DEVELOP_PRESETS = [
   { id: 'mono',        label: 'モノクロ',                   values: { brightness: 102, contrast: 122, saturation: 0,   ambience: 16, highlights: -6, shadows: 10, temperature: 0,   fade: 12, vignette: 28, grain: 24, structure: 26, sharpness: 25, dramaStrength: 20, dramaSat: 0,   splitTone: '' } },
   { id: 'pastel',      label: 'ソフト・パステル',           values: { brightness: 108, contrast: 88,  saturation: 86,  ambience: -6, highlights: 10, shadows: 18, temperature: 6,   fade: 24, vignette: 8,  grain: 6,  structure: 0,  sharpness: 0,  dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
   { id: 'golden',      label: '暖色ゴールデン',             values: { brightness: 105, contrast: 108, saturation: 116, ambience: 10, highlights: 6,  shadows: 10, temperature: 28,  fade: 8,  vignette: 22, grain: 10, structure: 10, sharpness: 15, dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
-  { id: 'dramatic',    label: 'ドラマチック現像',           values: { brightness: 96,  contrast: 120, saturation: 94,  ambience: 26, highlights: -18,shadows: 14, temperature: -4,  fade: 4,  vignette: 36, grain: 12, structure: 36, sharpness: 22, dramaStrength: 58, dramaSat: -14, splitTone: '' } }
+  { id: 'dramatic',    label: 'ドラマチック現像',           values: { brightness: 96,  contrast: 120, saturation: 94,  ambience: 26, highlights: -18,shadows: 14, temperature: -4,  fade: 4,  vignette: 36, grain: 12, structure: 36, sharpness: 22, dramaStrength: 58, dramaSat: -14, splitTone: '' } },
+  { id: 'noir',        label: 'ノワール（重厚白黒）',       values: { brightness: 96,  contrast: 134, saturation: 0,   vibrance: 0,   whites: 14,  blacks: -20, ambience: 18, highlights: -8, shadows: -6, temperature: 0,   tint: 0,  fade: 4,  vignette: 48, centerBrightness: 8,  grain: 28, structure: 34, sharpness: 26, dramaStrength: 36, dramaSat: 0,   splitTone: '' } },
+  { id: 'vintage_fade',label: 'ヴィンテージ退色',           values: { brightness: 104, contrast: 92,  saturation: 78,  vibrance: -14, whites: -8,  blacks: 12,  ambience: 4,  highlights: -10,shadows: 14, temperature: 16,  tint: 6,  fade: 34, vignette: 24, centerBrightness: 4,  grain: 26, structure: 6,  sharpness: 6,  dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
+  { id: 'neon_night',  label: 'ネオンナイト',               values: { brightness: 98,  contrast: 122, saturation: 124, vibrance: 34,  whites: 10,  blacks: -14, ambience: 16, highlights: 6,  shadows: 4,  temperature: -16, tint: 18, fade: 6,  vignette: 32, centerBrightness: 6,  grain: 12, structure: 22, sharpness: 22, dramaStrength: 24, dramaSat: 8,   splitTone: 'teal_orange' } }
+];
+
+const FRAME_STYLE_OPTIONS = [
+  { id: 'none',     label: 'なし' },
+  { id: 'white',    label: 'ホワイト枠' },
+  { id: 'black',    label: 'ブラック枠' },
+  { id: 'polaroid', label: 'ポラロイド風太枠' }
 ];
 
 const CROP_RATIO_OPTIONS = [
@@ -2482,6 +2930,9 @@ function createDefaultAdjust() {
     brightness: 100,
     contrast: 100,
     saturation: 100,
+    vibrance: 0,
+    whites: 0,
+    blacks: 0,
     ambience: 0,
     highlights: 0,
     shadows: 0,
@@ -2489,6 +2940,7 @@ function createDefaultAdjust() {
     tint: 0,
     fade: 0,
     vignette: 0,
+    centerBrightness: 0,
     structure: 0,
     sharpness: 0,
     grain: 0,
@@ -2500,6 +2952,14 @@ function createDefaultAdjust() {
     focusY: 0.5,
     spots: [],
     selectedSpotId: null,
+    gradAngle: 0,
+    gradPos: 50,
+    gradFeather: 40,
+    gradExposure: 0,
+    gradSat: 0,
+    gradTemp: 0,
+    frameStyle: 'none',
+    frameWidth: 6,
     splitTone: '',
     cropRatio: 'orig',
     cropOffsetX: 0,
@@ -2559,11 +3019,18 @@ let appState = {
   genCount: 0,
   estCost: 0,
 
+  modeTab: 'real',
   realismMode: 'photo_hd',
+  logoMode: 'logo_minimal',
+  logoBg: 'white',
   aspectId: '16:9',
   safeMargin: true,
   autoEnhance: true,
   saveCategory: 'pc_wall',
+  studioSectionsCollapsed: { mode: false, aspect: false, subject: false, ref: false, chips: false, prompt: false },
+  seedValue: '',
+  seedLocked: false,
+  batchCount: 1,
 
   portraitChips: [],
   landscapeChips: [],
@@ -2588,6 +3055,10 @@ let appState = {
 
   refImageDataUrl: null,
   refImageLabel: '',
+  refImage2DataUrl: null,
+  refImage2Label: '',
+  compositeMode: 'subject_bg',
+  img2PromptSourceUrl: null,
 
   currentResult: null, // Studio preview result
   sessionHistory: [],  // Up to 6 recent generated results in this session
@@ -2700,19 +3171,47 @@ function loadSettings() {
   appState.landscapeChips = loadChips('sc_landscapeChips', DEFAULT_LANDSCAPE_CHIPS);
   appState.objectChips    = loadChips('sc_objectChips',    DEFAULT_OBJECT_CHIPS);
   appState.cameraChips    = loadChips('sc_cameraChips',    DEFAULT_CAMERA_CHIPS);
+  // Auto-merge newly added default camera chips if user only had older defaults
+  if (!appState.cameraChips.some(c => c && c.label === '超広角14mm・迫力の遠近感') && appState.cameraChips.some(c => c && c.label === '85mm単焦点・背景ボケ')) {
+    const existingLabels = new Set(appState.cameraChips.map(c => c.label));
+    DEFAULT_CAMERA_CHIPS.forEach(dc => {
+      if (!existingLabels.has(dc.label)) appState.cameraChips.push({ ...dc });
+    });
+  }
   try {
     const cc = JSON.parse(safeGetLS('sc_chipCollapsed', 'null'));
     if (cc && typeof cc === 'object') appState.chipCollapsed = { portraits: !!cc.portraits, landscapes: !!cc.landscapes, objects: !!cc.objects, cameras: !!cc.cameras };
   } catch (e) {}
+  try {
+    const sc = JSON.parse(safeGetLS('sc_studioSectionsCollapsed', 'null'));
+    if (sc && typeof sc === 'object') {
+      appState.studioSectionsCollapsed = {
+        mode: !!sc.mode, aspect: !!sc.aspect, subject: !!sc.subject,
+        ref: !!sc.ref, chips: !!sc.chips, prompt: !!sc.prompt
+      };
+    }
+  } catch (e) {}
 
+  const savedModeTab = safeGetLS('sc_modeTab', 'real');
+  appState.modeTab = savedModeTab === 'logo' ? 'logo' : 'real';
   const savedMode = safeGetLS('sc_realismMode', 'photo_hd');
   appState.realismMode = REALISM_MODES.some(m => m.id === savedMode) ? savedMode : 'photo_hd';
+  const savedLogoMode = safeGetLS('sc_logoMode', 'logo_minimal');
+  appState.logoMode = LOGO_MODES.some(m => m.id === savedLogoMode) ? savedLogoMode : 'logo_minimal';
+  const savedLogoBg = safeGetLS('sc_logoBg', 'white');
+  appState.logoBg = savedLogoBg === 'black' ? 'black' : 'white';
   const savedAspect = safeGetLS('sc_aspectId', '16:9');
   appState.aspectId = ASPECT_PRESETS.some(a => a.id === savedAspect) ? savedAspect : '16:9';
   appState.safeMargin = safeGetLS('sc_safeMargin', 'true') !== 'false';
   appState.autoEnhance = safeGetLS('sc_autoEnhance', 'true') !== 'false';
+  const savedComp = safeGetLS('sc_compositeMode', 'subject_bg');
+  appState.compositeMode = COMPOSITE_MODES.some(c => c.id === savedComp) ? savedComp : 'subject_bg';
+  const savedBatch = parseInt(safeGetLS('sc_batchCount', '1'), 10);
+  appState.batchCount = [1, 2, 4].includes(savedBatch) ? savedBatch : 1;
+  appState.seedValue = safeGetLS('sc_seedValue', '');
+  appState.seedLocked = safeGetLS('sc_seedLocked', 'false') === 'true';
   const aspObj = getActiveAspect();
-  appState.saveCategory = aspObj.defaultCat;
+  appState.saveCategory = appState.modeTab === 'logo' ? 'logo' : aspObj.defaultCat;
 }
 
 function saveMeta() {
@@ -2735,10 +3234,18 @@ function saveMeta() {
   safeSetLS('sc_objectChips', JSON.stringify(appState.objectChips));
   safeSetLS('sc_cameraChips', JSON.stringify(appState.cameraChips));
   safeSetLS('sc_chipCollapsed', JSON.stringify(appState.chipCollapsed));
+  safeSetLS('sc_studioSectionsCollapsed', JSON.stringify(appState.studioSectionsCollapsed));
+  safeSetLS('sc_modeTab', appState.modeTab);
   safeSetLS('sc_realismMode', appState.realismMode);
+  safeSetLS('sc_logoMode', appState.logoMode);
+  safeSetLS('sc_logoBg', appState.logoBg);
   safeSetLS('sc_aspectId', appState.aspectId);
   safeSetLS('sc_safeMargin', String(!!appState.safeMargin));
   safeSetLS('sc_autoEnhance', String(!!appState.autoEnhance));
+  safeSetLS('sc_compositeMode', appState.compositeMode);
+  safeSetLS('sc_batchCount', String(appState.batchCount));
+  safeSetLS('sc_seedValue', String(appState.seedValue || ''));
+  safeSetLS('sc_seedLocked', String(!!appState.seedLocked));
 }
 
 /* ==========================================================================
@@ -2963,7 +3470,10 @@ function buildStudioDraftSnapshot() {
     updatedAt: Date.now(),
     promptInput: document.getElementById('scenePromptInput')?.value || '',
     negativePrompt: document.getElementById('negativePromptInput')?.value || '',
+    modeTab: appState.modeTab,
     realismMode: appState.realismMode,
+    logoMode: appState.logoMode,
+    logoBg: appState.logoBg,
     aspectId: appState.aspectId,
     safeMargin: !!appState.safeMargin,
     autoEnhance: !!appState.autoEnhance,
@@ -2976,8 +3486,14 @@ function buildStudioDraftSnapshot() {
     activeSubjectId: appState.activeSubjectId,
     refImageDataUrl: appState.refImageDataUrl || null,
     refImageLabel: appState.refImageLabel || '',
+    refImage2DataUrl: appState.refImage2DataUrl || null,
+    refImage2Label: appState.refImage2Label || '',
+    compositeMode: appState.compositeMode,
+    seedValue: appState.seedValue || '',
+    seedLocked: !!appState.seedLocked,
+    batchCount: appState.batchCount || 1,
     currentResult: appState.currentResult ? { ...appState.currentResult } : null,
-    sessionHistory: Array.isArray(appState.sessionHistory) ? appState.sessionHistory.slice(0, 6).map(x => ({ ...x })) : [],
+    sessionHistory: Array.isArray(appState.sessionHistory) ? appState.sessionHistory.slice(0, 12).map(x => ({ ...x })) : [],
     editorResult: appState.editorResult ? { ...appState.editorResult } : null,
     activeAdjustTool: appState.activeAdjustTool,
     adjust: JSON.parse(JSON.stringify(appState.adjust))
@@ -3012,12 +3528,19 @@ async function restoreStudioDraftIfAvailable() {
       const ni = document.getElementById('negativePromptInput');
       if (ni) ni.value = draft.negativePrompt;
     }
+    if (draft.modeTab === 'logo' || draft.modeTab === 'real') appState.modeTab = draft.modeTab;
     if (draft.realismMode && REALISM_MODES.some(m => m.id === draft.realismMode)) appState.realismMode = draft.realismMode;
+    if (draft.logoMode && LOGO_MODES.some(m => m.id === draft.logoMode)) appState.logoMode = draft.logoMode;
+    if (draft.logoBg === 'white' || draft.logoBg === 'black') appState.logoBg = draft.logoBg;
     if (draft.aspectId && ASPECT_PRESETS.some(a => a.id === draft.aspectId)) appState.aspectId = draft.aspectId;
     if (typeof draft.safeMargin === 'boolean') appState.safeMargin = draft.safeMargin;
     if (typeof draft.autoEnhance === 'boolean') appState.autoEnhance = draft.autoEnhance;
     if (draft.saveCategory && getAllCategories().some(c => c.id === draft.saveCategory)) appState.saveCategory = draft.saveCategory;
     if (draft.editorSaveCategory && getAllCategories().some(c => c.id === draft.editorSaveCategory)) appState.editorSaveCategory = draft.editorSaveCategory;
+    if (draft.compositeMode && COMPOSITE_MODES.some(c => c.id === draft.compositeMode)) appState.compositeMode = draft.compositeMode;
+    if (typeof draft.seedValue === 'string') appState.seedValue = draft.seedValue;
+    if (typeof draft.seedLocked === 'boolean') appState.seedLocked = draft.seedLocked;
+    if ([1, 2, 4].includes(draft.batchCount)) appState.batchCount = draft.batchCount;
 
     appState.selectedPortraitIdx = (typeof draft.selectedPortraitIdx === 'number' && appState.portraitChips[draft.selectedPortraitIdx]) ? draft.selectedPortraitIdx : null;
     appState.selectedLandscapeIdx = (typeof draft.selectedLandscapeIdx === 'number' && appState.landscapeChips[draft.selectedLandscapeIdx]) ? draft.selectedLandscapeIdx : null;
@@ -3027,7 +3550,10 @@ async function restoreStudioDraftIfAvailable() {
     appState.activeSubjectId = (draft.activeSubjectId && appState.mySubjects.some(s => s.id === draft.activeSubjectId)) ? draft.activeSubjectId : null;
 
     if (draft.refImageDataUrl) {
-      setRefImage(draft.refImageDataUrl, draft.refImageLabel || '参照画像（復元）', true);
+      setRefImage(draft.refImageDataUrl, draft.refImageLabel || '参照画像1（復元）', true);
+    }
+    if (draft.refImage2DataUrl) {
+      setRefImage2(draft.refImage2DataUrl, draft.refImage2Label || '参照画像2（復元）', true);
     }
 
     if (draft.adjust) {
@@ -3036,7 +3562,7 @@ async function restoreStudioDraftIfAvailable() {
     if (draft.activeAdjustTool) appState.activeAdjustTool = draft.activeAdjustTool;
 
     if (Array.isArray(draft.sessionHistory)) {
-      appState.sessionHistory = draft.sessionHistory.filter(x => x && x.dataUrl).slice(0, 6);
+      appState.sessionHistory = draft.sessionHistory.filter(x => x && x.dataUrl).slice(0, 12);
     }
     if (draft.currentResult && draft.currentResult.dataUrl) {
       appState.currentResult = { ...draft.currentResult };
@@ -3068,6 +3594,8 @@ async function restoreStudioDraftIfAvailable() {
     renderStudioPreviewStage();
     renderEditorPreviewStage();
     renderSessionHistory();
+    renderCompositeModeUI();
+    updateSeedAndBatchUI();
     updateStudioButtons();
     updateEditorButtons();
     updatePromptPreview();
@@ -3095,6 +3623,7 @@ async function clearStudioDraftManual() {
   const ni = document.getElementById('negativePromptInput');
   if (ni) ni.value = '';
   clearRefImage(true);
+  clearRefImage2(true);
   renderMySubjects();
   renderAllChips();
   syncAdjustControlsUI();
@@ -3356,17 +3885,19 @@ async function pollAlibabaTask(baseUrl, apiKey, taskId, onStatus) {
   throw new Error('Alibaba 画像生成タスクがタイムアウトしました。時間をおいて再度お試しください。');
 }
 
-async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, aspect, onStatus }) {
+async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, onStatus }) {
   const baseUrl = getAlibabaBaseUrl();
   const endpoint = `${baseUrl}/api/v1/services/aigc/multimodal-generation/generation`;
   const content = [];
   if (refImageDataUrl) content.push({ image: refImageDataUrl });
+  if (refImage2DataUrl) content.push({ image: refImage2DataUrl });
   content.push({ text: prompt });
   const parameters = {
     prompt_extend: Boolean(appState.alibabaPromptExtend),
     size: aspect.alibabaSize
   };
   if (negativePrompt) parameters.negative_prompt = negativePrompt;
+  if (typeof seed === 'number' && Number.isFinite(seed)) parameters.seed = Math.floor(seed);
 
   const data = await safeFetchJson(endpoint, {
     method: 'POST',
@@ -3396,11 +3927,15 @@ async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImag
   return imgSrc.startsWith('data:') ? imgSrc : `data:image/png;base64,${imgSrc}`;
 }
 
-async function callGeminiApi({ modelId, apiKey, prompt, refImageDataUrl }) {
+async function callGeminiApi({ modelId, apiKey, prompt, refImageDataUrl, refImage2DataUrl }) {
   const parts = [];
   if (refImageDataUrl) {
     const m = refImageDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
     if (m) parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
+  }
+  if (refImage2DataUrl) {
+    const m2 = refImage2DataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+    if (m2) parts.push({ inline_data: { mime_type: m2[1], data: m2[2] } });
   }
   parts.push({ text: prompt });
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -3481,7 +4016,26 @@ async function pollFalQueue({ cleanModel, apiKey, statusUrl, responseUrl, reques
   throw timeoutErr;
 }
 
-async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, aspect, onStatus }) {
+async function composeDualReferenceImage(dataUrl1, dataUrl2) {
+  const [img1, img2] = await Promise.all([loadImage(dataUrl1), loadImage(dataUrl2)]);
+  const targetH = Math.min(768, Math.max(img1.naturalHeight || img1.height, img2.naturalHeight || img2.height, 512));
+  const w1 = Math.max(64, Math.round((img1.naturalWidth || img1.width) * (targetH / Math.max(1, img1.naturalHeight || img1.height))));
+  const w2 = Math.max(64, Math.round((img2.naturalWidth || img2.width) * (targetH / Math.max(1, img2.naturalHeight || img2.height))));
+  const gap = 6;
+  const c = document.createElement('canvas');
+  c.width = w1 + gap + w2;
+  c.height = targetH;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#111827';
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img1, 0, 0, w1, targetH);
+  ctx.drawImage(img2, w1 + gap, 0, w2, targetH);
+  return c.toDataURL('image/jpeg', 0.92);
+}
+
+async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, onStatus }) {
   const cleanModel = String(modelId || '').replace(/^\/+/, '');
   const endpoint = `https://fal.run/${cleanModel}`;
   const payload = {
@@ -3492,8 +4046,16 @@ async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDat
   if (negativePrompt) {
     payload.negative_prompt = negativePrompt;
   }
-  if (refImageDataUrl) {
+  if (typeof seed === 'number' && Number.isFinite(seed)) {
+    payload.seed = Math.floor(seed);
+  }
+  if (refImageDataUrl && refImage2DataUrl) {
+    if (onStatus) onStatus('2枚の参照画像を結合中…');
+    payload.image_url = await composeDualReferenceImage(refImageDataUrl, refImage2DataUrl);
+  } else if (refImageDataUrl) {
     payload.image_url = refImageDataUrl;
+  } else if (refImage2DataUrl) {
+    payload.image_url = refImage2DataUrl;
   }
   let data = await safeFetchJson(endpoint, {
     method: 'POST',
@@ -3531,11 +4093,259 @@ async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDat
   return imgSrc.startsWith('data:') ? imgSrc : `data:image/png;base64,${imgSrc}`;
 }
 
+
+async function callImageToPromptApi(dataUrl, onStatus) {
+  const pid = getActiveProviderId();
+  const apiKey = getActiveApiKey(pid);
+  if (!apiKey) {
+    throw new Error(`${getActiveProviderMeta(pid).fullName} のAPIキーが未設定です。設定画面で登録してください。`);
+  }
+
+  const instruction = 'Analyze this image carefully and write ONE rich, cohesive English image-generation prompt describing the main subject, pose or action, composition, framing, lighting, color palette, mood, and visual style. Output ONLY the prompt text with no markdown, no bullet points, and no extra commentary.';
+
+  if (pid === 'gemini') {
+    const m = dataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+    if (!m) throw new Error('解析可能なBase64画像データではありません');
+    const modelId = 'gemini-2.5-flash';
+    if (onStatus) onStatus('Gemini (gemini-2.5-flash) で画像を解析中…');
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{
+          parts: [
+            { inline_data: { mime_type: m[1], data: m[2] } },
+            { text: instruction }
+          ]
+        }]
+      })
+    }, 'gemini');
+    const parts = data?.candidates?.[0]?.content?.parts || [];
+    const text = parts.map(p => p.text || '').join(' ').trim();
+    if (!text) throw new Error('Geminiからプロンプトテキストを取得できませんでした');
+    return { text, modelLabel: 'Gemini / gemini-2.5-flash' };
+  }
+
+  if (pid === 'alibaba') {
+    const baseUrl = getAlibabaBaseUrl();
+    const endpoint = `${baseUrl}/api/v1/services/aigc/multimodal-generation/generation`;
+    if (onStatus) onStatus('Alibaba (qwen-vl-max) で画像を解析中…');
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model: 'qwen-vl-max',
+        input: {
+          messages: [{
+            role: 'user',
+            content: [
+              { image: dataUrl },
+              { text: instruction }
+            ]
+          }]
+        }
+      })
+    }, 'alibaba');
+    const rawContent = data?.output?.choices?.[0]?.message?.content;
+    let text = '';
+    if (typeof rawContent === 'string') {
+      text = rawContent.trim();
+    } else if (Array.isArray(rawContent)) {
+      text = rawContent.map(c => (typeof c === 'string' ? c : (c?.text || ''))).join(' ').trim();
+    } else if (data?.output?.text) {
+      text = String(data.output.text).trim();
+    }
+    if (!text) throw new Error('Alibaba (qwen-vl-max) からプロンプトテキストを取得できませんでした');
+    return { text, modelLabel: 'Alibaba / qwen-vl-max' };
+  }
+
+  // fal.ai (florence-2-large)
+  const cleanModel = 'fal-ai/florence-2-large/more-detailed-caption';
+  if (onStatus) onStatus('fal.ai (florence-2-large) で画像を解析中…');
+  const endpoint = `https://fal.run/${cleanModel}`;
+  let data = await safeFetchJson(endpoint, {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Key ' + apiKey,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ image_url: dataUrl })
+  }, 'fal');
+
+  if (!data?.results && !data?.caption && !data?.text && (data?.status_url || data?.response_url || data?.request_id)) {
+    data = await pollFalQueue({
+      cleanModel,
+      apiKey,
+      statusUrl: data.status_url,
+      responseUrl: data.response_url,
+      requestId: data.request_id,
+      onStatus
+    });
+  }
+  const rawRes = data?.results ?? data?.caption ?? data?.text ?? data?.output?.results ?? data?.output?.caption ?? '';
+  const text = (typeof rawRes === 'string' ? rawRes : JSON.stringify(rawRes)).trim();
+  if (!text) throw new Error('fal.ai (florence-2-large) からプロンプトを取得できませんでした');
+  return { text, modelLabel: 'fal.ai / florence-2-large' };
+}
+
+async function analyzeImageToPrompt(sourceType, overrideDataUrl = null) {
+  let targetDataUrl = overrideDataUrl;
+  if (!targetDataUrl) {
+    if (sourceType === 'ref1') targetDataUrl = appState.refImageDataUrl;
+    else if (sourceType === 'ref2') targetDataUrl = appState.refImage2DataUrl;
+    else if (sourceType === 'editor') {
+      if (!appState.editorResult) { showToast('編集中の画像がありません'); return; }
+      const eff = await getEffectiveEditorImage('jpg');
+      targetDataUrl = eff.dataUrl;
+    }
+  }
+  if (!targetDataUrl) {
+    showToast('解析する画像がセットされていません');
+    return;
+  }
+
+  const pid = getActiveProviderId();
+  if (!getActiveApiKey(pid)) {
+    showToast(`設定画面で ${getActiveProviderMeta(pid).fullName} のAPIキーを登録してください`);
+    return;
+  }
+
+  // Downscale large images to <= 1024px JPEG for fast reliable VLM transfer
+  let payloadUrl = targetDataUrl;
+  try {
+    const img = await loadImage(targetDataUrl);
+    const w = img.naturalWidth || img.width;
+    const h = img.naturalHeight || img.height;
+    if (w > 1024 || h > 1024 || targetDataUrl.length > 1200000) {
+      const sc = Math.min(1024 / Math.max(1, w), 1024 / Math.max(1, h), 1);
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(w * sc));
+      c.height = Math.max(1, Math.round(h * sc));
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      payloadUrl = c.toDataURL('image/jpeg', 0.88);
+    }
+  } catch (_) {}
+
+  const modal = document.getElementById('img2PromptModal');
+  const thumb = document.getElementById('img2PromptThumb');
+  const meta = document.getElementById('img2PromptProviderMeta');
+  const loading = document.getElementById('img2PromptLoading');
+  const loadingTxt = document.getElementById('img2PromptLoadingText');
+  const body = document.getElementById('img2PromptBody');
+  const resultTa = document.getElementById('img2PromptResultText');
+
+  thumb.src = payloadUrl;
+  meta.textContent = `${getActiveProviderMeta(pid).fullName} で解析準備中…`;
+  loadingTxt.textContent = 'マルチモーダルAIで画像を解析中…';
+  loading.style.display = 'flex';
+  body.style.display = 'none';
+  resultTa.value = '';
+  modal.classList.add('open');
+
+  try {
+    const res = await callImageToPromptApi(payloadUrl, (msg) => { loadingTxt.textContent = msg; });
+    meta.textContent = `解析完了 (${res.modelLabel})`;
+    resultTa.value = res.text;
+    loading.style.display = 'none';
+    body.style.display = 'block';
+    showToast('画像からプロンプトを作成しました！');
+  } catch (err) {
+    console.error(err);
+    closeImg2PromptModal();
+    showToast('画像解析エラー: ' + (err.message || '失敗しました'));
+    showAiErrorModal('画像からプロンプト作成エラー', err);
+  }
+}
+
+function closeImg2PromptModal() {
+  document.getElementById('img2PromptModal').classList.remove('open');
+}
+
+function applyExtractedPrompt(mode = 'replace') {
+  const extracted = (document.getElementById('img2PromptResultText').value || '').trim();
+  if (!extracted) { showToast('反映するプロンプトが空です'); return; }
+  const ta = document.getElementById('scenePromptInput');
+  if (ta) {
+    if (mode === 'append' && ta.value.trim()) {
+      ta.value = ta.value.trim() + ', ' + extracted;
+    } else {
+      ta.value = extracted;
+    }
+  }
+  closeImg2PromptModal();
+  closeDetailModal();
+  if (appState.studioSectionsCollapsed.prompt) {
+    appState.studioSectionsCollapsed.prompt = false;
+    saveMeta();
+    applyStudioSectionsUI();
+  }
+  switchView('studio');
+  updatePromptPreview();
+  saveStudioDraftNow();
+  setTimeout(() => document.getElementById('studioSec-prompt')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+  showToast(mode === 'append' ? 'プロンプトを末尾に追記しました' : 'プロンプトをスタジオにセットしました');
+}
+
+async function copyExtractedPrompt() {
+  const txt = (document.getElementById('img2PromptResultText').value || '').trim();
+  if (!txt) return;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(txt);
+      showToast('抽出したプロンプトをコピーしました');
+      return;
+    }
+  } catch (_) {}
+  try {
+    const ta = document.getElementById('img2PromptResultText');
+    ta.select();
+    document.execCommand('copy');
+    showToast('抽出したプロンプトをコピーしました');
+  } catch (_) {
+    showToast('コピーに失敗しました');
+  }
+}
+
 /* ==========================================================================
    5. PROMPT BUILDER & GENERATION FLOW
    ========================================================================== */
+function isLogoModeActive() {
+  return appState.modeTab === 'logo';
+}
+
+function getActiveExpressionMode() {
+  if (isLogoModeActive()) {
+    return LOGO_MODES.find(m => m.id === appState.logoMode) || LOGO_MODES[0];
+  }
+  return REALISM_MODES.find(m => m.id === appState.realismMode) || REALISM_MODES[0];
+}
+
+function getDualCompositeInstruction(modeId, isSideBySide) {
+  if (modeId === 'creative_fusion') {
+    return isSideBySide
+      ? 'The attached reference image shows two panels side by side (left: Image 1, right: Image 2). Creatively fuse the key subjects and visual elements from both the left and right panels into ONE single seamless, unified image. Do NOT output a split-screen or side-by-side collage.'
+      : 'Creatively fuse the key subjects, motifs, and visual elements from both Image 1 and Image 2 into one single seamless, harmonious image.';
+  }
+  if (modeId === 'style_transfer') {
+    return isSideBySide
+      ? 'The attached reference image shows two panels side by side (left: Image 1 for main subject and composition, right: Image 2 for artistic style, lighting, and color palette). Re-render the left subject and composition using the visual style and mood of the right panel as ONE single unified image. Do NOT output a split-screen or collage.'
+      : 'Preserve the main subject and composition structure of Image 1 while transferring the artistic style, lighting mood, color palette, and texture of Image 2 into one cohesive image.';
+  }
+  return isSideBySide
+    ? 'The attached reference image shows two panels side by side (left: Image 1 main subject, right: Image 2 background/environment). Combine the left main subject naturally into the right background to generate ONE single unified, seamless image with matched lighting, shadows, and perspective. Do NOT output a split-screen or collage.'
+    : 'Composite the main subject from Image 1 seamlessly into the environment and background of Image 2. Match perspective, lighting direction, shadows, color temperature, and atmospheric depth to produce one cohesive natural image.';
+}
+
 function buildAssembledPrompt() {
-  const mode = REALISM_MODES.find(m => m.id === appState.realismMode) || REALISM_MODES[0];
+  const isLogo = isLogoModeActive();
+  const mode = getActiveExpressionMode();
   const aspect = getActiveAspect();
   const portraitChip = appState.selectedPortraitIdx !== null ? appState.portraitChips[appState.selectedPortraitIdx] : null;
   const landscapeChip = appState.selectedLandscapeIdx !== null ? appState.landscapeChips[appState.selectedLandscapeIdx] : null;
@@ -3544,11 +4354,40 @@ function buildAssembledPrompt() {
   const userText = (document.getElementById('scenePromptInput')?.value || '').trim();
   const negText = (document.getElementById('negativePromptInput')?.value || '').trim();
   const activeSubj = appState.activeSubjectId ? appState.mySubjects.find(s => s.id === appState.activeSubjectId) : null;
+  const hasDualRef = !!(appState.refImageDataUrl && appState.refImage2DataUrl);
+  const hasSingleRef = !hasDualRef && !!(appState.refImageDataUrl || appState.refImage2DataUrl);
+  const isFalSideBySide = hasDualRef && getActiveProviderId() === 'fal';
 
   const safeMarginInstruction = 'Composition with clean, calm, unobstructed negative space near the top and bottom edges, keeping the main subject centered in the middle region. Pure full-bleed photograph with absolutely no smartphone UI, no icons, no status bar, no clock, and no screen overlays.';
 
+  if (isLogo) {
+    const bgWord = appState.logoBg === 'black' ? 'pure solid black (#000000)' : 'pure solid white (#FFFFFF)';
+    const logoParts = [];
+    if (appState.autoEnhance) {
+      logoParts.push(mode.prompt);
+    }
+    if (hasDualRef) {
+      logoParts.push(getDualCompositeInstruction(appState.compositeMode, isFalSideBySide));
+    } else if (hasSingleRef) {
+      logoParts.push('Use the attached reference image as design inspiration for shape, motif, and brand identity while creating a crisp standalone logo.');
+    }
+    const conceptParts = [];
+    if (activeSubj && activeSubj.prompt) conceptParts.push(activeSubj.prompt);
+    if (objectChips.length) conceptParts.push(objectChips.map(c => c.prompt).join(', '));
+    if (userText) conceptParts.push(userText);
+    if (conceptParts.length) {
+      logoParts.push('Logo subject and concept: ' + conceptParts.join(', ') + '.');
+    }
+    logoParts.push(`Logo presentation rules: isolated centered on a clean uniform ${bgWord} background ideal for easy background removal and transparency extraction, generous balanced margins, razor-sharp crisp edges, zero background scenery, zero 3D room/paper/signage mockups, zero photographic camera bokeh or depth-of-field blur, no watermarks (${aspect.ratio} aspect ratio).`);
+    if (negText) {
+      logoParts.push(`Avoid and exclude: ${negText}.`);
+    }
+    return logoParts.join(' ');
+  }
+
   if (!appState.autoEnhance) {
     const rawParts = [];
+    if (hasDualRef) rawParts.push(getDualCompositeInstruction(appState.compositeMode, isFalSideBySide));
     if (activeSubj && activeSubj.prompt) rawParts.push(activeSubj.prompt);
     if (portraitChip) rawParts.push(portraitChip.prompt);
     if (landscapeChip) rawParts.push(landscapeChip.prompt);
@@ -3567,7 +4406,9 @@ function buildAssembledPrompt() {
   const parts = [];
   parts.push(mode.prompt);
 
-  if (appState.refImageDataUrl) {
+  if (hasDualRef) {
+    parts.push(getDualCompositeInstruction(appState.compositeMode, isFalSideBySide));
+  } else if (hasSingleRef) {
     parts.push('Use the attached reference image for visual consistency in subject likeness, lighting atmosphere, and color harmony while creating a refined high-resolution scene matching the prompt.');
   }
 
@@ -3600,9 +4441,11 @@ function buildAssembledPrompt() {
 
 function updatePromptPreview() {
   const el = document.getElementById('assembledPromptPreview');
-  if (!el) return;
-  const prompt = buildAssembledPrompt();
-  el.textContent = prompt || '（チップを選ぶかプロンプトを入力してください）';
+  if (el) {
+    const prompt = buildAssembledPrompt();
+    el.textContent = prompt || '（チップを選ぶかプロンプトを入力してください）';
+  }
+  updateStudioSectionSummaries();
   scheduleDraftSave(600);
 }
 
@@ -3634,6 +4477,23 @@ function setBusyState(busy, activeBtnId = null, label = '生成中…') {
   }
 }
 
+function resolveBaseSeedForGeneration() {
+  const raw = String(appState.seedValue || '').trim();
+  if (raw !== '' && /^\d+$/.test(raw)) {
+    const n = Math.min(2147483647, Math.max(0, parseInt(raw, 10)));
+    if (appState.seedLocked) return n;
+    return n;
+  }
+  const rnd = Math.floor(Math.random() * 2147483647);
+  if (appState.seedLocked) {
+    appState.seedValue = String(rnd);
+    const inp = document.getElementById('seedInput');
+    if (inp) inp.value = appState.seedValue;
+    saveMeta();
+  }
+  return rnd;
+}
+
 async function generateScene(isRegen = false) {
   if (appState.isBusy) return;
   const pid = getActiveProviderId();
@@ -3646,7 +4506,7 @@ async function generateScene(isRegen = false) {
 
   const userText = (document.getElementById('scenePromptInput').value || '').trim();
   const hasChip = appState.selectedPortraitIdx !== null || appState.selectedLandscapeIdx !== null || appState.selectedObjectIdxs.length > 0 || appState.selectedCameraIdxs.length > 0 || !!appState.activeSubjectId;
-  if (!userText && !hasChip && !appState.refImageDataUrl) {
+  if (!userText && !hasChip && !appState.refImageDataUrl && !appState.refImage2DataUrl) {
     showToast('プロンプトを入力するか、チップ・参照画像を選択してください');
     return;
   }
@@ -3655,61 +4515,91 @@ async function generateScene(isRegen = false) {
   const negativePrompt = (document.getElementById('negativePromptInput')?.value || '').trim();
   const aspect = getActiveAspect();
   const modelObj = getActiveModelObj(pid);
+  const totalCount = [1, 2, 4].includes(appState.batchCount) ? appState.batchCount : 1;
+  const baseSeed = resolveBaseSeedForGeneration();
   const loading = document.getElementById('studioLoading');
   const loadingText = document.getElementById('studioLoadingText');
 
-  setBusyState(true, isRegen ? 'regenBtn' : 'generateBtn', isRegen ? '再生成中…' : '生成中…');
+  setBusyState(true, isRegen ? 'regenBtn' : 'generateBtn', totalCount > 1 ? `連続生成中 (1/${totalCount})…` : (isRegen ? '再生成中…' : '生成中…'));
   loading.classList.add('active');
-  loadingText.textContent = `[${getActiveProviderMeta(pid).name}] ${modelObj.name} で生成中…`;
 
+  let succeeded = 0;
   try {
-    let dataUrl;
-    const onStatus = (msg) => { loadingText.textContent = msg; };
-    if (pid === 'alibaba') {
-      dataUrl = await callAlibabaApi({ modelId: modelObj.id, apiKey, prompt, negativePrompt, refImageDataUrl: appState.refImageDataUrl, aspect, onStatus });
-    } else if (pid === 'gemini') {
-      dataUrl = await callGeminiApi({ modelId: modelObj.id, apiKey, prompt, refImageDataUrl: appState.refImageDataUrl });
-    } else {
-      dataUrl = await callFalApi({ modelId: modelObj.id, apiKey, prompt, negativePrompt, refImageDataUrl: appState.refImageDataUrl, aspect, onStatus });
+    for (let i = 0; i < totalCount; i++) {
+      const iterSeed = (baseSeed + i) % 2147483647;
+      const prefix = totalCount > 1 ? `(${i + 1}/${totalCount}) ` : '';
+      loadingText.textContent = `${prefix}[${getActiveProviderMeta(pid).name}] ${modelObj.name} で生成中…`;
+      const onStatus = (msg) => { loadingText.textContent = `${prefix}${msg}`; };
+
+      let dataUrl;
+      if (pid === 'alibaba') {
+        dataUrl = await callAlibabaApi({
+          modelId: modelObj.id, apiKey, prompt, negativePrompt,
+          refImageDataUrl: appState.refImageDataUrl,
+          refImage2DataUrl: appState.refImage2DataUrl,
+          seed: iterSeed, aspect, onStatus
+        });
+      } else if (pid === 'gemini') {
+        dataUrl = await callGeminiApi({
+          modelId: modelObj.id, apiKey, prompt,
+          refImageDataUrl: appState.refImageDataUrl,
+          refImage2DataUrl: appState.refImage2DataUrl
+        });
+      } else {
+        dataUrl = await callFalApi({
+          modelId: modelObj.id, apiKey, prompt, negativePrompt,
+          refImageDataUrl: appState.refImageDataUrl,
+          refImage2DataUrl: appState.refImage2DataUrl,
+          seed: iterSeed, aspect, onStatus
+        });
+      }
+
+      const img = await loadImage(dataUrl);
+      appState.genCount += 1;
+      appState.estCost += (typeof modelObj.estCost === 'number' ? modelObj.estCost : 0.03);
+      saveMeta();
+      updateStatsUI();
+
+      const genRecord = {
+        id: 'gen_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 5),
+        dataUrl,
+        width: img.naturalWidth || img.width,
+        height: img.naturalHeight || img.height,
+        aspectId: aspect.id,
+        prompt,
+        userPrompt: userText,
+        negativePrompt,
+        seed: iterSeed,
+        provider: getActiveProviderMeta(pid).name,
+        model: modelObj.name,
+        createdAt: Date.now(),
+        sourceSceneId: null,
+        title: ''
+      };
+      appState.currentResult = genRecord;
+      appState.sessionHistory.unshift(genRecord);
+      if (appState.sessionHistory.length > 12) appState.sessionHistory.length = 12;
+      succeeded++;
+
+      autoSuggestSaveCategory();
+      renderStudioPreviewStage();
+      renderSessionHistory();
+      updateStudioButtons();
     }
 
-    const img = await loadImage(dataUrl);
-    appState.genCount += 1;
-    appState.estCost += (typeof modelObj.estCost === 'number' ? modelObj.estCost : 0.03);
-    saveMeta();
-    updateStatsUI();
-
-    const genRecord = {
-      id: 'gen_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-      dataUrl,
-      width: img.naturalWidth || img.width,
-      height: img.naturalHeight || img.height,
-      aspectId: aspect.id,
-      prompt,
-      userPrompt: userText,
-      negativePrompt,
-      provider: getActiveProviderMeta(pid).name,
-      model: modelObj.name,
-      createdAt: Date.now(),
-      sourceSceneId: null,
-      title: ''
-    };
-    appState.currentResult = genRecord;
-    appState.sessionHistory.unshift(genRecord);
-    if (appState.sessionHistory.length > 6) appState.sessionHistory.length = 6;
-
-    autoSuggestSaveCategory();
-    renderStudioPreviewStage();
-    renderSessionHistory();
-    updateStudioButtons();
     saveStudioDraftNow();
     if (window.innerWidth < 820) {
       setTimeout(() => document.getElementById('studioPreviewPanel')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
     }
-    showToast('画像を生成しました！');
+    showToast(totalCount > 1 ? `${succeeded}枚の画像を連続生成しました！履歴ストリップで比較できます` : '画像を生成しました！');
   } catch (err) {
     console.error(err);
-    showToast('生成エラー: ' + (err.message || '通信に失敗しました'));
+    if (succeeded > 0) {
+      saveStudioDraftNow();
+      showToast(`${succeeded}/${totalCount}枚生成後にエラー: ` + (err.message || '通信失敗'));
+    } else {
+      showToast('生成エラー: ' + (err.message || '通信に失敗しました'));
+    }
     showAiErrorModal('画像生成エラー', err);
   } finally {
     loading.classList.remove('active');
@@ -3720,22 +4610,196 @@ async function generateScene(isRegen = false) {
 /* ==========================================================================
    6. STUDIO UI: MODES, ASPECTS, CHIPS, REF IMAGE, EXPORT
    ========================================================================== */
-function renderRealismModes() {
-  const el = document.getElementById('realismModeGrid');
-  el.innerHTML = REALISM_MODES.map(m => `
-    <button type="button" class="mode-card ${appState.realismMode === m.id ? 'active' : ''}" onclick="selectRealismMode('${m.id}')">
-      <span class="mode-card-title">${escapeHtml(m.label)}</span>
-      <span class="mode-card-desc">${escapeHtml(m.desc)}</span>
-    </button>
-  `).join('');
-}
-
-function selectRealismMode(id) {
-  if (!REALISM_MODES.some(m => m.id === id)) return;
-  appState.realismMode = id;
+function selectModeTab(tab) {
+  appState.modeTab = tab === 'logo' ? 'logo' : 'real';
+  autoSuggestSaveCategory();
   saveMeta();
   renderRealismModes();
   updatePromptPreview();
+}
+
+function selectLogoBg(bg) {
+  appState.logoBg = bg === 'black' ? 'black' : 'white';
+  saveMeta();
+  renderRealismModes();
+  updatePromptPreview();
+}
+
+function renderRealismModes() {
+  const isLogo = isLogoModeActive();
+  document.querySelectorAll('#modeTabSegment button').forEach(b => {
+    b.classList.toggle('active', b.dataset.modetab === (isLogo ? 'logo' : 'real'));
+  });
+  const list = isLogo ? LOGO_MODES : REALISM_MODES;
+  const activeId = isLogo ? appState.logoMode : appState.realismMode;
+  const el = document.getElementById('realismModeGrid');
+  if (el) {
+    el.innerHTML = list.map(m => `
+      <button type="button" class="mode-card ${activeId === m.id ? 'active' : ''}" onclick="selectRealismMode('${m.id}')">
+        <span class="mode-card-title">${escapeHtml(m.label)}</span>
+        <span class="mode-card-desc">${escapeHtml(m.desc)}</span>
+      </button>
+    `).join('');
+  }
+  const logoBgEl = document.getElementById('logoBgControl');
+  if (logoBgEl) {
+    logoBgEl.style.display = isLogo ? 'flex' : 'none';
+    logoBgEl.querySelectorAll('.logo-bg-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.logobg === appState.logoBg);
+    });
+  }
+  const autoTitle = document.getElementById('autoEnhanceTitle');
+  const autoHint = document.getElementById('autoEnhanceSubHint');
+  if (autoTitle) autoTitle.textContent = isLogo ? 'ロゴ専用自動補完（推奨）' : 'リアル描写自動補完（推奨）';
+  if (autoHint) {
+    autoHint.textContent = isLogo
+      ? '単色背景・中央配置・モックアップ除外・エッジ明瞭のロゴ専用指示を自動組み立てします'
+      : '質感・光学描写・比率・余白指定を自然な英語プロンプトに自動組み立てします';
+  }
+  updateStudioSectionSummaries();
+}
+
+function selectRealismMode(id) {
+  if (isLogoModeActive()) {
+    if (!LOGO_MODES.some(m => m.id === id)) return;
+    appState.logoMode = id;
+  } else {
+    if (!REALISM_MODES.some(m => m.id === id)) return;
+    appState.realismMode = id;
+  }
+  autoSuggestSaveCategory();
+  saveMeta();
+  renderRealismModes();
+  updatePromptPreview();
+}
+
+function toggleStudioSection(key) {
+  if (!appState.studioSectionsCollapsed || !(key in appState.studioSectionsCollapsed)) return;
+  appState.studioSectionsCollapsed[key] = !appState.studioSectionsCollapsed[key];
+  saveMeta();
+  applyStudioSectionsUI();
+}
+
+function toggleAllStudioSections() {
+  const keys = Object.keys(appState.studioSectionsCollapsed);
+  const allCollapsed = keys.every(k => appState.studioSectionsCollapsed[k]);
+  keys.forEach(k => { appState.studioSectionsCollapsed[k] = !allCollapsed; });
+  saveMeta();
+  applyStudioSectionsUI();
+}
+
+function applyStudioSectionsUI() {
+  const keys = Object.keys(appState.studioSectionsCollapsed);
+  keys.forEach(k => {
+    const sec = document.getElementById('studioSec-' + k);
+    if (sec) sec.classList.toggle('collapsed', !!appState.studioSectionsCollapsed[k]);
+  });
+  const allCollapsed = keys.every(k => appState.studioSectionsCollapsed[k]);
+  const btn = document.getElementById('toggleAllStudioSecBtn');
+  if (btn) btn.textContent = allCollapsed ? 'すべて展開' : 'すべて折りたたむ';
+}
+
+function updateStudioSectionSummaries() {
+  const mode = getActiveExpressionMode();
+  const asp = getActiveAspect();
+  const isLogo = isLogoModeActive();
+  const shortMode = mode.label.replace('写真のような', '写真');
+
+  const qSum = document.getElementById('studioQuickSummary');
+  if (qSum) {
+    const parts = [isLogo ? `ロゴ: ${shortMode}` : shortMode, asp.ratio];
+    if (appState.refImageDataUrl && appState.refImage2DataUrl) parts.push('2枚合成');
+    else if (appState.refImageDataUrl || appState.refImage2DataUrl) parts.push('参照あり');
+    if (appState.batchCount > 1) parts.push(`${appState.batchCount}枚連続`);
+    qSum.textContent = parts.join(' / ');
+  }
+
+  const sMode = document.getElementById('studioSum-mode');
+  if (sMode) sMode.textContent = isLogo ? `ロゴ: ${mode.label}` : shortMode;
+
+  const sAsp = document.getElementById('studioSum-aspect');
+  if (sAsp) sAsp.textContent = (asp.id === '9:16' && appState.safeMargin) ? `${asp.ratio} / 安全余白ON` : `${asp.ratio} / ${asp.label}`;
+
+  const sSubj = document.getElementById('studioSum-subject');
+  if (sSubj) {
+    const subj = appState.activeSubjectId ? appState.mySubjects.find(s => s.id === appState.activeSubjectId) : null;
+    sSubj.textContent = subj ? `選択: ${subj.name}` : '未選択';
+  }
+
+  const sRef = document.getElementById('studioSum-ref');
+  if (sRef) {
+    if (appState.refImageDataUrl && appState.refImage2DataUrl) {
+      const cm = COMPOSITE_MODES.find(c => c.id === appState.compositeMode) || COMPOSITE_MODES[0];
+      sRef.textContent = `2枚合成: ${cm.label}`;
+    } else if (appState.refImageDataUrl) {
+      sRef.textContent = '画像1セット済';
+    } else if (appState.refImage2DataUrl) {
+      sRef.textContent = '画像2セット済';
+    } else {
+      sRef.textContent = 'なし';
+    }
+  }
+
+  const sChips = document.getElementById('studioSum-chips');
+  if (sChips) {
+    const cnt = (appState.selectedPortraitIdx !== null ? 1 : 0) + (appState.selectedLandscapeIdx !== null ? 1 : 0) + appState.selectedObjectIdxs.length + appState.selectedCameraIdxs.length;
+    sChips.textContent = cnt > 0 ? `${cnt}件選択中` : '未選択';
+  }
+
+  const sPrompt = document.getElementById('studioSum-prompt');
+  if (sPrompt) {
+    const txt = (document.getElementById('scenePromptInput')?.value || '').trim();
+    const seedTag = appState.seedLocked && appState.seedValue ? ` / Seed固定` : '';
+    sPrompt.textContent = (txt ? `${txt.slice(0, 14)}${txt.length > 14 ? '…' : ''}` : '未入力') + seedTag;
+  }
+}
+
+function onSeedInputChange(val) {
+  appState.seedValue = String(val || '').replace(/[^\d]/g, '').slice(0, 10);
+  const inp = document.getElementById('seedInput');
+  if (inp && inp.value !== appState.seedValue) inp.value = appState.seedValue;
+  saveMeta();
+  updateStudioSectionSummaries();
+  scheduleDraftSave(500);
+}
+
+function randomizeSeed() {
+  appState.seedValue = String(Math.floor(Math.random() * 2147483647));
+  saveMeta();
+  updateSeedAndBatchUI();
+  scheduleDraftSave(500);
+  showToast(`Seed値を ${appState.seedValue} に設定しました`);
+}
+
+function toggleSeedLock() {
+  appState.seedLocked = !appState.seedLocked;
+  if (appState.seedLocked && !String(appState.seedValue || '').trim()) {
+    appState.seedValue = String(Math.floor(Math.random() * 2147483647));
+  }
+  saveMeta();
+  updateSeedAndBatchUI();
+  scheduleDraftSave(500);
+}
+
+function selectBatchCount(n) {
+  appState.batchCount = [1, 2, 4].includes(n) ? n : 1;
+  saveMeta();
+  updateSeedAndBatchUI();
+  scheduleDraftSave(500);
+}
+
+function updateSeedAndBatchUI() {
+  const inp = document.getElementById('seedInput');
+  if (inp) inp.value = appState.seedValue || '';
+  const lockBtn = document.getElementById('seedLockBtn');
+  if (lockBtn) {
+    lockBtn.textContent = appState.seedLocked ? '🔒 固定ON' : '🔓 固定OFF';
+    lockBtn.classList.toggle('active-toggle', !!appState.seedLocked);
+  }
+  document.querySelectorAll('#batchCountSeg button').forEach(b => {
+    b.classList.toggle('active', parseInt(b.dataset.batch, 10) === appState.batchCount);
+  });
+  updateStudioSectionSummaries();
 }
 
 function getTargetResolutionText(aspect) {
@@ -3814,6 +4878,11 @@ function onAutoEnhanceToggle(val) {
 }
 
 function autoSuggestSaveCategory() {
+  if (isLogoModeActive()) {
+    appState.saveCategory = 'logo';
+    updateSaveCategoryLabel();
+    return;
+  }
   const asp = getActiveAspect();
   if (asp.id === '16:9') appState.saveCategory = 'pc_wall';
   else if (asp.id === '9:16') appState.saveCategory = 'mobile_wall';
@@ -3853,7 +4922,7 @@ function renderSessionHistory() {
     return;
   }
   wrap.classList.add('visible');
-  if (title) title.textContent = `このセッションの生成履歴 (${list.length}/6)`;
+  if (title) title.textContent = `このセッションの生成履歴 (${list.length}/12)`;
   const curId = appState.currentResult?.id || '';
   strip.innerHTML = list.map((item, idx) => `
     <div class="history-thumb-item">
@@ -4220,8 +5289,8 @@ function resetAllChipsToDefault() {
   showToast('プリセットチップを初期状態に戻しました');
 }
 
-/* --- Reference Image --- */
-function setRefImage(dataUrl, label = '参照画像セット済み', silent = false) {
+/* --- Reference Images (Slot 1 & Slot 2 + Dual Composite) --- */
+function setRefImage(dataUrl, label = '参照画像1セット済み', silent = false) {
   appState.refImageDataUrl = dataUrl;
   appState.refImageLabel = label;
   const thumb = document.getElementById('refImgThumb');
@@ -4229,6 +5298,9 @@ function setRefImage(dataUrl, label = '参照画像セット済み', silent = fa
   thumb.style.display = 'block';
   document.getElementById('refImgStatus').textContent = label;
   document.getElementById('clearRefBtn').style.display = 'inline-flex';
+  const i2p = document.getElementById('ref1Img2PromptBtn');
+  if (i2p) i2p.style.display = 'inline-flex';
+  renderCompositeModeUI();
   if (!silent) updatePromptPreview();
 }
 
@@ -4238,21 +5310,90 @@ function clearRefImage(silent = false) {
   const thumb = document.getElementById('refImgThumb');
   thumb.src = '';
   thumb.style.display = 'none';
-  document.getElementById('refImgStatus').textContent = '参照画像なし（テキストのみで生成）';
+  document.getElementById('refImgStatus').textContent = '参照画像1なし（テキストのみで生成）';
   document.getElementById('clearRefBtn').style.display = 'none';
+  const i2p = document.getElementById('ref1Img2PromptBtn');
+  if (i2p) i2p.style.display = 'none';
+  renderCompositeModeUI();
   if (!silent) updatePromptPreview();
+}
+
+function setRefImage2(dataUrl, label = '参照画像2セット済み', silent = false) {
+  appState.refImage2DataUrl = dataUrl;
+  appState.refImage2Label = label;
+  const thumb = document.getElementById('refImg2Thumb');
+  thumb.src = dataUrl;
+  thumb.style.display = 'block';
+  document.getElementById('refImg2Status').textContent = label;
+  document.getElementById('clearRef2Btn').style.display = 'inline-flex';
+  const i2p = document.getElementById('ref2Img2PromptBtn');
+  if (i2p) i2p.style.display = 'inline-flex';
+  renderCompositeModeUI();
+  if (!silent) updatePromptPreview();
+}
+
+function clearRefImage2(silent = false) {
+  appState.refImage2DataUrl = null;
+  appState.refImage2Label = '';
+  const thumb = document.getElementById('refImg2Thumb');
+  if (thumb) { thumb.src = ''; thumb.style.display = 'none'; }
+  const st = document.getElementById('refImg2Status');
+  if (st) st.textContent = '参照画像2なし（2枚合成する場合にセット）';
+  const clr = document.getElementById('clearRef2Btn');
+  if (clr) clr.style.display = 'none';
+  const i2p = document.getElementById('ref2Img2PromptBtn');
+  if (i2p) i2p.style.display = 'none';
+  renderCompositeModeUI();
+  if (!silent) updatePromptPreview();
+}
+
+function renderCompositeModeUI() {
+  const wrap = document.getElementById('compositeModeWrap');
+  const chips = document.getElementById('compositeModeChips');
+  if (!wrap || !chips) return;
+  const visible = !!appState.refImage2DataUrl;
+  wrap.classList.toggle('visible', visible);
+  if (!visible) return;
+  chips.innerHTML = COMPOSITE_MODES.map(m => `
+    <button type="button" class="chip ${appState.compositeMode === m.id ? 'active' : ''}" onclick="selectCompositeMode('${m.id}')" title="${escapeHtml(m.desc)}">
+      ${escapeHtml(m.label)}
+    </button>
+  `).join('');
+}
+
+function selectCompositeMode(modeId) {
+  if (!COMPOSITE_MODES.some(c => c.id === modeId)) return;
+  appState.compositeMode = modeId;
+  saveMeta();
+  renderCompositeModeUI();
+  updatePromptPreview();
 }
 
 async function handleRefImageUpload(e) {
   const file = e.target.files[0];
   if (!file) return;
   try {
-    showToast('参照画像を読み込み中…');
+    showToast('参照画像1を読み込み中…');
     const decoded = await decodeUploadedImageFile(file, 1024);
-    setRefImage(decoded.dataUrl, `参照: ${file.name}`);
-    showToast('参照画像をセットしました');
+    setRefImage(decoded.dataUrl, `画像1: ${file.name}`);
+    showToast('参照画像1をセットしました');
   } catch (err) {
-    showToast('参照画像の読み込みに失敗しました: ' + (err.message || ''));
+    showToast('参照画像1の読み込みに失敗しました: ' + (err.message || ''));
+  } finally {
+    e.target.value = '';
+  }
+}
+
+async function handleRefImage2Upload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    showToast('参照画像2を読み込み中…');
+    const decoded = await decodeUploadedImageFile(file, 1024);
+    setRefImage2(decoded.dataUrl, `画像2: ${file.name}`);
+    showToast('参照画像2をセットしました（2枚合成モード有効）');
+  } catch (err) {
+    showToast('参照画像2の読み込みに失敗しました: ' + (err.message || ''));
   } finally {
     e.target.value = '';
   }
@@ -4264,8 +5405,18 @@ async function useCurrentStudioAsRef() {
     return;
   }
   const r = appState.currentResult;
-  setRefImage(r.dataUrl, `参照: ${r.title || '直前生成'} (${r.aspectId || 'IMG'})`);
-  showToast('生成画像を参照画像にセットしました');
+  setRefImage(r.dataUrl, `画像1: ${r.title || '直前生成'} (${r.aspectId || 'IMG'})`);
+  showToast('生成画像を参照画像1にセットしました');
+}
+
+async function useCurrentStudioAsRef2() {
+  if (!appState.currentResult || !appState.currentResult.dataUrl) {
+    showToast('先に画像を生成してください');
+    return;
+  }
+  const r = appState.currentResult;
+  setRefImage2(r.dataUrl, `画像2: ${r.title || '直前生成'} (${r.aspectId || 'IMG'})`);
+  showToast('生成画像を参照画像2にセットしました');
 }
 
 async function openCurrentStudioInEditor() {
@@ -4298,7 +5449,7 @@ async function openCurrentStudioInEditor() {
 function updateStudioButtons() {
   const has = !!(appState.currentResult && appState.currentResult.dataUrl);
   const busy = appState.isBusy;
-  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'sendStampFlowBtn', 'useCurrentAsRefBtn'];
+  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'sendStampFlowBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn'];
   ids.forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = !has;
@@ -4311,7 +5462,7 @@ function updateEditorButtons() {
   const has = !!(appState.editorResult && appState.editorResult.dataUrl && appState.adjustSourceImg);
   const ids = [
     'editorSaveGalleryBtn', 'editorCopyBtn', 'editorSavePngBtn', 'editorSaveJpgBtn',
-    'editorShareBtn', 'editorSetRefBtn', 'editorSendStampFlowBtn',
+    'editorShareBtn', 'editorSetRefBtn', 'editorImg2PromptBtn', 'editorSendStampFlowBtn',
     'compareBeforeBtn', 'autoEnhanceEditorBtn'
   ];
   ids.forEach(id => {
@@ -4536,13 +5687,17 @@ function isToolModified(adj, toolKey) {
   if (toolKey === 'look') return !!adj.preset && adj.preset !== 'none' && adj.preset !== 'custom';
   if (toolKey === 'tune') {
     return adj.brightness !== 100 || adj.contrast !== 100 || adj.saturation !== 100 ||
+      (adj.vibrance || 0) !== 0 || (adj.whites || 0) !== 0 || (adj.blacks || 0) !== 0 ||
       (adj.ambience || 0) !== 0 || (adj.highlights || 0) !== 0 || (adj.shadows || 0) !== 0 ||
-      (adj.temperature || 0) !== 0 || (adj.tint || 0) !== 0 || (adj.fade || 0) !== 0 || (adj.vignette || 0) !== 0 || !!adj.splitTone;
+      (adj.temperature || 0) !== 0 || (adj.tint || 0) !== 0 || (adj.fade || 0) !== 0 ||
+      (adj.vignette || 0) !== 0 || (adj.centerBrightness || 0) !== 0 || !!adj.splitTone;
   }
   if (toolKey === 'detail') return (adj.structure || 0) > 0 || (adj.sharpness || 0) > 0 || (adj.grain || 0) > 0;
   if (toolKey === 'drama') return (adj.dramaStrength || 0) > 0 || (adj.dramaSat || 0) !== 0;
   if (toolKey === 'blur') return (adj.blurStrength || 0) > 0;
   if (toolKey === 'selective') return Array.isArray(adj.spots) && adj.spots.length > 0;
+  if (toolKey === 'grad') return (adj.gradExposure || 0) !== 0 || (adj.gradSat || 0) !== 0 || (adj.gradTemp || 0) !== 0;
+  if (toolKey === 'frame') return !!adj.frameStyle && adj.frameStyle !== 'none';
   if (toolKey === 'crop') return (adj.cropRatio && adj.cropRatio !== 'orig') || !!adj.flipX || ((adj.rotation || 0) % 360) !== 0 || (Number(adj.tilt) || 0) !== 0;
   return false;
 }
@@ -4567,6 +5722,13 @@ function getActiveEditStack(adj = appState.adjust) {
   }
   if (isToolModified(adj, 'selective')) {
     stack.push({ key: 'selective', label: `部分補正（${adj.spots.length}ポイント）`, enabled: isToolEnabled(adj, 'selective') });
+  }
+  if (isToolModified(adj, 'grad')) {
+    stack.push({ key: 'grad', label: `グラデーションND（${adj.gradAngle || 0}° / 露出${adj.gradExposure > 0 ? '+' : ''}${adj.gradExposure || 0}）`, enabled: isToolEnabled(adj, 'grad') });
+  }
+  if (isToolModified(adj, 'frame')) {
+    const fOpt = FRAME_STYLE_OPTIONS.find(f => f.id === adj.frameStyle);
+    stack.push({ key: 'frame', label: `フレーム（${fOpt ? fOpt.label : adj.frameStyle}・${adj.frameWidth || 6}%）`, enabled: isToolEnabled(adj, 'frame') });
   }
   if (isToolModified(adj, 'crop')) {
     const parts = [];
@@ -4641,6 +5803,8 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
   const dramaOn = isToolEnabled(adj, 'drama');
   const blurOn = isToolEnabled(adj, 'blur');
   const selectiveOn = isToolEnabled(adj, 'selective');
+  const gradOn = isToolEnabled(adj, 'grad');
+  const frameOn = isToolEnabled(adj, 'frame');
 
   // Step 1: 90° Rotation & Flip
   const rotCanvas = document.createElement('canvas');
@@ -4705,6 +5869,9 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
   ctx.filter = 'none';
 
   // Step 3: Pixel-level Develop Pipeline
+  const vib = tuneOn ? (adj.vibrance || 0) : 0;
+  const whites = tuneOn ? (adj.whites || 0) : 0;
+  const blacks = tuneOn ? (adj.blacks || 0) : 0;
   const amb = tuneOn ? (adj.ambience || 0) : 0;
   const hi = tuneOn ? (adj.highlights || 0) : 0;
   const shd = tuneOn ? (adj.shadows || 0) : 0;
@@ -4717,12 +5884,16 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
   const grain = detailOn ? (adj.grain || 0) : 0;
   const dramaStr = dramaOn ? (adj.dramaStrength || 0) : 0;
   const dramaSat = dramaOn ? (adj.dramaSat || 0) : 0;
+  const gExp = gradOn ? (adj.gradExposure || 0) : 0;
+  const gSat = gradOn ? (adj.gradSat || 0) : 0;
+  const gTemp = gradOn ? (adj.gradTemp || 0) : 0;
+  const hasGrad = gExp !== 0 || gSat !== 0 || gTemp !== 0;
   const activeSpots = (selectiveOn && Array.isArray(adj.spots))
     ? adj.spots.filter(sp => sp.brightness !== 0 || sp.contrast !== 0 || sp.saturation !== 0)
     : [];
 
-  const needsPixelPass = amb !== 0 || hi !== 0 || shd !== 0 || temp !== 0 || tint !== 0 || fade > 0 || !!splitTone ||
-    struct > 0 || sharp > 0 || grain > 0 || dramaStr > 0 || dramaSat !== 0 || activeSpots.length > 0;
+  const needsPixelPass = vib !== 0 || whites !== 0 || blacks !== 0 || amb !== 0 || hi !== 0 || shd !== 0 || temp !== 0 || tint !== 0 || fade > 0 || !!splitTone ||
+    struct > 0 || sharp > 0 || grain > 0 || dramaStr > 0 || dramaSat !== 0 || hasGrad || activeSpots.length > 0;
 
   if (needsPixelPass) {
     const imgData = ctx.getImageData(0, 0, outW, outH);
@@ -4784,13 +5955,22 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
       sat: 1 + (sp.saturation / 100) * 1.4
     }));
 
+    // Precompute linear gradient ND parameters
+    const gRad = ((adj.gradAngle || 0) * Math.PI) / 180;
+    const gDx = Math.sin(gRad);
+    const gDy = Math.cos(gRad);
+    const gPosNorm = ((adj.gradPos !== undefined ? adj.gradPos : 50) - 50) / 100;
+    const gHalfBand = Math.max(0.05, ((adj.gradFeather || 40) / 100) * 0.5);
+    const invOutW = 1 / Math.max(1, outW);
+    const invOutH = 1 / Math.max(1, outH);
+
     for (let i = 0; i < d.length; i += 4) {
       let r = d[i];
       let g = d[i + 1];
       let b = d[i + 2];
 
-      // Highlights & Shadows + Ambience
-      if (hi !== 0 || shd !== 0 || amb !== 0) {
+      // Highlights, Shadows, Whites, Blacks & Ambience
+      if (hi !== 0 || shd !== 0 || whites !== 0 || blacks !== 0 || amb !== 0) {
         const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
         let delta = 0;
         if (hi !== 0) {
@@ -4800,6 +5980,14 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
         if (shd !== 0) {
           const shMask = lum < 0.5 ? Math.pow((0.5 - lum) * 2, 1.35) : 0;
           delta += shd * 1.35 * shMask;
+        }
+        if (whites !== 0) {
+          const wMask = lum > 0.62 ? Math.pow((lum - 0.62) / 0.38, 1.45) : 0;
+          delta += whites * 1.45 * wMask;
+        }
+        if (blacks !== 0) {
+          const bMask = lum < 0.38 ? Math.pow((0.38 - lum) / 0.38, 1.45) : 0;
+          delta += blacks * 1.45 * bMask;
         }
         if (amb !== 0) {
           const midBell = 4 * lum * (1 - lum);
@@ -4829,6 +6017,52 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
         r = gray + (r - gray) * dramaSatFactor;
         g = gray + (g - gray) * dramaSatFactor;
         b = gray + (b - gray) * dramaSatFactor;
+      }
+
+      // Vibrance (smart saturation: boosts muted colors more than already saturated ones)
+      if (vib !== 0) {
+        const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
+        const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
+        const satNow = mx > 0 ? (mx - mn) / 255 : 0;
+        const avg = (r + g + b) / 3;
+        const amt = (vib / 100) * (1 - satNow * 0.72) * 1.15;
+        r = avg + (r - avg) * (1 + amt);
+        g = avg + (g - avg) * (1 + amt);
+        b = avg + (b - avg) * (1 + amt);
+      }
+
+      // Linear Gradient ND Filter
+      if (hasGrad) {
+        const pIdx = i >> 2;
+        const nx = (pIdx % outW) * invOutW - 0.5;
+        const ny = ((pIdx - (pIdx % outW)) / outW) * invOutH - 0.5;
+        const proj = nx * gDx + ny * gDy;
+        // proj < gPosNorm is the affected side (for angle=0, top half has ny < 0)
+        const dist = (gPosNorm - proj) / gHalfBand;
+        let gw = 0;
+        if (dist >= 1) gw = 1;
+        else if (dist > -1) {
+          const u = (dist + 1) * 0.5;
+          gw = u * u * (3 - 2 * u);
+        }
+        if (gw > 0.001) {
+          if (gExp !== 0) {
+            const eAdd = gExp * 1.75 * gw;
+            r += eAdd; g += eAdd; b += eAdd;
+          }
+          if (gSat !== 0) {
+            const gr = 0.299 * r + 0.587 * g + 0.114 * b;
+            const sf = 1 + (gSat / 100) * 1.3 * gw;
+            r = gr + (r - gr) * sf;
+            g = gr + (g - gr) * sf;
+            b = gr + (b - gr) * sf;
+          }
+          if (gTemp !== 0) {
+            r += gTemp * 0.85 * gw;
+            g += gTemp * 0.16 * gw;
+            b -= gTemp * 0.80 * gw;
+          }
+        }
       }
 
       // Temperature & Tint
@@ -4933,19 +6167,64 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
     ctx.drawImage(blurCanvas, 0, 0);
   }
 
-  // Step 5: Radial Vignette
+  // Step 5: Radial Vignette & Center Brightness
   const vig = tuneOn ? (adj.vignette || 0) : 0;
-  if (vig > 0) {
+  const cBr = tuneOn ? (adj.centerBrightness || 0) : 0;
+  if (vig > 0 || cBr !== 0) {
     const cx = outW / 2;
     const cy = outH / 2;
     const outerR = Math.hypot(cx, cy);
-    const innerR = outerR * (0.48 - (vig / 100) * 0.14);
-    const grad = ctx.createRadialGradient(cx, cy, Math.max(1, innerR), cx, cy, outerR);
-    grad.addColorStop(0, 'rgba(0,0,0,0)');
-    grad.addColorStop(0.65, `rgba(0,0,0,${((vig / 100) * 0.24).toFixed(3)})`);
-    grad.addColorStop(1, `rgba(0,0,0,${((vig / 100) * 0.78).toFixed(3)})`);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, outW, outH);
+    if (cBr !== 0) {
+      const cGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, outerR * 0.72);
+      if (cBr > 0) {
+        const a = ((cBr / 50) * 0.34).toFixed(3);
+        cGrad.addColorStop(0, `rgba(255,255,255,${a})`);
+        cGrad.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.fillStyle = cGrad;
+        ctx.fillRect(0, 0, outW, outH);
+        ctx.restore();
+      } else {
+        const a = ((Math.abs(cBr) / 50) * 0.42).toFixed(3);
+        cGrad.addColorStop(0, `rgba(0,0,0,${a})`);
+        cGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = cGrad;
+        ctx.fillRect(0, 0, outW, outH);
+      }
+    }
+    if (vig > 0) {
+      const innerR = outerR * (0.48 - (vig / 100) * 0.14);
+      const grad = ctx.createRadialGradient(cx, cy, Math.max(1, innerR), cx, cy, outerR);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(0.65, `rgba(0,0,0,${((vig / 100) * 0.24).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(0,0,0,${((vig / 100) * 0.78).toFixed(3)})`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, outW, outH);
+    }
+  }
+
+  // Step 6: Frame (Border)
+  const fStyle = frameOn ? (adj.frameStyle || 'none') : 'none';
+  if (fStyle !== 'none') {
+    const fPct = Math.max(1, Math.min(20, Number(adj.frameWidth) || 6)) / 100;
+    const pad = Math.max(2, Math.round(Math.min(outW, outH) * fPct));
+    const padBottom = fStyle === 'polaroid' ? Math.round(pad * 2.8) : pad;
+    const framed = document.createElement('canvas');
+    framed.width = outW + pad * 2;
+    framed.height = outH + pad + padBottom;
+    const fctx = framed.getContext('2d');
+    fctx.fillStyle = fStyle === 'black' ? '#090b10' : '#f8fafc';
+    fctx.fillRect(0, 0, framed.width, framed.height);
+    fctx.drawImage(outCanvas, pad, pad);
+    if (fStyle === 'white' || fStyle === 'polaroid') {
+      fctx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
+      fctx.lineWidth = Math.max(1, Math.round(pad * 0.04));
+      fctx.strokeRect(pad, pad, outW, outH);
+    }
+    const fullPad = Math.max(2, Math.round(Math.min(geom.cropW, geom.cropH) * fPct));
+    const fullPadBottom = fStyle === 'polaroid' ? Math.round(fullPad * 2.8) : fullPad;
+    return { canvas: framed, width: geom.cropW + fullPad * 2, height: geom.cropH + fullPad + fullPadBottom };
   }
 
   return { canvas: outCanvas, width: geom.cropW, height: geom.cropH };
@@ -5092,7 +6371,7 @@ function renderStudioPreviewStage() {
     stage.classList.toggle('ratio-portrait', r.height > r.width);
   }
   if (metaEl) metaEl.textContent = `${r.width}×${r.height}px (${r.aspectId || 'IMG'})`;
-  if (provEl) provEl.textContent = [r.provider, r.model].filter(Boolean).join(' / ');
+  if (provEl) provEl.textContent = [r.provider, r.model, (r.seed !== undefined && r.seed !== null) ? `Seed:${r.seed}` : ''].filter(Boolean).join(' / ');
   const pLbl = document.getElementById('previewRatioLabel');
   if (pLbl) pLbl.textContent = r.aspectId || 'IMG';
   updateStudioButtons();
@@ -5147,8 +6426,8 @@ function renderEditorPreviewStage() {
     actx.drawImage(res.canvas, 0, 0);
     previewImg.style.display = 'none';
     adjCanvas.style.display = 'block';
-    stage.style.aspectRatio = `${geom.cropW} / ${geom.cropH}`;
-    stage.classList.toggle('ratio-portrait', geom.cropH > geom.cropW);
+    stage.style.aspectRatio = `${res.width} / ${res.height}`;
+    stage.classList.toggle('ratio-portrait', res.height > res.width);
   } else {
     previewImg.src = r.dataUrl;
     adjCanvas.style.display = 'none';
@@ -5239,7 +6518,7 @@ function autoEnhanceEditorImage() {
 }
 
 function selectAdjustTool(toolKey, silent = false) {
-  const valid = ['look', 'tune', 'detail', 'drama', 'blur', 'selective', 'crop', 'stack'];
+  const valid = ['look', 'tune', 'detail', 'drama', 'blur', 'selective', 'grad', 'frame', 'crop', 'stack'];
   appState.activeAdjustTool = valid.includes(toolKey) ? toolKey : 'look';
   document.querySelectorAll('#snapseedToolGrid .snapseed-tool-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.tool === appState.activeAdjustTool);
@@ -5286,7 +6565,11 @@ function resetSingleTool(toolKey) {
     appState.adjust.preset = 'none';
     appState.adjust.splitTone = '';
   } else if (toolKey === 'tune') {
-    ['brightness', 'contrast', 'saturation', 'ambience', 'highlights', 'shadows', 'temperature', 'tint', 'fade', 'vignette', 'splitTone'].forEach(k => { appState.adjust[k] = def[k]; });
+    ['brightness', 'contrast', 'saturation', 'vibrance', 'whites', 'blacks', 'ambience', 'highlights', 'shadows', 'temperature', 'tint', 'fade', 'vignette', 'centerBrightness', 'splitTone'].forEach(k => { appState.adjust[k] = def[k]; });
+  } else if (toolKey === 'grad') {
+    ['gradAngle', 'gradPos', 'gradFeather', 'gradExposure', 'gradSat', 'gradTemp'].forEach(k => { appState.adjust[k] = def[k]; });
+  } else if (toolKey === 'frame') {
+    ['frameStyle', 'frameWidth'].forEach(k => { appState.adjust[k] = def[k]; });
   } else if (toolKey === 'detail') {
     ['structure', 'sharpness', 'grain'].forEach(k => { appState.adjust[k] = def[k]; });
   } else if (toolKey === 'drama') {
@@ -5354,11 +6637,15 @@ function onAdjustSliderInput(key, rawVal) {
   const val = key === 'tilt' ? parseFloat(rawVal) : parseInt(rawVal, 10);
   if (isNaN(val)) return;
   appState.adjust[key] = val;
-  if (['brightness', 'contrast', 'saturation', 'ambience', 'highlights', 'shadows', 'temperature', 'tint', 'fade', 'vignette'].includes(key)) {
+  if (['brightness', 'contrast', 'saturation', 'vibrance', 'whites', 'blacks', 'ambience', 'highlights', 'shadows', 'temperature', 'tint', 'fade', 'vignette', 'centerBrightness'].includes(key)) {
     delete appState.adjust.disabledTools.tune;
     appState.adjust.preset = 'custom';
     appState.adjust.splitTone = '';
     renderAdjustPresetsUI();
+  } else if (['gradAngle', 'gradPos', 'gradFeather', 'gradExposure', 'gradSat', 'gradTemp'].includes(key)) {
+    delete appState.adjust.disabledTools.grad;
+  } else if (key === 'frameWidth') {
+    delete appState.adjust.disabledTools.frame;
   } else if (['structure', 'sharpness', 'grain'].includes(key)) {
     delete appState.adjust.disabledTools.detail;
   } else if (['dramaStrength', 'dramaSat'].includes(key)) {
@@ -5481,6 +6768,7 @@ function applyDevelopPreset(presetId) {
   pushAdjustUndo();
   appState.adjust = {
     ...appState.adjust,
+    vibrance: 0, whites: 0, blacks: 0, tint: 0, centerBrightness: 0,
     ...p.values,
     preset: p.id
   };
@@ -5492,6 +6780,59 @@ function applyDevelopPreset(presetId) {
   renderEditorPreviewStage();
   scheduleDraftSave(500);
   showToast(`ルック「${p.label}」を適用しました`);
+}
+
+function applyGradPreset(presetKey) {
+  pushAdjustUndo();
+  if (presetKey === 'sky_nd') {
+    appState.adjust.gradAngle = 0;
+    appState.adjust.gradPos = 52;
+    appState.adjust.gradFeather = 42;
+    appState.adjust.gradExposure = -24;
+    appState.adjust.gradSat = 12;
+    appState.adjust.gradTemp = -6;
+  } else if (presetKey === 'ground_lift') {
+    appState.adjust.gradAngle = 180;
+    appState.adjust.gradPos = 52;
+    appState.adjust.gradFeather = 42;
+    appState.adjust.gradExposure = 20;
+    appState.adjust.gradSat = 6;
+    appState.adjust.gradTemp = 4;
+  } else if (presetKey === 'sunset_sky') {
+    appState.adjust.gradAngle = 0;
+    appState.adjust.gradPos = 55;
+    appState.adjust.gradFeather = 48;
+    appState.adjust.gradExposure = -12;
+    appState.adjust.gradSat = 22;
+    appState.adjust.gradTemp = 28;
+  }
+  delete appState.adjust.disabledTools.grad;
+  syncAdjustControlsUI();
+  renderEditorPreviewStage();
+  scheduleDraftSave(500);
+}
+
+function selectFrameStyle(styleId) {
+  if (!FRAME_STYLE_OPTIONS.some(f => f.id === styleId)) return;
+  pushAdjustUndo();
+  appState.adjust.frameStyle = styleId;
+  delete appState.adjust.disabledTools.frame;
+  syncAdjustControlsUI();
+  renderEditorPreviewStage();
+  scheduleDraftSave(500);
+}
+
+function renderFrameStyleUI() {
+  const el = document.getElementById('frameStyleGrid');
+  if (el) {
+    el.innerHTML = FRAME_STYLE_OPTIONS.map(f => `
+      <button type="button" class="crop-ratio-btn ${appState.adjust.frameStyle === f.id ? 'active' : ''}" onclick="selectFrameStyle('${f.id}')">
+        ${escapeHtml(f.label)}
+      </button>
+    `).join('');
+  }
+  const wRow = document.getElementById('frameWidthRow');
+  if (wRow) wRow.classList.toggle('is-disabled', !appState.adjust.frameStyle || appState.adjust.frameStyle === 'none');
 }
 
 function setAdjustCropRatio(ratioId) {
@@ -5610,7 +6951,18 @@ function syncAdjustSliderLabels() {
   document.getElementById('adjTemperatureVal').textContent = fmtSigned(a.temperature || 0);
   document.getElementById('adjTintVal').textContent = fmtSigned(a.tint || 0);
   document.getElementById('adjFadeVal').textContent = String(a.fade || 0);
+  document.getElementById('adjVibranceVal').textContent = fmtSigned(a.vibrance || 0);
+  document.getElementById('adjWhitesVal').textContent = fmtSigned(a.whites || 0);
+  document.getElementById('adjBlacksVal').textContent = fmtSigned(a.blacks || 0);
   document.getElementById('adjVignetteVal').textContent = `${a.vignette || 0}%`;
+  document.getElementById('adjCenterBrightVal').textContent = fmtSigned(a.centerBrightness || 0);
+  document.getElementById('adjGradAngleVal').textContent = `${a.gradAngle || 0}°`;
+  document.getElementById('adjGradPosVal').textContent = `${a.gradPos !== undefined ? a.gradPos : 50}%`;
+  document.getElementById('adjGradFeatherVal').textContent = `${a.gradFeather || 40}%`;
+  document.getElementById('adjGradExposureVal').textContent = fmtSigned(a.gradExposure || 0);
+  document.getElementById('adjGradSatVal').textContent = fmtSigned(a.gradSat || 0);
+  document.getElementById('adjGradTempVal').textContent = fmtSigned(a.gradTemp || 0);
+  document.getElementById('adjFrameWidthVal').textContent = `${a.frameWidth || 6}%`;
   document.getElementById('adjStructureVal').textContent = `${a.structure || 0}%`;
   document.getElementById('adjSharpnessVal').textContent = `${a.sharpness || 0}%`;
   document.getElementById('adjGrainVal').textContent = `${a.grain || 0}%`;
@@ -5635,7 +6987,18 @@ function syncAdjustControlsUI() {
   document.getElementById('adjTemperature').value = a.temperature || 0;
   document.getElementById('adjTint').value = a.tint || 0;
   document.getElementById('adjFade').value = a.fade || 0;
+  document.getElementById('adjVibrance').value = a.vibrance || 0;
+  document.getElementById('adjWhites').value = a.whites || 0;
+  document.getElementById('adjBlacks').value = a.blacks || 0;
   document.getElementById('adjVignette').value = a.vignette || 0;
+  document.getElementById('adjCenterBright').value = a.centerBrightness || 0;
+  document.getElementById('adjGradAngle').value = a.gradAngle || 0;
+  document.getElementById('adjGradPos').value = a.gradPos !== undefined ? a.gradPos : 50;
+  document.getElementById('adjGradFeather').value = a.gradFeather || 40;
+  document.getElementById('adjGradExposure').value = a.gradExposure || 0;
+  document.getElementById('adjGradSat').value = a.gradSat || 0;
+  document.getElementById('adjGradTemp').value = a.gradTemp || 0;
+  document.getElementById('adjFrameWidth').value = a.frameWidth || 6;
   document.getElementById('adjStructure').value = a.structure || 0;
   document.getElementById('adjSharpness').value = a.sharpness || 0;
   document.getElementById('adjGrain').value = a.grain || 0;
@@ -5648,6 +7011,7 @@ function syncAdjustControlsUI() {
   document.getElementById('adjCropY').value = a.cropOffsetY || 0;
   syncAdjustSliderLabels();
   renderAdjustPresetsUI();
+  renderFrameStyleUI();
   renderCropRatioUI();
   renderSelectiveSpotsUI();
   renderEditStackUI();
@@ -6200,6 +7564,10 @@ async function detailAction(act) {
   if (!scene) return;
   if (act === 'open_adjust') {
     await openSceneInAdjustMode(scene.id);
+    return;
+  }
+  if (act === 'img2prompt') {
+    await analyzeImageToPrompt('gallery', scene.dataUrl);
     return;
   }
   if (act === 'apply_studio') {
@@ -6967,6 +8335,7 @@ window.addEventListener('keydown', (e) => {
     sortModal: closeSortModal,
     addChipModal: closeAddChipModal,
     confirmModal: closeConfirmModal,
+    img2PromptModal: closeImg2PromptModal,
     aiErrorModal: closeAiErrorModal
   }[topModal.id];
   if (closer) closer();
@@ -6994,9 +8363,12 @@ async function initApp() {
   document.getElementById('safeMarginToggle').checked = appState.safeMargin;
   document.getElementById('autoEnhanceToggle').checked = appState.autoEnhance;
 
+  applyStudioSectionsUI();
   renderRealismModes();
   renderAspectPresets();
   renderMySubjects();
+  renderCompositeModeUI();
+  updateSeedAndBatchUI();
   renderAllChips();
   updateSaveCategoryLabel();
   updateEditorSaveCategoryLabel();
