@@ -1379,6 +1379,85 @@
     display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px;
   }
 
+  /* Cost Badges & Estimate Bar */
+  .header-pill-btn { max-width: 245px; }
+  @media (max-width: 430px) {
+    .header-pill-btn { max-width: 195px; }
+  }
+  .cost-badge {
+    font-size: 0.63rem;
+    background: rgba(16, 185, 129, 0.16);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+    white-space: nowrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .gen-cost-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .gen-cost-val {
+    color: #34d399;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: nowrap;
+  }
+
+  /* Panel Header Right Group (Badge + Clear Button) */
+  .panel-head-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  /* Negative Prompt Preset Chips */
+  .neg-chip-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+  }
+  .neg-chip-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.69rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.14s;
+    white-space: nowrap;
+  }
+  .neg-chip-btn:hover {
+    border-color: var(--border-light);
+    color: var(--text);
+  }
+  .neg-chip-btn.active {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(239, 68, 68, 0.55);
+    color: #fca5a5;
+  }
+
+  /* Editor Export Accordion (Below Compare Bar) */
+  .editor-export-acc {
+    margin-top: 2px;
+    margin-bottom: 0;
+  }
+
 </style>
 </head>
 <body>
@@ -1651,6 +1730,7 @@
 
             <details class="prompt-preview-box" style="margin-top:8px;">
               <summary>ネガティブプロンプト（除外したい要素・任意）</summary>
+              <div id="negativePresetChips" class="neg-chip-bar"></div>
               <textarea id="negativePromptInput" class="form-textarea" style="margin-top:7px; min-height:58px;" placeholder="例：文字、UI、アイコン、ステータスバー、余計な人物、透かし、ぼやけ" oninput="updatePromptPreview()"></textarea>
             </details>
 
@@ -1680,6 +1760,10 @@
         </div>
 
         <div style="margin-top:10px; display:flex; flex-direction:column; gap:7px;">
+          <div class="gen-cost-bar">
+            <span>概算コスト（選択モデル連動）</span>
+            <span id="genCostEstimateBadge" class="gen-cost-val">概算: 約$0.025/枚</span>
+          </div>
           <div class="gen-action-row">
             <div id="batchCountSeg" class="batch-seg" role="group" aria-label="生成枚数">
               <button type="button" data-batch="1" class="active" onclick="selectBatchCount(1)">1枚</button>
@@ -1690,9 +1774,14 @@
               Alibabaで画像を生成
             </button>
           </div>
-          <button type="button" id="regenBtn" class="btn btn-secondary btn-full" onclick="generateScene(true)" disabled>
-            同じ条件で再生成
-          </button>
+          <div class="btn-grid-2">
+            <button type="button" id="regenBtn" class="btn btn-secondary" onclick="generateScene(true)" disabled>
+              同じ条件で再生成
+            </button>
+            <button type="button" id="tweakSeedBtn" class="btn btn-accent" onclick="tweakSceneWithNextSeed()" disabled title="現在のSeed値 + 1 で構図・雰囲気を保ったまま微調整します">
+              🎯 構図維持で微調整
+            </button>
+          </div>
         </div>
 
         <div id="apiKeyWarn" class="warn-banner">
@@ -1705,7 +1794,10 @@
       <div class="panel" id="studioPreviewPanel">
         <h2>
           <span>生成プレビュー &amp; 書き出し</span>
-          <span id="previewRatioLabel" class="meta-badge">16:9</span>
+          <div class="panel-head-right">
+            <span id="previewRatioLabel" class="meta-badge">16:9</span>
+            <button type="button" id="clearStudioPreviewBtn" class="btn btn-danger btn-xs" onclick="clearStudioPreview()" disabled title="現在のプレビュー画像をクリア">🗑 クリア</button>
+          </div>
         </h2>
 
         <div class="preview-wrap">
@@ -1749,14 +1841,14 @@
         </div>
 
         <div class="btn-grid-2">
-          <button type="button" id="openInEditorBtn" class="btn btn-accent" onclick="openCurrentStudioInEditor()" disabled style="grid-column: 1 / -1;">画像編集で開く</button>
+          <button type="button" id="openInEditorBtn" class="btn btn-accent" onclick="openCurrentStudioInEditor()" disabled>画像編集で開く</button>
           <button type="button" id="saveGalleryBtn" class="btn btn-primary" onclick="saveCurrentToGallery(false)" disabled>ギャラリー新規保存</button>
           <button type="button" id="copyStudioBtn" class="btn btn-secondary" onclick="copyCurrentImage()" disabled>クリップボードコピー</button>
+          <button type="button" id="shareStudioBtn" class="btn btn-outline" onclick="shareCurrentImage()" disabled>OS共有</button>
           <button type="button" id="savePngBtn" class="btn btn-outline" onclick="downloadCurrentImage('png')" disabled>PNG保存</button>
           <button type="button" id="saveJpgBtn" class="btn btn-outline" onclick="downloadCurrentImage('jpg')" disabled>JPG保存</button>
-          <button type="button" id="shareStudioBtn" class="btn btn-outline" onclick="shareCurrentImage()" disabled>OS共有</button>
           <button type="button" id="setRefStudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsRef()" disabled>参照画像にセット</button>
-          <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" onclick="sendCurrentToStampFlow()" disabled style="grid-column: 1 / -1;">StampFlowへ送る</button>
+          <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" onclick="sendCurrentToStampFlow()" disabled>StampFlowへ送る</button>
         </div>
       </div>
     </div>
@@ -1797,31 +1889,43 @@
             📷 写真変更
             <input type="file" id="adjustQuickFileInput" accept="image/*,.heic,.heif" style="display:none;" onchange="handleAdjustLocalUpload(event)">
           </label>
+          <button type="button" id="clearEditorImageBtn" class="btn btn-danger btn-xs" style="flex:0 0 auto;" onclick="clearEditorImage()" disabled title="編集中の画像と現像パラメータをクリア">🗑 クリア</button>
         </div>
 
-        <div class="meta-pill-row">
-          <span id="editorImageMeta">画像未読込</span>
-          <span id="editorProviderMeta" style="font-size:0.7rem;"></span>
-        </div>
+        <div id="editorExportAcc" class="studio-acc-sec editor-export-acc">
+          <div class="studio-acc-head" onclick="toggleEditorExportAccordion()">
+            <div class="studio-acc-left">
+              <span class="studio-acc-caret">▾</span>
+              <span class="studio-acc-title">保存・書き出し・連携メニュー</span>
+              <span id="editorExportAccSummary" class="studio-acc-summary">画像未読込</span>
+            </div>
+          </div>
+          <div class="studio-acc-body">
+            <div class="meta-pill-row">
+              <span id="editorImageMeta">画像未読込</span>
+              <span id="editorProviderMeta" style="font-size:0.7rem;"></span>
+            </div>
 
-        <div class="control-row" style="margin-bottom:10px;">
-          <label>保存カテゴリ</label>
-          <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openCategoryModal('editor')">
-            <span id="editorSaveCatLabel">PC壁紙</span>
-            <span class="caret">▾</span>
-          </button>
-        </div>
+            <div class="control-row" style="margin-bottom:10px;">
+              <label>保存カテゴリ</label>
+              <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openCategoryModal('editor')">
+                <span id="editorSaveCatLabel">PC壁紙</span>
+                <span class="caret">▾</span>
+              </button>
+            </div>
 
-        <div class="btn-grid-2">
-          <button type="button" id="editorSaveGalleryBtn" class="btn btn-primary" onclick="saveEditorToGallery(false)" disabled>ギャラリー新規保存</button>
-          <button type="button" id="editorOverwriteGalleryBtn" class="btn btn-accent" onclick="saveEditorToGallery(true)" style="display:none;" disabled>ギャラリー上書き保存</button>
-          <button type="button" id="editorCopyBtn" class="btn btn-secondary" onclick="copyEditorImage()" disabled>クリップボードコピー</button>
-          <button type="button" id="editorSavePngBtn" class="btn btn-outline" onclick="downloadEditorImage('png')" disabled>PNG保存</button>
-          <button type="button" id="editorSaveJpgBtn" class="btn btn-outline" onclick="downloadEditorImage('jpg')" disabled>JPG保存</button>
-          <button type="button" id="editorShareBtn" class="btn btn-outline" onclick="shareEditorImage()" disabled>OS共有</button>
-          <button type="button" id="editorSetRefBtn" class="btn btn-outline" onclick="useEditorImageAsRef()" disabled>参照画像にセット</button>
-          <button type="button" id="editorImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('editor')" disabled style="grid-column: 1 / -1;">🔍 画像からプロンプト作成</button>
-          <button type="button" id="editorSendStampFlowBtn" class="btn btn-secondary" onclick="sendEditorToStampFlow()" disabled style="grid-column: 1 / -1;">StampFlowへ送る</button>
+            <div class="btn-grid-2">
+              <button type="button" id="editorSaveGalleryBtn" class="btn btn-primary" onclick="saveEditorToGallery(false)" disabled>ギャラリー新規保存</button>
+              <button type="button" id="editorOverwriteGalleryBtn" class="btn btn-accent" onclick="saveEditorToGallery(true)" style="display:none;" disabled>ギャラリー上書き保存</button>
+              <button type="button" id="editorCopyBtn" class="btn btn-secondary" onclick="copyEditorImage()" disabled>クリップボードコピー</button>
+              <button type="button" id="editorSavePngBtn" class="btn btn-outline" onclick="downloadEditorImage('png')" disabled>PNG保存</button>
+              <button type="button" id="editorSaveJpgBtn" class="btn btn-outline" onclick="downloadEditorImage('jpg')" disabled>JPG保存</button>
+              <button type="button" id="editorShareBtn" class="btn btn-outline" onclick="shareEditorImage()" disabled>OS共有</button>
+              <button type="button" id="editorSetRefBtn" class="btn btn-outline" onclick="useEditorImageAsRef()" disabled>参照画像にセット</button>
+              <button type="button" id="editorImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('editor')" disabled>🔍 プロンプト作成</button>
+              <button type="button" id="editorSendStampFlowBtn" class="btn btn-secondary" onclick="sendEditorToStampFlow()" disabled>StampFlowへ送る</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -2727,6 +2831,13 @@ const COMPOSITE_MODES = [
   { id: 'style_transfer',  label: '構図×スタイル転写',        desc: '画像1の構図・被写体に画像2の画風・光・色調を転写' }
 ];
 
+const NEGATIVE_PRESET_CHIPS = [
+  { id: 'no_text',     label: '文字・透かし除外',     text: 'text, watermark, logo, signature, typography, caption' },
+  { id: 'no_ui',       label: 'スマホUI・アイコン除外', text: 'smartphone UI, app icons, status bar, clock overlay, screen overlay' },
+  { id: 'fix_anatomy', label: '指・顔の崩れ防止',     text: 'deformed hands, extra fingers, distorted face, unnatural anatomy' },
+  { id: 'no_border',   label: '余計な背景・枠線除外', text: 'cluttered background, unwanted borders, picture frame, split screen, collage' }
+];
+
 const ASPECT_PRESETS = [
   {
     id: '16:9',
@@ -3045,6 +3156,7 @@ let appState = {
   addingChipCategory: null,
   editorToolsCollapsed: false,
   editorMenuCollapsed: false,
+  editorExportCollapsed: false,
 
   mySubjects: [],
   activeSubjectId: null,
@@ -3210,6 +3322,7 @@ function loadSettings() {
   appState.batchCount = [1, 2, 4].includes(savedBatch) ? savedBatch : 1;
   appState.seedValue = safeGetLS('sc_seedValue', '');
   appState.seedLocked = safeGetLS('sc_seedLocked', 'false') === 'true';
+  appState.editorExportCollapsed = safeGetLS('sc_editorExportCollapsed', 'false') === 'true';
   const aspObj = getActiveAspect();
   appState.saveCategory = appState.modeTab === 'logo' ? 'logo' : aspObj.defaultCat;
 }
@@ -3246,6 +3359,7 @@ function saveMeta() {
   safeSetLS('sc_batchCount', String(appState.batchCount));
   safeSetLS('sc_seedValue', String(appState.seedValue || ''));
   safeSetLS('sc_seedLocked', String(!!appState.seedLocked));
+  safeSetLS('sc_editorExportCollapsed', String(!!appState.editorExportCollapsed));
 }
 
 /* ==========================================================================
@@ -4704,7 +4818,39 @@ async function buildFinalPromptForGeneration(onStatus) {
   return { prompt, rawUserText, translatedUserText };
 }
 
+function renderNegativePresetChips() {
+  const el = document.getElementById('negativePresetChips');
+  if (!el) return;
+  const curVal = (document.getElementById('negativePromptInput')?.value || '').toLowerCase();
+  el.innerHTML = NEGATIVE_PRESET_CHIPS.map(c => {
+    const active = curVal.includes(c.text.toLowerCase());
+    return `<button type="button" class="neg-chip-btn ${active ? 'active' : ''}" onclick="toggleNegativePresetChip('${c.id}')">${active ? '✓ ' : '＋ '}${escapeHtml(c.label)}</button>`;
+  }).join('');
+}
+
+function toggleNegativePresetChip(chipId) {
+  const chip = NEGATIVE_PRESET_CHIPS.find(c => c.id === chipId);
+  const ta = document.getElementById('negativePromptInput');
+  if (!chip || !ta) return;
+  const raw = ta.value.trim();
+  const escaped = chip.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`(?:^|,\\s*)${escaped}(?:\\s*,|$)`, 'i');
+  if (re.test(raw)) {
+    let next = raw.replace(new RegExp(`(?:,\\s*)?${escaped}`, 'gi'), '');
+    next = next.replace(/^\s*,\s*|\s*,\s*$/g, '').replace(/,\s*,+/g, ', ').trim();
+    ta.value = next;
+    showToast(`「${chip.label}」をネガティブから解除しました`);
+  } else {
+    ta.value = raw ? `${raw}, ${chip.text}` : chip.text;
+    showToast(`「${chip.label}」をネガティブに追記しました`);
+  }
+  renderNegativePresetChips();
+  updatePromptPreview();
+  saveStudioDraftNow();
+}
+
 function updatePromptPreview() {
+  renderNegativePresetChips();
   const el = document.getElementById('assembledPromptPreview');
   if (el) {
     const rawUserText = (document.getElementById('scenePromptInput')?.value || '').trim();
@@ -4733,7 +4879,8 @@ function setBusyState(busy, activeBtnId = null, label = '生成中…') {
   appState.isBusy = !!busy;
   const genBtn = document.getElementById('generateBtn');
   const regenBtn = document.getElementById('regenBtn');
-  [genBtn, regenBtn].forEach(btn => {
+  const tweakBtn = document.getElementById('tweakSeedBtn');
+  [genBtn, regenBtn, tweakBtn].forEach(btn => {
     if (!btn) return;
     if (busy) {
       btn.disabled = true;
@@ -4774,7 +4921,25 @@ function resolveBaseSeedForGeneration() {
   return rnd;
 }
 
-async function generateScene(isRegen = false) {
+async function tweakSceneWithNextSeed() {
+  if (appState.isBusy) return;
+  if (!appState.currentResult || !appState.currentResult.dataUrl) {
+    showToast('先に画像を生成してください');
+    return;
+  }
+  let curSeed = appState.currentResult.seed;
+  if (curSeed === undefined || curSeed === null || !Number.isFinite(Number(curSeed))) {
+    const raw = String(appState.seedValue || '').trim();
+    curSeed = /^\d+$/.test(raw) ? parseInt(raw, 10) : Math.floor(Math.random() * 2147483646);
+  }
+  const nextSeed = (Math.floor(Number(curSeed)) + 1) % 2147483647;
+  appState.seedValue = String(nextSeed);
+  saveMeta();
+  updateSeedAndBatchUI();
+  return generateScene(true, nextSeed, 'tweakSeedBtn');
+}
+
+async function generateScene(isRegen = false, seedOverride = null, triggerBtnId = null) {
   if (appState.isBusy) return;
   const pid = getActiveProviderId();
   const apiKey = getActiveApiKey(pid);
@@ -4795,11 +4960,17 @@ async function generateScene(isRegen = false) {
   const aspect = getActiveAspect();
   const modelObj = getActiveModelObj(pid);
   const totalCount = [1, 2, 4].includes(appState.batchCount) ? appState.batchCount : 1;
-  const baseSeed = resolveBaseSeedForGeneration();
+  const baseSeed = (seedOverride !== null && Number.isFinite(Number(seedOverride)))
+    ? Math.floor(Number(seedOverride))
+    : resolveBaseSeedForGeneration();
   const loading = document.getElementById('studioLoading');
   const loadingText = document.getElementById('studioLoadingText');
 
-  setBusyState(true, isRegen ? 'regenBtn' : 'generateBtn', totalCount > 1 ? `連続生成中 (1/${totalCount})…` : (isRegen ? '再生成中…' : '生成中…'));
+  const activeBtnId = triggerBtnId || (isRegen ? 'regenBtn' : 'generateBtn');
+  const busyLabel = totalCount > 1
+    ? `連続生成中 (1/${totalCount})…`
+    : (activeBtnId === 'tweakSeedBtn' ? '微調整生成中…' : (isRegen ? '再生成中…' : '生成中…'));
+  setBusyState(true, activeBtnId, busyLabel);
   loading.classList.add('active');
 
   let succeeded = 0;
@@ -5088,6 +5259,7 @@ function updateSeedAndBatchUI() {
   document.querySelectorAll('#batchCountSeg button').forEach(b => {
     b.classList.toggle('active', parseInt(b.dataset.batch, 10) === appState.batchCount);
   });
+  updateGenCostEstimateUI();
   updateStudioSectionSummaries();
 }
 
@@ -5197,6 +5369,7 @@ function updateEditorSaveCategoryLabel() {
   const cat = all.find(c => c.id === appState.editorSaveCategory) || all[1] || GALLERY_CATEGORIES[1];
   const el = document.getElementById('editorSaveCatLabel');
   if (el) el.textContent = cat.label;
+  updateEditorExportAccSummary();
 }
 
 function renderSessionHistory() {
@@ -5735,16 +5908,43 @@ async function openCurrentStudioInEditor() {
   }
 }
 
+async function clearStudioPreview() {
+  if (!appState.currentResult) return;
+  appState.currentResult = null;
+  renderStudioPreviewStage();
+  renderSessionHistory();
+  updateStudioButtons();
+  await saveStudioDraftNow();
+  showToast('プレビュー画像をクリアしました');
+}
+
+async function clearEditorImage() {
+  if (!appState.editorResult && !appState.adjustSourceImg) return;
+  appState.editorResult = null;
+  appState.adjustSourceImg = null;
+  appState.adjust = createDefaultAdjust();
+  appState.adjustUndoStack = [];
+  appState.adjustComparing = false;
+  appState.adjustHoldComparing = false;
+  syncAdjustControlsUI();
+  renderEditorPreviewStage();
+  updateEditorButtons();
+  await saveStudioDraftNow();
+  showToast('編集中の画像と現像パラメータをクリアしました');
+}
+
 function updateStudioButtons() {
   const has = !!(appState.currentResult && appState.currentResult.dataUrl);
   const busy = appState.isBusy;
-  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'sendStampFlowBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn'];
+  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'sendStampFlowBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn', 'clearStudioPreviewBtn'];
   ids.forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = !has;
   });
   const regen = document.getElementById('regenBtn');
   if (regen) regen.disabled = busy || !has;
+  const tweak = document.getElementById('tweakSeedBtn');
+  if (tweak) tweak.disabled = busy || !has;
 }
 
 function updateEditorButtons() {
@@ -5752,7 +5952,7 @@ function updateEditorButtons() {
   const ids = [
     'editorSaveGalleryBtn', 'editorCopyBtn', 'editorSavePngBtn', 'editorSaveJpgBtn',
     'editorShareBtn', 'editorSetRefBtn', 'editorImg2PromptBtn', 'editorSendStampFlowBtn',
-    'compareBeforeBtn', 'autoEnhanceEditorBtn'
+    'compareBeforeBtn', 'autoEnhanceEditorBtn', 'clearEditorImageBtn'
   ];
   ids.forEach(id => {
     const el = document.getElementById(id);
@@ -6580,6 +6780,31 @@ function handleEditorStageTap(e) {
   }
 }
 
+function toggleEditorExportAccordion() {
+  appState.editorExportCollapsed = !appState.editorExportCollapsed;
+  saveMeta();
+  applyEditorExportAccordionUI();
+}
+
+function applyEditorExportAccordionUI() {
+  const acc = document.getElementById('editorExportAcc');
+  if (acc) acc.classList.toggle('collapsed', !!appState.editorExportCollapsed);
+  updateEditorExportAccSummary();
+}
+
+function updateEditorExportAccSummary() {
+  const el = document.getElementById('editorExportAccSummary');
+  if (!el) return;
+  if (!appState.editorResult || !appState.adjustSourceImg) {
+    el.textContent = '画像未読込';
+    return;
+  }
+  const catLabel = getCategoryLabel(appState.editorSaveCategory || 'landscape');
+  const img = appState.adjustSourceImg;
+  const geom = computeAdjustedGeometry(img.naturalWidth || img.width, img.naturalHeight || img.height, appState.adjust);
+  el.textContent = `${geom.cropW}×${geom.cropH} / ${catLabel}`;
+}
+
 function toggleEditorToolsPanel() {
   appState.editorToolsCollapsed = !appState.editorToolsCollapsed;
   const panel = document.getElementById('editorToolsPanel');
@@ -6692,6 +6917,7 @@ function renderEditorPreviewStage() {
     updateCropOffsetUI();
     updateStageInteractiveOverlay();
     updateEditorButtons();
+    updateEditorExportAccSummary();
     return;
   }
 
@@ -6738,6 +6964,7 @@ function renderEditorPreviewStage() {
   updateCropOffsetUI();
   updateStageInteractiveOverlay();
   updateEditorButtons();
+  updateEditorExportAccSummary();
 }
 
 function autoEnhanceEditorImage() {
@@ -8249,13 +8476,39 @@ function updateProviderSettingsUI() {
   renderAspectPresets();
 }
 
+function getModelUnitCost(modelObj) {
+  return (modelObj && typeof modelObj.estCost === 'number' && Number.isFinite(modelObj.estCost))
+    ? modelObj.estCost
+    : 0.03;
+}
+
+function formatUnitCost(cost) {
+  return '$' + Number(cost || 0).toFixed(3);
+}
+
+function updateGenCostEstimateUI() {
+  const badge = document.getElementById('genCostEstimateBadge');
+  if (!badge) return;
+  const pid = getActiveProviderId();
+  const m = getActiveModelObj(pid);
+  const unit = getModelUnitCost(m);
+  const count = [1, 2, 4].includes(appState.batchCount) ? appState.batchCount : 1;
+  if (count <= 1) {
+    badge.textContent = `概算: 約${formatUnitCost(unit)}/枚`;
+  } else {
+    badge.textContent = `概算: 約${formatUnitCost(unit)}/枚 × ${count} = ${formatUnitCost(unit * count)}`;
+  }
+}
+
 function updateProviderStudioUI() {
   const pid = getActiveProviderId();
   const meta = getActiveProviderMeta(pid);
   const m = getActiveModelObj(pid);
-  const pillText = `[${meta.name}] ${m.name}`;
+  const unitStr = formatUnitCost(getModelUnitCost(m));
+  const pillText = `[${meta.name}] ${m.name} (${unitStr}/枚)`;
   document.getElementById('activeModelPill').textContent = pillText;
   document.getElementById('headerModelPill').textContent = pillText;
+  updateGenCostEstimateUI();
 
   const genBtn = document.getElementById('generateBtn');
   if (genBtn && !appState.isBusy) genBtn.textContent = meta.btnLabel;
@@ -8344,6 +8597,7 @@ function renderModelListFor(pid) {
         <div class="model-info">
           <div class="model-name">
             <span>${isSel ? '●' : '○'} ${escapeHtml(m.name)}</span>
+            <span class="cost-badge">約${formatUnitCost(getModelUnitCost(m))}/枚</span>
             ${m.recommended ? '<span class="rec-badge">推奨</span>' : ''}
           </div>
           <div class="model-id">${escapeHtml(m.id)}</div>
@@ -8654,6 +8908,8 @@ async function initApp() {
   document.getElementById('autoEnhanceToggle').checked = appState.autoEnhance;
 
   applyStudioSectionsUI();
+  applyEditorExportAccordionUI();
+  renderNegativePresetChips();
   renderRealismModes();
   renderAspectPresets();
   renderMySubjects();
