@@ -618,12 +618,13 @@
 
   /* Toast */
   .toast {
-    position: fixed; left: 50%; bottom: calc(var(--nav-h) + 14px);
+    position: fixed; left: 50%; bottom: calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));
     transform: translateX(-50%) translateY(20px);
     background: #1e293b; color: #f8fafc; border: 1px solid #334155;
-    padding: 9px 16px; border-radius: 8px; font-size: 0.81rem; font-weight: 700;
+    padding: 9px 15px; border-radius: 9px; font-size: 0.8rem; font-weight: 700;
+    line-height: 1.45; text-align: center; word-break: break-word;
     z-index: 300; opacity: 0; pointer-events: none; transition: 0.22s;
-    white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+    white-space: normal; max-width: min(92vw, 460px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -3620,8 +3621,24 @@ function safeGetLS(key, fallback = '') {
   } catch (e) { return fallback; }
 }
 
+let lastLsQuotaWarnTs = 0;
 function safeSetLS(key, val) {
-  try { localStorage.setItem(key, val); } catch (e) {}
+  try {
+    localStorage.setItem(key, val);
+    return true;
+  } catch (e) {
+    console.warn('localStorage write failed:', key, e);
+    if (e && (e.name === 'QuotaExceededError' || e.code === 22)) {
+      const now = Date.now();
+      if (now - lastLsQuotaWarnTs > 6000) {
+        lastLsQuotaWarnTs = now;
+        if (typeof showToast === 'function') {
+          showToast('設定ストレージ容量が上限に達しました。不要なマイ被写体やスタイルプリセットを整理してください', true);
+        }
+      }
+    }
+    return false;
+  }
 }
 
 function normalizeAlibabaBaseUrl(raw) {
@@ -4339,6 +4356,7 @@ async function clearStudioDraftManual() {
   appState.selectedLandscapeIdx = null;
   appState.selectedObjectIdxs = [];
   appState.selectedCameraIdxs = [];
+  appState.selectedCompositionIdxs = [];
   appState.activeSubjectId = null;
   const pi = document.getElementById('scenePromptInput');
   if (pi) pi.value = '';
@@ -4824,7 +4842,8 @@ async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDat
     image_size: { width: aspect.falWidth, height: aspect.falHeight },
     num_images: 1
   };
-  if (negativePrompt) {
+  const isFluxModel = /flux/i.test(cleanModel);
+  if (negativePrompt && !isFluxModel) {
     payload.negative_prompt = negativePrompt;
   }
   if (typeof seed === 'number' && Number.isFinite(seed)) {
@@ -5043,7 +5062,7 @@ async function analyzeImageToPrompt(sourceType, overrideDataUrl = null) {
   } catch (err) {
     console.error(err);
     closeImg2PromptModal();
-    showToast('画像解析エラー: ' + (err.message || '失敗しました'));
+    showToast('画像解析エラー: ' + (err.message || '失敗しました'), true);
     showAiErrorModal('画像からプロンプト作成エラー', err);
   }
 }
@@ -5135,13 +5154,90 @@ const TRANSLATE_USER_PROMPT_INSTRUCTION = [
   'Output ONLY the translated English prompt text itself. Do not include any preamble, labels, quotes, bullet points, markdown, or explanations.'
 ].join(' ');
 
+const TRANSLATE_NEGATIVE_PROMPT_INSTRUCTION = [
+  'Translate the following Japanese negative-prompt exclusion items into concise, comma-separated English keywords for an AI image generator.',
+  'Output ONLY the comma-separated English keywords with no quotes, labels, or explanations.'
+].join(' ');
+
+const SCENEFLOW_OFFLINE_JA_EN = [
+  ['湯気の立つコーヒー', 'steaming hot cup of coffee'],
+  ['湯気の出るコーヒー', 'steaming hot cup of coffee'],
+  ['温かいコーヒー', 'warm steaming cup of coffee'],
+  ['ホットコーヒー', 'hot steaming cup of coffee'],
+  ['アイスコーヒー', 'iced coffee in a clear glass'],
+  ['カフェラテ', 'cafe latte with latte art'],
+  ['擬人化禁止', 'anthropomorphism, face or eyes on object'],
+  ['擬人化なし', 'anthropomorphism, face or eyes on object'],
+  ['文字なし', 'text, letters, typography'],
+  ['透かし', 'watermark'],
+  ['余計な人物', 'extra people, photobombers'],
+  ['ぼやけ', 'blurry, out of focus'],
+  ['朝焼けの富士山', 'Mount Fuji at sunrise glow'],
+  ['逆さ富士', 'inverted reflection of Mount Fuji on calm lake'],
+  ['雨上がりの渋谷', 'Shibuya street after rain'],
+  ['水たまりに映るネオン', 'neon reflections in rain puddles'],
+  ['傘をさす後ろ姿', 'back view of a person holding an umbrella'],
+  ['コーヒー', 'cup of coffee'],
+  ['珈琲', 'cup of coffee'],
+  ['富士山', 'Mount Fuji'],
+  ['渋谷', 'Shibuya Tokyo'],
+  ['京都', 'Kyoto'],
+  ['東京タワー', 'Tokyo Tower'],
+  ['桜', 'cherry blossoms'],
+  ['紅葉', 'autumn foliage'],
+  ['夕焼け', 'sunset sky'],
+  ['朝焼け', 'sunrise glow'],
+  ['夜景', 'night cityscape'],
+  ['星空', 'starry night sky'],
+  ['海辺', 'seaside beach'],
+  ['湖畔', 'lakeside'],
+  ['森', 'forest'],
+  ['雪景色', 'snowy landscape'],
+  ['カフェ', 'cozy cafe'],
+  ['猫', 'cat'],
+  ['犬', 'dog'],
+  ['柴犬', 'Shiba Inu dog'],
+  ['文字', 'text'],
+  ['ロゴ', 'logo'],
+  ['アイコン', 'icon']
+];
+
+function offlineTranslateScenePrompt(rawText) {
+  let working = String(rawText || '').trim();
+  if (!working) return '';
+  const sorted = SCENEFLOW_OFFLINE_JA_EN.slice().sort((a, b) => b[0].length - a[0].length);
+  let hit = false;
+  for (const [ja, en] of sorted) {
+    if (working.includes(ja)) {
+      working = working.split(ja).join(` ${en} `);
+      hit = true;
+    }
+  }
+  if (!hit) return '';
+  working = working
+    .replace(/[、。・「」『』（）()【】]/g, ', ')
+    .replace(/(?:^|\s)[のとにでをはがもやへ]+(?=\s|$)/g, ' ')
+    .replace(/\s*,\s*/g, ', ')
+    .replace(/(,\s*){2,}/g, ', ')
+    .replace(/^,\s*|,\s*$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!/[\u3040-\u30FF\u4E00-\u9FFF]/.test(working) && working.length >= 2) {
+    return working;
+  }
+  return '';
+}
+
 function needsEnglishTranslation(text) {
   return /[^\x00-\x7F]/.test(String(text || '').trim());
 }
 
 function getTranslationCandidateProviders() {
   const active = getActiveProviderId();
-  const order = [active, 'gemini', 'alibaba', 'fal'];
+  // When fal.ai is active, prefer saved Gemini/Alibaba keys first (faster, cheaper, no fal any-llm queue)
+  const order = active === 'fal'
+    ? ['gemini', 'alibaba', 'fal']
+    : [active, 'gemini', 'alibaba', 'fal'];
   const seen = new Set();
   const candidates = [];
   for (const pid of order) {
@@ -5152,15 +5248,15 @@ function getTranslationCandidateProviders() {
   return candidates;
 }
 
-function getCachedUserPromptTranslation(rawText, preferredProvider = getActiveProviderId()) {
+function getCachedUserPromptTranslation(rawText, preferredProvider = getActiveProviderId(), mode = 'pos') {
   const trimmed = String(rawText || '').trim();
   if (!trimmed) return null;
-  const order = [preferredProvider, 'gemini', 'alibaba', 'fal'];
+  const order = [preferredProvider, 'gemini', 'alibaba', 'fal', 'offline'];
   const seen = new Set();
   for (const pid of order) {
     if (!pid || seen.has(pid)) continue;
     seen.add(pid);
-    const key = `${pid}::${trimmed}`;
+    const key = `${mode}::${pid}::${trimmed}`;
     if (USER_PROMPT_TRANSLATION_CACHE.has(key)) {
       return { text: USER_PROMPT_TRANSLATION_CACHE.get(key), provider: pid };
     }
@@ -5180,9 +5276,10 @@ function cleanTranslatedPromptOutput(raw) {
   return s;
 }
 
-async function callProviderTextTranslation(pid, trimmedText, onStatus) {
+async function callProviderTextTranslation(pid, trimmedText, onStatus, mode = 'pos') {
   const apiKey = getActiveApiKey(pid);
   if (!apiKey) throw new Error(`${getActiveProviderMeta(pid).fullName} のAPIキーが未設定です`);
+  const sysInst = mode === 'neg' ? TRANSLATE_NEGATIVE_PROMPT_INSTRUCTION : TRANSLATE_USER_PROMPT_INSTRUCTION;
 
   if (pid === 'gemini') {
     const modelId = 'gemini-2.5-flash';
@@ -5193,9 +5290,9 @@ async function callProviderTextTranslation(pid, trimmedText, onStatus) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{
-          parts: [{ text: `${TRANSLATE_USER_PROMPT_INSTRUCTION}\n\nUser prompt:\n${trimmedText}` }]
+          parts: [{ text: `${sysInst}\n\nText:\n${trimmedText}` }]
         }],
-        generationConfig: { temperature: 0.2 }
+        generationConfig: { temperature: 0.15 }
       })
     }, 'gemini');
     const parts = data?.candidates?.[0]?.content?.parts || [];
@@ -5228,11 +5325,11 @@ async function callProviderTextTranslation(pid, trimmedText, onStatus) {
           model: 'qwen-plus',
           input: {
             messages: [
-              { role: 'system', content: TRANSLATE_USER_PROMPT_INSTRUCTION },
+              { role: 'system', content: sysInst },
               { role: 'user', content: trimmedText }
             ]
           },
-          parameters: { result_format: 'message', temperature: 0.2 }
+          parameters: { result_format: 'message', temperature: 0.15 }
         })
       }, 'alibaba');
       const text = extractAlibabaText(data);
@@ -5252,7 +5349,7 @@ async function callProviderTextTranslation(pid, trimmedText, onStatus) {
         input: {
           messages: [{
             role: 'user',
-            content: [{ text: `${TRANSLATE_USER_PROMPT_INSTRUCTION}\n\nUser prompt:\n${trimmedText}` }]
+            content: [{ text: `${sysInst}\n\nText:\n${trimmedText}` }]
           }]
         }
       })
@@ -5274,7 +5371,7 @@ async function callProviderTextTranslation(pid, trimmedText, onStatus) {
     },
     body: JSON.stringify({
       model: 'google/gemini-2.5-flash',
-      system_prompt: TRANSLATE_USER_PROMPT_INSTRUCTION,
+      system_prompt: sysInst,
       prompt: trimmedText
     })
   }, 'fal');
@@ -5299,21 +5396,16 @@ async function translateUserPromptToEnglish(rawText, options = {}) {
   if (!trimmed) return '';
   if (!needsEnglishTranslation(trimmed)) return trimmed;
 
+  const mode = options.mode === 'neg' ? 'neg' : 'pos';
   const activePid = getActiveProviderId();
-  const activeKey = `${activePid}::${trimmed}`;
+  const activeKey = `${mode}::${activePid}::${trimmed}`;
   if (USER_PROMPT_TRANSLATION_CACHE.has(activeKey)) {
     return USER_PROMPT_TRANSLATION_CACHE.get(activeKey);
   }
 
   const candidates = getTranslationCandidateProviders();
-  if (!candidates.length) {
-    console.warn('[SceneFlow] No API key configured for prompt translation; using original input.');
-    showToast('翻訳用APIキーが未設定のため、元の入力テキストのまま生成します');
-    return trimmed;
-  }
-
   for (const pid of candidates) {
-    const cacheKey = `${pid}::${trimmed}`;
+    const cacheKey = `${mode}::${pid}::${trimmed}`;
     if (USER_PROMPT_TRANSLATION_CACHE.has(cacheKey)) {
       const cached = USER_PROMPT_TRANSLATION_CACHE.get(cacheKey);
       USER_PROMPT_TRANSLATION_CACHE.set(activeKey, cached);
@@ -5324,9 +5416,9 @@ async function translateUserPromptToEnglish(rawText, options = {}) {
   let lastErr = null;
   for (const pid of candidates) {
     try {
-      const translated = await callProviderTextTranslation(pid, trimmed, options.onStatus);
+      const translated = await callProviderTextTranslation(pid, trimmed, options.onStatus, mode);
       if (translated) {
-        USER_PROMPT_TRANSLATION_CACHE.set(`${pid}::${trimmed}`, translated);
+        USER_PROMPT_TRANSLATION_CACHE.set(`${mode}::${pid}::${trimmed}`, translated);
         USER_PROMPT_TRANSLATION_CACHE.set(activeKey, translated);
         return translated;
       }
@@ -5336,8 +5428,15 @@ async function translateUserPromptToEnglish(rawText, options = {}) {
     }
   }
 
+  const offline = offlineTranslateScenePrompt(trimmed);
+  if (offline) {
+    USER_PROMPT_TRANSLATION_CACHE.set(`${mode}::offline::${trimmed}`, offline);
+    USER_PROMPT_TRANSLATION_CACHE.set(activeKey, offline);
+    return offline;
+  }
+
   console.warn('[SceneFlow] All prompt translation attempts failed; using original input.', lastErr);
-  showToast('プロンプトの英語翻訳に失敗したため、元の入力のまま生成を続行します');
+  showToast('英語翻訳に失敗したため元の入力のまま生成します（設定でGemini/Alibabaキーを併用すると高精度に自動英訳されます）');
   return trimmed;
 }
 
@@ -5372,7 +5471,10 @@ function buildAssembledPrompt(options = {}) {
     : (activeSubj && activeSubj.prompt ? activeSubj.prompt : '');
   const hasDualRef = !!(appState.refImageDataUrl && appState.refImage2DataUrl);
   const hasSingleRef = !hasDualRef && !!(appState.refImageDataUrl || appState.refImage2DataUrl);
-  const isFalSideBySide = hasDualRef && getActiveProviderId() === 'fal';
+  const activePid = getActiveProviderId();
+  const isFalSideBySide = hasDualRef && activePid === 'fal';
+  const isFalFlux = activePid === 'fal' && /flux/i.test(getActiveModelId('fal'));
+  const noAnthroRequested = /擬人化禁止|擬人化なし|擬人化しない|anthropomorph/i.test(rawNegText + ' ' + rawUserText);
 
   let primaryUserText = '';
   if (typeof options.translatedUserText === 'string') {
@@ -5392,7 +5494,9 @@ function buildAssembledPrompt(options = {}) {
     }
   }
 
-  const safeMarginInstruction = 'Composition with clean, calm, unobstructed negative space near the top and bottom edges, keeping the main subject centered in the middle region. Pure full-bleed photograph with absolutely no smartphone UI, no icons, no status bar, no clock, and no screen overlays.';
+  const safeMarginInstruction = isFalFlux
+    ? 'Composition with clean, calm, open negative space near the top and bottom edges, keeping the main subject centered in the middle region, clean edge-to-edge full-bleed photograph.'
+    : 'Composition with clean, calm, unobstructed negative space near the top and bottom edges, keeping the main subject centered in the middle region. Pure full-bleed photograph with absolutely no smartphone UI, no icons, no status bar, no clock, and no screen overlays.';
 
   if (isLogo) {
     const bgWord = appState.logoBg === 'black' ? 'pure solid black (#000000)' : 'pure solid white (#FFFFFF)';
@@ -5417,8 +5521,14 @@ function buildAssembledPrompt(options = {}) {
     } else if (hasSingleRef) {
       logoParts.push('Use the attached reference image as design inspiration for shape, motif, and brand identity while creating a crisp standalone logo.');
     }
-    logoParts.push(`Logo presentation rules: isolated centered on a clean uniform ${bgWord} background ideal for easy background removal and transparency extraction, generous balanced margins, razor-sharp crisp edges, zero background scenery, zero 3D room/paper/signage mockups, zero photographic camera bokeh or depth-of-field blur, no watermarks (${aspect.ratio} aspect ratio).`);
-    if (negText) {
+    logoParts.push(isFalFlux
+      ? `Isolated centered flat graphic mark on a clean uniform ${bgWord} background, generous balanced margins, razor-sharp crisp edges, clean flat presentation (${aspect.ratio} aspect ratio).`
+      : `Logo presentation rules: isolated centered on a clean uniform ${bgWord} background ideal for easy background removal and transparency extraction, generous balanced margins, razor-sharp crisp edges, zero background scenery, zero 3D room/paper/signage mockups, zero photographic camera bokeh or depth-of-field blur, no watermarks (${aspect.ratio} aspect ratio).`
+    );
+    if (noAnthroRequested) {
+      logoParts.push('Pure inanimate graphic design without any face or eyes.');
+    }
+    if (negText && !isFalFlux) {
       logoParts.push(`Avoid and exclude: ${negText}.`);
     }
     return joinPromptSegments(logoParts, ' ');
@@ -5437,7 +5547,10 @@ function buildAssembledPrompt(options = {}) {
     if (aspect.id === '9:16' && appState.safeMargin) {
       rawParts.push(safeMarginInstruction);
     }
-    if (negText) {
+    if (noAnthroRequested) {
+      rawParts.push('Pure realistic inanimate subject without any face or eyes.');
+    }
+    if (negText && !isFalFlux) {
       rawParts.push(`Avoid and exclude: ${negText}.`);
     }
     return joinPromptSegments(rawParts, ' ');
@@ -5476,13 +5589,20 @@ function buildAssembledPrompt(options = {}) {
     parts.push('Use the attached reference image for visual consistency in subject likeness, lighting atmosphere, and color harmony while faithfully following the primary prompt.');
   }
 
-  parts.push(`Framing and aspect ratio: ${aspect.promptHint} (${aspect.ratio} aspect ratio), balanced full-bleed photograph with no borders, no frames, no text, and no watermarks.`);
+  parts.push(isFalFlux
+    ? `${aspect.promptHint} (${aspect.ratio} aspect ratio), clean edge-to-edge full-bleed photograph.`
+    : `Framing and aspect ratio: ${aspect.promptHint} (${aspect.ratio} aspect ratio), balanced full-bleed photograph with no borders, no frames, no text, and no watermarks.`
+  );
 
   if (aspect.id === '9:16' && appState.safeMargin) {
     parts.push(safeMarginInstruction);
   }
 
-  if (negText) {
+  if (noAnthroRequested) {
+    parts.push('Pure realistic inanimate subject without any face or eyes.');
+  }
+
+  if (negText && !isFalFlux) {
     parts.push(`Avoid and exclude: ${negText}.`);
   }
 
@@ -5499,7 +5619,7 @@ async function buildFinalPromptForGeneration(onStatus) {
     ? await translateUserPromptToEnglish(rawUserText, { onStatus })
     : '';
   const translatedNegativeText = rawNegText
-    ? await translateUserPromptToEnglish(rawNegText, { onStatus })
+    ? await translateUserPromptToEnglish(rawNegText, { onStatus, mode: 'neg' })
     : '';
   const translatedSubjectText = rawSubjText
     ? await translateUserPromptToEnglish(rawSubjText, { onStatus })
@@ -5757,7 +5877,7 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
       saveStudioDraftNow();
       showToast(`${succeeded}/${totalCount}枚生成後にエラー: ` + (err.message || '通信失敗'));
     } else {
-      showToast('生成エラー: ' + (err.message || '通信に失敗しました'));
+      showToast('生成エラー: ' + (err.message || '通信に失敗しました'), true);
     }
     showAiErrorModal('画像生成エラー', err);
   } finally {
@@ -8761,17 +8881,24 @@ async function saveCurrentToGallery(overwrite = false) {
     width: out.width,
     height: out.height,
     prompt: r.prompt,
+    userPrompt: r.userPrompt || '',
+    negativePrompt: r.negativePrompt || '',
     provider: r.provider,
     model: r.model,
     dataUrl: out.dataUrl,
     createdAt: Date.now()
   };
-  await dbPut(item);
-  appState.scenes.unshift(item);
-  updateStatsUI();
-  renderGallery();
-  const catLabel = getCategoryLabel(item.category);
-  showToast(`ギャラリー（${catLabel}）に新規保存しました（${out.width}×${out.height}px）`);
+  try {
+    await dbPut(item);
+    appState.scenes.unshift(item);
+    updateStatsUI();
+    renderGallery();
+    const catLabel = getCategoryLabel(item.category);
+    showToast(`ギャラリー（${catLabel}）に新規保存しました（${out.width}×${out.height}px）`);
+  } catch (err) {
+    console.error(err);
+    showToast('ギャラリー保存に失敗しました（ブラウザ容量上限の可能性があります）', true);
+  }
 }
 
 async function copyCurrentImage() {
@@ -8855,17 +8982,24 @@ async function saveEditorToGallery(overwrite = false) {
     width: out.width,
     height: out.height,
     prompt: r.prompt || '',
+    userPrompt: r.userPrompt || '',
+    negativePrompt: r.negativePrompt || '',
     provider: r.provider || '画像編集',
     model: r.model || '',
     dataUrl: out.dataUrl,
     createdAt: Date.now()
   };
-  await dbPut(item);
-  appState.scenes.unshift(item);
-  updateStatsUI();
-  renderGallery();
-  const catLabel = getCategoryLabel(item.category);
-  showToast(`ギャラリー（${catLabel}）に新規保存しました（${out.width}×${out.height}px）`);
+  try {
+    await dbPut(item);
+    appState.scenes.unshift(item);
+    updateStatsUI();
+    renderGallery();
+    const catLabel = getCategoryLabel(item.category);
+    showToast(`ギャラリー（${catLabel}）に新規保存しました（${out.width}×${out.height}px）`);
+  } catch (err) {
+    console.error(err);
+    showToast('ギャラリー保存に失敗しました（ブラウザ容量上限の可能性があります）', true);
+  }
 }
 
 async function copyEditorImage() {
@@ -9132,7 +9266,9 @@ async function detailAction(act) {
   }
   if (act === 'apply_studio') {
     const promptEl = document.getElementById('scenePromptInput');
-    if (promptEl && scene.prompt) promptEl.value = scene.prompt;
+    if (promptEl && (scene.userPrompt || scene.prompt)) promptEl.value = scene.userPrompt || scene.prompt;
+    const negEl = document.getElementById('negativePromptInput');
+    if (negEl && typeof scene.negativePrompt === 'string') negEl.value = scene.negativePrompt;
     if (scene.aspectId && ASPECT_PRESETS.some(a => a.id === scene.aspectId)) {
       appState.aspectId = scene.aspectId;
       renderAspectPresets();
@@ -9916,7 +10052,7 @@ async function importBackupJson(event) {
     renderGallery();
     showToast(`復元完了（画像 ${restoredCount}件）`);
   } catch (err) {
-    showToast('復元エラー: ' + (err.message || 'JSONの読み込みに失敗しました'));
+    showToast('復元エラー: ' + (err.message || 'JSONの読み込みに失敗しました'), true);
   } finally {
     event.target.value = '';
   }
