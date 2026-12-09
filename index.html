@@ -1458,6 +1458,307 @@
     margin-bottom: 0;
   }
 
+
+    /* --- Audit Fixes: Undefined classes & Error Toast --- */
+    .toast.error {
+      background: rgba(127, 29, 29, 0.96);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #fee2e2;
+    }
+    .info-box {
+      background: rgba(15, 23, 42, 0.58);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
+    }
+    .info-box h3 {
+      margin-top: 0;
+      margin-bottom: 6px;
+    }
+    .form-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+    .sec-caret {
+      display: inline-block;
+      width: 12px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* --- Pillar 1: Bidirectional StampFlow Incoming Banner --- */
+    .stampflow-incoming-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.14));
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+    .stampflow-incoming-banner.visible {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .stampflow-incoming-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: repeating-conic-gradient(#1f2937 0% 25%, #111827 0% 50%) 50% / 12px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+    .stampflow-incoming-body {
+      flex: 1;
+      min-width: 180px;
+    }
+    .stampflow-incoming-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      margin-bottom: 2px;
+    }
+    .stampflow-incoming-sub {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .stampflow-incoming-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    /* --- Pillar 2: Style Reference & Mood Presets --- */
+    .style-preset-box {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.25);
+    }
+    .style-preset-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .style-preset-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .style-preset-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .style-preset-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 8px 4px 10px;
+      font-size: 0.71rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      max-width: 100%;
+    }
+    .style-preset-pill:hover {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.16);
+    }
+    .style-preset-pill img {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .style-preset-del {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    .style-preset-del:hover {
+      color: #f87171;
+    }
+
+    /* --- Pillar 3: Partial Edit Templates & Upscale Tool --- */
+    .ref-quick-templates {
+      display: none;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.25);
+    }
+    .ref-quick-templates.visible {
+      display: block;
+    }
+    .ref-quick-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .upscale-meta-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      margin-bottom: 8px;
+    }
+    .upscale-scale-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .upscale-scale-btn {
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .upscale-scale-btn.active {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+    }
+
+    /* --- Pillar 4: Smart Routing & Use-Case Badges --- */
+    .usecase-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd;
+      white-space: nowrap;
+    }
+    .smart-route-wrap {
+      margin-bottom: 10px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+    }
+    .smart-route-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .smart-route-head-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .smart-route-wrap.collapsed .smart-route-grid {
+      display: none;
+    }
+    .smart-route-wrap.collapsed .smart-route-caret {
+      transform: rotate(-90deg);
+    }
+    .smart-route-caret {
+      display: inline-block;
+      transition: transform 0.15s;
+    }
+    .smart-route-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 7px;
+    }
+    .smart-route-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      min-width: 0;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .smart-route-btn:hover {
+      border-color: var(--primary);
+    }
+    .smart-route-btn.active {
+      border-color: var(--secondary);
+      background: rgba(16, 185, 129, 0.14);
+    }
+    .smart-route-btn.no-key {
+      opacity: 0.72;
+    }
+    .smart-route-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .smart-route-sub {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    @media (min-width: 820px) {
+      .smart-route-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 430px) {
+      .stampflow-incoming-actions .btn {
+        font-size: 0.68rem;
+        padding: 5px 7px;
+      }
+      .smart-route-btn {
+        padding: 5px 6px;
+      }
+    }
 </style>
 </head>
 <body>
@@ -1515,6 +1816,19 @@
 
   <!-- ==================== VIEW 2: STUDIO ==================== -->
   <section id="view-studio" class="view active">
+    <div id="stampFlowIncomingBanner" class="stampflow-incoming-banner" role="status" aria-live="polite">
+      <img id="stampFlowIncomingThumb" class="stampflow-incoming-thumb" src="" alt="StampFlow受信画像">
+      <div class="stampflow-incoming-body">
+        <div class="stampflow-incoming-title">📥 StampFlowから透過画像・素材を受信しました</div>
+        <div id="stampFlowIncomingMeta" class="stampflow-incoming-sub">読み込み準備完了</div>
+        <div class="stampflow-incoming-actions">
+          <button type="button" class="btn btn-primary btn-xs" onclick="applyStampFlowIncoming('ref1')">参照画像1へ（被写体・ロゴ）</button>
+          <button type="button" class="btn btn-secondary btn-xs" onclick="applyStampFlowIncoming('ref2')">参照画像2へ（合成・背景）</button>
+          <button type="button" class="btn btn-accent btn-xs" onclick="applyStampFlowIncoming('editor')">画像編集で開く</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="dismissStampFlowIncoming()">閉じる</button>
+        </div>
+      </div>
+    </div>
     <div class="studio-grid">
       <!-- Left Panel: Controls -->
       <div class="panel">
@@ -1526,6 +1840,15 @@
         <div class="studio-quick-bar">
           <span id="studioQuickSummary" class="studio-quick-summary">写真高精細 / 16:9</span>
           <button type="button" id="toggleAllStudioSecBtn" class="btn btn-outline btn-xs" onclick="toggleAllStudioSections()">すべて折りたたむ</button>
+        </div>
+
+        <!-- Smart Routing Bar (Pillar 4) -->
+        <div id="smartRouteWrap" class="smart-route-wrap">
+          <div class="smart-route-head" onclick="toggleSmartRouteBar()">
+            <span class="smart-route-head-title"><span class="smart-route-caret">▾</span> 🧭 用途別おすすめモデル切替（ワンタップ）</span>
+            <span id="smartRouteActiveBadge" class="usecase-badge">🔤 文字・デザイン</span>
+          </div>
+          <div id="smartRouteGrid" class="smart-route-grid"></div>
         </div>
 
         <!-- Section 1: 表現モード -->
@@ -1549,6 +1872,15 @@
                 <button type="button" class="logo-bg-btn active" data-logobg="white" onclick="selectLogoBg('white')">白背景</button>
                 <button type="button" class="logo-bg-btn" data-logobg="black" onclick="selectLogoBg('black')">黒背景</button>
               </div>
+            </div>
+
+            <!-- Style Reference & Mood Presets (Pillar 2) -->
+            <div class="style-preset-box">
+              <div class="style-preset-head">
+                <span class="style-preset-title">🎨 スタイル＆ムードプリセット（世界観の保存・呼出）</span>
+                <button type="button" class="btn btn-outline btn-xs" onclick="saveCurrentStylePreset()">＋ 現在の設定を保存</button>
+              </div>
+              <div id="stylePresetList" class="style-preset-list"></div>
             </div>
           </div>
         </div>
@@ -1616,7 +1948,8 @@
                         <input type="file" id="refFileInput" accept="image/*,.heic,.heif" style="display:none;" onchange="handleRefImageUpload(event)">
                       </label>
                       <button type="button" id="useCurrentAsRefBtn" class="btn btn-outline btn-xs" onclick="useCurrentStudioAsRef()" disabled>直前生成をセット</button>
-                      <button type="button" id="ref1Img2PromptBtn" class="btn btn-secondary btn-xs" style="display:none;" onclick="analyzeImageToPrompt('ref1')">🔍 画像からプロンプト作成</button>
+                      <button type="button" class="btn btn-secondary btn-xs" onclick="checkStampFlowIncoming(true)" title="StampFlowから送られた透過画像・ロゴを受信">📥 StampFlow受信</button>
+                      <button type="button" id="ref1Img2PromptBtn" class="btn btn-secondary btn-xs" style="display:none;" onclick="analyzeImageToPrompt('ref1')">🔍 プロンプト作成</button>
                       <button type="button" id="clearRefBtn" class="btn btn-danger btn-xs" style="display:none;" onclick="clearRefImage()">解除</button>
                     </div>
                   </div>
@@ -1646,6 +1979,12 @@
             <div id="compositeModeWrap" class="composite-mode-wrap">
               <div class="composite-mode-title">2枚合成モード（画像1 × 画像2）</div>
               <div id="compositeModeChips" class="chip-list"></div>
+            </div>
+
+            <!-- Partial Edit & Composite Quick Templates (Pillar 3) -->
+            <div id="refQuickTemplatesWrap" class="ref-quick-templates">
+              <div class="ref-quick-title">🪄 部分修正・合成クイック指示（タップでプロンプト欄へ挿入）</div>
+              <div id="refQuickTemplatesList" class="chip-list"></div>
             </div>
           </div>
         </div>
@@ -1701,7 +2040,7 @@
                 <div class="chip-list-wrap"><div class="chip-list" id="objectChips"></div></div>
               </div>
 
-              <div id="chipSec-cameras" class="chip-cat-section" style="margin-bottom:0;">
+              <div id="chipSec-cameras" class="chip-cat-section">
                 <div class="chip-cat-head" onclick="toggleChipSection('cameras')">
                   <button type="button" class="chip-cat-toggle">
                     <span class="chip-cat-caret">▾</span>
@@ -1711,6 +2050,18 @@
                   <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); openAddChipModal('cameras')">＋ 追加</button>
                 </div>
                 <div class="chip-list-wrap"><div class="chip-list" id="cameraChips"></div></div>
+              </div>
+
+              <div id="chipSec-compositions" class="chip-cat-section" style="margin-bottom:0;">
+                <div class="chip-cat-head" onclick="toggleChipSection('compositions')">
+                  <button type="button" class="chip-cat-toggle">
+                    <span class="chip-cat-caret">▾</span>
+                    <span>構図・フレーミング（複数選択可）</span>
+                    <span id="chipCount-compositions" class="chip-cat-count" style="display:none;"></span>
+                  </button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); openAddChipModal('compositions')">＋ 追加</button>
+                </div>
+                <div class="chip-list-wrap"><div class="chip-list" id="compositionChips"></div></div>
               </div>
             </div>
           </div>
@@ -1847,7 +2198,9 @@
           <button type="button" id="shareStudioBtn" class="btn btn-outline" onclick="shareCurrentImage()" disabled>OS共有</button>
           <button type="button" id="savePngBtn" class="btn btn-outline" onclick="downloadCurrentImage('png')" disabled>PNG保存</button>
           <button type="button" id="saveJpgBtn" class="btn btn-outline" onclick="downloadCurrentImage('jpg')" disabled>JPG保存</button>
-          <button type="button" id="setRefStudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsRef()" disabled>参照画像にセット</button>
+          <button type="button" id="setRefStudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsRef()" disabled>参照画像1にセット</button>
+          <button type="button" id="setRef2StudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsRef2()" disabled>参照画像2にセット</button>
+          <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
           <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" onclick="sendCurrentToStampFlow()" disabled>StampFlowへ送る</button>
         </div>
       </div>
@@ -1964,6 +2317,7 @@
             <button type="button" class="snapseed-tool-btn" data-tool="grad" onclick="selectAdjustTool('grad')"><span class="tool-ico">◧</span><span class="tool-lbl">グラデND</span><span class="tool-dot"></span></button>
             <button type="button" class="snapseed-tool-btn" data-tool="frame" onclick="selectAdjustTool('frame')"><span class="tool-ico">▣</span><span class="tool-lbl">フレーム</span><span class="tool-dot"></span></button>
             <button type="button" class="snapseed-tool-btn" data-tool="crop" onclick="selectAdjustTool('crop')"><span class="tool-ico">⌗</span><span class="tool-lbl">切抜・回転</span><span class="tool-dot"></span></button>
+            <button type="button" class="snapseed-tool-btn" data-tool="upscale" onclick="selectAdjustTool('upscale')"><span class="tool-ico">⬆</span><span class="tool-lbl">高解像度化</span><span class="tool-dot"></span></button>
             <button type="button" class="snapseed-tool-btn" data-tool="stack" onclick="selectAdjustTool('stack')"><span class="tool-ico">☰</span><span class="tool-lbl" id="stackToolCountLbl">履歴(0)</span><span class="tool-dot"></span></button>
           </div>
 
@@ -2256,6 +2610,36 @@
           </div>
           </div>
 
+          <!-- TOOL 7.5: HIGH-RES UPSCALE (Pillar 3) -->
+          <div id="toolPanel-upscale" class="adjust-section tool-panel">
+            <div class="adjust-section-title">
+              <button type="button" class="sec-toggle-btn" onclick="toggleAdjustSection('toolPanel-upscale')"><span class="sec-caret">▾</span> <span>高解像度アップスケール（段階補間＋ディテール強調）</span></button>
+            </div>
+            <div class="adjust-section-body">
+              <div class="upscale-meta-box">
+                <span>現在: <strong id="upscaleCurDim">未読込</strong></span>
+                <span>変換後: <strong id="upscaleTargetDim" style="color:var(--secondary);">-</strong></span>
+              </div>
+              <div class="upscale-scale-row" id="upscaleScaleRow">
+                <button type="button" class="upscale-scale-btn" data-scale="1.5" onclick="selectUpscaleScale(1.5)">1.5× 高精細</button>
+                <button type="button" class="upscale-scale-btn active" data-scale="2" onclick="selectUpscaleScale(2)">2× 標準拡大</button>
+                <button type="button" class="upscale-scale-btn" data-scale="4" onclick="selectUpscaleScale(4)">4× 超高解像度</button>
+              </div>
+              <div class="adjust-slider-row">
+                <label for="upscaleSharpenRange">輪郭・質感強調</label>
+                <input type="range" id="upscaleSharpenRange" class="adjust-range" min="0" max="100" value="35" oninput="onUpscaleSharpenInput(this.value)">
+                <span id="upscaleSharpenVal" class="adjust-slider-val">35%</span>
+              </div>
+              <div style="font-size:0.68rem; color:var(--text-muted); line-height:1.45; margin:6px 0 8px;">
+                ※ブラウザのメモリ保護のため最大長辺4096pxに自動制限します。適用後も「元サイズへ戻す」でやり直せます。
+              </div>
+              <div class="btn-grid-2">
+                <button type="button" id="applyUpscaleBtn" class="btn btn-primary btn-sm" onclick="applyEditorUpscale()" disabled>✨ アップスケール実行</button>
+                <button type="button" id="undoUpscaleBtn" class="btn btn-outline btn-sm" onclick="undoEditorUpscale()" disabled>↩ 元サイズへ戻す</button>
+              </div>
+            </div>
+          </div>
+
           <!-- TOOL 8: EDIT STACK (Layer History) -->
           <div id="toolPanel-stack" class="adjust-section tool-panel">
             <div class="adjust-section-title">
@@ -2408,10 +2792,14 @@
           <p class="form-hint" style="margin-bottom:8px;">
             同一オリジン（GitHub Pages 等）配下の StampFlow のURL（例: <code>../stampflow/</code> や <code>https://example.github.io/stampflow/</code>）を登録すると、「StampFlowへ送る」で画像を共有DBへ書き込みつつ自動で StampFlow を開きます。未設定でも共有DBへ保存され、StampFlow を開くと自動読込されます。
           </p>
-          <div class="api-key-row" style="margin-bottom:0;">
+          <div class="api-key-row" style="margin-bottom:8px;">
             <input type="text" id="stampFlowUrlInput" class="form-input" placeholder="../stampflow/">
             <button type="button" class="btn btn-secondary btn-sm" onclick="saveStampFlowUrl()">保存</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="clearStampFlowUrl()">消去</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="btn btn-outline btn-xs" onclick="checkStampFlowIncoming(true)">📥 StampFlowからの送信画像を確認</button>
+            <span style="font-size:0.68rem; color:var(--text-muted);">双方向ブリッジ対応（送信・受信）</span>
           </div>
         </div>
       </div>
@@ -2716,23 +3104,50 @@ const ALIBABA_REGIONS = {
 };
 
 const DEFAULT_ALIBABA_MODELS = [
-  { id: 'qwen-image-3.0',       name: 'Qwen-Image 3.0',       desc: '最新標準モデル（高精細・自然な描写・参照画像対応）', estCost: 0.025, recommended: true },
-  { id: 'qwen-image-3.0-pro',   name: 'Qwen-Image 3.0 Pro',   desc: '最高画質・繊細な光と質感表現向け',                     estCost: 0.045, recommended: true },
-  { id: 'qwen-image-2.1-turbo', name: 'Qwen-Image 2.1 Turbo', desc: '高速・低コスト生成向け',                               estCost: 0.015, recommended: false },
-  { id: 'qwen-image-2.1-pro',   name: 'Qwen-Image 2.1 Pro',   desc: '高精細バランス型モデル',                               estCost: 0.035, recommended: false }
+  { id: 'qwen-image-3.0',       name: 'Qwen-Image 3.0',       desc: '最新標準モデル（高精細・自然な描写・参照画像対応）', estCost: 0.025, recommended: true,  useCaseBadge: '🔤 文字・デザイン' },
+  { id: 'qwen-image-3.0-pro',   name: 'Qwen-Image 3.0 Pro',   desc: '最高画質・繊細な光と質感表現向け',                     estCost: 0.045, recommended: true,  useCaseBadge: '🎨 最高質感・デザイン' },
+  { id: 'qwen-image-2.1-turbo', name: 'Qwen-Image 2.1 Turbo', desc: '高速・低コスト生成向け',                               estCost: 0.015, recommended: false, useCaseBadge: '⚡ 高速・低コスト' },
+  { id: 'qwen-image-2.1-pro',   name: 'Qwen-Image 2.1 Pro',   desc: '高精細バランス型モデル',                               estCost: 0.035, recommended: false, useCaseBadge: '⚖ バランス高精細' }
 ];
 
 const DEFAULT_GEMINI_MODELS = [
-  { id: 'gemini-3.1-flash-lite-image', name: 'Gemini 3.1 Flash Lite Image', desc: '超高速・低コストな画像生成モデル',           estCost: 0.025, recommended: true },
-  { id: 'gemini-nano-banana-2.1',      name: 'Nano Banana 2.1',             desc: '最新世代・画質と指示追従のバランスが優秀',   estCost: 0.039, recommended: true },
-  { id: 'gemini-3.1-flash-image',      name: 'Gemini 3.1 Flash Image',      desc: '高効率・高品質な標準モデル',                 estCost: 0.034, recommended: false },
-  { id: 'gemini-3-pro-image',          name: 'Gemini 3 Pro Image',          desc: '最高品質・繊細な光と構図の表現向け',         estCost: 0.067, recommended: false }
+  { id: 'gemini-3.1-flash-lite-image', name: 'Gemini 3.1 Flash Lite Image', desc: '超高速・低コストな画像生成モデル',           estCost: 0.025, recommended: true,  useCaseBadge: '⚡ 高速・低コスト' },
+  { id: 'gemini-nano-banana-2.1',      name: 'Nano Banana 2.1',             desc: '最新世代・画質と指示追従のバランスが優秀',   estCost: 0.039, recommended: true,  useCaseBadge: '🧩 複数合成・文脈編集' },
+  { id: 'gemini-3.1-flash-image',      name: 'Gemini 3.1 Flash Image',      desc: '高効率・高品質な標準モデル',                 estCost: 0.034, recommended: false, useCaseBadge: '🧩 合成・標準編集' },
+  { id: 'gemini-3-pro-image',          name: 'Gemini 3 Pro Image',          desc: '最高品質・繊細な光と構図の表現向け',         estCost: 0.067, recommended: false, useCaseBadge: '💎 最高品質・構図' }
 ];
 
 const DEFAULT_FAL_MODELS = [
-  { id: 'fal-ai/flux-2-pro',    name: 'FLUX 2 Pro',    desc: '最新プロ品質・フォトリアル人物＆風景向け', estCost: 0.050, recommended: true },
-  { id: 'fal-ai/flux-pro/v1.1', name: 'FLUX Pro v1.1', desc: '高精細・安定した光とディテール描写',       estCost: 0.040, recommended: true },
-  { id: 'fal-ai/flux/schnell',  name: 'FLUX Schnell',  desc: '超高速・低コストのラフ＆量産向け',         estCost: 0.008, recommended: false }
+  { id: 'fal-ai/flux-2-pro',    name: 'FLUX 2 Pro',    desc: '最新プロ品質・フォトリアル人物＆風景向け', estCost: 0.050, recommended: true,  useCaseBadge: '📸 高精細写実' },
+  { id: 'fal-ai/flux-pro/v1.1', name: 'FLUX Pro v1.1', desc: '高精細・安定した光とディテール描写',       estCost: 0.040, recommended: true,  useCaseBadge: '📸 安定写実' },
+  { id: 'fal-ai/flux/schnell',  name: 'FLUX Schnell',  desc: '超高速・低コストのラフ＆量産向け',         estCost: 0.008, recommended: false, useCaseBadge: '⚡ 高速ラフ試験' }
+];
+
+const SMART_ROUTE_PRESETS = [
+  { id: 'fast_rough',  tag: '⚡ 高速ラフ試験',   provider: 'fal',     modelId: 'fal-ai/flux/schnell',     shortModel: 'FLUX Schnell' },
+  { id: 'photoreal',   tag: '📸 高精細写実',     provider: 'fal',     modelId: 'fal-ai/flux-2-pro',       shortModel: 'FLUX 2 Pro' },
+  { id: 'text_design', tag: '🔤 文字・デザイン', provider: 'alibaba', modelId: 'qwen-image-3.0',          shortModel: 'Qwen 3.0' },
+  { id: 'multi_edit',  tag: '🧩 合成・文脈編集', provider: 'gemini',  modelId: 'gemini-nano-banana-2.1',  shortModel: 'Nano Banana 2.1' }
+];
+
+const DEFAULT_COMPOSITION_CHIPS = [
+  { label: '三分割構図',             prompt: 'balanced rule-of-thirds composition with natural visual flow' },
+  { label: '日の丸・シンメトリー',   prompt: 'centered symmetrical composition with strong focal impact' },
+  { label: 'ローアングル煽り',       prompt: 'dramatic low-angle upward shot emphasizing scale and presence' },
+  { label: 'ハイアングル俯瞰',       prompt: 'elevated high-angle overhead perspective showing spatial context' },
+  { label: '前景ボケ・額縁構図',     prompt: 'natural foreground framing with soft foreground bokeh depth' },
+  { label: 'リーディングライン',     prompt: 'strong leading lines drawing the eye directly to the main subject' },
+  { label: 'クローズアップ寄り',     prompt: 'intimate tight close-up framing focusing on fine textures and expression' },
+  { label: '引きの広角・余白活かし', prompt: 'wide environmental framing with generous breathing negative space' }
+];
+
+const REF_EDIT_TEMPLATES = [
+  { id: 'change_elem',  label: '🔄 特定要素を変更',       mode: null,         text: '参照画像の構図と被写体を維持したまま、【変更したい要素】だけを【新しい内容】に変更してください' },
+  { id: 'add_elem',     label: '➕ 要素を追加',           mode: null,         text: '参照画像の雰囲気を保ったまま、【追加したい要素】を自然に配置して追加してください' },
+  { id: 'remove_elem',  label: '🧹 不要物を除去',         mode: null,         text: '参照画像から【消したい不要物】を自然に取り除き、周囲の背景を違和感なく補完してください' },
+  { id: 'swap_bg',      label: '🌄 背景だけ差し替え',     mode: 'subject_bg', text: '参照画像1の被写体・人物・ロゴの形と質感をそのまま維持し、背景だけを【希望の背景（例：夕暮れの海辺・洗練されたカフェ店内）】に自然に差し替えてください' },
+  { id: 'mockup',       label: '📦 商品モックアップ合成', mode: 'subject_bg', text: '参照画像1のロゴ・デザインを、リアルな商品モックアップ（例：マットなコーヒーカップ・アパレル・パッケージ）の表面に自然な立体感と照明反射で合成してください' },
+  { id: 'char_bg',      label: '🧩 キャラ＋背景合成',     mode: 'subject_bg', text: '参照画像1のキャラクター／被写体の特徴を保ったまま、参照画像2の背景・世界観の中へ自然な接地影と環境光で違和感なく合成してください' }
 ];
 
 const REALISM_MODES = [
@@ -3147,16 +3562,25 @@ let appState = {
   landscapeChips: [],
   objectChips: [],
   cameraChips: [],
+  compositionChips: [],
   selectedPortraitIdx: null,
   selectedLandscapeIdx: null,
   selectedObjectIdxs: [],
   selectedCameraIdxs: [],
-  chipCollapsed: { portraits: false, landscapes: false, objects: false, cameras: false },
+  selectedCompositionIdxs: [],
+  chipCollapsed: { portraits: false, landscapes: false, objects: false, cameras: false, compositions: false },
   chipEditMode: false,
   addingChipCategory: null,
   editorToolsCollapsed: false,
   editorMenuCollapsed: false,
   editorExportCollapsed: false,
+  smartRouteCollapsed: false,
+  stylePresets: [],
+  upscaleScale: 2,
+  upscaleSharpen: 35,
+  upscaleBackup: null,
+  stampFlowIncoming: null,
+  lastSeenStampFlowTs: 0,
 
   mySubjects: [],
   activeSubjectId: null,
@@ -3282,7 +3706,8 @@ function loadSettings() {
   appState.portraitChips  = loadChips('sc_portraitChips',  DEFAULT_PORTRAIT_CHIPS);
   appState.landscapeChips = loadChips('sc_landscapeChips', DEFAULT_LANDSCAPE_CHIPS);
   appState.objectChips    = loadChips('sc_objectChips',    DEFAULT_OBJECT_CHIPS);
-  appState.cameraChips    = loadChips('sc_cameraChips',    DEFAULT_CAMERA_CHIPS);
+  appState.cameraChips      = loadChips('sc_cameraChips',      DEFAULT_CAMERA_CHIPS);
+  appState.compositionChips = loadChips('sc_compositionChips', DEFAULT_COMPOSITION_CHIPS);
   // Auto-merge newly added default camera chips if user only had older defaults
   if (!appState.cameraChips.some(c => c && c.label === '超広角14mm・迫力の遠近感') && appState.cameraChips.some(c => c && c.label === '85mm単焦点・背景ボケ')) {
     const existingLabels = new Set(appState.cameraChips.map(c => c.label));
@@ -3291,8 +3716,12 @@ function loadSettings() {
     });
   }
   try {
+    const sp = JSON.parse(safeGetLS('sc_stylePresets', '[]'));
+    appState.stylePresets = Array.isArray(sp) ? sp.filter(x => x && x.id && x.name) : [];
+  } catch (e) { appState.stylePresets = []; }
+  try {
     const cc = JSON.parse(safeGetLS('sc_chipCollapsed', 'null'));
-    if (cc && typeof cc === 'object') appState.chipCollapsed = { portraits: !!cc.portraits, landscapes: !!cc.landscapes, objects: !!cc.objects, cameras: !!cc.cameras };
+    if (cc && typeof cc === 'object') appState.chipCollapsed = { portraits: !!cc.portraits, landscapes: !!cc.landscapes, objects: !!cc.objects, cameras: !!cc.cameras, compositions: !!cc.compositions };
   } catch (e) {}
   try {
     const sc = JSON.parse(safeGetLS('sc_studioSectionsCollapsed', 'null'));
@@ -3323,6 +3752,10 @@ function loadSettings() {
   appState.seedValue = safeGetLS('sc_seedValue', '');
   appState.seedLocked = safeGetLS('sc_seedLocked', 'false') === 'true';
   appState.editorExportCollapsed = safeGetLS('sc_editorExportCollapsed', 'false') === 'true';
+  appState.editorToolsCollapsed = safeGetLS('sc_editorToolsCollapsed', 'false') === 'true';
+  appState.editorMenuCollapsed = safeGetLS('sc_editorMenuCollapsed', 'false') === 'true';
+  appState.smartRouteCollapsed = safeGetLS('sc_smartRouteCollapsed', 'false') === 'true';
+  appState.lastSeenStampFlowTs = parseInt(safeGetLS('sc_lastSeenStampFlowTs', '0'), 10) || 0;
   const aspObj = getActiveAspect();
   appState.saveCategory = appState.modeTab === 'logo' ? 'logo' : aspObj.defaultCat;
 }
@@ -3346,6 +3779,8 @@ function saveMeta() {
   safeSetLS('sc_landscapeChips', JSON.stringify(appState.landscapeChips));
   safeSetLS('sc_objectChips', JSON.stringify(appState.objectChips));
   safeSetLS('sc_cameraChips', JSON.stringify(appState.cameraChips));
+  safeSetLS('sc_compositionChips', JSON.stringify(appState.compositionChips));
+  safeSetLS('sc_stylePresets', JSON.stringify(appState.stylePresets));
   safeSetLS('sc_chipCollapsed', JSON.stringify(appState.chipCollapsed));
   safeSetLS('sc_studioSectionsCollapsed', JSON.stringify(appState.studioSectionsCollapsed));
   safeSetLS('sc_modeTab', appState.modeTab);
@@ -3360,6 +3795,10 @@ function saveMeta() {
   safeSetLS('sc_seedValue', String(appState.seedValue || ''));
   safeSetLS('sc_seedLocked', String(!!appState.seedLocked));
   safeSetLS('sc_editorExportCollapsed', String(!!appState.editorExportCollapsed));
+  safeSetLS('sc_editorToolsCollapsed', String(!!appState.editorToolsCollapsed));
+  safeSetLS('sc_editorMenuCollapsed', String(!!appState.editorMenuCollapsed));
+  safeSetLS('sc_smartRouteCollapsed', String(!!appState.smartRouteCollapsed));
+  safeSetLS('sc_lastSeenStampFlowTs', String(appState.lastSeenStampFlowTs || 0));
 }
 
 /* ==========================================================================
@@ -3438,6 +3877,7 @@ async function sendToStampFlow(dataUrl, title) {
   const record = {
     id: FLOW_BRIDGE_KEY,
     sourceApp: 'SceneFlow',
+    targetApp: 'StampFlow',
     title: cleanTitle,
     dataUrl,
     createdAt: Date.now()
@@ -3475,6 +3915,165 @@ async function sendCurrentToStampFlow() {
   } catch (e) {
     showToast('送信画像の準備に失敗しました: ' + (e.message || e), true);
   }
+}
+
+
+const FLOW_BRIDGE_INCOMING_KEY = 'stampflow_to_sceneflow';
+
+async function bridgeGetAllTransfers() {
+  const bdb = await openFlowBridgeDB();
+  return new Promise((resolve, reject) => {
+    try {
+      const tx = bdb.transaction(FLOW_BRIDGE_STORE, 'readonly');
+      const req = tx.objectStore(FLOW_BRIDGE_STORE).getAll();
+      req.onsuccess = () => {
+        const rows = Array.isArray(req.result) ? req.result : [];
+        try { bdb.close(); } catch (_) {}
+        resolve(rows);
+      };
+      req.onerror = () => {
+        try { bdb.close(); } catch (_) {}
+        reject(req.error || new Error('FlowBridgeDB読み込みエラー'));
+      };
+    } catch (e) {
+      try { bdb.close(); } catch (_) {}
+      reject(e);
+    }
+  });
+}
+
+async function checkStampFlowIncoming(manual = false) {
+  try {
+    const rows = await bridgeGetAllTransfers();
+    const candidates = rows
+      .filter(r => r && r.dataUrl && (
+        r.id === FLOW_BRIDGE_INCOMING_KEY ||
+        String(r.sourceApp || '').toLowerCase() === 'stampflow' ||
+        String(r.targetApp || '').toLowerCase() === 'sceneflow'
+      ))
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+    if (!candidates.length) {
+      if (manual) showToast('StampFlowからの受信画像が見つかりません（StampFlow側で送信を実行してください）');
+      return false;
+    }
+    const latest = candidates[0];
+    const ts = Number(latest.createdAt) || 0;
+    const urlParams = new URLSearchParams(window.location.search || '');
+    const fromStampFlow = urlParams.get('from') === 'stampflow';
+    if (!manual && !fromStampFlow && ts > 0 && ts <= (appState.lastSeenStampFlowTs || 0)) {
+      return false;
+    }
+    appState.stampFlowIncoming = latest;
+    renderStampFlowIncomingBanner();
+    if (manual || fromStampFlow) {
+      if (appState.view !== 'studio') switchView('studio');
+      showToast(`StampFlowから「${latest.title || '透過画像'}」を受信しました！`);
+    }
+    return true;
+  } catch (e) {
+    if (manual) showToast('StampFlow共有DBの確認に失敗しました: ' + (e.message || e), true);
+    return false;
+  }
+}
+
+function renderStampFlowIncomingBanner() {
+  const banner = document.getElementById('stampFlowIncomingBanner');
+  if (!banner) return;
+  const rec = appState.stampFlowIncoming;
+  if (!rec || !rec.dataUrl) {
+    banner.classList.remove('visible');
+    return;
+  }
+  const thumb = document.getElementById('stampFlowIncomingThumb');
+  const meta = document.getElementById('stampFlowIncomingMeta');
+  if (thumb) thumb.src = rec.dataUrl;
+  const timeStr = rec.createdAt ? new Date(rec.createdAt).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }) : '';
+  if (meta) meta.textContent = `${rec.title || 'StampFlow画像'}${timeStr ? '（' + timeStr + ' 受信）' : ''}`;
+  banner.classList.add('visible');
+}
+
+async function applyStampFlowIncoming(target) {
+  const rec = appState.stampFlowIncoming;
+  if (!rec || !rec.dataUrl) {
+    showToast('受信画像がありません', true);
+    return;
+  }
+  const label = `StampFlow: ${rec.title || '透過素材'}`;
+  appState.lastSeenStampFlowTs = Number(rec.createdAt) || Date.now();
+  saveMeta();
+  if (target === 'ref1') {
+    if (appState.studioSectionsCollapsed.ref) {
+      appState.studioSectionsCollapsed.ref = false;
+      applyStudioSectionsUI();
+      saveMeta();
+    }
+    setRefImage(rec.dataUrl, label);
+    dismissStampFlowIncoming(true);
+    switchView('studio');
+    showToast('StampFlow画像を参照画像1（被写体・ロゴ）にセットしました！');
+  } else if (target === 'ref2') {
+    if (appState.studioSectionsCollapsed.ref) {
+      appState.studioSectionsCollapsed.ref = false;
+      applyStudioSectionsUI();
+      saveMeta();
+    }
+    setRefImage2(rec.dataUrl, label);
+    dismissStampFlowIncoming(true);
+    switchView('studio');
+    showToast('StampFlow画像を参照画像2（合成・背景）にセットしました！');
+  } else if (target === 'editor') {
+    try {
+      const img = await loadImage(rec.dataUrl);
+      appState.editorResult = {
+        id: 'sf_' + Date.now(),
+        dataUrl: rec.dataUrl,
+        width: img.naturalWidth || img.width,
+        height: img.naturalHeight || img.height,
+        aspectId: 'IMG',
+        prompt: '',
+        provider: 'StampFlow',
+        model: '連携素材',
+        createdAt: Date.now(),
+        sourceSceneId: null,
+        title: rec.title || 'StampFlow素材'
+      };
+      appState.adjustSourceImg = img;
+      appState.adjust = createDefaultAdjust();
+      appState.adjustUndoStack = [];
+      appState.upscaleBackup = null;
+      syncAdjustControlsUI();
+      renderEditorPreviewStage();
+      updateEditorButtons();
+      dismissStampFlowIncoming(true);
+      switchView('editor');
+      saveStudioDraftNow();
+      showToast('StampFlow画像を「画像編集」タブで開きました！');
+    } catch (e) {
+      showToast('StampFlow画像の読み込みに失敗しました', true);
+    }
+  }
+}
+
+function dismissStampFlowIncoming(silent = false) {
+  if (appState.stampFlowIncoming && appState.stampFlowIncoming.createdAt) {
+    appState.lastSeenStampFlowTs = Math.max(appState.lastSeenStampFlowTs || 0, Number(appState.stampFlowIncoming.createdAt) || 0);
+    saveMeta();
+  }
+  appState.stampFlowIncoming = null;
+  renderStampFlowIncomingBanner();
+  if (!silent) showToast('受信バナーを閉じました（参照画像欄からいつでも再確認できます）');
+}
+
+function initStampFlowBridgeListeners() {
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'sc_flowBridgePing' || e.key === 'sf_flowBridgePing') {
+      checkStampFlowIncoming(false);
+    }
+  });
+  window.addEventListener('focus', () => {
+    checkStampFlowIncoming(false);
+  });
 }
 
 function openDB() {
@@ -3597,6 +4196,7 @@ function buildStudioDraftSnapshot() {
     selectedLandscapeIdx: appState.selectedLandscapeIdx,
     selectedObjectIdxs: [...appState.selectedObjectIdxs],
     selectedCameraIdxs: [...appState.selectedCameraIdxs],
+    selectedCompositionIdxs: [...appState.selectedCompositionIdxs],
     activeSubjectId: appState.activeSubjectId,
     refImageDataUrl: appState.refImageDataUrl || null,
     refImageLabel: appState.refImageLabel || '',
@@ -3614,13 +4214,20 @@ function buildStudioDraftSnapshot() {
   };
 }
 
-function saveStudioDraftNow() {
+async function saveStudioDraftNow() {
   clearTimeout(draftSaveTimer);
   try {
     const snap = buildStudioDraftSnapshot();
-    return dbPutDraft(snap);
+    const ok = await dbPutDraft(snap);
+    if (ok) return true;
+    // Fallback if IndexedDB quota exceeded due to large sessionHistory
+    const lightSnap = {
+      ...snap,
+      sessionHistory: Array.isArray(snap.sessionHistory) ? snap.sessionHistory.slice(0, 4) : []
+    };
+    return await dbPutDraft(lightSnap);
   } catch (e) {
-    return Promise.resolve(false);
+    return false;
   }
 }
 
@@ -3660,6 +4267,7 @@ async function restoreStudioDraftIfAvailable() {
     appState.selectedLandscapeIdx = (typeof draft.selectedLandscapeIdx === 'number' && appState.landscapeChips[draft.selectedLandscapeIdx]) ? draft.selectedLandscapeIdx : null;
     appState.selectedObjectIdxs = Array.isArray(draft.selectedObjectIdxs) ? draft.selectedObjectIdxs.filter(i => typeof i === 'number' && appState.objectChips[i]) : [];
     appState.selectedCameraIdxs = Array.isArray(draft.selectedCameraIdxs) ? draft.selectedCameraIdxs.filter(i => typeof i === 'number' && appState.cameraChips[i]) : [];
+    appState.selectedCompositionIdxs = Array.isArray(draft.selectedCompositionIdxs) ? draft.selectedCompositionIdxs.filter(i => typeof i === 'number' && appState.compositionChips[i]) : [];
 
     appState.activeSubjectId = (draft.activeSubjectId && appState.mySubjects.some(s => s.id === draft.activeSubjectId)) ? draft.activeSubjectId : null;
 
@@ -3859,13 +4467,26 @@ function buildCorsFriendlyError(err, providerId) {
   return err instanceof Error ? err : new Error(msg || '通信エラーが発生しました');
 }
 
-async function safeFetchJson(url, options, providerId = getActiveProviderId()) {
+async function safeFetchJson(url, options = {}, providerId = getActiveProviderId(), timeoutMs = 95000) {
   const finalUrl = providerId === 'gemini' ? url : applyCorsProxy(url);
   const safeUrl = sanitizeErrorUrl(finalUrl);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   let resp;
   try {
-    resp = await fetch(finalUrl, options);
+    resp = await fetch(finalUrl, { ...options, signal: controller.signal });
   } catch (err) {
+    clearTimeout(timer);
+    if (err && err.name === 'AbortError') {
+      const tErr = new Error(`通信がタイムアウトしました（${Math.round(timeoutMs / 1000)}秒）。ネットワーク環境やCORSプロキシを確認して再度お試しください。`);
+      tErr.httpStatus = 'TIMEOUT';
+      tErr.requestUrl = safeUrl;
+      tErr.apiCode = 'REQUEST_TIMEOUT';
+      tErr.apiMessage = tErr.message;
+      tErr.rawResponse = 'AbortError: request timed out';
+      tErr.providerId = providerId;
+      throw tErr;
+    }
     const friendly = buildCorsFriendlyError(err, providerId);
     friendly.httpStatus = 'Network / CORS Error';
     friendly.requestUrl = safeUrl;
@@ -3874,6 +4495,8 @@ async function safeFetchJson(url, options, providerId = getActiveProviderId()) {
     friendly.rawResponse = String(err && err.message ? err.message : err || '');
     friendly.providerId = providerId;
     throw friendly;
+  } finally {
+    clearTimeout(timer);
   }
   const statusText = `${resp.status}${resp.statusText ? ' ' + resp.statusText : ''}`;
   let rawText = '';
@@ -3924,15 +4547,26 @@ function readBlobAsDataUrl(blob) {
   });
 }
 
-async function fetchImageUrlAsSafeDataUrl(imageUrl, providerId = getActiveProviderId()) {
+async function fetchImageUrlAsSafeDataUrl(imageUrl, providerId = getActiveProviderId(), timeoutMs = 45000) {
   if (!imageUrl) throw new Error('画像URLが空です');
   if (imageUrl.startsWith('data:image/')) return imageUrl;
   const finalUrl = providerId === 'gemini' ? imageUrl : applyCorsProxy(imageUrl);
   const safeUrl = sanitizeErrorUrl(finalUrl);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   let resp;
   try {
-    resp = await fetch(finalUrl);
+    resp = await fetch(finalUrl, { signal: controller.signal });
   } catch (err) {
+    clearTimeout(timer);
+    if (err && err.name === 'AbortError') {
+      const tErr = new Error('返却画像のダウンロードがタイムアウトしました。時間をおいて再度お試しください。');
+      tErr.httpStatus = 'TIMEOUT';
+      tErr.requestUrl = safeUrl;
+      tErr.apiMessage = tErr.message;
+      tErr.providerId = providerId;
+      throw tErr;
+    }
     const imgErr = new Error('返却画像の読み込みがCORS制限でブロックされました。設定画面の「CORS対策用 プロキシURL」を設定してください。');
     imgErr.httpStatus = 'Network / CORS Error';
     imgErr.requestUrl = safeUrl;
@@ -3941,6 +4575,7 @@ async function fetchImageUrlAsSafeDataUrl(imageUrl, providerId = getActiveProvid
     imgErr.providerId = providerId;
     throw imgErr;
   }
+  clearTimeout(timer);
   if (!resp.ok) {
     const statusText = `${resp.status}${resp.statusText ? ' ' + resp.statusText : ''}`;
     const imgErr = new Error(`返却画像の取得に失敗しました (HTTP ${statusText})`);
@@ -3982,13 +4617,23 @@ function extractAlibabaImageFromOutput(output) {
 
 async function pollAlibabaTask(baseUrl, apiKey, taskId, onStatus) {
   const resolved = normalizeAlibabaBaseUrl(baseUrl) || getAlibabaBaseUrl();
+  let transientErrors = 0;
   for (let i = 0; i < 45; i++) {
     await new Promise(r => setTimeout(r, 2000));
     const taskUrl = `${resolved}/api/v1/tasks/${encodeURIComponent(taskId)}`;
-    const data = await safeFetchJson(taskUrl, {
-      method: 'GET',
-      headers: { 'Authorization': `Bearer ${apiKey}` }
-    }, 'alibaba');
+    let data;
+    try {
+      data = await safeFetchJson(taskUrl, {
+        method: 'GET',
+        headers: { 'Authorization': `Bearer ${apiKey}` }
+      }, 'alibaba', 25000);
+      transientErrors = 0;
+    } catch (pollErr) {
+      transientErrors++;
+      if (transientErrors >= 3) throw pollErr;
+      if (onStatus) onStatus(`Alibaba 通信リトライ中… (${transientErrors}/2)`);
+      continue;
+    }
     const st = data?.output?.task_status || '';
     if (onStatus) onStatus(`Alibaba タスク処理中… (${st || 'WAIT'})`);
     if (st === 'SUCCEEDED') return data.output;
@@ -4070,7 +4715,19 @@ async function callGeminiApi({ modelId, apiKey, prompt, refImageDataUrl, refImag
     }
     if (imgPart) break;
   }
-  if (!imgPart) throw new Error('Gemini APIから画像が返されませんでした。プロンプトを変えてお試しください。');
+  if (!imgPart) {
+    const blockReason = data?.promptFeedback?.blockReason || '';
+    const finishReason = data?.candidates?.[0]?.finishReason || '';
+    const textReply = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(' ').trim();
+    const detail = blockReason
+      ? `セーフティブロック (${blockReason})`
+      : (finishReason && finishReason !== 'STOP' ? `終了理由: ${finishReason}` : (textReply ? `テキスト応答: ${textReply.slice(0, 140)}` : '画像パートが空です'));
+    const gErr = new Error(`Gemini APIから画像が返されませんでした（${detail}）。プロンプトを調整してお試しください。`);
+    gErr.providerId = 'gemini';
+    gErr.httpStatus = finishReason || blockReason || 'NO_IMAGE';
+    gErr.rawResponse = JSON.stringify(data, null, 2);
+    throw gErr;
+  }
   const mime = imgPart.mimeType || imgPart.mime_type || 'image/png';
   return `data:${mime};base64,${imgPart.data}`;
 }
@@ -4097,12 +4754,22 @@ async function pollFalQueue({ cleanModel, apiKey, statusUrl, responseUrl, reques
     throw new Error('fal.ai キューのステータスURLが取得できませんでした');
   }
 
+  let transientErrors = 0;
   for (let i = 0; i < 60; i++) {
     await new Promise(r => setTimeout(r, 2000));
-    const stData = await safeFetchJson(resolvedStatusUrl, {
-      method: 'GET',
-      headers: { 'Authorization': 'Key ' + apiKey }
-    }, 'fal');
+    let stData;
+    try {
+      stData = await safeFetchJson(resolvedStatusUrl, {
+        method: 'GET',
+        headers: { 'Authorization': 'Key ' + apiKey }
+      }, 'fal', 25000);
+      transientErrors = 0;
+    } catch (pollErr) {
+      transientErrors++;
+      if (transientErrors >= 3) throw pollErr;
+      if (onStatus) onStatus(`fal.ai 通信リトライ中… (${transientErrors}/2)`);
+      continue;
+    }
     const st = String(stData?.status || '').toUpperCase();
     const pos = typeof stData?.queue_position === 'number' ? ` / 待機位置: ${stData.queue_position}` : '';
     if (onStatus) onStatus(`fal.ai キュー処理中… (${st || 'IN_QUEUE'}${pos})`);
@@ -4311,7 +4978,10 @@ async function analyzeImageToPrompt(sourceType, overrideDataUrl = null) {
   if (!targetDataUrl) {
     if (sourceType === 'ref1') targetDataUrl = appState.refImageDataUrl;
     else if (sourceType === 'ref2') targetDataUrl = appState.refImage2DataUrl;
-    else if (sourceType === 'editor') {
+    else if (sourceType === 'studio') {
+      if (!appState.currentResult || !appState.currentResult.dataUrl) { showToast('生成済みの画像がありません'); return; }
+      targetDataUrl = appState.currentResult.dataUrl;
+    } else if (sourceType === 'editor') {
       if (!appState.editorResult) { showToast('編集中の画像がありません'); return; }
       const eff = await getEffectiveEditorImage('jpg');
       targetDataUrl = eff.dataUrl;
@@ -4692,9 +5362,14 @@ function buildAssembledPrompt(options = {}) {
   const landscapeChip = appState.selectedLandscapeIdx !== null ? appState.landscapeChips[appState.selectedLandscapeIdx] : null;
   const objectChips = appState.selectedObjectIdxs.map(i => appState.objectChips[i]).filter(Boolean);
   const cameraChips = appState.selectedCameraIdxs.map(i => appState.cameraChips[i]).filter(Boolean);
+  const compChips = appState.selectedCompositionIdxs.map(i => appState.compositionChips[i]).filter(Boolean);
   const rawUserText = (document.getElementById('scenePromptInput')?.value || '').trim();
-  const negText = (document.getElementById('negativePromptInput')?.value || '').trim();
+  const rawNegText = (document.getElementById('negativePromptInput')?.value || '').trim();
+  const negText = typeof options.translatedNegativeText === 'string' ? options.translatedNegativeText.trim() : rawNegText;
   const activeSubj = appState.activeSubjectId ? appState.mySubjects.find(s => s.id === appState.activeSubjectId) : null;
+  const subjPromptText = typeof options.translatedSubjectText === 'string'
+    ? options.translatedSubjectText.trim()
+    : (activeSubj && activeSubj.prompt ? activeSubj.prompt : '');
   const hasDualRef = !!(appState.refImageDataUrl && appState.refImage2DataUrl);
   const hasSingleRef = !hasDualRef && !!(appState.refImageDataUrl || appState.refImage2DataUrl);
   const isFalSideBySide = hasDualRef && getActiveProviderId() === 'fal';
@@ -4726,7 +5401,7 @@ function buildAssembledPrompt(options = {}) {
       logoParts.push(ensurePromptSentenceEnd(primaryUserText));
     }
     const extraConceptParts = [];
-    if (activeSubj && activeSubj.prompt) extraConceptParts.push(activeSubj.prompt);
+    if (subjPromptText) extraConceptParts.push(subjPromptText);
     if (objectChips.length) extraConceptParts.push(objectChips.map(c => c.prompt).join(', '));
     if (extraConceptParts.length) {
       const prefix = primaryUserText
@@ -4752,11 +5427,12 @@ function buildAssembledPrompt(options = {}) {
   if (!appState.autoEnhance) {
     const rawParts = [];
     if (primaryUserText) rawParts.push(ensurePromptSentenceEnd(primaryUserText));
-    if (activeSubj && activeSubj.prompt) rawParts.push(ensurePromptSentenceEnd(activeSubj.prompt));
+    if (subjPromptText) rawParts.push(ensurePromptSentenceEnd(subjPromptText));
     if (portraitChip) rawParts.push(ensurePromptSentenceEnd(portraitChip.prompt));
     if (landscapeChip) rawParts.push(ensurePromptSentenceEnd(landscapeChip.prompt));
     if (objectChips.length) rawParts.push(ensurePromptSentenceEnd(objectChips.map(c => c.prompt).join(', ')));
     if (cameraChips.length) rawParts.push(ensurePromptSentenceEnd(cameraChips.map(c => c.prompt).join(', ')));
+    if (compChips.length) rawParts.push(ensurePromptSentenceEnd(compChips.map(c => c.prompt).join(', ')));
     if (hasDualRef) rawParts.push(getDualCompositeInstruction(appState.compositeMode, isFalSideBySide));
     if (aspect.id === '9:16' && appState.safeMargin) {
       rawParts.push(safeMarginInstruction);
@@ -4773,7 +5449,7 @@ function buildAssembledPrompt(options = {}) {
   }
 
   const supportingSubjectParts = [];
-  if (activeSubj && activeSubj.prompt) supportingSubjectParts.push(activeSubj.prompt);
+  if (subjPromptText) supportingSubjectParts.push(subjPromptText);
   if (portraitChip) supportingSubjectParts.push(portraitChip.prompt);
   if (landscapeChip) supportingSubjectParts.push(landscapeChip.prompt);
   if (objectChips.length) supportingSubjectParts.push(objectChips.map(c => c.prompt).join(', '));
@@ -4786,6 +5462,10 @@ function buildAssembledPrompt(options = {}) {
 
   if (cameraChips.length) {
     parts.push('Camera and lighting: ' + cameraChips.map(c => c.prompt).join(', ') + '.');
+  }
+
+  if (compChips.length) {
+    parts.push('Composition and framing: ' + compChips.map(c => c.prompt).join(', ') + '.');
   }
 
   parts.push(primaryUserText ? `Visual style and rendering: ${mode.prompt}` : mode.prompt);
@@ -4811,11 +5491,27 @@ function buildAssembledPrompt(options = {}) {
 
 async function buildFinalPromptForGeneration(onStatus) {
   const rawUserText = (document.getElementById('scenePromptInput')?.value || '').trim();
+  const rawNegText = (document.getElementById('negativePromptInput')?.value || '').trim();
+  const activeSubj = appState.activeSubjectId ? appState.mySubjects.find(s => s.id === appState.activeSubjectId) : null;
+  const rawSubjText = activeSubj && activeSubj.prompt ? String(activeSubj.prompt).trim() : '';
+
   const translatedUserText = rawUserText
     ? await translateUserPromptToEnglish(rawUserText, { onStatus })
     : '';
-  const prompt = buildAssembledPrompt({ translatedUserText, forPreview: false });
-  return { prompt, rawUserText, translatedUserText };
+  const translatedNegativeText = rawNegText
+    ? await translateUserPromptToEnglish(rawNegText, { onStatus })
+    : '';
+  const translatedSubjectText = rawSubjText
+    ? await translateUserPromptToEnglish(rawSubjText, { onStatus })
+    : '';
+
+  const prompt = buildAssembledPrompt({
+    translatedUserText,
+    translatedNegativeText,
+    translatedSubjectText,
+    forPreview: false
+  });
+  return { prompt, rawUserText, translatedUserText, translatedNegativeText };
 }
 
 function renderNegativePresetChips() {
@@ -4904,21 +5600,23 @@ function setBusyState(busy, activeBtnId = null, label = '生成中…') {
   }
 }
 
-function resolveBaseSeedForGeneration() {
+function resolveBaseSeedForGeneration(isRegen = false) {
   const raw = String(appState.seedValue || '').trim();
-  if (raw !== '' && /^\d+$/.test(raw)) {
-    const n = Math.min(2147483647, Math.max(0, parseInt(raw, 10)));
-    if (appState.seedLocked) return n;
-    return n;
-  }
-  const rnd = Math.floor(Math.random() * 2147483647);
   if (appState.seedLocked) {
-    appState.seedValue = String(rnd);
+    if (raw !== '' && /^\d+$/.test(raw)) {
+      return Math.min(2147483647, Math.max(0, parseInt(raw, 10)));
+    }
+    const rndLocked = Math.floor(Math.random() * 2147483647);
+    appState.seedValue = String(rndLocked);
     const inp = document.getElementById('seedInput');
     if (inp) inp.value = appState.seedValue;
     saveMeta();
+    return rndLocked;
   }
-  return rnd;
+  if (!isRegen && raw !== '' && /^\d+$/.test(raw)) {
+    return Math.min(2147483647, Math.max(0, parseInt(raw, 10)));
+  }
+  return Math.floor(Math.random() * 2147483647);
 }
 
 async function tweakSceneWithNextSeed() {
@@ -4950,7 +5648,7 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
   }
 
   const userText = (document.getElementById('scenePromptInput').value || '').trim();
-  const hasChip = appState.selectedPortraitIdx !== null || appState.selectedLandscapeIdx !== null || appState.selectedObjectIdxs.length > 0 || appState.selectedCameraIdxs.length > 0 || !!appState.activeSubjectId;
+  const hasChip = appState.selectedPortraitIdx !== null || appState.selectedLandscapeIdx !== null || appState.selectedObjectIdxs.length > 0 || appState.selectedCameraIdxs.length > 0 || appState.selectedCompositionIdxs.length > 0 || !!appState.activeSubjectId;
   if (!userText && !hasChip && !appState.refImageDataUrl && !appState.refImage2DataUrl) {
     showToast('プロンプトを入力するか、チップ・参照画像を選択してください');
     return;
@@ -4962,7 +5660,7 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
   const totalCount = [1, 2, 4].includes(appState.batchCount) ? appState.batchCount : 1;
   const baseSeed = (seedOverride !== null && Number.isFinite(Number(seedOverride)))
     ? Math.floor(Number(seedOverride))
-    : resolveBaseSeedForGeneration();
+    : resolveBaseSeedForGeneration(isRegen);
   const loading = document.getElementById('studioLoading');
   const loadingText = document.getElementById('studioLoadingText');
 
@@ -4982,6 +5680,7 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
       loadingText.textContent = msg;
     });
     const prompt = built.prompt;
+    const effectiveNegativePrompt = built.translatedNegativeText || negativePrompt;
     updatePromptPreview();
 
     for (let i = 0; i < totalCount; i++) {
@@ -4993,7 +5692,7 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
       let dataUrl;
       if (pid === 'alibaba') {
         dataUrl = await callAlibabaApi({
-          modelId: modelObj.id, apiKey, prompt, negativePrompt,
+          modelId: modelObj.id, apiKey, prompt, negativePrompt: effectiveNegativePrompt,
           refImageDataUrl: appState.refImageDataUrl,
           refImage2DataUrl: appState.refImage2DataUrl,
           seed: iterSeed, aspect, onStatus
@@ -5006,7 +5705,7 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
         });
       } else {
         dataUrl = await callFalApi({
-          modelId: modelObj.id, apiKey, prompt, negativePrompt,
+          modelId: modelObj.id, apiKey, prompt, negativePrompt: effectiveNegativePrompt,
           refImageDataUrl: appState.refImageDataUrl,
           refImage2DataUrl: appState.refImage2DataUrl,
           seed: iterSeed, aspect, onStatus
@@ -5202,7 +5901,7 @@ function updateStudioSectionSummaries() {
 
   const sChips = document.getElementById('studioSum-chips');
   if (sChips) {
-    const cnt = (appState.selectedPortraitIdx !== null ? 1 : 0) + (appState.selectedLandscapeIdx !== null ? 1 : 0) + appState.selectedObjectIdxs.length + appState.selectedCameraIdxs.length;
+    const cnt = (appState.selectedPortraitIdx !== null ? 1 : 0) + (appState.selectedLandscapeIdx !== null ? 1 : 0) + appState.selectedObjectIdxs.length + appState.selectedCameraIdxs.length + appState.selectedCompositionIdxs.length;
     sChips.textContent = cnt > 0 ? `${cnt}件選択中` : '未選択';
   }
 
@@ -5590,7 +6289,8 @@ function updateChipCategoryBadges() {
     portraits: appState.selectedPortraitIdx !== null ? 1 : 0,
     landscapes: appState.selectedLandscapeIdx !== null ? 1 : 0,
     objects: appState.selectedObjectIdxs.length,
-    cameras: appState.selectedCameraIdxs.length
+    cameras: appState.selectedCameraIdxs.length,
+    compositions: appState.selectedCompositionIdxs.length
   };
   Object.keys(counts).forEach(k => {
     const sec = document.getElementById('chipSec-' + k);
@@ -5612,6 +6312,7 @@ function renderAllChips() {
   renderSingleChipGroup('landscapeChips', appState.landscapeChips, 'landscapes', appState.selectedLandscapeIdx);
   renderMultiChipGroup('objectChips', appState.objectChips, 'objects', appState.selectedObjectIdxs);
   renderMultiChipGroup('cameraChips', appState.cameraChips, 'cameras', appState.selectedCameraIdxs);
+  renderMultiChipGroup('compositionChips', appState.compositionChips, 'compositions', appState.selectedCompositionIdxs);
 
   updateChipCategoryBadges();
   document.getElementById('chipsContainer').classList.toggle('edit-chips-mode', appState.chipEditMode);
@@ -5657,6 +6358,11 @@ function handleChipClick(catKey, idx) {
       appState.selectedCameraIdxs = appState.selectedCameraIdxs
         .filter(i => i !== idx)
         .map(i => (i > idx ? i - 1 : i));
+    } else if (catKey === 'compositions') {
+      appState.compositionChips.splice(idx, 1);
+      appState.selectedCompositionIdxs = appState.selectedCompositionIdxs
+        .filter(i => i !== idx)
+        .map(i => (i > idx ? i - 1 : i));
     }
     saveMeta();
     renderAllChips();
@@ -5683,6 +6389,10 @@ function handleChipClick(catKey, idx) {
     const pos = appState.selectedCameraIdxs.indexOf(idx);
     if (pos >= 0) appState.selectedCameraIdxs.splice(pos, 1);
     else appState.selectedCameraIdxs.push(idx);
+  } else if (catKey === 'compositions') {
+    const pos = appState.selectedCompositionIdxs.indexOf(idx);
+    if (pos >= 0) appState.selectedCompositionIdxs.splice(pos, 1);
+    else appState.selectedCompositionIdxs.push(idx);
   }
   renderAllChips();
 }
@@ -5697,6 +6407,7 @@ function clearAllStudioChips() {
   appState.selectedLandscapeIdx = null;
   appState.selectedObjectIdxs = [];
   appState.selectedCameraIdxs = [];
+  appState.selectedCompositionIdxs = [];
   renderAllChips();
   showToast('チップの選択をすべて解除しました');
 }
@@ -5707,7 +6418,8 @@ function openAddChipModal(catKey) {
     portraits: '人物シチュエーションを追加',
     landscapes: '風景シチュエーションを追加',
     objects: '物の状態シチュエーションを追加',
-    cameras: 'カメラ・光ディテールを追加'
+    cameras: 'カメラ・光ディテールを追加',
+    compositions: '構図・フレーミングを追加'
   };
   document.getElementById('addChipTitle').textContent = titles[catKey] || 'チップを追加';
   document.getElementById('newChipLabel').value = '';
@@ -5727,6 +6439,7 @@ function saveNewChip() {
   else if (appState.addingChipCategory === 'landscapes') appState.landscapeChips.push({ label, prompt: promptTxt });
   else if (appState.addingChipCategory === 'objects') appState.objectChips.push({ label, prompt: promptTxt });
   else if (appState.addingChipCategory === 'cameras') appState.cameraChips.push({ label, prompt: promptTxt });
+  else if (appState.addingChipCategory === 'compositions') appState.compositionChips.push({ label, prompt: promptTxt });
   if (appState.addingChipCategory && appState.chipCollapsed[appState.addingChipCategory]) {
     appState.chipCollapsed[appState.addingChipCategory] = false;
   }
@@ -5741,10 +6454,12 @@ function resetAllChipsToDefault() {
   appState.landscapeChips = JSON.parse(JSON.stringify(DEFAULT_LANDSCAPE_CHIPS));
   appState.objectChips = JSON.parse(JSON.stringify(DEFAULT_OBJECT_CHIPS));
   appState.cameraChips = JSON.parse(JSON.stringify(DEFAULT_CAMERA_CHIPS));
+  appState.compositionChips = JSON.parse(JSON.stringify(DEFAULT_COMPOSITION_CHIPS));
   appState.selectedPortraitIdx = null;
   appState.selectedLandscapeIdx = null;
   appState.selectedObjectIdxs = [];
   appState.selectedCameraIdxs = [];
+  appState.selectedCompositionIdxs = [];
   appState.chipEditMode = false;
   saveMeta();
   renderAllChips();
@@ -5812,15 +6527,159 @@ function clearRefImage2(silent = false) {
 function renderCompositeModeUI() {
   const wrap = document.getElementById('compositeModeWrap');
   const chips = document.getElementById('compositeModeChips');
-  if (!wrap || !chips) return;
-  const visible = !!appState.refImage2DataUrl;
-  wrap.classList.toggle('visible', visible);
-  if (!visible) return;
-  chips.innerHTML = COMPOSITE_MODES.map(m => `
-    <button type="button" class="chip ${appState.compositeMode === m.id ? 'active' : ''}" onclick="selectCompositeMode('${m.id}')" title="${escapeHtml(m.desc)}">
-      ${escapeHtml(m.label)}
-    </button>
+  if (wrap && chips) {
+    const visible = !!appState.refImage2DataUrl;
+    wrap.classList.toggle('visible', visible);
+    if (visible) {
+      chips.innerHTML = COMPOSITE_MODES.map(m => `
+        <button type="button" class="chip ${appState.compositeMode === m.id ? 'active' : ''}" onclick="selectCompositeMode('${m.id}')" title="${escapeHtml(m.desc)}">
+          ${escapeHtml(m.label)}
+        </button>
+      `).join('');
+    }
+  }
+  renderRefQuickTemplates();
+}
+
+function renderRefQuickTemplates() {
+  const wrap = document.getElementById('refQuickTemplatesWrap');
+  const list = document.getElementById('refQuickTemplatesList');
+  if (!wrap || !list) return;
+  const hasAnyRef = !!(appState.refImageDataUrl || appState.refImage2DataUrl);
+  wrap.classList.toggle('visible', hasAnyRef);
+  if (!hasAnyRef) return;
+  list.innerHTML = REF_EDIT_TEMPLATES.map(t => `
+    <button type="button" class="chip" onclick="applyRefEditTemplate('${t.id}')">${escapeHtml(t.label)}</button>
   `).join('');
+}
+
+function applyRefEditTemplate(tplId) {
+  const tpl = REF_EDIT_TEMPLATES.find(t => t.id === tplId);
+  if (!tpl) return;
+  const ta = document.getElementById('scenePromptInput');
+  if (!ta) return;
+  if (tpl.mode && appState.refImage2DataUrl) {
+    appState.compositeMode = tpl.mode;
+    saveMeta();
+    renderCompositeModeUI();
+  }
+  const cur = ta.value.trim();
+  ta.value = cur ? `${tpl.text}\n${cur}` : tpl.text;
+  if (appState.studioSectionsCollapsed.prompt) {
+    appState.studioSectionsCollapsed.prompt = false;
+    applyStudioSectionsUI();
+    saveMeta();
+  }
+  updatePromptPreview();
+  ta.focus();
+  showToast(`「${tpl.label}」の指示テンプレートを挿入しました`);
+}
+
+/* --- Style & Mood Presets (Pillar 2) --- */
+function renderStylePresets() {
+  const el = document.getElementById('stylePresetList');
+  if (!el) return;
+  const list = appState.stylePresets || [];
+  if (!list.length) {
+    el.innerHTML = `<span style="font-size:0.7rem; color:var(--text-muted);">未保存（照明・カメラ・構図・表現モードを名前付きで保存して連作できます）</span>`;
+    return;
+  }
+  el.innerHTML = list.map(sp => `
+    <div class="style-preset-pill" onclick="applyStylePreset('${escapeAttr(sp.id)}')" title="タップで世界観・カメラ・照明設定を適用（入力プロンプトは維持）">
+      ${sp.thumb ? `<img src="${sp.thumb}" alt="">` : '<span>🎨</span>'}
+      <span>${escapeHtml(sp.name)}</span>
+      <button type="button" class="style-preset-del" onclick="deleteStylePreset(event, '${escapeAttr(sp.id)}')" title="削除" aria-label="削除">×</button>
+    </div>
+  `).join('');
+}
+
+function createSmallThumbDataUrl(dataUrl, maxDim = 96) {
+  return new Promise((resolve) => {
+    if (!dataUrl) { resolve(''); return; }
+    loadImage(dataUrl).then(img => {
+      const w = img.naturalWidth || img.width || 1;
+      const h = img.naturalHeight || img.height || 1;
+      const scale = Math.min(1, maxDim / Math.max(w, h));
+      const c = document.createElement('canvas');
+      c.width = Math.max(16, Math.round(w * scale));
+      c.height = Math.max(16, Math.round(h * scale));
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL('image/jpeg', 0.72));
+    }).catch(() => resolve(''));
+  });
+}
+
+async function saveCurrentStylePreset() {
+  const mode = getActiveExpressionMode();
+  const defName = `${mode.label.slice(0, 8)}スタイル ${appState.stylePresets.length + 1}`;
+  const name = (window.prompt('スタイル＆ムードプリセット名を入力してください（照明・カメラ・構図・表現モードを保存します）', defName) || '').trim();
+  if (!name) return;
+  const thumbSrc = appState.currentResult?.dataUrl || appState.refImage2DataUrl || appState.refImageDataUrl || '';
+  const thumb = await createSmallThumbDataUrl(thumbSrc, 96);
+  const preset = {
+    id: 'sp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    name: name.slice(0, 36),
+    modeTab: appState.modeTab,
+    realismMode: appState.realismMode,
+    logoMode: appState.logoMode,
+    logoBg: appState.logoBg,
+    aspectId: appState.aspectId,
+    autoEnhance: !!appState.autoEnhance,
+    cameraLabels: appState.selectedCameraIdxs.map(i => appState.cameraChips[i]?.label).filter(Boolean),
+    objectLabels: appState.selectedObjectIdxs.map(i => appState.objectChips[i]?.label).filter(Boolean),
+    compLabels: appState.selectedCompositionIdxs.map(i => appState.compositionChips[i]?.label).filter(Boolean),
+    negativePrompt: (document.getElementById('negativePromptInput')?.value || '').trim(),
+    thumb,
+    createdAt: Date.now()
+  };
+  appState.stylePresets.unshift(preset);
+  if (appState.stylePresets.length > 20) appState.stylePresets.length = 20;
+  saveMeta();
+  renderStylePresets();
+  showToast(`スタイル「${preset.name}」を保存しました！`);
+}
+
+function applyStylePreset(id) {
+  const sp = (appState.stylePresets || []).find(x => x.id === id);
+  if (!sp) return;
+  if (sp.modeTab === 'logo' || sp.modeTab === 'real') appState.modeTab = sp.modeTab;
+  if (sp.realismMode && REALISM_MODES.some(m => m.id === sp.realismMode)) appState.realismMode = sp.realismMode;
+  if (sp.logoMode && LOGO_MODES.some(m => m.id === sp.logoMode)) appState.logoMode = sp.logoMode;
+  if (sp.logoBg === 'white' || sp.logoBg === 'black') appState.logoBg = sp.logoBg;
+  if (sp.aspectId && ASPECT_PRESETS.some(a => a.id === sp.aspectId)) appState.aspectId = sp.aspectId;
+  if (typeof sp.autoEnhance === 'boolean') {
+    appState.autoEnhance = sp.autoEnhance;
+    const ae = document.getElementById('autoEnhanceToggle');
+    if (ae) ae.checked = appState.autoEnhance;
+  }
+  const mapLabelsToIdxs = (chips, labels) => {
+    if (!Array.isArray(labels)) return [];
+    const set = new Set(labels);
+    const out = [];
+    chips.forEach((c, idx) => { if (c && set.has(c.label)) out.push(idx); });
+    return out;
+  };
+  appState.selectedCameraIdxs = mapLabelsToIdxs(appState.cameraChips, sp.cameraLabels);
+  appState.selectedObjectIdxs = mapLabelsToIdxs(appState.objectChips, sp.objectLabels);
+  appState.selectedCompositionIdxs = mapLabelsToIdxs(appState.compositionChips, sp.compLabels);
+  const negEl = document.getElementById('negativePromptInput');
+  if (negEl && typeof sp.negativePrompt === 'string') negEl.value = sp.negativePrompt;
+
+  saveMeta();
+  renderRealismModes();
+  renderAspectPresets();
+  renderAllChips();
+  updatePromptPreview();
+  showToast(`スタイル「${sp.name}」を適用しました（主プロンプトは維持）`);
+}
+
+function deleteStylePreset(e, id) {
+  if (e) e.stopPropagation();
+  appState.stylePresets = (appState.stylePresets || []).filter(x => x.id !== id);
+  saveMeta();
+  renderStylePresets();
+  showToast('スタイルプリセットを削除しました');
 }
 
 function selectCompositeMode(modeId) {
@@ -5894,6 +6753,7 @@ async function openCurrentStudioInEditor() {
     appState.adjustSourceImg = img;
     appState.adjust = createDefaultAdjust();
     appState.adjustUndoStack = [];
+    appState.upscaleBackup = null;
     appState.adjustComparing = false;
     appState.adjustHoldComparing = false;
     updateEditorSaveCategoryLabel();
@@ -5924,10 +6784,12 @@ async function clearEditorImage() {
   appState.adjustSourceImg = null;
   appState.adjust = createDefaultAdjust();
   appState.adjustUndoStack = [];
+  appState.upscaleBackup = null;
   appState.adjustComparing = false;
   appState.adjustHoldComparing = false;
   syncAdjustControlsUI();
   renderEditorPreviewStage();
+  updateUpscalePanelUI();
   updateEditorButtons();
   await saveStudioDraftNow();
   showToast('編集中の画像と現像パラメータをクリアしました');
@@ -5936,7 +6798,7 @@ async function clearEditorImage() {
 function updateStudioButtons() {
   const has = !!(appState.currentResult && appState.currentResult.dataUrl);
   const busy = appState.isBusy;
-  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'sendStampFlowBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn', 'clearStudioPreviewBtn'];
+  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'setRef2StudioBtn', 'studioImg2PromptBtn', 'sendStampFlowBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn', 'clearStudioPreviewBtn'];
   ids.forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = !has;
@@ -6805,20 +7667,27 @@ function updateEditorExportAccSummary() {
   el.textContent = `${geom.cropW}×${geom.cropH} / ${catLabel}`;
 }
 
-function toggleEditorToolsPanel() {
-  appState.editorToolsCollapsed = !appState.editorToolsCollapsed;
+function applyEditorPanelsCollapseUI() {
   const panel = document.getElementById('editorToolsPanel');
   const btn = document.getElementById('editorToolsCollapseBtn');
-  if (panel) panel.classList.toggle('editor-panel-collapsed', appState.editorToolsCollapsed);
+  if (panel) panel.classList.toggle('editor-panel-collapsed', !!appState.editorToolsCollapsed);
   if (btn) btn.textContent = appState.editorToolsCollapsed ? '▸ 展開する' : '▾ 折りたたむ';
+  const wrap = document.getElementById('editorMenuWrap');
+  const mbtn = document.getElementById('editorMenuToggleBtn');
+  if (wrap) wrap.classList.toggle('collapsed', !!appState.editorMenuCollapsed);
+  if (mbtn) mbtn.textContent = appState.editorMenuCollapsed ? '▸ 操作メニュー' : '▾ 操作メニュー';
+}
+
+function toggleEditorToolsPanel() {
+  appState.editorToolsCollapsed = !appState.editorToolsCollapsed;
+  saveMeta();
+  applyEditorPanelsCollapseUI();
 }
 
 function toggleEditorMenu() {
   appState.editorMenuCollapsed = !appState.editorMenuCollapsed;
-  const wrap = document.getElementById('editorMenuWrap');
-  const btn = document.getElementById('editorMenuToggleBtn');
-  if (wrap) wrap.classList.toggle('collapsed', appState.editorMenuCollapsed);
-  if (btn) btn.textContent = appState.editorMenuCollapsed ? '▸ 操作メニュー' : '▾ 操作メニュー';
+  saveMeta();
+  applyEditorPanelsCollapseUI();
 }
 
 function toggleAdjustSection(panelId) {
@@ -7034,7 +7903,7 @@ function autoEnhanceEditorImage() {
 }
 
 function selectAdjustTool(toolKey, silent = false) {
-  const valid = ['look', 'tune', 'detail', 'drama', 'blur', 'selective', 'grad', 'frame', 'crop', 'stack'];
+  const valid = ['look', 'tune', 'detail', 'drama', 'blur', 'selective', 'grad', 'frame', 'crop', 'upscale', 'stack'];
   appState.activeAdjustTool = valid.includes(toolKey) ? toolKey : 'look';
   document.querySelectorAll('#snapseedToolGrid .snapseed-tool-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.tool === appState.activeAdjustTool);
@@ -7043,8 +7912,181 @@ function selectAdjustTool(toolKey, silent = false) {
     p.classList.toggle('active', p.id === 'toolPanel-' + appState.activeAdjustTool);
   });
   if (appState.activeAdjustTool === 'stack') renderEditStackUI();
+  if (appState.activeAdjustTool === 'upscale') updateUpscalePanelUI();
   updateStageInteractiveOverlay();
   if (!silent) scheduleDraftSave(500);
+}
+
+/* --- High-Resolution Upscale (Pillar 3) --- */
+function computeUpscaleTargetDims(srcW, srcH, scale) {
+  const MAX_EDGE = 4096;
+  let tw = Math.round(srcW * scale);
+  let th = Math.round(srcH * scale);
+  const maxSide = Math.max(tw, th);
+  if (maxSide > MAX_EDGE) {
+    const ratio = MAX_EDGE / maxSide;
+    tw = Math.max(1, Math.round(tw * ratio));
+    th = Math.max(1, Math.round(th * ratio));
+  }
+  return { width: tw, height: th };
+}
+
+function selectUpscaleScale(scale) {
+  appState.upscaleScale = [1.5, 2, 4].includes(Number(scale)) ? Number(scale) : 2;
+  document.querySelectorAll('#upscaleScaleRow .upscale-scale-btn').forEach(b => {
+    b.classList.toggle('active', Number(b.dataset.scale) === appState.upscaleScale);
+  });
+  updateUpscalePanelUI();
+}
+
+function onUpscaleSharpenInput(val) {
+  appState.upscaleSharpen = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+  const lbl = document.getElementById('upscaleSharpenVal');
+  if (lbl) lbl.textContent = `${appState.upscaleSharpen}%`;
+}
+
+function updateUpscalePanelUI() {
+  const curEl = document.getElementById('upscaleCurDim');
+  const tgtEl = document.getElementById('upscaleTargetDim');
+  const applyBtn = document.getElementById('applyUpscaleBtn');
+  const undoBtn = document.getElementById('undoUpscaleBtn');
+  const has = !!(appState.editorResult && appState.adjustSourceImg);
+  if (!has) {
+    if (curEl) curEl.textContent = '未読込';
+    if (tgtEl) tgtEl.textContent = '-';
+    if (applyBtn) applyBtn.disabled = true;
+    if (undoBtn) undoBtn.disabled = true;
+    return;
+  }
+  const w = appState.adjustSourceImg.naturalWidth || appState.adjustSourceImg.width;
+  const h = appState.adjustSourceImg.naturalHeight || appState.adjustSourceImg.height;
+  const target = computeUpscaleTargetDims(w, h, appState.upscaleScale || 2);
+  if (curEl) curEl.textContent = `${w}×${h}px`;
+  if (tgtEl) tgtEl.textContent = `${target.width}×${target.height}px`;
+  if (applyBtn) applyBtn.disabled = (target.width <= w && target.height <= h);
+  if (undoBtn) undoBtn.disabled = !appState.upscaleBackup;
+}
+
+function applyUnsharpDetailPass(canvas, amountPct) {
+  if (!amountPct || amountPct <= 0) return;
+  const w = canvas.width;
+  const h = canvas.height;
+  const ctx = canvas.getContext('2d');
+  const srcData = ctx.getImageData(0, 0, w, h);
+  const d = srcData.data;
+  const copy = new Uint8ClampedArray(d);
+  const amt = (amountPct / 100) * 0.65;
+  const stride = w * 4;
+  for (let y = 1; y < h - 1; y++) {
+    let idx = y * stride + 4;
+    for (let x = 1; x < w - 1; x++) {
+      for (let c = 0; c < 3; c++) {
+        const i = idx + c;
+        const blur = (copy[i - stride] + copy[i + stride] + copy[i - 4] + copy[i + 4] + copy[i] * 2) / 6;
+        const diff = copy[i] - blur;
+        if (Math.abs(diff) > 2) {
+          d[i] = Math.max(0, Math.min(255, Math.round(copy[i] + diff * amt)));
+        }
+      }
+      idx += 4;
+    }
+  }
+  ctx.putImageData(srcData, 0, 0);
+}
+
+async function applyEditorUpscale() {
+  if (!appState.editorResult || !appState.adjustSourceImg) {
+    showToast('先に画像を読み込んでください', true);
+    return;
+  }
+  const srcImg = appState.adjustSourceImg;
+  const origW = srcImg.naturalWidth || srcImg.width;
+  const origH = srcImg.naturalHeight || srcImg.height;
+  const target = computeUpscaleTargetDims(origW, origH, appState.upscaleScale || 2);
+  if (target.width <= origW && target.height <= origH) {
+    showToast('すでに最大解像度（4096px）に達しています');
+    return;
+  }
+  const btn = document.getElementById('applyUpscaleBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '高解像度化中…'; }
+  try {
+    if (!appState.upscaleBackup) {
+      appState.upscaleBackup = {
+        dataUrl: appState.editorResult.dataUrl,
+        width: origW,
+        height: origH
+      };
+    }
+    // Progressive multi-step bicubic scaling (<= 1.5x per step)
+    let curCanvas = document.createElement('canvas');
+    curCanvas.width = origW;
+    curCanvas.height = origH;
+    curCanvas.getContext('2d').drawImage(srcImg, 0, 0, origW, origH);
+
+    let cw = origW;
+    let ch = origH;
+    while (cw < target.width || ch < target.height) {
+      const nextW = Math.min(target.width, Math.round(cw * 1.45));
+      const nextH = Math.min(target.height, Math.round(ch * 1.45));
+      const stepCanvas = document.createElement('canvas');
+      stepCanvas.width = nextW;
+      stepCanvas.height = nextH;
+      const sctx = stepCanvas.getContext('2d');
+      sctx.imageSmoothingEnabled = true;
+      sctx.imageSmoothingQuality = 'high';
+      sctx.drawImage(curCanvas, 0, 0, nextW, nextH);
+      curCanvas = stepCanvas;
+      cw = nextW;
+      ch = nextH;
+    }
+
+    if (appState.upscaleSharpen > 0) {
+      applyUnsharpDetailPass(curCanvas, appState.upscaleSharpen);
+    }
+
+    const newDataUrl = curCanvas.toDataURL('image/png');
+    const newImg = await loadImage(newDataUrl);
+    appState.editorResult = {
+      ...appState.editorResult,
+      dataUrl: newDataUrl,
+      width: target.width,
+      height: target.height
+    };
+    appState.adjustSourceImg = newImg;
+    renderEditorPreviewStage();
+    updateEditorButtons();
+    updateUpscalePanelUI();
+    saveStudioDraftNow();
+    showToast(`高解像度化完了！（${origW}×${origH} → ${target.width}×${target.height}px）`);
+  } catch (err) {
+    showToast('アップスケールに失敗しました: ' + (err.message || err), true);
+  } finally {
+    if (btn) { btn.textContent = '✨ アップスケール実行'; }
+    updateUpscalePanelUI();
+  }
+}
+
+async function undoEditorUpscale() {
+  if (!appState.upscaleBackup || !appState.editorResult) return;
+  try {
+    const bk = appState.upscaleBackup;
+    const img = await loadImage(bk.dataUrl);
+    appState.editorResult = {
+      ...appState.editorResult,
+      dataUrl: bk.dataUrl,
+      width: bk.width,
+      height: bk.height
+    };
+    appState.adjustSourceImg = img;
+    appState.upscaleBackup = null;
+    renderEditorPreviewStage();
+    updateEditorButtons();
+    updateUpscalePanelUI();
+    saveStudioDraftNow();
+    showToast(`元の解像度（${bk.width}×${bk.height}px）に戻しました`);
+  } catch (e) {
+    showToast('元サイズへの復元に失敗しました', true);
+  }
 }
 
 function pushAdjustUndo() {
@@ -7570,6 +8612,7 @@ async function handleAdjustLocalUpload(e) {
     appState.adjustSourceImg = img;
     appState.adjust = createDefaultAdjust();
     appState.adjustUndoStack = [];
+    appState.upscaleBackup = null;
     appState.adjustComparing = false;
     appState.adjustHoldComparing = false;
     if (ratioGuess === '16:9') appState.editorSaveCategory = 'pc_wall';
@@ -7611,6 +8654,7 @@ async function openSceneInAdjustMode(sceneId) {
     appState.adjustSourceImg = img;
     appState.adjust = createDefaultAdjust();
     appState.adjustUndoStack = [];
+    appState.upscaleBackup = null;
     appState.adjustComparing = false;
     appState.adjustHoldComparing = false;
     closeDetailModal();
@@ -8517,6 +9561,64 @@ function updateProviderStudioUI() {
   const warn = document.getElementById('apiKeyWarn');
   document.getElementById('apiKeyWarnText').textContent = `${meta.fullName} のAPIキーが未設定です。`;
   warn.style.display = hasKey ? 'none' : 'block';
+  renderSmartRouteBar();
+}
+
+function getModelUseCaseBadge(modelObj, pid) {
+  if (modelObj && modelObj.useCaseBadge) return modelObj.useCaseBadge;
+  if (pid === 'fal') return '📸 写実・FLUX系';
+  if (pid === 'gemini') return '🧩 合成・文脈編集';
+  return '🔤 文字・デザイン';
+}
+
+function toggleSmartRouteBar() {
+  appState.smartRouteCollapsed = !appState.smartRouteCollapsed;
+  saveMeta();
+  const wrap = document.getElementById('smartRouteWrap');
+  if (wrap) wrap.classList.toggle('collapsed', !!appState.smartRouteCollapsed);
+}
+
+function renderSmartRouteBar() {
+  const wrap = document.getElementById('smartRouteWrap');
+  const grid = document.getElementById('smartRouteGrid');
+  const badge = document.getElementById('smartRouteActiveBadge');
+  if (!grid) return;
+  if (wrap) wrap.classList.toggle('collapsed', !!appState.smartRouteCollapsed);
+
+  const curPid = getActiveProviderId();
+  const curModel = getActiveModelObj(curPid);
+  if (badge) badge.textContent = getModelUseCaseBadge(curModel, curPid);
+
+  grid.innerHTML = SMART_ROUTE_PRESETS.map(p => {
+    const list = p.provider === 'alibaba' ? appState.alibabaModels : (p.provider === 'gemini' ? appState.geminiModels : appState.falModels);
+    const mObj = (list || []).find(x => x.id === p.modelId);
+    const costStr = mObj ? formatUnitCost(getModelUnitCost(mObj)) : '$0.030';
+    const isActive = curPid === p.provider && curModel.id === p.modelId;
+    const hasKey = !!getActiveApiKey(p.provider);
+    return `
+      <button type="button" class="smart-route-btn ${isActive ? 'active' : ''} ${hasKey ? '' : 'no-key'}" onclick="applySmartRoutePreset('${p.id}')" title="${escapeHtml(AI_PROVIDERS[p.provider].fullName)} / ${escapeHtml(p.shortModel)} (${costStr}/枚)${hasKey ? '' : ' ※APIキー未設定'}">
+        <span class="smart-route-tag">${escapeHtml(p.tag)}</span>
+        <span class="smart-route-sub">${escapeHtml(p.shortModel)}・${costStr}${hasKey ? '' : ' 🔑'}</span>
+      </button>`;
+  }).join('');
+}
+
+function applySmartRoutePreset(presetId) {
+  const p = SMART_ROUTE_PRESETS.find(x => x.id === presetId);
+  if (!p) return;
+  appState.aiProvider = p.provider;
+  if (p.provider === 'alibaba') appState.alibabaModelId = p.modelId;
+  else if (p.provider === 'gemini') appState.geminiModelId = p.modelId;
+  else if (p.provider === 'fal') appState.falModelId = p.modelId;
+  saveMeta();
+  updateProviderSettingsUI();
+  renderAllModelLists();
+  updatePromptPreview();
+  const hasKey = !!getActiveApiKey(p.provider);
+  showToast(hasKey
+    ? `「${p.tag}」推奨モデル（${p.shortModel}）へ切り替えました`
+    : `${p.shortModel} へ切替済（${AI_PROVIDERS[p.provider].name}のAPIキーを設定画面で登録してください）`
+  );
 }
 
 function selectAiProvider(pid) {
@@ -8598,6 +9700,7 @@ function renderModelListFor(pid) {
           <div class="model-name">
             <span>${isSel ? '●' : '○'} ${escapeHtml(m.name)}</span>
             <span class="cost-badge">約${formatUnitCost(getModelUnitCost(m))}/枚</span>
+            <span class="usecase-badge">${escapeHtml(getModelUseCaseBadge(m, pid))}</span>
             ${m.recommended ? '<span class="rec-badge">推奨</span>' : ''}
           </div>
           <div class="model-id">${escapeHtml(m.id)}</div>
@@ -8734,6 +9837,8 @@ function exportBackupJson() {
     landscapeChips: appState.landscapeChips,
     objectChips: appState.objectChips,
     cameraChips: appState.cameraChips,
+    compositionChips: appState.compositionChips,
+    stylePresets: appState.stylePresets,
     scenes: appState.scenes
   };
   downloadBlob(
@@ -8784,6 +9889,8 @@ async function importBackupJson(event) {
     if (Array.isArray(data.landscapeChips)) appState.landscapeChips = data.landscapeChips;
     if (Array.isArray(data.objectChips)) appState.objectChips = data.objectChips;
     if (Array.isArray(data.cameraChips)) appState.cameraChips = data.cameraChips;
+    if (Array.isArray(data.compositionChips)) appState.compositionChips = data.compositionChips;
+    if (Array.isArray(data.stylePresets)) appState.stylePresets = data.stylePresets.filter(x => x && x.id && x.name);
 
     let restoredCount = 0;
     if (Array.isArray(data.scenes)) {
@@ -8802,6 +9909,7 @@ async function importBackupJson(event) {
     updateProviderSettingsUI();
     renderAllModelLists();
     renderMySubjects();
+    renderStylePresets();
     renderAllChips();
     updateSaveCategoryLabel();
     updateStatsUI();
@@ -8846,12 +9954,14 @@ function switchView(viewName) {
 }
 
 let toastTimer = null;
-function showToast(msg) {
+function showToast(msg, isError = false) {
   const el = document.getElementById('toast');
+  if (!el) return;
   el.textContent = msg;
+  el.classList.toggle('error', !!isError);
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  toastTimer = setTimeout(() => el.classList.remove('show'), isError ? 3800 : 2800);
 }
 
 function escapeHtml(str) {
@@ -8909,8 +10019,10 @@ async function initApp() {
 
   applyStudioSectionsUI();
   applyEditorExportAccordionUI();
+  applyEditorPanelsCollapseUI();
   renderNegativePresetChips();
   renderRealismModes();
+  renderStylePresets();
   renderAspectPresets();
   renderMySubjects();
   renderCompositeModeUI();
@@ -8934,8 +10046,11 @@ async function initApp() {
   initSliderScrollGuards();
   initAppLifecycleHooks();
   await restoreStudioDraftIfAvailable();
+  updateUpscalePanelUI();
+  initStampFlowBridgeListeners();
+  await checkStampFlowIncoming(false);
   const savedView = safeGetLS('sc_activeView', 'studio');
-  if (savedView && savedView !== 'studio') {
+  if (savedView && savedView !== 'studio' && !appState.stampFlowIncoming) {
     switchView(savedView);
   }
 }
