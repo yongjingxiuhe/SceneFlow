@@ -1764,6 +1764,138 @@
         padding: 5px 6px;
       }
     }
+    /* --- Prompt Clear Toolbar & Preset Recipes --- */
+    .prompt-input-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .prompt-char-count {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .prompt-clear-btn {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+    .prompt-clear-btn:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.6);
+      color: #fecaca;
+    }
+    .recipe-subhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin: 2px 0 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .recipe-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      min-width: 0;
+    }
+    .recipe-card:hover {
+      border-color: var(--primary);
+      background: var(--surface-2);
+    }
+    .recipe-card.active {
+      border-color: var(--secondary);
+      background: rgba(6, 182, 212, 0.12);
+      box-shadow: 0 0 0 1px var(--secondary) inset;
+    }
+    .recipe-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .recipe-card-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+      min-width: 0;
+    }
+    .recipe-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .recipe-tag {
+      font-size: 0.61rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .recipe-card-del {
+      flex-shrink: 0;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border-radius: 5px;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+    .recipe-card-del:hover {
+      background: rgba(239, 68, 68, 0.32);
+      color: #fff;
+    }
+    .recipe-divider {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.25);
+    }
+    .custom-preset-summary-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 430px) {
+      .recipe-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
 </style>
 </head>
 <body>
@@ -2072,6 +2204,32 @@
           </div>
         </div>
 
+        <!-- Section 5.5: プリセット・レシピ（プロンプト＋設定一括適用） -->
+        <div id="studioSec-recipe" class="studio-acc-sec">
+          <div class="studio-acc-head" onclick="toggleStudioSection('recipe')">
+            <div class="studio-acc-left">
+              <span class="studio-acc-caret">▾</span>
+              <span class="studio-acc-title">プリセット・レシピ</span>
+              <span id="studioSum-recipe" class="studio-acc-summary">おすすめ5件</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-xs" onclick="event.stopPropagation(); openSaveCustomPresetModal()">＋ 現在の設定をマイプリセット保存</button>
+          </div>
+          <div class="studio-acc-body">
+            <div class="recipe-subhead">
+              <span>✨ おすすめプリセット（プロンプト＋カメラ・照明・比率を一括反映）</span>
+            </div>
+            <div id="builtinRecipeGrid" class="recipe-grid"></div>
+
+            <div class="recipe-divider">
+              <div class="recipe-subhead">
+                <span>⭐ マイプリセット（保存済みレシピ）</span>
+                <button type="button" class="btn btn-outline btn-xs" onclick="openSaveCustomPresetModal()">＋ 現在の設定を保存</button>
+              </div>
+              <div id="customRecipeGrid" class="recipe-grid"></div>
+            </div>
+          </div>
+        </div>
+
         <!-- Section 6: プロンプト入力 -->
         <div id="studioSec-prompt" class="studio-acc-sec">
           <div class="studio-acc-head" onclick="toggleStudioSection('prompt')">
@@ -2082,12 +2240,20 @@
             </div>
           </div>
           <div class="studio-acc-body">
+            <div class="prompt-input-toolbar">
+              <span id="scenePromptCharCount" class="prompt-char-count">0文字</span>
+              <button type="button" id="clearScenePromptBtn" class="btn btn-outline btn-xs prompt-clear-btn" onclick="clearPromptField('scenePromptInput')" title="プロンプト入力をクリア">× クリア</button>
+            </div>
             <textarea id="scenePromptInput" class="form-textarea" placeholder="例：雨上がりの渋谷の裏通り、水たまりに映るネオン、傘をさす後ろ姿 / 朝焼けの富士山と湖面の逆さ富士" oninput="updatePromptPreview()"></textarea>
 
             <details class="prompt-preview-box" style="margin-top:8px;">
               <summary>ネガティブプロンプト（除外したい要素・任意）</summary>
               <div id="negativePresetChips" class="neg-chip-bar"></div>
-              <textarea id="negativePromptInput" class="form-textarea" style="margin-top:7px; min-height:58px;" placeholder="例：文字、UI、アイコン、ステータスバー、余計な人物、透かし、ぼやけ" oninput="updatePromptPreview()"></textarea>
+              <div class="prompt-input-toolbar" style="margin-top:6px;">
+                <span id="negativePromptCharCount" class="prompt-char-count">0文字</span>
+                <button type="button" id="clearNegPromptBtn" class="btn btn-outline btn-xs prompt-clear-btn" onclick="clearPromptField('negativePromptInput')" title="ネガティブプロンプトをクリア">× クリア</button>
+              </div>
+              <textarea id="negativePromptInput" class="form-textarea" style="min-height:58px;" placeholder="例：文字、UI、アイコン、ステータスバー、余計な人物、透かし、ぼやけ" oninput="updatePromptPreview()"></textarea>
             </details>
 
             <div class="seed-control-row">
@@ -3074,13 +3240,36 @@
       <span id="img2PromptLoadingText">マルチモーダルAIで画像を解析中…</span>
     </div>
     <div id="img2PromptBody">
-      <textarea id="img2PromptResultText" class="form-textarea" style="min-height:130px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;"></textarea>
+      <div class="prompt-input-toolbar">
+        <span id="img2PromptCharCount" class="prompt-char-count">0文字</span>
+        <button type="button" class="btn btn-outline btn-xs prompt-clear-btn" onclick="clearPromptField('img2PromptResultText')" title="プロンプトをクリア">× クリア</button>
+      </div>
+      <textarea id="img2PromptResultText" class="form-textarea" style="min-height:130px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" oninput="updatePromptCharCounts()"></textarea>
       <div class="btn-grid-2" style="margin-top:10px;">
         <button type="button" class="btn btn-primary" onclick="applyExtractedPrompt('replace')">置換して反映</button>
         <button type="button" class="btn btn-secondary" onclick="applyExtractedPrompt('append')">末尾に追記して反映</button>
         <button type="button" class="btn btn-outline" onclick="copyExtractedPrompt()">コピー</button>
         <button type="button" class="btn btn-outline" onclick="closeImg2PromptModal()">閉じる</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: SAVE CUSTOM PRESET ==================== -->
+<div id="saveCustomPresetModal" class="modal-backdrop" style="z-index:245;" onclick="if(event.target===this) closeSaveCustomPresetModal()">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="modal-header">
+      <h3>⭐ マイプリセットを保存</h3>
+      <button type="button" class="close-btn" onclick="closeSaveCustomPresetModal()">×</button>
+    </div>
+    <div style="margin-bottom:10px;">
+      <label for="customPresetTitleInput" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">プリセット名</label>
+      <input type="text" id="customPresetTitleInput" class="form-input" placeholder="例：夕暮れポートレート 85mm" onkeydown="if(event.key==='Enter'){saveCustomPresetFromModal();}">
+    </div>
+    <div id="customPresetSummaryBox" class="custom-preset-summary-box"></div>
+    <div class="btn-grid-2">
+      <button type="button" class="btn btn-outline" onclick="closeSaveCustomPresetModal()">キャンセル</button>
+      <button type="button" class="btn btn-primary" onclick="saveCustomPresetFromModal()">保存する</button>
     </div>
   </div>
 </div>
@@ -3146,6 +3335,69 @@ const SMART_ROUTE_PRESETS = [
   { id: 'photoreal',   tag: '📸 高精細写実',     provider: 'fal',     modelId: 'fal-ai/flux-2-pro',       shortModel: 'FLUX 2 Pro' },
   { id: 'text_design', tag: '🔤 文字・デザイン', provider: 'alibaba', modelId: 'qwen-image-3.0',          shortModel: 'Qwen 3.0' },
   { id: 'multi_edit',  tag: '🧩 合成・文脈編集', provider: 'gemini',  modelId: 'gemini-nano-banana-3',    shortModel: 'Nano Banana 3' }
+];
+
+const BUILTIN_RECIPE_PRESETS = [
+  {
+    id: 'recipe_natural_portrait',
+    title: '自然な人物スナップ（一眼レフ風）',
+    tags: ['85mm', '自然光・窓際', '3:4'],
+    modeTab: 'real',
+    realismMode: 'photo_hd',
+    logoMode: 'logo_minimal',
+    logoBg: 'white',
+    aspectId: '3:4',
+    cameraLabels: ['85mm単焦点・背景ボケ', '窓際のゴッドレイ（光条）'],
+    prompt: 'Candid natural portrait of a young woman standing near a sunlit window indoors, authentic unretouched skin texture with subtle natural pores and fine facial details, tactile woven knit sweater fabric texture, soft diffused natural window light, relaxed genuine expression, shot on full-frame DSLR with 85mm f/1.4 lens, creamy shallow depth of field, true-to-life natural color rendering without artificial beauty smoothing.'
+  },
+  {
+    id: 'recipe_leica_street',
+    title: '街角フィルムスナップ（Leica風）',
+    tags: ['35mm', '曇天・自然光', '16:9'],
+    modeTab: 'real',
+    realismMode: 'film_photo',
+    logoMode: 'logo_minimal',
+    logoBg: 'white',
+    aspectId: '16:9',
+    cameraLabels: ['35mmスナップ・標準画角', '曇天のやわらかい拡散光'],
+    prompt: 'Candid everyday Tokyo street snapshot captured on a Leica rangefinder with a 35mm lens, authentic Kodak Portra 400 analog color film aesthetic, subtle organic film grain, soft overcast natural daylight, quiet neighborhood storefront and passing pedestrian in natural unposed motion, understated nostalgic palette and gentle highlight roll-off.'
+  },
+  {
+    id: 'recipe_rainy_night',
+    title: '夜の雨上がりストリート（スマホ実写風）',
+    tags: ['24mm広角', '夜景・環境光', '9:16'],
+    modeTab: 'real',
+    realismMode: 'night_neon',
+    logoMode: 'logo_minimal',
+    logoBg: 'white',
+    aspectId: '9:16',
+    cameraLabels: ['24mm広角・ダイナミック構図', 'ブルーアワー・蒼い薄暮'],
+    prompt: 'Authentic handheld smartphone night photograph of a narrow Japanese city backstreet right after rain, glistening dark wet asphalt reflecting warm shopfront signs and distant neon lights, realistic low-light ambient street illumination, natural candid urban depth, subtle organic low-light sensor grain, unedited real-world street atmosphere.'
+  },
+  {
+    id: 'recipe_cafe_food',
+    title: 'カフェ・料理の自然光撮影',
+    tags: ['50mm', 'サイド光', '1:1'],
+    modeTab: 'real',
+    realismMode: 'macro_still',
+    logoMode: 'logo_minimal',
+    logoBg: 'white',
+    aspectId: '1:1',
+    cameraLabels: ['50mm標準・自然な遠近感', '窓際のゴッドレイ（光条）'],
+    prompt: 'Natural-light cafe tabletop food photography of a freshly poured hot cafe latte with delicate rising steam beside a flaky golden croissant on a handmade ceramic plate and a chilled water glass catching soft window reflections, directional side natural light from a nearby window, rich appetizing textures and fresh sizzle, rustic wooden table, shallow depth of field.'
+  },
+  {
+    id: 'recipe_modern_logo',
+    title: 'モダン・ベクターロゴデザイン',
+    tags: ['カメラ・照明なし', '1:1', '白背景'],
+    modeTab: 'logo',
+    realismMode: 'photo_hd',
+    logoMode: 'logo_minimal',
+    logoBg: 'white',
+    aspectId: '1:1',
+    cameraLabels: [],
+    prompt: 'Modern minimalist flat vector brand logo mark featuring a clean geometric mountain and wave emblem, bold balanced negative space, crisp razor-sharp vector curves, refined two-tone deep navy and cyan color palette, centered on a pure solid white background, high legibility and iconic simplicity.'
+  }
 ];
 
 const DEFAULT_COMPOSITION_CHIPS = [
@@ -3571,7 +3823,9 @@ let appState = {
   safeMargin: true,
   autoEnhance: true,
   saveCategory: 'pc_wall',
-  studioSectionsCollapsed: { mode: false, aspect: false, subject: false, ref: false, chips: false, prompt: false },
+  studioSectionsCollapsed: { mode: false, aspect: false, subject: false, ref: false, chips: false, recipe: false, prompt: false },
+  customPresets: [],
+  activeRecipeId: null,
   seedValue: '',
   seedLocked: false,
   batchCount: 1,
@@ -3828,6 +4082,10 @@ function loadSettings() {
     appState.stylePresets = Array.isArray(sp) ? sp.filter(x => x && x.id && x.name) : [];
   } catch (e) { appState.stylePresets = []; }
   try {
+    const cp = JSON.parse(safeGetLS('sc_custom_presets', '[]'));
+    appState.customPresets = Array.isArray(cp) ? cp.filter(x => x && x.id && x.title) : [];
+  } catch (e) { appState.customPresets = []; }
+  try {
     const cc = JSON.parse(safeGetLS('sc_chipCollapsed', 'null'));
     if (cc && typeof cc === 'object') appState.chipCollapsed = { portraits: !!cc.portraits, landscapes: !!cc.landscapes, objects: !!cc.objects, cameras: !!cc.cameras, compositions: !!cc.compositions };
   } catch (e) {}
@@ -3836,7 +4094,7 @@ function loadSettings() {
     if (sc && typeof sc === 'object') {
       appState.studioSectionsCollapsed = {
         mode: !!sc.mode, aspect: !!sc.aspect, subject: !!sc.subject,
-        ref: !!sc.ref, chips: !!sc.chips, prompt: !!sc.prompt
+        ref: !!sc.ref, chips: !!sc.chips, recipe: !!sc.recipe, prompt: !!sc.prompt
       };
     }
   } catch (e) {}
@@ -3889,6 +4147,7 @@ function saveMeta() {
   safeSetLS('sc_cameraChips', JSON.stringify(appState.cameraChips));
   safeSetLS('sc_compositionChips', JSON.stringify(appState.compositionChips));
   safeSetLS('sc_stylePresets', JSON.stringify(appState.stylePresets));
+  safeSetLS('sc_custom_presets', JSON.stringify(appState.customPresets));
   safeSetLS('sc_chipCollapsed', JSON.stringify(appState.chipCollapsed));
   safeSetLS('sc_studioSectionsCollapsed', JSON.stringify(appState.studioSectionsCollapsed));
   safeSetLS('sc_modeTab', appState.modeTab);
@@ -5152,6 +5411,7 @@ async function analyzeImageToPrompt(sourceType, overrideDataUrl = null) {
     const res = await callImageToPromptApi(payloadUrl, (msg) => { loadingTxt.textContent = msg; });
     meta.textContent = `解析完了 (${res.modelLabel})`;
     resultTa.value = res.text;
+    updatePromptCharCounts();
     loading.style.display = 'none';
     body.style.display = 'block';
     showToast('画像からプロンプトを作成しました！');
@@ -5761,7 +6021,230 @@ function toggleNegativePresetChip(chipId) {
   saveStudioDraftNow();
 }
 
+function updatePromptCharCounts() {
+  const pairs = [
+    ['scenePromptInput', 'scenePromptCharCount'],
+    ['negativePromptInput', 'negativePromptCharCount'],
+    ['img2PromptResultText', 'img2PromptCharCount']
+  ];
+  pairs.forEach(([inId, cntId]) => {
+    const inp = document.getElementById(inId);
+    const cnt = document.getElementById(cntId);
+    if (inp && cnt) cnt.textContent = `${inp.value.length}文字`;
+  });
+}
+
+function clearPromptField(inputId) {
+  const el = document.getElementById(inputId);
+  if (!el) return;
+  const hadText = el.value.length > 0;
+  el.value = '';
+  el.focus();
+  updatePromptCharCounts();
+  if (inputId === 'scenePromptInput' || inputId === 'negativePromptInput') {
+    if (inputId === 'scenePromptInput') appState.activeRecipeId = null;
+    renderRecipePresets();
+    updatePromptPreview();
+    saveStudioDraftNow();
+  }
+  if (hadText) showToast('プロンプトをクリアしました');
+}
+
+function renderRecipePresets() {
+  const builtinEl = document.getElementById('builtinRecipeGrid');
+  if (builtinEl) {
+    builtinEl.innerHTML = BUILTIN_RECIPE_PRESETS.map(r => `
+      <div class="recipe-card ${appState.activeRecipeId === r.id ? 'active' : ''}" onclick="applyRecipePreset('${escapeAttr(r.id)}', false)">
+        <div class="recipe-card-head">
+          <div class="recipe-card-title">${escapeHtml(r.title)}</div>
+        </div>
+        <div class="recipe-card-tags">
+          ${(r.tags || []).map(t => `<span class="recipe-tag">${escapeHtml(t)}</span>`).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  const customEl = document.getElementById('customRecipeGrid');
+  if (customEl) {
+    const list = appState.customPresets || [];
+    if (!list.length) {
+      customEl.innerHTML = `<div style="grid-column:1/-1; font-size:0.71rem; color:var(--text-muted); padding:4px 2px;">未保存（現在のプロンプト＋カメラ・照明・比率を名前付きで保存できます）</div>`;
+    } else {
+      customEl.innerHTML = list.map(r => {
+        const camCount = Array.isArray(r.cameraLabels) ? r.cameraLabels.length : 0;
+        const modeTag = r.modeTab === 'logo' ? 'ロゴ' : '写真';
+        return `
+          <div class="recipe-card ${appState.activeRecipeId === r.id ? 'active' : ''}" onclick="applyRecipePreset('${escapeAttr(r.id)}', true)">
+            <div class="recipe-card-head">
+              <div class="recipe-card-title">${escapeHtml(r.title)}</div>
+              <button type="button" class="recipe-card-del" onclick="requestDeleteCustomPreset(event, '${escapeAttr(r.id)}')" title="このマイプリセットを削除" aria-label="削除">×</button>
+            </div>
+            <div class="recipe-card-tags">
+              <span class="recipe-tag">${escapeHtml(r.aspectId || '16:9')}</span>
+              <span class="recipe-tag">${escapeHtml(modeTag)}</span>
+              <span class="recipe-tag">${camCount > 0 ? `カメラ・光 ${camCount}件` : 'カメラ・光なし'}</span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+  }
+
+  const sumEl = document.getElementById('studioSum-recipe');
+  if (sumEl) {
+    const cLen = (appState.customPresets || []).length;
+    sumEl.textContent = cLen > 0 ? `おすすめ${BUILTIN_RECIPE_PRESETS.length}件＋マイ${cLen}件` : `おすすめ${BUILTIN_RECIPE_PRESETS.length}件`;
+  }
+}
+
+function applyRecipePreset(id, isCustom = false) {
+  const list = isCustom ? (appState.customPresets || []) : BUILTIN_RECIPE_PRESETS;
+  const r = list.find(x => x.id === id);
+  if (!r) return;
+
+  appState.activeRecipeId = r.id;
+  appState.modeTab = r.modeTab === 'logo' ? 'logo' : 'real';
+  if (r.realismMode && REALISM_MODES.some(m => m.id === r.realismMode)) appState.realismMode = r.realismMode;
+  if (r.logoMode && LOGO_MODES.some(m => m.id === r.logoMode)) appState.logoMode = r.logoMode;
+  if (r.logoBg === 'white' || r.logoBg === 'black') appState.logoBg = r.logoBg;
+  if (r.aspectId && ASPECT_PRESETS.some(a => a.id === r.aspectId)) appState.aspectId = r.aspectId;
+
+  // Reset conflicting situation chips and apply recipe's camera/lighting chips
+  appState.selectedPortraitIdx = null;
+  appState.selectedLandscapeIdx = null;
+  appState.selectedObjectIdxs = [];
+  appState.selectedCompositionIdxs = [];
+
+  const mapLabelsToIdxs = (chips, labels) => {
+    if (!Array.isArray(labels) || !labels.length) return [];
+    const set = new Set(labels);
+    const out = [];
+    chips.forEach((c, idx) => { if (c && set.has(c.label)) out.push(idx); });
+    return out;
+  };
+  appState.selectedCameraIdxs = mapLabelsToIdxs(appState.cameraChips, r.cameraLabels || []);
+  if (Array.isArray(r.objectLabels)) {
+    appState.selectedObjectIdxs = mapLabelsToIdxs(appState.objectChips, r.objectLabels);
+  }
+  if (Array.isArray(r.compLabels)) {
+    appState.selectedCompositionIdxs = mapLabelsToIdxs(appState.compositionChips, r.compLabels);
+  }
+
+  const promptEl = document.getElementById('scenePromptInput');
+  if (promptEl && typeof r.prompt === 'string') {
+    promptEl.value = r.prompt;
+  }
+  if (typeof r.negativePrompt === 'string') {
+    const negEl = document.getElementById('negativePromptInput');
+    if (negEl) negEl.value = r.negativePrompt;
+  }
+
+  if (appState.studioSectionsCollapsed.prompt) {
+    appState.studioSectionsCollapsed.prompt = false;
+    applyStudioSectionsUI();
+  }
+
+  autoSuggestSaveCategory();
+  saveMeta();
+  renderRealismModes();
+  renderAspectPresets();
+  updateSafeMarginUI();
+  renderAllChips();
+  renderRecipePresets();
+  updatePromptPreview();
+  saveStudioDraftNow();
+  showToast(`プリセット「${r.title}」を適用しました`);
+}
+
+function openSaveCustomPresetModal() {
+  const promptText = (document.getElementById('scenePromptInput')?.value || '').trim();
+  const camLabels = appState.selectedCameraIdxs.map(i => appState.cameraChips[i]?.label).filter(Boolean);
+  const asp = getActiveAspect();
+  const mode = getActiveExpressionMode();
+
+  const titleEl = document.getElementById('customPresetTitleInput');
+  if (titleEl) {
+    const defTitle = promptText
+      ? promptText.slice(0, 18) + (promptText.length > 18 ? '…' : '')
+      : `マイプリセット ${(appState.customPresets || []).length + 1}`;
+    titleEl.value = defTitle;
+  }
+  const sumBox = document.getElementById('customPresetSummaryBox');
+  if (sumBox) {
+    sumBox.innerHTML = [
+      `<div><strong>比率・モード:</strong> ${escapeHtml(asp.ratio)} / ${escapeHtml(mode.label)}</div>`,
+      `<div><strong>カメラ・照明:</strong> ${camLabels.length ? escapeHtml(camLabels.join(' / ')) : 'なし（リセット）'}</div>`,
+      `<div><strong>プロンプト:</strong> ${promptText ? escapeHtml(promptText.slice(0, 90) + (promptText.length > 90 ? '…' : '')) : '（空欄）'}</div>`
+    ].join('');
+  }
+  document.getElementById('saveCustomPresetModal').classList.add('open');
+  if (titleEl) {
+    setTimeout(() => { titleEl.focus(); titleEl.select(); }, 40);
+  }
+}
+
+function closeSaveCustomPresetModal() {
+  document.getElementById('saveCustomPresetModal').classList.remove('open');
+}
+
+function saveCustomPresetFromModal() {
+  const titleEl = document.getElementById('customPresetTitleInput');
+  const title = (titleEl ? titleEl.value : '').trim();
+  if (!title) {
+    showToast('プリセット名を入力してください', true);
+    if (titleEl) titleEl.focus();
+    return;
+  }
+  const promptText = (document.getElementById('scenePromptInput')?.value || '').trim();
+  const negativePrompt = (document.getElementById('negativePromptInput')?.value || '').trim();
+  const cameraLabels = appState.selectedCameraIdxs.map(i => appState.cameraChips[i]?.label).filter(Boolean);
+  const objectLabels = appState.selectedObjectIdxs.map(i => appState.objectChips[i]?.label).filter(Boolean);
+  const compLabels = appState.selectedCompositionIdxs.map(i => appState.compositionChips[i]?.label).filter(Boolean);
+
+  if (!promptText && !cameraLabels.length && !objectLabels.length && !compLabels.length) {
+    showToast('プロンプトまたはカメラ・照明設定を入力してから保存してください', true);
+    return;
+  }
+
+  const item = {
+    id: 'cp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    title: title.slice(0, 48),
+    prompt: promptText,
+    negativePrompt,
+    modeTab: appState.modeTab,
+    realismMode: appState.realismMode,
+    logoMode: appState.logoMode,
+    logoBg: appState.logoBg,
+    aspectId: appState.aspectId,
+    cameraLabels,
+    objectLabels,
+    compLabels,
+    createdAt: Date.now()
+  };
+  appState.customPresets.unshift(item);
+  if (appState.customPresets.length > 40) appState.customPresets.length = 40;
+  appState.activeRecipeId = item.id;
+  saveMeta();
+  renderRecipePresets();
+  closeSaveCustomPresetModal();
+  showToast(`マイプリセット「${item.title}」を保存しました！`);
+}
+
+function requestDeleteCustomPreset(e, id) {
+  if (e) e.stopPropagation();
+  const target = (appState.customPresets || []).find(x => x.id === id);
+  if (!target) return;
+  confirmAction(`マイプリセット「${target.title}」を削除しますか？`, () => {
+    appState.customPresets = (appState.customPresets || []).filter(x => x.id !== id);
+    if (appState.activeRecipeId === id) appState.activeRecipeId = null;
+    saveMeta();
+    renderRecipePresets();
+    showToast(`マイプリセット「${target.title}」を削除しました`);
+  });
+}
+
 function updatePromptPreview() {
+  updatePromptCharCounts();
   renderNegativePresetChips();
   const el = document.getElementById('assembledPromptPreview');
   if (el) {
@@ -10169,6 +10652,7 @@ function exportBackupJson() {
     cameraChips: appState.cameraChips,
     compositionChips: appState.compositionChips,
     stylePresets: appState.stylePresets,
+    customPresets: appState.customPresets,
     scenes: appState.scenes
   };
   downloadBlob(
@@ -10232,6 +10716,7 @@ async function importBackupJson(event) {
     if (Array.isArray(data.cameraChips)) appState.cameraChips = data.cameraChips;
     if (Array.isArray(data.compositionChips)) appState.compositionChips = data.compositionChips;
     if (Array.isArray(data.stylePresets)) appState.stylePresets = data.stylePresets.filter(x => x && x.id && x.name);
+    if (Array.isArray(data.customPresets)) appState.customPresets = data.customPresets.filter(x => x && x.id && x.title);
 
     let restoredCount = 0;
     if (Array.isArray(data.scenes)) {
@@ -10251,6 +10736,7 @@ async function importBackupJson(event) {
     renderAllModelLists();
     renderMySubjects();
     renderStylePresets();
+    renderRecipePresets();
     renderAllChips();
     updateSaveCategoryLabel();
     updateStatsUI();
@@ -10330,6 +10816,7 @@ window.addEventListener('keydown', (e) => {
     sortModal: closeSortModal,
     addChipModal: closeAddChipModal,
     confirmModal: closeConfirmModal,
+    saveCustomPresetModal: closeSaveCustomPresetModal,
     img2PromptModal: closeImg2PromptModal,
     aiErrorModal: closeAiErrorModal
   }[topModal.id];
@@ -10364,6 +10851,7 @@ async function initApp() {
   renderNegativePresetChips();
   renderRealismModes();
   renderStylePresets();
+  renderRecipePresets();
   renderAspectPresets();
   renderMySubjects();
   renderCompositeModeUI();
