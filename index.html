@@ -525,6 +525,10 @@
   }
   .custom-model-inputs { display: flex; gap: 6px; flex-wrap: wrap; }
   .custom-model-inputs .form-input { flex: 1; min-width: 130px; }
+  .custom-model-inputs .form-input-cost { flex: 0 1 138px; min-width: 112px; }
+  .model-list-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin: 2px 0 10px; }
+  .model-delete-btn { flex-shrink: 0; min-width: 28px; height: 28px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; line-height: 1; }
+  .model-delete-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
   .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
   .stat-card {
@@ -2718,11 +2722,15 @@
 
           <h3><span>モデル一覧（切替）</span></h3>
           <div id="alibabaModelList"></div>
+          <div class="model-list-actions">
+            <button type="button" id="alibabaRestoreModelsBtn" class="btn btn-outline btn-xs" onclick="restoreDefaultModels('alibaba')">↺ 初期モデル一覧を復元</button>
+          </div>
 
           <h3><span>＋ カスタムモデルを追加</span></h3>
           <div class="custom-model-inputs">
             <input type="text" id="alibabaCustomModelId" class="form-input" placeholder="モデルID（例：qwen-image-3.0）">
             <input type="text" id="alibabaCustomModelLabel" class="form-input" placeholder="表示名">
+            <input type="number" id="alibabaCustomModelCost" class="form-input form-input-cost" step="0.001" min="0" placeholder="単価 $/枚（任意）">
             <button type="button" class="btn btn-accent btn-sm" onclick="addCustomModel('alibaba')">追加</button>
           </div>
         </div>
@@ -2740,11 +2748,15 @@
 
           <h3><span>モデル一覧（切替）</span></h3>
           <div id="geminiModelList"></div>
+          <div class="model-list-actions">
+            <button type="button" id="geminiRestoreModelsBtn" class="btn btn-outline btn-xs" onclick="restoreDefaultModels('gemini')">↺ 初期モデル一覧を復元</button>
+          </div>
 
           <h3><span>＋ カスタムモデルを追加</span></h3>
           <div class="custom-model-inputs">
             <input type="text" id="geminiCustomModelId" class="form-input" placeholder="モデルID（例：gemini-3.1-flash-lite-image）">
             <input type="text" id="geminiCustomModelLabel" class="form-input" placeholder="表示名">
+            <input type="number" id="geminiCustomModelCost" class="form-input form-input-cost" step="0.001" min="0" placeholder="単価 $/枚（任意）">
             <button type="button" class="btn btn-accent btn-sm" onclick="addCustomModel('gemini')">追加</button>
           </div>
         </div>
@@ -2762,11 +2774,15 @@
 
           <h3><span>モデル一覧（切替）</span></h3>
           <div id="falModelList"></div>
+          <div class="model-list-actions">
+            <button type="button" id="falRestoreModelsBtn" class="btn btn-outline btn-xs" onclick="restoreDefaultModels('fal')">↺ 初期モデル一覧を復元</button>
+          </div>
 
           <h3><span>＋ カスタムモデルを追加</span></h3>
           <div class="custom-model-inputs">
             <input type="text" id="falCustomModelId" class="form-input" placeholder="モデルID（例：fal-ai/flux-2-pro）">
             <input type="text" id="falCustomModelLabel" class="form-input" placeholder="表示名">
+            <input type="number" id="falCustomModelCost" class="form-input form-input-cost" step="0.001" min="0" placeholder="単価 $/枚（任意）">
             <button type="button" class="btn btn-accent btn-sm" onclick="addCustomModel('fal')">追加</button>
           </div>
         </div>
@@ -3114,15 +3130,15 @@ const DEFAULT_ALIBABA_MODELS = [
 const DEFAULT_GEMINI_MODELS = [
   { id: 'gemini-nano-banana-3',        name: 'Nano Banana 3',               desc: '最新世代・1K標準出力で高精細かつ高コスパな画像生成・編集モデル', estCost: 0.034, recommended: true,  useCaseBadge: '🧩 複数合成・文脈編集' },
   { id: 'gemini-3.1-flash-lite-image', name: 'Gemini 3.1 Flash Lite Image', desc: '超高速・低コストな画像生成モデル',           estCost: 0.025, recommended: true,  useCaseBadge: '⚡ 高速・低コスト' },
-  { id: 'gemini-nano-banana-2.1',      name: 'Nano Banana 2.1',             desc: '最新世代・画質と指示追従のバランスが優秀',   estCost: 0.039, recommended: true,  useCaseBadge: '🧩 複数合成・文脈編集' },
+  { id: 'gemini-nano-banana-2.1',      name: 'Nano Banana 2.1',             desc: '最新世代・画質と指示追従のバランスが優秀',   estCost: 0.034, recommended: true,  useCaseBadge: '🧩 複数合成・文脈編集' },
   { id: 'gemini-3.1-flash-image',      name: 'Gemini 3.1 Flash Image',      desc: '高効率・高品質な標準モデル',                 estCost: 0.034, recommended: false, useCaseBadge: '🧩 合成・標準編集' },
   { id: 'gemini-3-pro-image',          name: 'Gemini 3 Pro Image',          desc: '最高品質・繊細な光と構図の表現向け',         estCost: 0.067, recommended: false, useCaseBadge: '💎 最高品質・構図' }
 ];
 
 const DEFAULT_FAL_MODELS = [
-  { id: 'fal-ai/flux-2-pro',    name: 'FLUX 2 Pro',    desc: '最新プロ品質・フォトリアル人物＆風景向け', estCost: 0.050, recommended: true,  useCaseBadge: '📸 高精細写実' },
+  { id: 'fal-ai/flux-2-pro',    name: 'FLUX 2 Pro',    desc: '最新プロ品質・フォトリアル人物＆風景向け', estCost: 0.030, recommended: true,  useCaseBadge: '📸 高精細写実' },
   { id: 'fal-ai/flux-pro/v1.1', name: 'FLUX Pro v1.1', desc: '高精細・安定した光とディテール描写',       estCost: 0.040, recommended: true,  useCaseBadge: '📸 安定写実' },
-  { id: 'fal-ai/flux/schnell',  name: 'FLUX Schnell',  desc: '超高速・低コストのラフ＆量産向け',         estCost: 0.008, recommended: false, useCaseBadge: '⚡ 高速ラフ試験' }
+  { id: 'fal-ai/flux/schnell',  name: 'FLUX Schnell',  desc: '超高速・低コストのラフ＆量産向け',         estCost: 0.003, recommended: false, useCaseBadge: '⚡ 高速ラフ試験' }
 ];
 
 const SMART_ROUTE_PRESETS = [
@@ -3655,6 +3671,66 @@ function getAlibabaBaseUrl() {
   return (ALIBABA_REGIONS[appState.alibabaRegion] || ALIBABA_REGIONS.cn).baseUrl;
 }
 
+function getProviderModelConfig(pid) {
+  return {
+    alibaba: {
+      el: 'alibabaModelList',
+      restoreBtn: 'alibabaRestoreModelsBtn',
+      idIn: 'alibabaCustomModelId',
+      lblIn: 'alibabaCustomModelLabel',
+      costIn: 'alibabaCustomModelCost',
+      ls: 'sc_alibabaCustomModels',
+      hiddenLs: 'sc_alibabaHiddenModels',
+      defs: DEFAULT_ALIBABA_MODELS,
+      prop: 'alibabaModels',
+      sel: 'alibabaModelId'
+    },
+    gemini: {
+      el: 'geminiModelList',
+      restoreBtn: 'geminiRestoreModelsBtn',
+      idIn: 'geminiCustomModelId',
+      lblIn: 'geminiCustomModelLabel',
+      costIn: 'geminiCustomModelCost',
+      ls: 'sc_geminiCustomModels',
+      hiddenLs: 'sc_geminiHiddenModels',
+      defs: DEFAULT_GEMINI_MODELS,
+      prop: 'geminiModels',
+      sel: 'geminiModelId'
+    },
+    fal: {
+      el: 'falModelList',
+      restoreBtn: 'falRestoreModelsBtn',
+      idIn: 'falCustomModelId',
+      lblIn: 'falCustomModelLabel',
+      costIn: 'falCustomModelCost',
+      ls: 'sc_falCustomModels',
+      hiddenLs: 'sc_falHiddenModels',
+      defs: DEFAULT_FAL_MODELS,
+      prop: 'falModels',
+      sel: 'falModelId'
+    }
+  }[pid];
+}
+
+function getHiddenDefaultModelIds(storageKey, defaults) {
+  const defIds = new Set(defaults.map(d => d.id));
+  let arr = [];
+  try {
+    const parsed = JSON.parse(safeGetLS(storageKey, '[]'));
+    arr = Array.isArray(parsed) ? parsed : [];
+  } catch (e) { arr = []; }
+  const seen = new Set();
+  const out = [];
+  for (const raw of arr) {
+    if (typeof raw !== 'string') continue;
+    const id = raw.trim();
+    if (!id || !defIds.has(id) || seen.has(id)) continue;
+    seen.add(id);
+    out.push(id);
+  }
+  return out;
+}
+
 function sanitizeCustomModels(storageKey, defaults) {
   const defIds = new Set(defaults.map(d => d.id));
   let arr = [];
@@ -3669,9 +3745,29 @@ function sanitizeCustomModels(storageKey, defaults) {
     const id = item.id.trim();
     if (defIds.has(id) || seen.has(id)) continue;
     seen.add(id);
-    out.push({ ...item, id });
+    const parsedCost = Number(item.estCost);
+    const estCost = (Number.isFinite(parsedCost) && parsedCost >= 0) ? parsedCost : 0.035;
+    out.push({ ...item, id, estCost });
   }
   return out;
+}
+
+function buildProviderModels(pid) {
+  const cfg = getProviderModelConfig(pid);
+  if (!cfg) return [];
+  const hiddenSet = new Set(getHiddenDefaultModelIds(cfg.hiddenLs, cfg.defs));
+  const customs = sanitizeCustomModels(cfg.ls, cfg.defs);
+  let visibleDefs = cfg.defs.filter(d => !hiddenSet.has(d.id));
+  let models = [...visibleDefs, ...customs];
+  if (models.length === 0) {
+    safeSetLS(cfg.hiddenLs, '[]');
+    models = [...cfg.defs];
+  }
+  appState[cfg.prop] = models;
+  if (!models.some(m => m.id === appState[cfg.sel])) {
+    appState[cfg.sel] = models[0].id;
+  }
+  return models;
 }
 
 function loadSettings() {
@@ -3683,22 +3779,16 @@ function loadSettings() {
   appState.alibabaRegion = ALIBABA_REGIONS[reg] ? reg : 'cn';
   appState.alibabaBaseUrl = normalizeAlibabaBaseUrl(safeGetLS('sc_alibabaBaseUrl', ''));
   appState.alibabaPromptExtend = safeGetLS('sc_alibabaPromptExtend', 'false') === 'true';
-  const aliCustom = sanitizeCustomModels('sc_alibabaCustomModels', DEFAULT_ALIBABA_MODELS);
-  appState.alibabaModels = [...DEFAULT_ALIBABA_MODELS, ...aliCustom];
-  const savedAliModel = safeGetLS('sc_alibabaModelId', DEFAULT_ALIBABA_MODELS[0].id);
-  appState.alibabaModelId = appState.alibabaModels.some(m => m.id === savedAliModel) ? savedAliModel : DEFAULT_ALIBABA_MODELS[0].id;
+  appState.alibabaModelId = safeGetLS('sc_alibabaModelId', DEFAULT_ALIBABA_MODELS[0].id);
+  buildProviderModels('alibaba');
 
   appState.geminiApiKey = safeGetLS('sc_geminiApiKey', '');
-  const gemCustom = sanitizeCustomModels('sc_geminiCustomModels', DEFAULT_GEMINI_MODELS);
-  appState.geminiModels = [...DEFAULT_GEMINI_MODELS, ...gemCustom];
-  const savedGemModel = safeGetLS('sc_geminiModelId', DEFAULT_GEMINI_MODELS[0].id);
-  appState.geminiModelId = appState.geminiModels.some(m => m.id === savedGemModel) ? savedGemModel : DEFAULT_GEMINI_MODELS[0].id;
+  appState.geminiModelId = safeGetLS('sc_geminiModelId', DEFAULT_GEMINI_MODELS[0].id);
+  buildProviderModels('gemini');
 
   appState.falApiKey = safeGetLS('sc_falApiKey', '');
-  const falCustom = sanitizeCustomModels('sc_falCustomModels', DEFAULT_FAL_MODELS);
-  appState.falModels = [...DEFAULT_FAL_MODELS, ...falCustom];
-  const savedFalModel = safeGetLS('sc_falModelId', DEFAULT_FAL_MODELS[0].id);
-  appState.falModelId = appState.falModels.some(m => m.id === savedFalModel) ? savedFalModel : DEFAULT_FAL_MODELS[0].id;
+  appState.falModelId = safeGetLS('sc_falModelId', DEFAULT_FAL_MODELS[0].id);
+  buildProviderModels('fal');
 
   appState.corsProxyUrl = safeGetLS('sc_corsProxyUrl', '');
   appState.stampFlowUrl = safeGetLS('sc_stampFlowUrl', '');
@@ -9748,6 +9838,14 @@ function renderSmartRouteBar() {
 function applySmartRoutePreset(presetId) {
   const p = SMART_ROUTE_PRESETS.find(x => x.id === presetId);
   if (!p) return;
+  const cfg = getProviderModelConfig(p.provider);
+  if (cfg) {
+    const hidden = getHiddenDefaultModelIds(cfg.hiddenLs, cfg.defs);
+    if (hidden.includes(p.modelId)) {
+      safeSetLS(cfg.hiddenLs, JSON.stringify(hidden.filter(id => id !== p.modelId)));
+      buildProviderModels(p.provider);
+    }
+  }
   appState.aiProvider = p.provider;
   if (p.provider === 'alibaba') appState.alibabaModelId = p.modelId;
   else if (p.provider === 'gemini') appState.geminiModelId = p.modelId;
@@ -9826,16 +9924,15 @@ function saveProviderApiKey(pid) {
 }
 
 function renderModelListFor(pid) {
-  const cfg = {
-    alibaba: { el: 'alibabaModelList', list: appState.alibabaModels, defs: DEFAULT_ALIBABA_MODELS, cur: appState.alibabaModelId },
-    gemini:  { el: 'geminiModelList',  list: appState.geminiModels,  defs: DEFAULT_GEMINI_MODELS,  cur: appState.geminiModelId },
-    fal:     { el: 'falModelList',     list: appState.falModels,     defs: DEFAULT_FAL_MODELS,     cur: appState.falModelId }
-  }[pid];
+  const cfg = getProviderModelConfig(pid);
+  if (!cfg) return;
+  const list = appState[cfg.prop] || [];
+  const cur = appState[cfg.sel];
   const container = document.getElementById(cfg.el);
   if (!container) return;
-  container.innerHTML = cfg.list.map(m => {
-    const isSel = m.id === cfg.cur;
-    const isDef = cfg.defs.some(d => d.id === m.id);
+  const isLast = list.length <= 1;
+  container.innerHTML = list.map(m => {
+    const isSel = m.id === cur;
     return `
       <div class="model-item ${isSel ? 'selected' : ''}" onclick="selectProviderModel('${pid}', '${escapeAttr(m.id)}')">
         <div class="model-info">
@@ -9848,9 +9945,17 @@ function renderModelListFor(pid) {
           <div class="model-id">${escapeHtml(m.id)}</div>
           <div class="model-desc">${escapeHtml(m.desc || 'カスタム登録モデル')}</div>
         </div>
-        ${!isDef ? `<button type="button" class="btn btn-danger btn-xs" onclick="deleteCustomModel(event, '${pid}', '${escapeAttr(m.id)}')">削除</button>` : ''}
+        <button type="button" class="btn btn-danger btn-xs model-delete-btn" ${isLast ? 'disabled title="最後の1つは削除できません"' : 'title="このモデルを削除"'} onclick="requestDeleteModel(event, '${pid}', '${escapeAttr(m.id)}')" aria-label="モデルを削除">×</button>
       </div>`;
   }).join('');
+
+  const restoreBtn = document.getElementById(cfg.restoreBtn);
+  if (restoreBtn) {
+    const hiddenCount = getHiddenDefaultModelIds(cfg.hiddenLs, cfg.defs).length;
+    restoreBtn.textContent = hiddenCount > 0
+      ? `↺ 初期モデル一覧を復元（${hiddenCount}件）`
+      : '↺ 初期モデル一覧を復元';
+  }
 }
 
 function renderAllModelLists() {
@@ -9870,45 +9975,125 @@ function selectProviderModel(pid, modelId) {
 }
 
 function addCustomModel(pid) {
-  const cfg = {
-    alibaba: { idIn: 'alibabaCustomModelId', lblIn: 'alibabaCustomModelLabel', ls: 'sc_alibabaCustomModels', defs: DEFAULT_ALIBABA_MODELS, prop: 'alibabaModels', sel: 'alibabaModelId' },
-    gemini:  { idIn: 'geminiCustomModelId',  lblIn: 'geminiCustomModelLabel',  ls: 'sc_geminiCustomModels',  defs: DEFAULT_GEMINI_MODELS,  prop: 'geminiModels',  sel: 'geminiModelId' },
-    fal:     { idIn: 'falCustomModelId',     lblIn: 'falCustomModelLabel',     ls: 'sc_falCustomModels',     defs: DEFAULT_FAL_MODELS,     prop: 'falModels',     sel: 'falModelId' }
-  }[pid];
+  const cfg = getProviderModelConfig(pid);
+  if (!cfg) return;
   const idEl = document.getElementById(cfg.idIn);
   const lblEl = document.getElementById(cfg.lblIn);
+  const costEl = document.getElementById(cfg.costIn);
   const id = (idEl.value || '').trim();
   const name = (lblEl.value || '').trim() || id;
   if (!id || appState[cfg.prop].some(m => m.id === id)) {
     showToast('有効な新しいモデルIDを入力してください');
     return;
   }
+
+  const hiddenIds = getHiddenDefaultModelIds(cfg.hiddenLs, cfg.defs);
+  if (cfg.defs.some(d => d.id === id) && hiddenIds.includes(id)) {
+    safeSetLS(cfg.hiddenLs, JSON.stringify(hiddenIds.filter(x => x !== id)));
+    buildProviderModels(pid);
+    appState[cfg.sel] = id;
+    saveMeta();
+    idEl.value = '';
+    lblEl.value = '';
+    if (costEl) costEl.value = '';
+    renderAllModelLists();
+    updatePromptPreview();
+    const restored = appState[cfg.prop].find(m => m.id === id);
+    showToast(`初期モデル「${restored ? restored.name : id}」を復元して選択しました`);
+    return;
+  }
+
+  const rawCost = (costEl && costEl.value !== undefined) ? String(costEl.value).trim() : '';
+  let estCost = 0.035;
+  if (rawCost !== '') {
+    const parsedCost = parseFloat(rawCost);
+    if (!Number.isFinite(parsedCost) || parsedCost < 0) {
+      showToast('単価は0以上の数値で入力してください', true);
+      return;
+    }
+    estCost = parsedCost;
+  }
+
   const cm = sanitizeCustomModels(cfg.ls, cfg.defs);
-  cm.push({ id, name, desc: 'ユーザー追加モデル', estCost: 0.035, recommended: false });
+  cm.push({ id, name, desc: 'ユーザー追加モデル', estCost, recommended: false });
   safeSetLS(cfg.ls, JSON.stringify(cm));
-  appState[cfg.prop] = [...cfg.defs, ...cm];
+  buildProviderModels(pid);
   appState[cfg.sel] = id;
   saveMeta();
   idEl.value = '';
   lblEl.value = '';
+  if (costEl) costEl.value = '';
   renderAllModelLists();
-  showToast(`モデル「${name}」を追加しました`);
+  updatePromptPreview();
+  showToast(`モデル「${name}」（約${formatUnitCost(estCost)}/枚）を追加しました`);
 }
 
-function deleteCustomModel(e, pid, id) {
+function requestDeleteModel(e, pid, id) {
   if (e) e.stopPropagation();
-  const cfg = {
-    alibaba: { ls: 'sc_alibabaCustomModels', defs: DEFAULT_ALIBABA_MODELS, prop: 'alibabaModels', sel: 'alibabaModelId' },
-    gemini:  { ls: 'sc_geminiCustomModels',  defs: DEFAULT_GEMINI_MODELS,  prop: 'geminiModels',  sel: 'geminiModelId' },
-    fal:     { ls: 'sc_falCustomModels',     defs: DEFAULT_FAL_MODELS,     prop: 'falModels',     sel: 'falModelId' }
-  }[pid];
-  const cm = sanitizeCustomModels(cfg.ls, cfg.defs).filter(m => m.id !== id);
-  safeSetLS(cfg.ls, JSON.stringify(cm));
-  appState[cfg.prop] = [...cfg.defs, ...cm];
-  if (appState[cfg.sel] === id) appState[cfg.sel] = cfg.defs[0].id;
+  const cfg = getProviderModelConfig(pid);
+  if (!cfg) return;
+  const list = appState[cfg.prop] || [];
+  if (list.length <= 1) {
+    showToast('最後の1つのモデルは削除できません', true);
+    return;
+  }
+  const target = list.find(m => m.id === id);
+  const label = target ? target.name : id;
+  const isDef = cfg.defs.some(d => d.id === id);
+  const note = isDef ? '（「初期モデル一覧を復元」からいつでも復活できます）' : '';
+  confirmAction(`モデル「${label}」を一覧から削除しますか？${note}`, () => {
+    deleteProviderModel(pid, id);
+  });
+}
+
+function deleteProviderModel(pid, id) {
+  const cfg = getProviderModelConfig(pid);
+  if (!cfg) return;
+  const list = appState[cfg.prop] || [];
+  if (list.length <= 1) {
+    showToast('最後の1つのモデルは削除できません', true);
+    return;
+  }
+  const target = list.find(m => m.id === id);
+  const wasSelected = appState[cfg.sel] === id;
+  const isDef = cfg.defs.some(d => d.id === id);
+
+  if (isDef) {
+    const hidden = getHiddenDefaultModelIds(cfg.hiddenLs, cfg.defs);
+    if (!hidden.includes(id)) hidden.push(id);
+    safeSetLS(cfg.hiddenLs, JSON.stringify(hidden));
+  } else {
+    const cm = sanitizeCustomModels(cfg.ls, cfg.defs).filter(m => m.id !== id);
+    safeSetLS(cfg.ls, JSON.stringify(cm));
+  }
+
+  buildProviderModels(pid);
   saveMeta();
   renderAllModelLists();
-  showToast('カスタムモデルを削除しました');
+  updatePromptPreview();
+
+  if (wasSelected) {
+    const nextModel = (appState[cfg.prop] || []).find(m => m.id === appState[cfg.sel]);
+    showToast(`モデルを削除し、「${nextModel ? nextModel.name : appState[cfg.sel]}」に切り替えました`);
+  } else {
+    showToast(`モデル「${target ? target.name : id}」を削除しました`);
+  }
+}
+
+function restoreDefaultModels(pid) {
+  const cfg = getProviderModelConfig(pid);
+  if (!cfg) return;
+  const hidden = getHiddenDefaultModelIds(cfg.hiddenLs, cfg.defs);
+  if (hidden.length === 0) {
+    showToast('初期モデルはすべて表示されています');
+    return;
+  }
+  safeSetLS(cfg.hiddenLs, '[]');
+  buildProviderModels(pid);
+  saveMeta();
+  renderAllModelLists();
+  updatePromptPreview();
+  showToast(`初期モデル一覧を復元しました（${hidden.length}件復活）`);
 }
 
 function saveCorsProxyUrl() {
@@ -9966,10 +10151,13 @@ function exportBackupJson() {
     alibabaPromptExtend: !!appState.alibabaPromptExtend,
     alibabaModelId: appState.alibabaModelId,
     alibabaCustomModels: sanitizeCustomModels('sc_alibabaCustomModels', DEFAULT_ALIBABA_MODELS),
+    alibabaHiddenModels: getHiddenDefaultModelIds('sc_alibabaHiddenModels', DEFAULT_ALIBABA_MODELS),
     geminiModelId: appState.geminiModelId,
     geminiCustomModels: sanitizeCustomModels('sc_geminiCustomModels', DEFAULT_GEMINI_MODELS),
+    geminiHiddenModels: getHiddenDefaultModelIds('sc_geminiHiddenModels', DEFAULT_GEMINI_MODELS),
     falModelId: appState.falModelId,
     falCustomModels: sanitizeCustomModels('sc_falCustomModels', DEFAULT_FAL_MODELS),
+    falHiddenModels: getHiddenDefaultModelIds('sc_falHiddenModels', DEFAULT_FAL_MODELS),
     corsProxyUrl: appState.corsProxyUrl,
     stampFlowUrl: appState.stampFlowUrl,
     favorites: appState.favorites,
@@ -10001,19 +10189,30 @@ async function importBackupJson(event) {
     if (typeof data.alibabaPromptExtend === 'boolean') appState.alibabaPromptExtend = data.alibabaPromptExtend;
     if (Array.isArray(data.alibabaCustomModels)) {
       safeSetLS('sc_alibabaCustomModels', JSON.stringify(data.alibabaCustomModels));
-      appState.alibabaModels = [...DEFAULT_ALIBABA_MODELS, ...sanitizeCustomModels('sc_alibabaCustomModels', DEFAULT_ALIBABA_MODELS)];
+    }
+    if (Array.isArray(data.alibabaHiddenModels)) {
+      safeSetLS('sc_alibabaHiddenModels', JSON.stringify(data.alibabaHiddenModels));
     }
     if (data.alibabaModelId) appState.alibabaModelId = data.alibabaModelId;
+    buildProviderModels('alibaba');
+
     if (Array.isArray(data.geminiCustomModels)) {
       safeSetLS('sc_geminiCustomModels', JSON.stringify(data.geminiCustomModels));
-      appState.geminiModels = [...DEFAULT_GEMINI_MODELS, ...sanitizeCustomModels('sc_geminiCustomModels', DEFAULT_GEMINI_MODELS)];
+    }
+    if (Array.isArray(data.geminiHiddenModels)) {
+      safeSetLS('sc_geminiHiddenModels', JSON.stringify(data.geminiHiddenModels));
     }
     if (data.geminiModelId) appState.geminiModelId = data.geminiModelId;
+    buildProviderModels('gemini');
+
     if (Array.isArray(data.falCustomModels)) {
       safeSetLS('sc_falCustomModels', JSON.stringify(data.falCustomModels));
-      appState.falModels = [...DEFAULT_FAL_MODELS, ...sanitizeCustomModels('sc_falCustomModels', DEFAULT_FAL_MODELS)];
+    }
+    if (Array.isArray(data.falHiddenModels)) {
+      safeSetLS('sc_falHiddenModels', JSON.stringify(data.falHiddenModels));
     }
     if (data.falModelId) appState.falModelId = data.falModelId;
+    buildProviderModels('fal');
     if (typeof data.corsProxyUrl === 'string') appState.corsProxyUrl = data.corsProxyUrl;
     if (typeof data.stampFlowUrl === 'string') {
       appState.stampFlowUrl = data.stampFlowUrl;
