@@ -3112,6 +3112,7 @@ const DEFAULT_ALIBABA_MODELS = [
 ];
 
 const DEFAULT_GEMINI_MODELS = [
+  { id: 'gemini-nano-banana-3',        name: 'Nano Banana 3',               desc: '最新世代・1K標準出力で高精細かつ高コスパな画像生成・編集モデル', estCost: 0.034, recommended: true,  useCaseBadge: '🧩 複数合成・文脈編集' },
   { id: 'gemini-3.1-flash-lite-image', name: 'Gemini 3.1 Flash Lite Image', desc: '超高速・低コストな画像生成モデル',           estCost: 0.025, recommended: true,  useCaseBadge: '⚡ 高速・低コスト' },
   { id: 'gemini-nano-banana-2.1',      name: 'Nano Banana 2.1',             desc: '最新世代・画質と指示追従のバランスが優秀',   estCost: 0.039, recommended: true,  useCaseBadge: '🧩 複数合成・文脈編集' },
   { id: 'gemini-3.1-flash-image',      name: 'Gemini 3.1 Flash Image',      desc: '高効率・高品質な標準モデル',                 estCost: 0.034, recommended: false, useCaseBadge: '🧩 合成・標準編集' },
@@ -3128,7 +3129,7 @@ const SMART_ROUTE_PRESETS = [
   { id: 'fast_rough',  tag: '⚡ 高速ラフ試験',   provider: 'fal',     modelId: 'fal-ai/flux/schnell',     shortModel: 'FLUX Schnell' },
   { id: 'photoreal',   tag: '📸 高精細写実',     provider: 'fal',     modelId: 'fal-ai/flux-2-pro',       shortModel: 'FLUX 2 Pro' },
   { id: 'text_design', tag: '🔤 文字・デザイン', provider: 'alibaba', modelId: 'qwen-image-3.0',          shortModel: 'Qwen 3.0' },
-  { id: 'multi_edit',  tag: '🧩 合成・文脈編集', provider: 'gemini',  modelId: 'gemini-nano-banana-2.1',  shortModel: 'Nano Banana 2.1' }
+  { id: 'multi_edit',  tag: '🧩 合成・文脈編集', provider: 'gemini',  modelId: 'gemini-nano-banana-3',    shortModel: 'Nano Banana 3' }
 ];
 
 const DEFAULT_COMPOSITION_CHIPS = [
@@ -4534,7 +4535,12 @@ async function safeFetchJson(url, options = {}, providerId = getActiveProviderId
       || (typeof data?.error === 'string' ? data.error : '')
       || (rawText ? rawText.slice(0, 1000) : '')
       || `HTTP ${statusText}`;
-    const apiErr = new Error(typeof apiMsg === 'string' ? apiMsg : JSON.stringify(apiMsg));
+    const rawApiMsg = typeof apiMsg === 'string' ? apiMsg : JSON.stringify(apiMsg);
+    const isQuotaErr = resp.status === 429 || /RESOURCE_EXHAUSTED|quota|rate.?limit/i.test(`${apiCode} ${rawApiMsg}`);
+    const displayApiMsg = isQuotaErr
+      ? `クォータ超過またはレート制限に達しました。時間をおいて再試行するか、APIの利用上限・課金設定を確認してください。（${rawApiMsg}）`
+      : rawApiMsg;
+    const apiErr = new Error(displayApiMsg);
     apiErr.httpStatus = statusText;
     apiErr.requestUrl = safeUrl;
     apiErr.apiCode = apiCode;
