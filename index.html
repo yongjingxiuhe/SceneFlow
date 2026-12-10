@@ -3655,6 +3655,11 @@
               <span>FLUX.1 [dev] ComfyUI 生成パラメータ</span>
               <span style="font-size:0.66rem; color:var(--text-muted);">ワークフローJSON自動注入</span>
             </div>
+            <div class="runpod-param-field" style="margin-bottom:8px;">
+              <label for="runpodCheckpointInput">チェックポイント / モデルファイル名（既定: flux1-dev-fp8.safetensors）</label>
+              <input type="text" id="runpodCheckpointInput" class="form-input" value="flux1-dev-fp8.safetensors" placeholder="flux1-dev-fp8.safetensors" onchange="saveRunpodGenParams()">
+              <div class="hint-text" style="margin-top:4px;">CheckpointLoaderSimple で読み込む単一チェックポイント名（VAE / CLIP 同梱モデル前提）。空欄時は既定値へ戻ります。</div>
+            </div>
             <div class="runpod-param-grid">
               <div class="runpod-param-field">
                 <label for="runpodStepsInput">Steps（既定: 25）</label>
@@ -4582,6 +4587,7 @@ let appState = {
   runpodApiKey: '',
   runpodEndpointId: '',
   runpodCorsProxyUrl: '',
+  runpodCheckpoint: 'flux1-dev-fp8.safetensors',
   runpodSteps: 25,
   runpodGuidance: 3.5,
   runpodModels: [],
@@ -4882,6 +4888,7 @@ function loadSettings() {
   appState.runpodApiKey = safeGetLS('sc_runpodApiKey', '');
   appState.runpodEndpointId = safeGetLS('sc_runpodEndpointId', '').trim();
   appState.runpodCorsProxyUrl = safeGetLS('sc_runpodCorsProxyUrl', '').trim();
+  appState.runpodCheckpoint = safeGetLS('sc_runpodCheckpoint', 'flux1-dev-fp8.safetensors').trim() || 'flux1-dev-fp8.safetensors';
   const rpSteps = parseInt(safeGetLS('sc_runpodSteps', '25'), 10);
   appState.runpodSteps = (Number.isFinite(rpSteps) && rpSteps >= 1 && rpSteps <= 60) ? rpSteps : 25;
   const rpGuid = parseFloat(safeGetLS('sc_runpodGuidance', '3.5'));
@@ -5002,6 +5009,7 @@ function saveMeta() {
   safeSetLS('sc_falModelId', appState.falModelId);
   safeSetLS('sc_runpodEndpointId', appState.runpodEndpointId || '');
   safeSetLS('sc_runpodCorsProxyUrl', appState.runpodCorsProxyUrl || '');
+  safeSetLS('sc_runpodCheckpoint', (appState.runpodCheckpoint || 'flux1-dev-fp8.safetensors').trim() || 'flux1-dev-fp8.safetensors');
   safeSetLS('sc_runpodSteps', String(appState.runpodSteps || 25));
   safeSetLS('sc_runpodGuidance', String(appState.runpodGuidance || 3.5));
   safeSetLS('sc_runpodModelId', appState.runpodModelId);
@@ -6243,35 +6251,30 @@ function getRunPodDimensions(aspect) {
   return { width: round64(baseW), height: round64(baseH) };
 }
 
-function buildRunPodComfyWorkflow({ prompt, width, height, seed, steps, guidance, modelId }) {
+function buildRunPodComfyWorkflow({ prompt, width, height, seed, steps, guidance, modelId, checkpointName }) {
   const safeW = Math.max(512, Math.round((Number(width) || 1024) / 64) * 64);
   const safeH = Math.max(512, Math.round((Number(height) || 1024) / 64) * 64);
   const safeSeed = Number.isFinite(Number(seed)) ? Math.abs(Math.floor(Number(seed))) : Math.floor(Math.random() * 2000000000) + 1;
   const safeSteps = (Number.isFinite(Number(steps)) && Number(steps) >= 1) ? Math.min(60, Math.round(Number(steps))) : (appState.runpodSteps || 25);
   const safeGuidance = (Number.isFinite(Number(guidance)) && Number(guidance) >= 1) ? Number(guidance) : (appState.runpodGuidance || 3.5);
-  const unetName = (modelId && /\.(safetensors|gguf|ckpt)$/i.test(modelId)) ? modelId : 'flux1-dev.safetensors';
+  const configuredCkpt = String(checkpointName || appState.runpodCheckpoint || 'flux1-dev-fp8.safetensors').trim() || 'flux1-dev-fp8.safetensors';
+  const ckptName = (modelId && /\.(safetensors|gguf|ckpt)$/i.test(String(modelId).trim()))
+    ? String(modelId).trim()
+    : configuredCkpt;
 
   return {
-    "5": {
-      "class_type": "EmptySD3LatentImage",
-      "inputs": {
-        "width": safeW,
-        "height": safeH,
-        "batch_size": 1
-      }
-    },
     "6": {
       "class_type": "CLIPTextEncode",
       "inputs": {
         "text": String(prompt || ''),
-        "clip": ["11", 0]
+        "clip": ["30", 1]
       }
     },
     "8": {
       "class_type": "VAEDecode",
       "inputs": {
-        "samples": ["13", 0],
-        "vae": ["10", 0]
+        "samples": ["31", 0],
+        "vae": ["30", 2]
       }
     },
     "9": {
@@ -6281,66 +6284,43 @@ function buildRunPodComfyWorkflow({ prompt, width, height, seed, steps, guidance
         "images": ["8", 0]
       }
     },
-    "10": {
-      "class_type": "VAELoader",
+    "27": {
+      "class_type": "EmptySD3LatentImage",
       "inputs": {
-        "vae_name": "ae.safetensors"
+        "width": safeW,
+        "height": safeH,
+        "batch_size": 1
       }
     },
-    "11": {
-      "class_type": "DualCLIPLoader",
+    "30": {
+      "class_type": "CheckpointLoaderSimple",
       "inputs": {
-        "clip_name1": "t5xxl_fp16.safetensors",
-        "clip_name2": "clip_l.safetensors",
-        "type": "flux"
+        "ckpt_name": ckptName
       }
     },
-    "12": {
-      "class_type": "UNETLoader",
+    "31": {
+      "class_type": "KSampler",
       "inputs": {
-        "unet_name": unetName,
-        "weight_dtype": "default"
-      }
-    },
-    "13": {
-      "class_type": "SamplerCustomAdvanced",
-      "inputs": {
-        "noise": ["25", 0],
-        "guider": ["22", 0],
-        "sampler": ["16", 0],
-        "sigmas": ["17", 0],
-        "latent_image": ["5", 0]
-      }
-    },
-    "16": {
-      "class_type": "KSamplerSelect",
-      "inputs": {
-        "sampler_name": "euler"
-      }
-    },
-    "17": {
-      "class_type": "BasicScheduler",
-      "inputs": {
-        "scheduler": "simple",
+        "seed": safeSeed,
         "steps": safeSteps,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
         "denoise": 1.0,
-        "model": ["12", 0]
+        "model": ["30", 0],
+        "positive": ["35", 0],
+        "negative": ["33", 0],
+        "latent_image": ["27", 0]
       }
     },
-    "22": {
-      "class_type": "BasicGuider",
+    "33": {
+      "class_type": "CLIPTextEncode",
       "inputs": {
-        "model": ["12", 0],
-        "conditioning": ["26", 0]
+        "text": "",
+        "clip": ["30", 1]
       }
     },
-    "25": {
-      "class_type": "RandomNoise",
-      "inputs": {
-        "noise_seed": safeSeed
-      }
-    },
-    "26": {
+    "35": {
       "class_type": "FluxGuidance",
       "inputs": {
         "guidance": safeGuidance,
@@ -6442,7 +6422,8 @@ async function callRunPodApi({ modelId, apiKey, endpointId, prompt, seed, aspect
     seed,
     steps: appState.runpodSteps || 25,
     guidance: appState.runpodGuidance || 3.5,
-    modelId
+    modelId,
+    checkpointName: appState.runpodCheckpoint || 'flux1-dev-fp8.safetensors'
   });
 
   if (onStatus) onStatus('RunPod ComfyUIへジョブを送信中…');
@@ -12166,16 +12147,20 @@ function copySharedProxyToRunpod() {
 }
 
 function saveRunpodGenParams() {
+  const cEl = document.getElementById('runpodCheckpointInput');
   const sEl = document.getElementById('runpodStepsInput');
   const gEl = document.getElementById('runpodGuidanceInput');
+  const ckpt = (cEl ? String(cEl.value || '').trim() : '') || 'flux1-dev-fp8.safetensors';
   const steps = parseInt(sEl ? sEl.value : '25', 10);
   const guidance = parseFloat(gEl ? gEl.value : '3.5');
+  appState.runpodCheckpoint = ckpt;
   appState.runpodSteps = (Number.isFinite(steps) && steps >= 1 && steps <= 60) ? steps : 25;
   appState.runpodGuidance = (Number.isFinite(guidance) && guidance >= 1 && guidance <= 15) ? guidance : 3.5;
+  if (cEl) cEl.value = appState.runpodCheckpoint;
   if (sEl) sEl.value = String(appState.runpodSteps);
   if (gEl) gEl.value = String(appState.runpodGuidance);
   saveMeta();
-  showToast(`RunPod ComfyUI設定を保存しました (Steps: ${appState.runpodSteps}, Guidance: ${appState.runpodGuidance})`);
+  showToast(`RunPod ComfyUI設定を保存しました (Model: ${appState.runpodCheckpoint}, Steps: ${appState.runpodSteps}, Guidance: ${appState.runpodGuidance})`);
 }
 
 let _editingModelCostTarget = null;
@@ -12479,6 +12464,7 @@ function exportBackupJson() {
     falHiddenModels: getHiddenDefaultModelIds('sc_falHiddenModels', DEFAULT_FAL_MODELS),
     runpodEndpointId: appState.runpodEndpointId,
     runpodCorsProxyUrl: appState.runpodCorsProxyUrl,
+    runpodCheckpoint: appState.runpodCheckpoint,
     runpodSteps: appState.runpodSteps,
     runpodGuidance: appState.runpodGuidance,
     runpodModelId: appState.runpodModelId,
@@ -12548,6 +12534,7 @@ async function importBackupJson(event) {
     }
     if (typeof data.runpodEndpointId === 'string') appState.runpodEndpointId = data.runpodEndpointId.trim();
     if (typeof data.runpodCorsProxyUrl === 'string') appState.runpodCorsProxyUrl = data.runpodCorsProxyUrl.trim();
+    if (typeof data.runpodCheckpoint === 'string' && data.runpodCheckpoint.trim()) appState.runpodCheckpoint = data.runpodCheckpoint.trim();
     if (Number.isFinite(Number(data.runpodSteps)) && Number(data.runpodSteps) >= 1 && Number(data.runpodSteps) <= 60) {
       appState.runpodSteps = Math.round(Number(data.runpodSteps));
     }
@@ -12603,6 +12590,8 @@ async function importBackupJson(event) {
     if (rpEpEl) rpEpEl.value = appState.runpodEndpointId || '';
     const rpPxEl = document.getElementById('runpodCorsProxyUrlInput');
     if (rpPxEl) rpPxEl.value = appState.runpodCorsProxyUrl || '';
+    const rpCkEl = document.getElementById('runpodCheckpointInput');
+    if (rpCkEl) rpCkEl.value = appState.runpodCheckpoint || 'flux1-dev-fp8.safetensors';
     const rpStEl = document.getElementById('runpodStepsInput');
     if (rpStEl) rpStEl.value = String(appState.runpodSteps || 25);
     const rpGdEl = document.getElementById('runpodGuidanceInput');
@@ -13617,6 +13606,8 @@ async function initApp() {
   if (rpEpInitEl) rpEpInitEl.value = appState.runpodEndpointId;
   const rpPxInitEl = document.getElementById('runpodCorsProxyUrlInput');
   if (rpPxInitEl) rpPxInitEl.value = appState.runpodCorsProxyUrl;
+  const rpCkInitEl = document.getElementById('runpodCheckpointInput');
+  if (rpCkInitEl) rpCkInitEl.value = appState.runpodCheckpoint || 'flux1-dev-fp8.safetensors';
   const rpStInitEl = document.getElementById('runpodStepsInput');
   if (rpStInitEl) rpStInitEl.value = String(appState.runpodSteps || 25);
   const rpGdInitEl = document.getElementById('runpodGuidanceInput');
