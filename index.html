@@ -483,6 +483,52 @@
   .runpod-param-field label {
     display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: 700; margin-bottom: 4px;
   }
+  .segment-3 {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+    background: var(--bg); padding: 3px; border-radius: 8px;
+    border: 1px solid var(--border); margin-top: 4px; margin-bottom: 8px;
+  }
+  .segment-3 button {
+    border: none; background: transparent; padding: 7px 4px; min-width: 0;
+    border-radius: 6px; font-size: 0.71rem; font-weight: 700;
+    color: var(--text-muted); cursor: pointer; transition: 0.15s;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .segment-3 button.active { background: var(--primary); color: #fff; }
+  .runpod-lora-list {
+    display: flex; flex-direction: column; gap: 7px; margin-top: 8px;
+  }
+  .runpod-lora-row {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 7px; padding: 7px 9px;
+  }
+  .runpod-lora-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; margin-bottom: 4px; font-size: 0.71rem;
+  }
+  .runpod-lora-name {
+    font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .runpod-lora-file {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.65rem; color: var(--secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .runpod-lora-ctrl {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .runpod-lora-ctrl input[type="range"] {
+    flex: 1; min-width: 0; accent-color: var(--secondary); cursor: pointer;
+  }
+  .runpod-lora-ctrl input[type="number"] {
+    width: 66px; padding: 4px 6px; font-size: 0.75rem; text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .runpod-stack-note {
+    font-size: 0.68rem; color: var(--text-muted); line-height: 1.5;
+    background: var(--surface); border: 1px dashed var(--border-light);
+    border-radius: 7px; padding: 7px 9px; margin-top: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
   .provider-segment button {
     border: none; background: transparent; padding: 8px 4px; min-width: 0;
     border-radius: 6px; font-size: 0.75rem; font-weight: 700;
@@ -3602,43 +3648,84 @@
           </div>
         </div>
 
-        <!-- RUNPOD (COMFYUI SERVERLESS) -->
+        <!-- RUNPOD (COMFYUI POD / SERVERLESS) -->
         <div id="providerSettingsRunpod" style="display:none;">
           <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0; line-height:1.48;">
-            RunPod Serverless（<code>runpod/worker-comfyui</code>）に非同期ポーリングで接続します。RunPod APIキー（<code>Bearer</code> 認証）はブラウザ内（localStorage）に保存され、Endpoint ID・CORSプロキシ・ComfyUI設定はバックアップにも含まれます。
+            RunPod GPU Pod 上の ComfyUI（直接API）または Serverless（<code>worker-comfyui</code>）と連携し、<strong>FLUX.1 [dev] + 3段LoRA</strong> で非同期画像生成します。設定はブラウザ内およびJSONバックアップに保存されます（APIキー除く）。
           </p>
-          <div class="api-key-row">
-            <input type="password" id="runpodApiKeyInput" class="form-input" placeholder="rpa_...（RunPod APIキーを入力）">
-            <button type="button" class="btn btn-outline btn-sm" onclick="toggleKeyVis('runpodApiKeyInput')">表示</button>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="saveProviderApiKey('runpod')">RunPod APIキーを保存</button>
 
-          <div class="settings-sub-box" style="margin-top:10px;">
-            <div class="settings-sub-box-title">
-              <span>RunPod Endpoint ID（必須）</span>
-              <span style="font-size:0.66rem; color:var(--text-muted);">Serverless ID</span>
-            </div>
-            <p class="settings-sub-desc">
-              RunPodコンソールの Serverless Endpoint ID（例：<code>abc123xyz</code>）を入力します。
-            </p>
-            <div class="api-key-row" style="margin-bottom:7px;">
-              <input type="text" id="runpodEndpointIdInput" class="form-input" placeholder="abc123xyz（Endpoint ID）">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="saveRunpodEndpointId()">保存</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="clearRunpodEndpointId()">消去</button>
-            </div>
-            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <span style="font-size:0.68rem; color:var(--text-muted); font-weight:700;">接続先エンドポイント:</span>
-              <span id="runpodEndpointPill" class="endpoint-pill">未設定（Endpoint IDを入力してください）</span>
-            </div>
+          <h3><span>接続方式（Pod 直接API / Serverless 切替）</span></h3>
+          <div id="runpodModeSegment" class="segment-2">
+            <button type="button" data-rpmode="pod" class="active" onclick="selectRunpodMode('pod')">GPU Pod (ComfyUI 直接API)</button>
+            <button type="button" data-rpmode="serverless" onclick="selectRunpodMode('serverless')">Serverless (worker-comfyui)</button>
           </div>
 
+          <!-- POD DIRECT API SETTINGS -->
+          <div id="runpodPodSettingsWrap">
+            <div class="settings-sub-box" style="margin-top:8px;">
+              <div class="settings-sub-box-title">
+                <span>RunPod Pod ComfyUI プロキシURL / Pod ID（必須）</span>
+                <span style="font-size:0.66rem; color:var(--text-muted);">APIキー不要</span>
+              </div>
+              <p class="settings-sub-desc">
+                <code>https://&lt;Pod-ID&gt;-8188.proxy.runpod.net</code> または <code>Pod ID</code> のみを入力します（自動でURL形式に補完されます）。
+              </p>
+              <div class="api-key-row" style="margin-bottom:7px;">
+                <input type="text" id="runpodPodUrlInput" class="form-input" placeholder="https://xxxx-8188.proxy.runpod.net または Pod ID">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="saveRunpodPodUrl()">保存</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="clearRunpodPodUrl()">消去</button>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0;">
+                  <span style="font-size:0.68rem; color:var(--text-muted); font-weight:700;">接続先ComfyUI:</span>
+                  <span id="runpodPodEndpointPill" class="endpoint-pill">未設定（Pod URLまたはPod IDを入力してください）</span>
+                </div>
+                <button type="button" id="runpodPodTestBtn" class="btn btn-outline btn-xs" onclick="testRunpodPodConnection()">🔌 接続テスト</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SERVERLESS SETTINGS -->
+          <div id="runpodServerlessSettingsWrap" style="display:none;">
+            <div class="api-key-row" style="margin-top:8px;">
+              <input type="password" id="runpodApiKeyInput" class="form-input" placeholder="rpa_...（RunPod APIキーを入力）">
+              <button type="button" class="btn btn-outline btn-sm" onclick="toggleKeyVis('runpodApiKeyInput')">表示</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveProviderApiKey('runpod')">RunPod APIキーを保存</button>
+
+            <div class="settings-sub-box" style="margin-top:10px;">
+              <div class="settings-sub-box-title">
+                <span>RunPod Endpoint ID（必須）</span>
+                <span style="font-size:0.66rem; color:var(--text-muted);">Serverless ID</span>
+              </div>
+              <p class="settings-sub-desc">
+                RunPodコンソールの Serverless Endpoint ID（例：<code>abc123xyz</code>）を入力します。
+              </p>
+              <div class="api-key-row" style="margin-bottom:7px;">
+                <input type="text" id="runpodEndpointIdInput" class="form-input" placeholder="abc123xyz（Endpoint ID）">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="saveRunpodEndpointId()">保存</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="clearRunpodEndpointId()">消去</button>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span style="font-size:0.68rem; color:var(--text-muted); font-weight:700;">接続先エンドポイント:</span>
+                <span id="runpodEndpointPill" class="endpoint-pill">未設定（Endpoint IDを入力してください）</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CORS PROXY ROUTING FOR RUNPOD -->
           <div class="settings-sub-box" style="margin-top:8px;">
             <div class="settings-sub-box-title">
-              <span>RunPod用 CORSプロキシURL（任意）</span>
-              <span style="font-size:0.66rem; color:var(--text-muted);">空欄＝直接アクセス</span>
+              <span>CORSプロキシ経由設定（Pod / Serverless 共通）</span>
+              <span style="font-size:0.66rem; color:var(--text-muted);">CORS制限時に切替</span>
+            </div>
+            <div id="runpodProxyModeSegment" class="segment-3">
+              <button type="button" data-rpproxy="none" class="active" onclick="selectRunpodProxyMode('none')">直接接続</button>
+              <button type="button" data-rpproxy="runpod" onclick="selectRunpodProxyMode('runpod')">RunPod専用プロキシ</button>
+              <button type="button" data-rpproxy="shared" onclick="selectRunpodProxyMode('shared')">共通CORSプロキシ</button>
             </div>
             <p class="settings-sub-desc">
-              既存の Cloudflare Workers リレーURLをそのまま流用できます。空欄の場合は <code>https://api.runpod.ai</code> へ直接通信します。
+              ブラウザから直接通信がCORSでブロックされる場合、RunPod専用プロキシURLまたは下部の共通CORSプロキシ経由に切り替えられます。
             </p>
             <div class="api-key-row" style="margin-bottom:7px;">
               <input type="text" id="runpodCorsProxyUrlInput" class="form-input" placeholder="https://your-worker.workers.dev/?url=">
@@ -3650,17 +3737,13 @@
             </div>
           </div>
 
+          <!-- FLUX.1 [dev] + 3-STAGE LORA PARAMS -->
           <div class="settings-sub-box" style="margin-top:8px;">
             <div class="settings-sub-box-title">
-              <span>FLUX.1 [dev] ComfyUI 生成パラメータ</span>
-              <span style="font-size:0.66rem; color:var(--text-muted);">ワークフローJSON自動注入</span>
+              <span>FLUX.1 [dev] + 3段LoRA 生成パラメータ</span>
+              <span style="font-size:0.66rem; color:var(--text-muted);">UNETLoader + DualCLIP + VAE</span>
             </div>
-            <div class="runpod-param-field" style="margin-bottom:8px;">
-              <label for="runpodCheckpointInput">チェックポイント / モデルファイル名（既定: flux1-dev-fp8.safetensors）</label>
-              <input type="text" id="runpodCheckpointInput" class="form-input" value="flux1-dev-fp8.safetensors" placeholder="flux1-dev-fp8.safetensors" onchange="saveRunpodGenParams()">
-              <div class="hint-text" style="margin-top:4px;">CheckpointLoaderSimple で読み込む単一チェックポイント名（VAE / CLIP 同梱モデル前提）。空欄時は既定値へ戻ります。</div>
-            </div>
-            <div class="runpod-param-grid">
+            <div class="runpod-param-grid" style="margin-top:4px;">
               <div class="runpod-param-field">
                 <label for="runpodStepsInput">Steps（既定: 25）</label>
                 <input type="number" id="runpodStepsInput" class="form-input" min="1" max="60" step="1" value="25" onchange="saveRunpodGenParams()">
@@ -3669,6 +3752,49 @@
                 <label for="runpodGuidanceInput">Guidance（既定: 3.5）</label>
                 <input type="number" id="runpodGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="3.5" onchange="saveRunpodGenParams()">
               </div>
+            </div>
+
+            <div class="runpod-lora-list">
+              <div class="runpod-lora-row">
+                <div class="runpod-lora-head">
+                  <span class="runpod-lora-name">1段目 LoRA 強度</span>
+                  <span class="runpod-lora-file">flux_base_660169.safetensors</span>
+                </div>
+                <div class="runpod-lora-ctrl">
+                  <input type="range" id="runpodLora1Range" min="0" max="2" step="0.05" value="1.0" oninput="syncRunpodLoraInput(1, this.value)" onchange="saveRunpodGenParams()">
+                  <input type="number" id="runpodLora1Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="syncRunpodLoraRange(1, this.value)" onchange="saveRunpodGenParams()">
+                </div>
+              </div>
+              <div class="runpod-lora-row">
+                <div class="runpod-lora-head">
+                  <span class="runpod-lora-name">2段目 LoRA 強度</span>
+                  <span class="runpod-lora-file">skin_texture_1081450.safetensors</span>
+                </div>
+                <div class="runpod-lora-ctrl">
+                  <input type="range" id="runpodLora2Range" min="0" max="2" step="0.05" value="1.0" oninput="syncRunpodLoraInput(2, this.value)" onchange="saveRunpodGenParams()">
+                  <input type="number" id="runpodLora2Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="syncRunpodLoraRange(2, this.value)" onchange="saveRunpodGenParams()">
+                </div>
+              </div>
+              <div class="runpod-lora-row">
+                <div class="runpod-lora-head">
+                  <span class="runpod-lora-name">3段目 LoRA 強度</span>
+                  <span class="runpod-lora-file">portrait_engine_2426731.safetensors</span>
+                </div>
+                <div class="runpod-lora-ctrl">
+                  <input type="range" id="runpodLora3Range" min="0" max="2" step="0.05" value="1.0" oninput="syncRunpodLoraInput(3, this.value)" onchange="saveRunpodGenParams()">
+                  <input type="number" id="runpodLora3Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="syncRunpodLoraRange(3, this.value)" onchange="saveRunpodGenParams()">
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; margin-top:7px;">
+              <button type="button" class="btn btn-outline btn-xs" onclick="resetRunpodLoraStrengths()">↺ LoRA強度をすべて 1.0 に戻す</button>
+            </div>
+
+            <div class="runpod-stack-note">
+              UNET: flux1-dev-fp8.safetensors<br>
+              DualCLIP (flux): clip_l.safetensors + t5xxl_fp8_e4m3fn.safetensors<br>
+              VAE: ae.safetensors / Sampler: KSamplerAdvanced (euler / simple)
             </div>
           </div>
 
@@ -4100,8 +4226,21 @@ const DEFAULT_FAL_MODELS = [
   { id: 'fal-ai/flux/schnell',  name: 'FLUX Schnell',  desc: '超高速・低コストのラフ＆量産向け',         estCost: 0.003, recommended: false, useCaseBadge: '⚡ 高速ラフ試験' }
 ];
 
+const RUNPOD_COMFY_STACK = {
+  unet: 'flux1-dev-fp8.safetensors',
+  clip1: 'clip_l.safetensors',
+  clip2: 't5xxl_fp8_e4m3fn.safetensors',
+  clipType: 'flux',
+  vae: 'ae.safetensors',
+  loras: [
+    'flux_base_660169.safetensors',
+    'skin_texture_1081450.safetensors',
+    'portrait_engine_2426731.safetensors'
+  ]
+};
+
 const DEFAULT_RUNPOD_MODELS = [
-  { id: 'flux1-dev-comfyui', name: 'FLUX.1 [dev] (無制限/自前GPU)', desc: 'RunPod Serverless ComfyUI (FLUX.1 [dev]・非同期ポーリング)', estCost: 0.015, recommended: true, useCaseBadge: '🚀 無制限・自前GPU' }
+  { id: 'flux1-dev-comfyui', name: 'FLUX.1 [dev] + 3段LoRA (自前GPU)', desc: 'RunPod ComfyUI (UNETLoader + DualCLIP + VAE + 3段LoRA直列)', estCost: 0.015, recommended: true, useCaseBadge: '🚀 無制限・自前GPU' }
 ];
 
 const SMART_ROUTE_PRESETS = [
@@ -4584,12 +4723,18 @@ let appState = {
   falModels: [],
   falModelId: DEFAULT_FAL_MODELS[0].id,
 
+  runpodMode: 'pod',
+  runpodPodUrl: '',
+  runpodProxyMode: 'none',
   runpodApiKey: '',
   runpodEndpointId: '',
   runpodCorsProxyUrl: '',
   runpodCheckpoint: 'flux1-dev-fp8.safetensors',
   runpodSteps: 25,
   runpodGuidance: 3.5,
+  runpodLora1Strength: 1.0,
+  runpodLora2Strength: 1.0,
+  runpodLora3Strength: 1.0,
   runpodModels: [],
   runpodModelId: DEFAULT_RUNPOD_MODELS[0].id,
   modelCostOverrides: {},
@@ -4885,14 +5030,30 @@ function loadSettings() {
   appState.falModelId = safeGetLS('sc_falModelId', DEFAULT_FAL_MODELS[0].id);
   buildProviderModels('fal');
 
+  const savedRpMode = safeGetLS('sc_runpodMode', 'pod');
+  appState.runpodMode = savedRpMode === 'serverless' ? 'serverless' : 'pod';
+  appState.runpodPodUrl = normalizeRunPodPodUrl(safeGetLS('sc_runpodPodUrl', ''));
   appState.runpodApiKey = safeGetLS('sc_runpodApiKey', '');
   appState.runpodEndpointId = safeGetLS('sc_runpodEndpointId', '').trim();
   appState.runpodCorsProxyUrl = safeGetLS('sc_runpodCorsProxyUrl', '').trim();
+  const savedRpProxyMode = safeGetLS('sc_runpodProxyMode', '');
+  if (['none', 'runpod', 'shared'].includes(savedRpProxyMode)) {
+    appState.runpodProxyMode = savedRpProxyMode;
+  } else {
+    appState.runpodProxyMode = appState.runpodCorsProxyUrl ? 'runpod' : 'none';
+  }
   appState.runpodCheckpoint = safeGetLS('sc_runpodCheckpoint', 'flux1-dev-fp8.safetensors').trim() || 'flux1-dev-fp8.safetensors';
   const rpSteps = parseInt(safeGetLS('sc_runpodSteps', '25'), 10);
   appState.runpodSteps = (Number.isFinite(rpSteps) && rpSteps >= 1 && rpSteps <= 60) ? rpSteps : 25;
   const rpGuid = parseFloat(safeGetLS('sc_runpodGuidance', '3.5'));
   appState.runpodGuidance = (Number.isFinite(rpGuid) && rpGuid >= 1 && rpGuid <= 15) ? rpGuid : 3.5;
+  const parseLoraStr = (k) => {
+    const v = parseFloat(safeGetLS(k, '1.0'));
+    return (Number.isFinite(v) && v >= 0 && v <= 2) ? Math.round(v * 100) / 100 : 1.0;
+  };
+  appState.runpodLora1Strength = parseLoraStr('sc_runpodLora1Strength');
+  appState.runpodLora2Strength = parseLoraStr('sc_runpodLora2Strength');
+  appState.runpodLora3Strength = parseLoraStr('sc_runpodLora3Strength');
   appState.runpodModelId = safeGetLS('sc_runpodModelId', DEFAULT_RUNPOD_MODELS[0].id);
   buildProviderModels('runpod');
 
@@ -5007,11 +5168,17 @@ function saveMeta() {
   safeSetLS('sc_alibabaModelId', appState.alibabaModelId);
   safeSetLS('sc_geminiModelId', appState.geminiModelId);
   safeSetLS('sc_falModelId', appState.falModelId);
+  safeSetLS('sc_runpodMode', appState.runpodMode === 'serverless' ? 'serverless' : 'pod');
+  safeSetLS('sc_runpodPodUrl', normalizeRunPodPodUrl(appState.runpodPodUrl || ''));
+  safeSetLS('sc_runpodProxyMode', appState.runpodProxyMode || 'none');
   safeSetLS('sc_runpodEndpointId', appState.runpodEndpointId || '');
   safeSetLS('sc_runpodCorsProxyUrl', appState.runpodCorsProxyUrl || '');
   safeSetLS('sc_runpodCheckpoint', (appState.runpodCheckpoint || 'flux1-dev-fp8.safetensors').trim() || 'flux1-dev-fp8.safetensors');
   safeSetLS('sc_runpodSteps', String(appState.runpodSteps || 25));
   safeSetLS('sc_runpodGuidance', String(appState.runpodGuidance || 3.5));
+  safeSetLS('sc_runpodLora1Strength', String(appState.runpodLora1Strength ?? 1.0));
+  safeSetLS('sc_runpodLora2Strength', String(appState.runpodLora2Strength ?? 1.0));
+  safeSetLS('sc_runpodLora3Strength', String(appState.runpodLora3Strength ?? 1.0));
   safeSetLS('sc_runpodModelId', appState.runpodModelId);
   safeSetLS('sc_modelCostOverrides', JSON.stringify(appState.modelCostOverrides || {}));
   safeSetLS('sc_corsProxyUrl', appState.corsProxyUrl);
@@ -5678,11 +5845,53 @@ function getActiveApiKey(pid = getActiveProviderId()) {
   return (appState.alibabaApiKey || '').trim();
 }
 
+function normalizeRunPodPodUrl(raw) {
+  let s = String(raw || '').trim();
+  if (!s) return '';
+  if (!/^https?:\/\//i.test(s)) {
+    if (/^[a-zA-Z0-9_-]{6,40}$/.test(s) && !s.includes('.')) {
+      s = `https://${s}-8188.proxy.runpod.net`;
+    } else {
+      s = 'https://' + s;
+    }
+  }
+  return s.replace(/\/+$/, '');
+}
+
+function getRunPodPodBaseUrl() {
+  return normalizeRunPodPodUrl(appState.runpodPodUrl || '');
+}
+
 function isProviderConfigured(pid = getActiveProviderId()) {
   if (pid === 'runpod') {
+    if (appState.runpodMode !== 'serverless') {
+      return !!getRunPodPodBaseUrl();
+    }
     return !!getActiveApiKey('runpod') && !!(appState.runpodEndpointId || '').trim();
   }
   return !!getActiveApiKey(pid);
+}
+
+function getProviderConfigError(pid = getActiveProviderId()) {
+  if (pid === 'runpod') {
+    if (appState.runpodMode !== 'serverless') {
+      if (!getRunPodPodBaseUrl()) {
+        return '設定画面で RunPod Pod の ComfyUI URL（または Pod ID）を登録してください。';
+      }
+      return '';
+    }
+    if (!getActiveApiKey('runpod')) {
+      return '設定画面で RunPod APIキーを登録してください。';
+    }
+    if (!(appState.runpodEndpointId || '').trim()) {
+      return '設定画面で RunPod Endpoint ID を登録してください。';
+    }
+    return '';
+  }
+  if (!getActiveApiKey(pid)) {
+    return `設定画面で ${getActiveProviderMeta(pid).fullName} のAPIキーを登録してください。`;
+  }
+  return '';
 }
 
 function getProviderModels(pid = getActiveProviderId()) {
@@ -5728,7 +5937,10 @@ function applyCorsProxy(targetUrl) {
 function applyCorsProxyForProvider(targetUrl, providerId = getActiveProviderId()) {
   if (providerId === 'gemini') return targetUrl;
   if (providerId === 'runpod') {
-    return applyCorsProxyWithUrl(targetUrl, appState.runpodCorsProxyUrl);
+    const mode = appState.runpodProxyMode || (appState.runpodCorsProxyUrl ? 'runpod' : 'none');
+    if (mode === 'shared') return applyCorsProxyWithUrl(targetUrl, appState.corsProxyUrl);
+    if (mode === 'runpod') return applyCorsProxyWithUrl(targetUrl, appState.runpodCorsProxyUrl);
+    return targetUrl;
   }
   return applyCorsProxyWithUrl(targetUrl, appState.corsProxyUrl);
 }
@@ -6239,7 +6451,7 @@ async function callFalMultiImages({ modelId, apiKey, prompt, negativePrompt, ref
 }
 
 
-/* ---------- RunPod (ComfyUI Serverless) Async Polling Engine ---------- */
+/* ---------- RunPod (ComfyUI Pod Direct API & Serverless) Async Polling Engine ---------- */
 function getRunPodDimensions(aspect) {
   const asp = aspect || getActiveAspect();
   const baseW = Number(asp?.falWidth) || 1024;
@@ -6251,37 +6463,97 @@ function getRunPodDimensions(aspect) {
   return { width: round64(baseW), height: round64(baseH) };
 }
 
-function buildRunPodComfyWorkflow({ prompt, width, height, seed, steps, guidance, modelId, checkpointName }) {
+function clampLoraStrength(val, fallback = 1.0) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.round(Math.min(2.0, Math.max(0.0, n)) * 100) / 100;
+}
+
+function buildRunPodComfyWorkflow({ prompt, width, height, seed, steps, guidance, modelId, loraStrengths }) {
   const safeW = Math.max(512, Math.round((Number(width) || 1024) / 64) * 64);
   const safeH = Math.max(512, Math.round((Number(height) || 1024) / 64) * 64);
   const safeSeed = Number.isFinite(Number(seed)) ? Math.abs(Math.floor(Number(seed))) : Math.floor(Math.random() * 2000000000) + 1;
   const safeSteps = (Number.isFinite(Number(steps)) && Number(steps) >= 1) ? Math.min(60, Math.round(Number(steps))) : (appState.runpodSteps || 25);
   const safeGuidance = (Number.isFinite(Number(guidance)) && Number(guidance) >= 1) ? Number(guidance) : (appState.runpodGuidance || 3.5);
-  const configuredCkpt = String(checkpointName || appState.runpodCheckpoint || 'flux1-dev-fp8.safetensors').trim() || 'flux1-dev-fp8.safetensors';
-  const ckptName = (modelId && /\.(safetensors|gguf|ckpt)$/i.test(String(modelId).trim()))
+  const unetName = (modelId && /\.(safetensors|gguf)$/i.test(String(modelId).trim()))
     ? String(modelId).trim()
-    : configuredCkpt;
+    : RUNPOD_COMFY_STACK.unet;
+
+  const s1 = clampLoraStrength(loraStrengths?.[0] ?? appState.runpodLora1Strength, 1.0);
+  const s2 = clampLoraStrength(loraStrengths?.[1] ?? appState.runpodLora2Strength, 1.0);
+  const s3 = clampLoraStrength(loraStrengths?.[2] ?? appState.runpodLora3Strength, 1.0);
 
   return {
+    "10": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": unetName,
+        "weight_dtype": "default"
+      }
+    },
+    "11": {
+      "class_type": "DualCLIPLoader",
+      "inputs": {
+        "clip_name1": RUNPOD_COMFY_STACK.clip1,
+        "clip_name2": RUNPOD_COMFY_STACK.clip2,
+        "type": RUNPOD_COMFY_STACK.clipType
+      }
+    },
+    "12": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": RUNPOD_COMFY_STACK.vae
+      }
+    },
+    "21": {
+      "class_type": "LoraLoader",
+      "inputs": {
+        "lora_name": RUNPOD_COMFY_STACK.loras[0],
+        "strength_model": s1,
+        "strength_clip": s1,
+        "model": ["10", 0],
+        "clip": ["11", 0]
+      }
+    },
+    "22": {
+      "class_type": "LoraLoader",
+      "inputs": {
+        "lora_name": RUNPOD_COMFY_STACK.loras[1],
+        "strength_model": s2,
+        "strength_clip": s2,
+        "model": ["21", 0],
+        "clip": ["21", 1]
+      }
+    },
+    "23": {
+      "class_type": "LoraLoader",
+      "inputs": {
+        "lora_name": RUNPOD_COMFY_STACK.loras[2],
+        "strength_model": s3,
+        "strength_clip": s3,
+        "model": ["22", 0],
+        "clip": ["22", 1]
+      }
+    },
     "6": {
       "class_type": "CLIPTextEncode",
       "inputs": {
         "text": String(prompt || ''),
-        "clip": ["30", 1]
+        "clip": ["23", 1]
       }
     },
-    "8": {
-      "class_type": "VAEDecode",
+    "35": {
+      "class_type": "FluxGuidance",
       "inputs": {
-        "samples": ["31", 0],
-        "vae": ["30", 2]
+        "guidance": safeGuidance,
+        "conditioning": ["6", 0]
       }
     },
-    "9": {
-      "class_type": "SaveImage",
+    "33": {
+      "class_type": "CLIPTextEncode",
       "inputs": {
-        "filename_prefix": "SceneFlow_FLUX",
-        "images": ["8", 0]
+        "text": "",
+        "clip": ["23", 1]
       }
     },
     "27": {
@@ -6292,39 +6564,36 @@ function buildRunPodComfyWorkflow({ prompt, width, height, seed, steps, guidance
         "batch_size": 1
       }
     },
-    "30": {
-      "class_type": "CheckpointLoaderSimple",
-      "inputs": {
-        "ckpt_name": ckptName
-      }
-    },
     "31": {
-      "class_type": "KSampler",
+      "class_type": "KSamplerAdvanced",
       "inputs": {
-        "seed": safeSeed,
+        "add_noise": "enable",
+        "noise_seed": safeSeed,
         "steps": safeSteps,
         "cfg": 1.0,
         "sampler_name": "euler",
         "scheduler": "simple",
-        "denoise": 1.0,
-        "model": ["30", 0],
+        "start_at_step": 0,
+        "end_at_step": 10000,
+        "return_with_leftover_noise": "disable",
+        "model": ["23", 0],
         "positive": ["35", 0],
         "negative": ["33", 0],
         "latent_image": ["27", 0]
       }
     },
-    "33": {
-      "class_type": "CLIPTextEncode",
+    "8": {
+      "class_type": "VAEDecode",
       "inputs": {
-        "text": "",
-        "clip": ["30", 1]
+        "samples": ["31", 0],
+        "vae": ["12", 0]
       }
     },
-    "35": {
-      "class_type": "FluxGuidance",
+    "9": {
+      "class_type": "SaveImage",
       "inputs": {
-        "guidance": safeGuidance,
-        "conditioning": ["6", 0]
+        "filename_prefix": "SceneFlow_FLUX",
+        "images": ["8", 0]
       }
     }
   };
@@ -6372,11 +6641,30 @@ function extractRunPodImageFromOutput(output) {
   return null;
 }
 
+function extractComfyHistoryImageMeta(historyEntry) {
+  if (!historyEntry || !historyEntry.outputs || typeof historyEntry.outputs !== 'object') return null;
+  const outputs = historyEntry.outputs;
+  if (outputs['9'] && Array.isArray(outputs['9'].images) && outputs['9'].images.length > 0) {
+    return outputs['9'].images[0];
+  }
+  for (const nodeOut of Object.values(outputs)) {
+    if (nodeOut && Array.isArray(nodeOut.images) && nodeOut.images.length > 0) {
+      return nodeOut.images[0];
+    }
+  }
+  return null;
+}
+
 function updateRunpodCancelButtonUI() {
   const btn = document.getElementById('cancelRunpodJobBtn');
   if (!btn) return;
-  const hasActive = Array.isArray(appState.activeRunpodJobs) && appState.activeRunpodJobs.some(j => !j.cancelled);
+  const activeJobs = (appState.activeRunpodJobs || []).filter(j => !j.cancelled);
+  const hasActive = activeJobs.length > 0;
   btn.classList.toggle('visible', hasActive);
+  if (hasActive) {
+    const isPod = activeJobs.some(j => j.mode === 'pod');
+    btn.textContent = isPod ? '✕ 生成を中断（ComfyUI /interrupt）' : '✕ キャンセル（課金停止）';
+  }
 }
 
 async function cancelActiveRunpodJobs() {
@@ -6386,26 +6674,187 @@ async function cancelActiveRunpodJobs() {
   updateRunpodCancelButtonUI();
 
   const loadingText = document.getElementById('studioLoadingText');
-  if (loadingText) loadingText.textContent = 'RunPodジョブをキャンセル中（課金停止リクエスト送信）…';
+  const hasPod = jobs.some(j => j.mode === 'pod');
+  if (loadingText) {
+    loadingText.textContent = hasPod
+      ? 'ComfyUI の生成を中断中（POST /interrupt）…'
+      : 'RunPodジョブをキャンセル中（課金停止リクエスト送信）…';
+  }
 
+  const interruptedPodUrls = new Set();
   await Promise.allSettled(jobs.map(async (job) => {
     try {
-      const cancelUrl = `https://api.runpod.ai/v2/${encodeURIComponent(job.endpointId)}/cancel/${encodeURIComponent(job.jobId)}`;
-      await safeFetchJson(cancelUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${job.apiKey}`
-        }
-      }, 'runpod', 15000);
+      if (job.mode === 'pod') {
+        if (interruptedPodUrls.has(job.podBaseUrl)) return;
+        interruptedPodUrls.add(job.podBaseUrl);
+        const interruptUrl = applyCorsProxyForProvider(`${job.podBaseUrl}/interrupt`, 'runpod');
+        await fetch(interruptUrl, { method: 'POST' });
+      } else {
+        const cancelUrl = `https://api.runpod.ai/v2/${encodeURIComponent(job.endpointId)}/cancel/${encodeURIComponent(job.jobId)}`;
+        await safeFetchJson(cancelUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${job.apiKey}`
+          }
+        }, 'runpod', 15000);
+      }
     } catch (e) {
-      console.warn('RunPod cancel API warning:', e);
+      console.warn('RunPod cancel/interrupt API warning:', e);
     }
   }));
-  showToast('RunPodジョブをキャンセルしました（課金停止リクエスト送信済）');
+  showToast(hasPod ? 'ComfyUI に中断リクエスト（/interrupt）を送信しました' : 'RunPodジョブをキャンセルしました（課金停止リクエスト送信済）');
+}
+
+async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus }) {
+  const podBaseUrl = getRunPodPodBaseUrl();
+  if (!podBaseUrl) {
+    throw new Error('設定画面で RunPod Pod の ComfyUI URL（または Pod ID）を登録してください。');
+  }
+
+  const dims = getRunPodDimensions(aspect);
+  const workflow = buildRunPodComfyWorkflow({
+    prompt,
+    width: dims.width,
+    height: dims.height,
+    seed,
+    steps: appState.runpodSteps || 25,
+    guidance: appState.runpodGuidance || 3.5,
+    modelId,
+    loraStrengths: [
+      appState.runpodLora1Strength,
+      appState.runpodLora2Strength,
+      appState.runpodLora3Strength
+    ]
+  });
+
+  const clientId = 'sceneflow_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+  if (onStatus) onStatus('RunPod Pod ComfyUI へワークフローを投入中…');
+
+  const promptUrl = `${podBaseUrl}/prompt`;
+  const promptData = await safeFetchJson(promptUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt: workflow, client_id: clientId })
+  }, 'runpod', 45000);
+
+  if (promptData?.node_errors && Object.keys(promptData.node_errors).length > 0) {
+    const err = new Error('ComfyUI ワークフロー検証エラー: ' + JSON.stringify(promptData.node_errors).slice(0, 400));
+    err.providerId = 'runpod';
+    err.apiCode = 'NODE_ERRORS';
+    err.rawResponse = JSON.stringify(promptData, null, 2);
+    throw err;
+  }
+
+  const promptId = promptData && promptData.prompt_id;
+  if (!promptId) {
+    const err = new Error('ComfyUI /prompt から prompt_id が返されませんでした');
+    err.providerId = 'runpod';
+    err.rawResponse = JSON.stringify(promptData || {});
+    throw err;
+  }
+
+  const jobTracker = { mode: 'pod', promptId, podBaseUrl, cancelled: false };
+  appState.activeRunpodJobs.push(jobTracker);
+  updateRunpodCancelButtonUI();
+
+  const historyUrl = `${podBaseUrl}/history/${encodeURIComponent(promptId)}`;
+  const pollIntervalMs = 2000;
+  const maxPolls = 150; // 150 * 2s = 300s max timeout
+  const startedAt = Date.now();
+  let transientErrors = 0;
+
+  try {
+    for (let attempt = 0; attempt < maxPolls; attempt++) {
+      if (jobTracker.cancelled) {
+        const cErr = new Error('ComfyUI 生成をユーザー操作により中断しました。');
+        cErr.isUserCancelled = true;
+        cErr.providerId = 'runpod';
+        throw cErr;
+      }
+
+      if (attempt > 0) {
+        await new Promise(resolve => setTimeout(resolve, pollIntervalMs));
+      }
+
+      if (jobTracker.cancelled) {
+        const cErr = new Error('ComfyUI 生成をユーザー操作により中断しました。');
+        cErr.isUserCancelled = true;
+        cErr.providerId = 'runpod';
+        throw cErr;
+      }
+
+      let histData;
+      try {
+        histData = await safeFetchJson(historyUrl, { method: 'GET' }, 'runpod', 25000);
+        transientErrors = 0;
+      } catch (pollErr) {
+        transientErrors++;
+        if (transientErrors >= 4) throw pollErr;
+        if (onStatus) onStatus(`ComfyUI 履歴ポーリング再試行中… (${transientErrors}/3)`);
+        continue;
+      }
+
+      const elapsedSec = Math.round((Date.now() - startedAt) / 1000);
+      const entry = histData && histData[promptId];
+
+      if (!entry) {
+        if (onStatus) onStatus(`FLUX.1 [dev] + 3段LoRA で生成中… (${elapsedSec}秒)`);
+        continue;
+      }
+
+      const statusStr = String(entry?.status?.status_str || '').toLowerCase();
+      if (statusStr === 'error') {
+        const msgs = Array.isArray(entry?.status?.messages) ? entry.status.messages : [];
+        const errEntry = msgs.find(m => Array.isArray(m) && m[0] === 'execution_error');
+        const detail = errEntry && errEntry[1]
+          ? `${errEntry[1].node_type || ''}: ${errEntry[1].exception_message || JSON.stringify(errEntry[1])}`
+          : 'ComfyUI 実行エラーが発生しました';
+        const err = new Error(`ComfyUI 生成エラー: ${detail}`);
+        err.providerId = 'runpod';
+        err.apiCode = 'EXECUTION_ERROR';
+        err.rawResponse = JSON.stringify(entry, null, 2).slice(0, 2000);
+        throw err;
+      }
+
+      const imgMeta = extractComfyHistoryImageMeta(entry);
+      if (imgMeta && imgMeta.filename) {
+        if (onStatus) onStatus('ComfyUI から生成画像を取得中…');
+        const params = new URLSearchParams({
+          filename: String(imgMeta.filename),
+          subfolder: String(imgMeta.subfolder || ''),
+          type: String(imgMeta.type || 'output')
+        });
+        const viewUrl = `${podBaseUrl}/view?${params.toString()}`;
+        return await fetchImageUrlAsSafeDataUrl(viewUrl, 'runpod', 60000);
+      }
+
+      if (entry?.status?.completed) {
+        const err = new Error('ComfyUI の処理は完了しましたが、出力画像が見つかりませんでした（SaveImage ノード出力が空です）');
+        err.providerId = 'runpod';
+        err.rawResponse = JSON.stringify(entry, null, 2).slice(0, 2000);
+        throw err;
+      }
+
+      if (onStatus) onStatus(`FLUX.1 [dev] + 3段LoRA で生成中… (${elapsedSec}秒)`);
+    }
+
+    const tErr = new Error('ComfyUI (Pod) の生成がタイムアウトしました（最大300秒）。モデル初回ロード中の場合は再度お試しください。');
+    tErr.providerId = 'runpod';
+    tErr.apiCode = 'POLL_TIMEOUT';
+    tErr.apiMessage = tErr.message;
+    throw tErr;
+  } finally {
+    appState.activeRunpodJobs = appState.activeRunpodJobs.filter(j => j !== jobTracker);
+    updateRunpodCancelButtonUI();
+  }
 }
 
 async function callRunPodApi({ modelId, apiKey, endpointId, prompt, seed, aspect, onStatus }) {
+  if (appState.runpodMode !== 'serverless') {
+    return await callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus });
+  }
+
   const epId = String(endpointId || appState.runpodEndpointId || '').trim();
   if (!epId) {
     throw new Error('設定画面で RunPod Endpoint ID を登録してください。');
@@ -6423,10 +6872,14 @@ async function callRunPodApi({ modelId, apiKey, endpointId, prompt, seed, aspect
     steps: appState.runpodSteps || 25,
     guidance: appState.runpodGuidance || 3.5,
     modelId,
-    checkpointName: appState.runpodCheckpoint || 'flux1-dev-fp8.safetensors'
+    loraStrengths: [
+      appState.runpodLora1Strength,
+      appState.runpodLora2Strength,
+      appState.runpodLora3Strength
+    ]
   });
 
-  if (onStatus) onStatus('RunPod ComfyUIへジョブを送信中…');
+  if (onStatus) onStatus('RunPod Serverless ComfyUI へジョブを送信中…');
   const runUrl = `https://api.runpod.ai/v2/${encodeURIComponent(epId)}/run`;
   const runData = await safeFetchJson(runUrl, {
     method: 'POST',
@@ -6445,7 +6898,7 @@ async function callRunPodApi({ modelId, apiKey, endpointId, prompt, seed, aspect
     throw err;
   }
 
-  const jobTracker = { jobId, endpointId: epId, apiKey, cancelled: false };
+  const jobTracker = { mode: 'serverless', jobId, endpointId: epId, apiKey, cancelled: false };
   appState.activeRunpodJobs.push(jobTracker);
   updateRunpodCancelButtonUI();
 
@@ -6489,7 +6942,7 @@ async function callRunPodApi({ modelId, apiKey, endpointId, prompt, seed, aspect
         continue;
       }
       if (status === 'IN_PROGRESS') {
-        if (onStatus) onStatus(`FLUX.1 [dev] で画像を生成中... (${elapsedSec}秒)`);
+        if (onStatus) onStatus(`FLUX.1 [dev] + 3段LoRA で画像を生成中... (${elapsedSec}秒)`);
         continue;
       }
       if (status === 'COMPLETED') {
@@ -7768,14 +8221,10 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
   }
   const pid = getActiveProviderId();
   const apiKey = getActiveApiKey(pid);
-  if (!apiKey) {
+  const cfgErr = getProviderConfigError(pid);
+  if (cfgErr) {
     updateProviderStudioUI();
-    showToast(`設定画面で ${getActiveProviderMeta(pid).fullName} のAPIキーを登録してください`);
-    return;
-  }
-  if (pid === 'runpod' && !(appState.runpodEndpointId || '').trim()) {
-    updateProviderStudioUI();
-    showToast('設定画面で RunPod Endpoint ID を登録してください', true);
+    showToast(cfgErr, true);
     return;
   }
 
@@ -11883,12 +12332,29 @@ function updateProviderSettingsUI() {
   document.getElementById('providerSettingsFal').style.display = pid === 'fal' ? 'block' : 'none';
   const rpEl = document.getElementById('providerSettingsRunpod');
   if (rpEl) rpEl.style.display = pid === 'runpod' ? 'block' : 'none';
+  const isPodMode = appState.runpodMode !== 'serverless';
+  document.querySelectorAll('#runpodModeSegment button').forEach(b => {
+    b.classList.toggle('active', b.dataset.rpmode === (isPodMode ? 'pod' : 'serverless'));
+  });
+  const podWrap = document.getElementById('runpodPodSettingsWrap');
+  const slWrap = document.getElementById('runpodServerlessSettingsWrap');
+  if (podWrap) podWrap.style.display = isPodMode ? 'block' : 'none';
+  if (slWrap) slWrap.style.display = isPodMode ? 'none' : 'block';
+  const podPill = document.getElementById('runpodPodEndpointPill');
+  if (podPill) {
+    const podUrl = getRunPodPodBaseUrl();
+    podPill.textContent = podUrl || '未設定（Pod URLまたはPod IDを入力してください）';
+  }
   const rpPill = document.getElementById('runpodEndpointPill');
   if (rpPill) {
     rpPill.textContent = appState.runpodEndpointId
       ? `https://api.runpod.ai/v2/${appState.runpodEndpointId}`
       : '未設定（Endpoint IDを入力してください）';
   }
+  const activeProxyMode = appState.runpodProxyMode || (appState.runpodCorsProxyUrl ? 'runpod' : 'none');
+  document.querySelectorAll('#runpodProxyModeSegment button').forEach(b => {
+    b.classList.toggle('active', b.dataset.rpproxy === activeProxyMode);
+  });
 
   document.querySelectorAll('#alibabaRegionSegment button').forEach(b => {
     b.classList.toggle('active', b.dataset.region === appState.alibabaRegion);
@@ -11922,9 +12388,9 @@ function updateGenCostEstimateUI() {
     badge.textContent = `約${formatUnitCost(unit)} × 4枚 = 合計 ${formatUnitCost(total)}`;
     const hint = document.getElementById('draftModelCostHint');
     if (hint && resolved) {
-      const hasKey = !!getActiveApiKey(resolved.pid);
-      hint.textContent = hasKey ? `単価 ${formatUnitCost(unit)}/枚` : `${AI_PROVIDERS[resolved.pid].name} APIキー未設定`;
-      hint.style.color = hasKey ? '#93c5fd' : '#fca5a5';
+      const configured = isProviderConfigured(resolved.pid);
+      hint.textContent = configured ? `単価 ${formatUnitCost(unit)}/枚` : `${AI_PROVIDERS[resolved.pid].name} 未設定`;
+      hint.style.color = configured ? '#93c5fd' : '#fca5a5';
     }
     return;
   }
@@ -11958,15 +12424,12 @@ function updateProviderStudioUI() {
   populateDraftAndRefineSelects();
   updateGenModeUI();
 
-  const hasKey = !!getActiveApiKey(pid);
-  const needsEndpoint = pid === 'runpod' && !(appState.runpodEndpointId || '').trim();
+  const cfgErr = getProviderConfigError(pid);
   const warn = document.getElementById('apiKeyWarn');
-  if (!hasKey) {
-    document.getElementById('apiKeyWarnText').textContent = `${meta.fullName} のAPIキーが未設定です。`;
-  } else if (needsEndpoint) {
-    document.getElementById('apiKeyWarnText').textContent = 'RunPod Endpoint ID が未設定です。';
+  if (cfgErr) {
+    document.getElementById('apiKeyWarnText').textContent = cfgErr;
   }
-  warn.style.display = (hasKey && !needsEndpoint) ? 'none' : 'block';
+  warn.style.display = cfgErr ? 'block' : 'none';
   renderSmartRouteBar();
 }
 
@@ -12099,6 +12562,69 @@ function saveProviderApiKey(pid) {
   showToast(val ? `${AI_PROVIDERS[pid].fullName} のAPIキーを保存しました` : `${AI_PROVIDERS[pid].fullName} のAPIキーをクリアしました`);
 }
 
+function selectRunpodMode(mode) {
+  appState.runpodMode = mode === 'serverless' ? 'serverless' : 'pod';
+  saveMeta();
+  updateProviderSettingsUI();
+  showToast(appState.runpodMode === 'pod' ? 'RunPod 接続方式を GPU Pod (ComfyUI 直接API) に切り替えました' : 'RunPod 接続方式を Serverless (worker-comfyui) に切り替えました');
+}
+
+function saveRunpodPodUrl() {
+  const el = document.getElementById('runpodPodUrlInput');
+  const norm = normalizeRunPodPodUrl(el ? el.value : '');
+  appState.runpodPodUrl = norm;
+  if (el) el.value = norm;
+  saveMeta();
+  updateProviderSettingsUI();
+  showToast(norm ? `RunPod Pod ComfyUI URL を保存しました (${norm})` : 'RunPod Pod URL をクリアしました');
+}
+
+function clearRunpodPodUrl() {
+  const el = document.getElementById('runpodPodUrlInput');
+  if (el) el.value = '';
+  appState.runpodPodUrl = '';
+  saveMeta();
+  updateProviderSettingsUI();
+  showToast('RunPod Pod URL を消去しました');
+}
+
+async function testRunpodPodConnection() {
+  const inp = document.getElementById('runpodPodUrlInput');
+  if (inp && inp.value.trim()) {
+    const norm = normalizeRunPodPodUrl(inp.value);
+    appState.runpodPodUrl = norm;
+    inp.value = norm;
+    saveMeta();
+    updateProviderSettingsUI();
+  }
+  const podBaseUrl = getRunPodPodBaseUrl();
+  if (!podBaseUrl) {
+    showToast('先に Pod URL または Pod ID を入力してください', true);
+    return;
+  }
+  const btn = document.getElementById('runpodPodTestBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '接続確認中…'; }
+  try {
+    const stats = await safeFetchJson(`${podBaseUrl}/system_stats`, { method: 'GET' }, 'runpod', 15000);
+    const gpuName = stats?.devices?.[0]?.name || 'GPU検出';
+    const ver = stats?.system?.comfyui_version ? ` v${stats.system.comfyui_version}` : '';
+    showToast(`ComfyUI 接続成功！${ver} (${gpuName})`);
+  } catch (err) {
+    showToast('ComfyUI 接続テスト失敗: ' + (err.message || '接続できませんでした'), true);
+    showAiErrorModal('RunPod Pod ComfyUI 接続テストエラー', err);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '🔌 接続テスト'; }
+  }
+}
+
+function selectRunpodProxyMode(mode) {
+  appState.runpodProxyMode = ['none', 'runpod', 'shared'].includes(mode) ? mode : 'none';
+  saveMeta();
+  updateProviderSettingsUI();
+  const labels = { none: '直接接続', runpod: 'RunPod専用プロキシ経由', shared: '共通CORSプロキシ経由' };
+  showToast(`RunPod の通信経路を「${labels[appState.runpodProxyMode]}」に変更しました`);
+}
+
 function saveRunpodEndpointId() {
   const el = document.getElementById('runpodEndpointIdInput');
   const val = (el ? el.value : '').trim();
@@ -12121,7 +12647,13 @@ function saveRunpodCorsProxyUrl() {
   const el = document.getElementById('runpodCorsProxyUrlInput');
   const val = (el ? el.value : '').trim();
   appState.runpodCorsProxyUrl = val;
+  if (val && appState.runpodProxyMode === 'none') {
+    appState.runpodProxyMode = 'runpod';
+  } else if (!val && appState.runpodProxyMode === 'runpod') {
+    appState.runpodProxyMode = 'none';
+  }
   saveMeta();
+  updateProviderSettingsUI();
   showToast(val ? 'RunPod用 CORSプロキシURLを保存しました' : 'RunPod用 CORSプロキシURLを解除しました（直接通信）');
 }
 
@@ -12129,7 +12661,9 @@ function clearRunpodCorsProxyUrl() {
   const el = document.getElementById('runpodCorsProxyUrlInput');
   if (el) el.value = '';
   appState.runpodCorsProxyUrl = '';
+  if (appState.runpodProxyMode === 'runpod') appState.runpodProxyMode = 'none';
   saveMeta();
+  updateProviderSettingsUI();
   showToast('RunPod用 CORSプロキシURLを消去しました（直接通信）');
 }
 
@@ -12142,25 +12676,63 @@ function copySharedProxyToRunpod() {
   const el = document.getElementById('runpodCorsProxyUrlInput');
   if (el) el.value = shared;
   appState.runpodCorsProxyUrl = shared;
+  appState.runpodProxyMode = 'runpod';
   saveMeta();
+  updateProviderSettingsUI();
   showToast('共通CORSプロキシURLをRunPod設定へ反映しました');
 }
 
-function saveRunpodGenParams() {
-  const cEl = document.getElementById('runpodCheckpointInput');
+function syncRunpodLoraInput(idx, val) {
+  const v = clampLoraStrength(val, 1.0);
+  const numEl = document.getElementById(`runpodLora${idx}Input`);
+  if (numEl) numEl.value = v.toFixed(2);
+  appState[`runpodLora${idx}Strength`] = v;
+}
+
+function syncRunpodLoraRange(idx, val) {
+  const v = clampLoraStrength(val, 1.0);
+  const rngEl = document.getElementById(`runpodLora${idx}Range`);
+  if (rngEl) rngEl.value = String(v);
+  appState[`runpodLora${idx}Strength`] = v;
+}
+
+function syncRunpodParamInputsUI() {
   const sEl = document.getElementById('runpodStepsInput');
   const gEl = document.getElementById('runpodGuidanceInput');
-  const ckpt = (cEl ? String(cEl.value || '').trim() : '') || 'flux1-dev-fp8.safetensors';
+  if (sEl) sEl.value = String(appState.runpodSteps || 25);
+  if (gEl) gEl.value = String(appState.runpodGuidance || 3.5);
+  [1, 2, 3].forEach(i => {
+    const v = clampLoraStrength(appState[`runpodLora${i}Strength`], 1.0);
+    const rng = document.getElementById(`runpodLora${i}Range`);
+    const num = document.getElementById(`runpodLora${i}Input`);
+    if (rng) rng.value = String(v);
+    if (num) num.value = v.toFixed(2);
+  });
+}
+
+function resetRunpodLoraStrengths() {
+  appState.runpodLora1Strength = 1.0;
+  appState.runpodLora2Strength = 1.0;
+  appState.runpodLora3Strength = 1.0;
+  syncRunpodParamInputsUI();
+  saveMeta();
+  showToast('3段LoRAの強度をすべて 1.0 に戻しました');
+}
+
+function saveRunpodGenParams() {
+  const sEl = document.getElementById('runpodStepsInput');
+  const gEl = document.getElementById('runpodGuidanceInput');
   const steps = parseInt(sEl ? sEl.value : '25', 10);
   const guidance = parseFloat(gEl ? gEl.value : '3.5');
-  appState.runpodCheckpoint = ckpt;
   appState.runpodSteps = (Number.isFinite(steps) && steps >= 1 && steps <= 60) ? steps : 25;
   appState.runpodGuidance = (Number.isFinite(guidance) && guidance >= 1 && guidance <= 15) ? guidance : 3.5;
-  if (cEl) cEl.value = appState.runpodCheckpoint;
-  if (sEl) sEl.value = String(appState.runpodSteps);
-  if (gEl) gEl.value = String(appState.runpodGuidance);
+  [1, 2, 3].forEach(i => {
+    const num = document.getElementById(`runpodLora${i}Input`);
+    if (num) appState[`runpodLora${i}Strength`] = clampLoraStrength(num.value, 1.0);
+  });
+  syncRunpodParamInputsUI();
   saveMeta();
-  showToast(`RunPod ComfyUI設定を保存しました (Model: ${appState.runpodCheckpoint}, Steps: ${appState.runpodSteps}, Guidance: ${appState.runpodGuidance})`);
+  showToast(`FLUX + 3段LoRA 設定を保存しました (Steps:${appState.runpodSteps} / Guidance:${appState.runpodGuidance} / LoRA:${appState.runpodLora1Strength}, ${appState.runpodLora2Strength}, ${appState.runpodLora3Strength})`);
 }
 
 let _editingModelCostTarget = null;
@@ -12462,11 +13034,17 @@ function exportBackupJson() {
     falModelId: appState.falModelId,
     falCustomModels: sanitizeCustomModels('sc_falCustomModels', DEFAULT_FAL_MODELS),
     falHiddenModels: getHiddenDefaultModelIds('sc_falHiddenModels', DEFAULT_FAL_MODELS),
+    runpodMode: appState.runpodMode,
+    runpodPodUrl: appState.runpodPodUrl,
+    runpodProxyMode: appState.runpodProxyMode,
     runpodEndpointId: appState.runpodEndpointId,
     runpodCorsProxyUrl: appState.runpodCorsProxyUrl,
     runpodCheckpoint: appState.runpodCheckpoint,
     runpodSteps: appState.runpodSteps,
     runpodGuidance: appState.runpodGuidance,
+    runpodLora1Strength: appState.runpodLora1Strength,
+    runpodLora2Strength: appState.runpodLora2Strength,
+    runpodLora3Strength: appState.runpodLora3Strength,
     runpodModelId: appState.runpodModelId,
     runpodCustomModels: sanitizeCustomModels('sc_runpodCustomModels', DEFAULT_RUNPOD_MODELS),
     runpodHiddenModels: getHiddenDefaultModelIds('sc_runpodHiddenModels', DEFAULT_RUNPOD_MODELS),
@@ -12532,6 +13110,9 @@ async function importBackupJson(event) {
       appState.modelCostOverrides = { ...appState.modelCostOverrides, ...data.modelCostOverrides };
       safeSetLS('sc_modelCostOverrides', JSON.stringify(appState.modelCostOverrides));
     }
+    if (data.runpodMode === 'pod' || data.runpodMode === 'serverless') appState.runpodMode = data.runpodMode;
+    if (typeof data.runpodPodUrl === 'string') appState.runpodPodUrl = normalizeRunPodPodUrl(data.runpodPodUrl);
+    if (['none', 'runpod', 'shared'].includes(data.runpodProxyMode)) appState.runpodProxyMode = data.runpodProxyMode;
     if (typeof data.runpodEndpointId === 'string') appState.runpodEndpointId = data.runpodEndpointId.trim();
     if (typeof data.runpodCorsProxyUrl === 'string') appState.runpodCorsProxyUrl = data.runpodCorsProxyUrl.trim();
     if (typeof data.runpodCheckpoint === 'string' && data.runpodCheckpoint.trim()) appState.runpodCheckpoint = data.runpodCheckpoint.trim();
@@ -12541,6 +13122,9 @@ async function importBackupJson(event) {
     if (Number.isFinite(Number(data.runpodGuidance)) && Number(data.runpodGuidance) >= 1 && Number(data.runpodGuidance) <= 15) {
       appState.runpodGuidance = Number(data.runpodGuidance);
     }
+    if (data.runpodLora1Strength !== undefined) appState.runpodLora1Strength = clampLoraStrength(data.runpodLora1Strength, 1.0);
+    if (data.runpodLora2Strength !== undefined) appState.runpodLora2Strength = clampLoraStrength(data.runpodLora2Strength, 1.0);
+    if (data.runpodLora3Strength !== undefined) appState.runpodLora3Strength = clampLoraStrength(data.runpodLora3Strength, 1.0);
     if (Array.isArray(data.runpodCustomModels)) {
       safeSetLS('sc_runpodCustomModels', JSON.stringify(data.runpodCustomModels));
     }
@@ -12586,16 +13170,13 @@ async function importBackupJson(event) {
 
     document.getElementById('alibabaBaseUrlInput').value = appState.alibabaBaseUrl;
     document.getElementById('corsProxyUrlInput').value = appState.corsProxyUrl;
+    const rpPodEl = document.getElementById('runpodPodUrlInput');
+    if (rpPodEl) rpPodEl.value = appState.runpodPodUrl || '';
     const rpEpEl = document.getElementById('runpodEndpointIdInput');
     if (rpEpEl) rpEpEl.value = appState.runpodEndpointId || '';
     const rpPxEl = document.getElementById('runpodCorsProxyUrlInput');
     if (rpPxEl) rpPxEl.value = appState.runpodCorsProxyUrl || '';
-    const rpCkEl = document.getElementById('runpodCheckpointInput');
-    if (rpCkEl) rpCkEl.value = appState.runpodCheckpoint || 'flux1-dev-fp8.safetensors';
-    const rpStEl = document.getElementById('runpodStepsInput');
-    if (rpStEl) rpStEl.value = String(appState.runpodSteps || 25);
-    const rpGdEl = document.getElementById('runpodGuidanceInput');
-    if (rpGdEl) rpGdEl.value = String(appState.runpodGuidance || 3.5);
+    syncRunpodParamInputsUI();
     saveMeta();
     updateProviderSettingsUI();
     renderAllModelLists();
@@ -12802,7 +13383,8 @@ function buildGroupedModelOptionsHtml(allModels, selectedKey) {
     const group = allModels.filter(x => x.pid === pid);
     if (!group.length) return '';
     const hasKey = isProviderConfigured(pid);
-    const grpLabel = `${AI_PROVIDERS[pid].fullName}${hasKey ? '' : '（APIキー未設定）'}`;
+    const unconfTxt = (pid === 'runpod' && appState.runpodMode !== 'serverless') ? '（Pod URL未設定）' : '（APIキー未設定）';
+    const grpLabel = `${AI_PROVIDERS[pid].fullName}${hasKey ? '' : unconfTxt}`;
     const opts = group.map(x => {
       const costStr = formatUnitCost(x.unitCost);
       const sel = x.key === selectedKey ? ' selected' : '';
@@ -12941,12 +13523,9 @@ async function generateDraftGrid() {
   }
   const pid = resolved.pid;
   const apiKey = getActiveApiKey(pid);
-  if (!apiKey) {
-    showToast(`設定画面で ${AI_PROVIDERS[pid].fullName} のAPIキーを登録するか、別のドラフトモデルを選択してください`, true);
-    return;
-  }
-  if (pid === 'runpod' && !(appState.runpodEndpointId || '').trim()) {
-    showToast('設定画面で RunPod Endpoint ID を登録してください', true);
+  const draftCfgErr = getProviderConfigError(pid);
+  if (draftCfgErr) {
+    showToast(draftCfgErr, true);
     return;
   }
 
@@ -13129,8 +13708,9 @@ async function retryDraftSlot(slotIdx) {
   if (!g || !g.items || !g.items[slotIdx]) return;
   const pid = g.providerId;
   const apiKey = getActiveApiKey(pid);
-  if (!apiKey) {
-    showToast(`${AI_PROVIDERS[pid]?.fullName || pid} のAPIキーが未設定です`, true);
+  const retryCfgErr = getProviderConfigError(pid);
+  if (retryCfgErr) {
+    showToast(retryCfgErr, true);
     return;
   }
   const newSeed = Math.floor(Math.random() * 2000000000) + 1;
@@ -13372,10 +13952,10 @@ function updateRefineCostBadge() {
     badge.textContent = '清書概算: —';
     return;
   }
-  const hasKey = !!getActiveApiKey(resolved.pid);
-  badge.textContent = hasKey
+  const configured = isProviderConfigured(resolved.pid);
+  badge.textContent = configured
     ? `清書概算: 約${formatUnitCost(resolved.unitCost)}/枚`
-    : `${AI_PROVIDERS[resolved.pid].name} APIキー未設定`;
+    : `${AI_PROVIDERS[resolved.pid].name} 未設定`;
 }
 
 function renderRefinePanel() {
@@ -13420,12 +14000,9 @@ async function executeRefine() {
   }
   const pid = resolved.pid;
   const apiKey = getActiveApiKey(pid);
-  if (!apiKey) {
-    showToast(`設定画面で ${AI_PROVIDERS[pid].fullName} のAPIキーを登録してください`, true);
-    return;
-  }
-  if (pid === 'runpod' && !(appState.runpodEndpointId || '').trim()) {
-    showToast('設定画面で RunPod Endpoint ID を登録してください', true);
+  const refineCfgErr = getProviderConfigError(pid);
+  if (refineCfgErr) {
+    showToast(refineCfgErr, true);
     return;
   }
 
@@ -13600,18 +14177,15 @@ async function initApp() {
   document.getElementById('alibabaBaseUrlInput').value = appState.alibabaBaseUrl;
   document.getElementById('geminiApiKeyInput').value = appState.geminiApiKey;
   document.getElementById('falApiKeyInput').value = appState.falApiKey;
+  const rpPodInitEl = document.getElementById('runpodPodUrlInput');
+  if (rpPodInitEl) rpPodInitEl.value = appState.runpodPodUrl || '';
   const rpKeyEl = document.getElementById('runpodApiKeyInput');
   if (rpKeyEl) rpKeyEl.value = appState.runpodApiKey;
   const rpEpInitEl = document.getElementById('runpodEndpointIdInput');
   if (rpEpInitEl) rpEpInitEl.value = appState.runpodEndpointId;
   const rpPxInitEl = document.getElementById('runpodCorsProxyUrlInput');
   if (rpPxInitEl) rpPxInitEl.value = appState.runpodCorsProxyUrl;
-  const rpCkInitEl = document.getElementById('runpodCheckpointInput');
-  if (rpCkInitEl) rpCkInitEl.value = appState.runpodCheckpoint || 'flux1-dev-fp8.safetensors';
-  const rpStInitEl = document.getElementById('runpodStepsInput');
-  if (rpStInitEl) rpStInitEl.value = String(appState.runpodSteps || 25);
-  const rpGdInitEl = document.getElementById('runpodGuidanceInput');
-  if (rpGdInitEl) rpGdInitEl.value = String(appState.runpodGuidance || 3.5);
+  syncRunpodParamInputsUI();
   document.getElementById('corsProxyUrlInput').value = appState.corsProxyUrl;
   const sfUrlEl = document.getElementById('stampFlowUrlInput');
   if (sfUrlEl) sfUrlEl.value = appState.stampFlowUrl;
