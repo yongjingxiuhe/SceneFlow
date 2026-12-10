@@ -453,9 +453,35 @@
 
   /* Provider Settings & Models */
   .provider-segment {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
     background: var(--bg); padding: 4px; border-radius: 9px;
     border: 1px solid var(--border); margin-bottom: 14px;
+  }
+  @media (max-width: 520px) {
+    .provider-segment { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .model-item-actions {
+    display: flex; align-items: center; gap: 4px; flex-shrink: 0;
+  }
+  .model-cost-edit-btn {
+    padding: 3px 7px !important; font-size: 0.66rem !important; line-height: 1.2 !important;
+    white-space: nowrap;
+  }
+  .runpod-cancel-btn {
+    margin-top: 10px; padding: 7px 14px; border-radius: 8px;
+    border: 1px solid rgba(239, 68, 68, 0.7);
+    background: rgba(127, 29, 29, 0.85); color: #fecaca;
+    font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    display: none; align-items: center; gap: 6px;
+  }
+  .runpod-cancel-btn:hover { background: rgba(185, 28, 28, 0.95); color: #fff; }
+  .runpod-cancel-btn.visible { display: inline-flex; }
+  .runpod-param-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px;
+  }
+  .runpod-param-field label {
+    display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: 700; margin-bottom: 4px;
   }
   .provider-segment button {
     border: none; background: transparent; padding: 8px 4px; min-width: 0;
@@ -1896,6 +1922,502 @@
         grid-template-columns: minmax(0, 1fr);
       }
     }
+
+    /* === 2-Stage Draft Grid (2x2) & Refine Workflow === */
+    .gen-mode-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 10px; padding: 3px;
+    }
+    .gen-mode-tabs button {
+      border: none; background: transparent; color: var(--text-muted);
+      font-size: 0.74rem; font-weight: 700; padding: 7px 8px;
+      border-radius: 7px; cursor: pointer; transition: all 0.16s ease;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      white-space: nowrap;
+    }
+    .gen-mode-tabs button:hover { color: var(--text-main); }
+    .gen-mode-tabs button.active {
+      background: linear-gradient(135deg, rgba(99,102,241,0.28), rgba(14,165,233,0.22));
+      color: #f8fafc;
+      box-shadow: inset 0 0 0 1px rgba(129,140,248,0.45);
+    }
+    .draft-model-bar {
+      display: none; flex-direction: column; gap: 5px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(99, 102, 241, 0.32);
+      border-radius: 10px; padding: 8px 10px;
+    }
+    .draft-model-bar.active { display: flex; }
+    .draft-model-bar-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.72rem; color: var(--text-muted); font-weight: 600;
+    }
+    .draft-model-select {
+      width: 100%; background: var(--bg-input); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 10px; font-size: 0.76rem; font-family: inherit;
+      outline: none; cursor: pointer;
+    }
+    .draft-model-select:focus { border-color: var(--primary); }
+
+    .preview-subtabs {
+      display: none; grid-template-columns: 1fr 1fr; gap: 5px;
+      margin-bottom: 10px; padding: 3px;
+      background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .preview-subtabs.active { display: grid; }
+    .preview-subtabs button {
+      border: none; background: transparent; color: var(--text-muted);
+      font-size: 0.74rem; font-weight: 700; padding: 7px 8px;
+      border-radius: 7px; cursor: pointer; transition: all 0.16s ease;
+    }
+    .preview-subtabs button.active {
+      background: rgba(99,102,241,0.25); color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(129,140,248,0.45);
+    }
+
+    .draft-grid-wrap {
+      display: none; flex-direction: column; gap: 10px; margin-bottom: 10px;
+    }
+    .draft-grid-wrap.active { display: flex; }
+    .draft-grid-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.72rem; color: var(--text-muted); gap: 8px; flex-wrap: wrap;
+    }
+    .draft-grid-2x2 {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    }
+    .draft-card {
+      position: relative; background: #0d1322;
+      border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .draft-card.refine-selected {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+    }
+    .draft-card-media {
+      position: relative; width: 100%; aspect-ratio: 1 / 1;
+      background: #070b14; display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .draft-card-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in;
+    }
+    .draft-card-badge {
+      position: absolute; top: 6px; left: 6px; z-index: 2;
+      background: rgba(11, 15, 25, 0.84); color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: 6px; padding: 2px 6px;
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.02em;
+      backdrop-filter: blur(4px);
+    }
+    .draft-card-seed {
+      position: absolute; top: 6px; right: 6px; z-index: 2;
+      background: rgba(11, 15, 25, 0.78); color: #cbd5e1;
+      border-radius: 6px; padding: 2px 5px; font-size: 0.62rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .draft-card-loading, .draft-card-err {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; padding: 14px 10px; text-align: center;
+      font-size: 0.72rem; color: var(--text-muted); width: 100%; height: 100%;
+    }
+    .draft-card-err { color: #fca5a5; }
+    .draft-card-err-msg {
+      font-size: 0.68rem; line-height: 1.4; max-height: 54px; overflow: hidden;
+      word-break: break-word; color: #fecaca;
+    }
+    .draft-card-actions {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      padding: 6px; background: rgba(15, 23, 42, 0.92);
+      border-top: 1px solid rgba(51, 65, 85, 0.6);
+    }
+    .draft-card-actions button {
+      border: 1px solid var(--border); background: rgba(30, 41, 59, 0.8);
+      color: var(--text-main); border-radius: 6px; padding: 5px 4px;
+      font-size: 0.68rem; font-weight: 600; cursor: pointer;
+      transition: all 0.14s ease; white-space: nowrap;
+    }
+    .draft-card-actions button:hover:not(:disabled) {
+      border-color: var(--primary); background: rgba(51, 65, 85, 0.9);
+    }
+    .draft-card-actions button.draft-refine-btn {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      border-color: rgba(251, 191, 36, 0.6); color: #0b0f19; font-weight: 800;
+    }
+    .draft-card-actions button.draft-refine-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+    .draft-card-actions button.saved-done {
+      border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7;
+    }
+
+    .refine-panel {
+      display: none; flex-direction: column; gap: 9px;
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.94));
+      border: 1px solid rgba(245, 158, 11, 0.48);
+      border-radius: 12px; padding: 11px 12px; margin-bottom: 10px;
+    }
+    .refine-panel.active { display: flex; }
+    .refine-panel-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .refine-panel-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; font-weight: 800; color: #fde68a;
+    }
+    .refine-thumb-mini {
+      width: 34px; height: 34px; border-radius: 6px; object-fit: cover;
+      border: 1px solid rgba(251, 191, 36, 0.5); flex-shrink: 0;
+    }
+    .refine-field { display: flex; flex-direction: column; gap: 4px; }
+    .refine-field label {
+      font-size: 0.7rem; font-weight: 700; color: var(--text-muted);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .refine-mode-seg {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+    }
+    .refine-mode-seg button {
+      border: 1px solid var(--border); background: var(--bg-input);
+      color: var(--text-muted); border-radius: 8px; padding: 7px 6px;
+      font-size: 0.7rem; font-weight: 700; cursor: pointer; text-align: left;
+      line-height: 1.3; transition: all 0.14s ease;
+    }
+    .refine-mode-seg button span.rm-sub {
+      display: block; font-size: 0.62rem; font-weight: 500; opacity: 0.8; margin-top: 2px;
+    }
+    .refine-mode-seg button.active {
+      border-color: #f59e0b; background: rgba(245, 158, 11, 0.16); color: #fef3c7;
+    }
+    .refine-strength-row {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .refine-strength-row input[type="range"] { flex: 1; accent-color: #f59e0b; }
+    .refine-prompt-input {
+      width: 100%; min-height: 54px; resize: vertical;
+      background: var(--bg-input); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 9px; font-size: 0.75rem; font-family: inherit; line-height: 1.45;
+      outline: none;
+    }
+    .refine-prompt-input:focus { border-color: #f59e0b; }
+    .refine-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .refine-cost-pill {
+      font-size: 0.72rem; font-weight: 700; color: #fde68a;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 999px; padding: 3px 9px;
+    }
+    .refined-badge {
+      position: absolute; bottom: 6px; left: 6px; z-index: 2;
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #0b0f19; font-size: 0.62rem; font-weight: 800;
+      padding: 2px 6px; border-radius: 5px; box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+
+  /* --- Style Ref (--sref) & Subject Ref (--cref) 2-Slot UI --- */
+  .sref-cref-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .sref-cref-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .ref-role-card {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .ref-role-card.is-style {
+    border-color: rgba(168, 85, 247, 0.35);
+  }
+  .ref-role-card.is-style.has-image {
+    border-color: rgba(192, 132, 252, 0.7);
+    box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.2);
+  }
+  .ref-role-card.is-subject {
+    border-color: rgba(56, 189, 248, 0.35);
+  }
+  .ref-role-card.is-subject.has-image {
+    border-color: rgba(56, 189, 248, 0.72);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2);
+  }
+  .ref-role-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .ref-role-title {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .ref-role-tag {
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.02em;
+  }
+  .ref-role-card.is-style .ref-role-tag {
+    background: rgba(168, 85, 247, 0.2);
+    color: #d8b4fe;
+    border: 1px solid rgba(192, 132, 252, 0.4);
+  }
+  .ref-role-card.is-subject .ref-role-tag {
+    background: rgba(56, 189, 248, 0.18);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+  }
+  .ref-slot-clear-x {
+    background: rgba(239, 68, 68, 0.14);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.38);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+  .ref-slot-clear-x:hover {
+    background: rgba(239, 68, 68, 0.28);
+    color: #fff;
+  }
+  .ref-drop-zone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 8px;
+    border: 1px dashed rgba(148, 163, 184, 0.35);
+    border-radius: 8px;
+    background: rgba(2, 6, 23, 0.45);
+    transition: border-color 0.15s ease, background 0.15s ease;
+    min-height: 62px;
+  }
+  .ref-drop-zone.drag-over {
+    border-color: var(--primary);
+    background: rgba(56, 189, 248, 0.12);
+  }
+  .ref-drop-zone .ref-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .ref-slot-actions {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+  }
+  .ref-slot-ctrl {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 4px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+  }
+  .ref-weight-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+  .ref-weight-row input[type="range"] {
+    flex: 1;
+    min-width: 60px;
+    accent-color: #a855f7;
+    height: 4px;
+  }
+  .ref-role-card.is-subject .ref-weight-row input[type="range"] {
+    accent-color: #38bdf8;
+  }
+  .ref-weight-val {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text);
+    min-width: 28px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .ref-elem-chips {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .ref-elem-chip {
+    background: rgba(30, 41, 59, 0.75);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 0.67rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .ref-elem-chip.active {
+    background: rgba(168, 85, 247, 0.22);
+    color: #e9d5ff;
+    border-color: rgba(192, 132, 252, 0.6);
+  }
+  .ref-scope-seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .ref-scope-btn {
+    background: rgba(30, 41, 59, 0.75);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 4px 6px;
+    font-size: 0.67rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.25;
+    transition: all 0.15s ease;
+  }
+  .ref-scope-btn.active {
+    background: rgba(56, 189, 248, 0.2);
+    color: #bae6fd;
+    border-color: rgba(56, 189, 248, 0.65);
+  }
+  .ref-fallback-notice {
+    display: none;
+    margin-top: 8px;
+    padding: 6px 9px;
+    border-radius: 7px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #fde68a;
+    font-size: 0.69rem;
+    line-height: 1.45;
+  }
+  .ref-fallback-notice.visible {
+    display: block;
+  }
+  .scene-ref-badges {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .scene-ref-badge {
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+    line-height: 1.35;
+  }
+  .scene-ref-badge.style {
+    background: rgba(126, 34, 206, 0.85);
+    color: #f3e8ff;
+  }
+  .scene-ref-badge.subject {
+    background: rgba(3, 105, 161, 0.88);
+    color: #e0f2fe;
+  }
+  .card-actions-ref-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .mini-btn.ref-style-btn {
+    border-color: rgba(168, 85, 247, 0.45);
+    color: #e9d5ff;
+  }
+  .mini-btn.ref-subject-btn {
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #bae6fd;
+  }
+  .draft-card-ref-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 0 6px 6px;
+  }
+  .draft-card-ref-row button {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 0.66rem;
+    font-weight: 600;
+    padding: 4px 5px;
+    cursor: pointer;
+  }
+  .draft-card-ref-row button:hover {
+    border-color: var(--primary);
+  }
+  .ref-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 8px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 2px;
+  }
+  .ref-picker-item {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .ref-picker-item:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+  }
+  .ref-picker-item img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+  }
+  .ref-picker-item span {
+    display: block;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    padding: 4px 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 </style>
 </head>
 <body>
@@ -2062,59 +2584,109 @@
           </div>
         </div>
 
-        <!-- Section 4: 参照画像（2スロット・2枚合成対応） -->
+        <!-- Section 4: 画風参照（--sref）＆キャラ・被写体固定（--cref）2スロット分離UI -->
         <div id="studioSec-ref" class="studio-acc-sec">
           <div class="studio-acc-head" onclick="toggleStudioSection('ref')">
             <div class="studio-acc-left">
               <span class="studio-acc-caret">▾</span>
-              <span class="studio-acc-title">参照画像</span>
+              <span class="studio-acc-title">参照画像（画風 / キャラ固定）</span>
               <span id="studioSum-ref" class="studio-acc-summary">なし</span>
+            </div>
+            <div style="display:flex; gap:4px;" onclick="event.stopPropagation()">
+              <button type="button" id="clearAllRefsBtn" class="btn btn-danger btn-xs" style="display:none;" onclick="clearAllRefSlots()">全参照クリア</button>
             </div>
           </div>
           <div class="studio-acc-body">
-            <div class="ref-slots-stack">
-              <div>
-                <div class="ref-slot-label"><span>画像1（ベース・主被写体 / HEIC対応）</span></div>
-                <div class="ref-box">
-                  <img id="refImgThumb" class="ref-thumb" src="" alt="" style="display:none;">
+            <div class="sref-cref-grid">
+              <!-- スロットA：画風・トーン参照（Style Ref / --sref） -->
+              <div id="styleRefCard" class="ref-role-card is-style">
+                <div class="ref-role-head">
+                  <div class="ref-role-title">
+                    <span>🎨 画風・トーン参照</span>
+                    <span class="ref-role-tag">--sref</span>
+                  </div>
+                  <button type="button" id="clearRef2Btn" class="ref-slot-clear-x" style="display:none;" onclick="clearStyleRefImage()" title="画風参照を解除">×</button>
+                </div>
+                <div id="styleRefDropZone" class="ref-drop-zone"
+                  ondragover="event.preventDefault(); this.classList.add('drag-over');"
+                  ondragleave="this.classList.remove('drag-over');"
+                  ondrop="handleRefSlotDrop(event, 'style')">
+                  <img id="refImg2Thumb" class="ref-thumb" src="" alt="" style="display:none;">
                   <div style="flex:1; min-width:0;">
-                    <div id="refImgStatus" style="font-size:0.74rem; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">参照画像1なし（テキストのみで生成）</div>
-                    <div style="display:flex; gap:5px; margin-top:6px; flex-wrap:wrap;">
+                    <div id="refImg2Status" style="font-size:0.71rem; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">色・光・筆致のみを参照（ドロップ可）</div>
+                    <div class="ref-slot-actions">
                       <label class="btn btn-outline btn-xs" style="cursor:pointer;">
-                        端末から選択
-                        <input type="file" id="refFileInput" accept="image/*,.heic,.heif" style="display:none;" onchange="handleRefImageUpload(event)">
+                        📁 選択
+                        <input type="file" id="refFile2Input" accept="image/*,.heic,.heif" style="display:none;" onchange="handleRefImage2Upload(event)">
                       </label>
-                      <button type="button" id="useCurrentAsRefBtn" class="btn btn-outline btn-xs" onclick="useCurrentStudioAsRef()" disabled>直前生成をセット</button>
-                      <button type="button" class="btn btn-secondary btn-xs" onclick="checkStampFlowIncoming(true)" title="StampFlowから送られた透過画像・ロゴを受信">📥 StampFlow受信</button>
-                      <button type="button" id="ref1Img2PromptBtn" class="btn btn-secondary btn-xs" style="display:none;" onclick="analyzeImageToPrompt('ref1')">🔍 プロンプト作成</button>
-                      <button type="button" id="clearRefBtn" class="btn btn-danger btn-xs" style="display:none;" onclick="clearRefImage()">解除</button>
+                      <button type="button" id="useCurrentAsRef2Btn" class="btn btn-outline btn-xs" onclick="useCurrentStudioAsStyleRef()" disabled>直前生成</button>
+                      <button type="button" class="btn btn-outline btn-xs" onclick="openRefGalleryPicker('style')">ギャラリー</button>
+                      <button type="button" id="ref2Img2PromptBtn" class="btn btn-secondary btn-xs" style="display:none;" onclick="analyzeImageToPrompt('ref2')">🔍 解析</button>
                     </div>
+                  </div>
+                </div>
+                <div class="ref-slot-ctrl">
+                  <div class="ref-weight-row">
+                    <span>適用強度</span>
+                    <input type="range" id="styleWeightSlider" min="0.2" max="1.0" step="0.1" value="0.6" oninput="onStyleWeightInput(this.value)">
+                    <span id="styleWeightVal" class="ref-weight-val">0.6</span>
+                  </div>
+                  <div class="ref-elem-chips">
+                    <button type="button" id="styleElem-color" class="ref-elem-chip active" onclick="toggleStyleElement('color')">色調・パレット</button>
+                    <button type="button" id="styleElem-lighting" class="ref-elem-chip active" onclick="toggleStyleElement('lighting')">ライティング</button>
+                    <button type="button" id="styleElem-texture" class="ref-elem-chip active" onclick="toggleStyleElement('texture')">質感・筆致</button>
                   </div>
                 </div>
               </div>
 
-              <div>
-                <div class="ref-slot-label"><span>画像2（合成要素・背景・スタイル／任意）</span></div>
-                <div class="ref-box">
-                  <img id="refImg2Thumb" class="ref-thumb" src="" alt="" style="display:none;">
+              <!-- スロットB：キャラ・被写体固定（Subject Ref / --cref） -->
+              <div id="subjectRefCard" class="ref-role-card is-subject">
+                <div class="ref-role-head">
+                  <div class="ref-role-title">
+                    <span>👤 キャラ・被写体固定</span>
+                    <span class="ref-role-tag">--cref</span>
+                  </div>
+                  <button type="button" id="clearRefBtn" class="ref-slot-clear-x" style="display:none;" onclick="clearSubjectRefImage()" title="キャラ・被写体固定を解除">×</button>
+                </div>
+                <div id="subjectRefDropZone" class="ref-drop-zone"
+                  ondragover="event.preventDefault(); this.classList.add('drag-over');"
+                  ondragleave="this.classList.remove('drag-over');"
+                  ondrop="handleRefSlotDrop(event, 'subject')">
+                  <img id="refImgThumb" class="ref-thumb" src="" alt="" style="display:none;">
                   <div style="flex:1; min-width:0;">
-                    <div id="refImg2Status" style="font-size:0.74rem; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">参照画像2なし（2枚合成する場合にセット）</div>
-                    <div style="display:flex; gap:5px; margin-top:6px; flex-wrap:wrap;">
+                    <div id="refImgStatus" style="font-size:0.71rem; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">人物・製品の一貫性を維持（ドロップ可）</div>
+                    <div class="ref-slot-actions">
                       <label class="btn btn-outline btn-xs" style="cursor:pointer;">
-                        端末から選択
-                        <input type="file" id="refFile2Input" accept="image/*,.heic,.heif" style="display:none;" onchange="handleRefImage2Upload(event)">
+                        📁 選択
+                        <input type="file" id="refFileInput" accept="image/*,.heic,.heif" style="display:none;" onchange="handleRefImageUpload(event)">
                       </label>
-                      <button type="button" id="useCurrentAsRef2Btn" class="btn btn-outline btn-xs" onclick="useCurrentStudioAsRef2()" disabled>直前生成をセット</button>
-                      <button type="button" id="ref2Img2PromptBtn" class="btn btn-secondary btn-xs" style="display:none;" onclick="analyzeImageToPrompt('ref2')">🔍 画像からプロンプト作成</button>
-                      <button type="button" id="clearRef2Btn" class="btn btn-danger btn-xs" style="display:none;" onclick="clearRefImage2()">解除</button>
+                      <button type="button" id="useCurrentAsRefBtn" class="btn btn-outline btn-xs" onclick="useCurrentStudioAsSubjectRef()" disabled>直前生成</button>
+                      <button type="button" class="btn btn-outline btn-xs" onclick="openRefGalleryPicker('subject')">ギャラリー</button>
+                      <button type="button" class="btn btn-secondary btn-xs" onclick="checkStampFlowIncoming(true)" title="StampFlowから送られた透過画像・ロゴを受信">📥 SF受信</button>
+                      <button type="button" id="ref1Img2PromptBtn" class="btn btn-secondary btn-xs" style="display:none;" onclick="analyzeImageToPrompt('ref1')">🔍 解析</button>
                     </div>
+                  </div>
+                </div>
+                <div class="ref-slot-ctrl">
+                  <div class="ref-scope-seg">
+                    <button type="button" id="subjectScope-face" class="ref-scope-btn active" onclick="selectSubjectScope('face')" title="顔立ちや髪型を維持し、服装・ポーズはプロンプトに従う">顔・特徴のみ</button>
+                    <button type="button" id="subjectScope-full" class="ref-scope-btn" onclick="selectSubjectScope('full')" title="服装・シルエット・アイテムやロゴ形状まで厳密に維持">顔＋服装・全体</button>
+                  </div>
+                  <div class="ref-weight-row">
+                    <span>固定強度</span>
+                    <input type="range" id="subjectWeightSlider" min="0.4" max="1.0" step="0.1" value="0.8" oninput="onSubjectWeightInput(this.value)">
+                    <span id="subjectWeightVal" class="ref-weight-val">0.8</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div id="compositeModeWrap" class="composite-mode-wrap">
-              <div class="composite-mode-title">2枚合成モード（画像1 × 画像2）</div>
+            <div id="refSingleModelNotice" class="ref-fallback-notice">
+              ※現在のモデルは単一画像参照のため自動補完モードで送信します（キャラ・被写体参照を優先添付し、画風条件をプロンプトで補完します）
+            </div>
+
+            <div id="compositeModeWrap" class="composite-mode-wrap" style="display:none;">
+              <div class="composite-mode-title">詳細合成モード</div>
               <div id="compositeModeChips" class="chip-list"></div>
             </div>
 
@@ -2282,8 +2854,19 @@
         </div>
 
         <div style="margin-top:10px; display:flex; flex-direction:column; gap:7px;">
+          <div id="genModeTabs" class="gen-mode-tabs" role="tablist" aria-label="生成モード切替">
+            <button type="button" data-genmode="single" class="active" onclick="selectGenMode('single')">1枚生成（通常）</button>
+            <button type="button" data-genmode="draft4" onclick="selectGenMode('draft4')">⚡ 4枚ドラフト比較（2×2）</button>
+          </div>
+          <div id="draftModelBar" class="draft-model-bar">
+            <div class="draft-model-bar-head">
+              <span>ドラフト用モデル（軽量・低コスト推奨）</span>
+              <span id="draftModelCostHint" style="color:#93c5fd;">4枚合計</span>
+            </div>
+            <select id="draftModelSelect" class="draft-model-select" onchange="onDraftModelChange(this.value)"></select>
+          </div>
           <div class="gen-cost-bar">
-            <span>概算コスト（選択モデル連動）</span>
+            <span id="genCostEstimateLabel">概算コスト（選択モデル連動）</span>
             <span id="genCostEstimateBadge" class="gen-cost-val">概算: 約$0.025/枚</span>
           </div>
           <div class="gen-action-row">
@@ -2318,11 +2901,75 @@
           <span>生成プレビュー &amp; 書き出し</span>
           <div class="panel-head-right">
             <span id="previewRatioLabel" class="meta-badge">16:9</span>
-            <button type="button" id="clearStudioPreviewBtn" class="btn btn-danger btn-xs" onclick="clearStudioPreview()" disabled title="現在のプレビュー画像をクリア">🗑 クリア</button>
+            <button type="button" id="clearStudioPreviewBtn" class="btn btn-danger btn-xs" onclick="clearStudioPreview()" disabled title="現在のプレビュー画像・ドラフトをクリア">🗑 クリア</button>
           </div>
         </h2>
 
-        <div class="preview-wrap">
+        <div id="studioPreviewModeTabs" class="preview-subtabs" role="tablist" aria-label="プレビュー表示切替">
+          <button type="button" data-ptab="single" class="active" onclick="setStudioPreviewTab('single')">メイン / 清書結果</button>
+          <button type="button" data-ptab="draft4" onclick="setStudioPreviewTab('draft4')">4枚ドラフト比較（2×2）</button>
+        </div>
+
+        <div id="draftGridWrap" class="draft-grid-wrap">
+          <div class="draft-grid-meta">
+            <span id="draftGridInfoLabel">4枚ドラフト比較</span>
+            <span style="font-size:0.68rem;">気に入った1枚を「★ 本命で清書」</span>
+          </div>
+          <div id="draftGrid2x2" class="draft-grid-2x2"></div>
+        </div>
+
+        <div id="refinePanel" class="refine-panel" aria-live="polite">
+          <div class="refine-panel-head">
+            <div class="refine-panel-title">
+              <img id="refineThumbMini" class="refine-thumb-mini" src="" alt="Draft">
+              <span id="refinePanelHeading">ドラフト #1 を本命モデルで清書</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-xs" onclick="closeRefinePanel()">× 閉じる</button>
+          </div>
+
+          <div class="refine-field">
+            <label for="refineModelSelect">本命モデル選択</label>
+            <select id="refineModelSelect" class="draft-model-select" onchange="onRefineModelChange(this.value)"></select>
+          </div>
+
+          <div class="refine-field">
+            <label>清書方式</label>
+            <div id="refineModeSeg" class="refine-mode-seg">
+              <button type="button" data-rmode="img2img" class="active" onclick="selectRefineMode('img2img')">
+                A. レイアウト維持・高精細化
+                <span class="rm-sub">構図とポーズを保ちディテール向上（推奨）</span>
+              </button>
+              <button type="button" data-rmode="prompt_seed" onclick="selectRefineMode('prompt_seed')">
+                B. 同条件・高画質再生成
+                <span class="rm-sub">プロンプト＋Seedで一から高画質描画</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="refineStrengthField" class="refine-field">
+            <label for="refineStrengthRange">
+              <span>変化強度（Strength / 忠実度）</span>
+              <span id="refineStrengthVal" style="color:#fde68a;">0.55（バランス）</span>
+            </label>
+            <div class="refine-strength-row">
+              <span style="font-size:0.64rem; color:var(--text-muted);">構図重視</span>
+              <input type="range" id="refineStrengthRange" min="0.35" max="0.75" step="0.05" value="0.55" oninput="onRefineStrengthInput(this.value)">
+              <span style="font-size:0.64rem; color:var(--text-muted);">高精細重視</span>
+            </div>
+          </div>
+
+          <div class="refine-field">
+            <label for="refinePromptInput">プロンプト微調整（任意・清書時のみ適用）</label>
+            <textarea id="refinePromptInput" class="refine-prompt-input" placeholder="ディテール追加や質感の微調整があれば入力…"></textarea>
+          </div>
+
+          <div class="refine-footer">
+            <span id="refineCostBadge" class="refine-cost-pill">清書概算: 約$0.030/枚</span>
+            <button type="button" id="executeRefineBtn" class="btn btn-primary btn-sm" onclick="executeRefine()">★ この設定で清書を実行</button>
+          </div>
+        </div>
+
+        <div id="studioSinglePreviewWrap" class="preview-wrap">
           <div id="studioPreviewStage" class="preview-stage">
             <div id="safeZoneGuide" class="safe-zone-guide">
               <div class="safe-zone-bar safe-zone-top">上部余白ガイド</div>
@@ -2331,6 +2978,7 @@
             <div id="studioLoading" class="loading-overlay">
               <div class="spinner"></div>
               <span id="studioLoadingText">画像を生成中…</span>
+              <button type="button" id="cancelRunpodJobBtn" class="runpod-cancel-btn" onclick="cancelActiveRunpodJobs()">✕ キャンセル（課金停止）</button>
             </div>
             <img id="studioPreviewImg" src="" alt="Generated Scene" onclick="openCurrentPreviewLightbox()" style="cursor:zoom-in;">
             <div id="studioEmpty" class="preview-empty">
@@ -2369,8 +3017,8 @@
           <button type="button" id="shareStudioBtn" class="btn btn-outline" onclick="shareCurrentImage()" disabled>OS共有</button>
           <button type="button" id="savePngBtn" class="btn btn-outline" onclick="downloadCurrentImage('png')" disabled>PNG保存</button>
           <button type="button" id="saveJpgBtn" class="btn btn-outline" onclick="downloadCurrentImage('jpg')" disabled>JPG保存</button>
-          <button type="button" id="setRefStudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsRef()" disabled>参照画像1にセット</button>
-          <button type="button" id="setRef2StudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsRef2()" disabled>参照画像2にセット</button>
+          <button type="button" id="setRef2StudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsStyleRef()" disabled>🎨 画風にセット</button>
+          <button type="button" id="setRefStudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsSubjectRef()" disabled>👤 キャラ固定にセット</button>
           <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
           <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" onclick="sendCurrentToStampFlow()" disabled>StampFlowへ送る</button>
         </div>
@@ -2837,6 +3485,7 @@
           <button type="button" data-provider="gemini" onclick="selectAiProvider('gemini')">Gemini (Google)</button>
           <button type="button" data-provider="alibaba" class="active" onclick="selectAiProvider('alibaba')">Alibaba (Qwen)</button>
           <button type="button" data-provider="fal" onclick="selectAiProvider('fal')">fal.ai (FLUX)</button>
+          <button type="button" data-provider="runpod" onclick="selectAiProvider('runpod')">RunPod (ComfyUI)</button>
         </div>
 
         <!-- ALIBABA -->
@@ -2950,6 +3599,86 @@
             <input type="text" id="falCustomModelLabel" class="form-input" placeholder="表示名">
             <input type="number" id="falCustomModelCost" class="form-input form-input-cost" step="0.001" min="0" placeholder="単価 $/枚（任意）">
             <button type="button" class="btn btn-accent btn-sm" onclick="addCustomModel('fal')">追加</button>
+          </div>
+        </div>
+
+        <!-- RUNPOD (COMFYUI SERVERLESS) -->
+        <div id="providerSettingsRunpod" style="display:none;">
+          <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0; line-height:1.48;">
+            RunPod Serverless（<code>runpod/worker-comfyui</code>）に非同期ポーリングで接続します。RunPod APIキー（<code>Bearer</code> 認証）はブラウザ内（localStorage）に保存され、Endpoint ID・CORSプロキシ・ComfyUI設定はバックアップにも含まれます。
+          </p>
+          <div class="api-key-row">
+            <input type="password" id="runpodApiKeyInput" class="form-input" placeholder="rpa_...（RunPod APIキーを入力）">
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleKeyVis('runpodApiKeyInput')">表示</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveProviderApiKey('runpod')">RunPod APIキーを保存</button>
+
+          <div class="settings-sub-box" style="margin-top:10px;">
+            <div class="settings-sub-box-title">
+              <span>RunPod Endpoint ID（必須）</span>
+              <span style="font-size:0.66rem; color:var(--text-muted);">Serverless ID</span>
+            </div>
+            <p class="settings-sub-desc">
+              RunPodコンソールの Serverless Endpoint ID（例：<code>abc123xyz</code>）を入力します。
+            </p>
+            <div class="api-key-row" style="margin-bottom:7px;">
+              <input type="text" id="runpodEndpointIdInput" class="form-input" placeholder="abc123xyz（Endpoint ID）">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="saveRunpodEndpointId()">保存</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="clearRunpodEndpointId()">消去</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span style="font-size:0.68rem; color:var(--text-muted); font-weight:700;">接続先エンドポイント:</span>
+              <span id="runpodEndpointPill" class="endpoint-pill">未設定（Endpoint IDを入力してください）</span>
+            </div>
+          </div>
+
+          <div class="settings-sub-box" style="margin-top:8px;">
+            <div class="settings-sub-box-title">
+              <span>RunPod用 CORSプロキシURL（任意）</span>
+              <span style="font-size:0.66rem; color:var(--text-muted);">空欄＝直接アクセス</span>
+            </div>
+            <p class="settings-sub-desc">
+              既存の Cloudflare Workers リレーURLをそのまま流用できます。空欄の場合は <code>https://api.runpod.ai</code> へ直接通信します。
+            </p>
+            <div class="api-key-row" style="margin-bottom:7px;">
+              <input type="text" id="runpodCorsProxyUrlInput" class="form-input" placeholder="https://your-worker.workers.dev/?url=">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="saveRunpodCorsProxyUrl()">保存</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="clearRunpodCorsProxyUrl()">消去</button>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-xs" onclick="copySharedProxyToRunpod()">📋 共通CORSプロキシURLを流用</button>
+            </div>
+          </div>
+
+          <div class="settings-sub-box" style="margin-top:8px;">
+            <div class="settings-sub-box-title">
+              <span>FLUX.1 [dev] ComfyUI 生成パラメータ</span>
+              <span style="font-size:0.66rem; color:var(--text-muted);">ワークフローJSON自動注入</span>
+            </div>
+            <div class="runpod-param-grid">
+              <div class="runpod-param-field">
+                <label for="runpodStepsInput">Steps（既定: 25）</label>
+                <input type="number" id="runpodStepsInput" class="form-input" min="1" max="60" step="1" value="25" onchange="saveRunpodGenParams()">
+              </div>
+              <div class="runpod-param-field">
+                <label for="runpodGuidanceInput">Guidance（既定: 3.5）</label>
+                <input type="number" id="runpodGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="3.5" onchange="saveRunpodGenParams()">
+              </div>
+            </div>
+          </div>
+
+          <h3><span>モデル一覧（切替・単価編集）</span></h3>
+          <div id="runpodModelList"></div>
+          <div class="model-list-actions">
+            <button type="button" id="runpodRestoreModelsBtn" class="btn btn-outline btn-xs" onclick="restoreDefaultModels('runpod')">↺ 初期モデル一覧を復元</button>
+          </div>
+
+          <h3><span>＋ カスタムモデルを追加</span></h3>
+          <div class="custom-model-inputs">
+            <input type="text" id="runpodCustomModelId" class="form-input" placeholder="モデルID（例：flux1-dev-fp8.safetensors）">
+            <input type="text" id="runpodCustomModelLabel" class="form-input" placeholder="表示名">
+            <input type="number" id="runpodCustomModelCost" class="form-input form-input-cost" step="0.001" min="0" placeholder="単価 $/枚（任意）">
+            <button type="button" class="btn btn-accent btn-sm" onclick="addCustomModel('runpod')">追加</button>
           </div>
         </div>
 
@@ -3091,8 +3820,9 @@
     </details>
 
     <div class="btn-grid-2">
-      <button type="button" class="btn btn-primary" onclick="detailAction('open_adjust')">画像補正で開く</button>
-      <button type="button" class="btn btn-secondary" onclick="detailAction('use_ref')">参照画像にセット</button>
+      <button type="button" class="btn btn-primary" onclick="detailAction('open_adjust')" style="grid-column: 1 / -1;">画像補正で開く</button>
+      <button type="button" class="btn btn-secondary" onclick="detailAction('use_style_ref')">🎨 画風にセット</button>
+      <button type="button" class="btn btn-secondary" onclick="detailAction('use_subject_ref')">👤 キャラ固定にセット</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('send_stampflow')" style="grid-column: 1 / -1;">StampFlowへ送る</button>
       <button type="button" class="btn btn-outline" onclick="detailAction('copy')">コピー</button>
       <button type="button" class="btn btn-outline" onclick="detailAction('share')">OS共有</button>
@@ -3102,6 +3832,17 @@
       <button type="button" class="btn btn-accent" onclick="detailAction('apply_studio')">スタジオに条件反映</button>
       <button type="button" class="btn btn-danger" onclick="detailAction('delete')">削除</button>
     </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: REF GALLERY PICKER ==================== -->
+<div id="refGalleryPickerModal" class="modal-backdrop" style="z-index:225;" onclick="if(event.target===this) closeRefGalleryPicker()">
+  <div class="modal-box" style="max-width:520px;">
+    <div class="modal-header">
+      <h3 id="refGalleryPickerTitle">ギャラリーから参照画像を選択</h3>
+      <button type="button" class="close-btn" onclick="closeRefGalleryPicker()">×</button>
+    </div>
+    <div id="refGalleryPickerGrid" class="ref-picker-grid"></div>
   </div>
 </div>
 
@@ -3294,14 +4035,38 @@
 
 <div id="toast" class="toast"></div>
 
+<!-- Edit Model Unit Cost Modal -->
+<div id="editModelCostModal" class="modal-backdrop" onclick="if(event.target===this) closeEditModelCostModal()">
+  <div class="modal-card" style="max-width:400px;">
+    <div class="modal-header">
+      <div class="modal-title">✎ モデル単価を編集</div>
+      <button type="button" class="btn-icon" onclick="closeEditModelCostModal()" aria-label="閉じる">✕</button>
+    </div>
+    <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px; line-height:1.5;">
+      <div id="editModelCostTargetName" style="color:var(--text); font-weight:700; margin-bottom:2px;"></div>
+      <div id="editModelCostTargetId" style="font-family:monospace; font-size:0.7rem;"></div>
+    </div>
+    <label for="editModelCostInput" style="display:block; font-size:0.74rem; color:var(--text-muted); font-weight:700; margin-bottom:6px;">
+      1枚あたりの概算単価（USD / 枚）
+    </label>
+    <input type="number" id="editModelCostInput" class="form-input" step="0.001" min="0" placeholder="0.015" style="margin-bottom:14px;">
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="resetEditingModelCost()">初期値に戻す</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeEditModelCostModal()">キャンセル</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="saveEditingModelCost()">保存</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ==========================================================================
    1. CONSTANTS & PRESETS
    ========================================================================== */
 const AI_PROVIDERS = {
-  gemini:  { id: 'gemini',  name: 'Gemini',  fullName: 'Gemini (Google)', btnLabel: 'Geminiで画像を生成' },
-  alibaba: { id: 'alibaba', name: 'Alibaba', fullName: 'Alibaba (Qwen)', btnLabel: 'Alibabaで画像を生成' },
-  fal:     { id: 'fal',     name: 'fal.ai',  fullName: 'fal.ai (FLUX)',   btnLabel: 'fal.aiで画像を生成' }
+  gemini:  { id: 'gemini',  name: 'Gemini',  fullName: 'Gemini (Google)',  btnLabel: 'Geminiで画像を生成' },
+  alibaba: { id: 'alibaba', name: 'Alibaba', fullName: 'Alibaba (Qwen)',   btnLabel: 'Alibabaで画像を生成' },
+  fal:     { id: 'fal',     name: 'fal.ai',  fullName: 'fal.ai (FLUX)',    btnLabel: 'fal.aiで画像を生成' },
+  runpod:  { id: 'runpod',  name: 'RunPod',  fullName: 'RunPod (ComfyUI)', btnLabel: 'RunPodで画像を生成' }
 };
 
 const ALIBABA_REGIONS = {
@@ -3328,6 +4093,10 @@ const DEFAULT_FAL_MODELS = [
   { id: 'fal-ai/flux-2-pro',    name: 'FLUX 2 Pro',    desc: '最新プロ品質・フォトリアル人物＆風景向け', estCost: 0.030, recommended: true,  useCaseBadge: '📸 高精細写実' },
   { id: 'fal-ai/flux-pro/v1.1', name: 'FLUX Pro v1.1', desc: '高精細・安定した光とディテール描写',       estCost: 0.040, recommended: true,  useCaseBadge: '📸 安定写実' },
   { id: 'fal-ai/flux/schnell',  name: 'FLUX Schnell',  desc: '超高速・低コストのラフ＆量産向け',         estCost: 0.003, recommended: false, useCaseBadge: '⚡ 高速ラフ試験' }
+];
+
+const DEFAULT_RUNPOD_MODELS = [
+  { id: 'flux1-dev-comfyui', name: 'FLUX.1 [dev] (無制限/自前GPU)', desc: 'RunPod Serverless ComfyUI (FLUX.1 [dev]・非同期ポーリング)', estCost: 0.015, recommended: true, useCaseBadge: '🚀 無制限・自前GPU' }
 ];
 
 const SMART_ROUTE_PRESETS = [
@@ -3810,6 +4579,16 @@ let appState = {
   falModels: [],
   falModelId: DEFAULT_FAL_MODELS[0].id,
 
+  runpodApiKey: '',
+  runpodEndpointId: '',
+  runpodCorsProxyUrl: '',
+  runpodSteps: 25,
+  runpodGuidance: 3.5,
+  runpodModels: [],
+  runpodModelId: DEFAULT_RUNPOD_MODELS[0].id,
+  modelCostOverrides: {},
+  activeRunpodJobs: [],
+
   corsProxyUrl: '',
   stampFlowUrl: '',
   genCount: 0,
@@ -3829,6 +4608,36 @@ let appState = {
   seedValue: '',
   seedLocked: false,
   batchCount: 1,
+  genMode: 'single',
+  draftModelKey: '',
+  refineModelKey: '',
+  refineMode: 'img2img',
+  refineStrength: 0.55,
+  previewTab: 'single',
+  refineTargetIdx: null,
+  styleWeight: 0.6,
+  styleElements: { color: true, lighting: true, texture: true },
+  subjectScope: 'face',
+  subjectWeight: 0.8,
+  refPickerTarget: 'style',
+  draftGrid: {
+    items: [],
+    prompt: '',
+    userPrompt: '',
+    translatedUserPrompt: '',
+    negativePrompt: '',
+    effectiveNegativePrompt: '',
+    aspectId: '16:9',
+    aspect: null,
+    ref1: null,
+    ref2: null,
+    hasStyleRef: false,
+    hasSubjectRef: false,
+    providerId: '',
+    providerName: '',
+    modelId: '',
+    modelName: ''
+  },
 
   portraitChips: [],
   landscapeChips: [],
@@ -3962,6 +4771,18 @@ function getProviderModelConfig(pid) {
       defs: DEFAULT_FAL_MODELS,
       prop: 'falModels',
       sel: 'falModelId'
+    },
+    runpod: {
+      el: 'runpodModelList',
+      restoreBtn: 'runpodRestoreModelsBtn',
+      idIn: 'runpodCustomModelId',
+      lblIn: 'runpodCustomModelLabel',
+      costIn: 'runpodCustomModelCost',
+      ls: 'sc_runpodCustomModels',
+      hiddenLs: 'sc_runpodHiddenModels',
+      defs: DEFAULT_RUNPOD_MODELS,
+      prop: 'runpodModels',
+      sel: 'runpodModelId'
     }
   }[pid];
 }
@@ -4017,6 +4838,15 @@ function buildProviderModels(pid) {
     safeSetLS(cfg.hiddenLs, '[]');
     models = [...cfg.defs];
   }
+  const overrides = appState.modelCostOverrides || {};
+  models = models.map(m => {
+    const ovKey = `${pid}::${m.id}`;
+    const ov = overrides[ovKey];
+    if (typeof ov === 'number' && Number.isFinite(ov) && ov >= 0) {
+      return { ...m, estCost: ov };
+    }
+    return { ...m };
+  });
   appState[cfg.prop] = models;
   if (!models.some(m => m.id === appState[cfg.sel])) {
     appState[cfg.sel] = models[0].id;
@@ -4025,6 +4855,11 @@ function buildProviderModels(pid) {
 }
 
 function loadSettings() {
+  try {
+    const ovRaw = JSON.parse(safeGetLS('sc_modelCostOverrides', '{}'));
+    appState.modelCostOverrides = (ovRaw && typeof ovRaw === 'object' && !Array.isArray(ovRaw)) ? ovRaw : {};
+  } catch (e) { appState.modelCostOverrides = {}; }
+
   const prov = safeGetLS('sc_aiProvider', 'alibaba');
   appState.aiProvider = AI_PROVIDERS[prov] ? prov : 'alibaba';
 
@@ -4043,6 +4878,16 @@ function loadSettings() {
   appState.falApiKey = safeGetLS('sc_falApiKey', '');
   appState.falModelId = safeGetLS('sc_falModelId', DEFAULT_FAL_MODELS[0].id);
   buildProviderModels('fal');
+
+  appState.runpodApiKey = safeGetLS('sc_runpodApiKey', '');
+  appState.runpodEndpointId = safeGetLS('sc_runpodEndpointId', '').trim();
+  appState.runpodCorsProxyUrl = safeGetLS('sc_runpodCorsProxyUrl', '').trim();
+  const rpSteps = parseInt(safeGetLS('sc_runpodSteps', '25'), 10);
+  appState.runpodSteps = (Number.isFinite(rpSteps) && rpSteps >= 1 && rpSteps <= 60) ? rpSteps : 25;
+  const rpGuid = parseFloat(safeGetLS('sc_runpodGuidance', '3.5'));
+  appState.runpodGuidance = (Number.isFinite(rpGuid) && rpGuid >= 1 && rpGuid <= 15) ? rpGuid : 3.5;
+  appState.runpodModelId = safeGetLS('sc_runpodModelId', DEFAULT_RUNPOD_MODELS[0].id);
+  buildProviderModels('runpod');
 
   appState.corsProxyUrl = safeGetLS('sc_corsProxyUrl', '');
   appState.stampFlowUrl = safeGetLS('sc_stampFlowUrl', '');
@@ -4115,6 +4960,27 @@ function loadSettings() {
   appState.compositeMode = COMPOSITE_MODES.some(c => c.id === savedComp) ? savedComp : 'subject_bg';
   const savedBatch = parseInt(safeGetLS('sc_batchCount', '1'), 10);
   appState.batchCount = [1, 2, 4].includes(savedBatch) ? savedBatch : 1;
+  appState.genMode = safeGetLS('sc_genMode', 'single') === 'draft4' ? 'draft4' : 'single';
+  appState.draftModelKey = safeGetLS('sc_draftModelKey', '');
+  appState.refineModelKey = safeGetLS('sc_refineModelKey', '');
+  appState.refineMode = safeGetLS('sc_refineMode', 'img2img') === 'prompt_seed' ? 'prompt_seed' : 'img2img';
+  const savedRefineStr = parseFloat(safeGetLS('sc_refineStrength', '0.55'));
+  appState.refineStrength = (Number.isFinite(savedRefineStr) && savedRefineStr >= 0.35 && savedRefineStr <= 0.75) ? savedRefineStr : 0.55;
+  const savedStyleW = parseFloat(safeGetLS('sc_styleWeight', '0.6'));
+  appState.styleWeight = (Number.isFinite(savedStyleW) && savedStyleW >= 0.2 && savedStyleW <= 1.0) ? Math.round(savedStyleW * 10) / 10 : 0.6;
+  try {
+    const savedElems = JSON.parse(safeGetLS('sc_styleElements', ''));
+    if (savedElems && typeof savedElems === 'object') {
+      appState.styleElements = {
+        color: savedElems.color !== false,
+        lighting: savedElems.lighting !== false,
+        texture: savedElems.texture !== false
+      };
+    }
+  } catch (e) {}
+  appState.subjectScope = safeGetLS('sc_subjectScope', 'face') === 'full' ? 'full' : 'face';
+  const savedSubjW = parseFloat(safeGetLS('sc_subjectWeight', '0.8'));
+  appState.subjectWeight = (Number.isFinite(savedSubjW) && savedSubjW >= 0.4 && savedSubjW <= 1.0) ? Math.round(savedSubjW * 10) / 10 : 0.8;
   appState.seedValue = safeGetLS('sc_seedValue', '');
   appState.seedLocked = safeGetLS('sc_seedLocked', 'false') === 'true';
   appState.editorExportCollapsed = safeGetLS('sc_editorExportCollapsed', 'false') === 'true';
@@ -4134,6 +5000,12 @@ function saveMeta() {
   safeSetLS('sc_alibabaModelId', appState.alibabaModelId);
   safeSetLS('sc_geminiModelId', appState.geminiModelId);
   safeSetLS('sc_falModelId', appState.falModelId);
+  safeSetLS('sc_runpodEndpointId', appState.runpodEndpointId || '');
+  safeSetLS('sc_runpodCorsProxyUrl', appState.runpodCorsProxyUrl || '');
+  safeSetLS('sc_runpodSteps', String(appState.runpodSteps || 25));
+  safeSetLS('sc_runpodGuidance', String(appState.runpodGuidance || 3.5));
+  safeSetLS('sc_runpodModelId', appState.runpodModelId);
+  safeSetLS('sc_modelCostOverrides', JSON.stringify(appState.modelCostOverrides || {}));
   safeSetLS('sc_corsProxyUrl', appState.corsProxyUrl);
   safeSetLS('sc_stampFlowUrl', appState.stampFlowUrl);
   safeSetLS('sc_genCount', String(appState.genCount));
@@ -4159,6 +5031,15 @@ function saveMeta() {
   safeSetLS('sc_autoEnhance', String(!!appState.autoEnhance));
   safeSetLS('sc_compositeMode', appState.compositeMode);
   safeSetLS('sc_batchCount', String(appState.batchCount));
+  safeSetLS('sc_genMode', appState.genMode || 'single');
+  safeSetLS('sc_draftModelKey', appState.draftModelKey || '');
+  safeSetLS('sc_refineModelKey', appState.refineModelKey || '');
+  safeSetLS('sc_refineMode', appState.refineMode || 'img2img');
+  safeSetLS('sc_refineStrength', String(appState.refineStrength ?? 0.55));
+  safeSetLS('sc_styleWeight', String(appState.styleWeight ?? 0.6));
+  safeSetLS('sc_styleElements', JSON.stringify(appState.styleElements || { color: true, lighting: true, texture: true }));
+  safeSetLS('sc_subjectScope', appState.subjectScope || 'face');
+  safeSetLS('sc_subjectWeight', String(appState.subjectWeight ?? 0.8));
   safeSetLS('sc_seedValue', String(appState.seedValue || ''));
   safeSetLS('sc_seedLocked', String(!!appState.seedLocked));
   safeSetLS('sc_editorExportCollapsed', String(!!appState.editorExportCollapsed));
@@ -4785,18 +5666,28 @@ function getActiveProviderMeta(pid = getActiveProviderId()) {
 function getActiveApiKey(pid = getActiveProviderId()) {
   if (pid === 'gemini') return (appState.geminiApiKey || '').trim();
   if (pid === 'fal') return (appState.falApiKey || '').trim();
+  if (pid === 'runpod') return (appState.runpodApiKey || '').trim();
   return (appState.alibabaApiKey || '').trim();
+}
+
+function isProviderConfigured(pid = getActiveProviderId()) {
+  if (pid === 'runpod') {
+    return !!getActiveApiKey('runpod') && !!(appState.runpodEndpointId || '').trim();
+  }
+  return !!getActiveApiKey(pid);
 }
 
 function getProviderModels(pid = getActiveProviderId()) {
   if (pid === 'gemini') return appState.geminiModels.length ? appState.geminiModels : DEFAULT_GEMINI_MODELS;
   if (pid === 'fal') return appState.falModels.length ? appState.falModels : DEFAULT_FAL_MODELS;
+  if (pid === 'runpod') return appState.runpodModels.length ? appState.runpodModels : DEFAULT_RUNPOD_MODELS;
   return appState.alibabaModels.length ? appState.alibabaModels : DEFAULT_ALIBABA_MODELS;
 }
 
 function getActiveModelId(pid = getActiveProviderId()) {
   if (pid === 'gemini') return appState.geminiModelId || DEFAULT_GEMINI_MODELS[0].id;
   if (pid === 'fal') return appState.falModelId || DEFAULT_FAL_MODELS[0].id;
+  if (pid === 'runpod') return appState.runpodModelId || DEFAULT_RUNPOD_MODELS[0].id;
   return appState.alibabaModelId || DEFAULT_ALIBABA_MODELS[0].id;
 }
 
@@ -4810,8 +5701,8 @@ function getActiveAspect() {
   return ASPECT_PRESETS.find(a => a.id === appState.aspectId) || ASPECT_PRESETS[0];
 }
 
-function applyCorsProxy(targetUrl) {
-  const proxy = (appState.corsProxyUrl || '').trim();
+function applyCorsProxyWithUrl(targetUrl, proxyRaw) {
+  const proxy = (proxyRaw || '').trim();
   if (!proxy) return targetUrl;
   if (proxy.includes('{url}')) {
     return proxy.replace(/\{url\}/g, encodeURIComponent(targetUrl));
@@ -4820,6 +5711,18 @@ function applyCorsProxy(targetUrl) {
     return proxy + encodeURIComponent(targetUrl);
   }
   return (proxy.endsWith('/') ? proxy : proxy + '/') + targetUrl;
+}
+
+function applyCorsProxy(targetUrl) {
+  return applyCorsProxyWithUrl(targetUrl, appState.corsProxyUrl);
+}
+
+function applyCorsProxyForProvider(targetUrl, providerId = getActiveProviderId()) {
+  if (providerId === 'gemini') return targetUrl;
+  if (providerId === 'runpod') {
+    return applyCorsProxyWithUrl(targetUrl, appState.runpodCorsProxyUrl);
+  }
+  return applyCorsProxyWithUrl(targetUrl, appState.corsProxyUrl);
 }
 
 function sanitizeErrorUrl(rawUrl) {
@@ -4836,7 +5739,7 @@ function buildCorsFriendlyError(err, providerId) {
 }
 
 async function safeFetchJson(url, options = {}, providerId = getActiveProviderId(), timeoutMs = 95000) {
-  const finalUrl = providerId === 'gemini' ? url : applyCorsProxy(url);
+  const finalUrl = applyCorsProxyForProvider(url, providerId);
   const safeUrl = sanitizeErrorUrl(finalUrl);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -4923,7 +5826,7 @@ function readBlobAsDataUrl(blob) {
 async function fetchImageUrlAsSafeDataUrl(imageUrl, providerId = getActiveProviderId(), timeoutMs = 45000) {
   if (!imageUrl) throw new Error('画像URLが空です');
   if (imageUrl.startsWith('data:image/')) return imageUrl;
-  const finalUrl = providerId === 'gemini' ? imageUrl : applyCorsProxy(imageUrl);
+  const finalUrl = applyCorsProxyForProvider(imageUrl, providerId);
   const safeUrl = sanitizeErrorUrl(finalUrl);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -5105,19 +6008,26 @@ async function callGeminiApi({ modelId, apiKey, prompt, refImageDataUrl, refImag
   return `data:${mime};base64,${imgPart.data}`;
 }
 
+function extractFalImageSrcList(data) {
+  if (!data) return [];
+  const list = [];
+  const pushEntry = (entry) => {
+    if (!entry) return;
+    if (typeof entry === 'string') { list.push(entry); return; }
+    const u = entry.url || entry.image_url;
+    if (u) list.push(u);
+  };
+  if (Array.isArray(data.images)) data.images.forEach(pushEntry);
+  if (!list.length && data.image) pushEntry(data.image);
+  if (!list.length && data.output?.url) list.push(data.output.url);
+  if (!list.length && Array.isArray(data.output?.images)) data.output.images.forEach(pushEntry);
+  if (!list.length && data.response) return extractFalImageSrcList(data.response);
+  return list;
+}
+
 function extractFalImageSrc(data) {
-  if (!data) return null;
-  if (Array.isArray(data.images) && data.images[0]) {
-    return data.images[0].url || data.images[0].image_url || (typeof data.images[0] === 'string' ? data.images[0] : null);
-  }
-  if (data.image?.url) return data.image.url;
-  if (typeof data.image === 'string') return data.image;
-  if (data.output?.url) return data.output.url;
-  if (Array.isArray(data.output?.images) && data.output.images[0]) {
-    return data.output.images[0].url || data.output.images[0].image_url || null;
-  }
-  if (data.response) return extractFalImageSrc(data.response);
-  return null;
+  const list = extractFalImageSrcList(data);
+  return list.length ? list[0] : null;
 }
 
 async function pollFalQueue({ cleanModel, apiKey, statusUrl, responseUrl, requestId, onStatus }) {
@@ -5189,7 +6099,7 @@ async function composeDualReferenceImage(dataUrl1, dataUrl2) {
   return c.toDataURL('image/jpeg', 0.92);
 }
 
-async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, onStatus }) {
+async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, strength, onStatus }) {
   const cleanModel = String(modelId || '').replace(/^\/+/, '');
   const endpoint = `https://fal.run/${cleanModel}`;
   const payload = {
@@ -5205,12 +6115,19 @@ async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDat
     payload.seed = Math.floor(seed);
   }
   if (refImageDataUrl && refImage2DataUrl) {
-    if (onStatus) onStatus('2枚の参照画像を結合中…');
-    payload.image_url = await composeDualReferenceImage(refImageDataUrl, refImage2DataUrl);
+    if (supportsMultiImageRef('fal', cleanModel)) {
+      payload.image_urls = [refImageDataUrl, refImage2DataUrl];
+    } else {
+      if (onStatus) onStatus('2枚の参照画像を結合中…');
+      payload.image_url = await composeDualReferenceImage(refImageDataUrl, refImage2DataUrl);
+    }
   } else if (refImageDataUrl) {
     payload.image_url = refImageDataUrl;
   } else if (refImage2DataUrl) {
     payload.image_url = refImage2DataUrl;
+  }
+  if (payload.image_url && typeof strength === 'number' && Number.isFinite(strength)) {
+    payload.strength = Math.min(0.95, Math.max(0.1, Number(strength)));
   }
   let data = await safeFetchJson(endpoint, {
     method: 'POST',
@@ -5248,6 +6165,387 @@ async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDat
   return imgSrc.startsWith('data:') ? imgSrc : `data:image/png;base64,${imgSrc}`;
 }
 
+async function callFalMultiImages({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, numImages = 4, onStatus }) {
+  const cleanModel = String(modelId || '').replace(/^\/+/, '');
+  const endpoint = `https://fal.run/${cleanModel}`;
+  const payload = {
+    prompt,
+    image_size: { width: aspect.falWidth, height: aspect.falHeight },
+    num_images: numImages
+  };
+  const isFluxModel = /flux/i.test(cleanModel);
+  if (negativePrompt && !isFluxModel) {
+    payload.negative_prompt = negativePrompt;
+  }
+  if (typeof seed === 'number' && Number.isFinite(seed)) {
+    payload.seed = Math.floor(seed);
+  }
+  if (refImageDataUrl && refImage2DataUrl) {
+    if (supportsMultiImageRef('fal', cleanModel)) {
+      payload.image_urls = [refImageDataUrl, refImage2DataUrl];
+    } else {
+      if (onStatus) onStatus('2枚の参照画像を結合中…');
+      payload.image_url = await composeDualReferenceImage(refImageDataUrl, refImage2DataUrl);
+    }
+  } else if (refImageDataUrl) {
+    payload.image_url = refImageDataUrl;
+  } else if (refImage2DataUrl) {
+    payload.image_url = refImage2DataUrl;
+  }
+  let data = await safeFetchJson(endpoint, {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Key ' + apiKey,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(payload)
+  }, 'fal');
+
+  let srcList = extractFalImageSrcList(data);
+  if (!srcList.length && (data?.status_url || data?.response_url || data?.request_id)) {
+    if (onStatus) onStatus('fal.ai 4枚ドラフトのキュー完了を待機中…');
+    data = await pollFalQueue({
+      cleanModel,
+      apiKey,
+      statusUrl: data.status_url,
+      responseUrl: data.response_url,
+      requestId: data.request_id,
+      onStatus
+    });
+    srcList = extractFalImageSrcList(data);
+  }
+  if (!srcList.length) {
+    throw new Error('fal.ai APIから画像リストが返されませんでした');
+  }
+  const baseReturnedSeed = (typeof data?.seed === 'number' && Number.isFinite(data.seed)) ? data.seed : seed;
+  const converted = await Promise.allSettled(srcList.slice(0, numImages).map(async (src, idx) => {
+    const dataUrl = /^https?:\/\//i.test(src)
+      ? await fetchImageUrlAsSafeDataUrl(src, 'fal')
+      : (src.startsWith('data:') ? src : `data:image/png;base64,${src}`);
+    return {
+      dataUrl,
+      seed: (typeof baseReturnedSeed === 'number' && Number.isFinite(baseReturnedSeed)) ? ((baseReturnedSeed + idx) % 2147483647) : null
+    };
+  }));
+  return converted;
+}
+
+
+/* ---------- RunPod (ComfyUI Serverless) Async Polling Engine ---------- */
+function getRunPodDimensions(aspect) {
+  const asp = aspect || getActiveAspect();
+  const baseW = Number(asp?.falWidth) || 1024;
+  const baseH = Number(asp?.falHeight) || 1024;
+  // Scale into ~1MP FLUX-friendly range while preserving aspect ratio, strictly multiple of 64
+  const maxDim = Math.max(baseW, baseH);
+  const scale = maxDim > 1344 ? (1344 / maxDim) : 1;
+  const round64 = (v) => Math.max(512, Math.round((v * scale) / 64) * 64);
+  return { width: round64(baseW), height: round64(baseH) };
+}
+
+function buildRunPodComfyWorkflow({ prompt, width, height, seed, steps, guidance, modelId }) {
+  const safeW = Math.max(512, Math.round((Number(width) || 1024) / 64) * 64);
+  const safeH = Math.max(512, Math.round((Number(height) || 1024) / 64) * 64);
+  const safeSeed = Number.isFinite(Number(seed)) ? Math.abs(Math.floor(Number(seed))) : Math.floor(Math.random() * 2000000000) + 1;
+  const safeSteps = (Number.isFinite(Number(steps)) && Number(steps) >= 1) ? Math.min(60, Math.round(Number(steps))) : (appState.runpodSteps || 25);
+  const safeGuidance = (Number.isFinite(Number(guidance)) && Number(guidance) >= 1) ? Number(guidance) : (appState.runpodGuidance || 3.5);
+  const unetName = (modelId && /\.(safetensors|gguf|ckpt)$/i.test(modelId)) ? modelId : 'flux1-dev.safetensors';
+
+  return {
+    "5": {
+      "class_type": "EmptySD3LatentImage",
+      "inputs": {
+        "width": safeW,
+        "height": safeH,
+        "batch_size": 1
+      }
+    },
+    "6": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": String(prompt || ''),
+        "clip": ["11", 0]
+      }
+    },
+    "8": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": ["13", 0],
+        "vae": ["10", 0]
+      }
+    },
+    "9": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "filename_prefix": "SceneFlow_FLUX",
+        "images": ["8", 0]
+      }
+    },
+    "10": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "ae.safetensors"
+      }
+    },
+    "11": {
+      "class_type": "DualCLIPLoader",
+      "inputs": {
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "type": "flux"
+      }
+    },
+    "12": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": unetName,
+        "weight_dtype": "default"
+      }
+    },
+    "13": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "noise": ["25", 0],
+        "guider": ["22", 0],
+        "sampler": ["16", 0],
+        "sigmas": ["17", 0],
+        "latent_image": ["5", 0]
+      }
+    },
+    "16": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "euler"
+      }
+    },
+    "17": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "scheduler": "simple",
+        "steps": safeSteps,
+        "denoise": 1.0,
+        "model": ["12", 0]
+      }
+    },
+    "22": {
+      "class_type": "BasicGuider",
+      "inputs": {
+        "model": ["12", 0],
+        "conditioning": ["26", 0]
+      }
+    },
+    "25": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": safeSeed
+      }
+    },
+    "26": {
+      "class_type": "FluxGuidance",
+      "inputs": {
+        "guidance": safeGuidance,
+        "conditioning": ["6", 0]
+      }
+    }
+  };
+}
+
+function normalizeRunPodRawImageSource(raw) {
+  if (!raw || typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith('data:image/')) return trimmed;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  // Raw Base64 string: detect MIME type from magic prefix
+  let mime = 'image/png';
+  if (trimmed.startsWith('/9j/')) mime = 'image/jpeg';
+  else if (trimmed.startsWith('UklGR')) mime = 'image/webp';
+  else if (trimmed.startsWith('R0lGOD')) mime = 'image/gif';
+  return `data:${mime};base64,${trimmed}`;
+}
+
+function extractRunPodImageFromOutput(output) {
+  if (!output) return null;
+  if (typeof output === 'string') {
+    return normalizeRunPodRawImageSource(output);
+  }
+  if (Array.isArray(output.images) && output.images.length > 0) {
+    for (const img of output.images) {
+      if (typeof img === 'string') {
+        const src = normalizeRunPodRawImageSource(img);
+        if (src) return src;
+      } else if (img && typeof img === 'object') {
+        const candidate = img.data || img.image || img.url || img.base64;
+        const src = normalizeRunPodRawImageSource(candidate);
+        if (src) return src;
+      }
+    }
+  }
+  if (typeof output.message === 'string' && output.message.trim()) {
+    const src = normalizeRunPodRawImageSource(output.message);
+    if (src) return src;
+  }
+  if (typeof output.image === 'string' && output.image.trim()) {
+    const src = normalizeRunPodRawImageSource(output.image);
+    if (src) return src;
+  }
+  return null;
+}
+
+function updateRunpodCancelButtonUI() {
+  const btn = document.getElementById('cancelRunpodJobBtn');
+  if (!btn) return;
+  const hasActive = Array.isArray(appState.activeRunpodJobs) && appState.activeRunpodJobs.some(j => !j.cancelled);
+  btn.classList.toggle('visible', hasActive);
+}
+
+async function cancelActiveRunpodJobs() {
+  const jobs = (appState.activeRunpodJobs || []).filter(j => !j.cancelled);
+  if (!jobs.length) return;
+  jobs.forEach(j => { j.cancelled = true; });
+  updateRunpodCancelButtonUI();
+
+  const loadingText = document.getElementById('studioLoadingText');
+  if (loadingText) loadingText.textContent = 'RunPodジョブをキャンセル中（課金停止リクエスト送信）…';
+
+  await Promise.allSettled(jobs.map(async (job) => {
+    try {
+      const cancelUrl = `https://api.runpod.ai/v2/${encodeURIComponent(job.endpointId)}/cancel/${encodeURIComponent(job.jobId)}`;
+      await safeFetchJson(cancelUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${job.apiKey}`
+        }
+      }, 'runpod', 15000);
+    } catch (e) {
+      console.warn('RunPod cancel API warning:', e);
+    }
+  }));
+  showToast('RunPodジョブをキャンセルしました（課金停止リクエスト送信済）');
+}
+
+async function callRunPodApi({ modelId, apiKey, endpointId, prompt, seed, aspect, onStatus }) {
+  const epId = String(endpointId || appState.runpodEndpointId || '').trim();
+  if (!epId) {
+    throw new Error('設定画面で RunPod Endpoint ID を登録してください。');
+  }
+  if (!apiKey) {
+    throw new Error('設定画面で RunPod APIキーを登録してください。');
+  }
+
+  const dims = getRunPodDimensions(aspect);
+  const workflow = buildRunPodComfyWorkflow({
+    prompt,
+    width: dims.width,
+    height: dims.height,
+    seed,
+    steps: appState.runpodSteps || 25,
+    guidance: appState.runpodGuidance || 3.5,
+    modelId
+  });
+
+  if (onStatus) onStatus('RunPod ComfyUIへジョブを送信中…');
+  const runUrl = `https://api.runpod.ai/v2/${encodeURIComponent(epId)}/run`;
+  const runData = await safeFetchJson(runUrl, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${apiKey}`
+    },
+    body: JSON.stringify({ input: { workflow } })
+  }, 'runpod', 45000);
+
+  const jobId = runData && runData.id;
+  if (!jobId) {
+    const err = new Error('RunPod APIからジョブIDが返されませんでした');
+    err.providerId = 'runpod';
+    err.rawResponse = JSON.stringify(runData || {});
+    throw err;
+  }
+
+  const jobTracker = { jobId, endpointId: epId, apiKey, cancelled: false };
+  appState.activeRunpodJobs.push(jobTracker);
+  updateRunpodCancelButtonUI();
+
+  const statusUrl = `https://api.runpod.ai/v2/${encodeURIComponent(epId)}/status/${encodeURIComponent(jobId)}`;
+  const pollIntervalMs = 3000;
+  const maxPolls = 80; // 80 * 3s = 240s max timeout
+  const startedAt = Date.now();
+
+  try {
+    for (let attempt = 0; attempt < maxPolls; attempt++) {
+      if (jobTracker.cancelled) {
+        const cErr = new Error('RunPodジョブをユーザー操作によりキャンセルしました。');
+        cErr.isUserCancelled = true;
+        cErr.providerId = 'runpod';
+        throw cErr;
+      }
+
+      if (attempt > 0) {
+        await new Promise(resolve => setTimeout(resolve, pollIntervalMs));
+      }
+
+      if (jobTracker.cancelled) {
+        const cErr = new Error('RunPodジョブをユーザー操作によりキャンセルしました。');
+        cErr.isUserCancelled = true;
+        cErr.providerId = 'runpod';
+        throw cErr;
+      }
+
+      const stData = await safeFetchJson(statusUrl, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${apiKey}`
+        }
+      }, 'runpod', 30000);
+
+      const status = String(stData?.status || '').toUpperCase();
+      const elapsedSec = Math.round((Date.now() - startedAt) / 1000);
+
+      if (status === 'IN_QUEUE') {
+        if (onStatus) onStatus(`GPU起動・順番待ち中（初回は30〜90秒かかります）... (${elapsedSec}秒)`);
+        continue;
+      }
+      if (status === 'IN_PROGRESS') {
+        if (onStatus) onStatus(`FLUX.1 [dev] で画像を生成中... (${elapsedSec}秒)`);
+        continue;
+      }
+      if (status === 'COMPLETED') {
+        const imgSrc = extractRunPodImageFromOutput(stData?.output);
+        if (!imgSrc) {
+          const err = new Error('RunPod ComfyUIから画像データを抽出できませんでした（output.images / output.message が空です）');
+          err.providerId = 'runpod';
+          err.rawResponse = JSON.stringify(stData || {}).slice(0, 1500);
+          throw err;
+        }
+        if (/^https?:\/\//i.test(imgSrc)) {
+          if (onStatus) onStatus('生成画像をダウンロード中…');
+          return await fetchImageUrlAsSafeDataUrl(imgSrc, 'runpod');
+        }
+        return imgSrc;
+      }
+      if (status === 'FAILED' || status === 'TIMED_OUT' || status === 'CANCELLED') {
+        const detail = stData?.error || stData?.output?.error || stData?.output?.message || status;
+        const err = new Error(`RunPodジョブが失敗しました (${status}): ${typeof detail === 'string' ? detail : JSON.stringify(detail)}`);
+        err.providerId = 'runpod';
+        err.apiCode = status;
+        err.apiMessage = err.message;
+        err.rawResponse = JSON.stringify(stData || {}).slice(0, 1500);
+        throw err;
+      }
+    }
+
+    const tErr = new Error('RunPodジョブがタイムアウトしました（最大240秒）。コールドスタート中の場合は再度お試しください。');
+    tErr.providerId = 'runpod';
+    tErr.apiCode = 'POLL_TIMEOUT';
+    tErr.apiMessage = tErr.message;
+    throw tErr;
+  } finally {
+    appState.activeRunpodJobs = appState.activeRunpodJobs.filter(j => j !== jobTracker);
+    updateRunpodCancelButtonUI();
+  }
+}
 
 async function callImageToPromptApi(dataUrl, onStatus) {
   const pid = getActiveProviderId();
@@ -5590,8 +6888,8 @@ function needsEnglishTranslation(text) {
 
 function getTranslationCandidateProviders() {
   const active = getActiveProviderId();
-  // When fal.ai is active, prefer saved Gemini/Alibaba keys first (faster, cheaper, no fal any-llm queue)
-  const order = active === 'fal'
+  // When fal.ai or runpod is active, prefer saved Gemini/Alibaba keys first
+  const order = (active === 'fal' || active === 'runpod')
     ? ['gemini', 'alibaba', 'fal']
     : [active, 'gemini', 'alibaba', 'fal'];
   const seen = new Set();
@@ -5809,6 +7107,152 @@ function joinPromptSegments(segments, sep = ' ') {
     .join(sep);
 }
 
+
+function supportsMultiImageRef(pid, modelId) {
+  if (pid === 'gemini') return true;
+  if (pid === 'alibaba') return true;
+  if (pid === 'fal') return /kontext|edit|redux|multi|omni/i.test(String(modelId || ''));
+  return false;
+}
+
+function getEffectiveTargetModelForRefNotice() {
+  if (appState.genMode === 'draft4') {
+    const res = resolveModelByKey(appState.draftModelKey) || resolveModelByKey(pickDefaultDraftModelKey());
+    if (res) return { pid: res.pid, modelId: res.model.id };
+  }
+  const pid = getActiveProviderId();
+  return { pid, modelId: getActiveModelId(pid) };
+}
+
+function describeRefWeightWord(w, isStyle) {
+  if (isStyle) {
+    if (w <= 0.35) return 'subtle';
+    if (w >= 0.8) return 'strong';
+    return 'balanced';
+  }
+  if (w <= 0.55) return 'flexible';
+  if (w >= 0.85) return 'strict';
+  return 'faithful';
+}
+
+function describeSelectedStyleElements() {
+  const e = appState.styleElements || { color: true, lighting: true, texture: true };
+  const parts = [];
+  if (e.color) parts.push('color palette and tonal grading');
+  if (e.lighting) parts.push('lighting mood and atmosphere');
+  if (e.texture) parts.push('surface texture, brushwork, and photographic/artistic finish');
+  return parts.length ? parts.join(', ') : 'overall visual style and mood';
+}
+
+function resolveRefPayloadForModel(pid, modelId) {
+  const styleImg = appState.refImage2DataUrl || null;
+  const subjectImg = appState.refImageDataUrl || null;
+  const hasStyleRef = !!styleImg;
+  const hasSubjectRef = !!subjectImg;
+  if (!hasStyleRef && !hasSubjectRef) {
+    return { ref1: null, ref2: null, instruction: '', isFallbackSingle: false, hasStyleRef: false, hasSubjectRef: false };
+  }
+  const multiCapable = supportsMultiImageRef(pid, modelId);
+  const sw = Number(appState.styleWeight ?? 0.6).toFixed(1);
+  const cw = Number(appState.subjectWeight ?? 0.8).toFixed(1);
+  const swWord = describeRefWeightWord(Number(sw), true);
+  const cwWord = describeRefWeightWord(Number(cw), false);
+  const styleElems = describeSelectedStyleElements();
+  const scopeDesc = appState.subjectScope === 'full'
+    ? 'the subject\'s face, hairstyle, full outfit, silhouette, and exact item/logo design details'
+    : 'the subject\'s facial features, identity, and hairstyle (allowing outfit, pose, and background to follow the prompt)';
+
+  if (hasStyleRef && hasSubjectRef) {
+    if (multiCapable) {
+      return {
+        ref1: styleImg,
+        ref2: subjectImg,
+        instruction: `[STYLE + SUBJECT REFERENCE] Attached Image 1 is the Style Reference (--sref, ${swWord} weight ${sw}/1.0): transfer ONLY its ${styleElems} without copying its subject, face, or composition. Attached Image 2 is the Subject Reference (--cref, ${cwWord} weight ${cw}/1.0): faithfully preserve ${scopeDesc} from Image 2 and render this subject in the new scene described below fused with Image 1's visual style.`,
+        isFallbackSingle: false,
+        hasStyleRef: true,
+        hasSubjectRef: true
+      };
+    }
+    return {
+      ref1: subjectImg,
+      ref2: null,
+      instruction: `[SUBJECT REFERENCE + STYLE AUTO-COMPLEMENT] Preserve ${scopeDesc} from the attached reference image (${cwWord} weight ${cw}/1.0), while rendering with cohesive ${styleElems} at ${swWord} intensity (weight ${sw}/1.0).`,
+      isFallbackSingle: true,
+      hasStyleRef: true,
+      hasSubjectRef: true
+    };
+  }
+
+  if (hasStyleRef) {
+    return {
+      ref1: styleImg,
+      ref2: null,
+      instruction: `[STYLE REFERENCE --sref] Apply ONLY the ${styleElems} from the attached reference image at ${swWord} intensity (weight ${sw}/1.0). Do NOT copy its specific subject, face, or composition; generate the requested new scene in that visual style.`,
+      isFallbackSingle: !multiCapable,
+      hasStyleRef: true,
+      hasSubjectRef: false
+    };
+  }
+
+  return {
+    ref1: subjectImg,
+    ref2: null,
+    instruction: `[SUBJECT REFERENCE --cref] Preserve ${scopeDesc} from the attached reference image at ${cwWord} fidelity (weight ${cw}/1.0), placing this exact subject naturally into the requested scene, pose, and environment.`,
+    isFallbackSingle: false,
+    hasStyleRef: false,
+    hasSubjectRef: true
+  };
+}
+
+function updateRefSingleModelNotice() {
+  const el = document.getElementById('refSingleModelNotice');
+  if (!el) return;
+  const hasStyle = !!appState.refImage2DataUrl;
+  const hasSubject = !!appState.refImageDataUrl;
+  const target = getEffectiveTargetModelForRefNotice();
+  const multiCapable = supportsMultiImageRef(target.pid, target.modelId);
+  const showNotice = !multiCapable && ((hasStyle && hasSubject) || hasStyle);
+  el.classList.toggle('visible', showNotice);
+  if (showNotice) {
+    el.textContent = (hasStyle && hasSubject)
+      ? '※現在のモデルは単一画像参照のため自動補完モードで送信します（キャラ・被写体参照を優先添付し、画風条件をプロンプトで補完します）'
+      : '※現在のモデルは単一画像参照のため自動補完モードで送信します（画風参照を適用強度・要素指示付きで送信します）';
+  }
+}
+
+function syncRefRoleControlsUI() {
+  const styleCard = document.getElementById('styleRefCard');
+  const subjCard = document.getElementById('subjectRefCard');
+  if (styleCard) styleCard.classList.toggle('has-image', !!appState.refImage2DataUrl);
+  if (subjCard) subjCard.classList.toggle('has-image', !!appState.refImageDataUrl);
+
+  const clrAll = document.getElementById('clearAllRefsBtn');
+  if (clrAll) clrAll.style.display = (appState.refImageDataUrl || appState.refImage2DataUrl) ? 'inline-flex' : 'none';
+
+  const swSlider = document.getElementById('styleWeightSlider');
+  const swVal = document.getElementById('styleWeightVal');
+  if (swSlider) swSlider.value = String(appState.styleWeight ?? 0.6);
+  if (swVal) swVal.textContent = Number(appState.styleWeight ?? 0.6).toFixed(1);
+
+  const elems = appState.styleElements || { color: true, lighting: true, texture: true };
+  ['color', 'lighting', 'texture'].forEach(k => {
+    const btn = document.getElementById(`styleElem-${k}`);
+    if (btn) btn.classList.toggle('active', !!elems[k]);
+  });
+
+  ['face', 'full'].forEach(sc => {
+    const btn = document.getElementById(`subjectScope-${sc}`);
+    if (btn) btn.classList.toggle('active', (appState.subjectScope || 'face') === sc);
+  });
+
+  const cwSlider = document.getElementById('subjectWeightSlider');
+  const cwVal = document.getElementById('subjectWeightVal');
+  if (cwSlider) cwSlider.value = String(appState.subjectWeight ?? 0.8);
+  if (cwVal) cwVal.textContent = Number(appState.subjectWeight ?? 0.8).toFixed(1);
+
+  updateRefSingleModelNotice();
+}
+
 function buildAssembledPrompt(options = {}) {
   const isLogo = isLogoModeActive();
   const mode = getActiveExpressionMode();
@@ -5825,11 +7269,13 @@ function buildAssembledPrompt(options = {}) {
   const subjPromptText = typeof options.translatedSubjectText === 'string'
     ? options.translatedSubjectText.trim()
     : (activeSubj && activeSubj.prompt ? activeSubj.prompt : '');
-  const hasDualRef = !!(appState.refImageDataUrl && appState.refImage2DataUrl);
-  const hasSingleRef = !hasDualRef && !!(appState.refImageDataUrl || appState.refImage2DataUrl);
-  const activePid = getActiveProviderId();
-  const isFalSideBySide = hasDualRef && activePid === 'fal';
-  const isFalFlux = activePid === 'fal' && /flux/i.test(getActiveModelId('fal'));
+  const targetForRef = options.targetProviderId
+    ? { pid: options.targetProviderId, modelId: options.targetModelId || getActiveModelId(options.targetProviderId) }
+    : getEffectiveTargetModelForRefNotice();
+  const activePid = targetForRef.pid;
+  const activeMid = targetForRef.modelId;
+  const refPayload = resolveRefPayloadForModel(activePid, activeMid);
+  const isFalFlux = (activePid === 'fal' || activePid === 'runpod') && /flux/i.test(activeMid);
   const noAnthroRequested = /擬人化禁止|擬人化なし|擬人化しない|anthropomorph/i.test(rawNegText + ' ' + rawUserText);
 
   let primaryUserText = '';
@@ -5872,10 +7318,8 @@ function buildAssembledPrompt(options = {}) {
     if (appState.autoEnhance) {
       logoParts.push(primaryUserText ? `Logo style: ${mode.prompt}` : mode.prompt);
     }
-    if (hasDualRef) {
-      logoParts.push(getDualCompositeInstruction(appState.compositeMode, isFalSideBySide));
-    } else if (hasSingleRef) {
-      logoParts.push('Use the attached reference image as design inspiration for shape, motif, and brand identity while creating a crisp standalone logo.');
+    if (refPayload.instruction) {
+      logoParts.unshift(refPayload.instruction);
     }
     logoParts.push(isFalFlux
       ? `Isolated centered flat graphic mark on a clean uniform ${bgWord} background, generous balanced margins, razor-sharp crisp edges, clean flat presentation (${aspect.ratio} aspect ratio).`
@@ -5899,7 +7343,7 @@ function buildAssembledPrompt(options = {}) {
     if (objectChips.length) rawParts.push(ensurePromptSentenceEnd(objectChips.map(c => c.prompt).join(', ')));
     if (cameraChips.length) rawParts.push(ensurePromptSentenceEnd(cameraChips.map(c => c.prompt).join(', ')));
     if (compChips.length) rawParts.push(ensurePromptSentenceEnd(compChips.map(c => c.prompt).join(', ')));
-    if (hasDualRef) rawParts.push(getDualCompositeInstruction(appState.compositeMode, isFalSideBySide));
+    if (refPayload.instruction) rawParts.unshift(refPayload.instruction);
     if (aspect.id === '9:16' && appState.safeMargin) {
       rawParts.push(safeMarginInstruction);
     }
@@ -5939,10 +7383,8 @@ function buildAssembledPrompt(options = {}) {
 
   parts.push(primaryUserText ? `Visual style and rendering: ${mode.prompt}` : mode.prompt);
 
-  if (hasDualRef) {
-    parts.push(getDualCompositeInstruction(appState.compositeMode, isFalSideBySide));
-  } else if (hasSingleRef) {
-    parts.push('Use the attached reference image for visual consistency in subject likeness, lighting atmosphere, and color harmony while faithfully following the primary prompt.');
+  if (refPayload.instruction) {
+    parts.unshift(refPayload.instruction);
   }
 
   parts.push(isFalFlux
@@ -5965,7 +7407,7 @@ function buildAssembledPrompt(options = {}) {
   return joinPromptSegments(parts, ' ');
 }
 
-async function buildFinalPromptForGeneration(onStatus) {
+async function buildFinalPromptForGeneration(onStatus, targetOverride = null) {
   const rawUserText = (document.getElementById('scenePromptInput')?.value || '').trim();
   const rawNegText = (document.getElementById('negativePromptInput')?.value || '').trim();
   const activeSubj = appState.activeSubjectId ? appState.mySubjects.find(s => s.id === appState.activeSubjectId) : null;
@@ -5985,7 +7427,9 @@ async function buildFinalPromptForGeneration(onStatus) {
     translatedUserText,
     translatedNegativeText,
     translatedSubjectText,
-    forPreview: false
+    forPreview: false,
+    targetProviderId: targetOverride?.pid,
+    targetModelId: targetOverride?.modelId
   });
   return { prompt, rawUserText, translatedUserText, translatedNegativeText };
 }
@@ -6338,11 +7782,19 @@ async function tweakSceneWithNextSeed() {
 
 async function generateScene(isRegen = false, seedOverride = null, triggerBtnId = null) {
   if (appState.isBusy) return;
+  if (!isRegen && seedOverride === null && !triggerBtnId && appState.genMode === 'draft4') {
+    return generateDraftGrid();
+  }
   const pid = getActiveProviderId();
   const apiKey = getActiveApiKey(pid);
   if (!apiKey) {
     updateProviderStudioUI();
     showToast(`設定画面で ${getActiveProviderMeta(pid).fullName} のAPIキーを登録してください`);
+    return;
+  }
+  if (pid === 'runpod' && !(appState.runpodEndpointId || '').trim()) {
+    updateProviderStudioUI();
+    showToast('設定画面で RunPod Endpoint ID を登録してください', true);
     return;
   }
 
@@ -6377,9 +7829,10 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
       : '送信プロンプトを組み立て中…';
     const built = await buildFinalPromptForGeneration((msg) => {
       loadingText.textContent = msg;
-    });
+    }, { pid, modelId: modelObj.id });
     const prompt = built.prompt;
     const effectiveNegativePrompt = built.translatedNegativeText || negativePrompt;
+    const refBundle = resolveRefPayloadForModel(pid, modelObj.id);
     updatePromptPreview();
 
     for (let i = 0; i < totalCount; i++) {
@@ -6392,21 +7845,31 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
       if (pid === 'alibaba') {
         dataUrl = await callAlibabaApi({
           modelId: modelObj.id, apiKey, prompt, negativePrompt: effectiveNegativePrompt,
-          refImageDataUrl: appState.refImageDataUrl,
-          refImage2DataUrl: appState.refImage2DataUrl,
+          refImageDataUrl: refBundle.ref1,
+          refImage2DataUrl: refBundle.ref2,
           seed: iterSeed, aspect, onStatus
         });
       } else if (pid === 'gemini') {
         dataUrl = await callGeminiApi({
           modelId: modelObj.id, apiKey, prompt,
-          refImageDataUrl: appState.refImageDataUrl,
-          refImage2DataUrl: appState.refImage2DataUrl
+          refImageDataUrl: refBundle.ref1,
+          refImage2DataUrl: refBundle.ref2
+        });
+      } else if (pid === 'runpod') {
+        dataUrl = await callRunPodApi({
+          modelId: modelObj.id,
+          apiKey,
+          endpointId: appState.runpodEndpointId,
+          prompt,
+          seed: iterSeed,
+          aspect,
+          onStatus
         });
       } else {
         dataUrl = await callFalApi({
           modelId: modelObj.id, apiKey, prompt, negativePrompt: effectiveNegativePrompt,
-          refImageDataUrl: appState.refImageDataUrl,
-          refImage2DataUrl: appState.refImage2DataUrl,
+          refImageDataUrl: refBundle.ref1,
+          refImage2DataUrl: refBundle.ref2,
           seed: iterSeed, aspect, onStatus
         });
       }
@@ -6430,6 +7893,8 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
         seed: iterSeed,
         provider: getActiveProviderMeta(pid).name,
         model: modelObj.name,
+        hasStyleRef: !!refBundle.hasStyleRef,
+        hasSubjectRef: !!refBundle.hasSubjectRef,
         createdAt: Date.now(),
         sourceSceneId: null,
         title: ''
@@ -6439,8 +7904,10 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
       if (appState.sessionHistory.length > 12) appState.sessionHistory.length = 12;
       succeeded++;
 
+      appState.previewTab = 'single';
       autoSuggestSaveCategory();
       renderStudioPreviewStage();
+      updateStudioPreviewTabsUI();
       renderSessionHistory();
       updateStudioButtons();
     }
@@ -6452,13 +7919,18 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
     showToast(totalCount > 1 ? `${succeeded}枚の画像を連続生成しました！履歴ストリップで比較できます` : '画像を生成しました！');
   } catch (err) {
     console.error(err);
-    if (succeeded > 0) {
-      saveStudioDraftNow();
-      showToast(`${succeeded}/${totalCount}枚生成後にエラー: ` + (err.message || '通信失敗'));
+    if (err && err.isUserCancelled) {
+      if (succeeded > 0) saveStudioDraftNow();
+      showToast('生成をキャンセルしました');
     } else {
-      showToast('生成エラー: ' + (err.message || '通信に失敗しました'), true);
+      if (succeeded > 0) {
+        saveStudioDraftNow();
+        showToast(`${succeeded}/${totalCount}枚生成後にエラー: ` + (err.message || '通信失敗'));
+      } else {
+        showToast('生成エラー: ' + (err.message || '通信に失敗しました'), true);
+      }
+      showAiErrorModal('画像生成エラー', err);
     }
-    showAiErrorModal('画像生成エラー', err);
   } finally {
     loading.classList.remove('active');
     setBusyState(false);
@@ -6586,13 +8058,14 @@ function updateStudioSectionSummaries() {
 
   const sRef = document.getElementById('studioSum-ref');
   if (sRef) {
-    if (appState.refImageDataUrl && appState.refImage2DataUrl) {
-      const cm = COMPOSITE_MODES.find(c => c.id === appState.compositeMode) || COMPOSITE_MODES[0];
-      sRef.textContent = `2枚合成: ${cm.label}`;
-    } else if (appState.refImageDataUrl) {
-      sRef.textContent = '画像1セット済';
-    } else if (appState.refImage2DataUrl) {
-      sRef.textContent = '画像2セット済';
+    const hasStyle = !!appState.refImage2DataUrl;
+    const hasSubj = !!appState.refImageDataUrl;
+    if (hasStyle && hasSubj) {
+      sRef.textContent = '🎨画風 ＋ 👤キャラ固定';
+    } else if (hasStyle) {
+      sRef.textContent = `🎨画風 (${Number(appState.styleWeight ?? 0.6).toFixed(1)})`;
+    } else if (hasSubj) {
+      sRef.textContent = `👤キャラ固定 (${Number(appState.subjectWeight ?? 0.8).toFixed(1)})`;
     } else {
       sRef.textContent = 'なし';
     }
@@ -6664,6 +8137,10 @@ function updateSeedAndBatchUI() {
 function getTargetResolutionText(aspect) {
   const pid = getActiveProviderId();
   if (pid === 'fal') return `${aspect.falWidth}×${aspect.falHeight}`;
+  if (pid === 'runpod') {
+    const d = getRunPodDimensions(aspect);
+    return `${d.width}×${d.height}`;
+  }
   if (pid === 'alibaba') return aspect.alibabaSize.replace('*', '×');
   return `${aspect.ratio} 比率`;
 }
@@ -7165,62 +8642,216 @@ function resetAllChipsToDefault() {
   showToast('プリセットチップを初期状態に戻しました');
 }
 
-/* --- Reference Images (Slot 1 & Slot 2 + Dual Composite) --- */
-function setRefImage(dataUrl, label = '参照画像1セット済み', silent = false) {
+/* --- Reference Images: Style Ref (Slot A / --sref) & Subject Ref (Slot B / --cref) --- */
+function setSubjectRefImage(dataUrl, label = '👤 キャラ固定セット済み', silent = false) {
   appState.refImageDataUrl = dataUrl;
   appState.refImageLabel = label;
   const thumb = document.getElementById('refImgThumb');
-  thumb.src = dataUrl;
-  thumb.style.display = 'block';
-  document.getElementById('refImgStatus').textContent = label;
-  document.getElementById('clearRefBtn').style.display = 'inline-flex';
+  if (thumb) { thumb.src = dataUrl; thumb.style.display = 'block'; }
+  const st = document.getElementById('refImgStatus');
+  if (st) st.textContent = label;
+  const clr = document.getElementById('clearRefBtn');
+  if (clr) clr.style.display = 'inline-flex';
   const i2p = document.getElementById('ref1Img2PromptBtn');
   if (i2p) i2p.style.display = 'inline-flex';
   renderCompositeModeUI();
-  if (!silent) updatePromptPreview();
+  syncRefRoleControlsUI();
+  updateStudioAccordionSummaries();
+  if (!silent) {
+    updatePromptPreview();
+    scheduleDraftSave();
+  }
 }
 
-function clearRefImage(silent = false) {
+function clearSubjectRefImage(silent = false) {
   appState.refImageDataUrl = null;
   appState.refImageLabel = '';
   const thumb = document.getElementById('refImgThumb');
-  thumb.src = '';
-  thumb.style.display = 'none';
-  document.getElementById('refImgStatus').textContent = '参照画像1なし（テキストのみで生成）';
-  document.getElementById('clearRefBtn').style.display = 'none';
+  if (thumb) { thumb.src = ''; thumb.style.display = 'none'; }
+  const st = document.getElementById('refImgStatus');
+  if (st) st.textContent = '人物・製品の一貫性を維持（ドロップ可）';
+  const clr = document.getElementById('clearRefBtn');
+  if (clr) clr.style.display = 'none';
   const i2p = document.getElementById('ref1Img2PromptBtn');
   if (i2p) i2p.style.display = 'none';
   renderCompositeModeUI();
-  if (!silent) updatePromptPreview();
+  syncRefRoleControlsUI();
+  updateStudioAccordionSummaries();
+  if (!silent) {
+    updatePromptPreview();
+    scheduleDraftSave();
+  }
 }
 
-function setRefImage2(dataUrl, label = '参照画像2セット済み', silent = false) {
+function setStyleRefImage(dataUrl, label = '🎨 画風参照セット済み', silent = false) {
   appState.refImage2DataUrl = dataUrl;
   appState.refImage2Label = label;
   const thumb = document.getElementById('refImg2Thumb');
-  thumb.src = dataUrl;
-  thumb.style.display = 'block';
-  document.getElementById('refImg2Status').textContent = label;
-  document.getElementById('clearRef2Btn').style.display = 'inline-flex';
+  if (thumb) { thumb.src = dataUrl; thumb.style.display = 'block'; }
+  const st = document.getElementById('refImg2Status');
+  if (st) st.textContent = label;
+  const clr = document.getElementById('clearRef2Btn');
+  if (clr) clr.style.display = 'inline-flex';
   const i2p = document.getElementById('ref2Img2PromptBtn');
   if (i2p) i2p.style.display = 'inline-flex';
   renderCompositeModeUI();
-  if (!silent) updatePromptPreview();
+  syncRefRoleControlsUI();
+  updateStudioAccordionSummaries();
+  if (!silent) {
+    updatePromptPreview();
+    scheduleDraftSave();
+  }
 }
 
-function clearRefImage2(silent = false) {
+function clearStyleRefImage(silent = false) {
   appState.refImage2DataUrl = null;
   appState.refImage2Label = '';
   const thumb = document.getElementById('refImg2Thumb');
   if (thumb) { thumb.src = ''; thumb.style.display = 'none'; }
   const st = document.getElementById('refImg2Status');
-  if (st) st.textContent = '参照画像2なし（2枚合成する場合にセット）';
+  if (st) st.textContent = '色・光・筆致のみを参照（ドロップ可）';
   const clr = document.getElementById('clearRef2Btn');
   if (clr) clr.style.display = 'none';
   const i2p = document.getElementById('ref2Img2PromptBtn');
   if (i2p) i2p.style.display = 'none';
   renderCompositeModeUI();
-  if (!silent) updatePromptPreview();
+  syncRefRoleControlsUI();
+  updateStudioAccordionSummaries();
+  if (!silent) {
+    updatePromptPreview();
+    scheduleDraftSave();
+  }
+}
+
+function clearAllRefSlots() {
+  clearStyleRefImage(true);
+  clearSubjectRefImage(true);
+  updatePromptPreview();
+  scheduleDraftSave();
+  showToast('画風参照・キャラ固定をすべてクリアしました');
+}
+
+// Legacy compatibility aliases
+function setRefImage(dataUrl, label = '👤 キャラ固定セット済み', silent = false) {
+  return setSubjectRefImage(dataUrl, label, silent);
+}
+function clearRefImage(silent = false) {
+  return clearSubjectRefImage(silent);
+}
+function setRefImage2(dataUrl, label = '🎨 画風参照セット済み', silent = false) {
+  return setStyleRefImage(dataUrl, label, silent);
+}
+function clearRefImage2(silent = false) {
+  return clearStyleRefImage(silent);
+}
+
+function onStyleWeightInput(val) {
+  const num = parseFloat(val);
+  appState.styleWeight = (Number.isFinite(num) && num >= 0.2 && num <= 1.0) ? Math.round(num * 10) / 10 : 0.6;
+  saveMeta();
+  syncRefRoleControlsUI();
+  updateStudioAccordionSummaries();
+  updatePromptPreview();
+}
+
+function toggleStyleElement(key) {
+  if (!appState.styleElements || typeof appState.styleElements !== 'object') {
+    appState.styleElements = { color: true, lighting: true, texture: true };
+  }
+  const nextVal = !appState.styleElements[key];
+  const activeCount = ['color', 'lighting', 'texture'].filter(k => appState.styleElements[k]).length;
+  if (!nextVal && activeCount <= 1) {
+    showToast('参照要素は最低1つ以上ONにしてください');
+    return;
+  }
+  appState.styleElements[key] = nextVal;
+  saveMeta();
+  syncRefRoleControlsUI();
+  updatePromptPreview();
+}
+
+function selectSubjectScope(scope) {
+  appState.subjectScope = scope === 'full' ? 'full' : 'face';
+  saveMeta();
+  syncRefRoleControlsUI();
+  updatePromptPreview();
+}
+
+function onSubjectWeightInput(val) {
+  const num = parseFloat(val);
+  appState.subjectWeight = (Number.isFinite(num) && num >= 0.4 && num <= 1.0) ? Math.round(num * 10) / 10 : 0.8;
+  saveMeta();
+  syncRefRoleControlsUI();
+  updateStudioAccordionSummaries();
+  updatePromptPreview();
+}
+
+async function handleRefSlotDrop(event, target) {
+  event.preventDefault();
+  event.currentTarget.classList.remove('drag-over');
+  const file = event.dataTransfer?.files?.[0];
+  if (!file) return;
+  try {
+    showToast(target === 'style' ? '画風参照画像を読み込み中…' : 'キャラ・被写体画像を読み込み中…');
+    const decoded = await decodeUploadedImageFile(file, 1024);
+    if (target === 'style') {
+      setStyleRefImage(decoded.dataUrl, `🎨 画風: ${file.name}`);
+      showToast('画風・トーン参照（--sref）にセットしました');
+    } else {
+      setSubjectRefImage(decoded.dataUrl, `👤 キャラ: ${file.name}`);
+      showToast('キャラ・被写体固定（--cref）にセットしました');
+    }
+  } catch (err) {
+    showToast('画像の読み込みに失敗しました: ' + (err.message || ''), true);
+  }
+}
+
+function ensureRefSectionExpanded() {
+  if (appState.studioSectionsCollapsed && appState.studioSectionsCollapsed.ref) {
+    appState.studioSectionsCollapsed.ref = false;
+    applyStudioSectionsUI();
+    saveMeta();
+  }
+}
+
+function openRefGalleryPicker(target) {
+  appState.refPickerTarget = target === 'subject' ? 'subject' : 'style';
+  const titleEl = document.getElementById('refGalleryPickerTitle');
+  if (titleEl) {
+    titleEl.textContent = appState.refPickerTarget === 'style'
+      ? '🎨 画風参照（--sref）にセットする画像を選択'
+      : '👤 キャラ・被写体固定（--cref）にセットする画像を選択';
+  }
+  const grid = document.getElementById('refGalleryPickerGrid');
+  if (!grid) return;
+  if (!appState.scenes || !appState.scenes.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:28px 12px; color:var(--text-muted); font-size:0.78rem;">ギャラリーに保存された画像がありません</div>';
+  } else {
+    grid.innerHTML = appState.scenes.slice(0, 48).map(s => `
+      <button type="button" class="ref-picker-item" onclick="pickGalleryRefImage('${escapeAttr(s.id)}')">
+        <img src="${s.dataUrl}" alt="${escapeHtml(s.title || 'scene')}" loading="lazy">
+        <span>${escapeHtml(s.title || '無題のシーン')}</span>
+      </button>
+    `).join('');
+  }
+  document.getElementById('refGalleryPickerModal')?.classList.add('open');
+}
+
+function closeRefGalleryPicker() {
+  document.getElementById('refGalleryPickerModal')?.classList.remove('open');
+}
+
+function pickGalleryRefImage(sceneId) {
+  const scene = appState.scenes.find(x => x.id === sceneId);
+  if (!scene) return;
+  if (appState.refPickerTarget === 'style') {
+    setStyleRefImage(scene.dataUrl, `🎨 画風: ${scene.title || 'ギャラリー画像'}`);
+    showToast('画風・トーン参照（--sref）にセットしました');
+  } else {
+    setSubjectRefImage(scene.dataUrl, `👤 キャラ: ${scene.title || 'ギャラリー画像'}`);
+    showToast('キャラ・被写体固定（--cref）にセットしました');
+  }
+  closeRefGalleryPicker();
 }
 
 function renderCompositeModeUI() {
@@ -7419,25 +9050,30 @@ async function handleRefImage2Upload(e) {
   }
 }
 
-async function useCurrentStudioAsRef() {
+async function useCurrentStudioAsSubjectRef() {
   if (!appState.currentResult || !appState.currentResult.dataUrl) {
     showToast('先に画像を生成してください');
     return;
   }
   const r = appState.currentResult;
-  setRefImage(r.dataUrl, `画像1: ${r.title || '直前生成'} (${r.aspectId || 'IMG'})`);
-  showToast('生成画像を参照画像1にセットしました');
+  setSubjectRefImage(r.dataUrl, `👤 キャラ: ${r.title || '直前生成'} (${r.aspectId || 'IMG'})`);
+  ensureRefSectionExpanded();
+  showToast('生成画像を「キャラ・被写体固定（--cref）」にセットしました');
 }
 
-async function useCurrentStudioAsRef2() {
+async function useCurrentStudioAsStyleRef() {
   if (!appState.currentResult || !appState.currentResult.dataUrl) {
     showToast('先に画像を生成してください');
     return;
   }
   const r = appState.currentResult;
-  setRefImage2(r.dataUrl, `画像2: ${r.title || '直前生成'} (${r.aspectId || 'IMG'})`);
-  showToast('生成画像を参照画像2にセットしました');
+  setStyleRefImage(r.dataUrl, `🎨 画風: ${r.title || '直前生成'} (${r.aspectId || 'IMG'})`);
+  ensureRefSectionExpanded();
+  showToast('生成画像を「画風・トーン参照（--sref）」にセットしました');
 }
+
+async function useCurrentStudioAsRef() { return useCurrentStudioAsSubjectRef(); }
+async function useCurrentStudioAsRef2() { return useCurrentStudioAsStyleRef(); }
 
 async function openCurrentStudioInEditor() {
   if (!appState.currentResult || !appState.currentResult.dataUrl) {
@@ -7468,13 +9104,20 @@ async function openCurrentStudioInEditor() {
 }
 
 async function clearStudioPreview() {
-  if (!appState.currentResult) return;
+  const hasDrafts = !!(appState.draftGrid && appState.draftGrid.items && appState.draftGrid.items.length > 0);
+  if (!appState.currentResult && !hasDrafts) return;
   appState.currentResult = null;
+  appState.draftGrid = createEmptyDraftGrid();
+  appState.refineTargetIdx = null;
+  appState.previewTab = 'single';
+  renderDraftGrid();
+  renderRefinePanel();
+  updateStudioPreviewTabsUI();
   renderStudioPreviewStage();
   renderSessionHistory();
   updateStudioButtons();
   await saveStudioDraftNow();
-  showToast('プレビュー画像をクリアしました');
+  showToast('プレビューとドラフトグリッドをクリアしました');
 }
 
 async function clearEditorImage() {
@@ -7496,12 +9139,15 @@ async function clearEditorImage() {
 
 function updateStudioButtons() {
   const has = !!(appState.currentResult && appState.currentResult.dataUrl);
+  const hasDrafts = !!(appState.draftGrid && appState.draftGrid.items && appState.draftGrid.items.length > 0);
   const busy = appState.isBusy;
-  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'setRef2StudioBtn', 'studioImg2PromptBtn', 'sendStampFlowBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn', 'clearStudioPreviewBtn'];
+  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'setRef2StudioBtn', 'studioImg2PromptBtn', 'sendStampFlowBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn'];
   ids.forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = !has;
   });
+  const clrBtn = document.getElementById('clearStudioPreviewBtn');
+  if (clrBtn) clrBtn.disabled = busy || (!has && !hasDrafts);
   const regen = document.getElementById('regenBtn');
   if (regen) regen.disabled = busy || !has;
   const tweak = document.getElementById('tweakSeedBtn');
@@ -8453,7 +10099,7 @@ function renderStudioPreviewStage() {
     stage.classList.toggle('ratio-portrait', r.height > r.width);
   }
   if (metaEl) metaEl.textContent = `${r.width}×${r.height}px (${r.aspectId || 'IMG'})`;
-  if (provEl) provEl.textContent = [r.provider, r.model, (r.seed !== undefined && r.seed !== null) ? `Seed:${r.seed}` : ''].filter(Boolean).join(' / ');
+  if (provEl) provEl.textContent = [r.refined ? '★清書済' : '', r.provider, r.model, (r.seed !== undefined && r.seed !== null) ? `Seed:${r.seed}` : ''].filter(Boolean).join(' / ');
   const pLbl = document.getElementById('previewRatioLabel');
   if (pLbl) pLbl.textContent = r.aspectId || 'IMG';
   updateStudioButtons();
@@ -9464,6 +11110,8 @@ async function saveCurrentToGallery(overwrite = false) {
     negativePrompt: r.negativePrompt || '',
     provider: r.provider,
     model: r.model,
+    hasStyleRef: !!r.hasStyleRef,
+    hasSubjectRef: !!r.hasSubjectRef,
     dataUrl: out.dataUrl,
     createdAt: Date.now()
   };
@@ -9752,6 +11400,8 @@ function renderGallery() {
         <button type="button" class="fav-badge ${isFav ? 'is-fav' : ''}" onclick="toggleFavorite(event, '${escapeAttr(s.id)}')" title="お気に入り">${isFav ? '★' : '☆'}</button>
         <div class="scene-thumb-wrap">
           <img src="${s.dataUrl}" alt="${escapeHtml(s.title || 'scene')}" loading="lazy">
+          ${s.refined ? '<span class="refined-badge">★清書</span>' : ''}
+          ${(s.hasStyleRef || s.hasSubjectRef) ? `<div class="scene-ref-badges">${s.hasStyleRef ? '<span class="scene-ref-badge style">🎨画風</span>' : ''}${s.hasSubjectRef ? '<span class="scene-ref-badge subject">👤キャラ</span>' : ''}</div>` : ''}
           <span class="cat-tag">${escapeHtml(getCategoryLabel(s.category))}</span>
         </div>
         <div class="scene-label">${escapeHtml(s.title || '無題のシーン')}</div>
@@ -9761,8 +11411,11 @@ function renderGallery() {
           <span>${escapeHtml(dateText || '—')}</span>
         </div>
         <div class="card-actions">
-          <button type="button" class="mini-btn" onclick="openDetailModal(event, '${escapeAttr(s.id)}')">詳細・保存</button>
-          <button type="button" class="mini-btn" onclick="setSceneAsRefFromCard(event, '${escapeAttr(s.id)}')">参照セット</button>
+          <button type="button" class="mini-btn" style="grid-column:1/-1;" onclick="openDetailModal(event, '${escapeAttr(s.id)}')">詳細・保存</button>
+        </div>
+        <div class="card-actions-ref-row">
+          <button type="button" class="mini-btn ref-style-btn" onclick="setSceneAsStyleRef(event, '${escapeAttr(s.id)}')">🎨 画風にセット</button>
+          <button type="button" class="mini-btn ref-subject-btn" onclick="setSceneAsSubjectRef(event, '${escapeAttr(s.id)}')">👤 キャラ固定</button>
         </div>
       </div>`;
   }).join('');
@@ -9788,13 +11441,28 @@ function toggleFavorite(e, id) {
   renderGallery();
 }
 
-function setSceneAsRefFromCard(e, id) {
+function setSceneAsStyleRef(e, id) {
   if (e) e.stopPropagation();
   const scene = appState.scenes.find(x => x.id === id);
   if (!scene) return;
-  setRefImage(scene.dataUrl, `参照: ${scene.title || 'ギャラリー画像'}`);
+  setStyleRefImage(scene.dataUrl, `🎨 画風: ${scene.title || 'ギャラリー画像'}`);
+  ensureRefSectionExpanded();
   switchView('studio');
-  showToast('参照画像にセットしました');
+  showToast('画風・トーン参照（--sref）にセットしました');
+}
+
+function setSceneAsSubjectRef(e, id) {
+  if (e) e.stopPropagation();
+  const scene = appState.scenes.find(x => x.id === id);
+  if (!scene) return;
+  setSubjectRefImage(scene.dataUrl, `👤 キャラ: ${scene.title || 'ギャラリー画像'}`);
+  ensureRefSectionExpanded();
+  switchView('studio');
+  showToast('キャラ・被写体固定（--cref）にセットしました');
+}
+
+function setSceneAsRefFromCard(e, id) {
+  return setSceneAsSubjectRef(e, id);
 }
 
 function openDetailModal(e, id) {
@@ -9809,7 +11477,8 @@ function openDetailModal(e, id) {
   const dims = (scene.width && scene.height) ? `${scene.width}×${scene.height}px` : '';
   const sizeText = formatFileSize(estimateDataUrlBytes(scene.dataUrl));
   const dateText = formatSceneDate(scene.createdAt, false);
-  const metaParts = [dims, scene.aspectId, sizeText, dateText, scene.provider, scene.model].filter(Boolean);
+  const refTags = [scene.hasStyleRef ? '🎨画風参照' : '', scene.hasSubjectRef ? '👤キャラ固定' : ''].filter(Boolean).join('・');
+  const metaParts = [dims, scene.aspectId, sizeText, dateText, scene.provider, scene.model, refTags].filter(Boolean);
   document.getElementById('detailMetaLine').textContent = metaParts.join(' / ');
   document.getElementById('detailPromptText').textContent = scene.prompt || '（プロンプト情報なし）';
   document.getElementById('detailModal').classList.add('open');
@@ -9872,11 +11541,18 @@ async function detailAction(act) {
     downloadBlob(blob, `${scene.id}.${act}`);
   } else if (act === 'share') {
     await shareImageDataUrl(scene.dataUrl, scene.id);
-  } else if (act === 'use_ref') {
-    setRefImage(scene.dataUrl, `参照: ${scene.title || 'ギャラリー画像'}`);
+  } else if (act === 'use_style_ref') {
+    setStyleRefImage(scene.dataUrl, `🎨 画風: ${scene.title || 'ギャラリー画像'}`);
+    ensureRefSectionExpanded();
     closeDetailModal();
     switchView('studio');
-    showToast('参照画像にセットしました');
+    showToast('画風・トーン参照（--sref）にセットしました');
+  } else if (act === 'use_subject_ref' || act === 'use_ref') {
+    setSubjectRefImage(scene.dataUrl, `👤 キャラ: ${scene.title || 'ギャラリー画像'}`);
+    ensureRefSectionExpanded();
+    closeDetailModal();
+    switchView('studio');
+    showToast('キャラ・被写体固定（--cref）にセットしました');
   } else if (act === 'delete') {
     const targetId = scene.id;
     const targetTitle = scene.title || 'この画像';
@@ -10224,6 +11900,14 @@ function updateProviderSettingsUI() {
   document.getElementById('providerSettingsAlibaba').style.display = pid === 'alibaba' ? 'block' : 'none';
   document.getElementById('providerSettingsGemini').style.display = pid === 'gemini' ? 'block' : 'none';
   document.getElementById('providerSettingsFal').style.display = pid === 'fal' ? 'block' : 'none';
+  const rpEl = document.getElementById('providerSettingsRunpod');
+  if (rpEl) rpEl.style.display = pid === 'runpod' ? 'block' : 'none';
+  const rpPill = document.getElementById('runpodEndpointPill');
+  if (rpPill) {
+    rpPill.textContent = appState.runpodEndpointId
+      ? `https://api.runpod.ai/v2/${appState.runpodEndpointId}`
+      : '未設定（Endpoint IDを入力してください）';
+  }
 
   document.querySelectorAll('#alibabaRegionSegment button').forEach(b => {
     b.classList.toggle('active', b.dataset.region === appState.alibabaRegion);
@@ -10247,7 +11931,23 @@ function formatUnitCost(cost) {
 
 function updateGenCostEstimateUI() {
   const badge = document.getElementById('genCostEstimateBadge');
+  const label = document.getElementById('genCostEstimateLabel');
   if (!badge) return;
+  if (appState.genMode === 'draft4') {
+    const resolved = resolveModelByKey(appState.draftModelKey) || resolveModelByKey(pickDefaultDraftModelKey());
+    const unit = resolved ? getModelUnitCost(resolved.model) : 0.003;
+    const total = unit * 4;
+    if (label) label.textContent = '4枚ドラフト合計概算（即時実行）';
+    badge.textContent = `約${formatUnitCost(unit)} × 4枚 = 合計 ${formatUnitCost(total)}`;
+    const hint = document.getElementById('draftModelCostHint');
+    if (hint && resolved) {
+      const hasKey = !!getActiveApiKey(resolved.pid);
+      hint.textContent = hasKey ? `単価 ${formatUnitCost(unit)}/枚` : `${AI_PROVIDERS[resolved.pid].name} APIキー未設定`;
+      hint.style.color = hasKey ? '#93c5fd' : '#fca5a5';
+    }
+    return;
+  }
+  if (label) label.textContent = '概算コスト（選択モデル連動）';
   const pid = getActiveProviderId();
   const m = getActiveModelObj(pid);
   const unit = getModelUnitCost(m);
@@ -10260,6 +11960,7 @@ function updateGenCostEstimateUI() {
 }
 
 function updateProviderStudioUI() {
+  updateRefSingleModelNotice();
   const pid = getActiveProviderId();
   const meta = getActiveProviderMeta(pid);
   const m = getActiveModelObj(pid);
@@ -10270,17 +11971,27 @@ function updateProviderStudioUI() {
   updateGenCostEstimateUI();
 
   const genBtn = document.getElementById('generateBtn');
-  if (genBtn && !appState.isBusy) genBtn.textContent = meta.btnLabel;
+  if (genBtn && !appState.isBusy) {
+    genBtn.textContent = appState.genMode === 'draft4' ? '⚡ 4枚ドラフト比較を生成（2×2）' : meta.btnLabel;
+  }
+  populateDraftAndRefineSelects();
+  updateGenModeUI();
 
   const hasKey = !!getActiveApiKey(pid);
+  const needsEndpoint = pid === 'runpod' && !(appState.runpodEndpointId || '').trim();
   const warn = document.getElementById('apiKeyWarn');
-  document.getElementById('apiKeyWarnText').textContent = `${meta.fullName} のAPIキーが未設定です。`;
-  warn.style.display = hasKey ? 'none' : 'block';
+  if (!hasKey) {
+    document.getElementById('apiKeyWarnText').textContent = `${meta.fullName} のAPIキーが未設定です。`;
+  } else if (needsEndpoint) {
+    document.getElementById('apiKeyWarnText').textContent = 'RunPod Endpoint ID が未設定です。';
+  }
+  warn.style.display = (hasKey && !needsEndpoint) ? 'none' : 'block';
   renderSmartRouteBar();
 }
 
 function getModelUseCaseBadge(modelObj, pid) {
   if (modelObj && modelObj.useCaseBadge) return modelObj.useCaseBadge;
+  if (pid === 'runpod') return '🚀 無制限・自前GPU';
   if (pid === 'fal') return '📸 写実・FLUX系';
   if (pid === 'gemini') return '🧩 合成・文脈編集';
   return '🔤 文字・デザイン';
@@ -10395,7 +12106,8 @@ function saveProviderApiKey(pid) {
   const map = {
     alibaba: { input: 'alibabaApiKeyInput', key: 'sc_alibabaApiKey', prop: 'alibabaApiKey' },
     gemini:  { input: 'geminiApiKeyInput',  key: 'sc_geminiApiKey',  prop: 'geminiApiKey' },
-    fal:     { input: 'falApiKeyInput',     key: 'sc_falApiKey',     prop: 'falApiKey' }
+    fal:     { input: 'falApiKeyInput',     key: 'sc_falApiKey',     prop: 'falApiKey' },
+    runpod:  { input: 'runpodApiKeyInput',  key: 'sc_runpodApiKey',  prop: 'runpodApiKey' }
   };
   const cfg = map[pid];
   if (!cfg) return;
@@ -10404,6 +12116,125 @@ function saveProviderApiKey(pid) {
   safeSetLS(cfg.key, val);
   updateProviderStudioUI();
   showToast(val ? `${AI_PROVIDERS[pid].fullName} のAPIキーを保存しました` : `${AI_PROVIDERS[pid].fullName} のAPIキーをクリアしました`);
+}
+
+function saveRunpodEndpointId() {
+  const el = document.getElementById('runpodEndpointIdInput');
+  const val = (el ? el.value : '').trim();
+  appState.runpodEndpointId = val;
+  saveMeta();
+  updateProviderSettingsUI();
+  showToast(val ? `RunPod Endpoint ID (${val}) を保存しました` : 'RunPod Endpoint ID をクリアしました');
+}
+
+function clearRunpodEndpointId() {
+  const el = document.getElementById('runpodEndpointIdInput');
+  if (el) el.value = '';
+  appState.runpodEndpointId = '';
+  saveMeta();
+  updateProviderSettingsUI();
+  showToast('RunPod Endpoint ID を消去しました');
+}
+
+function saveRunpodCorsProxyUrl() {
+  const el = document.getElementById('runpodCorsProxyUrlInput');
+  const val = (el ? el.value : '').trim();
+  appState.runpodCorsProxyUrl = val;
+  saveMeta();
+  showToast(val ? 'RunPod用 CORSプロキシURLを保存しました' : 'RunPod用 CORSプロキシURLを解除しました（直接通信）');
+}
+
+function clearRunpodCorsProxyUrl() {
+  const el = document.getElementById('runpodCorsProxyUrlInput');
+  if (el) el.value = '';
+  appState.runpodCorsProxyUrl = '';
+  saveMeta();
+  showToast('RunPod用 CORSプロキシURLを消去しました（直接通信）');
+}
+
+function copySharedProxyToRunpod() {
+  const shared = (appState.corsProxyUrl || document.getElementById('corsProxyUrlInput')?.value || '').trim();
+  if (!shared) {
+    showToast('下部の「CORS対策用 プロキシURL」がまだ設定されていません', true);
+    return;
+  }
+  const el = document.getElementById('runpodCorsProxyUrlInput');
+  if (el) el.value = shared;
+  appState.runpodCorsProxyUrl = shared;
+  saveMeta();
+  showToast('共通CORSプロキシURLをRunPod設定へ反映しました');
+}
+
+function saveRunpodGenParams() {
+  const sEl = document.getElementById('runpodStepsInput');
+  const gEl = document.getElementById('runpodGuidanceInput');
+  const steps = parseInt(sEl ? sEl.value : '25', 10);
+  const guidance = parseFloat(gEl ? gEl.value : '3.5');
+  appState.runpodSteps = (Number.isFinite(steps) && steps >= 1 && steps <= 60) ? steps : 25;
+  appState.runpodGuidance = (Number.isFinite(guidance) && guidance >= 1 && guidance <= 15) ? guidance : 3.5;
+  if (sEl) sEl.value = String(appState.runpodSteps);
+  if (gEl) gEl.value = String(appState.runpodGuidance);
+  saveMeta();
+  showToast(`RunPod ComfyUI設定を保存しました (Steps: ${appState.runpodSteps}, Guidance: ${appState.runpodGuidance})`);
+}
+
+let _editingModelCostTarget = null;
+
+function openEditModelCostModal(event, pid, modelId) {
+  if (event) event.stopPropagation();
+  const cfg = getProviderModelConfig(pid);
+  if (!cfg) return;
+  const list = appState[cfg.prop] || [];
+  const target = list.find(m => m.id === modelId);
+  if (!target) return;
+  _editingModelCostTarget = { pid, modelId };
+  const nameEl = document.getElementById('editModelCostTargetName');
+  const idEl = document.getElementById('editModelCostTargetId');
+  const inp = document.getElementById('editModelCostInput');
+  if (nameEl) nameEl.textContent = `${AI_PROVIDERS[pid].name} / ${target.name}`;
+  if (idEl) idEl.textContent = target.id;
+  if (inp) inp.value = String(getModelUnitCost(target));
+  const modal = document.getElementById('editModelCostModal');
+  if (modal) modal.classList.add('open');
+  setTimeout(() => inp && inp.focus(), 40);
+}
+
+function closeEditModelCostModal() {
+  const modal = document.getElementById('editModelCostModal');
+  if (modal) modal.classList.remove('open');
+  _editingModelCostTarget = null;
+}
+
+function saveEditingModelCost() {
+  if (!_editingModelCostTarget) return;
+  const { pid, modelId } = _editingModelCostTarget;
+  const inp = document.getElementById('editModelCostInput');
+  const val = parseFloat(inp ? inp.value : '');
+  if (!Number.isFinite(val) || val < 0) {
+    showToast('単価は 0 以上の数値で入力してください', true);
+    return;
+  }
+  const rounded = Math.round(val * 10000) / 10000;
+  appState.modelCostOverrides = appState.modelCostOverrides || {};
+  appState.modelCostOverrides[`${pid}::${modelId}`] = rounded;
+  buildProviderModels(pid);
+  saveMeta();
+  renderAllModelLists();
+  closeEditModelCostModal();
+  showToast(`単価を ${formatUnitCost(rounded)}/枚 に更新しました`);
+}
+
+function resetEditingModelCost() {
+  if (!_editingModelCostTarget) return;
+  const { pid, modelId } = _editingModelCostTarget;
+  if (appState.modelCostOverrides) {
+    delete appState.modelCostOverrides[`${pid}::${modelId}`];
+  }
+  buildProviderModels(pid);
+  saveMeta();
+  renderAllModelLists();
+  closeEditModelCostModal();
+  showToast('モデル単価を初期値に戻しました');
 }
 
 function renderModelListFor(pid) {
@@ -10428,7 +12259,10 @@ function renderModelListFor(pid) {
           <div class="model-id">${escapeHtml(m.id)}</div>
           <div class="model-desc">${escapeHtml(m.desc || 'カスタム登録モデル')}</div>
         </div>
-        <button type="button" class="btn btn-danger btn-xs model-delete-btn" ${isLast ? 'disabled title="最後の1つは削除できません"' : 'title="このモデルを削除"'} onclick="requestDeleteModel(event, '${pid}', '${escapeAttr(m.id)}')" aria-label="モデルを削除">×</button>
+        <div class="model-item-actions">
+          <button type="button" class="btn btn-outline btn-xs model-cost-edit-btn" title="1枚あたりの単価を編集" onclick="openEditModelCostModal(event, '${pid}', '${escapeAttr(m.id)}')">✎ 単価</button>
+          <button type="button" class="btn btn-danger btn-xs model-delete-btn" ${isLast ? 'disabled title="最後の1つは削除できません"' : 'title="このモデルを削除"'} onclick="requestDeleteModel(event, '${pid}', '${escapeAttr(m.id)}')" aria-label="モデルを削除">×</button>
+        </div>
       </div>`;
   }).join('');
 
@@ -10445,6 +12279,7 @@ function renderAllModelLists() {
   renderModelListFor('alibaba');
   renderModelListFor('gemini');
   renderModelListFor('fal');
+  renderModelListFor('runpod');
   updateProviderStudioUI();
 }
 
@@ -10452,6 +12287,7 @@ function selectProviderModel(pid, modelId) {
   if (pid === 'alibaba') appState.alibabaModelId = modelId;
   else if (pid === 'gemini') appState.geminiModelId = modelId;
   else if (pid === 'fal') appState.falModelId = modelId;
+  else if (pid === 'runpod') appState.runpodModelId = modelId;
   saveMeta();
   renderAllModelLists();
   showToast('モデルを切り替えました');
@@ -10641,6 +12477,14 @@ function exportBackupJson() {
     falModelId: appState.falModelId,
     falCustomModels: sanitizeCustomModels('sc_falCustomModels', DEFAULT_FAL_MODELS),
     falHiddenModels: getHiddenDefaultModelIds('sc_falHiddenModels', DEFAULT_FAL_MODELS),
+    runpodEndpointId: appState.runpodEndpointId,
+    runpodCorsProxyUrl: appState.runpodCorsProxyUrl,
+    runpodSteps: appState.runpodSteps,
+    runpodGuidance: appState.runpodGuidance,
+    runpodModelId: appState.runpodModelId,
+    runpodCustomModels: sanitizeCustomModels('sc_runpodCustomModels', DEFAULT_RUNPOD_MODELS),
+    runpodHiddenModels: getHiddenDefaultModelIds('sc_runpodHiddenModels', DEFAULT_RUNPOD_MODELS),
+    modelCostOverrides: appState.modelCostOverrides || {},
     corsProxyUrl: appState.corsProxyUrl,
     stampFlowUrl: appState.stampFlowUrl,
     favorites: appState.favorites,
@@ -10697,6 +12541,30 @@ async function importBackupJson(event) {
     }
     if (data.falModelId) appState.falModelId = data.falModelId;
     buildProviderModels('fal');
+
+    if (data.modelCostOverrides && typeof data.modelCostOverrides === 'object' && !Array.isArray(data.modelCostOverrides)) {
+      appState.modelCostOverrides = { ...appState.modelCostOverrides, ...data.modelCostOverrides };
+      safeSetLS('sc_modelCostOverrides', JSON.stringify(appState.modelCostOverrides));
+    }
+    if (typeof data.runpodEndpointId === 'string') appState.runpodEndpointId = data.runpodEndpointId.trim();
+    if (typeof data.runpodCorsProxyUrl === 'string') appState.runpodCorsProxyUrl = data.runpodCorsProxyUrl.trim();
+    if (Number.isFinite(Number(data.runpodSteps)) && Number(data.runpodSteps) >= 1 && Number(data.runpodSteps) <= 60) {
+      appState.runpodSteps = Math.round(Number(data.runpodSteps));
+    }
+    if (Number.isFinite(Number(data.runpodGuidance)) && Number(data.runpodGuidance) >= 1 && Number(data.runpodGuidance) <= 15) {
+      appState.runpodGuidance = Number(data.runpodGuidance);
+    }
+    if (Array.isArray(data.runpodCustomModels)) {
+      safeSetLS('sc_runpodCustomModels', JSON.stringify(data.runpodCustomModels));
+    }
+    if (Array.isArray(data.runpodHiddenModels)) {
+      safeSetLS('sc_runpodHiddenModels', JSON.stringify(data.runpodHiddenModels));
+    }
+    if (data.runpodModelId) appState.runpodModelId = data.runpodModelId;
+    buildProviderModels('alibaba');
+    buildProviderModels('gemini');
+    buildProviderModels('fal');
+    buildProviderModels('runpod');
     if (typeof data.corsProxyUrl === 'string') appState.corsProxyUrl = data.corsProxyUrl;
     if (typeof data.stampFlowUrl === 'string') {
       appState.stampFlowUrl = data.stampFlowUrl;
@@ -10731,6 +12599,14 @@ async function importBackupJson(event) {
 
     document.getElementById('alibabaBaseUrlInput').value = appState.alibabaBaseUrl;
     document.getElementById('corsProxyUrlInput').value = appState.corsProxyUrl;
+    const rpEpEl = document.getElementById('runpodEndpointIdInput');
+    if (rpEpEl) rpEpEl.value = appState.runpodEndpointId || '';
+    const rpPxEl = document.getElementById('runpodCorsProxyUrlInput');
+    if (rpPxEl) rpPxEl.value = appState.runpodCorsProxyUrl || '';
+    const rpStEl = document.getElementById('runpodStepsInput');
+    if (rpStEl) rpStEl.value = String(appState.runpodSteps || 25);
+    const rpGdEl = document.getElementById('runpodGuidanceInput');
+    if (rpGdEl) rpGdEl.value = String(appState.runpodGuidance || 3.5);
     saveMeta();
     updateProviderSettingsUI();
     renderAllModelLists();
@@ -10830,6 +12706,902 @@ function initSliderScrollGuards() {
   });
 }
 
+
+/* ==========================================================================
+   9.5 2-STAGE WORKFLOW: 4-IMAGE DRAFT GRID (2x2) & MAIN MODEL REFINE
+   ========================================================================== */
+function createEmptyDraftGrid() {
+  return {
+    items: [],
+    prompt: '',
+    userPrompt: '',
+    translatedUserPrompt: '',
+    negativePrompt: '',
+    effectiveNegativePrompt: '',
+    aspectId: appState.aspectId || '16:9',
+    aspect: null,
+    ref1: null,
+    ref2: null,
+    providerId: '',
+    providerName: '',
+    modelId: '',
+    modelName: ''
+  };
+}
+
+function makeModelKey(pid, modelId) {
+  return `${pid}::${modelId}`;
+}
+
+function getAllSelectableModels() {
+  const result = [];
+  ['fal', 'gemini', 'alibaba', 'runpod'].forEach(pid => {
+    const cfg = getProviderModelConfig(pid);
+    if (!cfg) return;
+    const list = appState[cfg.prop] || [];
+    const hasKey = isProviderConfigured(pid);
+    list.forEach(m => {
+      result.push({
+        key: makeModelKey(pid, m.id),
+        pid,
+        providerName: AI_PROVIDERS[pid].name,
+        providerFullName: AI_PROVIDERS[pid].fullName,
+        model: m,
+        unitCost: getModelUnitCost(m),
+        hasKey
+      });
+    });
+  });
+  return result;
+}
+
+function resolveModelByKey(key) {
+  if (!key || typeof key !== 'string') return null;
+  const all = getAllSelectableModels();
+  return all.find(x => x.key === key) || null;
+}
+
+function pickDefaultDraftModelKey() {
+  const all = getAllSelectableModels();
+  if (!all.length) return '';
+  const withKey = all.filter(x => x.hasKey);
+  const schnellWithKey = withKey.find(x => /schnell/i.test(x.model.id) || /schnell/i.test(x.model.name));
+  if (schnellWithKey) return schnellWithKey.key;
+  if (withKey.length) {
+    const sorted = [...withKey].sort((a, b) => a.unitCost - b.unitCost);
+    return sorted[0].key;
+  }
+  const anySchnell = all.find(x => /schnell/i.test(x.model.id) || /schnell/i.test(x.model.name));
+  if (anySchnell) return anySchnell.key;
+  const activePid = getActiveProviderId();
+  const activeList = all.filter(x => x.pid === activePid).sort((a, b) => a.unitCost - b.unitCost);
+  if (activeList.length) return activeList[0].key;
+  return all[0].key;
+}
+
+function pickDefaultRefineModelKey() {
+  const all = getAllSelectableModels();
+  if (!all.length) return '';
+  const preferredOrder = [
+    'fal::fal-ai/flux-2-pro',
+    'fal::fal-ai/flux-pro/v1.1',
+    'gemini::gemini-nano-banana-3',
+    'gemini::gemini-3-pro-image-preview',
+    'alibaba::qwen-image-2.0-pro'
+  ];
+  for (const key of preferredOrder) {
+    const hit = all.find(x => x.key === key && x.hasKey);
+    if (hit) return hit.key;
+  }
+  const withKey = all.filter(x => x.hasKey);
+  if (withKey.length) {
+    const sorted = [...withKey].sort((a, b) => b.unitCost - a.unitCost);
+    return sorted[0].key;
+  }
+  for (const key of preferredOrder) {
+    const hit = all.find(x => x.key === key);
+    if (hit) return hit.key;
+  }
+  const activePid = getActiveProviderId();
+  const activeModel = getActiveModelObj(activePid);
+  return makeModelKey(activePid, activeModel.id);
+}
+
+function buildGroupedModelOptionsHtml(allModels, selectedKey) {
+  const order = ['fal', 'gemini', 'alibaba', 'runpod'];
+  return order.map(pid => {
+    const group = allModels.filter(x => x.pid === pid);
+    if (!group.length) return '';
+    const hasKey = isProviderConfigured(pid);
+    const grpLabel = `${AI_PROVIDERS[pid].fullName}${hasKey ? '' : '（APIキー未設定）'}`;
+    const opts = group.map(x => {
+      const costStr = formatUnitCost(x.unitCost);
+      const sel = x.key === selectedKey ? ' selected' : '';
+      return `<option value="${escapeAttr(x.key)}"${sel}>${escapeHtml(x.model.name)} (${costStr}/枚)${x.hasKey ? '' : ' 🔑'}</option>`;
+    }).join('');
+    return `<optgroup label="${escapeAttr(grpLabel)}">${opts}</optgroup>`;
+  }).join('');
+}
+
+function populateDraftAndRefineSelects() {
+  const all = getAllSelectableModels();
+  if (!all.length) return;
+  if (!resolveModelByKey(appState.draftModelKey)) {
+    appState.draftModelKey = pickDefaultDraftModelKey();
+  }
+  if (!resolveModelByKey(appState.refineModelKey)) {
+    appState.refineModelKey = pickDefaultRefineModelKey();
+  }
+  const draftSel = document.getElementById('draftModelSelect');
+  if (draftSel) {
+    draftSel.innerHTML = buildGroupedModelOptionsHtml(all, appState.draftModelKey);
+    draftSel.value = appState.draftModelKey;
+  }
+  const refineSel = document.getElementById('refineModelSelect');
+  if (refineSel) {
+    refineSel.innerHTML = buildGroupedModelOptionsHtml(all, appState.refineModelKey);
+    refineSel.value = appState.refineModelKey;
+  }
+  updateRefineCostBadge();
+}
+
+function selectGenMode(mode) {
+  appState.genMode = mode === 'draft4' ? 'draft4' : 'single';
+  saveMeta();
+  updateGenModeUI();
+  updateGenCostEstimateUI();
+  const genBtn = document.getElementById('generateBtn');
+  if (genBtn && !appState.isBusy) {
+    genBtn.textContent = appState.genMode === 'draft4'
+      ? '⚡ 4枚ドラフト比較を生成（2×2）'
+      : getActiveProviderMeta(getActiveProviderId()).btnLabel;
+  }
+}
+
+function updateGenModeUI() {
+  updateRefSingleModelNotice();
+  const isDraft = appState.genMode === 'draft4';
+  document.querySelectorAll('#genModeTabs button').forEach(b => {
+    b.classList.toggle('active', b.dataset.genmode === (isDraft ? 'draft4' : 'single'));
+  });
+  const bar = document.getElementById('draftModelBar');
+  if (bar) bar.classList.toggle('active', isDraft);
+  const batchSeg = document.getElementById('batchCountSeg');
+  if (batchSeg) batchSeg.style.display = isDraft ? 'none' : '';
+}
+
+function onDraftModelChange(key) {
+  if (!resolveModelByKey(key)) return;
+  appState.draftModelKey = key;
+  saveMeta();
+  updateGenCostEstimateUI();
+}
+
+function setStudioPreviewTab(tab) {
+  const hasDrafts = !!(appState.draftGrid && appState.draftGrid.items && appState.draftGrid.items.length > 0);
+  appState.previewTab = (tab === 'draft4' && hasDrafts) ? 'draft4' : 'single';
+  updateStudioPreviewTabsUI();
+}
+
+function updateStudioPreviewTabsUI() {
+  const hasDrafts = !!(appState.draftGrid && appState.draftGrid.items && appState.draftGrid.items.length > 0);
+  const tabs = document.getElementById('studioPreviewModeTabs');
+  const gridWrap = document.getElementById('draftGridWrap');
+  const singleWrap = document.getElementById('studioSinglePreviewWrap');
+  const refineEl = document.getElementById('refinePanel');
+  if (!hasDrafts) appState.previewTab = 'single';
+
+  if (tabs) {
+    tabs.classList.toggle('active', hasDrafts);
+    tabs.querySelectorAll('button').forEach(b => {
+      b.classList.toggle('active', b.dataset.ptab === appState.previewTab);
+    });
+  }
+  const showDraft = hasDrafts && appState.previewTab === 'draft4';
+  if (gridWrap) gridWrap.classList.toggle('active', showDraft);
+  if (singleWrap) singleWrap.style.display = showDraft ? 'none' : '';
+  if (refineEl) {
+    const showRefine = showDraft && appState.refineTargetIdx !== null && !!appState.draftGrid.items[appState.refineTargetIdx]?.dataUrl;
+    refineEl.classList.toggle('active', showRefine);
+  }
+}
+
+async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, strength, onStatus }) {
+  if (pid === 'alibaba') {
+    return await callAlibabaApi({
+      modelId, apiKey, prompt, negativePrompt,
+      refImageDataUrl, refImage2DataUrl, seed, aspect, onStatus
+    });
+  }
+  if (pid === 'gemini') {
+    return await callGeminiApi({
+      modelId, apiKey, prompt,
+      refImageDataUrl, refImage2DataUrl
+    });
+  }
+  if (pid === 'runpod') {
+    return await callRunPodApi({
+      modelId,
+      apiKey,
+      endpointId: appState.runpodEndpointId,
+      prompt,
+      seed,
+      aspect,
+      onStatus
+    });
+  }
+  return await callFalApi({
+    modelId, apiKey, prompt, negativePrompt,
+    refImageDataUrl, refImage2DataUrl, seed, aspect, strength, onStatus
+  });
+}
+
+const GEMINI_VARIATION_HINTS = [
+  '',
+  ' Explore a subtly different framing angle and natural lighting balance.',
+  ' Present a fresh compositional variation with slightly shifted camera perspective.',
+  ' Create an alternative visual take with nuanced atmosphere and subject placement.'
+];
+
+async function generateDraftGrid() {
+  if (appState.isBusy) return;
+  const resolved = resolveModelByKey(appState.draftModelKey) || resolveModelByKey(pickDefaultDraftModelKey());
+  if (!resolved) {
+    showToast('利用可能なドラフトモデルが見つかりません', true);
+    return;
+  }
+  const pid = resolved.pid;
+  const apiKey = getActiveApiKey(pid);
+  if (!apiKey) {
+    showToast(`設定画面で ${AI_PROVIDERS[pid].fullName} のAPIキーを登録するか、別のドラフトモデルを選択してください`, true);
+    return;
+  }
+  if (pid === 'runpod' && !(appState.runpodEndpointId || '').trim()) {
+    showToast('設定画面で RunPod Endpoint ID を登録してください', true);
+    return;
+  }
+
+  const userText = (document.getElementById('scenePromptInput').value || '').trim();
+  const hasChip = appState.selectedPortraitIdx !== null || appState.selectedLandscapeIdx !== null || appState.selectedObjectIdxs.length > 0 || appState.selectedCameraIdxs.length > 0 || appState.selectedCompositionIdxs.length > 0 || !!appState.activeSubjectId;
+  if (!userText && !hasChip && !appState.refImageDataUrl && !appState.refImage2DataUrl) {
+    showToast('プロンプトを入力するか、チップ・参照画像を選択してください');
+    return;
+  }
+
+  const negativePrompt = (document.getElementById('negativePromptInput')?.value || '').trim();
+  const aspect = getActiveAspect();
+  const baseSeed = Math.floor(Math.random() * 2000000000) + 1;
+  const seeds = [0, 1, 2, 3].map(i => (baseSeed + i * 7919) % 2147483647);
+
+  setBusyState(true, 'generateBtn', '4枚ドラフト生成中…');
+  appState.refineTargetIdx = null;
+  appState.draftGrid = {
+    items: seeds.map((s, idx) => ({
+      index: idx,
+      status: 'loading',
+      dataUrl: null,
+      width: 0,
+      height: 0,
+      seed: s,
+      error: null,
+      savedToGallery: false
+    })),
+    prompt: '',
+    userPrompt: userText,
+    translatedUserPrompt: '',
+    negativePrompt,
+    effectiveNegativePrompt: negativePrompt,
+    aspectId: aspect.id,
+    aspect,
+    ref1: null,
+    ref2: null,
+    hasStyleRef: !!appState.refImage2DataUrl,
+    hasSubjectRef: !!appState.refImageDataUrl,
+    providerId: pid,
+    providerName: AI_PROVIDERS[pid].name,
+    modelId: resolved.model.id,
+    modelName: resolved.model.name
+  };
+  appState.previewTab = 'draft4';
+  renderDraftGrid();
+  renderRefinePanel();
+  updateStudioPreviewTabsUI();
+
+  if (window.innerWidth < 820) {
+    setTimeout(() => document.getElementById('studioPreviewPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+
+  let succeededCount = 0;
+  try {
+    const built = await buildFinalPromptForGeneration(null, { pid, modelId: resolved.model.id });
+    const prompt = built.prompt;
+    const effectiveNegativePrompt = built.translatedNegativeText || negativePrompt;
+    const draftRefBundle = resolveRefPayloadForModel(pid, resolved.model.id);
+    appState.draftGrid.ref1 = draftRefBundle.ref1;
+    appState.draftGrid.ref2 = draftRefBundle.ref2;
+    appState.draftGrid.hasStyleRef = !!draftRefBundle.hasStyleRef;
+    appState.draftGrid.hasSubjectRef = !!draftRefBundle.hasSubjectRef;
+    appState.draftGrid.prompt = prompt;
+    appState.draftGrid.translatedUserPrompt = built.translatedUserText || '';
+    appState.draftGrid.effectiveNegativePrompt = effectiveNegativePrompt;
+    updatePromptPreview();
+
+    const recordSuccess = async (slotIdx, dataUrl, usedSeed) => {
+      const img = await loadImage(dataUrl);
+      appState.genCount += 1;
+      appState.estCost += getModelUnitCost(resolved.model);
+      saveMeta();
+      updateStatsUI();
+      appState.draftGrid.items[slotIdx] = {
+        index: slotIdx,
+        status: 'done',
+        dataUrl,
+        width: img.naturalWidth || img.width,
+        height: img.naturalHeight || img.height,
+        seed: (typeof usedSeed === 'number' && Number.isFinite(usedSeed)) ? usedSeed : seeds[slotIdx],
+        error: null,
+        savedToGallery: false
+      };
+      succeededCount++;
+      renderDraftGrid();
+    };
+
+    const recordFailure = (slotIdx, err) => {
+      appState.draftGrid.items[slotIdx] = {
+        index: slotIdx,
+        status: 'error',
+        dataUrl: null,
+        width: 0,
+        height: 0,
+        seed: seeds[slotIdx],
+        error: (err && err.message) ? err.message : '生成に失敗しました',
+        savedToGallery: false
+      };
+      renderDraftGrid();
+    };
+
+    const remainingIndices = [];
+    if (pid === 'fal') {
+      try {
+        const multiResults = await callFalMultiImages({
+          modelId: resolved.model.id,
+          apiKey,
+          prompt,
+          negativePrompt: effectiveNegativePrompt,
+          refImageDataUrl: appState.draftGrid.ref1,
+          refImage2DataUrl: appState.draftGrid.ref2,
+          seed: seeds[0],
+          aspect,
+          numImages: 4
+        });
+        for (let i = 0; i < 4; i++) {
+          const r = multiResults[i];
+          if (r && r.status === 'fulfilled' && r.value?.dataUrl) {
+            await recordSuccess(i, r.value.dataUrl, r.value.seed ?? seeds[i]);
+          } else {
+            remainingIndices.push(i);
+          }
+        }
+      } catch (multiErr) {
+        console.warn('fal multi-image fallback to 4 parallel calls:', multiErr);
+        remainingIndices.push(0, 1, 2, 3);
+      }
+    } else {
+      remainingIndices.push(0, 1, 2, 3);
+    }
+
+    if (remainingIndices.length > 0) {
+      await Promise.allSettled(remainingIndices.map(async (slotIdx) => {
+        try {
+          const slotPrompt = pid === 'gemini'
+            ? (prompt + (GEMINI_VARIATION_HINTS[slotIdx] || ''))
+            : prompt;
+          const dataUrl = await callSingleProviderImage({
+            pid,
+            modelId: resolved.model.id,
+            apiKey,
+            prompt: slotPrompt,
+            negativePrompt: effectiveNegativePrompt,
+            refImageDataUrl: appState.draftGrid.ref1,
+            refImage2DataUrl: appState.draftGrid.ref2,
+            seed: seeds[slotIdx],
+            aspect
+          });
+          await recordSuccess(slotIdx, dataUrl, seeds[slotIdx]);
+        } catch (slotErr) {
+          console.error(`Draft slot #${slotIdx + 1} error:`, slotErr);
+          recordFailure(slotIdx, slotErr);
+        }
+      }));
+    }
+
+    if (succeededCount === 4) {
+      showToast('4枚のドラフトを比較生成しました！気に入った1枚を本命モデルで清書できます');
+    } else if (succeededCount > 0) {
+      showToast(`${succeededCount}/4枚のドラフトを生成しました（失敗枠は個別リトライできます）`);
+    } else {
+      showToast('4枚すべてのドラフト生成に失敗しました。APIキーやモデル設定を確認してください', true);
+    }
+  } catch (err) {
+    console.error(err);
+    showToast('ドラフト生成エラー: ' + (err.message || '通信に失敗しました'), true);
+    showAiErrorModal('ドラフト生成エラー', err);
+  } finally {
+    setBusyState(false);
+    renderDraftGrid();
+    updateStudioPreviewTabsUI();
+    updateStudioButtons();
+  }
+}
+
+async function retryDraftSlot(slotIdx) {
+  if (appState.isBusy) return;
+  const g = appState.draftGrid;
+  if (!g || !g.items || !g.items[slotIdx]) return;
+  const pid = g.providerId;
+  const apiKey = getActiveApiKey(pid);
+  if (!apiKey) {
+    showToast(`${AI_PROVIDERS[pid]?.fullName || pid} のAPIキーが未設定です`, true);
+    return;
+  }
+  const newSeed = Math.floor(Math.random() * 2000000000) + 1;
+  g.items[slotIdx] = {
+    ...g.items[slotIdx],
+    status: 'loading',
+    error: null,
+    seed: newSeed
+  };
+  renderDraftGrid();
+
+  const resolved = resolveModelByKey(makeModelKey(pid, g.modelId));
+  const unitCost = resolved ? resolved.unitCost : 0.03;
+
+  try {
+    const slotPrompt = pid === 'gemini'
+      ? (g.prompt + (GEMINI_VARIATION_HINTS[slotIdx] || ''))
+      : g.prompt;
+    const dataUrl = await callSingleProviderImage({
+      pid,
+      modelId: g.modelId,
+      apiKey,
+      prompt: slotPrompt,
+      negativePrompt: g.effectiveNegativePrompt,
+      refImageDataUrl: g.ref1,
+      refImage2DataUrl: g.ref2,
+      seed: newSeed,
+      aspect: g.aspect || getActiveAspect()
+    });
+    const img = await loadImage(dataUrl);
+    appState.genCount += 1;
+    appState.estCost += unitCost;
+    saveMeta();
+    updateStatsUI();
+    g.items[slotIdx] = {
+      index: slotIdx,
+      status: 'done',
+      dataUrl,
+      width: img.naturalWidth || img.width,
+      height: img.naturalHeight || img.height,
+      seed: newSeed,
+      error: null,
+      savedToGallery: false
+    };
+    renderDraftGrid();
+    showToast(`ドラフト #${slotIdx + 1} を再生成しました`);
+  } catch (err) {
+    console.error(err);
+    g.items[slotIdx] = {
+      ...g.items[slotIdx],
+      status: 'error',
+      error: err.message || '再生成に失敗しました'
+    };
+    renderDraftGrid();
+    showToast(`#${slotIdx + 1} リトライ失敗: ` + (err.message || '通信エラー'), true);
+  }
+}
+
+function renderDraftGrid() {
+  const container = document.getElementById('draftGrid2x2');
+  const infoLbl = document.getElementById('draftGridInfoLabel');
+  if (!container) return;
+  const g = appState.draftGrid;
+  if (!g || !g.items || !g.items.length) {
+    container.innerHTML = '';
+    return;
+  }
+  const doneCount = g.items.filter(x => x.status === 'done').length;
+  if (infoLbl) {
+    infoLbl.textContent = `[${g.providerName}] ${g.modelName}（${doneCount}/4完了・${g.aspectId}）`;
+  }
+  const ratioStyle = (g.aspect && g.aspect.ratio) ? `aspect-ratio:${g.aspect.ratio};` : 'aspect-ratio:1/1;';
+  container.innerHTML = g.items.map((item, idx) => {
+    const isSel = appState.refineTargetIdx === idx;
+    const seedHtml = (item.seed !== undefined && item.seed !== null && g.providerId !== 'gemini')
+      ? `<span class="draft-card-seed">S:${item.seed}</span>`
+      : '';
+    if (item.status === 'loading') {
+      return `
+        <div class="draft-card">
+          <div class="draft-card-media" style="${ratioStyle}">
+            <span class="draft-card-badge">#${idx + 1}</span>
+            <div class="draft-card-loading">
+              <div class="spinner" style="width:22px;height:22px;border-width:2px;"></div>
+              <span>生成中…</span>
+            </div>
+          </div>
+        </div>`;
+    }
+    if (item.status === 'error' || !item.dataUrl) {
+      return `
+        <div class="draft-card">
+          <div class="draft-card-media" style="${ratioStyle}">
+            <span class="draft-card-badge">#${idx + 1}</span>
+            <div class="draft-card-err">
+              <strong>生成エラー</strong>
+              <div class="draft-card-err-msg">${escapeHtml(item.error || '画像を取得できませんでした')}</div>
+              <button type="button" class="btn btn-secondary btn-xs" onclick="retryDraftSlot(${idx})">↻ リトライ</button>
+            </div>
+          </div>
+        </div>`;
+    }
+    return `
+      <div class="draft-card ${isSel ? 'refine-selected' : ''}">
+        <div class="draft-card-media" style="${ratioStyle}">
+          <span class="draft-card-badge">#${idx + 1}</span>
+          ${seedHtml}
+          <img src="${item.dataUrl}" alt="Draft #${idx + 1}" onclick="openDraftSlotLightbox(${idx})">
+        </div>
+        <div class="draft-card-actions">
+          <button type="button" onclick="openDraftSlotLightbox(${idx})" title="拡大表示">🔍 拡大</button>
+          <button type="button" class="${item.savedToGallery ? 'saved-done' : ''}" onclick="saveDraftSlotToGallery(${idx})" title="ギャラリーへ保存">${item.savedToGallery ? '✓ 保存済' : '💾 保存'}</button>
+          <button type="button" class="draft-refine-btn" onclick="openRefinePanel(${idx})">★ 本命モデルで清書</button>
+        </div>
+        <div class="draft-card-ref-row">
+          <button type="button" onclick="setDraftSlotAsStyleRef(${idx})" title="この画像を画風参照（--sref）にセット">🎨 画風にセット</button>
+          <button type="button" onclick="setDraftSlotAsSubjectRef(${idx})" title="この画像をキャラ固定（--cref）にセット">👤 キャラ固定</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function openDraftSlotLightbox(idx) {
+  const item = appState.draftGrid?.items?.[idx];
+  if (item && item.dataUrl) openLightbox(item.dataUrl);
+}
+
+function setDraftSlotAsStyleRef(idx) {
+  const item = appState.draftGrid?.items?.[idx];
+  if (!item || !item.dataUrl) return;
+  setStyleRefImage(item.dataUrl, `🎨 画風: ドラフト #${idx + 1}`);
+  ensureRefSectionExpanded();
+  showToast(`ドラフト #${idx + 1} を画風・トーン参照（--sref）にセットしました`);
+}
+
+function setDraftSlotAsSubjectRef(idx) {
+  const item = appState.draftGrid?.items?.[idx];
+  if (!item || !item.dataUrl) return;
+  setSubjectRefImage(item.dataUrl, `👤 キャラ: ドラフト #${idx + 1}`);
+  ensureRefSectionExpanded();
+  showToast(`ドラフト #${idx + 1} をキャラ・被写体固定（--cref）にセットしました`);
+}
+
+async function saveDraftSlotToGallery(idx) {
+  const g = appState.draftGrid;
+  const slot = g?.items?.[idx];
+  if (!slot || !slot.dataUrl) return;
+  const titleBase = g.userPrompt ? g.userPrompt.slice(0, 16) : `${g.aspectId} ドラフト`;
+  const item = {
+    id: 'sc_' + Date.now() + '_d' + (idx + 1),
+    title: `${titleBase} (#${idx + 1})`,
+    category: appState.saveCategory || 'landscape',
+    aspectId: g.aspectId || '16:9',
+    width: slot.width || 1024,
+    height: slot.height || 1024,
+    prompt: g.prompt,
+    userPrompt: g.userPrompt || '',
+    negativePrompt: g.negativePrompt || '',
+    provider: g.providerName,
+    model: g.modelName,
+    seed: slot.seed,
+    hasStyleRef: !!g.hasStyleRef,
+    hasSubjectRef: !!g.hasSubjectRef,
+    dataUrl: slot.dataUrl,
+    createdAt: Date.now()
+  };
+  try {
+    await dbPut(item);
+    appState.scenes.unshift(item);
+    slot.savedToGallery = true;
+    updateStatsUI();
+    renderGallery();
+    renderDraftGrid();
+    showToast(`ドラフト #${idx + 1} をギャラリーに保存しました`);
+  } catch (err) {
+    console.error(err);
+    showToast('ギャラリー保存に失敗しました', true);
+  }
+}
+
+function openRefinePanel(idx) {
+  const g = appState.draftGrid;
+  const slot = g?.items?.[idx];
+  if (!slot || !slot.dataUrl) return;
+  appState.refineTargetIdx = idx;
+  populateDraftAndRefineSelects();
+  const promptEl = document.getElementById('refinePromptInput');
+  if (promptEl) {
+    promptEl.value = g.userPrompt || g.prompt || '';
+  }
+  renderDraftGrid();
+  renderRefinePanel();
+  updateStudioPreviewTabsUI();
+  setTimeout(() => {
+    document.getElementById('refinePanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 60);
+}
+
+function closeRefinePanel() {
+  appState.refineTargetIdx = null;
+  renderDraftGrid();
+  renderRefinePanel();
+  updateStudioPreviewTabsUI();
+}
+
+function selectRefineMode(mode) {
+  appState.refineMode = mode === 'prompt_seed' ? 'prompt_seed' : 'img2img';
+  saveMeta();
+  renderRefinePanel();
+}
+
+function onRefineModelChange(key) {
+  if (!resolveModelByKey(key)) return;
+  appState.refineModelKey = key;
+  saveMeta();
+  updateRefineCostBadge();
+}
+
+function formatStrengthLabel(val) {
+  const v = Number(val);
+  if (v <= 0.42) return `${v.toFixed(2)}（構図を強く維持）`;
+  if (v >= 0.65) return `${v.toFixed(2)}（大胆に高精細化）`;
+  return `${v.toFixed(2)}（バランス）`;
+}
+
+function onRefineStrengthInput(val) {
+  const v = Math.min(0.75, Math.max(0.35, parseFloat(val) || 0.55));
+  appState.refineStrength = v;
+  saveMeta();
+  const lbl = document.getElementById('refineStrengthVal');
+  if (lbl) lbl.textContent = formatStrengthLabel(v);
+}
+
+function updateRefineCostBadge() {
+  const badge = document.getElementById('refineCostBadge');
+  if (!badge) return;
+  const resolved = resolveModelByKey(appState.refineModelKey) || resolveModelByKey(pickDefaultRefineModelKey());
+  if (!resolved) {
+    badge.textContent = '清書概算: —';
+    return;
+  }
+  const hasKey = !!getActiveApiKey(resolved.pid);
+  badge.textContent = hasKey
+    ? `清書概算: 約${formatUnitCost(resolved.unitCost)}/枚`
+    : `${AI_PROVIDERS[resolved.pid].name} APIキー未設定`;
+}
+
+function renderRefinePanel() {
+  const panel = document.getElementById('refinePanel');
+  if (!panel) return;
+  const idx = appState.refineTargetIdx;
+  const slot = (idx !== null && appState.draftGrid?.items) ? appState.draftGrid.items[idx] : null;
+  if (!slot || !slot.dataUrl) {
+    panel.classList.remove('active');
+    return;
+  }
+  const thumb = document.getElementById('refineThumbMini');
+  if (thumb) thumb.src = slot.dataUrl;
+  const heading = document.getElementById('refinePanelHeading');
+  if (heading) heading.textContent = `ドラフト #${idx + 1} を本命モデルで清書 (Refine)`;
+
+  document.querySelectorAll('#refineModeSeg button').forEach(b => {
+    b.classList.toggle('active', b.dataset.rmode === appState.refineMode);
+  });
+  const strField = document.getElementById('refineStrengthField');
+  if (strField) strField.style.display = appState.refineMode === 'img2img' ? 'flex' : 'none';
+  const rangeEl = document.getElementById('refineStrengthRange');
+  if (rangeEl) rangeEl.value = String(appState.refineStrength ?? 0.55);
+  const strLbl = document.getElementById('refineStrengthVal');
+  if (strLbl) strLbl.textContent = formatStrengthLabel(appState.refineStrength ?? 0.55);
+  updateRefineCostBadge();
+}
+
+async function executeRefine() {
+  if (appState.isBusy) return;
+  const g = appState.draftGrid;
+  const idx = appState.refineTargetIdx;
+  const slot = (idx !== null && g?.items) ? g.items[idx] : null;
+  if (!slot || !slot.dataUrl) {
+    showToast('清書するドラフト画像を選択してください', true);
+    return;
+  }
+  const resolved = resolveModelByKey(appState.refineModelKey) || resolveModelByKey(pickDefaultRefineModelKey());
+  if (!resolved) {
+    showToast('本命モデルが見つかりません', true);
+    return;
+  }
+  const pid = resolved.pid;
+  const apiKey = getActiveApiKey(pid);
+  if (!apiKey) {
+    showToast(`設定画面で ${AI_PROVIDERS[pid].fullName} のAPIキーを登録してください`, true);
+    return;
+  }
+  if (pid === 'runpod' && !(appState.runpodEndpointId || '').trim()) {
+    showToast('設定画面で RunPod Endpoint ID を登録してください', true);
+    return;
+  }
+
+  const tweakText = (document.getElementById('refinePromptInput')?.value || '').trim();
+  const mode = appState.refineMode;
+  const strength = appState.refineStrength ?? 0.55;
+  const aspect = g.aspect || getActiveAspect();
+
+  const refineBtn = document.getElementById('executeRefineBtn');
+  const origBtnText = refineBtn ? refineBtn.textContent : '';
+  if (refineBtn) {
+    refineBtn.disabled = true;
+    refineBtn.textContent = '★ 本命モデルで清書中…';
+  }
+  setBusyState(true, null, '清書中…');
+  const loading = document.getElementById('studioLoading');
+  const loadingText = document.getElementById('studioLoadingText');
+
+  try {
+    let basePrompt = g.prompt || tweakText;
+    if (tweakText && tweakText !== g.userPrompt && tweakText !== g.prompt) {
+      let translatedTweak = tweakText;
+      if (needsEnglishTranslation(tweakText)) {
+        try {
+          translatedTweak = await translateUserPromptToEnglish(tweakText);
+        } catch (trErr) {
+          console.warn('Refine prompt translate skipped:', trErr);
+        }
+      }
+      basePrompt = g.userPrompt && g.translatedUserPrompt && g.prompt.includes(g.translatedUserPrompt)
+        ? g.prompt.replace(g.translatedUserPrompt, translatedTweak)
+        : (mode === 'img2img' ? `${translatedTweak}. ${g.prompt}` : translatedTweak);
+    }
+
+    let finalPrompt = basePrompt;
+    let ref1 = null;
+    let ref2 = null;
+    let useStrength = undefined;
+
+    if (mode === 'img2img') {
+      ref1 = slot.dataUrl;
+      useStrength = strength;
+      const fidelityNote = strength <= 0.42
+        ? 'Strictly preserve the exact composition, subject pose, framing, and spatial layout of the reference image while upgrading fine textures, micro-details, natural lighting, and photographic clarity.'
+        : (strength >= 0.65
+          ? 'Use the reference image as a compositional guide while richly enhancing lighting, intricate textures, depth, and high-resolution photographic detail.'
+          : 'Faithfully preserve the composition, subject pose, and overall framing of the reference image while elevating resolution, skin/material textures, lighting nuance, and realistic clarity.');
+      finalPrompt = `${fidelityNote} ${basePrompt}`;
+    } else {
+      ref1 = g.ref1;
+      ref2 = g.ref2;
+    }
+
+    appState.previewTab = 'single';
+    updateStudioPreviewTabsUI();
+    if (loading) loading.classList.add('active');
+    if (loadingText) loadingText.textContent = `[${AI_PROVIDERS[pid].name}] ${resolved.model.name} で清書中…`;
+
+    const dataUrl = await callSingleProviderImage({
+      pid,
+      modelId: resolved.model.id,
+      apiKey,
+      prompt: finalPrompt,
+      negativePrompt: g.effectiveNegativePrompt,
+      refImageDataUrl: ref1,
+      refImage2DataUrl: ref2,
+      seed: slot.seed,
+      aspect,
+      strength: useStrength,
+      onStatus: (msg) => { if (loadingText) loadingText.textContent = `清書中: ${msg}`; }
+    });
+
+    const img = await loadImage(dataUrl);
+    appState.genCount += 1;
+    appState.estCost += resolved.unitCost;
+    saveMeta();
+    updateStatsUI();
+
+    const nowTs = Date.now();
+    const refinedMeta = {
+      draftIndex: idx + 1,
+      draftModel: g.modelName,
+      mode,
+      strength: mode === 'img2img' ? strength : null
+    };
+
+    const genRecord = {
+      id: 'gen_ref_' + nowTs + '_' + Math.random().toString(36).slice(2, 5),
+      dataUrl,
+      width: img.naturalWidth || img.width,
+      height: img.naturalHeight || img.height,
+      aspectId: aspect.id,
+      prompt: finalPrompt,
+      userPrompt: tweakText || g.userPrompt || '',
+      negativePrompt: g.negativePrompt || '',
+      seed: slot.seed,
+      provider: AI_PROVIDERS[pid].name,
+      model: resolved.model.name,
+      refined: true,
+      refinedFrom: refinedMeta,
+      hasStyleRef: !!g.hasStyleRef,
+      hasSubjectRef: !!g.hasSubjectRef,
+      createdAt: nowTs,
+      sourceSceneId: null,
+      title: ''
+    };
+
+    appState.currentResult = genRecord;
+    appState.sessionHistory.unshift(genRecord);
+    if (appState.sessionHistory.length > 12) appState.sessionHistory.length = 12;
+
+    // Auto-save refined result to IndexedDB gallery
+    const titleBase = (tweakText || g.userPrompt || `${aspect.id} 清書シーン`).slice(0, 18);
+    const galleryItem = {
+      id: 'sc_ref_' + nowTs,
+      title: `★ ${titleBase}`,
+      category: appState.saveCategory || 'landscape',
+      aspectId: aspect.id,
+      width: genRecord.width,
+      height: genRecord.height,
+      prompt: finalPrompt,
+      userPrompt: genRecord.userPrompt,
+      negativePrompt: genRecord.negativePrompt,
+      provider: genRecord.provider,
+      model: genRecord.model,
+      seed: slot.seed,
+      refined: true,
+      refinedFrom: refinedMeta,
+      hasStyleRef: !!g.hasStyleRef,
+      hasSubjectRef: !!g.hasSubjectRef,
+      dataUrl,
+      createdAt: nowTs
+    };
+    try {
+      await dbPut(galleryItem);
+      appState.scenes.unshift(galleryItem);
+      renderGallery();
+      updateStatsUI();
+    } catch (dbErr) {
+      console.warn('Auto-save refined image to gallery failed:', dbErr);
+    }
+
+    autoSuggestSaveCategory();
+    renderStudioPreviewStage();
+    renderSessionHistory();
+    updateStudioPreviewTabsUI();
+    updateStudioButtons();
+    await saveStudioDraftNow();
+    showToast(`ドラフト #${idx + 1} を ${resolved.model.name} で清書し、ギャラリーに自動保存しました！`);
+  } catch (err) {
+    console.error(err);
+    appState.previewTab = 'draft4';
+    updateStudioPreviewTabsUI();
+    showToast('清書エラー: ' + (err.message || '通信に失敗しました'), true);
+    showAiErrorModal('清書（Refine）エラー', err);
+  } finally {
+    if (loading) loading.classList.remove('active');
+    if (refineBtn) {
+      refineBtn.disabled = false;
+      refineBtn.textContent = origBtnText || '★ この設定で清書を実行';
+    }
+    setBusyState(false);
+  }
+}
+
 async function initApp() {
   loadSettings();
   await openDB();
@@ -10839,6 +13611,16 @@ async function initApp() {
   document.getElementById('alibabaBaseUrlInput').value = appState.alibabaBaseUrl;
   document.getElementById('geminiApiKeyInput').value = appState.geminiApiKey;
   document.getElementById('falApiKeyInput').value = appState.falApiKey;
+  const rpKeyEl = document.getElementById('runpodApiKeyInput');
+  if (rpKeyEl) rpKeyEl.value = appState.runpodApiKey;
+  const rpEpInitEl = document.getElementById('runpodEndpointIdInput');
+  if (rpEpInitEl) rpEpInitEl.value = appState.runpodEndpointId;
+  const rpPxInitEl = document.getElementById('runpodCorsProxyUrlInput');
+  if (rpPxInitEl) rpPxInitEl.value = appState.runpodCorsProxyUrl;
+  const rpStInitEl = document.getElementById('runpodStepsInput');
+  if (rpStInitEl) rpStInitEl.value = String(appState.runpodSteps || 25);
+  const rpGdInitEl = document.getElementById('runpodGuidanceInput');
+  if (rpGdInitEl) rpGdInitEl.value = String(appState.runpodGuidance || 3.5);
   document.getElementById('corsProxyUrlInput').value = appState.corsProxyUrl;
   const sfUrlEl = document.getElementById('stampFlowUrlInput');
   if (sfUrlEl) sfUrlEl.value = appState.stampFlowUrl;
@@ -10855,6 +13637,7 @@ async function initApp() {
   renderAspectPresets();
   renderMySubjects();
   renderCompositeModeUI();
+  syncRefRoleControlsUI();
   updateSeedAndBatchUI();
   renderAllChips();
   updateSaveCategoryLabel();
@@ -10864,6 +13647,9 @@ async function initApp() {
   renderAllModelLists();
   syncAdjustControlsUI();
   selectAdjustTool('look', true);
+  populateDraftAndRefineSelects();
+  updateGenModeUI();
+  updateStudioPreviewTabsUI();
   renderStudioPreviewStage();
   renderEditorPreviewStage();
   renderSessionHistory();
