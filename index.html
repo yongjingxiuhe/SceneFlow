@@ -36,7 +36,7 @@
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* Header */
@@ -1504,7 +1504,7 @@
   @media (max-width: 430px) {
     .snapseed-tool-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
     .snapseed-tool-btn { padding: 5px 2px; font-size: 0.6rem; }
-    .studio-acc-summary { max-width: 115px; }
+    .studio-acc-summary { max-width: 155px; }
   }
   .frame-style-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
@@ -3712,6 +3712,164 @@
     font-size: 13.5px;
   }
 }
+  /* === Turn 16: Studio Header Spacing, Tap-to-Activate Sliders & Sticky/Split Editor Layout === */
+  #studioSum-aspect,
+  #studioSum-ref {
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+    flex-shrink: 0;
+  }
+  #studioSec-aspect .studio-acc-head,
+  #studioSec-ref .studio-acc-head,
+  #studioSec-recipe .studio-acc-head {
+    gap: 6px;
+  }
+
+  /* Tap-to-activate develop sliders inside #view-editor */
+  .editor-slider-hint {
+    font-size: 0.67rem;
+    color: var(--text-muted);
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 7px;
+    padding: 5px 8px;
+    margin: 6px 0 8px;
+    line-height: 1.4;
+  }
+  #view-editor .adjust-slider-row {
+    padding: 5px 8px;
+    margin: 2px -4px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+  #view-editor .adjust-slider-row .adjust-range {
+    pointer-events: none;
+    opacity: 0.65;
+    transition: opacity 0.16s ease;
+  }
+  #view-editor .adjust-slider-row.slider-active {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: rgba(56, 189, 248, 0.55);
+    touch-action: none;
+  }
+  #view-editor .adjust-slider-row.slider-active label {
+    color: var(--text);
+  }
+  #view-editor .adjust-slider-row.slider-active .adjust-range {
+    pointer-events: auto;
+    opacity: 1;
+    touch-action: none;
+  }
+
+  /* Responsive Editor Layout: Mobile Sticky Top Preview (<640px) + Wide 2-Col Split (>=640px) */
+  .editor-layout-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .editor-layout-grid > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  #editorPreviewPanel {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 20;
+    padding: 8px 10px;
+    background: rgba(17, 24, 39, 0.96);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  }
+  #editorPreviewPanel > h2 {
+    margin-bottom: 6px;
+    font-size: 0.82rem;
+  }
+  #editorPreviewPanel .preview-wrap {
+    min-height: 0;
+    padding: 6px;
+    margin-bottom: 6px;
+  }
+  #editorPreviewPanel .preview-stage {
+    max-height: 30vh;
+  }
+  #editorPreviewPanel .preview-stage.ratio-portrait {
+    height: 28vh;
+    max-height: 28vh;
+    width: auto;
+    max-width: 100%;
+  }
+  #editorPreviewPanel .preview-empty {
+    padding: 10px 12px;
+    font-size: 0.74rem;
+    line-height: 1.45;
+  }
+  #editorPreviewPanel .editor-compare-bar {
+    margin-top: 0;
+    gap: 5px;
+  }
+  .editor-export-panel {
+    padding: 10px 12px;
+  }
+  .editor-export-panel .editor-export-acc {
+    margin-top: 0;
+  }
+
+  @media (min-width: 640px) {
+    .editor-layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    #editorPreviewPanel {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      position: sticky;
+      top: calc(var(--header-h) + 12px);
+      z-index: 20;
+      padding: 14px;
+      background: var(--surface);
+      backdrop-filter: none;
+      box-shadow: none;
+    }
+    #editorPreviewPanel > h2 {
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+    #editorPreviewPanel .preview-wrap {
+      min-height: 260px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    #editorPreviewPanel .preview-stage {
+      max-height: 60vh;
+    }
+    #editorPreviewPanel .preview-stage.ratio-portrait {
+      height: 54vh;
+      max-height: 60vh;
+      width: auto;
+      max-width: 100%;
+    }
+    #editorPreviewPanel .preview-empty {
+      padding: 20px;
+      font-size: 0.8rem;
+      line-height: 1.65;
+    }
+    #editorToolsPanel {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    #editorExportPanel {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -3876,7 +4034,7 @@
           <div class="studio-acc-head" onclick="toggleStudioSection('aspect')">
             <div class="studio-acc-left">
               <span class="studio-acc-caret">▾</span>
-              <span class="studio-acc-title">アスペクト比・安全余白</span>
+              <span class="studio-acc-title">アスペクト比</span>
               <span id="studioSum-aspect" class="studio-acc-summary">16:9 / PC壁紙</span>
             </div>
             <span id="activeResBadge" class="meta-badge" onclick="event.stopPropagation()">1664×928</span>
@@ -3901,7 +4059,7 @@
           <div class="studio-acc-head" onclick="toggleStudioSection('ref')">
             <div class="studio-acc-left">
               <span class="studio-acc-caret">▾</span>
-              <span class="studio-acc-title">参照画像（画風 / キャラ・被写体固定）</span>
+              <span class="studio-acc-title">参照画像（画風 / キャラ固定）</span>
               <span id="studioSum-ref" class="studio-acc-summary">なし</span>
             </div>
             <div style="display:flex; gap:4px;" onclick="event.stopPropagation()">
@@ -4105,7 +4263,7 @@
               <span class="studio-acc-title">プリセット・レシピ</span>
               <span id="studioSum-recipe" class="studio-acc-summary">おすすめ5件</span>
             </div>
-            <button type="button" class="btn btn-secondary btn-xs" onclick="event.stopPropagation(); openSaveCustomPresetModal()">＋ 現在の設定をマイプリセット保存</button>
+            <button type="button" class="btn btn-secondary btn-xs" onclick="event.stopPropagation(); openSaveCustomPresetModal()">＋ 現在設定を保存</button>
           </div>
           <div class="studio-acc-body">
             <div class="recipe-subhead">
@@ -4390,8 +4548,8 @@
           <button type="button" id="saveJpgBtn" class="btn btn-outline" onclick="downloadCurrentImage('jpg')" disabled>JPG保存</button>
           <button type="button" id="setRef2StudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsStyleRef()" disabled>🎨 画風にセット</button>
           <button type="button" id="setRefStudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsSubjectRef()" disabled>👤 キャラ固定にセット</button>
-          <button type="button" id="upscaleStudioBtn" class="btn btn-accent" onclick="openHybridUpscaleModal('studio')" disabled style="grid-column: 1 / -1;">⬆ アップスケール (RunPod / fal.ai)</button>
-          <button type="button" id="inpaintStudioBtn" class="btn btn-accent" onclick="openInpaintModal('studio')" disabled style="grid-column: 1 / -1;">🖌 部分修正 (インペイント)</button>
+          <button type="button" id="upscaleStudioBtn" class="btn btn-accent" onclick="openHybridUpscaleModal('studio')" disabled>⬆ アップスケール</button>
+          <button type="button" id="inpaintStudioBtn" class="btn btn-accent" onclick="openInpaintModal('studio')" disabled>🖌 部分修正</button>
           <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
           <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" onclick="sendCurrentToStampFlow()" disabled>StampFlowへ送る</button>
         </div>
@@ -4401,7 +4559,7 @@
 
   <!-- ==================== VIEW 2.5: IMAGE EDITOR ==================== -->
   <section id="view-editor" class="view">
-    <div class="studio-grid">
+    <div class="editor-layout-grid">
       <!-- Left Panel: Editor Preview Canvas & Export -->
       <div class="panel" id="editorPreviewPanel">
         <h2>
@@ -4436,42 +4594,6 @@
             <input type="file" id="adjustQuickFileInput" class="file-input-overlay" accept="image/*" onclick="this.value=''; event.stopPropagation();" onchange="handleAdjustLocalUpload(event)">
           </label>
           <button type="button" id="clearEditorImageBtn" class="btn btn-danger btn-xs" style="flex:0 0 auto;" onclick="clearEditorImage()" disabled title="編集中の画像と現像パラメータをクリア">🗑 クリア</button>
-        </div>
-
-        <div id="editorExportAcc" class="studio-acc-sec editor-export-acc">
-          <div class="studio-acc-head" onclick="toggleEditorExportAccordion()">
-            <div class="studio-acc-left">
-              <span class="studio-acc-caret">▾</span>
-              <span class="studio-acc-title">保存・書き出し・連携メニュー</span>
-              <span id="editorExportAccSummary" class="studio-acc-summary">画像未読込</span>
-            </div>
-          </div>
-          <div class="studio-acc-body">
-            <div class="meta-pill-row">
-              <span id="editorImageMeta">画像未読込</span>
-              <span id="editorProviderMeta" style="font-size:0.7rem;"></span>
-            </div>
-
-            <div class="control-row" style="margin-bottom:10px;">
-              <label>保存カテゴリ</label>
-              <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openCategoryModal('editor')">
-                <span id="editorSaveCatLabel">PC壁紙</span>
-                <span class="caret">▾</span>
-              </button>
-            </div>
-
-            <div class="btn-grid-2">
-              <button type="button" id="editorSaveGalleryBtn" class="btn btn-primary" onclick="saveEditorToGallery(false)" disabled>ギャラリー新規保存</button>
-              <button type="button" id="editorOverwriteGalleryBtn" class="btn btn-accent" onclick="saveEditorToGallery(true)" style="display:none;" disabled>ギャラリー上書き保存</button>
-              <button type="button" id="editorCopyBtn" class="btn btn-secondary" onclick="copyEditorImage()" disabled>クリップボードコピー</button>
-              <button type="button" id="editorSavePngBtn" class="btn btn-outline" onclick="downloadEditorImage('png')" disabled>PNG保存</button>
-              <button type="button" id="editorSaveJpgBtn" class="btn btn-outline" onclick="downloadEditorImage('jpg')" disabled>JPG保存</button>
-              <button type="button" id="editorShareBtn" class="btn btn-outline" onclick="shareEditorImage()" disabled>OS共有</button>
-              <button type="button" id="editorSetRefBtn" class="btn btn-outline" onclick="useEditorImageAsRef()" disabled>参照画像にセット</button>
-              <button type="button" id="editorImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('editor')" disabled>🔍 プロンプト作成</button>
-              <button type="button" id="editorSendStampFlowBtn" class="btn btn-secondary" onclick="sendEditorToStampFlow()" disabled>StampFlowへ送る</button>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -4513,6 +4635,8 @@
             <button type="button" class="snapseed-tool-btn" data-tool="upscale" onclick="selectAdjustTool('upscale')"><span class="tool-ico">⬆</span><span class="tool-lbl">高解像度化</span><span class="tool-dot"></span></button>
             <button type="button" class="snapseed-tool-btn" data-tool="stack" onclick="selectAdjustTool('stack')"><span class="tool-ico">☰</span><span class="tool-lbl" id="stackToolCountLbl">履歴(0)</span><span class="tool-dot"></span></button>
           </div>
+
+          <div class="editor-slider-hint">💡 スライダー項目を1回タップすると操作が有効になります（スクロール誤操作防止）</div>
 
           <!-- TOOL 1: LOOK (Presets) -->
           <div id="toolPanel-look" class="adjust-section tool-panel active">
@@ -4814,9 +4938,9 @@
                 <span>変換後: <strong id="upscaleTargetDim" style="color:var(--secondary);">-</strong></span>
               </div>
               <div class="upscale-scale-row" id="upscaleScaleRow">
-                <button type="button" class="upscale-scale-btn" data-scale="1.5" onclick="selectUpscaleScale(1.5)">1.5× 高精細</button>
-                <button type="button" class="upscale-scale-btn active" data-scale="2" onclick="selectUpscaleScale(2)">2× 標準拡大</button>
-                <button type="button" class="upscale-scale-btn" data-scale="4" onclick="selectUpscaleScale(4)">4× 超高解像度</button>
+                <button type="button" class="upscale-scale-btn" data-scale="1.5" onclick="selectEditorUpscaleScale(1.5)">1.5× 高精細</button>
+                <button type="button" class="upscale-scale-btn active" data-scale="2" onclick="selectEditorUpscaleScale(2)">2× 標準拡大</button>
+                <button type="button" class="upscale-scale-btn" data-scale="4" onclick="selectEditorUpscaleScale(4)">4× 超高解像度</button>
               </div>
               <div class="adjust-slider-row">
                 <label for="upscaleSharpenRange">輪郭・質感強調</label>
@@ -4842,6 +4966,45 @@
             <div class="adjust-section-body">
             <div id="editStackList" class="edit-stack-list"></div>
           </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export & Share Panel (below tools on mobile, right column below tools on wide screen) -->
+      <div class="panel editor-export-panel" id="editorExportPanel">
+        <div id="editorExportAcc" class="studio-acc-sec editor-export-acc">
+          <div class="studio-acc-head" onclick="toggleEditorExportAccordion()">
+            <div class="studio-acc-left">
+              <span class="studio-acc-caret">▾</span>
+              <span class="studio-acc-title">保存・書き出し・連携メニュー</span>
+              <span id="editorExportAccSummary" class="studio-acc-summary">画像未読込</span>
+            </div>
+          </div>
+          <div class="studio-acc-body">
+            <div class="meta-pill-row">
+              <span id="editorImageMeta">画像未読込</span>
+              <span id="editorProviderMeta" style="font-size:0.7rem;"></span>
+            </div>
+
+            <div class="control-row" style="margin-bottom:10px;">
+              <label>保存カテゴリ</label>
+              <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openCategoryModal('editor')">
+                <span id="editorSaveCatLabel">PC壁紙</span>
+                <span class="caret">▾</span>
+              </button>
+            </div>
+
+            <div class="btn-grid-2">
+              <button type="button" id="editorSaveGalleryBtn" class="btn btn-primary" onclick="saveEditorToGallery(false)" disabled>ギャラリー新規保存</button>
+              <button type="button" id="editorOverwriteGalleryBtn" class="btn btn-accent" onclick="saveEditorToGallery(true)" style="display:none;" disabled>ギャラリー上書き保存</button>
+              <button type="button" id="editorCopyBtn" class="btn btn-secondary" onclick="copyEditorImage()" disabled>クリップボードコピー</button>
+              <button type="button" id="editorSavePngBtn" class="btn btn-outline" onclick="downloadEditorImage('png')" disabled>PNG保存</button>
+              <button type="button" id="editorSaveJpgBtn" class="btn btn-outline" onclick="downloadEditorImage('jpg')" disabled>JPG保存</button>
+              <button type="button" id="editorShareBtn" class="btn btn-outline" onclick="shareEditorImage()" disabled>OS共有</button>
+              <button type="button" id="editorSetRefBtn" class="btn btn-outline" onclick="useEditorImageAsRef()" disabled>参照画像にセット</button>
+              <button type="button" id="editorImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('editor')" disabled>🔍 プロンプト作成</button>
+              <button type="button" id="editorSendStampFlowBtn" class="btn btn-secondary" onclick="sendEditorToStampFlow()" disabled>StampFlowへ送る</button>
+            </div>
           </div>
         </div>
       </div>
@@ -6417,7 +6580,7 @@ let appState = {
   editorExportCollapsed: false,
   smartRouteCollapsed: false,
   stylePresets: [],
-  upscaleScale: 2,
+  editorUpscaleScale: 2,
   upscaleSharpen: 35,
   upscaleBackup: null,
   stampFlowIncoming: null,
@@ -12616,6 +12779,7 @@ function selectAdjustTool(toolKey, silent = false) {
   });
   if (appState.activeAdjustTool === 'stack') renderEditStackUI();
   if (appState.activeAdjustTool === 'upscale') updateUpscalePanelUI();
+  clearActiveEditorSlider();
   updateStageInteractiveOverlay();
   if (!silent) scheduleDraftSave(500);
 }
@@ -12634,10 +12798,10 @@ function computeUpscaleTargetDims(srcW, srcH, scale) {
   return { width: tw, height: th };
 }
 
-function selectUpscaleScale(scale) {
-  appState.upscaleScale = [1.5, 2, 4].includes(Number(scale)) ? Number(scale) : 2;
+function selectEditorUpscaleScale(scale) {
+  appState.editorUpscaleScale = [1.5, 2, 4].includes(Number(scale)) ? Number(scale) : 2;
   document.querySelectorAll('#upscaleScaleRow .upscale-scale-btn').forEach(b => {
-    b.classList.toggle('active', Number(b.dataset.scale) === appState.upscaleScale);
+    b.classList.toggle('active', Number(b.dataset.scale) === appState.editorUpscaleScale);
   });
   updateUpscalePanelUI();
 }
@@ -12663,7 +12827,7 @@ function updateUpscalePanelUI() {
   }
   const w = appState.adjustSourceImg.naturalWidth || appState.adjustSourceImg.width;
   const h = appState.adjustSourceImg.naturalHeight || appState.adjustSourceImg.height;
-  const target = computeUpscaleTargetDims(w, h, appState.upscaleScale || 2);
+  const target = computeUpscaleTargetDims(w, h, appState.editorUpscaleScale || 2);
   if (curEl) curEl.textContent = `${w}×${h}px`;
   if (tgtEl) tgtEl.textContent = `${target.width}×${target.height}px`;
   if (applyBtn) applyBtn.disabled = (target.width <= w && target.height <= h);
@@ -12705,7 +12869,7 @@ async function applyEditorUpscale() {
   const srcImg = appState.adjustSourceImg;
   const origW = srcImg.naturalWidth || srcImg.width;
   const origH = srcImg.naturalHeight || srcImg.height;
-  const target = computeUpscaleTargetDims(origW, origH, appState.upscaleScale || 2);
+  const target = computeUpscaleTargetDims(origW, origH, appState.editorUpscaleScale || 2);
   if (target.width <= origW && target.height <= origH) {
     showToast('すでに最大解像度（4096px）に達しています');
     return;
@@ -12813,6 +12977,7 @@ function resetAdjustments() {
   appState.adjust = createDefaultAdjust();
   appState.adjustComparing = false;
   appState.adjustHoldComparing = false;
+  clearActiveEditorSlider();
   syncAdjustControlsUI();
   renderEditorPreviewStage();
   scheduleDraftSave(500);
@@ -17610,10 +17775,32 @@ window.addEventListener('keydown', (e) => {
   else topModal.classList.remove('open');
 });
 
+function clearActiveEditorSlider() {
+  document.querySelectorAll('#view-editor .adjust-slider-row.slider-active').forEach(row => {
+    row.classList.remove('slider-active');
+  });
+}
+
+function initEditorSliderTapActivation() {
+  const editorView = document.getElementById('view-editor');
+  if (!editorView || editorView.dataset.sliderTapBound === '1') return;
+  editorView.dataset.sliderTapBound = '1';
+
+  editorView.addEventListener('click', (e) => {
+    const row = e.target.closest('.adjust-slider-row');
+    if (!row || row.classList.contains('is-disabled')) return;
+    if (!row.classList.contains('slider-active')) {
+      clearActiveEditorSlider();
+      row.classList.add('slider-active');
+    }
+  });
+}
+
 function initSliderScrollGuards() {
   document.querySelectorAll('input[type="range"].adjust-range').forEach(el => {
     el.addEventListener('touchmove', (e) => { e.stopPropagation(); }, { passive: true });
   });
+  initEditorSliderTapActivation();
 }
 
 
