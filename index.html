@@ -3340,6 +3340,300 @@
     padding: 3px 10px;
   }
 
+
+/* ==================== CUSTOM MODEL PICKER (DRAFT / REFINE) ==================== */
+.model-picker-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(11, 15, 25, 0.96));
+  color: var(--text, #f8fafc);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  font-family: inherit;
+  min-height: 48px;
+}
+.model-picker-trigger:hover,
+.model-picker-trigger:focus-visible {
+  border-color: rgba(56, 189, 248, 0.72);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16);
+  outline: none;
+}
+.model-picker-trigger.is-unconfigured {
+  border-color: rgba(248, 113, 113, 0.45);
+}
+.model-picker-trigger-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.model-picker-trigger-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.model-picker-prov-pill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  white-space: nowrap;
+}
+.model-picker-trigger-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f8fafc;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.model-picker-trigger-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.model-picker-cost-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: #93c5fd;
+  background: rgba(37, 99, 235, 0.18);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.model-picker-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  white-space: nowrap;
+}
+.model-picker-badge.badge-best {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.34);
+}
+.model-picker-badge.badge-pro {
+  background: rgba(168, 85, 247, 0.18);
+  color: #d8b4fe;
+  border-color: rgba(168, 85, 247, 0.36);
+}
+.model-picker-badge.badge-uncensored {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.36);
+}
+.model-picker-badge.badge-warn {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.36);
+}
+.model-picker-trigger-caret {
+  font-size: 14px;
+  color: #94a3b8;
+  flex-shrink: 0;
+  padding-left: 2px;
+}
+
+/* Modal Picker Container */
+#modelPickerModal .modal-box {
+  max-width: 560px;
+  width: min(94vw, 560px);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+}
+#modelPickerModal .modal-header {
+  flex-shrink: 0;
+}
+.model-picker-modal-sub {
+  font-size: 12px;
+  color: #94a3b8;
+  padding: 8px 16px 10px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(11, 15, 25, 0.6);
+  flex-shrink: 0;
+  line-height: 1.5;
+}
+.model-picker-modal-body {
+  padding: 12px 14px 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.model-picker-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.model-picker-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+  letter-spacing: 0.02em;
+}
+.model-picker-group-status {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.model-picker-group-status.ok {
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+.model-picker-group-status.missing {
+  background: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+}
+.model-picker-card {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+.model-picker-card:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(30, 41, 59, 0.9);
+}
+.model-picker-card:active {
+  transform: scale(0.99);
+}
+.model-picker-card.selected {
+  border-color: #38bdf8;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(30, 41, 59, 0.96));
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45), 0 4px 14px rgba(14, 165, 233, 0.14);
+}
+.model-picker-card.is-unconfigured {
+  opacity: 0.78;
+}
+.model-picker-card-left {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+.model-picker-card-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.model-picker-card-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f8fafc;
+  word-break: break-word;
+}
+.model-picker-card-desc {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+.model-picker-card-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 1px;
+}
+.model-picker-card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.model-picker-card-cost {
+  font-size: 12px;
+  font-weight: 700;
+  color: #93c5fd;
+  background: rgba(37, 99, 235, 0.2);
+  border: 1px solid rgba(96, 165, 250, 0.32);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.model-picker-card-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  color: transparent;
+  background: rgba(15, 23, 42, 0.7);
+}
+.model-picker-card.selected .model-picker-card-check {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #0b0f19;
+}
+@media (max-width: 600px) {
+  #modelPickerModal .modal-box {
+    width: 95vw;
+    max-height: 85vh;
+  }
+  .model-picker-modal-body {
+    padding: 10px 11px 14px;
+    gap: 12px;
+  }
+  .model-picker-card {
+    padding: 11px 11px;
+  }
+  .model-picker-card-name {
+    font-size: 13.5px;
+  }
+}
 </style>
 </head>
 <body>
@@ -3858,7 +4152,12 @@
               <span>ドラフト用モデル（軽量・低コスト推奨）</span>
               <span id="draftModelCostHint" style="color:#93c5fd;">4枚合計</span>
             </div>
-            <select id="draftModelSelect" class="draft-model-select" onchange="onDraftModelChange(this.value)"></select>
+            <button type="button" id="draftModelPickerBtn" class="model-picker-trigger" aria-haspopup="dialog" onclick="openModelPickerModal('draft')">
+              <span class="model-picker-trigger-main">
+                <span class="model-picker-trigger-top"><span class="model-picker-trigger-name">モデルを選択…</span></span>
+              </span>
+              <span class="model-picker-trigger-caret" aria-hidden="true">▾</span>
+            </button>
           </div>
           <div class="gen-cost-bar">
             <span id="genCostEstimateLabel">概算コスト（選択モデル連動）</span>
@@ -3923,8 +4222,13 @@
           </div>
 
           <div class="refine-field">
-            <label for="refineModelSelect">本命モデル選択</label>
-            <select id="refineModelSelect" class="draft-model-select" onchange="onRefineModelChange(this.value)"></select>
+            <label>本命モデル選択（清書専用・高品質）</label>
+            <button type="button" id="refineModelPickerBtn" class="model-picker-trigger" aria-haspopup="dialog" onclick="openModelPickerModal('refine')">
+              <span class="model-picker-trigger-main">
+                <span class="model-picker-trigger-top"><span class="model-picker-trigger-name">モデルを選択…</span></span>
+              </span>
+              <span class="model-picker-trigger-caret" aria-hidden="true">▾</span>
+            </button>
           </div>
 
           <div class="refine-field">
@@ -5092,6 +5396,18 @@
 </div>
 
 
+<!-- ==================== MODAL: MODEL PICKER (ドラフト / 清書モデル選択) ==================== -->
+<div id="modelPickerModal" class="modal-backdrop" style="z-index:242;" role="dialog" aria-modal="true" aria-labelledby="modelPickerModalTitle" onclick="if(event.target===this) closeModelPickerModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modelPickerModalTitle">モデルを選択</h3>
+      <button type="button" class="modal-close" onclick="closeModelPickerModal()" aria-label="閉じる">&times;</button>
+    </div>
+    <div id="modelPickerModalSub" class="model-picker-modal-sub"></div>
+    <div id="modelPickerModalBody" class="model-picker-modal-body"></div>
+  </div>
+</div>
+
 <!-- ==================== MODAL: INPAINTING (部分修正) ==================== -->
 <div id="inpaintModal" class="modal-backdrop" style="z-index:236;" onclick="if(event.target===this) closeInpaintModal()">
   <div class="modal-box" style="max-width:720px;">
@@ -5526,7 +5842,7 @@ const DEFAULT_COMPOSITION_CHIPS = [
   { label: 'ハイアングル俯瞰',       prompt: 'elevated high-angle overhead perspective showing spatial context' },
   { label: '前景ボケ・額縁構図',     prompt: 'natural foreground framing with soft foreground bokeh depth' },
   { label: 'リーディングライン',     prompt: 'strong leading lines drawing the eye directly to the main subject' },
-  { label: 'クローズアップ寄り',     prompt: 'intimate tight close-up framing focusing on fine textures and expression' },
+  { label: 'クローズアップ寄り',     prompt: 'tight close-up portrait framing focusing on fine textures and expression' },
   { label: '引きの広角・余白活かし', prompt: 'wide environmental framing with generous breathing negative space' }
 ];
 
@@ -5544,7 +5860,7 @@ const REALISM_MODES = [
     id: 'photo_hd',
     label: '写真のような高精細',
     desc: '実写カメラ・自然光・肌や素材のリアリティ重視',
-    prompt: 'Ultra-photorealistic candid photograph captured on a full-frame flagship digital camera, natural true-to-life lighting, authentic skin texture and fine surface micro-details, realistic optical depth of field, natural atmospheric perspective, crisp focus, unretouched editorial realism.'
+    prompt: 'editorial studio-quality natural photograph captured on a full-frame flagship digital camera, natural true-to-life lighting, natural photographic detail and sharp focus, realistic optical depth of field, natural atmospheric perspective, crisp focus, unretouched editorial realism.'
   },
   {
     id: 'cinematic_art',
@@ -9060,7 +9376,7 @@ function supportsMultiImageRef(pid, modelId) {
 
 function getEffectiveTargetModelForRefNotice() {
   if (appState.genMode === 'draft4') {
-    const res = resolveModelByKey(appState.draftModelKey) || resolveModelByKey(pickDefaultDraftModelKey());
+    const res = resolveCuratedModelByKey('draft', appState.draftModelKey) || resolveCuratedModelByKey('draft', pickDefaultDraftModelKey());
     if (res) return { pid: res.pid, modelId: res.model.id };
   }
   const pid = getActiveProviderId();
@@ -13932,11 +14248,34 @@ function closeLightbox() {
   resetLightboxZoom();
 }
 
+function resolveModelNameById(pid, modelId) {
+  if (!modelId) return '';
+  const list = getProviderModels(pid);
+  const hit = list.find(m => m.id === modelId);
+  if (hit && hit.name) return hit.name;
+  const cfg = getProviderModelConfig(pid);
+  const defHit = cfg && Array.isArray(cfg.defs) ? cfg.defs.find(m => m.id === modelId) : null;
+  if (defHit && defHit.name) return defHit.name;
+  const curatedAll = [...CURATED_DRAFT_MODELS, ...CURATED_REFINE_MODELS];
+  const curHit = curatedAll.find(c => c.pid === pid && c.modelId === modelId);
+  return curHit ? curHit.fallbackName : '';
+}
+
 function formatAiErrorDetail(title, err) {
   const pid = err?.providerId || getActiveProviderId();
   const provName = getActiveProviderMeta(pid).fullName;
-  const modelObj = getActiveModelObj(pid);
-  const modelLbl = modelObj ? `${modelObj.name} (${modelObj.id})` : getActiveModelId(pid);
+  let modelLbl = '';
+  if (err?.modelName && err?.modelId) {
+    modelLbl = `${err.modelName} (${err.modelId})`;
+  } else if (err?.modelId) {
+    const resolvedName = resolveModelNameById(pid, err.modelId);
+    modelLbl = resolvedName ? `${resolvedName} (${err.modelId})` : err.modelId;
+  } else if (err?.modelName) {
+    modelLbl = err.modelName;
+  } else {
+    const modelObj = getActiveModelObj(pid);
+    modelLbl = modelObj ? `${modelObj.name} (${modelObj.id})` : getActiveModelId(pid);
+  }
   const lines = [
     `【エラー種別】${title || 'AIエラー'}`,
     `【プロバイダ / モデル】${provName} / ${modelLbl}`
@@ -14032,8 +14371,8 @@ function updateGenCostEstimateUI() {
   const label = document.getElementById('genCostEstimateLabel');
   if (!badge) return;
   if (appState.genMode === 'draft4') {
-    const resolved = resolveModelByKey(appState.draftModelKey) || resolveModelByKey(pickDefaultDraftModelKey());
-    const unit = resolved ? getModelUnitCost(resolved.model) : 0.003;
+    const resolved = resolveCuratedModelByKey('draft', appState.draftModelKey) || resolveCuratedModelByKey('draft', pickDefaultDraftModelKey());
+    const unit = resolved ? resolved.unitCost : 0.003;
     const total = unit * 4;
     if (label) label.textContent = '4枚ドラフト合計概算（即時実行）';
     badge.textContent = `約${formatUnitCost(unit)} × 4枚 = 合計 ${formatUnitCost(total)}`;
@@ -17184,6 +17523,7 @@ window.addEventListener('keydown', (e) => {
     saveCustomPresetModal: closeSaveCustomPresetModal,
     img2PromptModal: closeImg2PromptModal,
     aiErrorModal: closeAiErrorModal,
+    modelPickerModal: closeModelPickerModal,
     inpaintModal: closeInpaintModal,
     hybridUpscaleModal: closeHybridUpscaleModal,
     abCompareModal: closeAbCompareModal
@@ -17253,89 +17593,297 @@ function resolveModelByKey(key) {
   return all.find(x => x.key === key) || null;
 }
 
-function pickDefaultDraftModelKey() {
-  const all = getAllSelectableModels();
-  if (!all.length) return '';
-  const withKey = all.filter(x => x.hasKey);
-  const schnellWithKey = withKey.find(x => /schnell/i.test(x.model.id) || /schnell/i.test(x.model.name));
-  if (schnellWithKey) return schnellWithKey.key;
-  if (withKey.length) {
-    const sorted = [...withKey].sort((a, b) => a.unitCost - b.unitCost);
-    return sorted[0].key;
+const CURATED_DRAFT_MODELS = [
+  {
+    pid: 'fal',
+    modelId: 'fal-ai/flux/schnell',
+    fallbackName: 'FLUX Schnell',
+    fallbackCost: 0.003,
+    desc: '超高速・最安の4枚ラフ比較向け定番モデル',
+    badges: [{ text: '最安', tone: 'best' }, { text: '超高速', tone: 'best' }]
+  },
+  {
+    pid: 'alibaba',
+    modelId: 'qwen-image-2.1-turbo',
+    fallbackName: 'Qwen-Image 2.1 Turbo',
+    fallbackCost: 0.015,
+    desc: '高速かつ低コストでバランス良く4枚比較',
+    badges: [{ text: '高速', tone: 'best' }, { text: '低コスト', tone: 'default' }]
+  },
+  {
+    pid: 'gemini',
+    modelId: 'gemini-3.1-flash-lite-image',
+    fallbackName: 'Gemini 3.1 Flash Lite Image',
+    fallbackCost: 0.025,
+    desc: '文脈理解に強い軽量高速モデル',
+    badges: [{ text: '高速', tone: 'best' }, { text: '低コスト', tone: 'default' }]
+  },
+  {
+    pid: 'runpod',
+    modelId: 'flux1-dev-comfyui',
+    fallbackName: 'FLUX.1 [dev] + 3段LoRA',
+    fallbackCost: 0.015,
+    desc: '自前GPU Podで検閲なし・自由に4枚比較',
+    badges: [{ text: '自前GPU', tone: 'uncensored' }, { text: '検閲なし', tone: 'uncensored' }]
   }
-  const anySchnell = all.find(x => /schnell/i.test(x.model.id) || /schnell/i.test(x.model.name));
-  if (anySchnell) return anySchnell.key;
-  const activePid = getActiveProviderId();
-  const activeList = all.filter(x => x.pid === activePid).sort((a, b) => a.unitCost - b.unitCost);
-  if (activeList.length) return activeList[0].key;
-  return all[0].key;
+];
+
+const CURATED_REFINE_MODELS = [
+  {
+    pid: 'fal',
+    modelId: 'fal-ai/flux-2-pro',
+    fallbackName: 'FLUX 2 Pro',
+    fallbackCost: 0.030,
+    desc: '最新プロ品質・フォトリアルな人物や風景の清書に最適',
+    badges: [{ text: '高品質', tone: 'pro' }, { text: '写実', tone: 'default' }]
+  },
+  {
+    pid: 'gemini',
+    modelId: 'gemini-nano-banana-3',
+    fallbackName: 'Nano Banana 3',
+    fallbackCost: 0.034,
+    desc: '元構図・被写体の維持力が高い次世代編集モデル',
+    badges: [{ text: '高品質', tone: 'pro' }, { text: '構図維持', tone: 'best' }]
+  },
+  {
+    pid: 'gemini',
+    modelId: 'gemini-3-pro-image',
+    fallbackName: 'Gemini 3 Pro Image',
+    fallbackCost: 0.067,
+    desc: '最高クラスの光と繊細描写で仕上げる上位モデル',
+    badges: [{ text: '最高品質', tone: 'pro' }, { text: '繊細描写', tone: 'pro' }]
+  },
+  {
+    pid: 'alibaba',
+    modelId: 'qwen-image-3.0-pro',
+    fallbackName: 'Qwen-Image 3.0 Pro',
+    fallbackCost: 0.045,
+    desc: '繊細な質感・光表現・デザイン要素の清書に強い',
+    badges: [{ text: '高品質', tone: 'pro' }, { text: '質感重視', tone: 'default' }]
+  },
+  {
+    pid: 'runpod',
+    modelId: 'flux1-dev-comfyui',
+    fallbackName: 'FLUX.1 [dev] + 3段LoRA',
+    fallbackCost: 0.015,
+    desc: '自前GPU Pod + 3段LoRAで検閲なしの高精細清書',
+    badges: [{ text: '自前GPU', tone: 'uncensored' }, { text: '検閲なし', tone: 'uncensored' }]
+  }
+];
+
+let activeModelPickerRole = null;
+
+function getCuratedModelsForRole(role) {
+  const defs = role === 'refine' ? CURATED_REFINE_MODELS : CURATED_DRAFT_MODELS;
+  return defs.map(item => {
+    const cfg = getProviderModelConfig(item.pid);
+    const liveList = (cfg && appState[cfg.prop]) ? appState[cfg.prop] : [];
+    const defList = (cfg && cfg.defs) ? cfg.defs : [];
+    const found = liveList.find(m => m.id === item.modelId)
+      || defList.find(m => m.id === item.modelId);
+    const modelObj = found ? { ...found } : {
+      id: item.modelId,
+      name: item.fallbackName,
+      desc: item.desc,
+      estCost: item.fallbackCost
+    };
+    const unitCost = getModelUnitCost(modelObj);
+    const hasKey = isProviderConfigured(item.pid);
+    return {
+      key: makeModelKey(item.pid, item.modelId),
+      pid: item.pid,
+      providerName: AI_PROVIDERS[item.pid].name,
+      providerFullName: AI_PROVIDERS[item.pid].fullName,
+      model: modelObj,
+      desc: item.desc || modelObj.desc || '',
+      badges: item.badges || [],
+      unitCost,
+      hasKey
+    };
+  });
+}
+
+function resolveCuratedModelByKey(role, key) {
+  if (!key || typeof key !== 'string') return null;
+  const list = getCuratedModelsForRole(role);
+  return list.find(x => x.key === key) || null;
+}
+
+function pickDefaultDraftModelKey() {
+  const curated = getCuratedModelsForRole('draft');
+  if (!curated.length) return '';
+  const schnellWithKey = curated.find(x => x.key === 'fal::fal-ai/flux/schnell' && x.hasKey);
+  if (schnellWithKey) return schnellWithKey.key;
+  const withKey = curated.filter(x => x.hasKey);
+  if (withKey.length) {
+    return [...withKey].sort((a, b) => a.unitCost - b.unitCost)[0].key;
+  }
+  const anySchnell = curated.find(x => x.key === 'fal::fal-ai/flux/schnell');
+  return anySchnell ? anySchnell.key : curated[0].key;
 }
 
 function pickDefaultRefineModelKey() {
-  const all = getAllSelectableModels();
-  if (!all.length) return '';
+  const curated = getCuratedModelsForRole('refine');
+  if (!curated.length) return '';
   const preferredOrder = [
     'fal::fal-ai/flux-2-pro',
-    'fal::fal-ai/flux-pro/v1.1',
+    'runpod::flux1-dev-comfyui',
     'gemini::gemini-nano-banana-3',
-    'gemini::gemini-3-pro-image-preview',
-    'alibaba::qwen-image-2.0-pro'
+    'alibaba::qwen-image-3.0-pro',
+    'gemini::gemini-3-pro-image'
   ];
   for (const key of preferredOrder) {
-    const hit = all.find(x => x.key === key && x.hasKey);
+    const hit = curated.find(x => x.key === key && x.hasKey);
     if (hit) return hit.key;
-  }
-  const withKey = all.filter(x => x.hasKey);
-  if (withKey.length) {
-    const sorted = [...withKey].sort((a, b) => b.unitCost - a.unitCost);
-    return sorted[0].key;
   }
   for (const key of preferredOrder) {
-    const hit = all.find(x => x.key === key);
+    const hit = curated.find(x => x.key === key);
     if (hit) return hit.key;
   }
-  const activePid = getActiveProviderId();
-  const activeModel = getActiveModelObj(activePid);
-  return makeModelKey(activePid, activeModel.id);
+  return curated[0].key;
 }
 
-function buildGroupedModelOptionsHtml(allModels, selectedKey) {
-  const order = ['fal', 'gemini', 'alibaba', 'runpod'];
-  return order.map(pid => {
-    const group = allModels.filter(x => x.pid === pid);
+function renderPickerBadgeHtml(badge) {
+  const toneCls = badge.tone === 'best'
+    ? ' badge-best'
+    : badge.tone === 'pro'
+      ? ' badge-pro'
+      : badge.tone === 'uncensored'
+        ? ' badge-uncensored'
+        : badge.tone === 'warn'
+          ? ' badge-warn'
+          : '';
+  return `<span class="model-picker-badge${toneCls}">${escapeHtml(badge.text)}</span>`;
+}
+
+function renderModelPickerTrigger(role) {
+  const btnId = role === 'refine' ? 'refineModelPickerBtn' : 'draftModelPickerBtn';
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+  const currentKey = role === 'refine' ? appState.refineModelKey : appState.draftModelKey;
+  const resolved = resolveCuratedModelByKey(role, currentKey)
+    || resolveCuratedModelByKey(role, role === 'refine' ? pickDefaultRefineModelKey() : pickDefaultDraftModelKey());
+  if (!resolved) return;
+
+  btn.classList.toggle('is-unconfigured', !resolved.hasKey);
+  const costStr = `${formatUnitCost(resolved.unitCost)}/枚`;
+  const badgesHtml = resolved.badges.map(renderPickerBadgeHtml).join('');
+  const warnHtml = resolved.hasKey
+    ? ''
+    : renderPickerBadgeHtml({ text: resolved.pid === 'runpod' ? 'Pod URL未設定' : 'APIキー未設定', tone: 'warn' });
+
+  btn.innerHTML = `
+    <span class="model-picker-trigger-main">
+      <span class="model-picker-trigger-top">
+        <span class="model-picker-prov-pill">${escapeHtml(resolved.providerName)}</span>
+        <span class="model-picker-trigger-name">${escapeHtml(resolved.model.name)}</span>
+      </span>
+      <span class="model-picker-trigger-meta">
+        <span class="model-picker-cost-pill">${escapeHtml(costStr)}</span>
+        ${badgesHtml}${warnHtml}
+      </span>
+    </span>
+    <span class="model-picker-trigger-caret" aria-hidden="true">▾</span>
+  `;
+}
+
+function openModelPickerModal(role) {
+  activeModelPickerRole = role === 'refine' ? 'refine' : 'draft';
+  const modal = document.getElementById('modelPickerModal');
+  const titleEl = document.getElementById('modelPickerModalTitle');
+  const subEl = document.getElementById('modelPickerModalSub');
+  const bodyEl = document.getElementById('modelPickerModalBody');
+  if (!modal || !bodyEl) return;
+
+  const isRefine = activeModelPickerRole === 'refine';
+  if (titleEl) {
+    titleEl.textContent = isRefine
+      ? '✨ 清書（Refine）モデルを選択'
+      : '⚡ 4枚ドラフト比較モデルを選択';
+  }
+  if (subEl) {
+    subEl.textContent = isRefine
+      ? '本番仕上げ用の高品質モデルのみを厳選表示しています。タップで即切替されます。'
+      : '4枚同時比較（2×2）向けの低コスト・高速モデルのみを厳選表示しています。タップで即切替されます。';
+  }
+
+  const models = getCuratedModelsForRole(activeModelPickerRole);
+  const selectedKey = isRefine ? appState.refineModelKey : appState.draftModelKey;
+  const provOrder = ['fal', 'gemini', 'alibaba', 'runpod'];
+
+  bodyEl.innerHTML = provOrder.map(pid => {
+    const group = models.filter(x => x.pid === pid);
     if (!group.length) return '';
-    const hasKey = isProviderConfigured(pid);
-    const unconfTxt = pid === 'runpod' ? '（Pod URL未設定）' : '（APIキー未設定）';
-    const grpLabel = `${AI_PROVIDERS[pid].fullName}${hasKey ? '' : unconfTxt}`;
-    const opts = group.map(x => {
-      const costStr = formatUnitCost(x.unitCost);
-      const sel = x.key === selectedKey ? ' selected' : '';
-      return `<option value="${escapeAttr(x.key)}"${sel}>${escapeHtml(x.model.name)} (${costStr}/枚)${x.hasKey ? '' : ' 🔑'}</option>`;
+    const configured = isProviderConfigured(pid);
+    const statusLabel = configured
+      ? '設定済み'
+      : (pid === 'runpod' ? 'Pod URL未設定' : 'APIキー未設定');
+    const cardsHtml = group.map(item => {
+      const isSelected = item.key === selectedKey;
+      const costStr = `${formatUnitCost(item.unitCost)}/枚`;
+      const badgesHtml = item.badges.map(renderPickerBadgeHtml).join('');
+      return `
+        <button type="button"
+          class="model-picker-card${isSelected ? ' selected' : ''}${item.hasKey ? '' : ' is-unconfigured'}"
+          onclick="selectModelFromPicker('${activeModelPickerRole}', '${escapeAttr(item.key)}')">
+          <span class="model-picker-card-left">
+            <span class="model-picker-card-title-row">
+              <span class="model-picker-card-name">${escapeHtml(item.model.name)}</span>
+            </span>
+            <span class="model-picker-card-badges">${badgesHtml}</span>
+            <span class="model-picker-card-desc">${escapeHtml(item.desc)}</span>
+          </span>
+          <span class="model-picker-card-right">
+            <span class="model-picker-card-cost">${escapeHtml(costStr)}</span>
+            <span class="model-picker-card-check" aria-hidden="true">${isSelected ? '✓' : ''}</span>
+          </span>
+        </button>
+      `;
     }).join('');
-    return `<optgroup label="${escapeAttr(grpLabel)}">${opts}</optgroup>`;
+    return `
+      <div class="model-picker-group">
+        <div class="model-picker-group-head">
+          <span>${escapeHtml(AI_PROVIDERS[pid].fullName)}</span>
+          <span class="model-picker-group-status ${configured ? 'ok' : 'missing'}">${escapeHtml(statusLabel)}</span>
+        </div>
+        ${cardsHtml}
+      </div>
+    `;
   }).join('');
+
+  modal.classList.add('open');
+}
+
+function closeModelPickerModal() {
+  const modal = document.getElementById('modelPickerModal');
+  if (modal) modal.classList.remove('open');
+  activeModelPickerRole = null;
+}
+
+function selectModelFromPicker(role, key) {
+  if (role === 'refine') {
+    onRefineModelChange(key);
+  } else {
+    onDraftModelChange(key);
+  }
+  closeModelPickerModal();
 }
 
 function populateDraftAndRefineSelects() {
-  const all = getAllSelectableModels();
-  if (!all.length) return;
-  if (!resolveModelByKey(appState.draftModelKey)) {
+  let changed = false;
+  if (!resolveCuratedModelByKey('draft', appState.draftModelKey)) {
     appState.draftModelKey = pickDefaultDraftModelKey();
+    changed = true;
   }
-  if (!resolveModelByKey(appState.refineModelKey)) {
+  if (!resolveCuratedModelByKey('refine', appState.refineModelKey)) {
     appState.refineModelKey = pickDefaultRefineModelKey();
+    changed = true;
   }
-  const draftSel = document.getElementById('draftModelSelect');
-  if (draftSel) {
-    draftSel.innerHTML = buildGroupedModelOptionsHtml(all, appState.draftModelKey);
-    draftSel.value = appState.draftModelKey;
-  }
-  const refineSel = document.getElementById('refineModelSelect');
-  if (refineSel) {
-    refineSel.innerHTML = buildGroupedModelOptionsHtml(all, appState.refineModelKey);
-    refineSel.value = appState.refineModelKey;
-  }
+  if (changed) saveMeta();
+  renderModelPickerTrigger('draft');
+  renderModelPickerTrigger('refine');
   updateRefineCostBadge();
+  updateGenCostEstimateUI();
 }
 
 function selectGenMode(mode) {
@@ -17364,10 +17912,12 @@ function updateGenModeUI() {
 }
 
 function onDraftModelChange(key) {
-  if (!resolveModelByKey(key)) return;
+  if (!resolveCuratedModelByKey('draft', key)) return;
   appState.draftModelKey = key;
   saveMeta();
+  renderModelPickerTrigger('draft');
   updateGenCostEstimateUI();
+  updateRefSingleModelNotice();
 }
 
 function setStudioPreviewTab(tab) {
@@ -17400,31 +17950,43 @@ function updateStudioPreviewTabsUI() {
 }
 
 async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, strength, onStatus }) {
-  if (pid === 'alibaba') {
-    return await callAlibabaApi({
+  try {
+    if (pid === 'alibaba') {
+      return await callAlibabaApi({
+        modelId, apiKey, prompt, negativePrompt,
+        refImageDataUrl, refImage2DataUrl, seed, aspect, onStatus
+      });
+    }
+    if (pid === 'gemini') {
+      return await callGeminiApi({
+        modelId, apiKey, prompt,
+        refImageDataUrl, refImage2DataUrl
+      });
+    }
+    if (pid === 'runpod') {
+      return await callRunPodApi({
+        modelId,
+        prompt,
+        seed,
+        aspect,
+        onStatus
+      });
+    }
+    return await callFalApi({
       modelId, apiKey, prompt, negativePrompt,
-      refImageDataUrl, refImage2DataUrl, seed, aspect, onStatus
+      refImageDataUrl, refImage2DataUrl, seed, aspect, strength, onStatus
     });
+  } catch (err) {
+    if (err && typeof err === 'object') {
+      if (!err.providerId) err.providerId = pid;
+      if (!err.modelId) err.modelId = modelId;
+      if (!err.modelName) {
+        const mName = resolveModelNameById(pid, modelId);
+        if (mName) err.modelName = mName;
+      }
+    }
+    throw err;
   }
-  if (pid === 'gemini') {
-    return await callGeminiApi({
-      modelId, apiKey, prompt,
-      refImageDataUrl, refImage2DataUrl
-    });
-  }
-  if (pid === 'runpod') {
-    return await callRunPodApi({
-      modelId,
-      prompt,
-      seed,
-      aspect,
-      onStatus
-    });
-  }
-  return await callFalApi({
-    modelId, apiKey, prompt, negativePrompt,
-    refImageDataUrl, refImage2DataUrl, seed, aspect, strength, onStatus
-  });
 }
 
 const GEMINI_VARIATION_HINTS = [
@@ -17436,7 +17998,7 @@ const GEMINI_VARIATION_HINTS = [
 
 async function generateDraftGrid() {
   if (appState.isBusy) return;
-  const resolved = resolveModelByKey(appState.draftModelKey) || resolveModelByKey(pickDefaultDraftModelKey());
+  const resolved = resolveCuratedModelByKey('draft', appState.draftModelKey) || resolveCuratedModelByKey('draft', pickDefaultDraftModelKey());
   if (!resolved) {
     showToast('利用可能なドラフトモデルが見つかりません', true);
     return;
@@ -17624,6 +18186,11 @@ async function generateDraftGrid() {
     }
   } catch (err) {
     console.error(err);
+    if (err && typeof err === 'object' && resolved) {
+      err.providerId = err.providerId || resolved.pid;
+      err.modelId = err.modelId || resolved.model.id;
+      err.modelName = err.modelName || resolved.model.name;
+    }
     showToast('ドラフト生成エラー: ' + (err.message || '通信に失敗しました'), true);
     showAiErrorModal('ドラフト生成エラー', err);
   } finally {
@@ -17868,9 +18435,10 @@ function selectRefineMode(mode) {
 }
 
 function onRefineModelChange(key) {
-  if (!resolveModelByKey(key)) return;
+  if (!resolveCuratedModelByKey('refine', key)) return;
   appState.refineModelKey = key;
   saveMeta();
+  renderModelPickerTrigger('refine');
   updateRefineCostBadge();
 }
 
@@ -17892,7 +18460,7 @@ function onRefineStrengthInput(val) {
 function updateRefineCostBadge() {
   const badge = document.getElementById('refineCostBadge');
   if (!badge) return;
-  const resolved = resolveModelByKey(appState.refineModelKey) || resolveModelByKey(pickDefaultRefineModelKey());
+  const resolved = resolveCuratedModelByKey('refine', appState.refineModelKey) || resolveCuratedModelByKey('refine', pickDefaultRefineModelKey());
   if (!resolved) {
     badge.textContent = '清書概算: —';
     return;
@@ -17938,7 +18506,7 @@ async function executeRefine() {
     showToast('清書するドラフト画像を選択してください', true);
     return;
   }
-  const resolved = resolveModelByKey(appState.refineModelKey) || resolveModelByKey(pickDefaultRefineModelKey());
+  const resolved = resolveCuratedModelByKey('refine', appState.refineModelKey) || resolveCuratedModelByKey('refine', pickDefaultRefineModelKey());
   if (!resolved) {
     showToast('本命モデルが見つかりません', true);
     return;
@@ -18115,6 +18683,11 @@ async function executeRefine() {
     showToast(`ドラフト #${idx + 1} を ${resolved.model.name} で清書し、ギャラリーに自動保存しました！`);
   } catch (err) {
     console.error(err);
+    if (err && typeof err === 'object' && resolved) {
+      err.providerId = err.providerId || resolved.pid;
+      err.modelId = err.modelId || resolved.model.id;
+      err.modelName = err.modelName || resolved.model.name;
+    }
     appState.previewTab = 'draft4';
     updateStudioPreviewTabsUI();
     showToast('清書エラー: ' + (err.message || '通信に失敗しました'), true);
