@@ -2580,6 +2580,133 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
+  /* --- Prompt Vault (Library) --- */
+  .vault-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .vault-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+    background: var(--surface);
+    padding: 10px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+  .vault-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  @media (min-width: 820px) {
+    .vault-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+  .vault-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .vault-card:hover {
+    border-color: var(--border-light);
+    box-shadow: var(--shadow);
+  }
+  .vault-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .vault-card-title {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.35;
+    word-break: break-word;
+  }
+  .vault-card-date {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vault-card-prompt {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.74rem;
+    color: #e2e8f0;
+    line-height: 1.5;
+    max-height: 112px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .vault-card-memo {
+    font-size: 0.73rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: rgba(28, 36, 54, 0.45);
+    border-radius: 6px;
+    padding: 6px 8px;
+  }
+  .vault-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .vault-tag-chip {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(6, 182, 212, 0.14);
+    border: 1px solid rgba(6, 182, 212, 0.35);
+    color: #67e8f9;
+    cursor: pointer;
+  }
+  .vault-tag-chip:hover {
+    background: rgba(6, 182, 212, 0.26);
+  }
+  .vault-card-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 2px;
+  }
+  .vault-card-actions .btn-apply-studio {
+    grid-column: 1 / -1;
+  }
+  .vault-quick-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .bottom-nav button {
+    font-size: 0.64rem;
+    padding: 0 2px;
+  }
 </style>
 </head>
 <body>
@@ -2599,6 +2726,7 @@
     <nav class="desktop-nav">
       <button type="button" class="active" data-view="studio" onclick="switchView('studio')">生成スタジオ</button>
       <button type="button" data-view="editor" onclick="switchView('editor')">画像編集</button>
+      <button type="button" data-view="vault" onclick="switchView('vault')">保管庫</button>
       <button type="button" data-view="gallery" onclick="switchView('gallery')">ギャラリー</button>
       <button type="button" data-view="settings" onclick="switchView('settings')">設定・バックアップ</button>
     </nav>
@@ -2609,6 +2737,26 @@
 </header>
 
 <main>
+  <!-- ==================== VIEW 0: PROMPT VAULT ==================== -->
+  <section id="view-vault" class="view">
+    <div class="vault-header-row">
+      <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+        <h2 style="margin:0; font-size:1.02rem; font-weight:800;">📚 プロンプト保管庫（ライブラリ）</h2>
+        <span id="vaultCountBadge" class="meta-badge">0件</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" onclick="openPromptVaultModal(null)">＋ 新規プロンプトを登録</button>
+    </div>
+
+    <div class="vault-toolbar">
+      <div class="search-box">
+        <input type="text" id="vaultSearchInput" placeholder="タイトル・英語プロンプト・日本語メモ・タグで検索…" oninput="renderPromptVault()">
+      </div>
+      <div class="tab-group" id="vaultTagFilterBar"></div>
+    </div>
+
+    <div id="promptVaultList" class="vault-grid"></div>
+  </section>
+
   <!-- ==================== VIEW 1: GALLERY ==================== -->
   <section id="view-gallery" class="view">
     <div class="toolbar">
@@ -2985,9 +3133,15 @@
                 <button type="button" id="optimizePromptBtn" class="btn btn-secondary btn-xs" onclick="optimizePromptToEnglish()" title="Gemini APIで選択中プロバイダに最適な英語プロンプト＋英語ファイル名を生成">
                   ✨ 最適化して英語化
                 </button>
+                <button type="button" id="lingoFlowTranslateBtn" class="btn btn-accent btn-xs" onclick="openInLingoFlow()" title="LingoFlowを新しいタブで開いて英語翻訳（テキスト自動受け渡し）">
+                  🌐 LingoFlow で翻訳
+                </button>
                 <span id="optimizeTargetBadge" style="font-size:0.66rem; color:var(--text-muted); font-weight:700;">対象: Alibaba</span>
               </div>
-              <button type="button" id="toggleEnOptBoxBtn" class="btn btn-outline btn-xs" onclick="toggleEnglishPromptBox()">英語確認欄を開く</button>
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-xs" onclick="switchView('vault')" title="プロンプト保管庫を開く">📚 保管庫</button>
+                <button type="button" id="toggleEnOptBoxBtn" class="btn btn-outline btn-xs" onclick="toggleEnglishPromptBox()">英語確認欄を開く</button>
+              </div>
             </div>
 
             <div id="englishPromptBoxWrap" class="en-opt-box collapsed">
@@ -2997,7 +3151,10 @@
                   <span>英語プロンプト確認・編集</span>
                   <span id="enOptStatusPill" class="en-opt-status-pill is-empty">未入力</span>
                 </div>
-                <button type="button" class="btn btn-outline btn-xs prompt-clear-btn" onclick="event.stopPropagation(); clearEnglishPromptBox()" title="英語プロンプトと自動ファイル名をクリア">× クリア</button>
+                <div style="display:flex; align-items:center; gap:4px;" onclick="event.stopPropagation()">
+                  <button type="button" class="btn btn-outline btn-xs" onclick="openPromptVaultFromStudio()" title="この英語プロンプトを保管庫へ保存">📚 保管</button>
+                  <button type="button" class="btn btn-outline btn-xs prompt-clear-btn" onclick="clearEnglishPromptBox()" title="英語プロンプトと自動ファイル名をクリア">× クリア</button>
+                </div>
               </div>
               <div class="en-opt-box-body">
                 <div class="prompt-input-toolbar">
@@ -3934,6 +4091,18 @@
             <span style="font-size:0.68rem; color:var(--text-muted);">双方向ブリッジ対応（送信・受信）</span>
           </div>
         </div>
+
+        <div class="info-box" style="margin-top:12px;">
+          <h3><span>LingoFlow 連携URL（外部翻訳連携）</span></h3>
+          <p class="form-hint" style="margin-bottom:8px;">
+            LingoFlow のURLを登録すると、スタジオの「LingoFlow で翻訳」ボタンから入力テキストをクエリパラメータ付きで自動受け渡しして新しいタブで開けます（JSONバックアップ対象）。
+          </p>
+          <div class="api-key-row" style="margin-bottom:0;">
+            <input type="text" id="lingoFlowUrlInput" class="form-input" placeholder="https://[ユーザー名].github.io/[リポジトリ名]/">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="saveLingoFlowUrl()">保存</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="clearLingoFlowUrl()">消去</button>
+          </div>
+        </div>
       </div>
 
       <!-- Stats & Backup -->
@@ -3998,6 +4167,10 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
     <span>画像編集</span>
   </button>
+  <button type="button" data-view="vault" onclick="switchView('vault')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span>保管庫</span>
+  </button>
   <button type="button" data-view="gallery" onclick="switchView('gallery')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
     <span>ギャラリー</span>
@@ -4049,6 +4222,7 @@
       <button type="button" class="btn btn-outline" onclick="detailAction('share')">OS共有</button>
       <button type="button" class="btn btn-outline" onclick="detailAction('png')">PNG保存</button>
       <button type="button" class="btn btn-outline" onclick="detailAction('jpg')">JPG保存</button>
+      <button type="button" class="btn btn-secondary" onclick="detailAction('save_vault')" style="grid-column: 1 / -1;">📚 このプロンプトを保管庫へ保存</button>
       <button type="button" class="btn btn-accent" onclick="detailAction('img2prompt')" style="grid-column: 1 / -1;">🔍 画像からプロンプト作成</button>
       <button type="button" class="btn btn-accent" onclick="detailAction('apply_studio')">スタジオに条件反映</button>
       <button type="button" class="btn btn-danger" onclick="detailAction('delete')">削除</button>
@@ -4210,9 +4384,41 @@
       <div class="btn-grid-2" style="margin-top:10px;">
         <button type="button" class="btn btn-primary" onclick="applyExtractedPrompt('replace')">置換して反映</button>
         <button type="button" class="btn btn-secondary" onclick="applyExtractedPrompt('append')">末尾に追記して反映</button>
+        <button type="button" class="btn btn-accent" onclick="saveExtractedPromptToVault()" style="grid-column: 1 / -1;">📚 この逆算プロンプトを保管庫へ保存</button>
         <button type="button" class="btn btn-outline" onclick="copyExtractedPrompt()">コピー</button>
         <button type="button" class="btn btn-outline" onclick="closeImg2PromptModal()">閉じる</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: PROMPT VAULT ADD/EDIT ==================== -->
+<div id="promptVaultModal" class="modal-backdrop" style="z-index:248;" onclick="if(event.target===this) closePromptVaultModal()">
+  <div class="modal-box" style="max-width:500px;">
+    <div class="modal-header">
+      <h3 id="promptVaultModalTitle">📚 プロンプトを保管庫へ登録</h3>
+      <button type="button" class="close-btn" onclick="closePromptVaultModal()">×</button>
+    </div>
+    <div style="margin-bottom:10px;">
+      <label for="vaultTitleInput" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">タイトル</label>
+      <input type="text" id="vaultTitleInput" class="form-input" placeholder="例：カフェ自然光・日本人女性">
+    </div>
+    <div style="margin-bottom:10px;">
+      <label for="vaultPromptEnInput" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">英語プロンプト（本体・必須）</label>
+      <textarea id="vaultPromptEnInput" class="form-textarea" style="min-height:110px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" placeholder="英語プロンプトを貼り付けまたは入力…"></textarea>
+    </div>
+    <div style="margin-bottom:10px;">
+      <label for="vaultMemoJaInput" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">日本語メモ・元の日本語プロンプト（任意）</label>
+      <textarea id="vaultMemoJaInput" class="form-textarea" style="min-height:62px;" placeholder="例：窓際のカフェで微笑む20代の日本人女性、自然光"></textarea>
+    </div>
+    <div style="margin-bottom:14px;">
+      <label for="vaultTagsInput" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">タグ（カンマ区切り・任意）</label>
+      <input type="text" id="vaultTagsInput" class="form-input" placeholder="例：ポートレート, 逆算, RunPod向け">
+      <div id="vaultQuickTagBtns" class="vault-quick-tags"></div>
+    </div>
+    <div class="btn-grid-2">
+      <button type="button" class="btn btn-outline" onclick="closePromptVaultModal()">キャンセル</button>
+      <button type="button" class="btn btn-primary" onclick="savePromptVaultFromModal()">保存する</button>
     </div>
   </div>
 </div>
@@ -4826,6 +5032,10 @@ let appState = {
 
   corsProxyUrl: '',
   stampFlowUrl: '',
+  lingoFlowUrl: '',
+  promptVault: [],
+  vaultSelectedTag: 'all',
+  editingVaultId: null,
   genCount: 0,
   estCost: 0,
 
@@ -5135,6 +5345,11 @@ function loadSettings() {
 
   appState.corsProxyUrl = safeGetLS('sc_corsProxyUrl', '');
   appState.stampFlowUrl = safeGetLS('sc_stampFlowUrl', '');
+  appState.lingoFlowUrl = safeGetLS('sc_lingoFlowUrl', '');
+  try {
+    const pv = JSON.parse(safeGetLS('sc_promptVault', '[]'));
+    appState.promptVault = sanitizePromptVaultList(pv);
+  } catch (e) { appState.promptVault = []; }
   appState.genCount = parseInt(safeGetLS('sc_genCount', '0'), 10) || 0;
   appState.estCost = parseFloat(safeGetLS('sc_estCost', '0')) || 0;
 
@@ -5254,6 +5469,8 @@ function saveMeta() {
   safeSetLS('sc_modelCostOverrides', JSON.stringify(appState.modelCostOverrides || {}));
   safeSetLS('sc_corsProxyUrl', appState.corsProxyUrl);
   safeSetLS('sc_stampFlowUrl', appState.stampFlowUrl);
+  safeSetLS('sc_lingoFlowUrl', appState.lingoFlowUrl || '');
+  safeSetLS('sc_promptVault', JSON.stringify(appState.promptVault || []));
   safeSetLS('sc_genCount', String(appState.genCount));
   safeSetLS('sc_estCost', String(appState.estCost.toFixed(4)));
   safeSetLS('sc_favorites', JSON.stringify(appState.favorites));
@@ -7171,9 +7388,17 @@ function getDualCompositeInstruction(modeId, isSideBySide) {
 
 const USER_PROMPT_TRANSLATION_CACHE = new Map();
 
+const GEMINI_RELAXED_SAFETY_SETTINGS = [
+  { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
+  { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_NONE' },
+  { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
+  { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' }
+];
+
 const TRANSLATE_USER_PROMPT_INSTRUCTION = [
   'Translate the following user prompt into natural, vivid English optimized for AI image generation models (FLUX, Qwen-Image, Gemini).',
-  'Preserve every nuance faithfully without omitting or altering anything: main subject, person\'s age/gender/appearance/outfit, pose, facial expression, gaze direction, framing/composition (such as bust-up, close-up, medium shot, full-body), background/environment, props, lighting, and atmosphere.',
+  'Preserve every nuance faithfully without omitting or altering anything: main subject, person\'s nationality/ethnicity, age/gender/appearance/hairstyle/outfit, pose, facial expression, gaze direction, framing/composition (such as bust-up, close-up, medium shot, full-body), background/environment, props, lighting, and atmosphere.',
+  'CRITICAL ATTRIBUTE RULE: When the input specifies a person\'s nationality, ethnicity, age, hairstyle, or clothing (such as "日本人", "アジア人", "20代", etc.), NEVER omit or vaguely paraphrase them—always keep them as explicit English descriptors (e.g., "Japanese woman", "East Asian features", "in her 20s") near the very beginning of the prompt.',
   'Output ONLY the translated English prompt text itself. Do not include any preamble, labels, quotes, bullet points, markdown, or explanations.'
 ].join(' ');
 
@@ -7315,6 +7540,7 @@ async function callProviderTextTranslation(pid, trimmedText, onStatus, mode = 'p
         contents: [{
           parts: [{ text: `${sysInst}\n\nText:\n${trimmedText}` }]
         }],
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
         generationConfig: { temperature: 0.15 }
       })
     }, 'gemini');
@@ -7537,6 +7763,7 @@ function buildProviderPromptOptimizeInstruction(pid, modelId = '') {
   const baseJsonRule = [
     'You are an expert AI image-generation prompt engineer.',
     'Transform the user\'s Japanese or English description into an optimized English prompt tailored specifically to the target image model, AND generate a concise English snake_case filename.',
+    'CRITICAL ATTRIBUTE PRESERVATION RULE: If the input includes specifications for a person\'s nationality, ethnicity, age, hairstyle, or clothing (such as "日本人", "アジア人", "20代", etc.), you MUST NEVER omit or vaguely paraphrase them. Always place clear, explicit English descriptors (e.g., "Japanese woman", "East Asian features", "in her 20s", exact hairstyle and outfit) near the beginning of the prompt.',
     'Return ONLY a valid JSON object with EXACTLY two string keys: "prompt" and "filename".',
     '- "prompt": The optimized English prompt string.',
     '- "filename": A short 3 to 5 word English snake_case filename describing the image content (lowercase letters, digits, and underscores ONLY, e.g., "cafe_smiling_woman_natural_light").',
@@ -7743,6 +7970,7 @@ async function optimizePromptToEnglish() {
         contents: [{
           parts: [{ text: contextParts.join('\n') }]
         }],
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
         generationConfig: {
           temperature: 0.3,
           responseMimeType: 'application/json'
@@ -7750,10 +7978,22 @@ async function optimizePromptToEnglish() {
       })
     }, 'gemini', 45000);
 
+    const blockReason = data?.promptFeedback?.blockReason || '';
+    const finishReason = data?.candidates?.[0]?.finishReason || '';
+    const isBlocked = !!blockReason || ['SAFETY', 'PROHIBITED_CONTENT', 'BLOCKLIST', 'SPII', 'IMAGE_SAFETY'].includes(String(finishReason).toUpperCase());
     const parts = data?.candidates?.[0]?.content?.parts || [];
     const rawOut = parts.map(p => p.text || '').join('').trim();
-    if (!rawOut) {
-      throw new Error('Gemini APIから最適化テキストを取得できませんでした');
+    if (isBlocked || !rawOut) {
+      const reason = blockReason || (finishReason && finishReason !== 'STOP' ? finishReason : '');
+      const bErr = new Error(
+        isBlocked
+          ? `ブロックされました${reason ? '（' + reason + '）' : ''}。横の『LingoFlow で翻訳』ボタンをお試しください。`
+          : `Gemini APIから最適化テキストを取得できませんでした${reason ? '（' + reason + '）' : ''}。横の『LingoFlow で翻訳』ボタンをお試しください。`
+      );
+      bErr.providerId = 'gemini';
+      bErr.httpStatus = reason || 'BLOCKED';
+      bErr.rawResponse = JSON.stringify(data, null, 2);
+      throw bErr;
     }
 
     const parsed = parseOptimizedPromptJsonResponse(rawOut);
@@ -7784,8 +8024,14 @@ async function optimizePromptToEnglish() {
       : `${getActiveProviderMeta(pid).name}向けに英語最適化＆ファイル名生成が完了しました${tokNote}`);
   } catch (err) {
     console.error(err);
-    showToast('英語最適化エラー: ' + (err.message || '通信に失敗しました'), true);
-    showAiErrorModal('プロンプト英語最適化エラー', err);
+    const rawMsg = (err && err.message) ? err.message : '通信に失敗しました';
+    const guidedMsg = rawMsg.includes('LingoFlow')
+      ? rawMsg
+      : `${rawMsg}（横の『LingoFlow で翻訳』ボタンをお試しください）`;
+    showToast(guidedMsg, true);
+    const errForModal = err instanceof Error ? err : new Error(guidedMsg);
+    errForModal.apiMessage = guidedMsg;
+    showAiErrorModal('プロンプト英語最適化エラー', errForModal);
   } finally {
     appState.isOptimizingPrompt = false;
     if (btn) {
@@ -12312,6 +12558,10 @@ async function detailAction(act) {
     await openSceneInAdjustMode(scene.id);
     return;
   }
+  if (act === 'save_vault') {
+    openPromptVaultFromGalleryScene(scene);
+    return;
+  }
   if (act === 'img2prompt') {
     await analyzeImageToPrompt('gallery', scene.dataUrl);
     return;
@@ -13300,6 +13550,417 @@ function clearStampFlowUrl() {
   showToast('StampFlowのURLを消去しました');
 }
 
+/* --- LingoFlow Integration --- */
+function saveLingoFlowUrl() {
+  const el = document.getElementById('lingoFlowUrlInput');
+  const val = (el ? el.value : '').trim();
+  appState.lingoFlowUrl = val;
+  saveMeta();
+  showToast(val ? 'LingoFlow 連携URLを保存しました' : 'LingoFlow 連携URLをクリアしました');
+}
+
+function clearLingoFlowUrl() {
+  const el = document.getElementById('lingoFlowUrlInput');
+  if (el) el.value = '';
+  appState.lingoFlowUrl = '';
+  saveMeta();
+  showToast('LingoFlow 連携URLを消去しました');
+}
+
+function buildLingoFlowLaunchUrl(rawUrl, text) {
+  const trimmed = String(rawUrl || '').trim();
+  if (!trimmed) return '';
+  const hashIdx = trimmed.indexOf('#');
+  const base = hashIdx >= 0 ? trimmed.slice(0, hashIdx) : trimmed;
+  const hash = hashIdx >= 0 ? trimmed.slice(hashIdx) : '';
+  const sep = base.includes('?') ? '&' : '?';
+  return `${base}${sep}text=${encodeURIComponent(String(text || ''))}&from=sceneflow${hash}`;
+}
+
+async function openInLingoFlow() {
+  const baseUrl = String(appState.lingoFlowUrl || '').trim();
+  if (!baseUrl) {
+    showToast('LingoFlow 連携URLが未設定です。設定画面の「LingoFlow 連携URL」を登録してください。', true);
+    return;
+  }
+  const text = (document.getElementById('scenePromptInput')?.value || '').trim();
+  if (text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      }
+    } catch (_) {
+      // Clipboard failure must not interrupt launch
+    }
+  }
+  const launchUrl = buildLingoFlowLaunchUrl(baseUrl, text);
+  if (appState.studioSectionsCollapsed && appState.studioSectionsCollapsed.prompt) {
+    appState.studioSectionsCollapsed.prompt = false;
+    applyStudioSectionsUI();
+    saveMeta();
+  }
+  toggleEnglishPromptBox(true);
+  const win = window.open(launchUrl, '_blank');
+  if (win) {
+    showToast(text
+      ? 'LingoFlow を新しいタブで開きました（テキストをコピー済・戻ったら英語確認欄へ貼り付けてください）'
+      : 'LingoFlow を新しいタブで開きました（戻ったら英語確認欄へ貼り付けてください）');
+  } else {
+    showToast('ポップアップがブロックされました。ブラウザ設定を確認して再度お試しください。', true);
+  }
+}
+
+/* --- Prompt Vault (Library) --- */
+const VAULT_QUICK_TAGS = ['ポートレート', '逆算', 'サンプル', 'RunPod向け', '風景', 'ロゴ'];
+
+function parseVaultTagsInput(raw) {
+  if (Array.isArray(raw)) {
+    return Array.from(new Set(raw.map(t => String(t || '').replace(/^#+/, '').trim()).filter(Boolean))).slice(0, 12);
+  }
+  return Array.from(new Set(
+    String(raw || '')
+      .split(/[,、\n]+/)
+      .map(t => t.replace(/^#+/, '').trim())
+      .filter(Boolean)
+  )).slice(0, 12);
+}
+
+function sanitizePromptVaultItem(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const promptEn = String(raw.promptEn || '').trim();
+  if (!promptEn) return null;
+  const now = Date.now();
+  return {
+    id: String(raw.id || ('pv_' + now + '_' + Math.random().toString(36).slice(2, 6))),
+    title: String(raw.title || '').trim().slice(0, 80) || promptEn.slice(0, 28),
+    promptEn,
+    memoJa: String(raw.memoJa || '').trim(),
+    tags: parseVaultTagsInput(raw.tags || []),
+    createdAt: Number(raw.createdAt) || now,
+    updatedAt: Number(raw.updatedAt) || Number(raw.createdAt) || now
+  };
+}
+
+function sanitizePromptVaultList(arr) {
+  if (!Array.isArray(arr)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of arr) {
+    const clean = sanitizePromptVaultItem(item);
+    if (!clean || seen.has(clean.id)) continue;
+    seen.add(clean.id);
+    out.push(clean);
+  }
+  return out.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+}
+
+function setVaultTagFilter(tag) {
+  appState.vaultSelectedTag = tag || 'all';
+  renderPromptVault();
+}
+
+function renderPromptVault() {
+  const list = Array.isArray(appState.promptVault) ? appState.promptVault : [];
+  const countEl = document.getElementById('vaultCountBadge');
+  if (countEl) countEl.textContent = `${list.length}件`;
+
+  const tagBar = document.getElementById('vaultTagFilterBar');
+  if (tagBar) {
+    const tagSet = new Set();
+    list.forEach(item => (item.tags || []).forEach(t => tagSet.add(t)));
+    const allTags = Array.from(tagSet);
+    if (appState.vaultSelectedTag !== 'all' && !tagSet.has(appState.vaultSelectedTag)) {
+      appState.vaultSelectedTag = 'all';
+    }
+    const btns = [
+      `<button type="button" class="tab-btn ${appState.vaultSelectedTag === 'all' ? 'active' : ''}" onclick="setVaultTagFilter('all')">すべて (${list.length})</button>`,
+      ...allTags.map(t => `<button type="button" class="tab-btn ${appState.vaultSelectedTag === t ? 'active' : ''}" onclick="setVaultTagFilter('${escapeAttr(t)}')">#${escapeHtml(t)}</button>`)
+    ];
+    tagBar.innerHTML = btns.join('');
+  }
+
+  const container = document.getElementById('promptVaultList');
+  if (!container) return;
+
+  const q = (document.getElementById('vaultSearchInput')?.value || '').trim().toLowerCase();
+  const selTag = appState.vaultSelectedTag || 'all';
+
+  const filtered = list
+    .filter(item => {
+      if (selTag !== 'all' && !(item.tags || []).includes(selTag)) return false;
+      if (q) {
+        const hay = `${item.title || ''} ${item.promptEn || ''} ${item.memoJa || ''} ${(item.tags || []).join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+  if (!filtered.length) {
+    container.innerHTML = `
+      <div style="grid-column:1/-1; text-align:center; padding:48px 16px; color:var(--text-muted); font-size:0.84rem; line-height:1.7;">
+        ${list.length ? '条件に一致するプロンプトがありません。' : '保管庫にまだプロンプトがありません。<br>自作プロンプト、LingoFlow翻訳結果、ギャラリーや逆算プロンプトを保存して再利用できます。'}<br>
+        <button type="button" class="btn btn-primary btn-sm" style="margin-top:14px;" onclick="openPromptVaultModal(null)">＋ 新規プロンプトを登録</button>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(item => {
+    const dateStr = formatSceneDate(item.updatedAt || item.createdAt, true);
+    const tagsHtml = (item.tags && item.tags.length)
+      ? `<div class="vault-tag-row">${item.tags.map(t => `<span class="vault-tag-chip" onclick="setVaultTagFilter('${escapeAttr(t)}')">#${escapeHtml(t)}</span>`).join('')}</div>`
+      : '';
+    const memoHtml = item.memoJa
+      ? `<div class="vault-card-memo">${escapeHtml(item.memoJa)}</div>`
+      : '';
+    return `
+      <div class="vault-card">
+        <div class="vault-card-head">
+          <div class="vault-card-title">${escapeHtml(item.title || '無題のプロンプト')}</div>
+          <span class="vault-card-date">${escapeHtml(dateStr)}</span>
+        </div>
+        ${tagsHtml}
+        <div class="vault-card-prompt">${escapeHtml(item.promptEn)}</div>
+        ${memoHtml}
+        <div class="vault-card-actions">
+          <button type="button" class="btn btn-primary btn-sm btn-apply-studio" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}')">✨ スタジオに適用</button>
+          <button type="button" class="btn btn-secondary btn-xs" onclick="copyVaultPrompt('${escapeAttr(item.id)}')">📋 コピー</button>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-outline btn-xs" style="flex:1;" onclick="openPromptVaultModal('${escapeAttr(item.id)}')">編集</button>
+            <button type="button" class="btn btn-danger btn-xs" style="flex:1;" onclick="requestDeleteVaultPrompt('${escapeAttr(item.id)}')">削除</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function applyVaultPromptToStudio(id) {
+  const item = (appState.promptVault || []).find(x => x.id === id);
+  if (!item) return;
+
+  const enEl = document.getElementById('optimizedEnglishPromptInput');
+  if (enEl) enEl.value = item.promptEn;
+  appState.optimizedEnglishPrompt = item.promptEn;
+  appState.generatedFilenameBase = deriveEnglishFilenameBase(item.promptEn, item.memoJa || '', 40);
+  appState.englishPromptBoxOpen = true;
+
+  const jaEl = document.getElementById('scenePromptInput');
+  if (jaEl && !jaEl.value.trim() && item.memoJa) {
+    jaEl.value = item.memoJa;
+  }
+
+  if (appState.studioSectionsCollapsed && appState.studioSectionsCollapsed.prompt) {
+    appState.studioSectionsCollapsed.prompt = false;
+    applyStudioSectionsUI();
+    saveMeta();
+  }
+
+  syncEnglishPromptBoxUI();
+  updatePromptPreview();
+  saveStudioDraftNow();
+  switchView('studio');
+  setTimeout(() => document.getElementById('englishPromptBoxWrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+  showToast(`「${item.title}」をスタジオの英語確認欄に適用しました！`);
+}
+
+async function copyVaultPrompt(id) {
+  const item = (appState.promptVault || []).find(x => x.id === id);
+  if (!item || !item.promptEn) return;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(item.promptEn);
+      showToast('英語プロンプトをコピーしました');
+      return;
+    }
+  } catch (_) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = item.promptEn;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast('英語プロンプトをコピーしました');
+  } catch (_) {
+    showToast('コピーに失敗しました', true);
+  }
+}
+
+function renderVaultQuickTagButtons() {
+  const wrap = document.getElementById('vaultQuickTagBtns');
+  if (!wrap) return;
+  const curTags = new Set(parseVaultTagsInput(document.getElementById('vaultTagsInput')?.value || ''));
+  wrap.innerHTML = VAULT_QUICK_TAGS.map(tag => `
+    <button type="button" class="chip ${curTags.has(tag) ? 'active' : ''}" onclick="toggleVaultQuickTag('${escapeAttr(tag)}')">#${escapeHtml(tag)}</button>
+  `).join('');
+}
+
+function toggleVaultQuickTag(tag) {
+  const inp = document.getElementById('vaultTagsInput');
+  if (!inp) return;
+  const tags = parseVaultTagsInput(inp.value);
+  const idx = tags.indexOf(tag);
+  if (idx >= 0) tags.splice(idx, 1);
+  else tags.push(tag);
+  inp.value = tags.join(', ');
+  renderVaultQuickTagButtons();
+}
+
+function openPromptVaultModal(editId = null, prefill = null) {
+  const existing = editId ? (appState.promptVault || []).find(x => x.id === editId) : null;
+  appState.editingVaultId = existing ? existing.id : null;
+
+  const titleEl = document.getElementById('vaultTitleInput');
+  const enEl = document.getElementById('vaultPromptEnInput');
+  const jaEl = document.getElementById('vaultMemoJaInput');
+  const tagsEl = document.getElementById('vaultTagsInput');
+  const headEl = document.getElementById('promptVaultModalTitle');
+
+  if (headEl) {
+    headEl.textContent = existing ? '✎ プロンプトを編集' : '📚 プロンプトを保管庫へ登録';
+  }
+  if (existing) {
+    if (titleEl) titleEl.value = existing.title || '';
+    if (enEl) enEl.value = existing.promptEn || '';
+    if (jaEl) jaEl.value = existing.memoJa || '';
+    if (tagsEl) tagsEl.value = (existing.tags || []).join(', ');
+  } else {
+    const p = prefill || {};
+    if (titleEl) titleEl.value = p.title || '';
+    if (enEl) enEl.value = p.promptEn || '';
+    if (jaEl) jaEl.value = p.memoJa || '';
+    if (tagsEl) tagsEl.value = Array.isArray(p.tags) ? p.tags.join(', ') : (p.tags || '');
+  }
+  renderVaultQuickTagButtons();
+  document.getElementById('promptVaultModal')?.classList.add('open');
+  setTimeout(() => (titleEl && !titleEl.value ? titleEl : enEl)?.focus(), 40);
+}
+
+function closePromptVaultModal() {
+  document.getElementById('promptVaultModal')?.classList.remove('open');
+  appState.editingVaultId = null;
+}
+
+function savePromptVaultFromModal() {
+  const titleRaw = (document.getElementById('vaultTitleInput')?.value || '').trim();
+  const promptEn = (document.getElementById('vaultPromptEnInput')?.value || '').trim();
+  const memoJa = (document.getElementById('vaultMemoJaInput')?.value || '').trim();
+  const tags = parseVaultTagsInput(document.getElementById('vaultTagsInput')?.value || '');
+
+  if (!promptEn) {
+    showToast('英語プロンプト（本体）を入力してください', true);
+    document.getElementById('vaultPromptEnInput')?.focus();
+    return;
+  }
+
+  const title = titleRaw.slice(0, 80) || (memoJa ? memoJa.slice(0, 24) : promptEn.slice(0, 28));
+  const now = Date.now();
+
+  if (appState.editingVaultId) {
+    const target = (appState.promptVault || []).find(x => x.id === appState.editingVaultId);
+    if (target) {
+      target.title = title;
+      target.promptEn = promptEn;
+      target.memoJa = memoJa;
+      target.tags = tags;
+      target.updatedAt = now;
+    }
+    showToast(`「${title}」を更新しました`);
+  } else {
+    const rec = {
+      id: 'pv_' + now + '_' + Math.random().toString(36).slice(2, 6),
+      title,
+      promptEn,
+      memoJa,
+      tags,
+      createdAt: now,
+      updatedAt: now
+    };
+    appState.promptVault = [rec, ...(appState.promptVault || [])];
+    showToast(`「${title}」を保管庫に登録しました！`);
+  }
+
+  saveMeta();
+  renderPromptVault();
+  closePromptVaultModal();
+}
+
+function requestDeleteVaultPrompt(id) {
+  const target = (appState.promptVault || []).find(x => x.id === id);
+  if (!target) return;
+  confirmAction(`保管庫から「${target.title}」を削除しますか？`, () => {
+    appState.promptVault = (appState.promptVault || []).filter(x => x.id !== id);
+    saveMeta();
+    renderPromptVault();
+    showToast(`「${target.title}」を削除しました`);
+  });
+}
+
+function openPromptVaultFromStudio() {
+  const promptEn = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
+  const memoJa = (document.getElementById('scenePromptInput')?.value || '').trim();
+  if (!promptEn && !memoJa) {
+    showToast('保管するプロンプトを入力してください', true);
+    return;
+  }
+  const tags = [];
+  if (getActiveProviderId() === 'runpod') tags.push('RunPod向け');
+  if (appState.modeTab === 'logo') tags.push('ロゴ');
+  else if (appState.saveCategory === 'portrait') tags.push('ポートレート');
+  const autoTitle = memoJa
+    ? memoJa.slice(0, 24) + (memoJa.length > 24 ? '…' : '')
+    : (appState.generatedFilenameBase || promptEn.slice(0, 28));
+  openPromptVaultModal(null, {
+    title: autoTitle,
+    promptEn: promptEn || memoJa,
+    memoJa: promptEn ? memoJa : '',
+    tags
+  });
+}
+
+function openPromptVaultFromGalleryScene(scene) {
+  if (!scene) return;
+  const promptEn = String(scene.prompt || scene.userPrompt || '').trim();
+  if (!promptEn) {
+    showToast('この画像には保存可能なプロンプト情報がありません', true);
+    return;
+  }
+  const rawUser = String(scene.userPrompt || '').trim();
+  const memoJa = (rawUser && rawUser !== promptEn) ? rawUser : '';
+  const tags = [];
+  if (scene.provider === 'RunPod') tags.push('RunPod向け');
+  const catLbl = getCategoryLabel(scene.category);
+  if (catLbl === '人物') tags.push('ポートレート');
+  else if (catLbl === '風景') tags.push('風景');
+  else if (catLbl === 'ロゴ・素材') tags.push('ロゴ');
+  const autoTitle = (scene.title && scene.title !== '無題のシーン')
+    ? scene.title
+    : (memoJa ? memoJa.slice(0, 24) : promptEn.slice(0, 28));
+  openPromptVaultModal(null, {
+    title: autoTitle,
+    promptEn,
+    memoJa,
+    tags
+  });
+}
+
+function saveExtractedPromptToVault() {
+  const promptEn = (document.getElementById('img2PromptResultText')?.value || '').trim();
+  if (!promptEn) {
+    showToast('保存するプロンプトが空です', true);
+    return;
+  }
+  openPromptVaultModal(null, {
+    title: `逆算: ${promptEn.slice(0, 24)}`,
+    promptEn,
+    memoJa: '',
+    tags: ['逆算']
+  });
+}
+
 function updateStatsUI() {
   document.getElementById('statGalleryCount').textContent = appState.scenes.length;
   document.getElementById('statGenCount').textContent = appState.genCount;
@@ -13344,6 +14005,8 @@ function exportBackupJson() {
     modelCostOverrides: appState.modelCostOverrides || {},
     corsProxyUrl: appState.corsProxyUrl,
     stampFlowUrl: appState.stampFlowUrl,
+    lingoFlowUrl: appState.lingoFlowUrl || '',
+    promptVault: appState.promptVault || [],
     favorites: appState.favorites,
     mySubjects: appState.mySubjects,
     customCategories: appState.customCategories,
@@ -13431,6 +14094,17 @@ async function importBackupJson(event) {
       const sfUrlEl = document.getElementById('stampFlowUrlInput');
       if (sfUrlEl) sfUrlEl.value = appState.stampFlowUrl;
     }
+    if (typeof data.lingoFlowUrl === 'string') {
+      appState.lingoFlowUrl = data.lingoFlowUrl;
+      const lfUrlEl = document.getElementById('lingoFlowUrlInput');
+      if (lfUrlEl) lfUrlEl.value = appState.lingoFlowUrl;
+    }
+    if (Array.isArray(data.promptVault)) {
+      const incomingVault = sanitizePromptVaultList(data.promptVault);
+      const existingMap = new Map((appState.promptVault || []).map(x => [x.id, x]));
+      incomingVault.forEach(item => existingMap.set(item.id, item));
+      appState.promptVault = Array.from(existingMap.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    }
     if (data.favorites && typeof data.favorites === 'object') appState.favorites = { ...appState.favorites, ...data.favorites };
     if (Array.isArray(data.mySubjects)) {
       appState.mySubjects = data.mySubjects.filter(x => x && x.id && x.name);
@@ -13471,8 +14145,9 @@ async function importBackupJson(event) {
     renderAllChips();
     updateSaveCategoryLabel();
     updateStatsUI();
+    renderPromptVault();
     renderGallery();
-    showToast(`復元完了（画像 ${restoredCount}件）`);
+    showToast(`復元完了（画像 ${restoredCount}件 / 保管庫 ${(appState.promptVault || []).length}件）`);
   } catch (err) {
     showToast('復元エラー: ' + (err.message || 'JSONの読み込みに失敗しました'), true);
   } finally {
@@ -13497,7 +14172,7 @@ async function clearAllGallery() {
 }
 
 function switchView(viewName) {
-  if (!['studio', 'editor', 'gallery', 'settings'].includes(viewName)) viewName = 'studio';
+  if (!['studio', 'editor', 'vault', 'gallery', 'settings'].includes(viewName)) viewName = 'studio';
   appState.view = viewName;
   safeSetLS('sc_activeView', viewName);
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -13507,6 +14182,7 @@ function switchView(viewName) {
   });
   if (viewName === 'studio') updateProviderStudioUI();
   if (viewName === 'editor') renderEditorPreviewStage();
+  if (viewName === 'vault') renderPromptVault();
   if (viewName === 'gallery') renderGallery();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -13547,6 +14223,7 @@ window.addEventListener('keydown', (e) => {
     sortModal: closeSortModal,
     addChipModal: closeAddChipModal,
     confirmModal: closeConfirmModal,
+    promptVaultModal: closePromptVaultModal,
     saveCustomPresetModal: closeSaveCustomPresetModal,
     img2PromptModal: closeImg2PromptModal,
     aiErrorModal: closeAiErrorModal
@@ -14490,6 +15167,8 @@ async function initApp() {
   document.getElementById('corsProxyUrlInput').value = appState.corsProxyUrl;
   const sfUrlEl = document.getElementById('stampFlowUrlInput');
   if (sfUrlEl) sfUrlEl.value = appState.stampFlowUrl;
+  const lfUrlEl = document.getElementById('lingoFlowUrlInput');
+  if (lfUrlEl) lfUrlEl.value = appState.lingoFlowUrl || '';
   document.getElementById('safeMarginToggle').checked = appState.safeMargin;
   document.getElementById('autoEnhanceToggle').checked = appState.autoEnhance;
 
@@ -14522,6 +15201,7 @@ async function initApp() {
   updateStudioButtons();
   updateEditorButtons();
   updateStatsUI();
+  renderPromptVault();
   renderGallery();
   syncEnglishPromptBoxUI();
   updatePromptPreview();
