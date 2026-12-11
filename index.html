@@ -1049,6 +1049,31 @@
     font-size: 0.64rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
   }
   .subject-edit-btn:hover { color: var(--text); border-color: var(--border-light); }
+  .subject-saved-block {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 8px;
+    padding: 7px 8px 5px;
+    margin-bottom: 8px;
+  }
+  .subject-sub-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .subject-sub-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #bae6fd;
+  }
+  .subject-spot-label {
+    font-size: 0.69rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 2px 0 5px;
+  }
 
   /* Custom Category Row in Modal */
   .cat-choice-row {
@@ -1231,8 +1256,40 @@
     gap: 4px;
     text-align: left;
   }
-  .editor-empty-tap { cursor: pointer; transition: opacity 0.15s; }
+  .editor-empty-tap {
+    cursor: pointer; transition: opacity 0.15s;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 100%; height: 100%; margin: 0;
+  }
   .editor-empty-tap:hover { opacity: 0.92; color: var(--text); }
+
+  /* Mobile-reliable native file picker (Android Chrome / iOS Safari) */
+  .file-picker-btn {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .file-input-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  /* Section role hint for My Subjects vs Reference Images */
+  .section-role-hint {
+    font-size: 0.69rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin: 0 0 7px 0;
+    opacity: 0.92;
+  }
 
   /* Lightbox Zoom & Pan Controls */
   .lightbox-backdrop {
@@ -2513,8 +2570,20 @@
   .card-actions-ref-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 4px;
-    margin-top: 4px;
+    gap: 6px;
+    width: 100%;
+    margin-top: 5px;
+  }
+  .card-actions-ref-row .mini-btn {
+    padding: 6px 4px;
+    font-size: 11px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
   }
   .mini-btn.ref-style-btn {
     border-color: rgba(168, 85, 247, 0.45);
@@ -2527,17 +2596,26 @@
   .draft-card-ref-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 4px;
+    gap: 6px;
+    width: 100%;
     padding: 0 6px 6px;
+    box-sizing: border-box;
   }
   .draft-card-ref-row button {
     background: rgba(15, 23, 42, 0.9);
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
-    font-size: 0.66rem;
+    font-size: 11px;
     font-weight: 600;
-    padding: 4px 5px;
+    padding: 6px 4px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
     cursor: pointer;
   }
   .draft-card-ref-row button:hover {
@@ -3818,27 +3896,12 @@
           </div>
         </div>
 
-        <!-- Section 3: マイ被写体 -->
-        <div id="studioSec-subject" class="studio-acc-sec">
-          <div class="studio-acc-head" onclick="toggleStudioSection('subject')">
-            <div class="studio-acc-left">
-              <span class="studio-acc-caret">▾</span>
-              <span class="studio-acc-title">マイ被写体</span>
-              <span id="studioSum-subject" class="studio-acc-summary">未選択</span>
-            </div>
-            <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); openMySubjectModal(null)">＋ 被写体を登録</button>
-          </div>
-          <div class="studio-acc-body">
-            <div id="mySubjectsStrip" class="my-subjects-strip"></div>
-          </div>
-        </div>
-
-        <!-- Section 4: 画風参照（--sref）＆キャラ・被写体固定（--cref）2スロット分離UI -->
+        <!-- Section 3: 画風参照（--sref）＆キャラ・被写体固定（--cref）2スロット分離UI（マイ被写体統合） -->
         <div id="studioSec-ref" class="studio-acc-sec">
           <div class="studio-acc-head" onclick="toggleStudioSection('ref')">
             <div class="studio-acc-left">
               <span class="studio-acc-caret">▾</span>
-              <span class="studio-acc-title">参照画像（画風 / キャラ固定）</span>
+              <span class="studio-acc-title">参照画像（画風 / キャラ・被写体固定）</span>
               <span id="studioSum-ref" class="studio-acc-summary">なし</span>
             </div>
             <div style="display:flex; gap:4px;" onclick="event.stopPropagation()">
@@ -3846,6 +3909,7 @@
             </div>
           </div>
           <div class="studio-acc-body">
+            <p class="section-role-hint">画風参照（--sref）とキャラ・被写体固定（--cref）を指定します。被写体固定は保存済みマイ被写体からの呼び出し、または今回だけ使う画像の選択に対応しています</p>
             <div class="sref-cref-grid">
               <!-- スロットA：画風・トーン参照（Style Ref / --sref） -->
               <div id="styleRefCard" class="ref-role-card is-style">
@@ -3864,9 +3928,9 @@
                   <div style="flex:1; min-width:0;">
                     <div id="refImg2Status" style="font-size:0.71rem; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">色・光・筆致のみを参照（ドロップ可）</div>
                     <div class="ref-slot-actions">
-                      <label class="btn btn-outline btn-xs" style="cursor:pointer;">
+                      <label for="refFile2Input" class="btn btn-outline btn-xs file-picker-btn" onclick="event.stopPropagation()">
                         📁 選択
-                        <input type="file" id="refFile2Input" accept="image/*,.heic,.heif" style="display:none;" onchange="handleRefImage2Upload(event)">
+                        <input type="file" id="refFile2Input" class="file-input-overlay" accept="image/*" onclick="this.value=''; event.stopPropagation();" onchange="handleRefImage2Upload(event)">
                       </label>
                       <button type="button" id="useCurrentAsRef2Btn" class="btn btn-outline btn-xs" onclick="useCurrentStudioAsStyleRef()" disabled>直前生成</button>
                       <button type="button" class="btn btn-outline btn-xs" onclick="openRefGalleryPicker('style')">ギャラリー</button>
@@ -3897,6 +3961,14 @@
                   </div>
                   <button type="button" id="clearRefBtn" class="ref-slot-clear-x" style="display:none;" onclick="clearSubjectRefImage()" title="キャラ・被写体固定を解除">×</button>
                 </div>
+                <div class="subject-saved-block">
+                  <div class="subject-sub-head">
+                    <span class="subject-sub-label">保存済み被写体（マイ被写体）</span>
+                    <button type="button" class="btn btn-outline btn-xs" onclick="openMySubjectModal(null)">＋ 登録</button>
+                  </div>
+                  <div id="mySubjectsStrip" class="my-subjects-strip"></div>
+                </div>
+                <div class="subject-spot-label">スポット参照（今回だけ使う画像）</div>
                 <div id="subjectRefDropZone" class="ref-drop-zone"
                   ondragover="event.preventDefault(); this.classList.add('drag-over');"
                   ondragleave="this.classList.remove('drag-over');"
@@ -3905,9 +3977,9 @@
                   <div style="flex:1; min-width:0;">
                     <div id="refImgStatus" style="font-size:0.71rem; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">人物・製品の一貫性を維持（ドロップ可）</div>
                     <div class="ref-slot-actions">
-                      <label class="btn btn-outline btn-xs" style="cursor:pointer;">
+                      <label for="refFileInput" class="btn btn-outline btn-xs file-picker-btn" onclick="event.stopPropagation()">
                         📁 選択
-                        <input type="file" id="refFileInput" accept="image/*,.heic,.heif" style="display:none;" onchange="handleRefImageUpload(event)">
+                        <input type="file" id="refFileInput" class="file-input-overlay" accept="image/*" onclick="this.value=''; event.stopPropagation();" onchange="handleRefImageUpload(event)">
                       </label>
                       <button type="button" id="useCurrentAsRefBtn" class="btn btn-outline btn-xs" onclick="useCurrentStudioAsSubjectRef()" disabled>直前生成</button>
                       <button type="button" class="btn btn-outline btn-xs" onclick="openRefGalleryPicker('subject')">ギャラリー</button>
@@ -4338,7 +4410,7 @@
         </h2>
 
         <div class="preview-wrap">
-          <div id="editorPreviewStage" class="preview-stage" onclick="handleEditorStageTap(event)">
+          <div id="editorPreviewStage" class="preview-stage">
             <div id="compareBeforeBadge" class="compare-badge">補正前（元画像）</div>
             <img id="editorPreviewImg" src="" alt="Original Scene" onclick="event.stopPropagation(); openEditorPreviewLightbox()" style="cursor:zoom-in;">
             <canvas id="adjustPreviewCanvas" onclick="event.stopPropagation(); handleAdjustCanvasClick(event)" style="cursor:zoom-in;"></canvas>
@@ -4347,10 +4419,11 @@
               <div id="spotPinsContainer"></div>
             </div>
             <div id="stageTapHint" class="stage-tap-hint"></div>
-            <div id="editorEmpty" class="preview-empty editor-empty-tap">
-              📷 ここをタップして端末から写真を取り込む（HEIC対応）<br>
+            <label id="editorEmpty" for="adjustEmptyFileInput" class="preview-empty editor-empty-tap file-picker-btn" onclick="event.stopPropagation()">
+              <span>📷 ここをタップして端末から写真を取り込む（HEIC対応）</span>
               <span style="font-size:0.72rem; opacity:0.82;">または生成スタジオ／ギャラリーから「画像編集で開く」を押してください</span>
-            </div>
+              <input type="file" id="adjustEmptyFileInput" class="file-input-overlay" accept="image/*" onclick="this.value=''; event.stopPropagation();" onchange="handleAdjustLocalUpload(event)">
+            </label>
           </div>
         </div>
 
@@ -4358,9 +4431,9 @@
           <button type="button" id="compareBeforeBtn" class="btn btn-outline btn-xs"
             onpointerdown="onCompareHoldStart()" onpointerup="onCompareHoldEnd()" onpointerleave="onCompareHoldEnd()" onpointercancel="onCompareHoldEnd()"
             onclick="toggleCompareBefore()" disabled>比較（長押し/切替）</button>
-          <label class="btn btn-outline btn-xs" style="cursor:pointer; flex:0 0 auto;">
+          <label for="adjustQuickFileInput" class="btn btn-outline btn-xs file-picker-btn" style="flex:0 0 auto;" onclick="event.stopPropagation()">
             📷 写真変更
-            <input type="file" id="adjustQuickFileInput" accept="image/*,.heic,.heif" style="display:none;" onchange="handleAdjustLocalUpload(event)">
+            <input type="file" id="adjustQuickFileInput" class="file-input-overlay" accept="image/*" onclick="this.value=''; event.stopPropagation();" onchange="handleAdjustLocalUpload(event)">
           </label>
           <button type="button" id="clearEditorImageBtn" class="btn btn-danger btn-xs" style="flex:0 0 auto;" onclick="clearEditorImage()" disabled title="編集中の画像と現像パラメータをクリア">🗑 クリア</button>
         </div>
@@ -4416,9 +4489,9 @@
               <span style="font-size:0.66rem; color:var(--text-muted);">読込・オート・戻す</span>
             </div>
             <div class="adjust-toolbar-4">
-              <label class="btn btn-outline btn-xs" style="cursor:pointer;">
+              <label for="adjustLocalFileInput" class="btn btn-outline btn-xs file-picker-btn" onclick="event.stopPropagation()">
                 元画像（端末から読込）
-                <input type="file" id="adjustLocalFileInput" accept="image/*,.heic,.heif" style="display:none;" onchange="handleAdjustLocalUpload(event)">
+                <input type="file" id="adjustLocalFileInput" class="file-input-overlay" accept="image/*" onclick="this.value=''; event.stopPropagation();" onchange="handleAdjustLocalUpload(event)">
               </label>
               <button type="button" id="autoEnhanceEditorBtn" class="btn btn-secondary btn-xs" onclick="autoEnhanceEditorImage()" disabled>✨ 自動補正（オート）</button>
               <button type="button" id="adjustUndoBtn" class="btn btn-outline btn-xs" onclick="undoAdjust()" disabled>↩ 1手戻す</button>
@@ -5083,9 +5156,9 @@
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
           <button type="button" class="btn btn-secondary btn-sm" onclick="exportBackupJson()">JSONバックアップ</button>
-          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+          <label for="importJsonInput" class="btn btn-outline btn-sm file-picker-btn" onclick="event.stopPropagation()">
             JSONから復元
-            <input type="file" id="importJsonInput" accept=".json" style="display:none;" onchange="importBackupJson(event)">
+            <input type="file" id="importJsonInput" class="file-input-overlay" accept="application/json,.json,text/plain" onclick="this.value=''; event.stopPropagation();" onchange="importBackupJson(event)">
           </label>
         </div>
 
@@ -5231,9 +5304,9 @@
         <div style="flex:1; min-width:0;">
           <div id="mySubjectImgStatus" style="font-size:0.72rem; color:var(--text-muted);">未選択</div>
           <div style="display:flex; gap:5px; margin-top:6px; flex-wrap:wrap;">
-            <label class="btn btn-outline btn-xs" style="cursor:pointer;">
+            <label for="mySubjectImgInput" class="btn btn-outline btn-xs file-picker-btn" onclick="event.stopPropagation()">
               画像を選択
-              <input type="file" id="mySubjectImgInput" accept="image/*,.heic,.heif" style="display:none;" onchange="handleMySubjectImgUpload(event)">
+              <input type="file" id="mySubjectImgInput" class="file-input-overlay" accept="image/*" onclick="this.value=''; event.stopPropagation();" onchange="handleMySubjectImgUpload(event)">
             </label>
             <button type="button" id="mySubjectClearImgBtn" class="btn btn-danger btn-xs" style="display:none;" onclick="clearMySubjectModalImg()">画像解除</button>
           </div>
@@ -6285,7 +6358,7 @@ let appState = {
   safeMargin: true,
   autoEnhance: true,
   saveCategory: 'pc_wall',
-  studioSectionsCollapsed: { mode: false, aspect: false, subject: false, ref: false, chips: false, recipe: false, prompt: false },
+  studioSectionsCollapsed: { mode: false, aspect: false, ref: false, chips: false, recipe: false, prompt: false },
   customPresets: [],
   activeRecipeId: null,
   seedValue: '',
@@ -6635,7 +6708,7 @@ function loadSettings() {
     const sc = JSON.parse(safeGetLS('sc_studioSectionsCollapsed', 'null'));
     if (sc && typeof sc === 'object') {
       appState.studioSectionsCollapsed = {
-        mode: !!sc.mode, aspect: !!sc.aspect, subject: !!sc.subject,
+        mode: !!sc.mode, aspect: !!sc.aspect,
         ref: !!sc.ref, chips: !!sc.chips, recipe: !!sc.recipe, prompt: !!sc.prompt
       };
     }
@@ -10330,22 +10403,18 @@ function updateStudioSectionSummaries() {
   const sAsp = document.getElementById('studioSum-aspect');
   if (sAsp) sAsp.textContent = (asp.id === '9:16' && appState.safeMargin) ? `${asp.ratio} / 安全余白ON` : `${asp.ratio} / ${asp.label}`;
 
-  const sSubj = document.getElementById('studioSum-subject');
-  if (sSubj) {
-    const subj = appState.activeSubjectId ? appState.mySubjects.find(s => s.id === appState.activeSubjectId) : null;
-    sSubj.textContent = subj ? `選択: ${subj.name}` : '未選択';
-  }
-
   const sRef = document.getElementById('studioSum-ref');
   if (sRef) {
+    const activeSubj = appState.activeSubjectId ? appState.mySubjects.find(s => s.id === appState.activeSubjectId) : null;
     const hasStyle = !!appState.refImage2DataUrl;
-    const hasSubj = !!appState.refImageDataUrl;
+    const hasSubj = !!appState.refImageDataUrl || !!activeSubj;
+    const subjLabel = activeSubj ? `👤${activeSubj.name}` : '👤キャラ固定';
     if (hasStyle && hasSubj) {
-      sRef.textContent = '🎨画風 ＋ 👤キャラ固定';
+      sRef.textContent = `🎨画風 ＋ ${subjLabel}`;
     } else if (hasStyle) {
       sRef.textContent = `🎨画風 (${Number(appState.styleWeight ?? 0.6).toFixed(1)})`;
     } else if (hasSubj) {
-      sRef.textContent = `👤キャラ固定 (${Number(appState.subjectWeight ?? 0.8).toFixed(1)})`;
+      sRef.textContent = `${subjLabel} (${Number(appState.subjectWeight ?? 0.8).toFixed(1)})`;
     } else {
       sRef.textContent = 'なし';
     }
@@ -10584,7 +10653,7 @@ function renderMySubjects() {
   const el = document.getElementById('mySubjectsStrip');
   if (!el) return;
   if (!appState.mySubjects.length) {
-    el.innerHTML = `<div style="font-size:0.72rem; color:var(--text-muted); padding:4px 2px;">未登録（「＋ 被写体を登録」でお気に入りの人物・ペット・愛車を保存できます）</div>`;
+    el.innerHTML = `<div style="font-size:0.71rem; color:var(--text-muted); padding:3px 2px;">未登録（「＋ 登録」でお気に入りの人物・ペット・商品を保存できます）</div>`;
     return;
   }
   el.innerHTML = appState.mySubjects.map(s => {
@@ -10606,9 +10675,15 @@ function renderMySubjects() {
 
 function toggleSelectMySubject(id) {
   if (appState.activeSubjectId === id) {
+    const prevSubj = appState.mySubjects.find(s => s.id === id);
     appState.activeSubjectId = null;
+    if (prevSubj && prevSubj.imageDataUrl && appState.refImageDataUrl === prevSubj.imageDataUrl) {
+      clearSubjectRefImage(true);
+    }
     renderMySubjects();
+    updateStudioSectionSummaries();
     updatePromptPreview();
+    scheduleDraftSave();
     showToast('マイ被写体の選択を解除しました');
     return;
   }
@@ -10619,7 +10694,9 @@ function toggleSelectMySubject(id) {
     setRefImage(subj.imageDataUrl, `マイ被写体: ${subj.name}`);
   }
   renderMySubjects();
+  updateStudioSectionSummaries();
   updatePromptPreview();
+  scheduleDraftSave();
   showToast(`マイ被写体「${subj.name}」を選択しました`);
 }
 
@@ -10936,7 +11013,7 @@ function setSubjectRefImage(dataUrl, label = '👤 キャラ固定セット済�
   if (i2p) i2p.style.display = 'inline-flex';
   renderCompositeModeUI();
   syncRefRoleControlsUI();
-  updateStudioAccordionSummaries();
+  updateStudioSectionSummaries();
   if (!silent) {
     updatePromptPreview();
     scheduleDraftSave();
@@ -10946,6 +11023,10 @@ function setSubjectRefImage(dataUrl, label = '👤 キャラ固定セット済�
 function clearSubjectRefImage(silent = false) {
   appState.refImageDataUrl = null;
   appState.refImageLabel = '';
+  if (appState.activeSubjectId) {
+    appState.activeSubjectId = null;
+    renderMySubjects();
+  }
   const thumb = document.getElementById('refImgThumb');
   if (thumb) { thumb.src = ''; thumb.style.display = 'none'; }
   const st = document.getElementById('refImgStatus');
@@ -10956,7 +11037,7 @@ function clearSubjectRefImage(silent = false) {
   if (i2p) i2p.style.display = 'none';
   renderCompositeModeUI();
   syncRefRoleControlsUI();
-  updateStudioAccordionSummaries();
+  updateStudioSectionSummaries();
   if (!silent) {
     updatePromptPreview();
     scheduleDraftSave();
@@ -10976,7 +11057,7 @@ function setStyleRefImage(dataUrl, label = '🎨 画風参照セット済み', s
   if (i2p) i2p.style.display = 'inline-flex';
   renderCompositeModeUI();
   syncRefRoleControlsUI();
-  updateStudioAccordionSummaries();
+  updateStudioSectionSummaries();
   if (!silent) {
     updatePromptPreview();
     scheduleDraftSave();
@@ -10996,7 +11077,7 @@ function clearStyleRefImage(silent = false) {
   if (i2p) i2p.style.display = 'none';
   renderCompositeModeUI();
   syncRefRoleControlsUI();
-  updateStudioAccordionSummaries();
+  updateStudioSectionSummaries();
   if (!silent) {
     updatePromptPreview();
     scheduleDraftSave();
@@ -11030,7 +11111,7 @@ function onStyleWeightInput(val) {
   appState.styleWeight = (Number.isFinite(num) && num >= 0.2 && num <= 1.0) ? Math.round(num * 10) / 10 : 0.6;
   saveMeta();
   syncRefRoleControlsUI();
-  updateStudioAccordionSummaries();
+  updateStudioSectionSummaries();
   updatePromptPreview();
 }
 
@@ -11062,7 +11143,7 @@ function onSubjectWeightInput(val) {
   appState.subjectWeight = (Number.isFinite(num) && num >= 0.4 && num <= 1.0) ? Math.round(num * 10) / 10 : 0.8;
   saveMeta();
   syncRefRoleControlsUI();
-  updateStudioAccordionSummaries();
+  updateStudioSectionSummaries();
   updatePromptPreview();
 }
 
@@ -12261,10 +12342,7 @@ function updateStageInteractiveOverlay() {
 
 
 function handleEditorStageTap(e) {
-  if (!appState.editorResult || !appState.adjustSourceImg) {
-    const inp = document.getElementById('adjustLocalFileInput');
-    if (inp) inp.click();
-  }
+  // Empty stage tap is handled natively via <label id="editorEmpty"> + overlay <input type="file">
 }
 
 function toggleEditorExportAccordion() {
@@ -12399,7 +12477,7 @@ function renderEditorPreviewStage() {
   if (!has) {
     if (previewImg) previewImg.style.display = 'none';
     if (adjCanvas) adjCanvas.style.display = 'none';
-    if (emptyEl) emptyEl.style.display = 'block';
+    if (emptyEl) emptyEl.style.display = 'flex';
     if (cmpBadge) cmpBadge.classList.remove('visible');
     if (metaEl) metaEl.textContent = '画像未読込';
     if (provEl) provEl.textContent = '';
@@ -13782,8 +13860,8 @@ function renderGallery() {
           <button type="button" class="mini-btn" style="grid-column:1/-1;" onclick="openDetailModal(event, '${escapeAttr(s.id)}')">詳細・保存</button>
         </div>
         <div class="card-actions-ref-row">
-          <button type="button" class="mini-btn ref-style-btn" onclick="setSceneAsStyleRef(event, '${escapeAttr(s.id)}')">🎨 画風にセット</button>
-          <button type="button" class="mini-btn ref-subject-btn" onclick="setSceneAsSubjectRef(event, '${escapeAttr(s.id)}')">👤 キャラ固定</button>
+          <button type="button" class="mini-btn ref-style-btn" title="この画像を画風参照（--sref）にセット" onclick="setSceneAsStyleRef(event, '${escapeAttr(s.id)}')">🎨 画風</button>
+          <button type="button" class="mini-btn ref-subject-btn" title="この画像をキャラ・被写体固定（--cref）にセット" onclick="setSceneAsSubjectRef(event, '${escapeAttr(s.id)}')">👤 キャラ</button>
         </div>
       </div>`;
   }).join('');
@@ -18325,8 +18403,8 @@ function renderDraftGrid() {
           <button type="button" class="draft-refine-btn" onclick="openRefinePanel(${idx})">★ 本命モデルで清書</button>
         </div>
         <div class="draft-card-ref-row">
-          <button type="button" onclick="setDraftSlotAsStyleRef(${idx})" title="この画像を画風参照（--sref）にセット">🎨 画風にセット</button>
-          <button type="button" onclick="setDraftSlotAsSubjectRef(${idx})" title="この画像をキャラ固定（--cref）にセット">👤 キャラ固定</button>
+          <button type="button" onclick="setDraftSlotAsStyleRef(${idx})" title="この画像を画風参照（--sref）にセット">🎨 画風</button>
+          <button type="button" onclick="setDraftSlotAsSubjectRef(${idx})" title="この画像をキャラ固定（--cref）にセット">👤 キャラ</button>
         </div>
       </div>`;
   }).join('');
