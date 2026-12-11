@@ -2707,6 +2707,455 @@
     font-size: 0.64rem;
     padding: 0 2px;
   }
+
+  /* ===== HYBRID UPSCALE & A/B COMPARE SLIDER ===== */
+  .gallery-compare-toggle-btn {
+    border-color: rgba(56, 189, 248, 0.35);
+    color: var(--text);
+  }
+  .gallery-compare-toggle-btn.active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(99, 102, 241, 0.28));
+    border-color: #38bdf8;
+    color: #e0f2fe;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+  }
+  .gallery-compare-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.92));
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+  .gallery-compare-slots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex: 1 1 240px;
+  }
+  .compare-slot-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px 4px 5px;
+    border-radius: 10px;
+    background: rgba(11, 15, 25, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    max-width: 210px;
+  }
+  .compare-slot-chip.filled-a {
+    border-color: rgba(56, 189, 248, 0.7);
+    color: #e0f2fe;
+  }
+  .compare-slot-chip.filled-b {
+    border-color: rgba(168, 85, 247, 0.75);
+    color: #f3e8ff;
+  }
+  .compare-slot-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .compare-slot-badge.slot-a {
+    background: #0284c7;
+    color: #fff;
+  }
+  .compare-slot-badge.slot-b {
+    background: #9333ea;
+    color: #fff;
+  }
+  .compare-slot-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #0b0f19;
+  }
+  .compare-slot-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .gallery-compare-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .scene-card.compare-mode {
+    cursor: pointer;
+  }
+  .scene-card.compare-selected-a {
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45) !important;
+  }
+  .scene-card.compare-selected-b {
+    border-color: #a855f7 !important;
+    box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.45) !important;
+  }
+  .compare-select-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 6;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    background: rgba(11, 15, 25, 0.75);
+    color: #cbd5e1;
+    backdrop-filter: blur(4px);
+    pointer-events: none;
+  }
+  .compare-select-badge.is-a {
+    background: #0284c7;
+    border-color: #bae6fd;
+    color: #ffffff;
+  }
+  .compare-select-badge.is-b {
+    background: #9333ea;
+    border-color: #e9d5ff;
+    color: #ffffff;
+  }
+
+  /* Upscale Modal UI */
+  .upscale-engine-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 520px) {
+    .upscale-engine-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .upscale-engine-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.75);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  }
+  .upscale-engine-card:hover {
+    border-color: rgba(56, 189, 248, 0.5);
+  }
+  .upscale-engine-card.active {
+    border-color: #38bdf8;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(99, 102, 241, 0.14));
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+  }
+  .upscale-engine-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .upscale-engine-pill {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    white-space: nowrap;
+  }
+  .upscale-engine-pill.paid {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fcd34d;
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  .upscale-engine-desc {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .upscale-scale-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .upscale-scale-group {
+    display: inline-flex;
+    gap: 6px;
+  }
+  .upscale-scale-btn {
+    padding: 7px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: rgba(11, 15, 25, 0.8);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .upscale-scale-btn.active {
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  .upscale-dim-preview {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+  .upscale-status-box {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(14, 165, 233, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #bae6fd;
+    font-size: 0.8rem;
+    margin-top: 10px;
+  }
+  .upscale-status-box.open {
+    display: flex;
+  }
+  .upscale-spinner {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(56, 189, 248, 0.25);
+    border-top-color: #38bdf8;
+    animation: upscaleSpin 0.8s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes upscaleSpin {
+    to { transform: rotate(360deg); }
+  }
+  .upscale-error-box {
+    display: none;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    color: #fecaca;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    margin-top: 10px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .upscale-error-box.open {
+    display: block;
+  }
+
+  /* A/B Comparison Slider Component */
+  .ab-compare-stage {
+    position: relative;
+    width: 100%;
+    height: min(56vh, 460px);
+    min-height: 240px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #050811;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    cursor: ew-resize;
+  }
+  .ab-compare-stage.is-zoomed {
+    cursor: grab;
+  }
+  .ab-compare-stage.is-zoomed.is-panning {
+    cursor: grabbing;
+  }
+  .ab-compare-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .ab-compare-layer-left {
+    clip-path: inset(0 calc(100% - var(--ab-pos, 50%)) 0 0);
+    -webkit-clip-path: inset(0 calc(100% - var(--ab-pos, 50%)) 0 0);
+    z-index: 2;
+  }
+  .ab-compare-layer-right {
+    z-index: 1;
+  }
+  .ab-compare-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform-origin: center center;
+    transform: translate(var(--ab-pan-x, 0px), var(--ab-pan-y, 0px)) scale(var(--ab-zoom, 1));
+    will-change: transform;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .ab-compare-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--ab-pos, 50%);
+    width: 2px;
+    margin-left: -1px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.85);
+    z-index: 4;
+    pointer-events: none;
+  }
+  .ab-compare-handle {
+    position: absolute;
+    top: 50%;
+    left: var(--ab-pos, 50%);
+    transform: translate(-50%, -50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(11, 15, 25, 0.88);
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    font-weight: 800;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+    z-index: 5;
+    cursor: ew-resize;
+    touch-action: none;
+  }
+  .ab-badge {
+    position: absolute;
+    top: 10px;
+    z-index: 6;
+    max-width: 44%;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: rgba(11, 15, 25, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #f8fafc;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ab-badge-left {
+    left: 10px;
+    border-left: 3px solid #38bdf8;
+  }
+  .ab-badge-right {
+    right: 10px;
+    border-right: 3px solid #a855f7;
+    text-align: right;
+  }
+  .ab-zoom-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(11, 15, 25, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+    font-size: 0.68rem;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .ab-controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+  .ab-zoom-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .ab-zoom-btn {
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.85);
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ab-zoom-btn.active {
+    background: rgba(56, 189, 248, 0.22);
+    border-color: #38bdf8;
+    color: #e0f2fe;
+  }
+  .ab-meta-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+  .ab-meta-card {
+    padding: 7px 9px;
+    border-radius: 9px;
+    background: rgba(15, 23, 42, 0.68);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .ab-meta-card strong {
+    display: block;
+    color: var(--text);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
 </style>
 </head>
 <body>
@@ -2777,6 +3226,18 @@
           <span id="sortTriggerLabel">新しい順</span>
           <span class="caret">▾</span>
         </button>
+        <button type="button" id="galleryCompareToggleBtn" class="trigger-btn gallery-compare-toggle-btn" onclick="toggleGalleryCompareMode()" title="2枚の画像をA/Bスライダーで比較">
+          <span id="galleryCompareToggleLabel">⇄ 2枚比較</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="galleryCompareBar" class="gallery-compare-bar" style="display:none;">
+      <div class="gallery-compare-slots" id="galleryCompareSlots"></div>
+      <div class="gallery-compare-actions">
+        <button type="button" class="btn btn-outline btn-xs" onclick="clearGalleryCompareSelection()">選択クリア</button>
+        <button type="button" id="galleryCompareLaunchBtn" class="btn btn-primary btn-xs" onclick="openGalleryAbCompare()" disabled>⇄ 比較する (0/2)</button>
+        <button type="button" class="btn btn-secondary btn-xs" onclick="toggleGalleryCompareMode(false)">終了</button>
       </div>
     </div>
 
@@ -3369,6 +3830,7 @@
           <button type="button" id="saveJpgBtn" class="btn btn-outline" onclick="downloadCurrentImage('jpg')" disabled>JPG保存</button>
           <button type="button" id="setRef2StudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsStyleRef()" disabled>🎨 画風にセット</button>
           <button type="button" id="setRefStudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsSubjectRef()" disabled>👤 キャラ固定にセット</button>
+          <button type="button" id="upscaleStudioBtn" class="btn btn-accent" onclick="openHybridUpscaleModal('studio')" disabled style="grid-column: 1 / -1;">⬆ アップスケール (RunPod / fal.ai)</button>
           <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
           <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" onclick="sendCurrentToStampFlow()" disabled>StampFlowへ送る</button>
         </div>
@@ -4215,6 +4677,7 @@
 
     <div class="btn-grid-2">
       <button type="button" class="btn btn-primary" onclick="detailAction('open_adjust')" style="grid-column: 1 / -1;">画像補正で開く</button>
+      <button type="button" class="btn btn-accent" onclick="detailAction('upscale')" style="grid-column: 1 / -1;">⬆ アップスケール (RunPod / fal.ai)</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('use_style_ref')">🎨 画風にセット</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('use_subject_ref')">👤 キャラ固定にセット</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('send_stampflow')" style="grid-column: 1 / -1;">StampFlowへ送る</button>
@@ -4438,6 +4901,138 @@
     <div class="btn-grid-2">
       <button type="button" class="btn btn-outline" onclick="closeSaveCustomPresetModal()">キャンセル</button>
       <button type="button" class="btn btn-primary" onclick="saveCustomPresetFromModal()">保存する</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== MODAL: HYBRID UPSCALE ==================== -->
+<div id="hybridUpscaleModal" class="modal-backdrop" style="z-index:235;" onclick="if(event.target===this) closeHybridUpscaleModal()">
+  <div class="modal-box" style="max-width:660px;">
+    <div class="modal-header">
+      <div class="modal-title">⬆ ハイブリッド・アップスケール</div>
+      <button type="button" class="close-btn" onclick="closeHybridUpscaleModal()">×</button>
+    </div>
+
+    <div class="upscale-engine-grid" role="radiogroup" aria-label="アップスケールエンジン選択">
+      <button type="button" id="upscaleEngineRunpodBtn" class="upscale-engine-card active" onclick="selectUpscaleEngine('runpod')">
+        <div class="upscale-engine-title">
+          <span>RunPod (ComfyUI / Real-ESRGAN)</span>
+          <span class="upscale-engine-pill">無料</span>
+        </div>
+        <div class="upscale-engine-desc">Pod起動中におすすめ・直接APIで高精細化</div>
+      </button>
+      <button type="button" id="upscaleEngineFalBtn" class="upscale-engine-card" onclick="selectUpscaleEngine('fal')">
+        <div class="upscale-engine-title">
+          <span>fal.ai (ESRGAN API)</span>
+          <span class="upscale-engine-pill paid">約$0.01</span>
+        </div>
+        <div class="upscale-engine-desc">Pod不要・数秒で完了（従量課金）</div>
+      </button>
+    </div>
+
+    <div class="upscale-scale-row">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-size:0.78rem; font-weight:700; color:var(--text);">拡大倍率</span>
+        <div class="upscale-scale-group">
+          <button type="button" id="upscaleScale2Btn" class="upscale-scale-btn active" onclick="selectUpscaleScale(2)">2倍 (2x)</button>
+          <button type="button" id="upscaleScale4Btn" class="upscale-scale-btn" onclick="selectUpscaleScale(4)">4倍 (4x)</button>
+        </div>
+      </div>
+      <div id="upscaleDimPreview" class="upscale-dim-preview">元画像: —</div>
+    </div>
+
+    <button type="button" id="runUpscaleExecBtn" class="btn btn-primary" style="width:100%;" onclick="executeHybridUpscale()">⬆ アップスケール実行</button>
+
+    <div id="upscaleStatusBox" class="upscale-status-box" role="status" aria-live="polite">
+      <span class="upscale-spinner"></span>
+      <span id="upscaleStatusText">処理中…</span>
+    </div>
+    <div id="upscaleErrorBox" class="upscale-error-box"></div>
+
+    <div id="upscaleResultArea" style="display:none; margin-top:14px;">
+      <div class="ab-compare-stage" id="upscaleAbStage">
+        <div class="ab-compare-layer ab-compare-layer-right">
+          <img id="upscaleAbRightImg" class="ab-compare-img" src="" alt="アップスケール後">
+        </div>
+        <div class="ab-compare-layer ab-compare-layer-left">
+          <img id="upscaleAbLeftImg" class="ab-compare-img" src="" alt="元画像">
+        </div>
+        <div class="ab-compare-divider"></div>
+        <div class="ab-compare-handle" title="左右にドラッグして比較">⇄</div>
+        <div id="upscaleAbLeftBadge" class="ab-badge ab-badge-left">Before</div>
+        <div id="upscaleAbRightBadge" class="ab-badge ab-badge-right">After</div>
+        <div id="upscaleAbZoomHint" class="ab-zoom-hint">左右ドラッグで比較</div>
+      </div>
+
+      <div class="ab-controls-bar">
+        <div class="ab-zoom-group">
+          <span style="font-size:0.72rem; color:var(--text-muted); margin-right:2px;">拡大:</span>
+          <button type="button" class="ab-zoom-btn active" data-ab-zoom="1" onclick="setUpscaleAbZoom(1)">100%</button>
+          <button type="button" class="ab-zoom-btn" data-ab-zoom="2" onclick="setUpscaleAbZoom(2)">200%</button>
+          <button type="button" class="ab-zoom-btn" data-ab-zoom="3" onclick="setUpscaleAbZoom(3)">300%</button>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-outline btn-xs" onclick="resetUpscaleAbView()">中央リセット</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="openUpscaleResultInFullCompare()">全画面比較</button>
+        </div>
+      </div>
+
+      <div id="upscaleResultMeta" style="font-size:0.74rem; color:var(--text-muted); margin-bottom:10px;"></div>
+
+      <div class="btn-grid-2">
+        <button type="button" id="upscaleSaveGalleryBtn" class="btn btn-primary" onclick="saveUpscaledToGallery()">ギャラリーに保存</button>
+        <button type="button" id="upscaleDownloadBtn" class="btn btn-secondary" onclick="downloadUpscaledImage()">PNGダウンロード</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: A/B COMPARE SLIDER ==================== -->
+<div id="abCompareModal" class="modal-backdrop" style="z-index:240;" onclick="if(event.target===this) closeAbCompareModal()">
+  <div class="modal-box" style="max-width:760px;">
+    <div class="modal-header">
+      <div class="modal-title" id="abCompareModalTitle">⇄ A/B 画像比較スライダー</div>
+      <button type="button" class="close-btn" onclick="closeAbCompareModal()">×</button>
+    </div>
+
+    <div class="ab-meta-strip">
+      <div class="ab-meta-card" style="border-left:3px solid #38bdf8;">
+        <strong id="abMetaLeftTitle">A</strong>
+        <span id="abMetaLeftSub">—</span>
+      </div>
+      <div class="ab-meta-card" style="border-left:3px solid #a855f7;">
+        <strong id="abMetaRightTitle">B</strong>
+        <span id="abMetaRightSub">—</span>
+      </div>
+    </div>
+
+    <div class="ab-compare-stage" id="galleryAbStage" style="height:min(62vh, 520px);">
+      <div class="ab-compare-layer ab-compare-layer-right">
+        <img id="galleryAbRightImg" class="ab-compare-img" src="" alt="比較画像B">
+      </div>
+      <div class="ab-compare-layer ab-compare-layer-left">
+        <img id="galleryAbLeftImg" class="ab-compare-img" src="" alt="比較画像A">
+      </div>
+      <div class="ab-compare-divider"></div>
+      <div class="ab-compare-handle" title="左右にドラッグして比較">⇄</div>
+      <div id="galleryAbLeftBadge" class="ab-badge ab-badge-left">A</div>
+      <div id="galleryAbRightBadge" class="ab-badge ab-badge-right">B</div>
+      <div id="galleryAbZoomHint" class="ab-zoom-hint">左右ドラッグで比較</div>
+    </div>
+
+    <div class="ab-controls-bar" style="margin-bottom:0;">
+      <div class="ab-zoom-group">
+        <span style="font-size:0.72rem; color:var(--text-muted); margin-right:2px;">拡大:</span>
+        <button type="button" class="ab-zoom-btn active" data-ab-zoom="1" onclick="setGalleryAbZoom(1)">100%</button>
+        <button type="button" class="ab-zoom-btn" data-ab-zoom="2" onclick="setGalleryAbZoom(2)">200%</button>
+        <button type="button" class="ab-zoom-btn" data-ab-zoom="3" onclick="setGalleryAbZoom(3)">300%</button>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-xs" onclick="swapGalleryAbImages()">⇄ A/B 入替</button>
+        <button type="button" class="btn btn-outline btn-xs" onclick="resetGalleryAbView()">中央リセット</button>
+        <button type="button" class="btn btn-secondary btn-xs" onclick="closeAbCompareModal()">閉じる</button>
+      </div>
     </div>
   </div>
 </div>
@@ -5000,6 +5595,13 @@ let appState = {
   view: 'studio',
   galleryCategory: 'all',
   gallerySort: 'newest',
+  galleryCompareMode: false,
+  galleryCompareIds: [],
+  upscaleEngine: 'runpod',
+  upscaleScale: 2,
+  upscaleBusy: false,
+  upscaleSource: null,
+  upscaleResult: null,
   scenes: [],
   favorites: {},
 
@@ -10105,7 +10707,7 @@ function updateStudioButtons() {
   const has = !!(appState.currentResult && appState.currentResult.dataUrl);
   const hasDrafts = !!(appState.draftGrid && appState.draftGrid.items && appState.draftGrid.items.length > 0);
   const busy = appState.isBusy;
-  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'setRef2StudioBtn', 'studioImg2PromptBtn', 'sendStampFlowBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn'];
+  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'setRef2StudioBtn', 'upscaleStudioBtn', 'studioImg2PromptBtn', 'sendStampFlowBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn'];
   ids.forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = !has;
@@ -12422,14 +13024,26 @@ function renderGallery() {
     return;
   }
 
+  if (typeof renderGalleryCompareBar === 'function') renderGalleryCompareBar();
+  const cmpMode = !!appState.galleryCompareMode;
+  const cmpIds = Array.isArray(appState.galleryCompareIds) ? appState.galleryCompareIds : [];
+
   grid.innerHTML = list.map(s => {
     const isFav = !!appState.favorites[s.id];
     const dims = (s.width && s.height) ? `${s.width}×${s.height}` : (s.aspectId || '');
     const sizeText = formatFileSize(estimateDataUrlBytes(s.dataUrl));
     const dateText = formatSceneDate(s.createdAt, true);
+    const cmpIdx = cmpMode ? cmpIds.indexOf(s.id) : -1;
+    const cmpCardClass = cmpMode
+      ? (' compare-mode' + (cmpIdx === 0 ? ' compare-selected-a' : cmpIdx === 1 ? ' compare-selected-b' : ''))
+      : '';
+    const cmpBadgeHtml = cmpMode
+      ? `<span class="compare-select-badge ${cmpIdx === 0 ? 'is-a' : cmpIdx === 1 ? 'is-b' : ''}">${cmpIdx === 0 ? 'A' : cmpIdx === 1 ? 'B' : '○'}</span>`
+      : '';
     return `
-      <div class="scene-card" onclick="handleGalleryCardTap(event, '${escapeAttr(s.id)}')">
-        <span class="ratio-badge">${escapeHtml(s.aspectId || 'IMG')}</span>
+      <div class="scene-card${cmpCardClass}" onclick="handleGalleryCardTap(event, '${escapeAttr(s.id)}')">
+        ${cmpBadgeHtml}
+        <span class="ratio-badge" ${cmpMode ? 'style="display:none;"' : ''}>${escapeHtml(s.aspectId || 'IMG')}</span>
         <button type="button" class="fav-badge ${isFav ? 'is-fav' : ''}" onclick="toggleFavorite(event, '${escapeAttr(s.id)}')" title="お気に入り">${isFav ? '★' : '☆'}</button>
         <div class="scene-thumb-wrap">
           <img src="${s.dataUrl}" alt="${escapeHtml(s.title || 'scene')}" loading="lazy">
@@ -12456,6 +13070,10 @@ function renderGallery() {
 
 async function handleGalleryCardTap(e, id) {
   if (e.target.closest('button')) return;
+  if (appState.galleryCompareMode) {
+    toggleGalleryCompareSelection(id);
+    return;
+  }
   const scene = appState.scenes.find(x => x.id === id);
   if (!scene) return;
   const flash = document.createElement('div');
@@ -12556,6 +13174,10 @@ async function detailAction(act) {
   if (!scene) return;
   if (act === 'open_adjust') {
     await openSceneInAdjustMode(scene.id);
+    return;
+  }
+  if (act === 'upscale') {
+    openHybridUpscaleModal('gallery', scene);
     return;
   }
   if (act === 'save_vault') {
@@ -14206,6 +14828,920 @@ function escapeAttr(str) {
   return String(str).replace(/['"\\]/g, '');
 }
 
+
+/* ==========================================================================
+   12. A/B COMPARISON SLIDER & HYBRID UPSCALE (RunPod ComfyUI / fal.ai ESRGAN)
+   ========================================================================== */
+class ABCompareController {
+  constructor(cfg) {
+    this.stageEl = document.getElementById(cfg.stageId);
+    this.leftImgEl = document.getElementById(cfg.leftImgId);
+    this.rightImgEl = document.getElementById(cfg.rightImgId);
+    this.leftBadgeEl = document.getElementById(cfg.leftBadgeId);
+    this.rightBadgeEl = document.getElementById(cfg.rightBadgeId);
+    this.hintEl = document.getElementById(cfg.hintId);
+    this.modalEl = document.getElementById(cfg.modalId);
+    this.pos = 50;
+    this.zoom = 1;
+    this.panX = 0;
+    this.panY = 0;
+    this.mode = null; // 'slide' | 'pan'
+    this.activePointerId = null;
+    this.startClientX = 0;
+    this.startClientY = 0;
+    this.startPanX = 0;
+    this.startPanY = 0;
+    this.data = null;
+    this._bindEvents();
+  }
+
+  _bindEvents() {
+    if (!this.stageEl) return;
+    this.stageEl.addEventListener('pointerdown', (e) => {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+      e.preventDefault();
+      this.activePointerId = e.pointerId;
+      try { this.stageEl.setPointerCapture(e.pointerId); } catch (_) {}
+      const rect = this.stageEl.getBoundingClientRect();
+      const hitHandle = !!e.target.closest('.ab-compare-handle');
+      const dividerX = rect.left + (rect.width * this.pos / 100);
+      const nearDivider = Math.abs(e.clientX - dividerX) <= 24;
+
+      if (this.zoom > 1 && !hitHandle && !nearDivider) {
+        this.mode = 'pan';
+        this.startClientX = e.clientX;
+        this.startClientY = e.clientY;
+        this.startPanX = this.panX;
+        this.startPanY = this.panY;
+        this.stageEl.classList.add('is-panning');
+      } else {
+        this.mode = 'slide';
+        this._updatePosFromClientX(e.clientX);
+      }
+    });
+
+    this.stageEl.addEventListener('pointermove', (e) => {
+      if (this.activePointerId !== e.pointerId || !this.mode) return;
+      e.preventDefault();
+      if (this.mode === 'slide') {
+        this._updatePosFromClientX(e.clientX);
+      } else if (this.mode === 'pan') {
+        const dx = e.clientX - this.startClientX;
+        const dy = e.clientY - this.startClientY;
+        this.setPan(this.startPanX + dx, this.startPanY + dy);
+      }
+    });
+
+    const endDrag = (e) => {
+      if (this.activePointerId !== e.pointerId) return;
+      this.mode = null;
+      this.activePointerId = null;
+      this.stageEl.classList.remove('is-panning');
+      try { this.stageEl.releasePointerCapture(e.pointerId); } catch (_) {}
+    };
+    this.stageEl.addEventListener('pointerup', endDrag);
+    this.stageEl.addEventListener('pointercancel', endDrag);
+  }
+
+  _updatePosFromClientX(clientX) {
+    if (!this.stageEl) return;
+    const rect = this.stageEl.getBoundingClientRect();
+    if (!rect.width) return;
+    const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+    this.setPos(pct);
+  }
+
+  setImages(data) {
+    this.data = Object.assign({}, data);
+    if (this.leftImgEl) this.leftImgEl.src = data.leftSrc || '';
+    if (this.rightImgEl) this.rightImgEl.src = data.rightSrc || '';
+    if (this.leftBadgeEl) this.leftBadgeEl.textContent = data.leftLabel || 'A';
+    if (this.rightBadgeEl) this.rightBadgeEl.textContent = data.rightLabel || 'B';
+    this.resetView();
+  }
+
+  setPos(pct) {
+    this.pos = Math.max(0, Math.min(100, Number(pct) || 0));
+    if (this.stageEl) {
+      this.stageEl.style.setProperty('--ab-pos', `${this.pos.toFixed(2)}%`);
+    }
+  }
+
+  setZoom(z) {
+    const next = Math.max(1, Math.min(4, Number(z) || 1));
+    this.zoom = next;
+    if (next <= 1) {
+      this.panX = 0;
+      this.panY = 0;
+    } else {
+      this._clampPan();
+    }
+    this._applyTransform();
+    this._syncZoomButtons();
+  }
+
+  setPan(x, y) {
+    this.panX = Number(x) || 0;
+    this.panY = Number(y) || 0;
+    this._clampPan();
+    this._applyTransform();
+  }
+
+  _clampPan() {
+    if (!this.stageEl || this.zoom <= 1) {
+      this.panX = 0;
+      this.panY = 0;
+      return;
+    }
+    const rect = this.stageEl.getBoundingClientRect();
+    const maxX = (rect.width * (this.zoom - 1)) / 2;
+    const maxY = (rect.height * (this.zoom - 1)) / 2;
+    this.panX = Math.max(-maxX, Math.min(maxX, this.panX));
+    this.panY = Math.max(-maxY, Math.min(maxY, this.panY));
+  }
+
+  _applyTransform() {
+    if (!this.stageEl) return;
+    this.stageEl.style.setProperty('--ab-zoom', String(this.zoom));
+    this.stageEl.style.setProperty('--ab-pan-x', `${this.panX.toFixed(1)}px`);
+    this.stageEl.style.setProperty('--ab-pan-y', `${this.panY.toFixed(1)}px`);
+    this.stageEl.classList.toggle('is-zoomed', this.zoom > 1);
+    if (this.hintEl) {
+      this.hintEl.textContent = this.zoom > 1
+        ? `${Math.round(this.zoom * 100)}% 拡大中：画像ドラッグで移動・中央ハンドルで比較`
+        : '左右ドラッグで比較（200% / 300% 拡大可）';
+    }
+  }
+
+  _syncZoomButtons() {
+    if (!this.modalEl) return;
+    this.modalEl.querySelectorAll('.ab-zoom-btn[data-ab-zoom]').forEach(btn => {
+      const z = Number(btn.getAttribute('data-ab-zoom'));
+      btn.classList.toggle('active', Math.abs(z - this.zoom) < 0.01);
+    });
+  }
+
+  resetView() {
+    this.pos = 50;
+    this.zoom = 1;
+    this.panX = 0;
+    this.panY = 0;
+    if (this.stageEl) {
+      this.stageEl.style.setProperty('--ab-pos', '50%');
+    }
+    this._applyTransform();
+    this._syncZoomButtons();
+  }
+}
+
+let upscaleAbController = null;
+let galleryAbController = null;
+
+function ensureAbControllers() {
+  if (!upscaleAbController) {
+    upscaleAbController = new ABCompareController({
+      stageId: 'upscaleAbStage',
+      leftImgId: 'upscaleAbLeftImg',
+      rightImgId: 'upscaleAbRightImg',
+      leftBadgeId: 'upscaleAbLeftBadge',
+      rightBadgeId: 'upscaleAbRightBadge',
+      hintId: 'upscaleAbZoomHint',
+      modalId: 'hybridUpscaleModal'
+    });
+  }
+  if (!galleryAbController) {
+    galleryAbController = new ABCompareController({
+      stageId: 'galleryAbStage',
+      leftImgId: 'galleryAbLeftImg',
+      rightImgId: 'galleryAbRightImg',
+      leftBadgeId: 'galleryAbLeftBadge',
+      rightBadgeId: 'galleryAbRightBadge',
+      hintId: 'galleryAbZoomHint',
+      modalId: 'abCompareModal'
+    });
+  }
+}
+
+function setUpscaleAbZoom(z) {
+  ensureAbControllers();
+  upscaleAbController.setZoom(z);
+}
+
+function resetUpscaleAbView() {
+  ensureAbControllers();
+  upscaleAbController.resetView();
+}
+
+function setGalleryAbZoom(z) {
+  ensureAbControllers();
+  galleryAbController.setZoom(z);
+}
+
+function resetGalleryAbView() {
+  ensureAbControllers();
+  galleryAbController.resetView();
+}
+
+function closeAbCompareModal() {
+  document.getElementById('abCompareModal')?.classList.remove('open');
+}
+
+function openAbCompareModalWithPayload(payload) {
+  ensureAbControllers();
+  const titleEl = document.getElementById('abCompareModalTitle');
+  if (titleEl) titleEl.textContent = payload.modalTitle || '⇄ A/B 画像比較スライダー';
+  const lt = document.getElementById('abMetaLeftTitle');
+  const ls = document.getElementById('abMetaLeftSub');
+  const rt = document.getElementById('abMetaRightTitle');
+  const rs = document.getElementById('abMetaRightSub');
+  if (lt) lt.textContent = payload.leftTitle || payload.leftLabel || 'A';
+  if (ls) ls.textContent = payload.leftMeta || '—';
+  if (rt) rt.textContent = payload.rightTitle || payload.rightLabel || 'B';
+  if (rs) rs.textContent = payload.rightMeta || '—';
+  galleryAbController.setImages(payload);
+  document.getElementById('abCompareModal')?.classList.add('open');
+}
+
+function swapGalleryAbImages() {
+  ensureAbControllers();
+  if (!galleryAbController || !galleryAbController.data) return;
+  const d = galleryAbController.data;
+  openAbCompareModalWithPayload({
+    modalTitle: d.modalTitle,
+    leftSrc: d.rightSrc,
+    rightSrc: d.leftSrc,
+    leftLabel: d.rightLabel,
+    rightLabel: d.leftLabel,
+    leftTitle: d.rightTitle,
+    rightTitle: d.leftTitle,
+    leftMeta: d.rightMeta,
+    rightMeta: d.leftMeta
+  });
+}
+
+/* ----- Gallery 2-Image Compare Mode ----- */
+function toggleGalleryCompareMode(forceState) {
+  const next = typeof forceState === 'boolean' ? forceState : !appState.galleryCompareMode;
+  appState.galleryCompareMode = next;
+  if (!next) {
+    appState.galleryCompareIds = [];
+  }
+  const btn = document.getElementById('galleryCompareToggleBtn');
+  const lbl = document.getElementById('galleryCompareToggleLabel');
+  if (btn) btn.classList.toggle('active', next);
+  if (lbl) lbl.textContent = next ? '⇄ 比較モード中' : '⇄ 2枚比較';
+  renderGalleryCompareBar();
+  renderGallery();
+  if (next) {
+    showToast('比較したい画像を2枚タップして選択してください');
+  }
+}
+
+function toggleGalleryCompareSelection(id) {
+  if (!id) return;
+  const ids = Array.isArray(appState.galleryCompareIds) ? appState.galleryCompareIds.slice() : [];
+  const idx = ids.indexOf(id);
+  if (idx >= 0) {
+    ids.splice(idx, 1);
+  } else {
+    if (ids.length >= 2) {
+      ids.shift();
+    }
+    ids.push(id);
+  }
+  appState.galleryCompareIds = ids;
+  renderGalleryCompareBar();
+  renderGallery();
+}
+
+function clearGalleryCompareSelection() {
+  appState.galleryCompareIds = [];
+  renderGalleryCompareBar();
+  renderGallery();
+}
+
+function renderGalleryCompareBar() {
+  const bar = document.getElementById('galleryCompareBar');
+  const slotsEl = document.getElementById('galleryCompareSlots');
+  const launchBtn = document.getElementById('galleryCompareLaunchBtn');
+  if (!bar || !slotsEl || !launchBtn) return;
+
+  if (!appState.galleryCompareMode) {
+    bar.style.display = 'none';
+    return;
+  }
+  bar.style.display = 'flex';
+
+  // Drop IDs that no longer exist
+  appState.galleryCompareIds = (appState.galleryCompareIds || []).filter(id =>
+    appState.scenes.some(s => s.id === id)
+  );
+  const ids = appState.galleryCompareIds;
+  const sceneA = ids[0] ? appState.scenes.find(s => s.id === ids[0]) : null;
+  const sceneB = ids[1] ? appState.scenes.find(s => s.id === ids[1]) : null;
+
+  const renderSlot = (slotKey, scene) => {
+    const cls = slotKey === 'A' ? 'slot-a' : 'slot-b';
+    const filledCls = scene ? (slotKey === 'A' ? 'filled-a' : 'filled-b') : '';
+    if (!scene) {
+      return `<div class="compare-slot-chip"><span class="compare-slot-badge ${cls}">${slotKey}</span><span class="compare-slot-name">画像を選択…</span></div>`;
+    }
+    return `<div class="compare-slot-chip ${filledCls}"><span class="compare-slot-badge ${cls}">${slotKey}</span><img class="compare-slot-thumb" src="${scene.dataUrl}" alt=""><span class="compare-slot-name">${escapeHtml(scene.title || '無題')}</span></div>`;
+  };
+
+  slotsEl.innerHTML = renderSlot('A', sceneA) + renderSlot('B', sceneB);
+  launchBtn.disabled = !(sceneA && sceneB);
+  launchBtn.textContent = `⇄ 比較する (${ids.length}/2)`;
+}
+
+function formatCompareSceneMeta(scene) {
+  const dims = (scene.width && scene.height) ? `${scene.width}×${scene.height}` : (scene.aspectId || '—');
+  const model = scene.modelId || scene.provider || '—';
+  return `${dims} / ${model}`;
+}
+
+function openGalleryAbCompare() {
+  const ids = appState.galleryCompareIds || [];
+  if (ids.length < 2) {
+    showToast('比較する画像を2枚選択してください', 'error');
+    return;
+  }
+  const sceneA = appState.scenes.find(s => s.id === ids[0]);
+  const sceneB = appState.scenes.find(s => s.id === ids[1]);
+  if (!sceneA || !sceneB) {
+    showToast('選択された画像が見つかりませんでした', 'error');
+    return;
+  }
+  const badgeA = `A: ${sceneA.modelId || sceneA.provider || sceneA.title || '画像A'}`;
+  const badgeB = `B: ${sceneB.modelId || sceneB.provider || sceneB.title || '画像B'}`;
+  openAbCompareModalWithPayload({
+    modalTitle: '⇄ ギャラリー 2枚比較スライダー',
+    leftSrc: sceneA.dataUrl,
+    rightSrc: sceneB.dataUrl,
+    leftLabel: badgeA,
+    rightLabel: badgeB,
+    leftTitle: `A: ${sceneA.title || '無題のシーン'}`,
+    rightTitle: `B: ${sceneB.title || '無題のシーン'}`,
+    leftMeta: formatCompareSceneMeta(sceneA),
+    rightMeta: formatCompareSceneMeta(sceneB)
+  });
+}
+
+/* ----- Hybrid Upscale (RunPod ComfyUI Real-ESRGAN / fal.ai ESRGAN) ----- */
+function selectUpscaleEngine(engine) {
+  if (appState.upscaleBusy) return;
+  appState.upscaleEngine = engine === 'fal' ? 'fal' : 'runpod';
+  document.getElementById('upscaleEngineRunpodBtn')?.classList.toggle('active', appState.upscaleEngine === 'runpod');
+  document.getElementById('upscaleEngineFalBtn')?.classList.toggle('active', appState.upscaleEngine === 'fal');
+  updateUpscaleDimPreview();
+}
+
+function selectUpscaleScale(scale) {
+  if (appState.upscaleBusy) return;
+  appState.upscaleScale = Number(scale) === 4 ? 4 : 2;
+  document.getElementById('upscaleScale2Btn')?.classList.toggle('active', appState.upscaleScale === 2);
+  document.getElementById('upscaleScale4Btn')?.classList.toggle('active', appState.upscaleScale === 4);
+  updateUpscaleDimPreview();
+}
+
+function updateUpscaleDimPreview() {
+  const el = document.getElementById('upscaleDimPreview');
+  if (!el) return;
+  const src = appState.upscaleSource;
+  if (!src || !src.width || !src.height) {
+    el.textContent = '元画像サイズを取得中…';
+    return;
+  }
+  const s = appState.upscaleScale === 4 ? 4 : 2;
+  el.textContent = `${src.width}×${src.height} → 約 ${src.width * s}×${src.height * s} (${s}x)`;
+}
+
+function setUpscaleStatus(msg, show) {
+  const box = document.getElementById('upscaleStatusBox');
+  const txt = document.getElementById('upscaleStatusText');
+  if (txt && typeof msg === 'string') txt.textContent = msg;
+  if (box) box.classList.toggle('open', !!show);
+}
+
+function setUpscaleError(msg) {
+  const box = document.getElementById('upscaleErrorBox');
+  if (!box) return;
+  if (msg) {
+    box.textContent = msg;
+    box.classList.add('open');
+  } else {
+    box.textContent = '';
+    box.classList.remove('open');
+  }
+}
+
+function closeHybridUpscaleModal() {
+  if (appState.upscaleBusy) {
+    showToast('アップスケール処理中です。完了までお待ちください。');
+    return;
+  }
+  document.getElementById('hybridUpscaleModal')?.classList.remove('open');
+}
+
+async function openHybridUpscaleModal(sourceType, sceneObj) {
+  let src = null;
+  if (sourceType === 'studio') {
+    const cur = appState.currentResult;
+    if (!cur || !cur.dataUrl) {
+      showToast('アップスケールする画像がありません', 'error');
+      return;
+    }
+    src = {
+      sourceType: 'studio',
+      dataUrl: cur.dataUrl,
+      width: cur.width || 0,
+      height: cur.height || 0,
+      title: cur.title || (cur.userPrompt ? cur.userPrompt.slice(0, 18) : '') || 'スタジオ生成画像',
+      prompt: cur.prompt || '',
+      userPrompt: cur.userPrompt || '',
+      negativePrompt: cur.negativePrompt || '',
+      aspectId: cur.aspectId || appState.aspectId || '1:1',
+      category: cur.category || appState.category || 'portrait',
+      provider: cur.provider || getActiveProviderId(),
+      modelId: cur.modelId || getActiveModelId(),
+      seed: cur.seed,
+      filenameBase: cur.filenameBase || '',
+      downloadFilename: cur.downloadFilename || ''
+    };
+  } else if (sourceType === 'gallery' && sceneObj && sceneObj.dataUrl) {
+    src = {
+      sourceType: 'gallery',
+      sourceId: sceneObj.id,
+      dataUrl: sceneObj.dataUrl,
+      width: sceneObj.width || 0,
+      height: sceneObj.height || 0,
+      title: sceneObj.title || '無題のシーン',
+      prompt: sceneObj.prompt || '',
+      userPrompt: sceneObj.userPrompt || '',
+      negativePrompt: sceneObj.negativePrompt || '',
+      aspectId: sceneObj.aspectId || '1:1',
+      category: sceneObj.category || 'portrait',
+      provider: sceneObj.provider || '',
+      modelId: sceneObj.modelId || '',
+      seed: sceneObj.seed,
+      filenameBase: sceneObj.filenameBase || '',
+      downloadFilename: sceneObj.downloadFilename || ''
+    };
+  }
+
+  if (!src) {
+    showToast('対象画像を読み込めませんでした', 'error');
+    return;
+  }
+
+  if (!src.width || !src.height) {
+    try {
+      const img = await loadImage(src.dataUrl);
+      src.width = img.naturalWidth || img.width || 0;
+      src.height = img.naturalHeight || img.height || 0;
+    } catch (_) {}
+  }
+
+  appState.upscaleSource = src;
+  appState.upscaleResult = null;
+  appState.upscaleBusy = false;
+
+  // Smart default engine: RunPod if configured, else fal.ai if configured, else RunPod
+  const hasPod = !!getRunPodPodBaseUrl();
+  const hasFal = !!(appState.falApiKey && appState.falApiKey.trim());
+  const defaultEngine = hasPod ? 'runpod' : (hasFal ? 'fal' : 'runpod');
+  selectUpscaleEngine(defaultEngine);
+  selectUpscaleScale(2);
+
+  setUpscaleStatus('', false);
+  setUpscaleError('');
+  const resultArea = document.getElementById('upscaleResultArea');
+  if (resultArea) resultArea.style.display = 'none';
+  const execBtn = document.getElementById('runUpscaleExecBtn');
+  if (execBtn) {
+    execBtn.disabled = false;
+    execBtn.textContent = '⬆ アップスケール実行';
+  }
+  const saveBtn = document.getElementById('upscaleSaveGalleryBtn');
+  if (saveBtn) {
+    saveBtn.disabled = false;
+    saveBtn.textContent = 'ギャラリーに保存';
+  }
+
+  document.getElementById('hybridUpscaleModal')?.classList.add('open');
+}
+
+function buildUpscaledFilenameBase(src, scale) {
+  const rawBase = resolveAutoFilenameBase({
+    explicitBase: src.filenameBase || '',
+    englishPrompt: src.prompt || '',
+    userPrompt: src.userPrompt || src.title || ''
+  });
+  const stripped = String(rawBase || 'sceneflow_image').replace(/_up[24]x$/i, '');
+  return `${stripped}_up${scale}x`;
+}
+
+async function runRunPodComfyUpscale(dataUrl, scale, onStatus) {
+  const podBaseUrl = getRunPodPodBaseUrl();
+  if (!podBaseUrl) {
+    throw new Error('設定画面で RunPod Pod の ComfyUI URL（または Pod ID）を登録してください。');
+  }
+
+  if (onStatus) onStatus('RunPod (ComfyUI) へ元画像をアップロード中…');
+  const blob = await dataUrlToFormatBlob(dataUrl, 'png');
+  const uploadName = `sceneflow_up_src_${Date.now()}.png`;
+  const formData = new FormData();
+  formData.append('image', blob, uploadName);
+  formData.append('type', 'input');
+  formData.append('overwrite', 'true');
+
+  let uploadRes;
+  try {
+    uploadRes = await fetch(`${podBaseUrl}/upload/image`, {
+      method: 'POST',
+      body: formData
+    });
+  } catch (netErr) {
+    throw new Error(`RunPod ComfyUI (/upload/image) への接続に失敗しました。Pod が起動中か確認してください。（${netErr.message || netErr}）`);
+  }
+
+  const uploadText = await uploadRes.text();
+  let uploadData = {};
+  try { uploadData = JSON.parse(uploadText); } catch (_) {}
+  if (!uploadRes.ok || !uploadData.name) {
+    throw new Error(`ComfyUI 画像アップロード失敗 (HTTP ${uploadRes.status}): ${uploadText.slice(0, 240)}`);
+  }
+
+  const uploadedImageRef = uploadData.subfolder
+    ? `${uploadData.subfolder}/${uploadData.name}`
+    : uploadData.name;
+
+  // Standard ComfyUI nodes only: LoadImage -> UpscaleModelLoader -> ImageUpscaleWithModel -> (ImageScaleBy 0.5 for 2x) -> SaveImage
+  const workflow = {
+    '1': {
+      class_type: 'LoadImage',
+      inputs: {
+        image: uploadedImageRef,
+        upload: 'image'
+      }
+    },
+    '2': {
+      class_type: 'UpscaleModelLoader',
+      inputs: {
+        model_name: 'RealESRGAN_x4plus.pth'
+      }
+    },
+    '3': {
+      class_type: 'ImageUpscaleWithModel',
+      inputs: {
+        upscale_model: ['2', 0],
+        image: ['1', 0]
+      }
+    }
+  };
+
+  if (Number(scale) === 2) {
+    workflow['4'] = {
+      class_type: 'ImageScaleBy',
+      inputs: {
+        image: ['3', 0],
+        upscale_method: 'lanczos',
+        scale_by: 0.5
+      }
+    };
+    workflow['9'] = {
+      class_type: 'SaveImage',
+      inputs: {
+        images: ['4', 0],
+        filename_prefix: 'sceneflow_upscale'
+      }
+    };
+  } else {
+    workflow['9'] = {
+      class_type: 'SaveImage',
+      inputs: {
+        images: ['3', 0],
+        filename_prefix: 'sceneflow_upscale'
+      }
+    };
+  }
+
+  const clientId = 'sceneflow_up_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+  if (onStatus) onStatus(`RunPod (Real-ESRGAN ${scale}x) ワークフローを実行中…`);
+
+  let promptData;
+  try {
+    promptData = await safeFetchJson(`${podBaseUrl}/prompt`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: workflow, client_id: clientId })
+    }, 'runpod', 45000);
+  } catch (err) {
+    const raw = `${err.message || ''} ${err.rawResponse || ''}`;
+    if (/RealESRGAN_x4plus|UpscaleModelLoader|value_not_in_list/i.test(raw)) {
+      throw new Error('RunPod側に RealESRGAN_x4plus.pth が未配置です。\nComfyUI の models/upscale_models/ フォルダに RealESRGAN_x4plus.pth を配置してから再実行してください。');
+    }
+    throw err;
+  }
+
+  if (promptData?.node_errors && Object.keys(promptData.node_errors).length > 0) {
+    const errJson = JSON.stringify(promptData.node_errors);
+    if (/RealESRGAN_x4plus|UpscaleModelLoader|value_not_in_list/i.test(errJson)) {
+      throw new Error('RunPod側に RealESRGAN_x4plus.pth が未配置です。\nComfyUI の models/upscale_models/ フォルダに RealESRGAN_x4plus.pth を配置してから再実行してください。');
+    }
+    throw new Error('ComfyUI ワークフロー検証エラー: ' + errJson.slice(0, 360));
+  }
+
+  const promptId = promptData && promptData.prompt_id;
+  if (!promptId) {
+    throw new Error('ComfyUI /prompt から prompt_id が返されませんでした。');
+  }
+
+  const historyUrl = `${podBaseUrl}/history/${encodeURIComponent(promptId)}`;
+  const startedAt = Date.now();
+  let transientErrors = 0;
+
+  for (let attempt = 0; attempt < 150; attempt++) {
+    if (attempt > 0) {
+      await new Promise(r => setTimeout(r, 1500));
+    }
+    let histData;
+    try {
+      histData = await safeFetchJson(historyUrl, { method: 'GET' }, 'runpod', 25000);
+      transientErrors = 0;
+    } catch (pollErr) {
+      transientErrors++;
+      if (transientErrors >= 4) throw pollErr;
+      if (onStatus) onStatus(`ComfyUI 履歴ポーリング再試行中… (${transientErrors}/3)`);
+      continue;
+    }
+
+    const elapsedSec = Math.round((Date.now() - startedAt) / 1000);
+    const entry = histData && histData[promptId];
+    if (!entry) {
+      if (onStatus) onStatus(`RunPod (Real-ESRGAN ${scale}x) 処理中… (${elapsedSec}秒)`);
+      continue;
+    }
+
+    const statusStr = String(entry?.status?.status_str || '').toLowerCase();
+    if (statusStr === 'error') {
+      const msgs = Array.isArray(entry?.status?.messages) ? entry.status.messages : [];
+      const errEntry = msgs.find(m => Array.isArray(m) && m[0] === 'execution_error');
+      const detail = errEntry && errEntry[1]
+        ? `${errEntry[1].node_type || ''}: ${errEntry[1].exception_message || JSON.stringify(errEntry[1])}`
+        : 'ComfyUI 実行エラーが発生しました';
+      if (/RealESRGAN_x4plus|upscale_models|UpscaleModelLoader/i.test(detail)) {
+        throw new Error('RunPod側に RealESRGAN_x4plus.pth が未配置です。\nComfyUI の models/upscale_models/ フォルダに RealESRGAN_x4plus.pth を配置してから再実行してください。');
+      }
+      throw new Error(`ComfyUI アップスケールエラー: ${detail}`);
+    }
+
+    const imgMeta = extractComfyHistoryImageMeta(entry);
+    if (imgMeta && imgMeta.filename) {
+      if (onStatus) onStatus('アップスケール画像を取得中…');
+      const params = new URLSearchParams({
+        filename: String(imgMeta.filename),
+        subfolder: String(imgMeta.subfolder || ''),
+        type: String(imgMeta.type || 'output')
+      });
+      const viewUrl = `${podBaseUrl}/view?${params.toString()}`;
+      const resultDataUrl = await fetchImageUrlAsSafeDataUrl(viewUrl, 'runpod', 60000);
+      return {
+        dataUrl: resultDataUrl,
+        engineLabel: 'RunPod Real-ESRGAN',
+        costDelta: 0
+      };
+    }
+
+    if (onStatus) onStatus(`RunPod (Real-ESRGAN ${scale}x) 出力待機中… (${elapsedSec}秒)`);
+  }
+
+  throw new Error('RunPod ComfyUI アップスケールがタイムアウトしました。');
+}
+
+async function runFalEsrganUpscale(dataUrl, scale, onStatus) {
+  const apiKey = (appState.falApiKey || '').trim();
+  if (!apiKey) {
+    throw new Error('設定画面で fal.ai APIキーを登録してください。');
+  }
+
+  const endpoint = 'https://fal.run/fal-ai/esrgan';
+  if (onStatus) onStatus(`fal.ai (ESRGAN ${scale}x) でアップスケール中…`);
+
+  let data = await safeFetchJson(endpoint, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Key ${apiKey}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      image_url: dataUrl,
+      scale: Number(scale) === 4 ? 4 : 2
+    })
+  }, 'fal', 120000);
+
+  if (data && (data.request_id || data.status_url) && !extractFalImageSrc(data)) {
+    data = await pollFalQueue({
+      cleanModel: 'fal-ai/esrgan',
+      apiKey,
+      statusUrl: data.status_url,
+      responseUrl: data.response_url,
+      requestId: data.request_id,
+      onStatus
+    });
+  }
+
+  const imgSrc = extractFalImageSrc(data);
+  if (!imgSrc) {
+    throw new Error('fal.ai ESRGAN から画像URLが返されませんでした。');
+  }
+
+  if (onStatus) onStatus('アップスケール画像を取得中…');
+  const resultDataUrl = await fetchImageUrlAsSafeDataUrl(imgSrc, 'fal', 60000);
+
+  // Add $0.01 to estimated cost counter
+  appState.estCost = +(Number(appState.estCost || 0) + 0.01).toFixed(4);
+  saveMeta();
+  updateStatsUI();
+
+  return {
+    dataUrl: resultDataUrl,
+    engineLabel: 'fal.ai ESRGAN',
+    costDelta: 0.01
+  };
+}
+
+async function executeHybridUpscale() {
+  if (appState.upscaleBusy) return;
+  const src = appState.upscaleSource;
+  if (!src || !src.dataUrl) {
+    showToast('元画像が見つかりません', 'error');
+    return;
+  }
+
+  const engine = appState.upscaleEngine === 'fal' ? 'fal' : 'runpod';
+  const scale = appState.upscaleScale === 4 ? 4 : 2;
+  const execBtn = document.getElementById('runUpscaleExecBtn');
+  const resultArea = document.getElementById('upscaleResultArea');
+
+  appState.upscaleBusy = true;
+  if (execBtn) {
+    execBtn.disabled = true;
+    execBtn.textContent = 'アップスケール実行中…';
+  }
+  setUpscaleError('');
+  setUpscaleStatus('準備中…', true);
+  if (resultArea) resultArea.style.display = 'none';
+
+  try {
+    const out = engine === 'fal'
+      ? await runFalEsrganUpscale(src.dataUrl, scale, (msg) => setUpscaleStatus(msg, true))
+      : await runRunPodComfyUpscale(src.dataUrl, scale, (msg) => setUpscaleStatus(msg, true));
+
+    const outImg = await loadImage(out.dataUrl);
+    const outW = outImg.naturalWidth || outImg.width || 0;
+    const outH = outImg.naturalHeight || outImg.height || 0;
+
+    const filenameBase = buildUpscaledFilenameBase(src, scale);
+    const downloadFilename = buildDownloadFilename({
+      filenameBase,
+      ext: 'png',
+      ts: Date.now()
+    });
+
+    appState.upscaleResult = {
+      dataUrl: out.dataUrl,
+      width: outW,
+      height: outH,
+      scale,
+      engine,
+      engineLabel: out.engineLabel,
+      costDelta: out.costDelta,
+      filenameBase,
+      downloadFilename,
+      saved: false
+    };
+
+    ensureAbControllers();
+    const beforeDim = (src.width && src.height) ? `${src.width}×${src.height}` : '元画像';
+    const afterDim = (outW && outH) ? `${outW}×${outH}` : `${scale}x`;
+    upscaleAbController.setImages({
+      leftSrc: src.dataUrl,
+      rightSrc: out.dataUrl,
+      leftLabel: `Before (${beforeDim})`,
+      rightLabel: `After ${scale}x (${afterDim})`
+    });
+
+    const metaEl = document.getElementById('upscaleResultMeta');
+    if (metaEl) {
+      const sizeText = formatFileSize(estimateDataUrlBytes(out.dataUrl));
+      const costNote = out.costDelta > 0 ? ` / コスト +$${out.costDelta.toFixed(2)}` : ' / 無料';
+      metaEl.textContent = `${out.engineLabel} (${scale}x): ${beforeDim} → ${afterDim} (${sizeText}${costNote})`;
+    }
+
+    const saveBtn = document.getElementById('upscaleSaveGalleryBtn');
+    if (saveBtn) {
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'ギャラリーに保存';
+    }
+
+    if (resultArea) resultArea.style.display = 'block';
+    setUpscaleStatus('', false);
+    showToast(`アップスケール (${scale}x) が完了しました！`);
+  } catch (err) {
+    setUpscaleStatus('', false);
+    setUpscaleError(err?.message || String(err));
+    showToast('アップスケールに失敗しました', 'error');
+  } finally {
+    appState.upscaleBusy = false;
+    if (execBtn) {
+      execBtn.disabled = false;
+      execBtn.textContent = '⬆ アップスケール実行';
+    }
+  }
+}
+
+function openUpscaleResultInFullCompare() {
+  const src = appState.upscaleSource;
+  const res = appState.upscaleResult;
+  if (!src || !res) return;
+  const beforeDim = (src.width && src.height) ? `${src.width}×${src.height}` : '—';
+  const afterDim = (res.width && res.height) ? `${res.width}×${res.height}` : '—';
+  openAbCompareModalWithPayload({
+    modalTitle: `⇄ アップスケール前後比較 (${res.scale}x)`,
+    leftSrc: src.dataUrl,
+    rightSrc: res.dataUrl,
+    leftLabel: `Before (${beforeDim})`,
+    rightLabel: `After ${res.scale}x (${afterDim})`,
+    leftTitle: `Before: ${src.title || '元画像'}`,
+    rightTitle: `After: ${res.engineLabel} (${res.scale}x)`,
+    leftMeta: `${beforeDim} / ${src.modelId || src.provider || '—'}`,
+    rightMeta: `${afterDim} / ${res.engineLabel}`
+  });
+}
+
+async function saveUpscaledToGallery() {
+  const src = appState.upscaleSource;
+  const res = appState.upscaleResult;
+  if (!src || !res || !res.dataUrl) return;
+  if (res.saved) {
+    showToast('すでにギャラリーに保存済みです');
+    return;
+  }
+
+  const suffix = `_up${res.scale}x`;
+  const baseTitle = String(src.title || '無題のシーン').replace(/\s*\(up[24]x\)$/i, '').replace(/_up[24]x$/i, '');
+  const now = Date.now();
+  const newScene = {
+    id: 'scene_' + now + '_' + Math.random().toString(36).slice(2, 7),
+    title: `${baseTitle} (up${res.scale}x)`,
+    category: src.category || 'portrait',
+    aspectId: src.aspectId || '1:1',
+    prompt: src.prompt || '',
+    userPrompt: src.userPrompt || '',
+    negativePrompt: src.negativePrompt || '',
+    provider: res.engine === 'fal' ? 'fal' : 'runpod',
+    modelId: res.engine === 'fal' ? `fal-ai/esrgan (${res.scale}x)` : `RealESRGAN_x4plus (${res.scale}x)`,
+    seed: src.seed,
+    width: res.width || 0,
+    height: res.height || 0,
+    filenameBase: res.filenameBase,
+    downloadFilename: res.downloadFilename,
+    upscaledFrom: src.sourceId || '',
+    upscaleFactor: res.scale,
+    dataUrl: res.dataUrl,
+    createdAt: now
+  };
+
+  try {
+    await dbPut(newScene);
+    appState.scenes.unshift(newScene);
+    res.saved = true;
+    renderGallery();
+    updateStatsUI();
+    const saveBtn = document.getElementById('upscaleSaveGalleryBtn');
+    if (saveBtn) {
+      saveBtn.disabled = true;
+      saveBtn.textContent = `✓ 保存済み (${suffix})`;
+    }
+    showToast(`ギャラリーに新規保存しました (${res.downloadFilename})`);
+  } catch (err) {
+    showToast('ギャラリー保存に失敗しました: ' + (err?.message || err), 'error');
+  }
+}
+
+async function downloadUpscaledImage() {
+  const res = appState.upscaleResult;
+  if (!res || !res.dataUrl) return;
+  try {
+    const blob = await dataUrlToFormatBlob(res.dataUrl, 'png');
+    downloadBlob(blob, res.downloadFilename || `sceneflow_up${res.scale}x.png`);
+    showToast(`ダウンロードしました (${res.downloadFilename})`);
+  } catch (err) {
+    showToast('ダウンロードに失敗しました: ' + (err?.message || err), 'error');
+  }
+}
+
 /* ==========================================================================
    11. INIT & KEYBOARD
    ========================================================================== */
@@ -14226,7 +15762,9 @@ window.addEventListener('keydown', (e) => {
     promptVaultModal: closePromptVaultModal,
     saveCustomPresetModal: closeSaveCustomPresetModal,
     img2PromptModal: closeImg2PromptModal,
-    aiErrorModal: closeAiErrorModal
+    aiErrorModal: closeAiErrorModal,
+    hybridUpscaleModal: closeHybridUpscaleModal,
+    abCompareModal: closeAbCompareModal
   }[topModal.id];
   if (closer) closer();
   else topModal.classList.remove('open');
