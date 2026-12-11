@@ -6928,8 +6928,8 @@ async function callImageToPromptApi(dataUrl, onStatus) {
   if (pid === 'gemini') {
     const m = dataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
     if (!m) throw new Error('解析可能なBase64画像データではありません');
-    const modelId = 'gemini-2.5-flash';
-    if (onStatus) onStatus('Gemini (gemini-2.5-flash) で画像を解析中…');
+    const modelId = 'gemini-3.5-flash-lite';
+    if (onStatus) onStatus('Gemini (gemini-3.5-flash-lite) で画像を解析中…');
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const data = await safeFetchJson(endpoint, {
       method: 'POST',
@@ -6946,7 +6946,7 @@ async function callImageToPromptApi(dataUrl, onStatus) {
     const parts = data?.candidates?.[0]?.content?.parts || [];
     const text = parts.map(p => p.text || '').join(' ').trim();
     if (!text) throw new Error('Geminiからプロンプトテキストを取得できませんでした');
-    return { text, modelLabel: 'Gemini / gemini-2.5-flash' };
+    return { text, modelLabel: 'Gemini / gemini-3.5-flash-lite' };
   }
 
   if (pid === 'alibaba') {
@@ -7305,8 +7305,8 @@ async function callProviderTextTranslation(pid, trimmedText, onStatus, mode = 'p
   const sysInst = mode === 'neg' ? TRANSLATE_NEGATIVE_PROMPT_INSTRUCTION : TRANSLATE_USER_PROMPT_INSTRUCTION;
 
   if (pid === 'gemini') {
-    const modelId = 'gemini-2.5-flash';
-    if (onStatus) onStatus('Gemini (gemini-2.5-flash) で入力プロンプトを英語へ翻訳中…');
+    const modelId = 'gemini-3.5-flash-lite';
+    if (onStatus) onStatus('Gemini (gemini-3.5-flash-lite) で入力プロンプトを英語へ翻訳中…');
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const data = await safeFetchJson(endpoint, {
       method: 'POST',
@@ -7616,7 +7616,7 @@ function estimateGeminiFlashTextCost(usageMetadata) {
   const inTok = Number(usageMetadata?.promptTokenCount) || 0;
   const outTok = Number(usageMetadata?.candidatesTokenCount) || 0;
   if (inTok > 0 || outTok > 0) {
-    // gemini-2.5-flash pricing estimate: $0.15 / 1M input, $0.60 / 1M output
+    // gemini-3.5-flash-lite pricing estimate: $0.15 / 1M input, $0.60 / 1M output
     const calc = (inTok / 1000000) * 0.15 + (outTok / 1000000) * 0.60;
     return Math.max(0.0001, calc);
   }
@@ -7734,7 +7734,7 @@ async function optimizePromptToEnglish() {
   }
 
   try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
     const data = await safeFetchJson(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
