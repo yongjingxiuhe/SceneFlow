@@ -1836,6 +1836,122 @@
         padding: 5px 6px;
       }
     }
+    /* --- English Prompt Optimizer & Collapsible Confirmation Box --- */
+    .en-opt-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 7px;
+      flex-wrap: wrap;
+    }
+    .en-opt-action-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .en-opt-box {
+      margin-top: 7px;
+      background: rgba(11, 15, 25, 0.72);
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .en-opt-box.has-content {
+      border-color: rgba(6, 182, 212, 0.65);
+      box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.16) inset;
+    }
+    .en-opt-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      cursor: pointer;
+      user-select: none;
+      background: rgba(28, 36, 54, 0.52);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .en-opt-box-head:hover {
+      color: var(--text);
+      background: rgba(37, 48, 71, 0.62);
+    }
+    .en-opt-box-head-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .en-opt-box-caret {
+      display: inline-block;
+      width: 11px;
+      color: var(--secondary);
+      transition: transform 0.15s;
+      flex-shrink: 0;
+    }
+    .en-opt-box.collapsed .en-opt-box-caret {
+      transform: rotate(-90deg);
+    }
+    .en-opt-box-body {
+      padding: 8px 9px 9px;
+      border-top: 1px solid rgba(38, 49, 72, 0.7);
+    }
+    .en-opt-box.collapsed .en-opt-box-body {
+      display: none;
+    }
+    .en-opt-status-pill {
+      font-size: 0.63rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.18);
+      color: #67e8f9;
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      white-space: nowrap;
+    }
+    .en-opt-status-pill.is-empty {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+    .en-opt-filename-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .en-opt-filename-bar.visible {
+      display: flex;
+    }
+    .en-opt-filename-val {
+      color: #34d399;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .detail-filename-line {
+      font-size: 0.69rem;
+      color: #34d399;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      text-align: center;
+      margin-bottom: 6px;
+      word-break: break-all;
+    }
+
     /* --- Prompt Clear Toolbar & Preset Recipes --- */
     .prompt-input-toolbar {
       display: flex;
@@ -2864,6 +2980,37 @@
             </div>
             <textarea id="scenePromptInput" class="form-textarea" placeholder="例：雨上がりの渋谷の裏通り、水たまりに映るネオン、傘をさす後ろ姿 / 朝焼けの富士山と湖面の逆さ富士" oninput="updatePromptPreview()"></textarea>
 
+            <div class="en-opt-action-row">
+              <div class="en-opt-action-left">
+                <button type="button" id="optimizePromptBtn" class="btn btn-secondary btn-xs" onclick="optimizePromptToEnglish()" title="Gemini APIで選択中プロバイダに最適な英語プロンプト＋英語ファイル名を生成">
+                  ✨ 最適化して英語化
+                </button>
+                <span id="optimizeTargetBadge" style="font-size:0.66rem; color:var(--text-muted); font-weight:700;">対象: Alibaba</span>
+              </div>
+              <button type="button" id="toggleEnOptBoxBtn" class="btn btn-outline btn-xs" onclick="toggleEnglishPromptBox()">英語確認欄を開く</button>
+            </div>
+
+            <div id="englishPromptBoxWrap" class="en-opt-box collapsed">
+              <div class="en-opt-box-head" onclick="toggleEnglishPromptBox()">
+                <div class="en-opt-box-head-left">
+                  <span class="en-opt-box-caret">▾</span>
+                  <span>英語プロンプト確認・編集</span>
+                  <span id="enOptStatusPill" class="en-opt-status-pill is-empty">未入力</span>
+                </div>
+                <button type="button" class="btn btn-outline btn-xs prompt-clear-btn" onclick="event.stopPropagation(); clearEnglishPromptBox()" title="英語プロンプトと自動ファイル名をクリア">× クリア</button>
+              </div>
+              <div class="en-opt-box-body">
+                <div class="prompt-input-toolbar">
+                  <span id="optimizedEnglishPromptCharCount" class="prompt-char-count">0文字（入力時は自動でこちらを優先送信）</span>
+                </div>
+                <textarea id="optimizedEnglishPromptInput" class="form-textarea" style="min-height:84px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" placeholder="「✨ 最適化して英語化」を押すと、選択中プロバイダ向けの英語プロンプトがここに入ります。手動編集もそのまま送信されます。" oninput="onOptimizedEnglishPromptInput()"></textarea>
+                <div id="enOptFilenameBar" class="en-opt-filename-bar">
+                  <span>📁 自動ファイル名:</span>
+                  <span id="enOptFilenameVal" class="en-opt-filename-val"></span>
+                </div>
+              </div>
+            </div>
+
             <details class="prompt-preview-box" style="margin-top:8px;">
               <summary>ネガティブプロンプト（除外したい要素・任意）</summary>
               <div id="negativePresetChips" class="neg-chip-bar"></div>
@@ -3648,27 +3795,21 @@
           </div>
         </div>
 
-        <!-- RUNPOD (COMFYUI POD / SERVERLESS) -->
+        <!-- RUNPOD (GPU POD COMFYUI DIRECT API ONLY) -->
         <div id="providerSettingsRunpod" style="display:none;">
           <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0; line-height:1.48;">
-            RunPod GPU Pod 上の ComfyUI（直接API）または Serverless（<code>worker-comfyui</code>）と連携し、<strong>FLUX.1 [dev] + 3段LoRA</strong> で非同期画像生成します。設定はブラウザ内およびJSONバックアップに保存されます（APIキー除く）。
+            RunPod GPU Pod 上の ComfyUI（直接API・プロキシ非経由）と連携し、<strong>FLUX.1 [dev] + 3段LoRA</strong> で非同期画像生成します。設定はブラウザ内およびJSONバックアップに保存されます。
           </p>
-
-          <h3><span>接続方式（Pod 直接API / Serverless 切替）</span></h3>
-          <div id="runpodModeSegment" class="segment-2">
-            <button type="button" data-rpmode="pod" class="active" onclick="selectRunpodMode('pod')">GPU Pod (ComfyUI 直接API)</button>
-            <button type="button" data-rpmode="serverless" onclick="selectRunpodMode('serverless')">Serverless (worker-comfyui)</button>
-          </div>
 
           <!-- POD DIRECT API SETTINGS -->
           <div id="runpodPodSettingsWrap">
             <div class="settings-sub-box" style="margin-top:8px;">
               <div class="settings-sub-box-title">
                 <span>RunPod Pod ComfyUI プロキシURL / Pod ID（必須）</span>
-                <span style="font-size:0.66rem; color:var(--text-muted);">APIキー不要</span>
+                <span style="font-size:0.66rem; color:var(--text-muted);">直接接続固定・APIキー不要</span>
               </div>
               <p class="settings-sub-desc">
-                <code>https://&lt;Pod-ID&gt;-8188.proxy.runpod.net</code> または <code>Pod ID</code> のみを入力します（自動でURL形式に補完されます）。
+                <code>https://&lt;Pod-ID&gt;-8188.proxy.runpod.net</code> または <code>Pod ID</code> のみを入力します（自動でURL形式・末尾スラッシュを正規化します）。
               </p>
               <div class="api-key-row" style="margin-bottom:7px;">
                 <input type="text" id="runpodPodUrlInput" class="form-input" placeholder="https://xxxx-8188.proxy.runpod.net または Pod ID">
@@ -3682,58 +3823,6 @@
                 </div>
                 <button type="button" id="runpodPodTestBtn" class="btn btn-outline btn-xs" onclick="testRunpodPodConnection()">🔌 接続テスト</button>
               </div>
-            </div>
-          </div>
-
-          <!-- SERVERLESS SETTINGS -->
-          <div id="runpodServerlessSettingsWrap" style="display:none;">
-            <div class="api-key-row" style="margin-top:8px;">
-              <input type="password" id="runpodApiKeyInput" class="form-input" placeholder="rpa_...（RunPod APIキーを入力）">
-              <button type="button" class="btn btn-outline btn-sm" onclick="toggleKeyVis('runpodApiKeyInput')">表示</button>
-            </div>
-            <button type="button" class="btn btn-primary btn-sm" onclick="saveProviderApiKey('runpod')">RunPod APIキーを保存</button>
-
-            <div class="settings-sub-box" style="margin-top:10px;">
-              <div class="settings-sub-box-title">
-                <span>RunPod Endpoint ID（必須）</span>
-                <span style="font-size:0.66rem; color:var(--text-muted);">Serverless ID</span>
-              </div>
-              <p class="settings-sub-desc">
-                RunPodコンソールの Serverless Endpoint ID（例：<code>abc123xyz</code>）を入力します。
-              </p>
-              <div class="api-key-row" style="margin-bottom:7px;">
-                <input type="text" id="runpodEndpointIdInput" class="form-input" placeholder="abc123xyz（Endpoint ID）">
-                <button type="button" class="btn btn-secondary btn-sm" onclick="saveRunpodEndpointId()">保存</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="clearRunpodEndpointId()">消去</button>
-              </div>
-              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <span style="font-size:0.68rem; color:var(--text-muted); font-weight:700;">接続先エンドポイント:</span>
-                <span id="runpodEndpointPill" class="endpoint-pill">未設定（Endpoint IDを入力してください）</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- CORS PROXY ROUTING FOR RUNPOD -->
-          <div class="settings-sub-box" style="margin-top:8px;">
-            <div class="settings-sub-box-title">
-              <span>CORSプロキシ経由設定（Pod / Serverless 共通）</span>
-              <span style="font-size:0.66rem; color:var(--text-muted);">CORS制限時に切替</span>
-            </div>
-            <div id="runpodProxyModeSegment" class="segment-3">
-              <button type="button" data-rpproxy="none" class="active" onclick="selectRunpodProxyMode('none')">直接接続</button>
-              <button type="button" data-rpproxy="runpod" onclick="selectRunpodProxyMode('runpod')">RunPod専用プロキシ</button>
-              <button type="button" data-rpproxy="shared" onclick="selectRunpodProxyMode('shared')">共通CORSプロキシ</button>
-            </div>
-            <p class="settings-sub-desc">
-              ブラウザから直接通信がCORSでブロックされる場合、RunPod専用プロキシURLまたは下部の共通CORSプロキシ経由に切り替えられます。
-            </p>
-            <div class="api-key-row" style="margin-bottom:7px;">
-              <input type="text" id="runpodCorsProxyUrlInput" class="form-input" placeholder="https://your-worker.workers.dev/?url=">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="saveRunpodCorsProxyUrl()">保存</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="clearRunpodCorsProxyUrl()">消去</button>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline btn-xs" onclick="copySharedProxyToRunpod()">📋 共通CORSプロキシURLを流用</button>
             </div>
           </div>
 
@@ -3930,6 +4019,7 @@
       <img id="detailImg" src="" alt="scene" onclick="openLightbox(this.src)">
     </div>
     <div id="detailMetaLine" style="font-size:0.72rem; color:var(--secondary); text-align:center; margin-bottom:4px; font-weight:700; line-height:1.5;"></div>
+    <div id="detailFilenameLine" class="detail-filename-line" style="display:none;"></div>
     <div style="font-size:0.65rem; color:var(--text-muted); text-align:center; margin-bottom:10px;">※上の画像をタップすると拡大＆ズーム表示できます</div>
 
     <div class="control-row">
@@ -4723,13 +4813,7 @@ let appState = {
   falModels: [],
   falModelId: DEFAULT_FAL_MODELS[0].id,
 
-  runpodMode: 'pod',
   runpodPodUrl: '',
-  runpodProxyMode: 'none',
-  runpodApiKey: '',
-  runpodEndpointId: '',
-  runpodCorsProxyUrl: '',
-  runpodCheckpoint: 'flux1-dev-fp8.safetensors',
   runpodSteps: 25,
   runpodGuidance: 3.5,
   runpodLora1Strength: 1.0,
@@ -4759,6 +4843,10 @@ let appState = {
   seedValue: '',
   seedLocked: false,
   batchCount: 1,
+  optimizedEnglishPrompt: '',
+  generatedFilenameBase: '',
+  englishPromptBoxOpen: false,
+  isOptimizingPrompt: false,
   genMode: 'single',
   draftModelKey: '',
   refineModelKey: '',
@@ -5030,19 +5118,7 @@ function loadSettings() {
   appState.falModelId = safeGetLS('sc_falModelId', DEFAULT_FAL_MODELS[0].id);
   buildProviderModels('fal');
 
-  const savedRpMode = safeGetLS('sc_runpodMode', 'pod');
-  appState.runpodMode = savedRpMode === 'serverless' ? 'serverless' : 'pod';
   appState.runpodPodUrl = normalizeRunPodPodUrl(safeGetLS('sc_runpodPodUrl', ''));
-  appState.runpodApiKey = safeGetLS('sc_runpodApiKey', '');
-  appState.runpodEndpointId = safeGetLS('sc_runpodEndpointId', '').trim();
-  appState.runpodCorsProxyUrl = safeGetLS('sc_runpodCorsProxyUrl', '').trim();
-  const savedRpProxyMode = safeGetLS('sc_runpodProxyMode', '');
-  if (['none', 'runpod', 'shared'].includes(savedRpProxyMode)) {
-    appState.runpodProxyMode = savedRpProxyMode;
-  } else {
-    appState.runpodProxyMode = appState.runpodCorsProxyUrl ? 'runpod' : 'none';
-  }
-  appState.runpodCheckpoint = safeGetLS('sc_runpodCheckpoint', 'flux1-dev-fp8.safetensors').trim() || 'flux1-dev-fp8.safetensors';
   const rpSteps = parseInt(safeGetLS('sc_runpodSteps', '25'), 10);
   appState.runpodSteps = (Number.isFinite(rpSteps) && rpSteps >= 1 && rpSteps <= 60) ? rpSteps : 25;
   const rpGuid = parseFloat(safeGetLS('sc_runpodGuidance', '3.5'));
@@ -5168,12 +5244,7 @@ function saveMeta() {
   safeSetLS('sc_alibabaModelId', appState.alibabaModelId);
   safeSetLS('sc_geminiModelId', appState.geminiModelId);
   safeSetLS('sc_falModelId', appState.falModelId);
-  safeSetLS('sc_runpodMode', appState.runpodMode === 'serverless' ? 'serverless' : 'pod');
   safeSetLS('sc_runpodPodUrl', normalizeRunPodPodUrl(appState.runpodPodUrl || ''));
-  safeSetLS('sc_runpodProxyMode', appState.runpodProxyMode || 'none');
-  safeSetLS('sc_runpodEndpointId', appState.runpodEndpointId || '');
-  safeSetLS('sc_runpodCorsProxyUrl', appState.runpodCorsProxyUrl || '');
-  safeSetLS('sc_runpodCheckpoint', (appState.runpodCheckpoint || 'flux1-dev-fp8.safetensors').trim() || 'flux1-dev-fp8.safetensors');
   safeSetLS('sc_runpodSteps', String(appState.runpodSteps || 25));
   safeSetLS('sc_runpodGuidance', String(appState.runpodGuidance || 3.5));
   safeSetLS('sc_runpodLora1Strength', String(appState.runpodLora1Strength ?? 1.0));
@@ -5605,6 +5676,9 @@ function buildStudioDraftSnapshot() {
     id: STUDIO_DRAFT_ID,
     updatedAt: Date.now(),
     promptInput: document.getElementById('scenePromptInput')?.value || '',
+    optimizedEnglishPrompt: document.getElementById('optimizedEnglishPromptInput')?.value || '',
+    generatedFilenameBase: appState.generatedFilenameBase || '',
+    englishPromptBoxOpen: !!appState.englishPromptBoxOpen,
     negativePrompt: document.getElementById('negativePromptInput')?.value || '',
     modeTab: appState.modeTab,
     realismMode: appState.realismMode,
@@ -5668,6 +5742,18 @@ async function restoreStudioDraftIfAvailable() {
       const pi = document.getElementById('scenePromptInput');
       if (pi) pi.value = draft.promptInput;
     }
+    if (typeof draft.optimizedEnglishPrompt === 'string') {
+      appState.optimizedEnglishPrompt = draft.optimizedEnglishPrompt;
+      const eEl = document.getElementById('optimizedEnglishPromptInput');
+      if (eEl) eEl.value = draft.optimizedEnglishPrompt;
+    }
+    if (typeof draft.generatedFilenameBase === 'string') {
+      appState.generatedFilenameBase = sanitizeSnakeFilename(draft.generatedFilenameBase);
+    }
+    if (typeof draft.englishPromptBoxOpen === 'boolean') {
+      appState.englishPromptBoxOpen = draft.englishPromptBoxOpen || !!appState.optimizedEnglishPrompt;
+    }
+    syncEnglishPromptBoxUI();
     if (typeof draft.negativePrompt === 'string') {
       const ni = document.getElementById('negativePromptInput');
       if (ni) ni.value = draft.negativePrompt;
@@ -5766,6 +5852,12 @@ async function clearStudioDraftManual() {
   appState.activeSubjectId = null;
   const pi = document.getElementById('scenePromptInput');
   if (pi) pi.value = '';
+  const eEl = document.getElementById('optimizedEnglishPromptInput');
+  if (eEl) eEl.value = '';
+  appState.optimizedEnglishPrompt = '';
+  appState.generatedFilenameBase = '';
+  appState.englishPromptBoxOpen = false;
+  syncEnglishPromptBoxUI();
   const ni = document.getElementById('negativePromptInput');
   if (ni) ni.value = '';
   clearRefImage(true);
@@ -5841,7 +5933,7 @@ function getActiveProviderMeta(pid = getActiveProviderId()) {
 function getActiveApiKey(pid = getActiveProviderId()) {
   if (pid === 'gemini') return (appState.geminiApiKey || '').trim();
   if (pid === 'fal') return (appState.falApiKey || '').trim();
-  if (pid === 'runpod') return (appState.runpodApiKey || '').trim();
+  if (pid === 'runpod') return '';
   return (appState.alibabaApiKey || '').trim();
 }
 
@@ -5864,27 +5956,15 @@ function getRunPodPodBaseUrl() {
 
 function isProviderConfigured(pid = getActiveProviderId()) {
   if (pid === 'runpod') {
-    if (appState.runpodMode !== 'serverless') {
-      return !!getRunPodPodBaseUrl();
-    }
-    return !!getActiveApiKey('runpod') && !!(appState.runpodEndpointId || '').trim();
+    return !!getRunPodPodBaseUrl();
   }
   return !!getActiveApiKey(pid);
 }
 
 function getProviderConfigError(pid = getActiveProviderId()) {
   if (pid === 'runpod') {
-    if (appState.runpodMode !== 'serverless') {
-      if (!getRunPodPodBaseUrl()) {
-        return '設定画面で RunPod Pod の ComfyUI URL（または Pod ID）を登録してください。';
-      }
-      return '';
-    }
-    if (!getActiveApiKey('runpod')) {
-      return '設定画面で RunPod APIキーを登録してください。';
-    }
-    if (!(appState.runpodEndpointId || '').trim()) {
-      return '設定画面で RunPod Endpoint ID を登録してください。';
+    if (!getRunPodPodBaseUrl()) {
+      return '設定画面で RunPod Pod の ComfyUI URL（または Pod ID）を登録してください。';
     }
     return '';
   }
@@ -5935,13 +6015,7 @@ function applyCorsProxy(targetUrl) {
 }
 
 function applyCorsProxyForProvider(targetUrl, providerId = getActiveProviderId()) {
-  if (providerId === 'gemini') return targetUrl;
-  if (providerId === 'runpod') {
-    const mode = appState.runpodProxyMode || (appState.runpodCorsProxyUrl ? 'runpod' : 'none');
-    if (mode === 'shared') return applyCorsProxyWithUrl(targetUrl, appState.corsProxyUrl);
-    if (mode === 'runpod') return applyCorsProxyWithUrl(targetUrl, appState.runpodCorsProxyUrl);
-    return targetUrl;
-  }
+  if (providerId === 'gemini' || providerId === 'runpod') return targetUrl;
   return applyCorsProxyWithUrl(targetUrl, appState.corsProxyUrl);
 }
 
@@ -5952,6 +6026,9 @@ function sanitizeErrorUrl(rawUrl) {
 function buildCorsFriendlyError(err, providerId) {
   const msg = String(err && err.message ? err.message : err || '');
   const isNetworkOrCors = (err instanceof TypeError) || /failed to fetch|load failed|networkerror|cors|network request failed/i.test(msg);
+  if (isNetworkOrCors && providerId === 'runpod') {
+    return new Error('RunPod Pod の ComfyUI へ直接接続できませんでした。Pod が起動中か、ComfyUI に --enable-cors-header が有効か、および URL/Pod ID が正しいか確認してください。');
+  }
   if (isNetworkOrCors && providerId !== 'gemini') {
     return new Error('CORS制限またはネットワークエラーにより直接接続できませんでした。設定画面の「CORS対策用 プロキシURL」を設定するか、別プロバイダをお試しください。');
   }
@@ -6662,8 +6739,7 @@ function updateRunpodCancelButtonUI() {
   const hasActive = activeJobs.length > 0;
   btn.classList.toggle('visible', hasActive);
   if (hasActive) {
-    const isPod = activeJobs.some(j => j.mode === 'pod');
-    btn.textContent = isPod ? '✕ 生成を中断（ComfyUI /interrupt）' : '✕ キャンセル（課金停止）';
+    btn.textContent = '✕ 生成を中断（ComfyUI /interrupt）';
   }
 }
 
@@ -6674,36 +6750,22 @@ async function cancelActiveRunpodJobs() {
   updateRunpodCancelButtonUI();
 
   const loadingText = document.getElementById('studioLoadingText');
-  const hasPod = jobs.some(j => j.mode === 'pod');
   if (loadingText) {
-    loadingText.textContent = hasPod
-      ? 'ComfyUI の生成を中断中（POST /interrupt）…'
-      : 'RunPodジョブをキャンセル中（課金停止リクエスト送信）…';
+    loadingText.textContent = 'ComfyUI の生成を中断中（POST /interrupt）…';
   }
 
   const interruptedPodUrls = new Set();
   await Promise.allSettled(jobs.map(async (job) => {
     try {
-      if (job.mode === 'pod') {
-        if (interruptedPodUrls.has(job.podBaseUrl)) return;
-        interruptedPodUrls.add(job.podBaseUrl);
-        const interruptUrl = applyCorsProxyForProvider(`${job.podBaseUrl}/interrupt`, 'runpod');
-        await fetch(interruptUrl, { method: 'POST' });
-      } else {
-        const cancelUrl = `https://api.runpod.ai/v2/${encodeURIComponent(job.endpointId)}/cancel/${encodeURIComponent(job.jobId)}`;
-        await safeFetchJson(cancelUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${job.apiKey}`
-          }
-        }, 'runpod', 15000);
-      }
+      const base = normalizeRunPodPodUrl(job.podBaseUrl || '');
+      if (!base || interruptedPodUrls.has(base)) return;
+      interruptedPodUrls.add(base);
+      await fetch(`${base}/interrupt`, { method: 'POST' });
     } catch (e) {
-      console.warn('RunPod cancel/interrupt API warning:', e);
+      console.warn('ComfyUI interrupt API warning:', e);
     }
   }));
-  showToast(hasPod ? 'ComfyUI に中断リクエスト（/interrupt）を送信しました' : 'RunPodジョブをキャンセルしました（課金停止リクエスト送信済）');
+  showToast('ComfyUI に中断リクエスト（/interrupt）を送信しました');
 }
 
 async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus }) {
@@ -6850,135 +6912,8 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus }
   }
 }
 
-async function callRunPodApi({ modelId, apiKey, endpointId, prompt, seed, aspect, onStatus }) {
-  if (appState.runpodMode !== 'serverless') {
-    return await callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus });
-  }
-
-  const epId = String(endpointId || appState.runpodEndpointId || '').trim();
-  if (!epId) {
-    throw new Error('設定画面で RunPod Endpoint ID を登録してください。');
-  }
-  if (!apiKey) {
-    throw new Error('設定画面で RunPod APIキーを登録してください。');
-  }
-
-  const dims = getRunPodDimensions(aspect);
-  const workflow = buildRunPodComfyWorkflow({
-    prompt,
-    width: dims.width,
-    height: dims.height,
-    seed,
-    steps: appState.runpodSteps || 25,
-    guidance: appState.runpodGuidance || 3.5,
-    modelId,
-    loraStrengths: [
-      appState.runpodLora1Strength,
-      appState.runpodLora2Strength,
-      appState.runpodLora3Strength
-    ]
-  });
-
-  if (onStatus) onStatus('RunPod Serverless ComfyUI へジョブを送信中…');
-  const runUrl = `https://api.runpod.ai/v2/${encodeURIComponent(epId)}/run`;
-  const runData = await safeFetchJson(runUrl, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${apiKey}`
-    },
-    body: JSON.stringify({ input: { workflow } })
-  }, 'runpod', 45000);
-
-  const jobId = runData && runData.id;
-  if (!jobId) {
-    const err = new Error('RunPod APIからジョブIDが返されませんでした');
-    err.providerId = 'runpod';
-    err.rawResponse = JSON.stringify(runData || {});
-    throw err;
-  }
-
-  const jobTracker = { mode: 'serverless', jobId, endpointId: epId, apiKey, cancelled: false };
-  appState.activeRunpodJobs.push(jobTracker);
-  updateRunpodCancelButtonUI();
-
-  const statusUrl = `https://api.runpod.ai/v2/${encodeURIComponent(epId)}/status/${encodeURIComponent(jobId)}`;
-  const pollIntervalMs = 3000;
-  const maxPolls = 80; // 80 * 3s = 240s max timeout
-  const startedAt = Date.now();
-
-  try {
-    for (let attempt = 0; attempt < maxPolls; attempt++) {
-      if (jobTracker.cancelled) {
-        const cErr = new Error('RunPodジョブをユーザー操作によりキャンセルしました。');
-        cErr.isUserCancelled = true;
-        cErr.providerId = 'runpod';
-        throw cErr;
-      }
-
-      if (attempt > 0) {
-        await new Promise(resolve => setTimeout(resolve, pollIntervalMs));
-      }
-
-      if (jobTracker.cancelled) {
-        const cErr = new Error('RunPodジョブをユーザー操作によりキャンセルしました。');
-        cErr.isUserCancelled = true;
-        cErr.providerId = 'runpod';
-        throw cErr;
-      }
-
-      const stData = await safeFetchJson(statusUrl, {
-        method: 'GET',
-        headers: {
-          'Authorization': `Bearer ${apiKey}`
-        }
-      }, 'runpod', 30000);
-
-      const status = String(stData?.status || '').toUpperCase();
-      const elapsedSec = Math.round((Date.now() - startedAt) / 1000);
-
-      if (status === 'IN_QUEUE') {
-        if (onStatus) onStatus(`GPU起動・順番待ち中（初回は30〜90秒かかります）... (${elapsedSec}秒)`);
-        continue;
-      }
-      if (status === 'IN_PROGRESS') {
-        if (onStatus) onStatus(`FLUX.1 [dev] + 3段LoRA で画像を生成中... (${elapsedSec}秒)`);
-        continue;
-      }
-      if (status === 'COMPLETED') {
-        const imgSrc = extractRunPodImageFromOutput(stData?.output);
-        if (!imgSrc) {
-          const err = new Error('RunPod ComfyUIから画像データを抽出できませんでした（output.images / output.message が空です）');
-          err.providerId = 'runpod';
-          err.rawResponse = JSON.stringify(stData || {}).slice(0, 1500);
-          throw err;
-        }
-        if (/^https?:\/\//i.test(imgSrc)) {
-          if (onStatus) onStatus('生成画像をダウンロード中…');
-          return await fetchImageUrlAsSafeDataUrl(imgSrc, 'runpod');
-        }
-        return imgSrc;
-      }
-      if (status === 'FAILED' || status === 'TIMED_OUT' || status === 'CANCELLED') {
-        const detail = stData?.error || stData?.output?.error || stData?.output?.message || status;
-        const err = new Error(`RunPodジョブが失敗しました (${status}): ${typeof detail === 'string' ? detail : JSON.stringify(detail)}`);
-        err.providerId = 'runpod';
-        err.apiCode = status;
-        err.apiMessage = err.message;
-        err.rawResponse = JSON.stringify(stData || {}).slice(0, 1500);
-        throw err;
-      }
-    }
-
-    const tErr = new Error('RunPodジョブがタイムアウトしました（最大240秒）。コールドスタート中の場合は再度お試しください。');
-    tErr.providerId = 'runpod';
-    tErr.apiCode = 'POLL_TIMEOUT';
-    tErr.apiMessage = tErr.message;
-    throw tErr;
-  } finally {
-    appState.activeRunpodJobs = appState.activeRunpodJobs.filter(j => j !== jobTracker);
-    updateRunpodCancelButtonUI();
-  }
+async function callRunPodApi({ modelId, prompt, seed, aspect, onStatus }) {
+  return await callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus });
 }
 
 async function callImageToPromptApi(dataUrl, onStatus) {
@@ -7528,6 +7463,339 @@ async function translateUserPromptToEnglish(rawText, options = {}) {
   return trimmed;
 }
 
+
+/* ==========================================================================
+   5.1 PROVIDER-SPECIFIC PROMPT OPTIMIZER (GEMINI JSON) & ENGLISH AUTO-NAMING
+   ========================================================================== */
+function sanitizeSnakeFilename(raw, maxLen = 40) {
+  let s = String(raw || '').trim().toLowerCase();
+  if (!s) return '';
+  s = s
+    .replace(/\.(png|jpe?g|webp|gif)$/i, '')
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^_+|_+$/g, '');
+  if (!s) return '';
+  if (s.length > maxLen) {
+    s = s.slice(0, maxLen).replace(/_+$/, '');
+  }
+  return s;
+}
+
+function isEnglishDominantPrompt(text) {
+  const s = String(text || '').trim();
+  if (!s) return false;
+  const asciiLetters = (s.match(/[A-Za-z]/g) || []).length;
+  const nonAscii = (s.match(/[^\x00-\x7F]/g) || []).length;
+  return asciiLetters >= 3 && asciiLetters >= nonAscii * 2;
+}
+
+function deriveEnglishFilenameBase(primaryText, fallbackText = '', maxLen = 40) {
+  const candidates = [primaryText, fallbackText];
+  for (const raw of candidates) {
+    const s = String(raw || '').trim();
+    if (!s || !isEnglishDominantPrompt(s)) continue;
+    const stopWords = new Set(['a', 'an', 'the', 'of', 'in', 'on', 'at', 'with', 'and', 'or', 'for', 'to', 'by', 'from', 'is', 'are', 'very', 'ultra', 'photo', 'photograph', 'image']);
+    const words = s
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]+/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
+    const filtered = words.filter(w => !stopWords.has(w));
+    const chosen = (filtered.length >= 2 ? filtered : words).slice(0, 6).join('_');
+    const cleaned = sanitizeSnakeFilename(chosen, maxLen);
+    if (cleaned.length >= 3) return cleaned;
+  }
+  return '';
+}
+
+function formatFilenameTimestamp(ts = Date.now()) {
+  const d = new Date(ts || Date.now());
+  if (isNaN(d.getTime())) return String(Date.now());
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+}
+
+function resolveAutoFilenameBase({ explicitBase, englishPrompt, userPrompt } = {}) {
+  const cleanExplicit = sanitizeSnakeFilename(explicitBase || '', 40);
+  if (cleanExplicit) return cleanExplicit;
+  const derived = deriveEnglishFilenameBase(englishPrompt, userPrompt, 40);
+  if (derived) return derived;
+  return '';
+}
+
+function buildDownloadFilename({ filenameBase, downloadFilename, fallbackBase, ext = 'png', ts = Date.now() } = {}) {
+  const cleanExt = String(ext || 'png').replace(/^\./, '').toLowerCase() || 'png';
+  const existing = sanitizeSnakeFilename(downloadFilename || '', 64);
+  if (existing) return `${existing}.${cleanExt}`;
+  const base = sanitizeSnakeFilename(filenameBase || '', 40);
+  if (base) return `${base}_${formatFilenameTimestamp(ts)}.${cleanExt}`;
+  return `${fallbackBase || ('SceneFlow_' + formatFilenameTimestamp(ts))}.${cleanExt}`;
+}
+
+function buildProviderPromptOptimizeInstruction(pid, modelId = '') {
+  const baseJsonRule = [
+    'You are an expert AI image-generation prompt engineer.',
+    'Transform the user\'s Japanese or English description into an optimized English prompt tailored specifically to the target image model, AND generate a concise English snake_case filename.',
+    'Return ONLY a valid JSON object with EXACTLY two string keys: "prompt" and "filename".',
+    '- "prompt": The optimized English prompt string.',
+    '- "filename": A short 3 to 5 word English snake_case filename describing the image content (lowercase letters, digits, and underscores ONLY, e.g., "cafe_smiling_woman_natural_light").',
+    'Do not wrap the JSON in markdown code fences or include any extra explanation.'
+  ];
+
+  if (pid === 'runpod' || pid === 'fal') {
+    const modelLabel = pid === 'runpod'
+      ? 'RunPod FLUX.1 [dev] with 3-stage realistic portrait/skin LoRAs'
+      : `fal.ai FLUX model (${modelId || 'FLUX'})`;
+    return [
+      ...baseJsonRule,
+      `Target model: ${modelLabel}.`,
+      'STRICT FLUX OPTIMIZATION RULES:',
+      '1. NEVER use outdated booru/quality tag lists such as "masterpiece", "best quality", "8k", "ultra detailed", "photorealistic", or weighted syntax like "(word:1.2)".',
+      '2. Write vivid, natural descriptive English prose in this exact logical order: Subject & facial expression -> Clothing & material textures -> Background & environment -> Lighting & atmosphere -> Camera, lens, and depth of field.',
+      '3. Avoid all negative phrasing (such as "no ...", "without ...", "not ..."); rewrite every intent as positive visual descriptions.',
+      '4. For photographic scenes, subtly and naturally weave in authentic skin texture, fine tactile fabric/material details, and believable natural lighting without sounding artificial.'
+    ].join('\n');
+  }
+
+  if (pid === 'alibaba') {
+    return [
+      ...baseJsonRule,
+      `Target model: Alibaba Cloud Qwen-Image / Wanx (${modelId || 'qwen-image'}).`,
+      'STRICT ALIBABA (QWEN / WANX) OPTIMIZATION RULES:',
+      '1. Organize the prompt clearly with concrete, unambiguous visual elements covering: main subject, artistic/photographic style, composition/framing, color palette, and overall mood/atmosphere.',
+      '2. Use crisp, specific English phrasing so every visual element, spatial relationship, and aesthetic style is unmistakable.',
+      '3. Avoid vague abstract adjectives; describe observable textures, colors, and lighting directly.'
+    ].join('\n');
+  }
+
+  return [
+    ...baseJsonRule,
+    `Target model: Google Gemini Image Generation (${modelId || 'gemini-image'}).`,
+    'STRICT GEMINI IMAGE OPTIMIZATION RULES:',
+    '1. Describe the entire scene in clear, natural, flowing English sentences.',
+    '2. Explicitly specify the visual style (e.g., candid photograph, editorial portrait, watercolor illustration, minimalist vector graphic) and the exact direction, quality, and color of light.',
+    '3. Keep the scene cohesive, expressive, and easy for a multimodal model to interpret cleanly.'
+  ].join('\n');
+}
+
+function parseOptimizedPromptJsonResponse(rawText) {
+  let text = String(rawText || '').trim();
+  if (!text) return { prompt: '', filename: '', fallbackUsed: true };
+  text = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+
+  const tryParse = (candidate) => {
+    try {
+      const obj = JSON.parse(candidate);
+      if (obj && typeof obj === 'object' && typeof obj.prompt === 'string' && obj.prompt.trim()) {
+        const cleanPrompt = cleanTranslatedPromptOutput(obj.prompt);
+        const cleanFile = sanitizeSnakeFilename(obj.filename || '', 40) || deriveEnglishFilenameBase(cleanPrompt, '', 40);
+        return { prompt: cleanPrompt, filename: cleanFile, fallbackUsed: false };
+      }
+    } catch (_) {}
+    return null;
+  };
+
+  let parsed = tryParse(text);
+  if (parsed) return parsed;
+
+  const firstBrace = text.indexOf('{');
+  const lastBrace = text.lastIndexOf('}');
+  if (firstBrace >= 0 && lastBrace > firstBrace) {
+    parsed = tryParse(text.slice(firstBrace, lastBrace + 1));
+    if (parsed) return parsed;
+  }
+
+  // Fallback: extract plain text as prompt and derive snake_case filename
+  const fallbackPrompt = cleanTranslatedPromptOutput(text);
+  const fallbackFile = deriveEnglishFilenameBase(fallbackPrompt, '', 40);
+  return { prompt: fallbackPrompt, filename: fallbackFile, fallbackUsed: true };
+}
+
+function estimateGeminiFlashTextCost(usageMetadata) {
+  const inTok = Number(usageMetadata?.promptTokenCount) || 0;
+  const outTok = Number(usageMetadata?.candidatesTokenCount) || 0;
+  if (inTok > 0 || outTok > 0) {
+    // gemini-2.5-flash pricing estimate: $0.15 / 1M input, $0.60 / 1M output
+    const calc = (inTok / 1000000) * 0.15 + (outTok / 1000000) * 0.60;
+    return Math.max(0.0001, calc);
+  }
+  return 0.0005;
+}
+
+function toggleEnglishPromptBox(forceOpen = null) {
+  appState.englishPromptBoxOpen = forceOpen === null ? !appState.englishPromptBoxOpen : !!forceOpen;
+  syncEnglishPromptBoxUI();
+  scheduleDraftSave(500);
+}
+
+function syncEnglishPromptBoxUI() {
+  const wrap = document.getElementById('englishPromptBoxWrap');
+  const toggleBtn = document.getElementById('toggleEnOptBoxBtn');
+  const statusPill = document.getElementById('enOptStatusPill');
+  const fnBar = document.getElementById('enOptFilenameBar');
+  const fnVal = document.getElementById('enOptFilenameVal');
+  const targetBadge = document.getElementById('optimizeTargetBadge');
+  const ta = document.getElementById('optimizedEnglishPromptInput');
+  const enText = (ta ? ta.value : (appState.optimizedEnglishPrompt || '')).trim();
+  const hasContent = !!enText;
+
+  if (wrap) {
+    wrap.classList.toggle('collapsed', !appState.englishPromptBoxOpen);
+    wrap.classList.toggle('has-content', hasContent);
+  }
+  if (toggleBtn) {
+    toggleBtn.textContent = appState.englishPromptBoxOpen ? '英語確認欄を閉じる' : (hasContent ? '英語確認欄を開く（入力済）' : '英語確認欄を開く');
+  }
+  if (statusPill) {
+    statusPill.textContent = hasContent ? '優先送信ON' : '未入力';
+    statusPill.classList.toggle('is-empty', !hasContent);
+  }
+  if (fnBar && fnVal) {
+    const cleanFn = sanitizeSnakeFilename(appState.generatedFilenameBase || '', 40);
+    fnBar.classList.toggle('visible', !!cleanFn);
+    fnVal.textContent = cleanFn ? `${cleanFn}_YYYYMMDD_HHMMSS.png` : '';
+  }
+  if (targetBadge) {
+    const pid = getActiveProviderId();
+    targetBadge.textContent = `対象: ${getActiveProviderMeta(pid).name}`;
+  }
+  updatePromptCharCounts();
+}
+
+function onOptimizedEnglishPromptInput() {
+  const ta = document.getElementById('optimizedEnglishPromptInput');
+  appState.optimizedEnglishPrompt = ta ? ta.value : '';
+  if (!appState.optimizedEnglishPrompt.trim()) {
+    appState.generatedFilenameBase = '';
+  }
+  syncEnglishPromptBoxUI();
+  updatePromptPreview();
+}
+
+function clearEnglishPromptBox() {
+  const ta = document.getElementById('optimizedEnglishPromptInput');
+  const hadContent = !!(ta && ta.value.trim()) || !!appState.generatedFilenameBase;
+  if (ta) {
+    ta.value = '';
+    ta.focus();
+  }
+  appState.optimizedEnglishPrompt = '';
+  appState.generatedFilenameBase = '';
+  syncEnglishPromptBoxUI();
+  updatePromptPreview();
+  saveStudioDraftNow();
+  if (hadContent) showToast('英語プロンプト確認欄と自動ファイル名をクリアしました');
+}
+
+async function optimizePromptToEnglish() {
+  if (appState.isOptimizingPrompt) return;
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) {
+    showToast('英語最適化には設定画面で Gemini APIキー の登録が必要です（設定タブ → Gemini）', true);
+    return;
+  }
+
+  const rawPrompt = (document.getElementById('scenePromptInput')?.value || '').trim();
+  const activeSubj = appState.activeSubjectId ? appState.mySubjects.find(s => s.id === appState.activeSubjectId) : null;
+  const pChip = appState.selectedPortraitIdx !== null ? appState.portraitChips[appState.selectedPortraitIdx] : null;
+  const lChip = appState.selectedLandscapeIdx !== null ? appState.landscapeChips[appState.selectedLandscapeIdx] : null;
+  const oChips = appState.selectedObjectIdxs.map(i => appState.objectChips[i]).filter(Boolean);
+  const cChips = appState.selectedCameraIdxs.map(i => appState.cameraChips[i]).filter(Boolean);
+  const compChips = appState.selectedCompositionIdxs.map(i => appState.compositionChips[i]).filter(Boolean);
+
+  const contextParts = [];
+  if (rawPrompt) contextParts.push(`Main description: ${rawPrompt}`);
+  if (activeSubj && activeSubj.prompt) contextParts.push(`Subject profile: ${activeSubj.prompt}`);
+  if (pChip) contextParts.push(`Portrait situation: ${pChip.label} (${pChip.prompt})`);
+  if (lChip) contextParts.push(`Landscape situation: ${lChip.label} (${lChip.prompt})`);
+  if (oChips.length) contextParts.push(`Object details: ${oChips.map(c => c.label).join(', ')}`);
+  if (cChips.length) contextParts.push(`Camera & lighting: ${cChips.map(c => c.label).join(', ')}`);
+  if (compChips.length) contextParts.push(`Composition: ${compChips.map(c => c.label).join(', ')}`);
+  if (isLogoModeActive()) contextParts.push(`Mode: Logo/Design (${getActiveExpressionMode().label}, background: ${appState.logoBg})`);
+
+  if (!contextParts.length) {
+    showToast('プロンプトを入力するか、プリセットチップを選択してから実行してください', true);
+    document.getElementById('scenePromptInput')?.focus();
+    return;
+  }
+
+  const pid = getActiveProviderId();
+  const modelId = getActiveModelId(pid);
+  const sysInst = buildProviderPromptOptimizeInstruction(pid, modelId);
+  const btn = document.getElementById('optimizePromptBtn');
+  const origHtml = btn ? btn.innerHTML : '';
+
+  appState.isOptimizingPrompt = true;
+  if (btn) {
+    btn.disabled = true;
+    btn.classList.add('is-busy');
+    btn.innerHTML = `<span class="btn-mini-spinner"></span><span>${escapeHtml(getActiveProviderMeta(pid).name)}向けに最適化中…</span>`;
+  }
+
+  try {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysInst }] },
+        contents: [{
+          parts: [{ text: contextParts.join('\n') }]
+        }],
+        generationConfig: {
+          temperature: 0.3,
+          responseMimeType: 'application/json'
+        }
+      })
+    }, 'gemini', 45000);
+
+    const parts = data?.candidates?.[0]?.content?.parts || [];
+    const rawOut = parts.map(p => p.text || '').join('').trim();
+    if (!rawOut) {
+      throw new Error('Gemini APIから最適化テキストを取得できませんでした');
+    }
+
+    const parsed = parseOptimizedPromptJsonResponse(rawOut);
+    if (!parsed.prompt) {
+      throw new Error('最適化プロンプトが空でした。入力を見直して再度お試しください。');
+    }
+
+    // Add Gemini API translation token cost to existing cost counter
+    const txCost = estimateGeminiFlashTextCost(data?.usageMetadata);
+    appState.estCost = (Number(appState.estCost) || 0) + txCost;
+    saveMeta();
+    updateStatsUI();
+
+    appState.optimizedEnglishPrompt = parsed.prompt;
+    appState.generatedFilenameBase = parsed.filename || deriveEnglishFilenameBase(parsed.prompt, rawPrompt, 40);
+    appState.englishPromptBoxOpen = true;
+
+    const ta = document.getElementById('optimizedEnglishPromptInput');
+    if (ta) ta.value = parsed.prompt;
+    syncEnglishPromptBoxUI();
+    updatePromptPreview();
+    saveStudioDraftNow();
+
+    const totalTok = Number(data?.usageMetadata?.totalTokenCount) || 0;
+    const tokNote = totalTok > 0 ? ` (${totalTok} tok)` : '';
+    showToast(parsed.fallbackUsed
+      ? `${getActiveProviderMeta(pid).name}向けに英語化しました（JSON補正済）${tokNote}`
+      : `${getActiveProviderMeta(pid).name}向けに英語最適化＆ファイル名生成が完了しました${tokNote}`);
+  } catch (err) {
+    console.error(err);
+    showToast('英語最適化エラー: ' + (err.message || '通信に失敗しました'), true);
+    showAiErrorModal('プロンプト英語最適化エラー', err);
+  } finally {
+    appState.isOptimizingPrompt = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.classList.remove('is-busy');
+      btn.innerHTML = origHtml || '✨ 最適化して英語化';
+    }
+  }
+}
+
 function ensurePromptSentenceEnd(text) {
   const s = String(text || '').trim();
   if (!s) return '';
@@ -7696,7 +7964,8 @@ function buildAssembledPrompt(options = {}) {
   const objectChips = appState.selectedObjectIdxs.map(i => appState.objectChips[i]).filter(Boolean);
   const cameraChips = appState.selectedCameraIdxs.map(i => appState.cameraChips[i]).filter(Boolean);
   const compChips = appState.selectedCompositionIdxs.map(i => appState.compositionChips[i]).filter(Boolean);
-  const rawUserText = (document.getElementById('scenePromptInput')?.value || '').trim();
+  const enOverrideText = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
+  const rawUserText = enOverrideText || (document.getElementById('scenePromptInput')?.value || '').trim();
   const rawNegText = (document.getElementById('negativePromptInput')?.value || '').trim();
   const negText = typeof options.translatedNegativeText === 'string' ? options.translatedNegativeText.trim() : rawNegText;
   const activeSubj = appState.activeSubjectId ? appState.mySubjects.find(s => s.id === appState.activeSubjectId) : null;
@@ -7842,14 +8111,15 @@ function buildAssembledPrompt(options = {}) {
 }
 
 async function buildFinalPromptForGeneration(onStatus, targetOverride = null) {
+  const enOverrideText = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
   const rawUserText = (document.getElementById('scenePromptInput')?.value || '').trim();
   const rawNegText = (document.getElementById('negativePromptInput')?.value || '').trim();
   const activeSubj = appState.activeSubjectId ? appState.mySubjects.find(s => s.id === appState.activeSubjectId) : null;
   const rawSubjText = activeSubj && activeSubj.prompt ? String(activeSubj.prompt).trim() : '';
 
-  const translatedUserText = rawUserText
-    ? await translateUserPromptToEnglish(rawUserText, { onStatus })
-    : '';
+  const translatedUserText = enOverrideText
+    ? enOverrideText
+    : (rawUserText ? await translateUserPromptToEnglish(rawUserText, { onStatus }) : '');
   const translatedNegativeText = rawNegText
     ? await translateUserPromptToEnglish(rawNegText, { onStatus, mode: 'neg' })
     : '';
@@ -7910,6 +8180,14 @@ function updatePromptCharCounts() {
     const cnt = document.getElementById(cntId);
     if (inp && cnt) cnt.textContent = `${inp.value.length}文字`;
   });
+  const enInp = document.getElementById('optimizedEnglishPromptInput');
+  const enCnt = document.getElementById('optimizedEnglishPromptCharCount');
+  if (enInp && enCnt) {
+    const len = enInp.value.length;
+    enCnt.textContent = len > 0
+      ? `${len}文字（生成時にこちらを優先送信します）`
+      : '0文字（入力時は自動でこちらを優先送信）';
+  }
 }
 
 function clearPromptField(inputId) {
@@ -8126,15 +8404,18 @@ function updatePromptPreview() {
   renderNegativePresetChips();
   const el = document.getElementById('assembledPromptPreview');
   if (el) {
+    const enOverrideText = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
     const rawUserText = (document.getElementById('scenePromptInput')?.value || '').trim();
-    const isNonAscii = !!rawUserText && needsEnglishTranslation(rawUserText);
+    const isNonAscii = !enOverrideText && !!rawUserText && needsEnglishTranslation(rawUserText);
     const cached = isNonAscii ? getCachedUserPromptTranslation(rawUserText) : null;
     const prompt = buildAssembledPrompt({
-      translatedUserText: cached ? cached.text : undefined,
+      translatedUserText: enOverrideText || (cached ? cached.text : undefined),
       forPreview: true
     });
     if (!prompt) {
       el.textContent = '（チップを選ぶかプロンプトを入力してください）';
+    } else if (enOverrideText) {
+      el.textContent = `【英語確認ボックスの内容を優先送信】\n${prompt}`;
     } else if (isNonAscii && cached) {
       const provName = getActiveProviderMeta(cached.provider).name;
       el.textContent = `【英語翻訳キャッシュ反映済（${provName}）・最優先先頭配置】\n${prompt}`;
@@ -8228,9 +8509,10 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
     return;
   }
 
+  const enOverrideText = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
   const userText = (document.getElementById('scenePromptInput').value || '').trim();
   const hasChip = appState.selectedPortraitIdx !== null || appState.selectedLandscapeIdx !== null || appState.selectedObjectIdxs.length > 0 || appState.selectedCameraIdxs.length > 0 || appState.selectedCompositionIdxs.length > 0 || !!appState.activeSubjectId;
-  if (!userText && !hasChip && !appState.refImageDataUrl && !appState.refImage2DataUrl) {
+  if (!userText && !enOverrideText && !hasChip && !appState.refImageDataUrl && !appState.refImage2DataUrl) {
     showToast('プロンプトを入力するか、チップ・参照画像を選択してください');
     return;
   }
@@ -8254,7 +8536,7 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
 
   let succeeded = 0;
   try {
-    loadingText.textContent = userText && needsEnglishTranslation(userText)
+    loadingText.textContent = (!enOverrideText && userText && needsEnglishTranslation(userText))
       ? '入力プロンプトを英語へ翻訳中…'
       : '送信プロンプトを組み立て中…';
     const built = await buildFinalPromptForGeneration((msg) => {
@@ -8288,8 +8570,6 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
       } else if (pid === 'runpod') {
         dataUrl = await callRunPodApi({
           modelId: modelObj.id,
-          apiKey,
-          endpointId: appState.runpodEndpointId,
           prompt,
           seed: iterSeed,
           aspect,
@@ -8310,14 +8590,20 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
       saveMeta();
       updateStatsUI();
 
+      const createdAtTs = Date.now();
+      const autoFnBase = resolveAutoFilenameBase({
+        explicitBase: enOverrideText ? appState.generatedFilenameBase : '',
+        englishPrompt: enOverrideText,
+        userPrompt: userText
+      });
       const genRecord = {
-        id: 'gen_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 5),
+        id: 'gen_' + createdAtTs + '_' + i + '_' + Math.random().toString(36).slice(2, 5),
         dataUrl,
         width: img.naturalWidth || img.width,
         height: img.naturalHeight || img.height,
         aspectId: aspect.id,
         prompt,
-        userPrompt: userText,
+        userPrompt: userText || enOverrideText,
         translatedUserPrompt: built.translatedUserText,
         negativePrompt,
         seed: iterSeed,
@@ -8325,7 +8611,9 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
         model: modelObj.name,
         hasStyleRef: !!refBundle.hasStyleRef,
         hasSubjectRef: !!refBundle.hasSubjectRef,
-        createdAt: Date.now(),
+        filenameBase: autoFnBase,
+        downloadFilename: autoFnBase ? `${autoFnBase}_${formatFilenameTimestamp(createdAtTs)}` : '',
+        createdAt: createdAtTs,
         sourceSceneId: null,
         title: ''
       };
@@ -11528,8 +11816,15 @@ async function saveCurrentToGallery(overwrite = false) {
   const lChip = appState.selectedLandscapeIdx !== null ? appState.landscapeChips[appState.selectedLandscapeIdx]?.label : '';
   const title = r.title || (r.userPrompt ? r.userPrompt.slice(0, 18) : '') || pChip || lChip || `${out.aspectId} シーン`;
 
+  const savedTs = Date.now();
+  const fnBase = resolveAutoFilenameBase({
+    explicitBase: r.filenameBase || (document.getElementById('optimizedEnglishPromptInput')?.value.trim() ? appState.generatedFilenameBase : ''),
+    englishPrompt: document.getElementById('optimizedEnglishPromptInput')?.value.trim() || '',
+    userPrompt: r.userPrompt || ''
+  });
+  const dlName = r.downloadFilename || (fnBase ? `${fnBase}_${formatFilenameTimestamp(savedTs)}` : '');
   const item = {
-    id: 'sc_' + Date.now(),
+    id: 'sc_' + savedTs,
     title,
     category: appState.saveCategory || 'landscape',
     aspectId: out.aspectId,
@@ -11542,8 +11837,10 @@ async function saveCurrentToGallery(overwrite = false) {
     model: r.model,
     hasStyleRef: !!r.hasStyleRef,
     hasSubjectRef: !!r.hasSubjectRef,
+    filenameBase: fnBase,
+    downloadFilename: dlName,
     dataUrl: out.dataUrl,
-    createdAt: Date.now()
+    createdAt: savedTs
   };
   try {
     await dbPut(item);
@@ -11575,16 +11872,42 @@ async function copyCurrentImage() {
 
 async function downloadCurrentImage(format) {
   if (!appState.currentResult) return;
+  const r = appState.currentResult;
   const ext = format === 'jpg' ? 'jpg' : 'png';
   const out = await getEffectiveCurrentImage(ext);
-  const stamp = new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '');
-  downloadBlob(out.blob, `SceneFlow_${out.aspectId.replace(':', 'x')}_${out.width}x${out.height}_${stamp}.${ext}`);
+  const stamp = formatFilenameTimestamp(r.createdAt || Date.now());
+  const fnBase = resolveAutoFilenameBase({
+    explicitBase: r.filenameBase || '',
+    englishPrompt: '',
+    userPrompt: r.userPrompt || ''
+  });
+  const fallbackBase = `SceneFlow_${out.aspectId.replace(':', 'x')}_${out.width}x${out.height}_${stamp}`;
+  const filename = buildDownloadFilename({
+    filenameBase: fnBase,
+    downloadFilename: r.downloadFilename,
+    fallbackBase,
+    ext,
+    ts: r.createdAt || Date.now()
+  });
+  downloadBlob(out.blob, filename);
 }
 
 async function shareCurrentImage() {
   if (!appState.currentResult) return;
+  const r = appState.currentResult;
   const out = await getEffectiveCurrentImage('png');
-  const filename = `SceneFlow_${out.aspectId.replace(':', 'x')}.png`;
+  const fnBase = resolveAutoFilenameBase({
+    explicitBase: r.filenameBase || '',
+    englishPrompt: '',
+    userPrompt: r.userPrompt || ''
+  });
+  const filename = buildDownloadFilename({
+    filenameBase: fnBase,
+    downloadFilename: r.downloadFilename,
+    fallbackBase: `SceneFlow_${out.aspectId.replace(':', 'x')}`,
+    ext: 'png',
+    ts: r.createdAt || Date.now()
+  });
   const file = new File([out.blob], filename, { type: 'image/png' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try {
@@ -11631,8 +11954,15 @@ async function saveEditorToGallery(overwrite = false) {
   const baseTitle = r.title || (r.userPrompt ? r.userPrompt.slice(0, 18) : '') || `${out.aspectId} シーン`;
   const title = hasActiveAdjustments(appState.adjust) ? `${baseTitle}（編集）` : baseTitle;
 
+  const savedTs = Date.now();
+  const fnBase = resolveAutoFilenameBase({
+    explicitBase: r.filenameBase || '',
+    englishPrompt: '',
+    userPrompt: r.userPrompt || ''
+  });
+  const dlName = fnBase ? `${fnBase}_edit_${formatFilenameTimestamp(savedTs)}` : '';
   const item = {
-    id: 'sc_' + Date.now(),
+    id: 'sc_' + savedTs,
     title,
     category: appState.editorSaveCategory || 'landscape',
     aspectId: out.aspectId,
@@ -11643,8 +11973,10 @@ async function saveEditorToGallery(overwrite = false) {
     negativePrompt: r.negativePrompt || '',
     provider: r.provider || '画像編集',
     model: r.model || '',
+    filenameBase: fnBase,
+    downloadFilename: dlName,
     dataUrl: out.dataUrl,
-    createdAt: Date.now()
+    createdAt: savedTs
   };
   try {
     await dbPut(item);
@@ -11676,16 +12008,41 @@ async function copyEditorImage() {
 
 async function downloadEditorImage(format) {
   if (!appState.editorResult) return;
+  const r = appState.editorResult;
   const ext = format === 'jpg' ? 'jpg' : 'png';
   const out = await getEffectiveEditorImage(ext);
-  const stamp = new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '');
-  downloadBlob(out.blob, `SceneFlow_edit_${out.aspectId.replace(':', 'x')}_${out.width}x${out.height}_${stamp}.${ext}`);
+  const stamp = formatFilenameTimestamp(Date.now());
+  const fnBase = resolveAutoFilenameBase({
+    explicitBase: r.filenameBase || '',
+    englishPrompt: '',
+    userPrompt: r.userPrompt || ''
+  });
+  const filename = buildDownloadFilename({
+    filenameBase: fnBase ? `${fnBase}_edit` : '',
+    downloadFilename: '',
+    fallbackBase: `SceneFlow_edit_${out.aspectId.replace(':', 'x')}_${out.width}x${out.height}_${stamp}`,
+    ext,
+    ts: Date.now()
+  });
+  downloadBlob(out.blob, filename);
 }
 
 async function shareEditorImage() {
   if (!appState.editorResult) return;
+  const r = appState.editorResult;
   const out = await getEffectiveEditorImage('png');
-  const filename = `SceneFlow_edit_${out.aspectId.replace(':', 'x')}.png`;
+  const fnBase = resolveAutoFilenameBase({
+    explicitBase: r.filenameBase || '',
+    englishPrompt: '',
+    userPrompt: r.userPrompt || ''
+  });
+  const filename = buildDownloadFilename({
+    filenameBase: fnBase ? `${fnBase}_edit` : '',
+    downloadFilename: '',
+    fallbackBase: `SceneFlow_edit_${out.aspectId.replace(':', 'x')}`,
+    ext: 'png',
+    ts: Date.now()
+  });
   const file = new File([out.blob], filename, { type: 'image/png' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try {
@@ -11910,6 +12267,23 @@ function openDetailModal(e, id) {
   const refTags = [scene.hasStyleRef ? '🎨画風参照' : '', scene.hasSubjectRef ? '👤キャラ固定' : ''].filter(Boolean).join('・');
   const metaParts = [dims, scene.aspectId, sizeText, dateText, scene.provider, scene.model, refTags].filter(Boolean);
   document.getElementById('detailMetaLine').textContent = metaParts.join(' / ');
+  const fnEl = document.getElementById('detailFilenameLine');
+  if (fnEl) {
+    const resolvedDl = buildDownloadFilename({
+      filenameBase: scene.filenameBase || deriveEnglishFilenameBase(scene.userPrompt || '', '', 40),
+      downloadFilename: scene.downloadFilename || '',
+      fallbackBase: scene.id,
+      ext: 'png',
+      ts: scene.createdAt || Date.now()
+    });
+    if (scene.downloadFilename || scene.filenameBase || resolvedDl !== `${scene.id}.png`) {
+      fnEl.textContent = `📁 保存ファイル名: ${resolvedDl}`;
+      fnEl.style.display = 'block';
+    } else {
+      fnEl.textContent = '';
+      fnEl.style.display = 'none';
+    }
+  }
   document.getElementById('detailPromptText').textContent = scene.prompt || '（プロンプト情報なし）';
   document.getElementById('detailModal').classList.add('open');
 }
@@ -11968,9 +12342,23 @@ async function detailAction(act) {
     await copyImageDataUrl(scene.dataUrl);
   } else if (act === 'png' || act === 'jpg') {
     const blob = await dataUrlToFormatBlob(scene.dataUrl, act);
-    downloadBlob(blob, `${scene.id}.${act}`);
+    const filename = buildDownloadFilename({
+      filenameBase: scene.filenameBase || deriveEnglishFilenameBase(scene.userPrompt || '', '', 40),
+      downloadFilename: scene.downloadFilename || '',
+      fallbackBase: scene.id,
+      ext: act,
+      ts: scene.createdAt || Date.now()
+    });
+    downloadBlob(blob, filename);
   } else if (act === 'share') {
-    await shareImageDataUrl(scene.dataUrl, scene.id);
+    const shareBase = buildDownloadFilename({
+      filenameBase: scene.filenameBase || deriveEnglishFilenameBase(scene.userPrompt || '', '', 40),
+      downloadFilename: scene.downloadFilename || '',
+      fallbackBase: scene.id,
+      ext: 'png',
+      ts: scene.createdAt || Date.now()
+    }).replace(/\.png$/i, '');
+    await shareImageDataUrl(scene.dataUrl, shareBase);
   } else if (act === 'use_style_ref') {
     setStyleRefImage(scene.dataUrl, `🎨 画風: ${scene.title || 'ギャラリー画像'}`);
     ensureRefSectionExpanded();
@@ -12332,29 +12720,11 @@ function updateProviderSettingsUI() {
   document.getElementById('providerSettingsFal').style.display = pid === 'fal' ? 'block' : 'none';
   const rpEl = document.getElementById('providerSettingsRunpod');
   if (rpEl) rpEl.style.display = pid === 'runpod' ? 'block' : 'none';
-  const isPodMode = appState.runpodMode !== 'serverless';
-  document.querySelectorAll('#runpodModeSegment button').forEach(b => {
-    b.classList.toggle('active', b.dataset.rpmode === (isPodMode ? 'pod' : 'serverless'));
-  });
-  const podWrap = document.getElementById('runpodPodSettingsWrap');
-  const slWrap = document.getElementById('runpodServerlessSettingsWrap');
-  if (podWrap) podWrap.style.display = isPodMode ? 'block' : 'none';
-  if (slWrap) slWrap.style.display = isPodMode ? 'none' : 'block';
   const podPill = document.getElementById('runpodPodEndpointPill');
   if (podPill) {
     const podUrl = getRunPodPodBaseUrl();
     podPill.textContent = podUrl || '未設定（Pod URLまたはPod IDを入力してください）';
   }
-  const rpPill = document.getElementById('runpodEndpointPill');
-  if (rpPill) {
-    rpPill.textContent = appState.runpodEndpointId
-      ? `https://api.runpod.ai/v2/${appState.runpodEndpointId}`
-      : '未設定（Endpoint IDを入力してください）';
-  }
-  const activeProxyMode = appState.runpodProxyMode || (appState.runpodCorsProxyUrl ? 'runpod' : 'none');
-  document.querySelectorAll('#runpodProxyModeSegment button').forEach(b => {
-    b.classList.toggle('active', b.dataset.rpproxy === activeProxyMode);
-  });
 
   document.querySelectorAll('#alibabaRegionSegment button').forEach(b => {
     b.classList.toggle('active', b.dataset.region === appState.alibabaRegion);
@@ -12431,6 +12801,7 @@ function updateProviderStudioUI() {
   }
   warn.style.display = cfgErr ? 'block' : 'none';
   renderSmartRouteBar();
+  syncEnglishPromptBoxUI();
 }
 
 function getModelUseCaseBadge(modelObj, pid) {
@@ -12550,8 +12921,7 @@ function saveProviderApiKey(pid) {
   const map = {
     alibaba: { input: 'alibabaApiKeyInput', key: 'sc_alibabaApiKey', prop: 'alibabaApiKey' },
     gemini:  { input: 'geminiApiKeyInput',  key: 'sc_geminiApiKey',  prop: 'geminiApiKey' },
-    fal:     { input: 'falApiKeyInput',     key: 'sc_falApiKey',     prop: 'falApiKey' },
-    runpod:  { input: 'runpodApiKeyInput',  key: 'sc_runpodApiKey',  prop: 'runpodApiKey' }
+    fal:     { input: 'falApiKeyInput',     key: 'sc_falApiKey',     prop: 'falApiKey' }
   };
   const cfg = map[pid];
   if (!cfg) return;
@@ -12560,13 +12930,6 @@ function saveProviderApiKey(pid) {
   safeSetLS(cfg.key, val);
   updateProviderStudioUI();
   showToast(val ? `${AI_PROVIDERS[pid].fullName} のAPIキーを保存しました` : `${AI_PROVIDERS[pid].fullName} のAPIキーをクリアしました`);
-}
-
-function selectRunpodMode(mode) {
-  appState.runpodMode = mode === 'serverless' ? 'serverless' : 'pod';
-  saveMeta();
-  updateProviderSettingsUI();
-  showToast(appState.runpodMode === 'pod' ? 'RunPod 接続方式を GPU Pod (ComfyUI 直接API) に切り替えました' : 'RunPod 接続方式を Serverless (worker-comfyui) に切り替えました');
 }
 
 function saveRunpodPodUrl() {
@@ -12615,71 +12978,6 @@ async function testRunpodPodConnection() {
   } finally {
     if (btn) { btn.disabled = false; btn.textContent = '🔌 接続テスト'; }
   }
-}
-
-function selectRunpodProxyMode(mode) {
-  appState.runpodProxyMode = ['none', 'runpod', 'shared'].includes(mode) ? mode : 'none';
-  saveMeta();
-  updateProviderSettingsUI();
-  const labels = { none: '直接接続', runpod: 'RunPod専用プロキシ経由', shared: '共通CORSプロキシ経由' };
-  showToast(`RunPod の通信経路を「${labels[appState.runpodProxyMode]}」に変更しました`);
-}
-
-function saveRunpodEndpointId() {
-  const el = document.getElementById('runpodEndpointIdInput');
-  const val = (el ? el.value : '').trim();
-  appState.runpodEndpointId = val;
-  saveMeta();
-  updateProviderSettingsUI();
-  showToast(val ? `RunPod Endpoint ID (${val}) を保存しました` : 'RunPod Endpoint ID をクリアしました');
-}
-
-function clearRunpodEndpointId() {
-  const el = document.getElementById('runpodEndpointIdInput');
-  if (el) el.value = '';
-  appState.runpodEndpointId = '';
-  saveMeta();
-  updateProviderSettingsUI();
-  showToast('RunPod Endpoint ID を消去しました');
-}
-
-function saveRunpodCorsProxyUrl() {
-  const el = document.getElementById('runpodCorsProxyUrlInput');
-  const val = (el ? el.value : '').trim();
-  appState.runpodCorsProxyUrl = val;
-  if (val && appState.runpodProxyMode === 'none') {
-    appState.runpodProxyMode = 'runpod';
-  } else if (!val && appState.runpodProxyMode === 'runpod') {
-    appState.runpodProxyMode = 'none';
-  }
-  saveMeta();
-  updateProviderSettingsUI();
-  showToast(val ? 'RunPod用 CORSプロキシURLを保存しました' : 'RunPod用 CORSプロキシURLを解除しました（直接通信）');
-}
-
-function clearRunpodCorsProxyUrl() {
-  const el = document.getElementById('runpodCorsProxyUrlInput');
-  if (el) el.value = '';
-  appState.runpodCorsProxyUrl = '';
-  if (appState.runpodProxyMode === 'runpod') appState.runpodProxyMode = 'none';
-  saveMeta();
-  updateProviderSettingsUI();
-  showToast('RunPod用 CORSプロキシURLを消去しました（直接通信）');
-}
-
-function copySharedProxyToRunpod() {
-  const shared = (appState.corsProxyUrl || document.getElementById('corsProxyUrlInput')?.value || '').trim();
-  if (!shared) {
-    showToast('下部の「CORS対策用 プロキシURL」がまだ設定されていません', true);
-    return;
-  }
-  const el = document.getElementById('runpodCorsProxyUrlInput');
-  if (el) el.value = shared;
-  appState.runpodCorsProxyUrl = shared;
-  appState.runpodProxyMode = 'runpod';
-  saveMeta();
-  updateProviderSettingsUI();
-  showToast('共通CORSプロキシURLをRunPod設定へ反映しました');
 }
 
 function syncRunpodLoraInput(idx, val) {
@@ -13034,12 +13332,7 @@ function exportBackupJson() {
     falModelId: appState.falModelId,
     falCustomModels: sanitizeCustomModels('sc_falCustomModels', DEFAULT_FAL_MODELS),
     falHiddenModels: getHiddenDefaultModelIds('sc_falHiddenModels', DEFAULT_FAL_MODELS),
-    runpodMode: appState.runpodMode,
     runpodPodUrl: appState.runpodPodUrl,
-    runpodProxyMode: appState.runpodProxyMode,
-    runpodEndpointId: appState.runpodEndpointId,
-    runpodCorsProxyUrl: appState.runpodCorsProxyUrl,
-    runpodCheckpoint: appState.runpodCheckpoint,
     runpodSteps: appState.runpodSteps,
     runpodGuidance: appState.runpodGuidance,
     runpodLora1Strength: appState.runpodLora1Strength,
@@ -13110,12 +13403,8 @@ async function importBackupJson(event) {
       appState.modelCostOverrides = { ...appState.modelCostOverrides, ...data.modelCostOverrides };
       safeSetLS('sc_modelCostOverrides', JSON.stringify(appState.modelCostOverrides));
     }
-    if (data.runpodMode === 'pod' || data.runpodMode === 'serverless') appState.runpodMode = data.runpodMode;
+    // Legacy Serverless / RunPod-local proxy fields in old backups are safely ignored
     if (typeof data.runpodPodUrl === 'string') appState.runpodPodUrl = normalizeRunPodPodUrl(data.runpodPodUrl);
-    if (['none', 'runpod', 'shared'].includes(data.runpodProxyMode)) appState.runpodProxyMode = data.runpodProxyMode;
-    if (typeof data.runpodEndpointId === 'string') appState.runpodEndpointId = data.runpodEndpointId.trim();
-    if (typeof data.runpodCorsProxyUrl === 'string') appState.runpodCorsProxyUrl = data.runpodCorsProxyUrl.trim();
-    if (typeof data.runpodCheckpoint === 'string' && data.runpodCheckpoint.trim()) appState.runpodCheckpoint = data.runpodCheckpoint.trim();
     if (Number.isFinite(Number(data.runpodSteps)) && Number(data.runpodSteps) >= 1 && Number(data.runpodSteps) <= 60) {
       appState.runpodSteps = Math.round(Number(data.runpodSteps));
     }
@@ -13172,10 +13461,6 @@ async function importBackupJson(event) {
     document.getElementById('corsProxyUrlInput').value = appState.corsProxyUrl;
     const rpPodEl = document.getElementById('runpodPodUrlInput');
     if (rpPodEl) rpPodEl.value = appState.runpodPodUrl || '';
-    const rpEpEl = document.getElementById('runpodEndpointIdInput');
-    if (rpEpEl) rpEpEl.value = appState.runpodEndpointId || '';
-    const rpPxEl = document.getElementById('runpodCorsProxyUrlInput');
-    if (rpPxEl) rpPxEl.value = appState.runpodCorsProxyUrl || '';
     syncRunpodParamInputsUI();
     saveMeta();
     updateProviderSettingsUI();
@@ -13383,7 +13668,7 @@ function buildGroupedModelOptionsHtml(allModels, selectedKey) {
     const group = allModels.filter(x => x.pid === pid);
     if (!group.length) return '';
     const hasKey = isProviderConfigured(pid);
-    const unconfTxt = (pid === 'runpod' && appState.runpodMode !== 'serverless') ? '（Pod URL未設定）' : '（APIキー未設定）';
+    const unconfTxt = pid === 'runpod' ? '（Pod URL未設定）' : '（APIキー未設定）';
     const grpLabel = `${AI_PROVIDERS[pid].fullName}${hasKey ? '' : unconfTxt}`;
     const opts = group.map(x => {
       const costStr = formatUnitCost(x.unitCost);
@@ -13493,8 +13778,6 @@ async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativeP
   if (pid === 'runpod') {
     return await callRunPodApi({
       modelId,
-      apiKey,
-      endpointId: appState.runpodEndpointId,
       prompt,
       seed,
       aspect,
@@ -13529,9 +13812,10 @@ async function generateDraftGrid() {
     return;
   }
 
+  const enOverrideText = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
   const userText = (document.getElementById('scenePromptInput').value || '').trim();
   const hasChip = appState.selectedPortraitIdx !== null || appState.selectedLandscapeIdx !== null || appState.selectedObjectIdxs.length > 0 || appState.selectedCameraIdxs.length > 0 || appState.selectedCompositionIdxs.length > 0 || !!appState.activeSubjectId;
-  if (!userText && !hasChip && !appState.refImageDataUrl && !appState.refImage2DataUrl) {
+  if (!userText && !enOverrideText && !hasChip && !appState.refImageDataUrl && !appState.refImage2DataUrl) {
     showToast('プロンプトを入力するか、チップ・参照画像を選択してください');
     return;
   }
@@ -13555,8 +13839,13 @@ async function generateDraftGrid() {
       savedToGallery: false
     })),
     prompt: '',
-    userPrompt: userText,
+    userPrompt: userText || enOverrideText,
     translatedUserPrompt: '',
+    filenameBase: resolveAutoFilenameBase({
+      explicitBase: enOverrideText ? appState.generatedFilenameBase : '',
+      englishPrompt: enOverrideText,
+      userPrompt: userText
+    }),
     negativePrompt,
     effectiveNegativePrompt: negativePrompt,
     aspectId: aspect.id,
@@ -13859,8 +14148,14 @@ async function saveDraftSlotToGallery(idx) {
   const slot = g?.items?.[idx];
   if (!slot || !slot.dataUrl) return;
   const titleBase = g.userPrompt ? g.userPrompt.slice(0, 16) : `${g.aspectId} ドラフト`;
+  const savedTs = Date.now();
+  const fnBase = resolveAutoFilenameBase({
+    explicitBase: g.filenameBase || '',
+    englishPrompt: g.translatedUserPrompt || '',
+    userPrompt: g.userPrompt || ''
+  });
   const item = {
-    id: 'sc_' + Date.now() + '_d' + (idx + 1),
+    id: 'sc_' + savedTs + '_d' + (idx + 1),
     title: `${titleBase} (#${idx + 1})`,
     category: appState.saveCategory || 'landscape',
     aspectId: g.aspectId || '16:9',
@@ -13874,8 +14169,10 @@ async function saveDraftSlotToGallery(idx) {
     seed: slot.seed,
     hasStyleRef: !!g.hasStyleRef,
     hasSubjectRef: !!g.hasSubjectRef,
+    filenameBase: fnBase,
+    downloadFilename: fnBase ? `${fnBase}_d${idx + 1}_${formatFilenameTimestamp(savedTs)}` : '',
     dataUrl: slot.dataUrl,
-    createdAt: Date.now()
+    createdAt: savedTs
   };
   try {
     await dbPut(item);
@@ -14089,6 +14386,12 @@ async function executeRefine() {
       strength: mode === 'img2img' ? strength : null
     };
 
+    const refineFnBase = resolveAutoFilenameBase({
+      explicitBase: g.filenameBase || '',
+      englishPrompt: g.translatedUserPrompt || '',
+      userPrompt: tweakText || g.userPrompt || ''
+    });
+    const refineDlName = refineFnBase ? `${refineFnBase}_refined_${formatFilenameTimestamp(nowTs)}` : '';
     const genRecord = {
       id: 'gen_ref_' + nowTs + '_' + Math.random().toString(36).slice(2, 5),
       dataUrl,
@@ -14105,6 +14408,8 @@ async function executeRefine() {
       refinedFrom: refinedMeta,
       hasStyleRef: !!g.hasStyleRef,
       hasSubjectRef: !!g.hasSubjectRef,
+      filenameBase: refineFnBase,
+      downloadFilename: refineDlName,
       createdAt: nowTs,
       sourceSceneId: null,
       title: ''
@@ -14133,6 +14438,8 @@ async function executeRefine() {
       refinedFrom: refinedMeta,
       hasStyleRef: !!g.hasStyleRef,
       hasSubjectRef: !!g.hasSubjectRef,
+      filenameBase: refineFnBase,
+      downloadFilename: refineDlName,
       dataUrl,
       createdAt: nowTs
     };
@@ -14179,12 +14486,6 @@ async function initApp() {
   document.getElementById('falApiKeyInput').value = appState.falApiKey;
   const rpPodInitEl = document.getElementById('runpodPodUrlInput');
   if (rpPodInitEl) rpPodInitEl.value = appState.runpodPodUrl || '';
-  const rpKeyEl = document.getElementById('runpodApiKeyInput');
-  if (rpKeyEl) rpKeyEl.value = appState.runpodApiKey;
-  const rpEpInitEl = document.getElementById('runpodEndpointIdInput');
-  if (rpEpInitEl) rpEpInitEl.value = appState.runpodEndpointId;
-  const rpPxInitEl = document.getElementById('runpodCorsProxyUrlInput');
-  if (rpPxInitEl) rpPxInitEl.value = appState.runpodCorsProxyUrl;
   syncRunpodParamInputsUI();
   document.getElementById('corsProxyUrlInput').value = appState.corsProxyUrl;
   const sfUrlEl = document.getElementById('stampFlowUrlInput');
@@ -14222,6 +14523,7 @@ async function initApp() {
   updateEditorButtons();
   updateStatsUI();
   renderGallery();
+  syncEnglishPromptBoxUI();
   updatePromptPreview();
   initSliderScrollGuards();
   initAppLifecycleHooks();
