@@ -3248,7 +3248,16 @@
     align-items: center;
     justify-content: center;
     padding: 8px;
-    min-height: 220px;
+    min-height: 240px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .inpaint-canvas-shell.is-pan-mode {
+    cursor: grab;
+  }
+  .inpaint-canvas-shell.is-pan-mode.is-panning {
+    cursor: grabbing;
   }
   .inpaint-stage-wrap {
     position: relative;
@@ -3260,6 +3269,109 @@
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
     user-select: none;
     -webkit-user-select: none;
+    transform-origin: center center;
+    will-change: transform;
+  }
+  .inpaint-canvas-shell.is-pan-mode #inpaintMaskCanvas {
+    cursor: grab;
+  }
+  .inpaint-canvas-shell.is-pan-mode.is-panning #inpaintMaskCanvas {
+    cursor: grabbing;
+  }
+  .inpaint-tool-btn.pan-active {
+    background: rgba(139, 92, 246, 0.24);
+    border-color: #a78bfa;
+    color: #ede9fe;
+  }
+  .inpaint-zoom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: rgba(15, 23, 42, 0.62);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+  }
+  .inpaint-zoom-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #c4b5fd;
+    min-width: 44px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .inpaint-zoom-preset.active {
+    background: rgba(139, 92, 246, 0.24);
+    border-color: #a78bfa;
+    color: #ede9fe;
+  }
+  .inpaint-strict-box {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .inpaint-strict-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.76rem;
+    line-height: 1.45;
+    color: var(--text);
+    width: 100%;
+  }
+  .inpaint-strict-label input[type="checkbox"] {
+    margin-top: 2px;
+    width: 16px;
+    height: 16px;
+    accent-color: #10b981;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  /* ==================== DISMISSIBLE TIPS ==================== */
+  .dismissible-tip {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .dismissible-tip-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .tip-close-btn {
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.62;
+    padding: 0;
+    transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .tip-close-btn:hover {
+    opacity: 1;
+    background: rgba(148, 163, 184, 0.18);
+    color: var(--text);
+  }
+  .tip-dismissed {
+    display: none !important;
   }
   .inpaint-base-img {
     display: block;
@@ -4229,7 +4341,7 @@
             </div>
           </div>
           <div class="studio-acc-body">
-            <p class="section-role-hint">画風参照（--sref）とキャラ・被写体固定（--cref）を指定します。被写体固定は保存済みマイ被写体からの呼び出し、または今回だけ使う画像の選択に対応しています</p>
+            <div class="section-role-hint dismissible-tip" data-tip-id="tip_ref_role"><span class="dismissible-tip-text">画風参照（--sref）とキャラ・被写体固定（--cref）を指定します。被写体固定は保存済みマイ被写体からの呼び出し、または今回だけ使う画像の選択に対応しています</span><button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_ref_role')">×</button></div>
             <div class="sref-cref-grid">
               <!-- スロットA：画風・トーン参照（Style Ref / --sref） -->
               <div id="styleRefCard" class="ref-role-card is-style">
@@ -4805,7 +4917,7 @@
             <button type="button" class="snapseed-tool-btn" data-tool="stack" onclick="selectAdjustTool('stack')"><span class="tool-ico">☰</span><span class="tool-lbl" id="stackToolCountLbl">履歴(0)</span><span class="tool-dot"></span></button>
           </div>
 
-          <div class="editor-slider-hint">💡 スライダー項目を1回タップすると操作が有効になります（スクロール誤操作防止）</div>
+          <div class="editor-slider-hint dismissible-tip" data-tip-id="tip_editor_slider"><span class="dismissible-tip-text">💡 スライダー項目を1回タップすると操作が有効になります（スクロール誤操作防止）</span><button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_editor_slider')">×</button></div>
 
           <!-- TOOL 1: LOOK (Presets) -->
           <div id="toolPanel-look" class="adjust-section tool-panel active">
@@ -4950,8 +5062,9 @@
               <div style="display:flex; gap:4px;"><button type="button" class="btn btn-outline btn-xs" onclick="resetFocusCenter()">中央リセット</button><button type="button" class="btn btn-outline btn-xs" onclick="resetSingleTool('blur')">初期化</button></div>
             </div>
             <div class="adjust-section-body">
-            <div style="font-size:0.69rem; color:var(--text-muted); line-height:1.4;">
-              プレビュー画像をタップ／クリックするとピント中心位置を指定できます。
+            <div class="dismissible-tip" data-tip-id="tip_blur_tap" style="font-size:0.69rem; color:var(--text-muted); line-height:1.4;">
+              <span class="dismissible-tip-text">プレビュー画像をタップ／クリックするとピント中心位置を指定できます。</span>
+              <button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_blur_tap')">×</button>
             </div>
             <div class="adjust-slider-row">
               <label for="adjBlurStrength">ぼかし強さ</label>
@@ -4973,8 +5086,9 @@
               <div style="display:flex; gap:4px;"><button type="button" class="btn btn-secondary btn-xs" onclick="addSelectiveSpot(0.5, 0.5)">＋ 追加</button><button type="button" class="btn btn-outline btn-xs" onclick="resetSingleTool('selective')">全削除</button></div>
             </div>
             <div class="adjust-section-body">
-            <div style="font-size:0.69rem; color:var(--text-muted); line-height:1.4;">
-              プレビュー画像をタップ／クリックして補正ポイントを追加・移動できます。
+            <div class="dismissible-tip" data-tip-id="tip_selective_tap" style="font-size:0.69rem; color:var(--text-muted); line-height:1.4;">
+              <span class="dismissible-tip-text">プレビュー画像をタップ／クリックして補正ポイントを追加・移動できます。</span>
+              <button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_selective_tap')">×</button>
             </div>
             <div id="selectiveSpotList" class="spot-chip-row"></div>
             <div id="selectiveSpotSliders" style="display:none; flex-direction:column; gap:5px;">
@@ -5116,8 +5230,9 @@
                 <input type="range" id="upscaleSharpenRange" class="adjust-range" min="0" max="100" value="35" oninput="onUpscaleSharpenInput(this.value)">
                 <span id="upscaleSharpenVal" class="adjust-slider-val">35%</span>
               </div>
-              <div class="upscale-hint-note">
-                ※ブラウザのメモリ保護のため最大長辺4096pxに自動制限します。適用後も「元サイズへ戻す」でやり直せます。
+              <div class="upscale-hint-note dismissible-tip" data-tip-id="tip_upscale_limit">
+                <span class="dismissible-tip-text">※ブラウザのメモリ保護のため最大長辺4096pxに自動制限します。適用後も「元サイズへ戻す」でやり直せます。</span>
+                <button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_upscale_limit')">×</button>
               </div>
               <div class="btn-grid-2">
                 <button type="button" id="applyUpscaleBtn" class="btn btn-primary btn-sm" onclick="applyEditorUpscale()" disabled>✨ アップスケール実行</button>
@@ -5494,6 +5609,14 @@
           </label>
         </div>
 
+        <h3><span>ヒント（Tips）表示設定</span></h3>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+          <button type="button" id="restoreTipsBtn" class="btn btn-outline btn-sm" onclick="restoreAllDismissedTips()">
+            💡 非表示にしたヒント（Tips）をすべて再表示
+          </button>
+          <span id="dismissedTipsCountBadge" style="font-size:0.72rem; color:var(--text-muted);">非表示中: 0件</span>
+        </div>
+
         <h3><span>プリセットチップの初期化</span></h3>
         <button type="button" class="btn btn-outline btn-sm" style="margin-bottom:18px;" onclick="confirmAction('プリセットチップ（人物・風景・物の状態・カメラ）をすべて初期状態に戻しますか？', resetAllChipsToDefault)">
           チップをデフォルトに戻す
@@ -5549,7 +5672,7 @@
     </div>
     <div id="detailMetaLine" style="font-size:0.72rem; color:var(--secondary); text-align:center; margin-bottom:4px; font-weight:700; line-height:1.5;"></div>
     <div id="detailFilenameLine" class="detail-filename-line" style="display:none;"></div>
-    <div style="font-size:0.65rem; color:var(--text-muted); text-align:center; margin-bottom:10px;">※上の画像をタップすると拡大＆ズーム表示できます</div>
+    <div class="dismissible-tip" data-tip-id="tip_detail_zoom" style="font-size:0.65rem; color:var(--text-muted); justify-content:center; align-items:center; margin-bottom:10px;"><span class="dismissible-tip-text" style="text-align:center;">※上の画像をタップすると拡大＆ズーム表示できます</span><button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_detail_zoom')">×</button></div>
 
     <div class="control-row">
       <label>タイトル</label>
@@ -5823,13 +5946,32 @@
     <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
         <span class="inpaint-meta-badge" id="inpaintSourceMeta">対象画像: 読込中…</span>
-        <span style="font-size:0.72rem; color:var(--text-muted);">赤いブラシで修正したい部分だけ塗ってください（指・マウス対応）</span>
+        <div class="dismissible-tip" data-tip-id="tip_inpaint_guide" style="font-size:0.72rem; color:var(--text-muted); align-items:center;">
+          <span class="dismissible-tip-text">赤いブラシで修正したい部分だけ塗ってください（2本指ピンチ／ホイールで最大800%拡大・移動対応）</span>
+          <button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_inpaint_guide')">×</button>
+        </div>
       </div>
 
-      <div class="inpaint-canvas-shell">
+      <div class="inpaint-canvas-shell" id="inpaintCanvasShell">
         <div class="inpaint-stage-wrap" id="inpaintStageWrap">
           <img id="inpaintBaseImg" class="inpaint-base-img" alt="inpaint source" draggable="false">
           <canvas id="inpaintMaskCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="inpaint-zoom-bar">
+        <div class="inpaint-tool-group">
+          <span style="font-size:0.72rem; color:var(--text-muted);">拡大:</span>
+          <button type="button" class="inpaint-tool-btn" onclick="stepInpaintZoom(-1)" title="縮小">－</button>
+          <span class="inpaint-zoom-badge" id="inpaintZoomVal">100%</span>
+          <button type="button" class="inpaint-tool-btn" onclick="stepInpaintZoom(1)" title="拡大">＋</button>
+        </div>
+        <div class="inpaint-tool-group" id="inpaintZoomPresets">
+          <button type="button" class="inpaint-tool-btn inpaint-zoom-preset active" data-inpaint-zoom="1" onclick="setInpaintCanvasZoom(1)">1x</button>
+          <button type="button" class="inpaint-tool-btn inpaint-zoom-preset" data-inpaint-zoom="2" onclick="setInpaintCanvasZoom(2)">2x</button>
+          <button type="button" class="inpaint-tool-btn inpaint-zoom-preset" data-inpaint-zoom="4" onclick="setInpaintCanvasZoom(4)">4x</button>
+          <button type="button" class="inpaint-tool-btn inpaint-zoom-preset" data-inpaint-zoom="8" onclick="setInpaintCanvasZoom(8)">8x</button>
+          <button type="button" class="inpaint-tool-btn" onclick="resetInpaintCanvasView()" title="表示位置と倍率をリセット">↺ リセット</button>
         </div>
       </div>
 
@@ -5837,6 +5979,7 @@
         <div class="inpaint-tool-group">
           <button type="button" id="inpaintPenBtn" class="inpaint-tool-btn active" onclick="setInpaintTool('pen')">🖌 ペン</button>
           <button type="button" id="inpaintEraserBtn" class="inpaint-tool-btn" onclick="setInpaintTool('eraser')">🧽 消しゴム</button>
+          <button type="button" id="inpaintPanBtn" class="inpaint-tool-btn" onclick="setInpaintTool('pan')">✋ 移動</button>
         </div>
         <div class="inpaint-tool-group">
           <button type="button" id="inpaintBrushSmBtn" class="inpaint-tool-btn" onclick="setInpaintBrushSizePreset('sm')">小</button>
@@ -5861,8 +6004,9 @@
         <div class="inpaint-prompt-row">
           <textarea id="inpaintPromptInput" class="input-field" placeholder="例：自然な笑顔に変える / 背景の電柱を消す / 赤いニット帽をかぶせる"></textarea>
         </div>
-        <div style="font-size:0.71rem; color:var(--text-muted); margin-top:4px;">
-          ※ RunPod / fal.ai 選択時に日本語のまま実行すると、自動で英語翻訳してから送信します（Gemini / Alibaba は日本語のまま直接理解します）。
+        <div class="dismissible-tip" data-tip-id="tip_inpaint_translate" style="font-size:0.71rem; color:var(--text-muted); margin-top:4px;">
+          <span class="dismissible-tip-text">※ RunPod / fal.ai 選択時に日本語のまま実行すると、自動で英語翻訳してから送信します（Gemini / Alibaba は日本語のまま直接理解します）。</span>
+          <button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_inpaint_translate')">×</button>
         </div>
       </div>
 
@@ -5888,14 +6032,25 @@
         </div>
       </div>
 
+      <div class="inpaint-strict-box">
+        <label class="inpaint-strict-label" for="inpaintStrictMaskToggle">
+          <input type="checkbox" id="inpaintStrictMaskToggle" checked onchange="onInpaintStrictMaskChange(this.checked)">
+          <span>
+            <strong style="color:#6ee7b7;">🔒 マスク外を厳密保護（元画像を維持・境界フェザリング合成）</strong><br>
+            <span style="font-size:0.7rem; color:var(--text-muted);">赤く塗った範囲のみ生成結果を採用し、境界を滑らかに馴染ませてマスク外の画素変化を完全に防ぎます（全エンジン対応）。</span>
+          </span>
+        </label>
+      </div>
+
       <div class="inpaint-strength-box is-dimmed" id="inpaintStrengthBox">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
           <label for="inpaintStrengthSlider" style="font-size:0.76rem; font-weight:700; color:var(--text);">描き変え強度（Denoise / Strength）</label>
           <span style="font-size:0.78rem; font-weight:700; color:#c4b5fd;" id="inpaintStrengthVal">0.80</span>
         </div>
         <input type="range" id="inpaintStrengthSlider" min="0.40" max="1.00" step="0.05" value="0.80" style="width:100%; accent-color:#8b5cf6;" oninput="onInpaintStrengthInput(this.value)">
-        <div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;" id="inpaintStrengthHint">
-          ※ RunPod / fal.ai 実行時に有効（値が大きいほど元画像を大きく描き変えます）。Gemini / Alibaba は自動最適化されます。
+        <div class="dismissible-tip" data-tip-id="tip_inpaint_strength" style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;" id="inpaintStrengthHint">
+          <span class="dismissible-tip-text">※ RunPod / fal.ai 実行時に有効（値が大きいほど元画像を大きく描き変えます）。Gemini / Alibaba は自動最適化されます。</span>
+          <button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_inpaint_strength')">×</button>
         </div>
       </div>
 
@@ -5915,21 +6070,29 @@
         </div>
 
         <div class="ab-compare-stage" id="inpaintAbStage">
-          <img id="inpaintAbLeftImg" class="ab-img-left" alt="Before">
-          <img id="inpaintAbRightImg" class="ab-img-right" alt="After">
-          <span class="ab-badge left" id="inpaintAbLeftBadge">Before</span>
-          <span class="ab-badge right" id="inpaintAbRightBadge">After</span>
-          <div class="ab-divider" id="inpaintAbDivider"></div>
-          <div class="ab-handle" id="inpaintAbHandle">↔</div>
+          <div class="ab-compare-layer ab-compare-layer-right">
+            <img id="inpaintAbRightImg" class="ab-compare-img" src="" alt="After">
+          </div>
+          <div class="ab-compare-layer ab-compare-layer-left">
+            <img id="inpaintAbLeftImg" class="ab-compare-img" src="" alt="Before">
+          </div>
+          <div id="inpaintAbDivider" class="ab-compare-divider"></div>
+          <div id="inpaintAbHandle" class="ab-compare-handle" title="左右にドラッグして比較">⇄</div>
+          <div id="inpaintAbLeftBadge" class="ab-badge ab-badge-left">Before</div>
+          <div id="inpaintAbRightBadge" class="ab-badge ab-badge-right">After</div>
+          <div id="inpaintAbZoomHint" class="ab-zoom-hint">左右ドラッグで比較</div>
         </div>
 
-        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-top:8px;">
+        <div class="ab-controls-bar">
           <div class="ab-zoom-group" id="inpaintAbZoomGroup">
-            <button type="button" class="ab-zoom-btn active" data-zoom="1" onclick="setInpaintAbZoom(1)">100%</button>
-            <button type="button" class="ab-zoom-btn" data-zoom="2" onclick="setInpaintAbZoom(2)">200%</button>
-            <button type="button" class="ab-zoom-btn" data-zoom="3" onclick="setInpaintAbZoom(3)">300%</button>
+            <span style="font-size:0.72rem; color:var(--text-muted); margin-right:2px;">拡大:</span>
+            <button type="button" class="ab-zoom-btn active" data-ab-zoom="1" onclick="setInpaintAbZoom(1)">100%</button>
+            <button type="button" class="ab-zoom-btn" data-ab-zoom="2" onclick="setInpaintAbZoom(2)">200%</button>
+            <button type="button" class="ab-zoom-btn" data-ab-zoom="3" onclick="setInpaintAbZoom(3)">300%</button>
           </div>
-          <span style="font-size:0.72rem; color:var(--text-muted);" id="inpaintAbZoomHint">スライダーを左右にドラッグして比較</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-outline btn-xs" onclick="resetInpaintAbView()">中央リセット</button>
+          </div>
         </div>
 
         <div class="btn-grid-2" style="margin-top:10px;">
@@ -6642,6 +6805,7 @@ let appState = {
   upscaleResult: null,
   inpaintEngine: 'gemini',
   inpaintStrength: 0.80,
+  inpaintStrictMask: true,
   inpaintBusy: false,
   inpaintSource: null,
   inpaintResult: null,
@@ -15996,6 +16160,8 @@ function exportBackupJson() {
     lingoFlowUrl: appState.lingoFlowUrl || '',
     promptVault: appState.promptVault || [],
     devToolOrder: loadDevToolOrder(),
+    dismissedTips: loadDismissedTips(),
+    inpaintStrictMask: appState.inpaintStrictMask !== false,
     favorites: appState.favorites,
     mySubjects: appState.mySubjects,
     customCategories: appState.customCategories,
@@ -16097,6 +16263,14 @@ async function importBackupJson(event) {
     if (Array.isArray(data.devToolOrder)) {
       const restoredOrder = saveDevToolOrder(data.devToolOrder);
       applyDevToolOrderToDOM(restoredOrder);
+    }
+    if (Array.isArray(data.dismissedTips)) {
+      saveDismissedTips(data.dismissedTips);
+      applyDismissedTipsUI();
+    }
+    if (typeof data.inpaintStrictMask === 'boolean') {
+      appState.inpaintStrictMask = data.inpaintStrictMask;
+      safeSetLS('sc_inpaintStrictMask', appState.inpaintStrictMask ? '1' : '0');
     }
     if (data.favorites && typeof data.favorites === 'object') appState.favorites = { ...appState.favorites, ...data.favorites };
     if (Array.isArray(data.mySubjects)) {
@@ -16632,15 +16806,33 @@ function closeHybridUpscaleModal() {
 class InpaintMaskPainter {
   constructor(canvasId) {
     this.canvas = document.getElementById(canvasId);
+    this.shell = document.getElementById('inpaintCanvasShell');
+    this.stageWrap = document.getElementById('inpaintStageWrap');
     this.ctx = this.canvas ? this.canvas.getContext('2d', { willReadFrequently: true }) : null;
-    this.tool = 'pen'; // 'pen' | 'eraser'
+    this.tool = 'pen'; // 'pen' | 'eraser' | 'pan'
     this.brushSize = 40;
     this.isDrawing = false;
+    this.drawPointerId = null;
+    this.drawMoveCount = 0;
     this.lastPt = null;
     this.undoStack = [];
     this.maxUndo = 20;
     this.naturalWidth = 1024;
     this.naturalHeight = 1024;
+    this.zoom = 1;
+    this.minZoom = 1;
+    this.maxZoom = 8;
+    this.panX = 0;
+    this.panY = 0;
+    this.activePointers = new Map();
+    this.isPinching = false;
+    this.pinchStartDist = 0;
+    this.pinchStartZoom = 1;
+    this.pinchStartMid = null;
+    this.pinchStartPan = null;
+    this.isPanning = false;
+    this.panPointerId = null;
+    this.panStart = null;
     this._bindEvents();
   }
 
@@ -16653,39 +16845,208 @@ class InpaintMaskPainter {
     this.ctx.clearRect(0, 0, this.naturalWidth, this.naturalHeight);
     this.undoStack = [];
     this.isDrawing = false;
+    this.drawPointerId = null;
+    this.isPanning = false;
+    this.isPinching = false;
+    this.activePointers.clear();
     this.lastPt = null;
+    this.resetView();
     this._updateUndoBtn();
   }
 
+  _clampPan() {
+    if (!this.shell || !this.stageWrap) return;
+    if (this.zoom <= 1.001) {
+      this.panX = 0;
+      this.panY = 0;
+      return;
+    }
+    const baseW = this.stageWrap.offsetWidth || this.shell.clientWidth || 300;
+    const baseH = this.stageWrap.offsetHeight || this.shell.clientHeight || 300;
+    const maxX = Math.max(40, (baseW * this.zoom - baseW) * 0.55 + 48);
+    const maxY = Math.max(40, (baseH * this.zoom - baseH) * 0.55 + 48);
+    this.panX = Math.max(-maxX, Math.min(maxX, this.panX));
+    this.panY = Math.max(-maxY, Math.min(maxY, this.panY));
+  }
+
+  _applyTransform() {
+    this._clampPan();
+    if (this.stageWrap) {
+      this.stageWrap.style.transform = `translate(${this.panX.toFixed(1)}px, ${this.panY.toFixed(1)}px) scale(${this.zoom.toFixed(3)})`;
+    }
+    const badge = document.getElementById('inpaintZoomVal');
+    if (badge) badge.textContent = `${Math.round(this.zoom * 100)}%`;
+    document.querySelectorAll('#inpaintZoomPresets .inpaint-zoom-preset').forEach(btn => {
+      const target = Number(btn.dataset.inpaintZoom || 1);
+      btn.classList.toggle('active', Math.abs(this.zoom - target) < 0.08);
+    });
+  }
+
+  setZoom(nextZoom, anchorClientX, anchorClientY) {
+    const clamped = Math.max(this.minZoom, Math.min(this.maxZoom, Number(nextZoom) || 1));
+    if (clamped <= 1.001) {
+      this.zoom = 1;
+      this.panX = 0;
+      this.panY = 0;
+      this._applyTransform();
+      return;
+    }
+    if (typeof anchorClientX === 'number' && typeof anchorClientY === 'number' && this.shell) {
+      const shellRect = this.shell.getBoundingClientRect();
+      const cx = shellRect.left + shellRect.width / 2;
+      const cy = shellRect.top + shellRect.height / 2;
+      const dx = anchorClientX - cx;
+      const dy = anchorClientY - cy;
+      const ratio = clamped / Math.max(0.01, this.zoom);
+      this.panX = dx - (dx - this.panX) * ratio;
+      this.panY = dy - (dy - this.panY) * ratio;
+    }
+    this.zoom = clamped;
+    this._applyTransform();
+  }
+
+  resetView() {
+    this.zoom = 1;
+    this.panX = 0;
+    this.panY = 0;
+    this._applyTransform();
+  }
+
+  _cancelAccidentalStrokeForPinch() {
+    if (this.isDrawing) {
+      this.isDrawing = false;
+      this.drawPointerId = null;
+      this.lastPt = null;
+      if (this.drawMoveCount <= 4 && this.undoStack.length > 0) {
+        const snap = this.undoStack.pop();
+        if (snap && this.ctx) this.ctx.putImageData(snap, 0, 0);
+        this._updateUndoBtn();
+      }
+    }
+  }
+
   _bindEvents() {
-    if (!this.canvas) return;
+    const target = this.shell || this.canvas;
+    if (!target || !this.canvas) return;
+
+    const getTwoPointers = () => Array.from(this.activePointers.values()).slice(0, 2);
+
     const onDown = (e) => {
-      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+      if (e.button !== undefined && e.button !== 0 && e.button !== 1 && e.pointerType === 'mouse') return;
       e.preventDefault();
+      this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { target.setPointerCapture(e.pointerId); } catch (_) {}
+
+      if (this.activePointers.size >= 2) {
+        this._cancelAccidentalStrokeForPinch();
+        this.isPanning = false;
+        this.panPointerId = null;
+        if (this.shell) this.shell.classList.remove('is-panning');
+        const [p1, p2] = getTwoPointers();
+        this.isPinching = true;
+        this.pinchStartDist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+        this.pinchStartZoom = this.zoom;
+        this.pinchStartMid = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+        this.pinchStartPan = { x: this.panX, y: this.panY };
+        return;
+      }
+
+      // Single pointer: Pan tool or middle-click drags canvas
+      if (this.tool === 'pan' || e.button === 1) {
+        this.isPanning = true;
+        this.panPointerId = e.pointerId;
+        this.panStart = { x: e.clientX, y: e.clientY, panX: this.panX, panY: this.panY };
+        if (this.shell) this.shell.classList.add('is-panning');
+        return;
+      }
+
+      // Single pointer on canvas: draw mask
+      const rect = this.canvas.getBoundingClientRect();
+      if (e.clientX < rect.left - 8 || e.clientX > rect.right + 8 || e.clientY < rect.top - 8 || e.clientY > rect.bottom + 8) {
+        return;
+      }
       this._pushUndoSnapshot();
       this.isDrawing = true;
-      try { this.canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      this.drawPointerId = e.pointerId;
+      this.drawMoveCount = 0;
       const pt = this._getCanvasPoint(e);
       this.lastPt = pt;
       this._strokeSegment(pt, pt);
     };
+
     const onMove = (e) => {
-      if (!this.isDrawing) return;
+      if (this.activePointers.has(e.pointerId)) {
+        this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+      if (this.isPinching && this.activePointers.size >= 2) {
+        e.preventDefault();
+        const [p1, p2] = getTwoPointers();
+        const dist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+        const mid = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+        const nextZoom = Math.max(this.minZoom, Math.min(this.maxZoom, this.pinchStartZoom * (dist / this.pinchStartDist)));
+        if (this.shell) {
+          const shellRect = this.shell.getBoundingClientRect();
+          const cx = shellRect.left + shellRect.width / 2;
+          const cy = shellRect.top + shellRect.height / 2;
+          const startDx = this.pinchStartMid.x - cx;
+          const startDy = this.pinchStartMid.y - cy;
+          const ratio = nextZoom / Math.max(0.01, this.pinchStartZoom);
+          this.panX = (mid.x - cx) - (startDx - this.pinchStartPan.x) * ratio;
+          this.panY = (mid.y - cy) - (startDy - this.pinchStartPan.y) * ratio;
+        }
+        this.zoom = nextZoom;
+        this._applyTransform();
+        return;
+      }
+
+      if (this.isPanning && e.pointerId === this.panPointerId && this.panStart) {
+        e.preventDefault();
+        this.panX = this.panStart.panX + (e.clientX - this.panStart.x);
+        this.panY = this.panStart.panY + (e.clientY - this.panStart.y);
+        this._applyTransform();
+        return;
+      }
+
+      if (!this.isDrawing || e.pointerId !== this.drawPointerId) return;
       e.preventDefault();
+      this.drawMoveCount += 1;
       const pt = this._getCanvasPoint(e);
       this._strokeSegment(this.lastPt || pt, pt);
       this.lastPt = pt;
     };
+
     const onUp = (e) => {
-      if (!this.isDrawing) return;
-      this.isDrawing = false;
-      this.lastPt = null;
-      try { this.canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      this.activePointers.delete(e.pointerId);
+      try { target.releasePointerCapture(e.pointerId); } catch (_) {}
+      if (this.isPinching && this.activePointers.size < 2) {
+        this.isPinching = false;
+        this.pinchStartMid = null;
+        this.pinchStartPan = null;
+      }
+      if (this.isPanning && e.pointerId === this.panPointerId) {
+        this.isPanning = false;
+        this.panPointerId = null;
+        this.panStart = null;
+        if (this.shell) this.shell.classList.remove('is-panning');
+      }
+      if (this.isDrawing && e.pointerId === this.drawPointerId) {
+        this.isDrawing = false;
+        this.drawPointerId = null;
+        this.lastPt = null;
+      }
     };
-    this.canvas.addEventListener('pointerdown', onDown, { passive: false });
-    this.canvas.addEventListener('pointermove', onMove, { passive: false });
-    this.canvas.addEventListener('pointerup', onUp);
-    this.canvas.addEventListener('pointercancel', onUp);
+
+    const onWheel = (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.2 : (1 / 1.2);
+      this.setZoom(this.zoom * factor, e.clientX, e.clientY);
+    };
+
+    target.addEventListener('pointerdown', onDown, { passive: false });
+    target.addEventListener('pointermove', onMove, { passive: false });
+    target.addEventListener('pointerup', onUp);
+    target.addEventListener('pointercancel', onUp);
+    target.addEventListener('wheel', onWheel, { passive: false });
   }
 
   _getCanvasPoint(e) {
@@ -16702,7 +17063,7 @@ class InpaintMaskPainter {
     const rect = this.canvas ? this.canvas.getBoundingClientRect() : null;
     const displayW = rect && rect.width > 10 ? rect.width : this.naturalWidth;
     const ratio = this.naturalWidth / displayW;
-    return Math.max(2, this.brushSize * ratio);
+    return Math.max(1.5, this.brushSize * ratio);
   }
 
   _strokeSegment(p1, p2) {
@@ -16791,6 +17152,63 @@ class InpaintMaskPainter {
     outCtx.putImageData(outImg, 0, 0);
     return outCanvas.toDataURL('image/png');
   }
+
+  exportFeatheredAlphaMaskCanvas(featherPx = 4) {
+    const w = this.canvas.width;
+    const h = this.canvas.height;
+    const rawCanvas = document.createElement('canvas');
+    rawCanvas.width = w;
+    rawCanvas.height = h;
+    const rawCtx = rawCanvas.getContext('2d');
+    const srcData = this.ctx.getImageData(0, 0, w, h).data;
+    const maskImg = rawCtx.createImageData(w, h);
+    const dst = maskImg.data;
+    for (let i = 0; i < srcData.length; i += 4) {
+      const on = srcData[i + 3] > 10;
+      dst[i] = 255;
+      dst[i + 1] = 255;
+      dst[i + 2] = 255;
+      dst[i + 3] = on ? 255 : 0;
+    }
+    rawCtx.putImageData(maskImg, 0, 0);
+
+    const outCanvas = document.createElement('canvas');
+    outCanvas.width = w;
+    outCanvas.height = h;
+    const outCtx = outCanvas.getContext('2d');
+    const blur = Math.max(0, Math.min(10, Number(featherPx) || 0));
+    if (blur > 0 && 'filter' in outCtx) {
+      outCtx.filter = `blur(${blur}px)`;
+    }
+    outCtx.drawImage(rawCanvas, 0, 0);
+    outCtx.filter = 'none';
+    return outCanvas;
+  }
+}
+
+async function compositeInpaintStrictMask(origDataUrl, genDataUrl, painter) {
+  const [origImg, genImg] = await Promise.all([loadImage(origDataUrl), loadImage(genDataUrl)]);
+  const w = origImg.naturalWidth || origImg.width;
+  const h = origImg.naturalHeight || origImg.height;
+  const featherPx = Math.max(2, Math.min(6, Math.round(Math.min(w, h) * 0.0035)));
+  const maskCanvas = painter.exportFeatheredAlphaMaskCanvas(featherPx);
+
+  const patchCanvas = document.createElement('canvas');
+  patchCanvas.width = w;
+  patchCanvas.height = h;
+  const patchCtx = patchCanvas.getContext('2d');
+  patchCtx.drawImage(genImg, 0, 0, w, h);
+  patchCtx.globalCompositeOperation = 'destination-in';
+  patchCtx.drawImage(maskCanvas, 0, 0, w, h);
+  patchCtx.globalCompositeOperation = 'source-over';
+
+  const finalCanvas = document.createElement('canvas');
+  finalCanvas.width = w;
+  finalCanvas.height = h;
+  const finalCtx = finalCanvas.getContext('2d');
+  finalCtx.drawImage(origImg, 0, 0, w, h);
+  finalCtx.drawImage(patchCanvas, 0, 0, w, h);
+  return finalCanvas.toDataURL('image/png');
 }
 
 let inpaintMaskPainter = null;
@@ -16804,11 +17222,41 @@ function ensureInpaintPainter() {
 
 function setInpaintTool(tool) {
   const painter = ensureInpaintPainter();
-  painter.tool = tool === 'eraser' ? 'eraser' : 'pen';
+  painter.tool = (tool === 'eraser' || tool === 'pan') ? tool : 'pen';
   const penBtn = document.getElementById('inpaintPenBtn');
   const eraserBtn = document.getElementById('inpaintEraserBtn');
+  const panBtn = document.getElementById('inpaintPanBtn');
+  const shell = document.getElementById('inpaintCanvasShell');
   if (penBtn) penBtn.classList.toggle('active', painter.tool === 'pen');
   if (eraserBtn) eraserBtn.classList.toggle('eraser-active', painter.tool === 'eraser');
+  if (panBtn) panBtn.classList.toggle('pan-active', painter.tool === 'pan');
+  if (shell) shell.classList.toggle('is-pan-mode', painter.tool === 'pan');
+}
+
+function setInpaintCanvasZoom(level) {
+  ensureInpaintPainter().setZoom(level);
+}
+
+function stepInpaintZoom(dir) {
+  const painter = ensureInpaintPainter();
+  const stops = [1, 1.5, 2, 3, 4, 6, 8];
+  const cur = painter.zoom;
+  if (dir > 0) {
+    const next = stops.find(s => s > cur + 0.05) || 8;
+    painter.setZoom(next);
+  } else {
+    const prev = [...stops].reverse().find(s => s < cur - 0.05) || 1;
+    painter.setZoom(prev);
+  }
+}
+
+function resetInpaintCanvasView() {
+  ensureInpaintPainter().resetView();
+}
+
+function onInpaintStrictMaskChange(checked) {
+  appState.inpaintStrictMask = !!checked;
+  safeSetLS('sc_inpaintStrictMask', appState.inpaintStrictMask ? '1' : '0');
 }
 
 function setInpaintBrushSizePreset(preset) {
@@ -16964,6 +17412,11 @@ async function openInpaintModal(sourceType, sceneObj) {
   const promptEl = document.getElementById('inpaintPromptInput');
   if (promptEl) promptEl.value = '';
 
+  const savedStrict = safeGetLS('sc_inpaintStrictMask', '1');
+  appState.inpaintStrictMask = savedStrict !== '0';
+  const strictToggle = document.getElementById('inpaintStrictMaskToggle');
+  if (strictToggle) strictToggle.checked = appState.inpaintStrictMask;
+
   selectInpaintEngine(appState.inpaintEngine || 'gemini');
   onInpaintStrengthInput(appState.inpaintStrength || 0.80);
   const strengthSlider = document.getElementById('inpaintStrengthSlider');
@@ -16991,8 +17444,13 @@ function setInpaintAbZoom(zoomLevel) {
   ensureAbControllers();
   if (inpaintAbController) inpaintAbController.setZoom(zoomLevel);
   document.querySelectorAll('#inpaintAbZoomGroup .ab-zoom-btn').forEach(btn => {
-    btn.classList.toggle('active', Number(btn.dataset.zoom) === Number(zoomLevel));
+    btn.classList.toggle('active', Number(btn.dataset.abZoom) === Number(zoomLevel));
   });
+}
+
+function resetInpaintAbView() {
+  ensureAbControllers();
+  if (inpaintAbController) inpaintAbController.reset();
 }
 
 async function translateInpaintPromptToEnglishRaw(japaneseText) {
@@ -17064,7 +17522,15 @@ async function runGeminiInpaint(sourceDataUrl, maskDataUrl, promptText, onStatus
     throw new Error('元画像またはマスク画像のエンコードに失敗しました。');
   }
 
-  const editInstruction = `1枚目の元画像に対し、2枚目のマスク画像の白い領域のみを次の指示に従って自然に編集してください。マスクの黒い領域（顔・背景・構図・照明など）は一切変更しないでください。指示：${promptText}`;
+  const editInstruction = [
+    '【厳密な部分修正（インペインティング）指示】',
+    '1枚目は元画像、2枚目は白黒のマスク画像（白＝修正対象領域、黒＝完全保護領域）です。',
+    '・2枚目のマスク画像で「白く塗られた領域の内側のみ」を、以下の修正指示に従って自然に描き変えてください。',
+    '・マスクの「黒い領域（背景・人物の顔立ち・髪・服装・構図・画角・照明・色調・解像度）」は1ピクセルも変更せず、元画像と完全に一致させて厳密に維持してください。',
+    '・修正指示が全体に関わるように見えても、適用範囲は必ず白いマスク領域内に厳密に限定してください。',
+    '・境界部分は元画像の質感・光・影に自然に馴染ませてください。',
+    `修正指示：${promptText}`
+  ].join('\n');
 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const data = await safeFetchJson(endpoint, {
@@ -17478,6 +17944,13 @@ async function executeInpaint() {
       out = await runAlibabaInpaint(src.dataUrl, maskDataUrl, promptForEngine, (m) => setInpaintStatus(m, true));
     }
 
+    let finalDataUrl = out.dataUrl;
+    if (appState.inpaintStrictMask) {
+      setInpaintStatus('マスク外を厳密保護して合成中…', true);
+      finalDataUrl = await compositeInpaintStrictMask(src.dataUrl, out.dataUrl, painter);
+    }
+    out.dataUrl = finalDataUrl;
+
     const outImg = await loadImage(out.dataUrl);
     const outW = outImg.naturalWidth || outImg.width || src.width || 0;
     const outH = outImg.naturalHeight || outImg.height || src.height || 0;
@@ -17552,14 +18025,69 @@ function openInpaintResultInFullCompare() {
   const src = appState.inpaintSource;
   const res = appState.inpaintResult;
   if (!src || !res || !res.dataUrl) return;
-  openAbCompareModal({
+  openAbCompareModalWithPayload({
+    modalTitle: '⇄ 部分修正 Before / After 比較',
     leftSrc: src.dataUrl,
     rightSrc: res.dataUrl,
     leftLabel: 'Before (元画像)',
     rightLabel: 'After (部分修正)',
+    leftTitle: 'Before: ' + (src.title || '元画像'),
+    rightTitle: 'After: ' + (res.engineLabel || '部分修正'),
     leftMeta: `${src.width}×${src.height}px`,
     rightMeta: `${res.width}×${res.height}px / ${res.engineLabel}`
   });
+}
+
+/* ==================== DISMISSIBLE TIPS ==================== */
+const DISMISSED_TIPS_LS_KEY = 'sc_dismissed_tips';
+
+function loadDismissedTips() {
+  try {
+    const raw = safeGetLS(DISMISSED_TIPS_LS_KEY, '[]');
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? Array.from(new Set(arr.filter(x => typeof x === 'string' && x.trim()))) : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveDismissedTips(list) {
+  const clean = Array.from(new Set((Array.isArray(list) ? list : []).filter(x => typeof x === 'string' && x.trim())));
+  safeSetLS(DISMISSED_TIPS_LS_KEY, JSON.stringify(clean));
+  return clean;
+}
+
+function applyDismissedTipsUI() {
+  const dismissed = new Set(loadDismissedTips());
+  document.querySelectorAll('[data-tip-id]').forEach(el => {
+    const id = el.getAttribute('data-tip-id');
+    el.classList.toggle('tip-dismissed', dismissed.has(id));
+  });
+  const countEl = document.getElementById('dismissedTipsCountBadge');
+  if (countEl) {
+    countEl.textContent = `非表示中: ${dismissed.size}件`;
+  }
+  const btn = document.getElementById('restoreTipsBtn');
+  if (btn) {
+    btn.disabled = dismissed.size === 0;
+  }
+}
+
+function dismissTip(tipId) {
+  if (!tipId) return;
+  const list = loadDismissedTips();
+  if (!list.includes(tipId)) {
+    list.push(tipId);
+    saveDismissedTips(list);
+  }
+  applyDismissedTipsUI();
+  showToast('ヒントを非表示にしました（設定画面からいつでも再表示できます）');
+}
+
+function restoreAllDismissedTips() {
+  saveDismissedTips([]);
+  applyDismissedTipsUI();
+  showToast('非表示にしたヒント（Tips）をすべて再表示しました');
 }
 
 async function saveInpaintedToGallery() {
@@ -19387,6 +19915,7 @@ async function initApp() {
   renderAllModelLists();
   applyDevToolOrderToDOM();
   initDevToolReorderHandlers();
+  applyDismissedTipsUI();
   syncAdjustControlsUI();
   selectAdjustTool('look', true);
   populateDraftAndRefineSelects();
