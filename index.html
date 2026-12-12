@@ -2344,12 +2344,14 @@
   /* --- Style Ref (--sref) & Subject Ref (--cref) 2-Slot UI --- */
   .sref-cref-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 10px;
+    width: 100%;
+    max-width: 100%;
   }
   @media (max-width: 640px) {
     .sref-cref-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   .ref-role-card {
@@ -2360,7 +2362,43 @@
     display: flex;
     flex-direction: column;
     gap: 7px;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
     transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .ref-role-card > *,
+  .subject-saved-block,
+  .ref-slot-ctrl,
+  .ref-drop-zone {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .ref-role-card .ref-scope-seg {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5px;
+    width: 100%;
+  }
+  .ref-role-card .ref-scope-btn {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ref-role-card .ref-elem-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    width: 100%;
+  }
+  .studio-acc-body {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
   }
   .ref-role-card.is-style {
     border-color: rgba(168, 85, 247, 0.35);
@@ -3278,6 +3316,83 @@
   .inpaint-canvas-shell.is-pan-mode.is-panning #inpaintMaskCanvas {
     cursor: grabbing;
   }
+  .inpaint-preview-tap-shell {
+    cursor: zoom-in;
+  }
+  .inpaint-preview-tap-pill {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    z-index: 5;
+    background: rgba(11, 15, 25, 0.82);
+    border: 1px solid rgba(167, 139, 250, 0.55);
+    color: #e9d5ff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  }
+  .inpaint-fs-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 260;
+    background: #050811;
+    display: none;
+    flex-direction: column;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .inpaint-fs-modal.open {
+    display: flex;
+  }
+  .inpaint-fs-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(11, 15, 25, 0.94);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .inpaint-fs-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #050811;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .inpaint-fs-viewport.is-pan-mode {
+    cursor: grab;
+  }
+  .inpaint-fs-viewport.is-pan-mode.is-panning {
+    cursor: grabbing;
+  }
+  .inpaint-fs-viewport .inpaint-base-img {
+    max-width: 96vw;
+    max-height: calc(100dvh - 168px);
+  }
+  .inpaint-fs-footer {
+    flex-shrink: 0;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(11, 15, 25, 0.96);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
   .inpaint-tool-btn.pan-active {
     background: rgba(139, 92, 246, 0.24);
     border-color: #a78bfa;
@@ -3825,11 +3940,20 @@
   }
 }
   /* === Turn 16: Studio Header Spacing, Tap-to-Activate Sliders & Sticky/Split Editor Layout === */
-  #studioSum-aspect,
-  #studioSum-ref {
+  #studioSum-aspect {
     max-width: none;
     overflow: visible;
     text-overflow: clip;
+    flex-shrink: 0;
+  }
+  #studioSum-ref {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 1;
+  }
+  #studioSec-ref .studio-acc-head > div:last-child {
     flex-shrink: 0;
   }
   #studioSec-aspect .studio-acc-head,
@@ -4333,7 +4457,7 @@
           <div class="studio-acc-head" onclick="toggleStudioSection('ref')">
             <div class="studio-acc-left">
               <span class="studio-acc-caret">▾</span>
-              <span class="studio-acc-title">参照画像（画風 / キャラ固定）</span>
+              <span class="studio-acc-title">参照画像</span>
               <span id="studioSum-ref" class="studio-acc-summary">なし</span>
             </div>
             <div style="display:flex; gap:4px;" onclick="event.stopPropagation()">
@@ -5952,47 +6076,19 @@
         </div>
       </div>
 
-      <div class="inpaint-canvas-shell" id="inpaintCanvasShell">
+      <div class="inpaint-canvas-shell inpaint-preview-tap-shell" id="inpaintCanvasShell" onclick="openInpaintFullscreenEditor()" title="タップして全画面でマスクを描画">
         <div class="inpaint-stage-wrap" id="inpaintStageWrap">
           <img id="inpaintBaseImg" class="inpaint-base-img" alt="inpaint source" draggable="false">
           <canvas id="inpaintMaskCanvas"></canvas>
         </div>
+        <span class="inpaint-preview-tap-pill">⛶ 画像タップで全画面拡大して塗る（最大800%）</span>
       </div>
 
-      <div class="inpaint-zoom-bar">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openInpaintFullscreenEditor()" style="flex:1; min-width:160px;">⛶ 全画面でマスクを塗る（最大800%）</button>
         <div class="inpaint-tool-group">
-          <span style="font-size:0.72rem; color:var(--text-muted);">拡大:</span>
-          <button type="button" class="inpaint-tool-btn" onclick="stepInpaintZoom(-1)" title="縮小">－</button>
-          <span class="inpaint-zoom-badge" id="inpaintZoomVal">100%</span>
-          <button type="button" class="inpaint-tool-btn" onclick="stepInpaintZoom(1)" title="拡大">＋</button>
-        </div>
-        <div class="inpaint-tool-group" id="inpaintZoomPresets">
-          <button type="button" class="inpaint-tool-btn inpaint-zoom-preset active" data-inpaint-zoom="1" onclick="setInpaintCanvasZoom(1)">1x</button>
-          <button type="button" class="inpaint-tool-btn inpaint-zoom-preset" data-inpaint-zoom="2" onclick="setInpaintCanvasZoom(2)">2x</button>
-          <button type="button" class="inpaint-tool-btn inpaint-zoom-preset" data-inpaint-zoom="4" onclick="setInpaintCanvasZoom(4)">4x</button>
-          <button type="button" class="inpaint-tool-btn inpaint-zoom-preset" data-inpaint-zoom="8" onclick="setInpaintCanvasZoom(8)">8x</button>
-          <button type="button" class="inpaint-tool-btn" onclick="resetInpaintCanvasView()" title="表示位置と倍率をリセット">↺ リセット</button>
-        </div>
-      </div>
-
-      <div class="inpaint-toolbar">
-        <div class="inpaint-tool-group">
-          <button type="button" id="inpaintPenBtn" class="inpaint-tool-btn active" onclick="setInpaintTool('pen')">🖌 ペン</button>
-          <button type="button" id="inpaintEraserBtn" class="inpaint-tool-btn" onclick="setInpaintTool('eraser')">🧽 消しゴム</button>
-          <button type="button" id="inpaintPanBtn" class="inpaint-tool-btn" onclick="setInpaintTool('pan')">✋ 移動</button>
-        </div>
-        <div class="inpaint-tool-group">
-          <button type="button" id="inpaintBrushSmBtn" class="inpaint-tool-btn" onclick="setInpaintBrushSizePreset('sm')">小</button>
-          <button type="button" id="inpaintBrushMdBtn" class="inpaint-tool-btn active" onclick="setInpaintBrushSizePreset('md')">中</button>
-          <button type="button" id="inpaintBrushLgBtn" class="inpaint-tool-btn" onclick="setInpaintBrushSizePreset('lg')">大</button>
-        </div>
-        <div class="inpaint-brush-slider-wrap">
-          <span>太さ: <strong id="inpaintBrushSizeVal" style="color:var(--text);">40</strong>px</span>
-          <input type="range" id="inpaintBrushSizeSlider" min="8" max="160" step="2" value="40" oninput="onInpaintBrushSliderInput(this.value)">
-        </div>
-        <div class="inpaint-tool-group">
-          <button type="button" id="inpaintUndoBtn" class="inpaint-tool-btn" onclick="undoInpaintMask()" disabled>↩ 1手戻す</button>
-          <button type="button" id="inpaintClearBtn" class="inpaint-tool-btn" onclick="clearInpaintMask()">🗑 全消去</button>
+          <button type="button" id="inpaintUndoBtnInline" class="inpaint-tool-btn" onclick="undoInpaintMask()" disabled>↩ 1手戻す</button>
+          <button type="button" class="inpaint-tool-btn" onclick="clearInpaintMask()">🗑 全消去</button>
         </div>
       </div>
 
@@ -6105,6 +6201,51 @@
   </div>
 </div>
 
+<!-- ==================== MODAL: INPAINT FULLSCREEN MASK EDITOR ==================== -->
+<div id="inpaintFsModal" class="inpaint-fs-modal" role="dialog" aria-modal="true" aria-label="部分修正 全画面マスク編集">
+  <div class="inpaint-fs-header">
+    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+      <span style="font-size:0.82rem; font-weight:800; color:var(--text);">🖌 マスク描画</span>
+      <button type="button" class="inpaint-tool-btn" onclick="stepInpaintZoom(-1)" title="縮小">－</button>
+      <span class="inpaint-zoom-badge" id="inpaintZoomVal">100%</span>
+      <button type="button" class="inpaint-tool-btn" onclick="stepInpaintZoom(1)" title="拡大">＋</button>
+      <div class="inpaint-tool-group" id="inpaintZoomPresets">
+        <button type="button" class="inpaint-tool-btn inpaint-zoom-preset active" data-inpaint-zoom="1" onclick="setInpaintCanvasZoom(1)">1x</button>
+        <button type="button" class="inpaint-tool-btn inpaint-zoom-preset" data-inpaint-zoom="2" onclick="setInpaintCanvasZoom(2)">2x</button>
+        <button type="button" class="inpaint-tool-btn inpaint-zoom-preset" data-inpaint-zoom="4" onclick="setInpaintCanvasZoom(4)">4x</button>
+        <button type="button" class="inpaint-tool-btn inpaint-zoom-preset" data-inpaint-zoom="8" onclick="setInpaintCanvasZoom(8)">8x</button>
+        <button type="button" class="inpaint-tool-btn" onclick="resetInpaintCanvasView()" title="表示位置と倍率をリセット">↺</button>
+      </div>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" onclick="closeInpaintFullscreenEditor()" style="padding:6px 14px; font-weight:800;">✓ 完了</button>
+  </div>
+
+  <div id="inpaintFsViewport" class="inpaint-fs-viewport"></div>
+
+  <div class="inpaint-fs-footer">
+    <div class="inpaint-toolbar" style="margin-top:0; padding:6px 8px;">
+      <div class="inpaint-tool-group">
+        <button type="button" id="inpaintPenBtn" class="inpaint-tool-btn active" onclick="setInpaintTool('pen')">🖌 ペン</button>
+        <button type="button" id="inpaintEraserBtn" class="inpaint-tool-btn" onclick="setInpaintTool('eraser')">🧽 消しゴム</button>
+        <button type="button" id="inpaintPanBtn" class="inpaint-tool-btn" onclick="setInpaintTool('pan')">✋ 移動</button>
+      </div>
+      <div class="inpaint-tool-group">
+        <button type="button" id="inpaintBrushSmBtn" class="inpaint-tool-btn" onclick="setInpaintBrushSizePreset('sm')">小</button>
+        <button type="button" id="inpaintBrushMdBtn" class="inpaint-tool-btn active" onclick="setInpaintBrushSizePreset('md')">中</button>
+        <button type="button" id="inpaintBrushLgBtn" class="inpaint-tool-btn" onclick="setInpaintBrushSizePreset('lg')">大</button>
+      </div>
+      <div class="inpaint-brush-slider-wrap">
+        <span>太さ: <strong id="inpaintBrushSizeVal" style="color:var(--text);">40</strong>px</span>
+        <input type="range" id="inpaintBrushSizeSlider" min="8" max="160" step="2" value="40" oninput="onInpaintBrushSliderInput(this.value)">
+      </div>
+      <div class="inpaint-tool-group">
+        <button type="button" id="inpaintUndoBtn" class="inpaint-tool-btn" onclick="undoInpaintMask()" disabled>↩ 戻す</button>
+        <button type="button" id="inpaintClearBtn" class="inpaint-tool-btn" onclick="clearInpaintMask()">🗑 全消去</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== MODAL: HYBRID UPSCALE ==================== -->
 <div id="hybridUpscaleModal" class="modal-backdrop" style="z-index:235;" onclick="if(event.target===this) closeHybridUpscaleModal()">
   <div class="modal-box" style="max-width:660px;">
@@ -6136,6 +6277,7 @@
         <div class="upscale-scale-group">
           <button type="button" id="upscaleScale2Btn" class="upscale-scale-btn active" onclick="selectUpscaleScale(2)">2倍 (2x)</button>
           <button type="button" id="upscaleScale4Btn" class="upscale-scale-btn" onclick="selectUpscaleScale(4)">4倍 (4x)</button>
+          <button type="button" id="upscaleScale8Btn" class="upscale-scale-btn" onclick="selectUpscaleScale(8)">8倍 (8x)</button>
         </div>
       </div>
       <div id="upscaleDimPreview" class="upscale-dim-preview">元画像: —</div>
@@ -16755,9 +16897,11 @@ function selectUpscaleEngine(engine) {
 
 function selectUpscaleScale(scale) {
   if (appState.upscaleBusy) return;
-  appState.upscaleScale = Number(scale) === 4 ? 4 : 2;
+  const n = Number(scale);
+  appState.upscaleScale = (n === 8 ? 8 : (n === 4 ? 4 : 2));
   document.getElementById('upscaleScale2Btn')?.classList.toggle('active', appState.upscaleScale === 2);
   document.getElementById('upscaleScale4Btn')?.classList.toggle('active', appState.upscaleScale === 4);
+  document.getElementById('upscaleScale8Btn')?.classList.toggle('active', appState.upscaleScale === 8);
   updateUpscaleDimPreview();
 }
 
@@ -16769,8 +16913,9 @@ function updateUpscaleDimPreview() {
     el.textContent = '元画像サイズを取得中…';
     return;
   }
-  const s = appState.upscaleScale === 4 ? 4 : 2;
-  el.textContent = `${src.width}×${src.height} → 約 ${src.width * s}×${src.height * s} (${s}x)`;
+  const s = appState.upscaleScale === 8 ? 8 : (appState.upscaleScale === 4 ? 4 : 2);
+  const extra = s === 8 ? ' ※2段階処理' : '';
+  el.textContent = `${src.width}×${src.height} → 約 ${src.width * s}×${src.height * s} (${s}x${extra})`;
 }
 
 function setUpscaleStatus(msg, show) {
@@ -16806,8 +16951,9 @@ function closeHybridUpscaleModal() {
 class InpaintMaskPainter {
   constructor(canvasId) {
     this.canvas = document.getElementById(canvasId);
-    this.shell = document.getElementById('inpaintCanvasShell');
+    this.shell = document.getElementById('inpaintFsViewport') || document.getElementById('inpaintCanvasShell');
     this.stageWrap = document.getElementById('inpaintStageWrap');
+    this.isFullscreen = false;
     this.ctx = this.canvas ? this.canvas.getContext('2d', { willReadFrequently: true }) : null;
     this.tool = 'pen'; // 'pen' | 'eraser' | 'pan'
     this.brushSize = 40;
@@ -17118,8 +17264,11 @@ class InpaintMaskPainter {
   }
 
   _updateUndoBtn() {
+    const disabled = this.undoStack.length === 0;
     const btn = document.getElementById('inpaintUndoBtn');
-    if (btn) btn.disabled = this.undoStack.length === 0;
+    if (btn) btn.disabled = disabled;
+    const btnInline = document.getElementById('inpaintUndoBtnInline');
+    if (btnInline) btnInline.disabled = disabled;
   }
 
   hasPainted() {
@@ -17226,11 +17375,42 @@ function setInpaintTool(tool) {
   const penBtn = document.getElementById('inpaintPenBtn');
   const eraserBtn = document.getElementById('inpaintEraserBtn');
   const panBtn = document.getElementById('inpaintPanBtn');
-  const shell = document.getElementById('inpaintCanvasShell');
+  const vp = document.getElementById('inpaintFsViewport');
   if (penBtn) penBtn.classList.toggle('active', painter.tool === 'pen');
   if (eraserBtn) eraserBtn.classList.toggle('eraser-active', painter.tool === 'eraser');
   if (panBtn) panBtn.classList.toggle('pan-active', painter.tool === 'pan');
-  if (shell) shell.classList.toggle('is-pan-mode', painter.tool === 'pan');
+  if (vp) vp.classList.toggle('is-pan-mode', painter.tool === 'pan');
+}
+
+function openInpaintFullscreenEditor() {
+  if (appState.inpaintBusy) return;
+  const fsModal = document.getElementById('inpaintFsModal');
+  const vp = document.getElementById('inpaintFsViewport');
+  const stageWrap = document.getElementById('inpaintStageWrap');
+  if (!fsModal || !vp || !stageWrap) return;
+  const painter = ensureInpaintPainter();
+  vp.appendChild(stageWrap);
+  painter.shell = vp;
+  painter.isFullscreen = true;
+  fsModal.classList.add('open');
+  painter.resetView();
+}
+
+function closeInpaintFullscreenEditor() {
+  const fsModal = document.getElementById('inpaintFsModal');
+  const previewShell = document.getElementById('inpaintCanvasShell');
+  const stageWrap = document.getElementById('inpaintStageWrap');
+  const painter = ensureInpaintPainter();
+  painter.isFullscreen = false;
+  painter.isDrawing = false;
+  painter.isPanning = false;
+  painter.isPinching = false;
+  painter.activePointers.clear();
+  painter.resetView();
+  if (previewShell && stageWrap) {
+    previewShell.insertBefore(stageWrap, previewShell.firstChild);
+  }
+  if (fsModal) fsModal.classList.remove('open');
 }
 
 function setInpaintCanvasZoom(level) {
@@ -17435,6 +17615,9 @@ function closeInpaintModal() {
   if (appState.inpaintBusy) {
     showToast('部分修正の実行中です。完了までお待ちください');
     return;
+  }
+  if (document.getElementById('inpaintFsModal')?.classList.contains('open')) {
+    closeInpaintFullscreenEditor();
   }
   const modal = document.getElementById('inpaintModal');
   if (modal) modal.classList.remove('open');
@@ -18243,7 +18426,7 @@ function buildUpscaledFilenameBase(src, scale) {
     finalPrompt: src.prompt || '',
     userPrompt: src.userPrompt || src.title || ''
   });
-  const stripped = String(rawBase || 'sceneflow_image').replace(/_up[24]x$/i, '');
+  const stripped = String(rawBase || 'sceneflow_image').replace(/_up[248]x$/i, '');
   return `${stripped}_up${scale}x`;
 }
 
@@ -18319,6 +18502,30 @@ async function runRunPodComfyUpscale(dataUrl, scale, onStatus) {
       class_type: 'SaveImage',
       inputs: {
         images: ['4', 0],
+        filename_prefix: 'sceneflow_upscale'
+      }
+    };
+  } else if (Number(scale) === 8) {
+    // 4x -> 0.5x (=2x) -> 4x (=exact 8x, keeps peak VRAM at 8x instead of 16x)
+    workflow['4'] = {
+      class_type: 'ImageScaleBy',
+      inputs: {
+        image: ['3', 0],
+        upscale_method: 'lanczos',
+        scale_by: 0.5
+      }
+    };
+    workflow['5'] = {
+      class_type: 'ImageUpscaleWithModel',
+      inputs: {
+        upscale_model: ['2', 0],
+        image: ['4', 0]
+      }
+    };
+    workflow['9'] = {
+      class_type: 'SaveImage',
+      inputs: {
+        images: ['5', 0],
         filename_prefix: 'sceneflow_upscale'
       }
     };
@@ -18425,14 +18632,9 @@ async function runRunPodComfyUpscale(dataUrl, scale, onStatus) {
   throw new Error('RunPod ComfyUI アップスケールがタイムアウトしました。');
 }
 
-async function runFalEsrganUpscale(dataUrl, scale, onStatus) {
-  const apiKey = (appState.falApiKey || '').trim();
-  if (!apiKey) {
-    throw new Error('設定画面で fal.ai APIキーを登録してください。');
-  }
-
+async function runFalEsrganSinglePass(apiKey, imageUrl, passScale, onStatus, labelPrefix = '') {
   const endpoint = 'https://fal.run/fal-ai/esrgan';
-  if (onStatus) onStatus(`fal.ai (ESRGAN ${scale}x) でアップスケール中…`);
+  if (onStatus) onStatus(`fal.ai (${labelPrefix}ESRGAN ${passScale}x) でアップスケール中…`);
 
   let data = await safeFetchJson(endpoint, {
     method: 'POST',
@@ -18441,8 +18643,8 @@ async function runFalEsrganUpscale(dataUrl, scale, onStatus) {
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-      image_url: dataUrl,
-      scale: Number(scale) === 4 ? 4 : 2
+      image_url: imageUrl,
+      scale: Number(passScale) === 4 ? 4 : 2
     })
   }, 'fal', 120000);
 
@@ -18461,19 +18663,39 @@ async function runFalEsrganUpscale(dataUrl, scale, onStatus) {
   if (!imgSrc) {
     throw new Error('fal.ai ESRGAN から画像URLが返されませんでした。');
   }
+  return imgSrc;
+}
+
+async function runFalEsrganUpscale(dataUrl, scale, onStatus) {
+  const apiKey = (appState.falApiKey || '').trim();
+  if (!apiKey) {
+    throw new Error('設定画面で fal.ai APIキーを登録してください。');
+  }
+
+  const targetScale = Number(scale) === 8 ? 8 : (Number(scale) === 4 ? 4 : 2);
+  let finalImgSrc;
+  let costDelta = 0.01;
+
+  if (targetScale === 8) {
+    // 2-pass: 4x -> 2x (= 8x), passing hosted URL from pass 1 directly to pass 2
+    const pass1Url = await runFalEsrganSinglePass(apiKey, dataUrl, 4, onStatus, '1/2段階: ');
+    finalImgSrc = await runFalEsrganSinglePass(apiKey, pass1Url, 2, onStatus, '2/2段階: ');
+    costDelta = 0.02;
+  } else {
+    finalImgSrc = await runFalEsrganSinglePass(apiKey, dataUrl, targetScale, onStatus, '');
+  }
 
   if (onStatus) onStatus('アップスケール画像を取得中…');
-  const resultDataUrl = await fetchImageUrlAsSafeDataUrl(imgSrc, 'fal', 60000);
+  const resultDataUrl = await fetchImageUrlAsSafeDataUrl(finalImgSrc, 'fal', 90000);
 
-  // Add $0.01 to estimated cost counter
-  appState.estCost = +(Number(appState.estCost || 0) + 0.01).toFixed(4);
+  appState.estCost = +(Number(appState.estCost || 0) + costDelta).toFixed(4);
   saveMeta();
   updateStatsUI();
 
   return {
     dataUrl: resultDataUrl,
     engineLabel: 'fal.ai ESRGAN',
-    costDelta: 0.01
+    costDelta
   };
 }
 
@@ -18486,7 +18708,7 @@ async function executeHybridUpscale() {
   }
 
   const engine = appState.upscaleEngine === 'fal' ? 'fal' : 'runpod';
-  const scale = appState.upscaleScale === 4 ? 4 : 2;
+  const scale = appState.upscaleScale === 8 ? 8 : (appState.upscaleScale === 4 ? 4 : 2);
   const execBtn = document.getElementById('runUpscaleExecBtn');
   const resultArea = document.getElementById('upscaleResultArea');
 
