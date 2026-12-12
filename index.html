@@ -3870,6 +3870,168 @@
     }
   }
 
+  /* === Develop Tool Grid: 2-Row Horizontal Slide & Long-Press Reorder === */
+  .dev-tool-reorder-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: rgba(124, 92, 255, 0.14);
+    border: 1px solid rgba(124, 92, 255, 0.45);
+    font-size: 0.72rem;
+    color: var(--text);
+  }
+  .dev-tool-reorder-bar.active {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .dev-tool-reorder-msg {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+    color: #ddd6fe;
+    min-width: 0;
+  }
+  .dev-tool-reorder-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+  .dev-tool-reorder-actions .btn {
+    padding: 4px 9px;
+    font-size: 0.7rem;
+    min-height: 28px;
+  }
+
+  #snapseedToolGrid.snapseed-tool-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(64px, 18.8vw, 76px);
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    padding: 2px 2px 6px;
+    margin-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+  }
+  #snapseedToolGrid.snapseed-tool-grid::-webkit-scrollbar {
+    height: 4px;
+  }
+  #snapseedToolGrid.snapseed-tool-grid::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  #snapseedToolGrid.snapseed-tool-grid::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 999px;
+  }
+  #snapseedToolGrid .snapseed-tool-btn {
+    min-width: 0;
+    width: 100%;
+    scroll-snap-align: start;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: pan-x pan-y;
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+  }
+  @keyframes devToolWiggle {
+    0%, 100% { transform: rotate(-1.4deg) scale(1.03); }
+    50% { transform: rotate(1.4deg) scale(1.03); }
+  }
+  #snapseedToolGrid.reorder-mode .snapseed-tool-btn {
+    border-style: dashed;
+    border-color: rgba(148, 163, 184, 0.45);
+    cursor: pointer;
+  }
+  #snapseedToolGrid.reorder-mode .snapseed-tool-btn.reorder-selected {
+    border-style: solid;
+    border-color: #a78bfa;
+    background: rgba(124, 92, 255, 0.28);
+    box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.4), 0 4px 12px rgba(124, 92, 255, 0.35);
+    animation: devToolWiggle 0.36s ease-in-out infinite;
+    z-index: 2;
+  }
+  @media (min-width: 768px) {
+    #snapseedToolGrid.snapseed-tool-grid {
+      grid-auto-columns: clamp(72px, 8.2vw, 84px);
+    }
+  }
+
+  /* === Image Editor Upscale Panel: Compact 1-Row 3-Column Scale Buttons === */
+  #toolPanel-upscale .upscale-meta-box {
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    font-size: 0.72rem;
+    gap: 6px;
+  }
+  #toolPanel-upscale .upscale-scale-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 0;
+    margin: 0 0 6px;
+    border: none;
+    background: transparent;
+    border-radius: 0;
+  }
+  #toolPanel-upscale .upscale-scale-btn {
+    width: 100%;
+    min-width: 0;
+    padding: 6px 4px;
+    font-size: 0.71rem;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+  }
+  #toolPanel-upscale .upscale-hint-note {
+    font-size: 0.67rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin: 2px 0 4px;
+  }
+
+  /* === Lightbox Toolbar: High-Zoom (up to 1600%) Compact Fit === */
+  .lightbox-toolbar {
+    gap: 6px;
+  }
+  .lightbox-zoom-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: calc(100vw - 64px);
+    scrollbar-width: none;
+  }
+  .lightbox-zoom-group::-webkit-scrollbar {
+    display: none;
+  }
+  .lightbox-zoom-group .btn-xs {
+    padding: 4px 7px;
+    font-size: 0.72rem;
+    min-width: 30px;
+    flex-shrink: 0;
+  }
+  #lightboxZoomVal.lightbox-zoom-val {
+    min-width: 50px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
 </style>
 </head>
 <body>
@@ -4622,6 +4784,13 @@
           </div>
 
           <!-- Snapseed Tool Selector -->
+          <div id="devToolReorderBar" class="dev-tool-reorder-bar" role="status" aria-live="polite">
+            <span id="devToolReorderMsg" class="dev-tool-reorder-msg">↕ 移動先のツールをタップ</span>
+            <div class="dev-tool-reorder-actions">
+              <button type="button" class="btn btn-outline btn-xs" onclick="resetDevToolOrder()">↺ 初期順</button>
+              <button type="button" class="btn btn-primary btn-xs" onclick="exitDevToolReorderMode()">✓ 完了</button>
+            </div>
+          </div>
           <div id="snapseedToolGrid" class="snapseed-tool-grid" role="tablist" aria-label="現像ツール選択">
             <button type="button" class="snapseed-tool-btn active" data-tool="look" onclick="selectAdjustTool('look')"><span class="tool-ico">✦</span><span class="tool-lbl">ルック</span><span class="tool-dot"></span></button>
             <button type="button" class="snapseed-tool-btn" data-tool="tune" onclick="selectAdjustTool('tune')"><span class="tool-ico">◐</span><span class="tool-lbl">調整</span><span class="tool-dot"></span></button>
@@ -4947,7 +5116,7 @@
                 <input type="range" id="upscaleSharpenRange" class="adjust-range" min="0" max="100" value="35" oninput="onUpscaleSharpenInput(this.value)">
                 <span id="upscaleSharpenVal" class="adjust-slider-val">35%</span>
               </div>
-              <div style="font-size:0.68rem; color:var(--text-muted); line-height:1.45; margin:6px 0 8px;">
+              <div class="upscale-hint-note">
                 ※ブラウザのメモリ保護のため最大長辺4096pxに自動制限します。適用後も「元サイズへ戻す」でやり直せます。
               </div>
               <div class="btn-grid-2">
@@ -5908,11 +6077,13 @@
 <div id="lightboxModal" class="lightbox-backdrop" onclick="if(event.target===this) closeLightbox()">
   <div class="lightbox-toolbar" onclick="event.stopPropagation()">
     <div class="lightbox-zoom-group">
-      <button type="button" class="btn btn-outline btn-xs" onclick="stepLightboxZoom(-0.5)" title="縮小">－</button>
+      <button type="button" class="btn btn-outline btn-xs" onclick="stepLightboxZoom(-1)" title="縮小">－</button>
       <span id="lightboxZoomVal" class="lightbox-zoom-val">100%</span>
-      <button type="button" class="btn btn-outline btn-xs" onclick="stepLightboxZoom(0.5)" title="さらに拡大">＋</button>
-      <button type="button" class="btn btn-outline btn-xs" onclick="setLightboxZoom(2.5)">2.5x</button>
+      <button type="button" class="btn btn-outline btn-xs" onclick="stepLightboxZoom(1)" title="さらに拡大">＋</button>
       <button type="button" class="btn btn-outline btn-xs" onclick="resetLightboxZoom()">1x</button>
+      <button type="button" class="btn btn-outline btn-xs" onclick="setLightboxZoom(4)">4x</button>
+      <button type="button" class="btn btn-outline btn-xs" onclick="setLightboxZoom(8)">8x</button>
+      <button type="button" class="btn btn-outline btn-xs" onclick="setLightboxZoom(16)">16x</button>
     </div>
     <button type="button" class="close-btn" onclick="closeLightbox()" title="閉じる">×</button>
   </div>
@@ -12768,8 +12939,192 @@ function autoEnhanceEditorImage() {
   }
 }
 
+const DEFAULT_DEV_TOOL_ORDER = ['look', 'tune', 'detail', 'drama', 'blur', 'selective', 'grad', 'frame', 'crop', 'upscale', 'stack'];
+const DEV_TOOL_ORDER_LS_KEY = 'sc_devToolOrder';
+let devToolReorderActive = false;
+let devToolReorderSourceKey = null;
+let devToolSuppressClickUntil = 0;
+let devToolReorderHandlersBound = false;
+
+function sanitizeDevToolOrder(order) {
+  const seen = new Set();
+  const out = [];
+  if (Array.isArray(order)) {
+    order.forEach(k => {
+      if (typeof k === 'string' && DEFAULT_DEV_TOOL_ORDER.includes(k) && !seen.has(k)) {
+        seen.add(k);
+        out.push(k);
+      }
+    });
+  }
+  DEFAULT_DEV_TOOL_ORDER.forEach(k => {
+    if (!seen.has(k)) {
+      seen.add(k);
+      out.push(k);
+    }
+  });
+  return out;
+}
+
+function loadDevToolOrder() {
+  try {
+    const raw = localStorage.getItem(DEV_TOOL_ORDER_LS_KEY);
+    if (!raw) return [...DEFAULT_DEV_TOOL_ORDER];
+    return sanitizeDevToolOrder(JSON.parse(raw));
+  } catch (_) {
+    return [...DEFAULT_DEV_TOOL_ORDER];
+  }
+}
+
+function saveDevToolOrder(order) {
+  const clean = sanitizeDevToolOrder(order);
+  try {
+    localStorage.setItem(DEV_TOOL_ORDER_LS_KEY, JSON.stringify(clean));
+  } catch (_) {}
+  return clean;
+}
+
+function applyDevToolOrderToDOM(orderList) {
+  const grid = document.getElementById('snapseedToolGrid');
+  if (!grid) return;
+  const order = sanitizeDevToolOrder(orderList || loadDevToolOrder());
+  const btnMap = new Map();
+  grid.querySelectorAll('.snapseed-tool-btn').forEach(btn => {
+    if (btn.dataset.tool) btnMap.set(btn.dataset.tool, btn);
+  });
+  order.forEach(key => {
+    const btn = btnMap.get(key);
+    if (btn) grid.appendChild(btn);
+  });
+}
+
+function updateDevToolReorderUI() {
+  const grid = document.getElementById('snapseedToolGrid');
+  const bar = document.getElementById('devToolReorderBar');
+  const msg = document.getElementById('devToolReorderMsg');
+  if (grid) {
+    grid.classList.toggle('reorder-mode', devToolReorderActive);
+    grid.querySelectorAll('.snapseed-tool-btn').forEach(btn => {
+      btn.classList.toggle('reorder-selected', devToolReorderActive && btn.dataset.tool === devToolReorderSourceKey);
+    });
+  }
+  if (bar) bar.classList.toggle('active', devToolReorderActive);
+  if (msg && devToolReorderActive) {
+    const srcBtn = grid ? grid.querySelector(`.snapseed-tool-btn[data-tool="${devToolReorderSourceKey}"]`) : null;
+    const lbl = srcBtn ? (srcBtn.querySelector('.tool-lbl')?.textContent || devToolReorderSourceKey) : '';
+    msg.textContent = lbl ? `↕「${lbl}」を移動：移動先のツールをタップ` : '↕ 移動先のツールをタップ';
+  }
+}
+
+function enterDevToolReorderMode(toolKey) {
+  if (!DEFAULT_DEV_TOOL_ORDER.includes(toolKey)) return;
+  devToolReorderActive = true;
+  devToolReorderSourceKey = toolKey;
+  devToolSuppressClickUntil = Date.now() + 450;
+  try { if (navigator.vibrate) navigator.vibrate(20); } catch (_) {}
+  updateDevToolReorderUI();
+}
+
+function exitDevToolReorderMode() {
+  if (!devToolReorderActive) return;
+  devToolReorderActive = false;
+  devToolReorderSourceKey = null;
+  updateDevToolReorderUI();
+}
+
+function moveDevToolToTarget(sourceKey, targetKey) {
+  if (!sourceKey || !targetKey || sourceKey === targetKey) return false;
+  const order = loadDevToolOrder();
+  const fromIdx = order.indexOf(sourceKey);
+  const toIdx = order.indexOf(targetKey);
+  if (fromIdx === -1 || toIdx === -1) return false;
+  order.splice(fromIdx, 1);
+  order.splice(toIdx, 0, sourceKey);
+  const saved = saveDevToolOrder(order);
+  applyDevToolOrderToDOM(saved);
+  updateDevToolReorderUI();
+  showToast('ツール順を保存しました');
+  return true;
+}
+
+function resetDevToolOrder() {
+  const saved = saveDevToolOrder(DEFAULT_DEV_TOOL_ORDER);
+  applyDevToolOrderToDOM(saved);
+  updateDevToolReorderUI();
+  showToast('ツール順を初期状態に戻しました');
+}
+
+function initDevToolReorderHandlers() {
+  if (devToolReorderHandlersBound) return;
+  const grid = document.getElementById('snapseedToolGrid');
+  if (!grid) return;
+  devToolReorderHandlersBound = true;
+
+  let pressTimer = null;
+  let pressStartX = 0;
+  let pressStartY = 0;
+  let pressKey = null;
+
+  const cancelPress = () => {
+    if (pressTimer) {
+      clearTimeout(pressTimer);
+      pressTimer = null;
+    }
+    pressKey = null;
+  };
+
+  grid.addEventListener('pointerdown', (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    const btn = e.target.closest('.snapseed-tool-btn');
+    if (!btn || !btn.dataset.tool) return;
+    cancelPress();
+    pressStartX = e.clientX;
+    pressStartY = e.clientY;
+    pressKey = btn.dataset.tool;
+    pressTimer = setTimeout(() => {
+      const targetKey = pressKey;
+      pressTimer = null;
+      if (targetKey) enterDevToolReorderMode(targetKey);
+    }, 400);
+  });
+
+  grid.addEventListener('pointermove', (e) => {
+    if (!pressTimer) return;
+    if (Math.hypot(e.clientX - pressStartX, e.clientY - pressStartY) > 8) {
+      cancelPress();
+    }
+  });
+
+  grid.addEventListener('pointerup', cancelPress);
+  grid.addEventListener('pointercancel', cancelPress);
+  grid.addEventListener('pointerleave', cancelPress);
+
+  grid.addEventListener('contextmenu', (e) => {
+    if (e.target.closest('.snapseed-tool-btn')) {
+      e.preventDefault();
+    }
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (!devToolReorderActive) return;
+    if (e.target.closest('#snapseedToolGrid') || e.target.closest('#devToolReorderBar')) return;
+    exitDevToolReorderMode();
+  });
+}
+
 function selectAdjustTool(toolKey, silent = false) {
-  const valid = ['look', 'tune', 'detail', 'drama', 'blur', 'selective', 'grad', 'frame', 'crop', 'upscale', 'stack'];
+  if (!silent) {
+    if (Date.now() < devToolSuppressClickUntil) return;
+    if (devToolReorderActive) {
+      if (toolKey === devToolReorderSourceKey) {
+        exitDevToolReorderMode();
+      } else {
+        moveDevToolToTarget(devToolReorderSourceKey, toolKey);
+      }
+      return;
+    }
+  }
+  const valid = DEFAULT_DEV_TOOL_ORDER;
   appState.activeAdjustTool = valid.includes(toolKey) ? toolKey : 'look';
   document.querySelectorAll('#snapseedToolGrid .snapseed-tool-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.tool === appState.activeAdjustTool);
@@ -14392,13 +14747,29 @@ function applyLightboxTransform(animate = false) {
   if (valEl) valEl.textContent = `${Math.round(lbZoom * 100)}%`;
 }
 
+const LIGHTBOX_MAX_ZOOM = 16;
+
 function setLightboxZoom(nextZoom, animate = true) {
-  lbZoom = Math.max(1, Math.min(6, Number(nextZoom) || 1));
+  const prevZoom = lbZoom || 1;
+  const clamped = Math.max(1, Math.min(LIGHTBOX_MAX_ZOOM, Number(nextZoom) || 1));
+  if (prevZoom > 0 && clamped > 1.01) {
+    const ratio = clamped / prevZoom;
+    lbPanX *= ratio;
+    lbPanY *= ratio;
+  }
+  lbZoom = clamped;
   applyLightboxTransform(animate);
 }
 
-function stepLightboxZoom(delta) {
-  setLightboxZoom(lbZoom + delta, true);
+function stepLightboxZoom(direction) {
+  const dir = Number(direction) >= 0 ? 1 : -1;
+  let step;
+  if (dir > 0) {
+    step = lbZoom < 2 ? 0.5 : lbZoom < 4 ? 1 : lbZoom < 8 ? 2 : 4;
+  } else {
+    step = lbZoom <= 2 ? 0.5 : lbZoom <= 4 ? 1 : lbZoom <= 8 ? 2 : 4;
+  }
+  setLightboxZoom(lbZoom + dir * step, true);
 }
 
 function resetLightboxZoom() {
@@ -14416,8 +14787,8 @@ function bindLightboxGestures() {
 
   stage.addEventListener('wheel', (e) => {
     e.preventDefault();
-    const delta = e.deltaY < 0 ? 0.35 : -0.35;
-    setLightboxZoom(lbZoom + delta, false);
+    const factor = e.deltaY < 0 ? 1.22 : (1 / 1.22);
+    setLightboxZoom(lbZoom * factor, false);
   }, { passive: false });
 
   stage.addEventListener('pointerdown', (e) => {
@@ -14459,12 +14830,16 @@ function bindLightboxGestures() {
     const wasSingle = lbPointers.size === 1;
     lbPointers.delete(e.pointerId);
     if (lbPointers.size < 2) lbLastPinchDist = null;
+    if (lbPointers.size === 1) {
+      const rem = Array.from(lbPointers.values())[0];
+      lbDragStart = { x: rem.x - lbPanX, y: rem.y - lbPanY };
+    }
     if (wasSingle && !lbDidMove) {
       const now = Date.now();
       if (now - lbLastTapTime < 280) {
         lbLastTapTime = 0;
         if (lbZoom > 1.2) resetLightboxZoom();
-        else setLightboxZoom(2.5, true);
+        else setLightboxZoom(4, true);
       } else {
         lbLastTapTime = now;
         if (e.target === stage && lbZoom <= 1) {
@@ -15620,6 +15995,7 @@ function exportBackupJson() {
     stampFlowUrl: appState.stampFlowUrl,
     lingoFlowUrl: appState.lingoFlowUrl || '',
     promptVault: appState.promptVault || [],
+    devToolOrder: loadDevToolOrder(),
     favorites: appState.favorites,
     mySubjects: appState.mySubjects,
     customCategories: appState.customCategories,
@@ -15717,6 +16093,10 @@ async function importBackupJson(event) {
       const existingMap = new Map((appState.promptVault || []).map(x => [x.id, x]));
       incomingVault.forEach(item => existingMap.set(item.id, item));
       appState.promptVault = Array.from(existingMap.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    }
+    if (Array.isArray(data.devToolOrder)) {
+      const restoredOrder = saveDevToolOrder(data.devToolOrder);
+      applyDevToolOrderToDOM(restoredOrder);
     }
     if (data.favorites && typeof data.favorites === 'object') appState.favorites = { ...appState.favorites, ...data.favorites };
     if (Array.isArray(data.mySubjects)) {
@@ -19005,6 +19385,8 @@ async function initApp() {
   updateSafeMarginUI();
   updateProviderSettingsUI();
   renderAllModelLists();
+  applyDevToolOrderToDOM();
+  initDevToolReorderHandlers();
   syncAdjustControlsUI();
   selectAdjustTool('look', true);
   populateDraftAndRefineSelects();
