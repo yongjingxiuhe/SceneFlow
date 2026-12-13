@@ -704,6 +704,117 @@
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.has-action {
+    pointer-events: auto;
+    display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+    padding: 8px 12px 8px 15px;
+  }
+  .toast-action-btn {
+    appearance: none; -webkit-appearance: none;
+    background: rgba(56, 189, 248, 0.18); color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 6px; padding: 4px 10px;
+    font-size: 0.74rem; font-weight: 800; line-height: 1.2;
+    cursor: pointer; white-space: nowrap; transition: 0.15s;
+  }
+  .toast-action-btn:hover { background: rgba(56, 189, 248, 0.3); color: #e0f2fe; }
+  .toast-action-btn:active { transform: scale(0.97); }
+
+  /* Prompt Vault: Collapsible Prompt Generator */
+  .vault-gen-panel {
+    background: linear-gradient(180deg, rgba(22, 32, 54, 0.96), rgba(15, 23, 42, 0.96));
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  }
+  .vault-gen-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 12px;
+    cursor: pointer; user-select: none;
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .vault-gen-head-left {
+    display: flex; align-items: center; gap: 7px; min-width: 0;
+  }
+  .vault-gen-caret {
+    font-size: 0.8rem; color: var(--secondary); transition: transform 0.18s ease;
+    display: inline-block;
+  }
+  .vault-gen-panel.collapsed .vault-gen-caret { transform: rotate(-90deg); }
+  .vault-gen-title {
+    font-size: 0.86rem; font-weight: 800; color: #e0f2fe;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .vault-gen-sub {
+    font-size: 0.68rem; color: var(--text-muted); font-weight: 600;
+    white-space: nowrap;
+  }
+  .vault-gen-body {
+    padding: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .vault-gen-panel.collapsed .vault-gen-body { display: none; }
+  .vault-gen-label {
+    font-size: 0.72rem; font-weight: 800; color: var(--text-muted);
+    margin-bottom: 4px; display: block;
+  }
+  .vault-gen-seg {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+  }
+  .vault-gen-seg.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .vault-gen-seg button {
+    appearance: none; -webkit-appearance: none;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 8px; padding: 7px 8px;
+    font-size: 0.73rem; font-weight: 700; line-height: 1.25;
+    cursor: pointer; text-align: center; transition: 0.15s;
+  }
+  .vault-gen-seg button:hover { border-color: rgba(56, 189, 248, 0.45); color: var(--text); }
+  .vault-gen-seg button.active {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: var(--secondary);
+    color: #e0f2fe;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+  }
+  .vault-gen-result-box {
+    background: rgba(11, 15, 25, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 10px; padding: 10px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .vault-gen-meta-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  @media (max-width: 520px) {
+    .vault-gen-meta-grid { grid-template-columns: 1fr; }
+  }
+  .vault-gen-actions {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  }
+
+  /* Refine panel prompt enhancement toolbar */
+  .refine-prompt-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; flex-wrap: wrap; margin-bottom: 5px;
+  }
+  .refine-prompt-head label { margin-bottom: 0; }
+  .refine-prompt-tools {
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  }
+
+  /* Auto-select chips inline undo button */
+  .auto-chip-undo-btn {
+    border-color: rgba(251, 191, 36, 0.45) !important;
+    color: #fde68a !important;
+    background: rgba(251, 191, 36, 0.1) !important;
+  }
 
   /* Spinner & Loading Overlay */
   .spinner {
@@ -2246,10 +2357,30 @@
       font-size: 0.72rem; color: var(--text-muted); width: 100%; height: 100%;
     }
     .draft-card-err { color: #fca5a5; }
+    .draft-card-cancelled {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; padding: 14px 10px; text-align: center;
+      font-size: 0.72rem; color: var(--text-muted); width: 100%; height: 100%;
+    }
     .draft-card-err-msg {
       font-size: 0.68rem; line-height: 1.4; max-height: 54px; overflow: hidden;
       word-break: break-word; color: #fecaca;
     }
+    .draft-cancel-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 10px;
+      background: rgba(127, 29, 29, 0.28);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      font-size: 0.75rem; color: #fecaca;
+    }
+    .draft-cancel-bar.visible { display: flex; }
+    .draft-cancel-bar-left {
+      display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 700;
+    }
+    .draft-studio-cancel-btn {
+      display: none; width: 100%;
+    }
+    .draft-studio-cancel-btn.visible { display: inline-flex; }
     .draft-card-actions {
       display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
       padding: 6px; background: rgba(15, 23, 42, 0.92);
@@ -4335,6 +4466,69 @@
       <button type="button" class="btn btn-primary btn-sm" onclick="openPromptVaultModal(null)">＋ 新規プロンプトを登録</button>
     </div>
 
+    <!-- Collapsible Prompt Generator -->
+    <div id="vaultGeneratorPanel" class="vault-gen-panel collapsed">
+      <div class="vault-gen-head" onclick="toggleVaultGenerator()">
+        <div class="vault-gen-head-left">
+          <span class="vault-gen-caret">▾</span>
+          <span class="vault-gen-title">✨ プロンプトジェネレーター</span>
+          <span class="vault-gen-sub">単語・メモから英語プロンプト自動作成</span>
+        </div>
+        <span id="vaultGenToggleBadge" class="meta-badge" style="flex-shrink:0;">開く</span>
+      </div>
+      <div class="vault-gen-body">
+        <div>
+          <label class="vault-gen-label" for="vaultGenKeywordsInput">キーワード・イメージメモ（日本語・箇条書きOK）</label>
+          <textarea id="vaultGenKeywordsInput" class="form-textarea" style="min-height:66px;" placeholder="例：雨の夜の渋谷、サイバーパンク、透明な傘を持つ女性、ネオン反射"></textarea>
+        </div>
+
+        <div>
+          <span class="vault-gen-label">ターゲットプロバイダ最適化</span>
+          <div id="vaultGenProviderSeg" class="vault-gen-seg">
+            <button type="button" data-vprov="flux" class="active" onclick="selectVaultGenProvider('flux')">FLUX (RunPod / fal.ai)</button>
+            <button type="button" data-vprov="gemini" onclick="selectVaultGenProvider('gemini')">Gemini / Imagen</button>
+            <button type="button" data-vprov="alibaba" onclick="selectVaultGenProvider('alibaba')">Alibaba (Wanx / Qwen)</button>
+            <button type="button" data-vprov="general" onclick="selectVaultGenProvider('general')">汎用（標準）</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="vault-gen-label">詳細度</span>
+          <div id="vaultGenDetailSeg" class="vault-gen-seg cols-3">
+            <button type="button" data-vdet="concise" onclick="selectVaultGenDetail('concise')">簡潔</button>
+            <button type="button" data-vdet="standard" class="active" onclick="selectVaultGenDetail('standard')">標準</button>
+            <button type="button" data-vdet="ultra" onclick="selectVaultGenDetail('ultra')">超詳細</button>
+          </div>
+        </div>
+
+        <button type="button" id="vaultGenRunBtn" class="btn btn-primary btn-sm" onclick="generateVaultPrompt()">
+          ✨ Geminiで英語プロンプトを生成
+        </button>
+
+        <div id="vaultGenResultBox" class="vault-gen-result-box" style="display:none;">
+          <div>
+            <label class="vault-gen-label" for="vaultGenResultEn">生成された英語プロンプト（編集可）</label>
+            <textarea id="vaultGenResultEn" class="form-textarea" style="min-height:96px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;"></textarea>
+          </div>
+          <div class="vault-gen-meta-grid">
+            <div>
+              <label class="vault-gen-label" for="vaultGenTitleInput">保管庫タイトル案</label>
+              <input type="text" id="vaultGenTitleInput" class="form-input" placeholder="例：雨の渋谷サイバーパンク">
+            </div>
+            <div>
+              <label class="vault-gen-label" for="vaultGenTagsInput">タグ案（カンマ区切り）</label>
+              <input type="text" id="vaultGenTagsInput" class="form-input" placeholder="例：夜景, サイバーパンク, 人物">
+            </div>
+          </div>
+          <div class="vault-gen-actions">
+            <button type="button" class="btn btn-primary btn-xs" onclick="saveVaultGenToVault()">📚 保管庫に保存</button>
+            <button type="button" class="btn btn-secondary btn-xs" onclick="applyVaultGenToStudio()">🚀 スタジオへセット</button>
+            <button type="button" class="btn btn-outline btn-xs" onclick="copyVaultGenResult()">📋 コピー</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="vault-toolbar">
       <div class="search-box">
         <input type="text" id="vaultSearchInput" placeholder="タイトル・英語プロンプト・日本語メモ・タグで検索…" oninput="renderPromptVault()">
@@ -4618,7 +4812,9 @@
               <span class="studio-acc-title">プリセットチップ</span>
               <span id="studioSum-chips" class="studio-acc-summary">未選択</span>
             </div>
-            <div style="display:flex; gap:4px;" onclick="event.stopPropagation()">
+            <div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;" onclick="event.stopPropagation()">
+              <button type="button" id="autoSelectChipsHeaderBtn" class="btn btn-secondary btn-xs" onclick="autoSelectOptimalPresetChips()" title="プロンプト内容から最適なプリセットチップをAIが自動選択">🪄 自動選択</button>
+              <button type="button" id="undoAutoSelectChipsBtn" class="btn btn-outline btn-xs auto-chip-undo-btn" style="display:none;" onclick="undoAutoSelectPresetChips()" title="自動選択前のチップ状態へ戻す">↩️ 元に戻す</button>
               <button type="button" id="toggleChipEditBtn" class="btn btn-outline btn-xs" onclick="toggleChipEditMode()">削除モード</button>
               <button type="button" class="btn btn-outline btn-xs" onclick="clearAllStudioChips()">全解除</button>
             </div>
@@ -4735,6 +4931,9 @@
                 <button type="button" id="optimizePromptBtn" class="btn btn-secondary btn-xs" onclick="optimizePromptToEnglish()" title="Gemini APIで選択中プロバイダに最適な英語プロンプト＋英語ファイル名を生成">
                   ✨ 最適化して英語化
                 </button>
+                <button type="button" id="autoSelectChipsBtn" class="btn btn-outline btn-xs" onclick="autoSelectOptimalPresetChips()" title="入力プロンプトから最適なプリセットチップ（2〜5個）をAIが自動選択">
+                  🪄 最適チップ自動選択
+                </button>
                 <button type="button" id="lingoFlowTranslateBtn" class="btn btn-accent btn-xs" onclick="openInLingoFlow()" title="LingoFlowを新しいタブで開いて英語翻訳（テキスト自動受け渡し）">
                   🌐 LingoFlow で翻訳
                 </button>
@@ -4836,6 +5035,9 @@
               Alibabaで画像を生成
             </button>
           </div>
+          <button type="button" id="cancelDraftStudioBtn" class="btn btn-danger draft-studio-cancel-btn" onclick="cancelDraftGridGeneration()">
+            ✕ 生成を中止
+          </button>
           <div class="btn-grid-2">
             <button type="button" id="regenBtn" class="btn btn-secondary" onclick="generateScene(true)" disabled>
               同じ条件で再生成
@@ -4868,9 +5070,19 @@
         </div>
 
         <div id="draftGridWrap" class="draft-grid-wrap">
+          <div id="draftCancelBar" class="draft-cancel-bar" role="status" aria-live="polite">
+            <div class="draft-cancel-bar-left">
+              <span class="spinner" style="width:15px;height:15px;border-width:2px;flex-shrink:0;"></span>
+              <span id="draftCancelBarText">4枚ドラフトを生成中…</span>
+            </div>
+            <button type="button" id="cancelDraftGridBtn" class="btn btn-danger btn-xs" onclick="cancelDraftGridGeneration()">✕ 生成を中止</button>
+          </div>
           <div class="draft-grid-meta">
             <span id="draftGridInfoLabel">4枚ドラフト比較</span>
-            <span style="font-size:0.68rem;">気に入った1枚を「★ 本命で清書」</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span style="font-size:0.68rem;">気に入った1枚を「★ 本命で清書」</span>
+              <button type="button" id="clearDraftGridBtn" class="btn btn-outline btn-xs" onclick="clearDraftGridOnly()" title="4枚ドラフトの結果のみクリア">🗑 ドラフト消去</button>
+            </div>
           </div>
           <div id="draftGrid2x2" class="draft-grid-2x2"></div>
         </div>
@@ -4921,8 +5133,14 @@
           </div>
 
           <div class="refine-field">
-            <label for="refinePromptInput">プロンプト微調整（任意・清書時のみ適用）</label>
-            <textarea id="refinePromptInput" class="refine-prompt-input" placeholder="ディテール追加や質感の微調整があれば入力…"></textarea>
+            <div class="refine-prompt-head">
+              <label for="refinePromptInput">プロンプト微調整（任意・清書時のみ適用）</label>
+              <div class="refine-prompt-tools">
+                <button type="button" id="refineEnhanceBtn" class="btn btn-secondary btn-xs" onclick="enhanceRefinePromptWithGemini()" title="日本語の追加指示を清書モデル向けの自然な英語＋ディテール補完へ変換">✨ 英語化＆詳細補完 (Gemini)</button>
+                <button type="button" id="refineUndoBtn" class="btn btn-outline btn-xs auto-chip-undo-btn" style="display:none;" onclick="undoRefinePromptEnhancement()" title="変換前の入力テキストに戻す">↩️ 元に戻す</button>
+              </div>
+            </div>
+            <textarea id="refinePromptInput" class="refine-prompt-input" placeholder="ディテール追加や質感の微調整があれば入力（日本語OK・英語化ボタンで清書向け補完）…"></textarea>
           </div>
 
           <div class="refine-footer">
@@ -6021,7 +6239,7 @@
         <span id="img2PromptCharCount" class="prompt-char-count">0文字</span>
         <button type="button" class="btn btn-outline btn-xs prompt-clear-btn" onclick="clearPromptField('img2PromptResultText')" title="プロンプトをクリア">× クリア</button>
       </div>
-      <textarea id="img2PromptResultText" class="form-textarea" style="min-height:130px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" oninput="updatePromptCharCounts()"></textarea>
+      <textarea id="img2PromptResultText" class="form-textarea" style="min-height:130px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" onpointerdown="this.dataset.userTouched='1'" ontouchstart="this.dataset.userTouched='1'" oninput="updatePromptCharCounts()"></textarea>
       <div class="btn-grid-2" style="margin-top:10px;">
         <button type="button" class="btn btn-primary" onclick="applyExtractedPrompt('replace')">置換して反映</button>
         <button type="button" class="btn btn-secondary" onclick="applyExtractedPrompt('append')">末尾に追記して反映</button>
@@ -7125,6 +7343,9 @@ let appState = {
   adjustHoldComparing: false,
   adjustSourceImg: null,
   isBusy: false,
+  isDraftGenerating: false,
+  draftCancelled: false,
+  draftAbortController: null,
 
   detailSceneId: null,
   categoryModalTarget: 'studio',
@@ -7508,6 +7729,7 @@ const DB_VER = 2;
 const STORE_NAME = 'scenes';
 const DRAFT_STORE_NAME = 'studio_drafts';
 const STUDIO_DRAFT_ID = 'current_studio';
+const DRAFT_SESSION_ID = 'draft_session_latest';
 let db = null;
 let draftSaveTimer = null;
 let lifecycleHooksBound = false;
@@ -7876,6 +8098,120 @@ function dbDeleteDraft(id = STUDIO_DRAFT_ID) {
   });
 }
 
+function buildDraftSessionSnapshot() {
+  const g = appState.draftGrid;
+  if (!g || !Array.isArray(g.items) || g.items.length === 0) return null;
+  const safeItems = g.items.map((item, idx) => ({
+    index: typeof item.index === 'number' ? item.index : idx,
+    status: item.status === 'loading' ? 'cancelled' : (item.status || 'error'),
+    dataUrl: item.dataUrl || null,
+    width: item.width || 0,
+    height: item.height || 0,
+    seed: item.seed !== undefined ? item.seed : null,
+    error: item.error || null,
+    savedToGallery: !!item.savedToGallery
+  }));
+  return {
+    id: DRAFT_SESSION_ID,
+    updatedAt: Date.now(),
+    refineTargetIdx: (appState.refineTargetIdx !== null && safeItems[appState.refineTargetIdx]?.dataUrl) ? appState.refineTargetIdx : null,
+    draftGrid: {
+      items: safeItems,
+      prompt: g.prompt || '',
+      userPrompt: g.userPrompt || '',
+      translatedUserPrompt: g.translatedUserPrompt || '',
+      filenameBase: g.filenameBase || '',
+      negativePrompt: g.negativePrompt || '',
+      effectiveNegativePrompt: g.effectiveNegativePrompt || '',
+      aspectId: g.aspectId || '16:9',
+      aspect: g.aspect ? { ...g.aspect } : null,
+      ref1: g.ref1 || null,
+      ref2: g.ref2 || null,
+      hasStyleRef: !!g.hasStyleRef,
+      hasSubjectRef: !!g.hasSubjectRef,
+      providerId: g.providerId || '',
+      providerName: g.providerName || '',
+      modelId: g.modelId || '',
+      modelName: g.modelName || ''
+    }
+  };
+}
+
+async function saveDraftSessionNow() {
+  try {
+    const snap = buildDraftSessionSnapshot();
+    if (!snap) {
+      await dbDeleteDraft(DRAFT_SESSION_ID);
+      return true;
+    }
+    return await dbPutDraft(snap);
+  } catch (e) {
+    console.warn('saveDraftSessionNow failed:', e);
+    return false;
+  }
+}
+
+async function deleteDraftSessionNow() {
+  try {
+    return await dbDeleteDraft(DRAFT_SESSION_ID);
+  } catch (e) {
+    return false;
+  }
+}
+
+async function restoreDraftSessionIfAvailable() {
+  try {
+    const rec = await dbGetDraft(DRAFT_SESSION_ID);
+    if (!rec || !rec.draftGrid || !Array.isArray(rec.draftGrid.items) || rec.draftGrid.items.length === 0) {
+      return false;
+    }
+    const g = rec.draftGrid;
+    const restoredItems = g.items.map((item, idx) => ({
+      index: typeof item.index === 'number' ? item.index : idx,
+      status: item.status === 'loading' ? 'cancelled' : (item.status || (item.dataUrl ? 'done' : 'error')),
+      dataUrl: item.dataUrl || null,
+      width: item.width || 0,
+      height: item.height || 0,
+      seed: item.seed !== undefined ? item.seed : null,
+      error: item.error || null,
+      savedToGallery: !!item.savedToGallery
+    }));
+    const aspectObj = g.aspect || ASPECT_PRESETS.find(a => a.id === g.aspectId) || getActiveAspect();
+    appState.draftGrid = {
+      items: restoredItems,
+      prompt: g.prompt || '',
+      userPrompt: g.userPrompt || '',
+      translatedUserPrompt: g.translatedUserPrompt || '',
+      filenameBase: g.filenameBase || '',
+      negativePrompt: g.negativePrompt || '',
+      effectiveNegativePrompt: g.effectiveNegativePrompt || '',
+      aspectId: g.aspectId || aspectObj.id || '16:9',
+      aspect: aspectObj,
+      ref1: g.ref1 || null,
+      ref2: g.ref2 || null,
+      hasStyleRef: !!g.hasStyleRef,
+      hasSubjectRef: !!g.hasSubjectRef,
+      providerId: g.providerId || '',
+      providerName: g.providerName || '',
+      modelId: g.modelId || '',
+      modelName: g.modelName || ''
+    };
+    const rIdx = (typeof rec.refineTargetIdx === 'number' && restoredItems[rec.refineTargetIdx]?.dataUrl) ? rec.refineTargetIdx : null;
+    appState.refineTargetIdx = rIdx;
+    if (appState.genMode === 'draft4') {
+      appState.previewTab = 'draft4';
+    }
+    renderDraftGrid();
+    renderRefinePanel();
+    updateStudioPreviewTabsUI();
+    updateStudioButtons();
+    return true;
+  } catch (e) {
+    console.warn('restoreDraftSessionIfAvailable failed:', e);
+    return false;
+  }
+}
+
 function buildStudioDraftSnapshot() {
   return {
     id: STUDIO_DRAFT_ID,
@@ -8043,7 +8379,14 @@ async function restoreStudioDraftIfAvailable() {
 
 async function clearStudioDraftManual() {
   await dbDeleteDraft(STUDIO_DRAFT_ID);
+  await deleteDraftSessionNow();
   appState.currentResult = null;
+  appState.draftGrid = createEmptyDraftGrid();
+  appState.refineTargetIdx = null;
+  appState.previewTab = 'single';
+  renderDraftGrid();
+  renderRefinePanel();
+  updateStudioPreviewTabsUI();
   appState.sessionHistory = [];
   appState.editorResult = null;
   appState.adjustSourceImg = null;
@@ -8096,6 +8439,14 @@ async function recoverMediaAfterResume() {
       renderSessionHistory();
       updateStudioButtons();
     }
+    if (appState.draftGrid && appState.draftGrid.items && appState.draftGrid.items.length > 0) {
+      renderDraftGrid();
+      renderRefinePanel();
+      updateStudioPreviewTabsUI();
+      updateStudioButtons();
+    } else {
+      await restoreDraftSessionIfAvailable();
+    }
   } catch (e) {
     console.warn('Resume recovery failed:', e);
   }
@@ -8107,12 +8458,14 @@ function initAppLifecycleHooks() {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
       saveStudioDraftNow();
+      saveDraftSessionNow();
     } else if (document.visibilityState === 'visible') {
       recoverMediaAfterResume();
     }
   });
   window.addEventListener('pagehide', () => {
     saveStudioDraftNow();
+    saveDraftSessionNow();
   });
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) recoverMediaAfterResume();
@@ -8240,16 +8593,57 @@ function buildCorsFriendlyError(err, providerId) {
   return err instanceof Error ? err : new Error(msg || '通信エラーが発生しました');
 }
 
+function createUserCancelledError(providerId = '', message = 'ユーザー操作により生成を中止しました') {
+  const err = new Error(message);
+  err.isUserCancelled = true;
+  err.providerId = providerId;
+  return err;
+}
+
+function sleepAbortable(ms, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal && signal.aborted) {
+      reject(createUserCancelledError());
+      return;
+    }
+    const timer = setTimeout(() => {
+      if (signal) signal.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(createUserCancelledError());
+    };
+    if (signal) signal.addEventListener('abort', onAbort, { once: true });
+  });
+}
+
 async function safeFetchJson(url, options = {}, providerId = getActiveProviderId(), timeoutMs = 95000) {
+  const externalSignal = options && options.signal ? options.signal : null;
+  if (externalSignal && externalSignal.aborted) {
+    throw createUserCancelledError(providerId);
+  }
   const finalUrl = applyCorsProxyForProvider(url, providerId);
   const safeUrl = sanitizeErrorUrl(finalUrl);
   const controller = new AbortController();
+  let abortedByUser = false;
+  const onExtAbort = () => {
+    abortedByUser = true;
+    controller.abort();
+  };
+  if (externalSignal) {
+    externalSignal.addEventListener('abort', onExtAbort, { once: true });
+  }
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   let resp;
   try {
     resp = await fetch(finalUrl, { ...options, signal: controller.signal });
   } catch (err) {
     clearTimeout(timer);
+    if (externalSignal) externalSignal.removeEventListener('abort', onExtAbort);
+    if (abortedByUser || (externalSignal && externalSignal.aborted)) {
+      throw createUserCancelledError(providerId);
+    }
     if (err && err.name === 'AbortError') {
       const tErr = new Error(`通信がタイムアウトしました（${Math.round(timeoutMs / 1000)}秒）。ネットワーク環境やCORSプロキシを確認して再度お試しください。`);
       tErr.httpStatus = 'TIMEOUT';
@@ -8270,6 +8664,7 @@ async function safeFetchJson(url, options = {}, providerId = getActiveProviderId
     throw friendly;
   } finally {
     clearTimeout(timer);
+    if (externalSignal) externalSignal.removeEventListener('abort', onExtAbort);
   }
   const statusText = `${resp.status}${resp.statusText ? ' ' + resp.statusText : ''}`;
   let rawText = '';
@@ -8325,18 +8720,26 @@ function readBlobAsDataUrl(blob) {
   });
 }
 
-async function fetchImageUrlAsSafeDataUrl(imageUrl, providerId = getActiveProviderId(), timeoutMs = 45000) {
+async function fetchImageUrlAsSafeDataUrl(imageUrl, providerId = getActiveProviderId(), timeoutMs = 45000, externalSignal = null) {
   if (!imageUrl) throw new Error('画像URLが空です');
   if (imageUrl.startsWith('data:image/')) return imageUrl;
+  if (externalSignal && externalSignal.aborted) throw createUserCancelledError(providerId);
   const finalUrl = applyCorsProxyForProvider(imageUrl, providerId);
   const safeUrl = sanitizeErrorUrl(finalUrl);
   const controller = new AbortController();
+  let abortedByUser = false;
+  const onExtAbort = () => { abortedByUser = true; controller.abort(); };
+  if (externalSignal) externalSignal.addEventListener('abort', onExtAbort, { once: true });
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   let resp;
   try {
     resp = await fetch(finalUrl, { signal: controller.signal });
   } catch (err) {
     clearTimeout(timer);
+    if (externalSignal) externalSignal.removeEventListener('abort', onExtAbort);
+    if (abortedByUser || (externalSignal && externalSignal.aborted)) {
+      throw createUserCancelledError(providerId);
+    }
     if (err && err.name === 'AbortError') {
       const tErr = new Error('返却画像のダウンロードがタイムアウトしました。時間をおいて再度お試しください。');
       tErr.httpStatus = 'TIMEOUT';
@@ -8354,6 +8757,7 @@ async function fetchImageUrlAsSafeDataUrl(imageUrl, providerId = getActiveProvid
     throw imgErr;
   }
   clearTimeout(timer);
+  if (externalSignal) externalSignal.removeEventListener('abort', onExtAbort);
   if (!resp.ok) {
     const statusText = `${resp.status}${resp.statusText ? ' ' + resp.statusText : ''}`;
     const imgErr = new Error(`返却画像の取得に失敗しました (HTTP ${statusText})`);
@@ -8393,20 +8797,22 @@ function extractAlibabaImageFromOutput(output) {
   return null;
 }
 
-async function pollAlibabaTask(baseUrl, apiKey, taskId, onStatus) {
+async function pollAlibabaTask(baseUrl, apiKey, taskId, onStatus, signal = null) {
   const resolved = normalizeAlibabaBaseUrl(baseUrl) || getAlibabaBaseUrl();
   let transientErrors = 0;
   for (let i = 0; i < 45; i++) {
-    await new Promise(r => setTimeout(r, 2000));
+    await sleepAbortable(2000, signal);
     const taskUrl = `${resolved}/api/v1/tasks/${encodeURIComponent(taskId)}`;
     let data;
     try {
       data = await safeFetchJson(taskUrl, {
         method: 'GET',
-        headers: { 'Authorization': `Bearer ${apiKey}` }
+        headers: { 'Authorization': `Bearer ${apiKey}` },
+        signal
       }, 'alibaba', 25000);
       transientErrors = 0;
     } catch (pollErr) {
+      if (pollErr && pollErr.isUserCancelled) throw pollErr;
       transientErrors++;
       if (transientErrors >= 3) throw pollErr;
       if (onStatus) onStatus(`Alibaba 通信リトライ中… (${transientErrors}/2)`);
@@ -8422,7 +8828,7 @@ async function pollAlibabaTask(baseUrl, apiKey, taskId, onStatus) {
   throw new Error('Alibaba 画像生成タスクがタイムアウトしました。時間をおいて再度お試しください。');
 }
 
-async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, onStatus }) {
+async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, onStatus, signal }) {
   const baseUrl = getAlibabaBaseUrl();
   const endpoint = `${baseUrl}/api/v1/services/aigc/multimodal-generation/generation`;
   const content = [];
@@ -8446,25 +8852,26 @@ async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImag
       model: modelId,
       input: { messages: [{ role: 'user', content }] },
       parameters
-    })
+    }),
+    signal
   }, 'alibaba');
 
   let output = data?.output || null;
   let imgSrc = extractAlibabaImageFromOutput(output);
   if (!imgSrc && output?.task_id) {
     if (onStatus) onStatus('Alibaba 非同期タスクの完了を待機中…');
-    output = await pollAlibabaTask(baseUrl, apiKey, output.task_id, onStatus);
+    output = await pollAlibabaTask(baseUrl, apiKey, output.task_id, onStatus, signal);
     imgSrc = extractAlibabaImageFromOutput(output);
   }
   if (!imgSrc) throw new Error('Alibaba APIから画像が返されませんでした。モデルIDやプロンプトを確認してください。');
   if (/^https?:\/\//i.test(imgSrc)) {
     if (onStatus) onStatus('生成画像を読み込み中…');
-    return await fetchImageUrlAsSafeDataUrl(imgSrc, 'alibaba');
+    return await fetchImageUrlAsSafeDataUrl(imgSrc, 'alibaba', 45000, signal);
   }
   return imgSrc.startsWith('data:') ? imgSrc : `data:image/png;base64,${imgSrc}`;
 }
 
-async function callGeminiApi({ modelId, apiKey, prompt, refImageDataUrl, refImage2DataUrl }) {
+async function callGeminiApi({ modelId, apiKey, prompt, refImageDataUrl, refImage2DataUrl, signal }) {
   const parts = [];
   if (refImageDataUrl) {
     const m = refImageDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
@@ -8482,7 +8889,8 @@ async function callGeminiApi({ modelId, apiKey, prompt, refImageDataUrl, refImag
     body: JSON.stringify({
       contents: [{ parts }],
       generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
-    })
+    }),
+    signal
   }, 'gemini');
 
   let imgPart = null;
@@ -8532,7 +8940,7 @@ function extractFalImageSrc(data) {
   return list.length ? list[0] : null;
 }
 
-async function pollFalQueue({ cleanModel, apiKey, statusUrl, responseUrl, requestId, onStatus }) {
+async function pollFalQueue({ cleanModel, apiKey, statusUrl, responseUrl, requestId, onStatus, signal = null }) {
   const resolvedStatusUrl = statusUrl || (requestId ? `https://queue.fal.run/${cleanModel}/requests/${encodeURIComponent(requestId)}/status` : '');
   const resolvedResponseUrl = responseUrl || (requestId ? `https://queue.fal.run/${cleanModel}/requests/${encodeURIComponent(requestId)}` : '');
   if (!resolvedStatusUrl || !resolvedResponseUrl) {
@@ -8541,15 +8949,17 @@ async function pollFalQueue({ cleanModel, apiKey, statusUrl, responseUrl, reques
 
   let transientErrors = 0;
   for (let i = 0; i < 60; i++) {
-    await new Promise(r => setTimeout(r, 2000));
+    await sleepAbortable(2000, signal);
     let stData;
     try {
       stData = await safeFetchJson(resolvedStatusUrl, {
         method: 'GET',
-        headers: { 'Authorization': 'Key ' + apiKey }
+        headers: { 'Authorization': 'Key ' + apiKey },
+        signal
       }, 'fal', 25000);
       transientErrors = 0;
     } catch (pollErr) {
+      if (pollErr && pollErr.isUserCancelled) throw pollErr;
       transientErrors++;
       if (transientErrors >= 3) throw pollErr;
       if (onStatus) onStatus(`fal.ai 通信リトライ中… (${transientErrors}/2)`);
@@ -8563,7 +8973,8 @@ async function pollFalQueue({ cleanModel, apiKey, statusUrl, responseUrl, reques
       const finalResUrl = stData?.response_url || resolvedResponseUrl;
       return await safeFetchJson(finalResUrl, {
         method: 'GET',
-        headers: { 'Authorization': 'Key ' + apiKey }
+        headers: { 'Authorization': 'Key ' + apiKey },
+        signal
       }, 'fal');
     }
     if (st === 'FAILED' || st === 'ERROR' || st === 'CANCELLED') {
@@ -8601,7 +9012,7 @@ async function composeDualReferenceImage(dataUrl1, dataUrl2) {
   return c.toDataURL('image/jpeg', 0.92);
 }
 
-async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, strength, onStatus }) {
+async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, strength, onStatus, signal }) {
   const cleanModel = String(modelId || '').replace(/^\/+/, '');
   const endpoint = `https://fal.run/${cleanModel}`;
   const payload = {
@@ -8637,7 +9048,8 @@ async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDat
       'Authorization': 'Key ' + apiKey,
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(payload),
+    signal
   }, 'fal');
 
   let imgSrc = extractFalImageSrc(data);
@@ -8649,7 +9061,8 @@ async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDat
       statusUrl: data.status_url,
       responseUrl: data.response_url,
       requestId: data.request_id,
-      onStatus
+      onStatus,
+      signal
     });
     imgSrc = extractFalImageSrc(data);
   }
@@ -8662,12 +9075,12 @@ async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDat
   }
   if (/^https?:\/\//i.test(imgSrc)) {
     if (onStatus) onStatus('生成画像を読み込み中…');
-    return await fetchImageUrlAsSafeDataUrl(imgSrc, 'fal');
+    return await fetchImageUrlAsSafeDataUrl(imgSrc, 'fal', 45000, signal);
   }
   return imgSrc.startsWith('data:') ? imgSrc : `data:image/png;base64,${imgSrc}`;
 }
 
-async function callFalMultiImages({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, numImages = 4, onStatus }) {
+async function callFalMultiImages({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, numImages = 4, onStatus, signal }) {
   const cleanModel = String(modelId || '').replace(/^\/+/, '');
   const endpoint = `https://fal.run/${cleanModel}`;
   const payload = {
@@ -8700,7 +9113,8 @@ async function callFalMultiImages({ modelId, apiKey, prompt, negativePrompt, ref
       'Authorization': 'Key ' + apiKey,
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(payload),
+    signal
   }, 'fal');
 
   let srcList = extractFalImageSrcList(data);
@@ -8712,7 +9126,8 @@ async function callFalMultiImages({ modelId, apiKey, prompt, negativePrompt, ref
       statusUrl: data.status_url,
       responseUrl: data.response_url,
       requestId: data.request_id,
-      onStatus
+      onStatus,
+      signal
     });
     srcList = extractFalImageSrcList(data);
   }
@@ -8722,7 +9137,7 @@ async function callFalMultiImages({ modelId, apiKey, prompt, negativePrompt, ref
   const baseReturnedSeed = (typeof data?.seed === 'number' && Number.isFinite(data.seed)) ? data.seed : seed;
   const converted = await Promise.allSettled(srcList.slice(0, numImages).map(async (src, idx) => {
     const dataUrl = /^https?:\/\//i.test(src)
-      ? await fetchImageUrlAsSafeDataUrl(src, 'fal')
+      ? await fetchImageUrlAsSafeDataUrl(src, 'fal', 45000, signal)
       : (src.startsWith('data:') ? src : `data:image/png;base64,${src}`);
     return {
       dataUrl,
@@ -8973,10 +9388,13 @@ async function cancelActiveRunpodJobs() {
   showToast('ComfyUI に中断リクエスト（/interrupt）を送信しました');
 }
 
-async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus }) {
+async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus, signal = null }) {
   const podBaseUrl = getRunPodPodBaseUrl();
   if (!podBaseUrl) {
     throw new Error('設定画面で RunPod Pod の ComfyUI URL（または Pod ID）を登録してください。');
+  }
+  if (signal && signal.aborted) {
+    throw createUserCancelledError('runpod', 'ComfyUI 生成をユーザー操作により中断しました。');
   }
 
   const dims = getRunPodDimensions(aspect);
@@ -9002,7 +9420,8 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus }
   const promptData = await safeFetchJson(promptUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ prompt: workflow, client_id: clientId })
+    body: JSON.stringify({ prompt: workflow, client_id: clientId }),
+    signal
   }, 'runpod', 45000);
 
   if (promptData?.node_errors && Object.keys(promptData.node_errors).length > 0) {
@@ -9024,6 +9443,13 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus }
   const jobTracker = { mode: 'pod', promptId, podBaseUrl, cancelled: false };
   appState.activeRunpodJobs.push(jobTracker);
   updateRunpodCancelButtonUI();
+  const onSignalAbort = () => {
+    jobTracker.cancelled = true;
+  };
+  if (signal) {
+    if (signal.aborted) jobTracker.cancelled = true;
+    else signal.addEventListener('abort', onSignalAbort, { once: true });
+  }
 
   const historyUrl = `${podBaseUrl}/history/${encodeURIComponent(promptId)}`;
   const pollIntervalMs = 2000;
@@ -9033,29 +9459,24 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus }
 
   try {
     for (let attempt = 0; attempt < maxPolls; attempt++) {
-      if (jobTracker.cancelled) {
-        const cErr = new Error('ComfyUI 生成をユーザー操作により中断しました。');
-        cErr.isUserCancelled = true;
-        cErr.providerId = 'runpod';
-        throw cErr;
+      if (jobTracker.cancelled || (signal && signal.aborted)) {
+        throw createUserCancelledError('runpod', 'ComfyUI 生成をユーザー操作により中断しました。');
       }
 
       if (attempt > 0) {
-        await new Promise(resolve => setTimeout(resolve, pollIntervalMs));
+        await sleepAbortable(pollIntervalMs, signal);
       }
 
-      if (jobTracker.cancelled) {
-        const cErr = new Error('ComfyUI 生成をユーザー操作により中断しました。');
-        cErr.isUserCancelled = true;
-        cErr.providerId = 'runpod';
-        throw cErr;
+      if (jobTracker.cancelled || (signal && signal.aborted)) {
+        throw createUserCancelledError('runpod', 'ComfyUI 生成をユーザー操作により中断しました。');
       }
 
       let histData;
       try {
-        histData = await safeFetchJson(historyUrl, { method: 'GET' }, 'runpod', 25000);
+        histData = await safeFetchJson(historyUrl, { method: 'GET', signal }, 'runpod', 25000);
         transientErrors = 0;
       } catch (pollErr) {
+        if (pollErr && pollErr.isUserCancelled) throw pollErr;
         transientErrors++;
         if (transientErrors >= 4) throw pollErr;
         if (onStatus) onStatus(`ComfyUI 履歴ポーリング再試行中… (${transientErrors}/3)`);
@@ -9093,7 +9514,7 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus }
           type: String(imgMeta.type || 'output')
         });
         const viewUrl = `${podBaseUrl}/view?${params.toString()}`;
-        return await fetchImageUrlAsSafeDataUrl(viewUrl, 'runpod', 60000);
+        return await fetchImageUrlAsSafeDataUrl(viewUrl, 'runpod', 60000, signal);
       }
 
       if (entry?.status?.completed) {
@@ -9112,13 +9533,14 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus }
     tErr.apiMessage = tErr.message;
     throw tErr;
   } finally {
+    if (signal) signal.removeEventListener('abort', onSignalAbort);
     appState.activeRunpodJobs = appState.activeRunpodJobs.filter(j => j !== jobTracker);
     updateRunpodCancelButtonUI();
   }
 }
 
-async function callRunPodApi({ modelId, prompt, seed, aspect, onStatus }) {
-  return await callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus });
+async function callRunPodApi({ modelId, prompt, seed, aspect, onStatus, signal = null }) {
+  return await callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus, signal });
 }
 
 async function callImageToPromptApi(dataUrl, onStatus) {
@@ -9276,16 +9698,34 @@ async function analyzeImageToPrompt(sourceType, overrideDataUrl = null) {
   loadingTxt.textContent = 'マルチモーダルAIで画像を解析中…';
   loading.style.display = 'flex';
   body.style.display = 'none';
+  delete resultTa.dataset.userTouched;
   resultTa.value = '';
+  resultTa.blur();
+  if (document.activeElement && typeof document.activeElement.blur === 'function') {
+    document.activeElement.blur();
+  }
   modal.classList.add('open');
+
+  const suppressImg2PromptKeyboard = () => {
+    if (resultTa.dataset.userTouched === '1') return;
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
+    }
+    resultTa.blur();
+  };
 
   try {
     const res = await callImageToPromptApi(payloadUrl, (msg) => { loadingTxt.textContent = msg; });
     meta.textContent = `解析完了 (${res.modelLabel})`;
     resultTa.value = res.text;
     updatePromptCharCounts();
+    suppressImg2PromptKeyboard();
     loading.style.display = 'none';
     body.style.display = 'block';
+    suppressImg2PromptKeyboard();
+    requestAnimationFrame(suppressImg2PromptKeyboard);
+    setTimeout(suppressImg2PromptKeyboard, 60);
+    setTimeout(suppressImg2PromptKeyboard, 180);
     showToast('画像からプロンプトを作成しました！');
   } catch (err) {
     console.error(err);
@@ -12189,21 +12629,39 @@ async function openRefSlotInEditor(slot) {
   }
 }
 
-async function clearStudioPreview() {
+async function clearDraftGridOnly() {
+  if (appState.isDraftGenerating) {
+    showToast('4枚ドラフト生成中です。先に「生成を中止」を押してください');
+    return;
+  }
   const hasDrafts = !!(appState.draftGrid && appState.draftGrid.items && appState.draftGrid.items.length > 0);
-  if (!appState.currentResult && !hasDrafts) return;
-  appState.currentResult = null;
+  if (!hasDrafts) return;
   appState.draftGrid = createEmptyDraftGrid();
   appState.refineTargetIdx = null;
   appState.previewTab = 'single';
+  await deleteDraftSessionNow();
   renderDraftGrid();
   renderRefinePanel();
   updateStudioPreviewTabsUI();
   renderStudioPreviewStage();
+  updateStudioButtons();
+  showToast('4枚ドラフトの結果をクリアしました（1枚生成の結果は保持されています）');
+}
+
+async function clearStudioPreview() {
+  if (appState.isBusy || appState.isDraftGenerating) return;
+  const hasDrafts = !!(appState.draftGrid && appState.draftGrid.items && appState.draftGrid.items.length > 0);
+  if (appState.previewTab === 'draft4' && hasDrafts) {
+    await clearDraftGridOnly();
+    return;
+  }
+  if (!appState.currentResult) return;
+  appState.currentResult = null;
+  renderStudioPreviewStage();
   renderSessionHistory();
   updateStudioButtons();
   await saveStudioDraftNow();
-  showToast('プレビューとドラフトグリッドをクリアしました');
+  showToast(hasDrafts ? '1枚生成のプレビューをクリアしました（4枚ドラフトは保持されています）' : 'プレビューをクリアしました');
 }
 
 async function clearEditorImage() {
@@ -16585,6 +17043,7 @@ async function importBackupJson(event) {
 async function clearAllGallery() {
   await dbClear();
   await dbDeleteDraft(STUDIO_DRAFT_ID);
+  await deleteDraftSessionNow();
   appState.scenes = [];
   appState.favorites = {};
   if (appState.editorResult && appState.editorResult.sourceSceneId) {
@@ -16615,14 +17074,35 @@ function switchView(viewName) {
 }
 
 let toastTimer = null;
-function showToast(msg, isError = false) {
+function showToast(msg, isError = false, action = null) {
   const el = document.getElementById('toast');
   if (!el) return;
-  el.textContent = msg;
+  el.innerHTML = '';
+  const hasAction = !!(action && action.label && typeof action.onClick === 'function');
+  el.classList.toggle('has-action', hasAction);
+  if (hasAction) {
+    const msgSpan = document.createElement('span');
+    msgSpan.textContent = msg;
+    const actBtn = document.createElement('button');
+    actBtn.type = 'button';
+    actBtn.className = 'toast-action-btn';
+    actBtn.textContent = action.label;
+    actBtn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      clearTimeout(toastTimer);
+      el.classList.remove('show', 'has-action');
+      try { action.onClick(); } catch (e) { console.error(e); }
+    });
+    el.appendChild(msgSpan);
+    el.appendChild(actBtn);
+  } else {
+    el.textContent = msg;
+  }
   el.classList.toggle('error', !!isError);
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), isError ? 3800 : 2800);
+  const duration = hasAction ? 6500 : (isError ? 3800 : 2800);
+  toastTimer = setTimeout(() => el.classList.remove('show', 'has-action'), duration);
 }
 
 function escapeHtml(str) {
@@ -19615,7 +20095,20 @@ function populateDraftAndRefineSelects() {
 function selectGenMode(mode) {
   appState.genMode = mode === 'draft4' ? 'draft4' : 'single';
   saveMeta();
+  const hasDrafts = !!(appState.draftGrid && appState.draftGrid.items && appState.draftGrid.items.length > 0);
+  if (appState.genMode === 'draft4' && hasDrafts) {
+    appState.previewTab = 'draft4';
+  } else if (appState.genMode === 'single') {
+    appState.previewTab = 'single';
+  }
   updateGenModeUI();
+  updateStudioPreviewTabsUI();
+  if (appState.previewTab === 'draft4') {
+    renderDraftGrid();
+    renderRefinePanel();
+  } else {
+    renderStudioPreviewStage();
+  }
   updateGenCostEstimateUI();
   const genBtn = document.getElementById('generateBtn');
   if (genBtn && !appState.isBusy) {
@@ -19675,18 +20168,18 @@ function updateStudioPreviewTabsUI() {
   }
 }
 
-async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, strength, onStatus }) {
+async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, strength, onStatus, signal = null }) {
   try {
     if (pid === 'alibaba') {
       return await callAlibabaApi({
         modelId, apiKey, prompt, negativePrompt,
-        refImageDataUrl, refImage2DataUrl, seed, aspect, onStatus
+        refImageDataUrl, refImage2DataUrl, seed, aspect, onStatus, signal
       });
     }
     if (pid === 'gemini') {
       return await callGeminiApi({
         modelId, apiKey, prompt,
-        refImageDataUrl, refImage2DataUrl
+        refImageDataUrl, refImage2DataUrl, signal
       });
     }
     if (pid === 'runpod') {
@@ -19695,12 +20188,13 @@ async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativeP
         prompt,
         seed,
         aspect,
-        onStatus
+        onStatus,
+        signal
       });
     }
     return await callFalApi({
       modelId, apiKey, prompt, negativePrompt,
-      refImageDataUrl, refImage2DataUrl, seed, aspect, strength, onStatus
+      refImageDataUrl, refImage2DataUrl, seed, aspect, strength, onStatus, signal
     });
   } catch (err) {
     if (err && typeof err === 'object') {
@@ -19721,6 +20215,52 @@ const GEMINI_VARIATION_HINTS = [
   ' Present a fresh compositional variation with slightly shifted camera perspective.',
   ' Create an alternative visual take with nuanced atmosphere and subject placement.'
 ];
+
+function updateDraftCancelUI(generating, statusText = '') {
+  const bar = document.getElementById('draftCancelBar');
+  const barTxt = document.getElementById('draftCancelBarText');
+  const studioBtn = document.getElementById('cancelDraftStudioBtn');
+  const gridBtn = document.getElementById('cancelDraftGridBtn');
+  const clrBtn = document.getElementById('clearDraftGridBtn');
+  if (bar) bar.classList.toggle('visible', !!generating);
+  if (barTxt && statusText) barTxt.textContent = statusText;
+  if (studioBtn) {
+    studioBtn.classList.toggle('visible', !!generating);
+    studioBtn.disabled = false;
+  }
+  if (gridBtn) gridBtn.disabled = false;
+  if (clrBtn) clrBtn.disabled = !!generating;
+}
+
+function cancelDraftGridGeneration() {
+  if (!appState.isDraftGenerating) return;
+  appState.draftCancelled = true;
+  if (appState.draftAbortController) {
+    try { appState.draftAbortController.abort(); } catch (_) {}
+  }
+  if ((appState.activeRunpodJobs || []).length > 0) {
+    cancelActiveRunpodJobs();
+  }
+  const g = appState.draftGrid;
+  if (g && Array.isArray(g.items)) {
+    g.items.forEach((item, idx) => {
+      if (item && item.status === 'loading') {
+        g.items[idx] = {
+          ...item,
+          status: 'cancelled',
+          error: null
+        };
+      }
+    });
+  }
+  const barTxt = document.getElementById('draftCancelBarText');
+  if (barTxt) barTxt.textContent = '生成を中止しています…';
+  const studioBtn = document.getElementById('cancelDraftStudioBtn');
+  if (studioBtn) studioBtn.disabled = true;
+  const gridBtn = document.getElementById('cancelDraftGridBtn');
+  if (gridBtn) gridBtn.disabled = true;
+  renderDraftGrid();
+}
 
 async function generateDraftGrid() {
   if (appState.isBusy) return;
@@ -19750,8 +20290,17 @@ async function generateDraftGrid() {
   const baseSeed = Math.floor(Math.random() * 2000000000) + 1;
   const seeds = [0, 1, 2, 3].map(i => (baseSeed + i * 7919) % 2147483647);
 
+  const abortController = new AbortController();
+  const signal = abortController.signal;
+  appState.draftAbortController = abortController;
+  appState.draftCancelled = false;
+  appState.isDraftGenerating = true;
+
   setBusyState(true, 'generateBtn', '4枚ドラフト生成中…');
+  updateDraftCancelUI(true, `[${AI_PROVIDERS[pid].name}] 4枚ドラフトを生成中…`);
   appState.refineTargetIdx = null;
+  await deleteDraftSessionNow();
+
   appState.draftGrid = {
     items: seeds.map((s, idx) => ({
       index: idx,
@@ -19795,7 +20344,13 @@ async function generateDraftGrid() {
 
   let succeededCount = 0;
   try {
-    const built = await buildFinalPromptForGeneration(null, { pid, modelId: resolved.model.id });
+    const built = await buildFinalPromptForGeneration((m) => {
+      updateDraftCancelUI(true, m);
+    }, { pid, modelId: resolved.model.id });
+    if (appState.draftCancelled || signal.aborted) {
+      throw createUserCancelledError(pid);
+    }
+
     const prompt = built.prompt;
     const effectiveNegativePrompt = built.translatedNegativeText || negativePrompt;
     const draftRefBundle = resolveRefPayloadForModel(pid, resolved.model.id);
@@ -19813,6 +20368,9 @@ async function generateDraftGrid() {
       userPrompt: userText
     });
     updatePromptPreview();
+    if (appState.draftCancelled || signal.aborted) {
+      throw createUserCancelledError(pid);
+    }
 
     const recordSuccess = async (slotIdx, dataUrl, usedSeed) => {
       const img = await loadImage(dataUrl);
@@ -19831,20 +20389,35 @@ async function generateDraftGrid() {
         savedToGallery: false
       };
       succeededCount++;
+      updateDraftCancelUI(true, `[${AI_PROVIDERS[pid].name}] 4枚ドラフトを生成中… (${succeededCount}/4完了)`);
       renderDraftGrid();
+      await saveDraftSessionNow();
     };
 
     const recordFailure = (slotIdx, err) => {
-      appState.draftGrid.items[slotIdx] = {
-        index: slotIdx,
-        status: 'error',
-        dataUrl: null,
-        width: 0,
-        height: 0,
-        seed: seeds[slotIdx],
-        error: (err && err.message) ? err.message : '生成に失敗しました',
-        savedToGallery: false
-      };
+      if ((err && err.isUserCancelled) || appState.draftCancelled || signal.aborted) {
+        appState.draftGrid.items[slotIdx] = {
+          index: slotIdx,
+          status: 'cancelled',
+          dataUrl: null,
+          width: 0,
+          height: 0,
+          seed: seeds[slotIdx],
+          error: null,
+          savedToGallery: false
+        };
+      } else {
+        appState.draftGrid.items[slotIdx] = {
+          index: slotIdx,
+          status: 'error',
+          dataUrl: null,
+          width: 0,
+          height: 0,
+          seed: seeds[slotIdx],
+          error: (err && err.message) ? err.message : '生成に失敗しました',
+          savedToGallery: false
+        };
+      }
       renderDraftGrid();
     };
 
@@ -19860,17 +20433,23 @@ async function generateDraftGrid() {
           refImage2DataUrl: appState.draftGrid.ref2,
           seed: seeds[0],
           aspect,
-          numImages: 4
+          numImages: 4,
+          signal
         });
         for (let i = 0; i < 4; i++) {
           const r = multiResults[i];
           if (r && r.status === 'fulfilled' && r.value?.dataUrl) {
             await recordSuccess(i, r.value.dataUrl, r.value.seed ?? seeds[i]);
-          } else {
+          } else if (!appState.draftCancelled && !signal.aborted) {
             remainingIndices.push(i);
+          } else {
+            recordFailure(i, createUserCancelledError(pid));
           }
         }
       } catch (multiErr) {
+        if ((multiErr && multiErr.isUserCancelled) || appState.draftCancelled || signal.aborted) {
+          throw createUserCancelledError(pid);
+        }
         console.warn('fal multi-image fallback to 4 parallel calls:', multiErr);
         remainingIndices.push(0, 1, 2, 3);
       }
@@ -19878,32 +20457,80 @@ async function generateDraftGrid() {
       remainingIndices.push(0, 1, 2, 3);
     }
 
-    if (remainingIndices.length > 0) {
-      await Promise.allSettled(remainingIndices.map(async (slotIdx) => {
-        try {
-          const slotPrompt = pid === 'gemini'
-            ? (prompt + (GEMINI_VARIATION_HINTS[slotIdx] || ''))
-            : prompt;
-          const dataUrl = await callSingleProviderImage({
-            pid,
-            modelId: resolved.model.id,
-            apiKey,
-            prompt: slotPrompt,
-            negativePrompt: effectiveNegativePrompt,
-            refImageDataUrl: appState.draftGrid.ref1,
-            refImage2DataUrl: appState.draftGrid.ref2,
-            seed: seeds[slotIdx],
-            aspect
-          });
-          await recordSuccess(slotIdx, dataUrl, seeds[slotIdx]);
-        } catch (slotErr) {
-          console.error(`Draft slot #${slotIdx + 1} error:`, slotErr);
-          recordFailure(slotIdx, slotErr);
+    if (remainingIndices.length > 0 && !appState.draftCancelled && !signal.aborted) {
+      if (pid === 'runpod') {
+        // Sequential for single GPU Pod so cancelling immediately halts remaining slots
+        for (const slotIdx of remainingIndices) {
+          if (appState.draftCancelled || signal.aborted) {
+            recordFailure(slotIdx, createUserCancelledError(pid));
+            continue;
+          }
+          try {
+            const dataUrl = await callSingleProviderImage({
+              pid,
+              modelId: resolved.model.id,
+              apiKey,
+              prompt,
+              negativePrompt: effectiveNegativePrompt,
+              refImageDataUrl: appState.draftGrid.ref1,
+              refImage2DataUrl: appState.draftGrid.ref2,
+              seed: seeds[slotIdx],
+              aspect,
+              signal,
+              onStatus: (m) => updateDraftCancelUI(true, `#${slotIdx + 1}/4: ${m}`)
+            });
+            await recordSuccess(slotIdx, dataUrl, seeds[slotIdx]);
+          } catch (slotErr) {
+            if (!slotErr || !slotErr.isUserCancelled) {
+              console.error(`Draft slot #${slotIdx + 1} error:`, slotErr);
+            }
+            recordFailure(slotIdx, slotErr);
+            if ((slotErr && slotErr.isUserCancelled) || appState.draftCancelled || signal.aborted) {
+              // Mark remaining slots as cancelled
+              continue;
+            }
+          }
         }
-      }));
+      } else {
+        await Promise.allSettled(remainingIndices.map(async (slotIdx) => {
+          if (appState.draftCancelled || signal.aborted) {
+            recordFailure(slotIdx, createUserCancelledError(pid));
+            return;
+          }
+          try {
+            const slotPrompt = pid === 'gemini'
+              ? (prompt + (GEMINI_VARIATION_HINTS[slotIdx] || ''))
+              : prompt;
+            const dataUrl = await callSingleProviderImage({
+              pid,
+              modelId: resolved.model.id,
+              apiKey,
+              prompt: slotPrompt,
+              negativePrompt: effectiveNegativePrompt,
+              refImageDataUrl: appState.draftGrid.ref1,
+              refImage2DataUrl: appState.draftGrid.ref2,
+              seed: seeds[slotIdx],
+              aspect,
+              signal
+            });
+            await recordSuccess(slotIdx, dataUrl, seeds[slotIdx]);
+          } catch (slotErr) {
+            if (!slotErr || !slotErr.isUserCancelled) {
+              console.error(`Draft slot #${slotIdx + 1} error:`, slotErr);
+            }
+            recordFailure(slotIdx, slotErr);
+          }
+        }));
+      }
     }
 
-    if (succeededCount === 4) {
+    await saveDraftSessionNow();
+
+    if (appState.draftCancelled || signal.aborted) {
+      showToast(succeededCount > 0
+        ? `4枚ドラフト生成を中止しました（完了済み${succeededCount}枚を保持）`
+        : '4枚ドラフト生成を中止しました');
+    } else if (succeededCount === 4) {
       showToast('4枚のドラフトを比較生成しました！気に入った1枚を本命モデルで清書できます');
     } else if (succeededCount > 0) {
       showToast(`${succeededCount}/4枚のドラフトを生成しました（失敗枠は個別リトライできます）`);
@@ -19911,15 +20538,34 @@ async function generateDraftGrid() {
       showToast('4枚すべてのドラフト生成に失敗しました。APIキーやモデル設定を確認してください', true);
     }
   } catch (err) {
-    console.error(err);
-    if (err && typeof err === 'object' && resolved) {
-      err.providerId = err.providerId || resolved.pid;
-      err.modelId = err.modelId || resolved.model.id;
-      err.modelName = err.modelName || resolved.model.name;
+    if ((err && err.isUserCancelled) || appState.draftCancelled || signal.aborted) {
+      if (appState.draftGrid && Array.isArray(appState.draftGrid.items)) {
+        appState.draftGrid.items.forEach((item, idx) => {
+          if (item && item.status === 'loading') {
+            appState.draftGrid.items[idx] = { ...item, status: 'cancelled', error: null };
+          }
+        });
+      }
+      await saveDraftSessionNow();
+      showToast(succeededCount > 0
+        ? `4枚ドラフト生成を中止しました（完了済み${succeededCount}枚を保持）`
+        : '4枚ドラフト生成を中止しました');
+    } else {
+      console.error(err);
+      if (err && typeof err === 'object' && resolved) {
+        err.providerId = err.providerId || resolved.pid;
+        err.modelId = err.modelId || resolved.model.id;
+        err.modelName = err.modelName || resolved.model.name;
+      }
+      await saveDraftSessionNow();
+      showToast('ドラフト生成エラー: ' + (err.message || '通信に失敗しました'), true);
+      showAiErrorModal('ドラフト生成エラー', err);
     }
-    showToast('ドラフト生成エラー: ' + (err.message || '通信に失敗しました'), true);
-    showAiErrorModal('ドラフト生成エラー', err);
   } finally {
+    appState.isDraftGenerating = false;
+    appState.draftAbortController = null;
+    appState.draftCancelled = false;
+    updateDraftCancelUI(false);
     setBusyState(false);
     renderDraftGrid();
     updateStudioPreviewTabsUI();
@@ -19981,6 +20627,7 @@ async function retryDraftSlot(slotIdx) {
       savedToGallery: false
     };
     renderDraftGrid();
+    await saveDraftSessionNow();
     showToast(`ドラフト #${slotIdx + 1} を再生成しました`);
   } catch (err) {
     console.error(err);
@@ -20025,6 +20672,18 @@ function renderDraftGrid() {
           </div>
         </div>`;
     }
+    if (item.status === 'cancelled') {
+      return `
+        <div class="draft-card">
+          <div class="draft-card-media" style="${ratioStyle}">
+            <span class="draft-card-badge">#${idx + 1}</span>
+            <div class="draft-card-cancelled">
+              <strong>中止しました</strong>
+              <button type="button" class="btn btn-outline btn-xs" onclick="retryDraftSlot(${idx})">↻ この枠を生成</button>
+            </div>
+          </div>
+        </div>`;
+    }
     if (item.status === 'error' || !item.dataUrl) {
       return `
         <div class="draft-card">
@@ -20048,6 +20707,8 @@ function renderDraftGrid() {
         <div class="draft-card-actions">
           <button type="button" onclick="openDraftSlotLightbox(${idx})" title="拡大表示">🔍 拡大</button>
           <button type="button" class="${item.savedToGallery ? 'saved-done' : ''}" onclick="saveDraftSlotToGallery(${idx})" title="ギャラリーへ保存">${item.savedToGallery ? '✓ 保存済' : '💾 保存'}</button>
+          <button type="button" onclick="openDraftSlotInpaint(${idx})" title="このドラフトを部分修正（インペインティング）">🖌 修正</button>
+          <button type="button" onclick="openDraftSlotInEditor(${idx})" title="このドラフトを画像編集タブで開く">🎛️ 編集</button>
           <button type="button" class="draft-refine-btn" onclick="openRefinePanel(${idx})">★ 本命モデルで清書</button>
         </div>
         <div class="draft-card-ref-row">
@@ -20061,6 +20722,69 @@ function renderDraftGrid() {
 function openDraftSlotLightbox(idx) {
   const item = appState.draftGrid?.items?.[idx];
   if (item && item.dataUrl) openLightbox(item.dataUrl);
+}
+
+function openDraftSlotInpaint(idx) {
+  const g = appState.draftGrid;
+  const slot = g?.items?.[idx];
+  if (!slot || !slot.dataUrl) return;
+  openInpaintModal('generated', {
+    dataUrl: slot.dataUrl,
+    width: slot.width || 0,
+    height: slot.height || 0,
+    title: `ドラフト #${idx + 1}`,
+    prompt: g.prompt || '',
+    userPrompt: g.userPrompt || '',
+    translatedUserPrompt: g.translatedUserPrompt || '',
+    negativePrompt: g.negativePrompt || '',
+    aspectId: g.aspectId || appState.aspectId || '1:1',
+    category: appState.saveCategory || 'portrait',
+    provider: g.providerName || '',
+    model: g.modelName || '',
+    seed: slot.seed,
+    filenameBase: g.filenameBase ? `${g.filenameBase}_d${idx + 1}` : `draft_${idx + 1}`
+  });
+}
+
+async function openDraftSlotInEditor(idx) {
+  const g = appState.draftGrid;
+  const slot = g?.items?.[idx];
+  if (!slot || !slot.dataUrl) return;
+  try {
+    const img = await loadImage(slot.dataUrl);
+    appState.editorResult = {
+      dataUrl: slot.dataUrl,
+      width: img.naturalWidth || img.width || slot.width || 1024,
+      height: img.naturalHeight || img.height || slot.height || 1024,
+      title: `ドラフト #${idx + 1}`,
+      aspectId: g.aspectId || '1:1',
+      category: appState.saveCategory || 'portrait',
+      provider: g.providerName || '',
+      model: g.modelName || '',
+      prompt: g.prompt || '',
+      userPrompt: g.userPrompt || '',
+      translatedUserPrompt: g.translatedUserPrompt || '',
+      negativePrompt: g.negativePrompt || '',
+      filenameBase: g.filenameBase ? `${g.filenameBase}_d${idx + 1}` : `draft_${idx + 1}`
+    };
+    appState.editorSaveCategory = appState.saveCategory || 'portrait';
+    appState.adjustSourceImg = img;
+    appState.adjust = createDefaultAdjust();
+    appState.adjustUndoStack = [];
+    appState.upscaleBackup = null;
+    appState.adjustComparing = false;
+    appState.adjustHoldComparing = false;
+    updateEditorSaveCategoryLabel();
+    syncAdjustControlsUI();
+    renderEditorPreviewStage();
+    updateUpscalePanelUI();
+    updateEditorButtons();
+    switchView('editor');
+    saveStudioDraftNow();
+    showToast(`ドラフト #${idx + 1} を画像編集タブで開きました`);
+  } catch (err) {
+    showToast('画像編集への読み込みに失敗しました', true);
+  }
 }
 
 function setDraftSlotAsStyleRef(idx) {
@@ -20122,6 +20846,7 @@ async function saveDraftSlotToGallery(idx) {
     updateStatsUI();
     renderGallery();
     renderDraftGrid();
+    await saveDraftSessionNow();
     showToast(`ドラフト #${idx + 1} をギャラリーに保存しました`);
   } catch (err) {
     console.error(err);
@@ -20135,6 +20860,8 @@ function openRefinePanel(idx) {
   if (!slot || !slot.dataUrl) return;
   appState.refineTargetIdx = idx;
   populateDraftAndRefineSelects();
+  appState.refinePromptUndoText = null;
+  updateRefineUndoButtonUI();
   const promptEl = document.getElementById('refinePromptInput');
   if (promptEl) {
     promptEl.value = g.userPrompt || g.prompt || '';
@@ -20142,6 +20869,7 @@ function openRefinePanel(idx) {
   renderDraftGrid();
   renderRefinePanel();
   updateStudioPreviewTabsUI();
+  saveDraftSessionNow();
   setTimeout(() => {
     document.getElementById('refinePanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, 60);
@@ -20152,6 +20880,7 @@ function closeRefinePanel() {
   renderDraftGrid();
   renderRefinePanel();
   updateStudioPreviewTabsUI();
+  saveDraftSessionNow();
 }
 
 function selectRefineMode(mode) {
@@ -20262,7 +20991,8 @@ async function executeRefine() {
 
   try {
     let basePrompt = g.prompt || tweakText;
-    if (tweakText && tweakText !== g.userPrompt && tweakText !== g.prompt) {
+    const isEnglishRequiredRefine = (pid === 'runpod' || pid === 'fal');
+    if (tweakText && (tweakText !== g.userPrompt && tweakText !== g.prompt || (isEnglishRequiredRefine && needsEnglishTranslation(tweakText)))) {
       let translatedTweak = tweakText;
       if (needsEnglishTranslation(tweakText)) {
         try {
@@ -20270,10 +21000,28 @@ async function executeRefine() {
         } catch (trErr) {
           console.warn('Refine prompt translate skipped:', trErr);
         }
+        if (isEnglishRequiredRefine && needsEnglishTranslation(translatedTweak)) {
+          try {
+            translatedTweak = await translateRefineTextViaGeminiFallback(tweakText, pid);
+          } catch (fbErr) {
+            console.warn('Refine Gemini fallback translate skipped:', fbErr);
+          }
+        }
       }
-      basePrompt = g.userPrompt && g.translatedUserPrompt && g.prompt.includes(g.translatedUserPrompt)
-        ? g.prompt.replace(g.translatedUserPrompt, translatedTweak)
-        : (mode === 'img2img' ? `${translatedTweak}. ${g.prompt}` : translatedTweak);
+      if (tweakText !== g.userPrompt && tweakText !== g.prompt) {
+        basePrompt = g.userPrompt && g.translatedUserPrompt && g.prompt.includes(g.translatedUserPrompt)
+          ? g.prompt.replace(g.translatedUserPrompt, translatedTweak)
+          : (mode === 'img2img' ? `${translatedTweak}. ${g.prompt}` : translatedTweak);
+      } else if (isEnglishRequiredRefine && needsEnglishTranslation(basePrompt)) {
+        basePrompt = translatedTweak;
+      }
+    }
+    if (isEnglishRequiredRefine && basePrompt && needsEnglishTranslation(basePrompt)) {
+      try {
+        basePrompt = await translateUserPromptToEnglish(basePrompt);
+      } catch (_) {
+        try { basePrompt = await translateRefineTextViaGeminiFallback(basePrompt, pid); } catch (__) {}
+      }
     }
 
     let finalPrompt = basePrompt;
@@ -20487,6 +21235,7 @@ async function initApp() {
   initSliderScrollGuards();
   initAppLifecycleHooks();
   await restoreStudioDraftIfAvailable();
+  await restoreDraftSessionIfAvailable();
   updateUpscalePanelUI();
   initStampFlowBridgeListeners();
   await checkStampFlowIncoming(false);
@@ -20494,6 +21243,604 @@ async function initApp() {
   if (savedView && savedView !== 'studio' && !appState.stampFlowIncoming) {
     switchView(savedView);
   }
+}
+
+// ==================== PROMPT VAULT: PROMPT GENERATOR ====================
+let vaultGenState = {
+  provider: 'flux',
+  detail: 'standard',
+  isBusy: false
+};
+
+function toggleVaultGenerator(forceOpen = null) {
+  const panel = document.getElementById('vaultGeneratorPanel');
+  const badge = document.getElementById('vaultGenToggleBadge');
+  if (!panel) return;
+  const shouldOpen = forceOpen !== null ? !!forceOpen : panel.classList.contains('collapsed');
+  panel.classList.toggle('collapsed', !shouldOpen);
+  if (badge) badge.textContent = shouldOpen ? '閉じる' : '開く';
+}
+
+function selectVaultGenProvider(prov) {
+  vaultGenState.provider = ['flux', 'gemini', 'alibaba', 'general'].includes(prov) ? prov : 'flux';
+  document.querySelectorAll('#vaultGenProviderSeg button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.vprov === vaultGenState.provider);
+  });
+}
+
+function selectVaultGenDetail(detail) {
+  vaultGenState.detail = ['concise', 'standard', 'ultra'].includes(detail) ? detail : 'standard';
+  document.querySelectorAll('#vaultGenDetailSeg button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.vdet === vaultGenState.detail);
+  });
+}
+
+function buildVaultGeneratorSystemInstruction(provider, detail) {
+  const detailRules = {
+    concise: 'Keep the English prompt concise and punchy (around 25–45 words, 1–2 tight sentences focusing on core subject, lighting, and mood).',
+    standard: 'Write a well-balanced, vivid English prompt (around 55–95 words) covering subject, environment, lighting, composition, texture, and atmosphere.',
+    ultra: 'Write an ultra-detailed, richly descriptive English prompt (around 110–170 words) with meticulous attention to micro-textures, lighting physics, lens/depth of field, color palette, environmental storytelling, and composition.'
+  }[detail] || 'Write a well-balanced, vivid English prompt (around 55–95 words).';
+
+  const providerRules = {
+    flux: 'Target model: FLUX (RunPod / fal.ai). Write fluent, natural descriptive English prose describing subject, materials/textures, lighting, lens/camera feel, and composition. STRICTLY FORBIDDEN: Stable Diffusion quality buzzwords or tag lists ("masterpiece", "best quality", "8k", "ultra detailed", "photorealistic", "trending on artstation") and weighted parentheses like (word:1.2).',
+    gemini: 'Target model: Gemini / Imagen. Write well-structured, coherent descriptive English sentences clearly stating scene intent, spatial relationships between subject and background, mood, lighting direction, and photographic or artistic style.',
+    alibaba: 'Target model: Alibaba (Wanx / Qwen). Write well-organized, clear, concrete English descriptions with crisp visual hierarchy, faithfully preserving East Asian / Japanese cultural aesthetics, wardrobe, signage, or art style nuances when relevant.',
+    general: 'Target model: General high-quality image generation models. Write clean, versatile, natural descriptive English that works reliably across modern diffusion and multimodal image models without spammy buzzword tags.'
+  }[provider] || 'Write clean, natural descriptive English.';
+
+  return [
+    'You are an expert AI image-generation prompt architect.',
+    'Convert the user keywords/notes (which may be in Japanese or English) into a high-impact English image generation prompt.',
+    providerRules,
+    detailRules,
+    'Return ONLY valid JSON with this exact schema:',
+    '{"prompt_en":"...","title_ja":"Short Japanese title (8-22 chars)","tags":["JapaneseTag1","JapaneseTag2","JapaneseTag3"]}',
+    'Do not include markdown code fences or commentary outside the JSON object.'
+  ].join('\n');
+}
+
+async function generateVaultPrompt() {
+  if (vaultGenState.isBusy) return;
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) {
+    showToast('プロンプト生成には設定画面で Gemini APIキー の登録が必要です（設定タブ → Gemini）', true);
+    return;
+  }
+
+  const kwInput = document.getElementById('vaultGenKeywordsInput');
+  const keywords = (kwInput?.value || '').trim();
+  if (!keywords) {
+    showToast('キーワードやメモを入力してください', true);
+    kwInput?.focus();
+    return;
+  }
+
+  const btn = document.getElementById('vaultGenRunBtn');
+  const origHtml = btn ? btn.innerHTML : '';
+  vaultGenState.isBusy = true;
+  if (btn) {
+    btn.disabled = true;
+    btn.classList.add('is-busy');
+    btn.innerHTML = '<span class="btn-mini-spinner"></span><span>英語プロンプトを作成中…</span>';
+  }
+
+  try {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const sysInst = buildVaultGeneratorSystemInstruction(vaultGenState.provider, vaultGenState.detail);
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysInst }] },
+        contents: [{ parts: [{ text: `User keywords / notes:\n${keywords}` }] }],
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+        generationConfig: {
+          temperature: 0.55,
+          maxOutputTokens: 700,
+          responseMimeType: 'application/json'
+        }
+      })
+    }, 'gemini', 45000);
+
+    const rawText = (data?.candidates?.[0]?.content?.parts || [])
+      .map(p => p.text || '').join('').trim();
+    if (!rawText) throw new Error('Geminiからの応答が空でした');
+
+    let parsed = null;
+    try {
+      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
+      parsed = JSON.parse(cleaned);
+    } catch (_) {
+      const m = rawText.match(/\{[\s\S]*\}/);
+      if (m) {
+        try { parsed = JSON.parse(m[0]); } catch (__) {}
+      }
+    }
+
+    const promptEn = (parsed?.prompt_en || rawText).trim();
+    const titleJa = (parsed?.title_ja || keywords.slice(0, 22)).trim();
+    const tagsArr = Array.isArray(parsed?.tags)
+      ? parsed.tags.map(t => String(t).trim()).filter(Boolean).slice(0, 6)
+      : [];
+
+    const provTagMap = { flux: 'FLUX', gemini: 'Gemini', alibaba: 'Alibaba', general: '汎用' };
+    const provTag = provTagMap[vaultGenState.provider];
+    if (provTag && !tagsArr.includes(provTag)) tagsArr.unshift(provTag);
+
+    const resBox = document.getElementById('vaultGenResultBox');
+    const enEl = document.getElementById('vaultGenResultEn');
+    const titleEl = document.getElementById('vaultGenTitleInput');
+    const tagsEl = document.getElementById('vaultGenTagsInput');
+    if (enEl) enEl.value = promptEn;
+    if (titleEl) titleEl.value = titleJa;
+    if (tagsEl) tagsEl.value = tagsArr.join(', ');
+    if (resBox) resBox.style.display = 'flex';
+
+    appState.estCost += estimateGeminiFlashTextCost(data?.usageMetadata);
+    saveMeta();
+    updateStatsUI();
+    showToast('英語プロンプトを生成しました！');
+  } catch (err) {
+    console.error('Vault prompt generation error:', err);
+    showToast('プロンプト生成エラー: ' + (err.message || '失敗しました'), true);
+    showAiErrorModal('プロンプトジェネレーター エラー', err);
+  } finally {
+    vaultGenState.isBusy = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.classList.remove('is-busy');
+      btn.innerHTML = origHtml || '✨ Geminiで英語プロンプトを生成';
+    }
+  }
+}
+
+function saveVaultGenToVault() {
+  const promptEn = (document.getElementById('vaultGenResultEn')?.value || '').trim();
+  if (!promptEn) {
+    showToast('先にプロンプトを生成してください', true);
+    return;
+  }
+  const memoJa = (document.getElementById('vaultGenKeywordsInput')?.value || '').trim();
+  const titleRaw = (document.getElementById('vaultGenTitleInput')?.value || '').trim();
+  const tags = parseVaultTagsInput(document.getElementById('vaultGenTagsInput')?.value || '');
+  const title = titleRaw.slice(0, 80) || (memoJa ? memoJa.slice(0, 24) : promptEn.slice(0, 28));
+  const now = Date.now();
+  const rec = {
+    id: 'pv_' + now + '_' + Math.random().toString(36).slice(2, 6),
+    title,
+    promptEn,
+    memoJa,
+    tags,
+    createdAt: now,
+    updatedAt: now
+  };
+  appState.promptVault = [rec, ...(appState.promptVault || [])];
+  saveMeta();
+  renderPromptVault();
+  showToast(`「${title}」を保管庫に保存しました！`);
+}
+
+function applyVaultGenToStudio() {
+  const promptEn = (document.getElementById('vaultGenResultEn')?.value || '').trim();
+  if (!promptEn) {
+    showToast('先にプロンプトを生成してください', true);
+    return;
+  }
+  const memoJa = (document.getElementById('vaultGenKeywordsInput')?.value || '').trim();
+
+  const enEl = document.getElementById('optimizedEnglishPromptInput');
+  if (enEl) enEl.value = promptEn;
+  appState.optimizedEnglishPrompt = promptEn;
+  appState.generatedFilenameBase = deriveEnglishFilenameBase(promptEn, memoJa, 40);
+  appState.englishPromptBoxOpen = true;
+
+  const jaEl = document.getElementById('scenePromptInput');
+  if (jaEl && memoJa) {
+    jaEl.value = memoJa;
+  }
+
+  if (appState.studioSectionsCollapsed && appState.studioSectionsCollapsed.prompt) {
+    appState.studioSectionsCollapsed.prompt = false;
+    applyStudioSectionsUI();
+    saveMeta();
+  }
+
+  syncEnglishPromptBoxUI();
+  updatePromptPreview();
+  saveStudioDraftNow();
+  switchView('studio');
+  setTimeout(() => document.getElementById('englishPromptBoxWrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+  showToast('生成プロンプトをスタジオへセットしました！');
+}
+
+async function copyVaultGenResult() {
+  const promptEn = (document.getElementById('vaultGenResultEn')?.value || '').trim();
+  if (!promptEn) {
+    showToast('コピーするプロンプトがありません', true);
+    return;
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(promptEn);
+      showToast('英語プロンプトをコピーしました');
+      return;
+    }
+  } catch (_) {}
+  try {
+    const ta = document.getElementById('vaultGenResultEn');
+    if (ta) {
+      ta.select();
+      document.execCommand('copy');
+      ta.blur();
+      showToast('英語プロンプトをコピーしました');
+    }
+  } catch (_) {
+    showToast('コピーに失敗しました', true);
+  }
+}
+
+// ==================== REFINE PROMPT: ENHANCE WITH GEMINI & UNDO ====================
+function updateRefineUndoButtonUI() {
+  const btn = document.getElementById('refineUndoBtn');
+  if (!btn) return;
+  const hasUndo = typeof appState.refinePromptUndoText === 'string';
+  btn.style.display = hasUndo ? 'inline-flex' : 'none';
+}
+
+async function translateRefineTextViaGeminiFallback(text, pid) {
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) return text;
+  const isFlux = (pid === 'runpod' || pid === 'fal');
+  const sysInst = isFlux
+    ? 'Translate the image refinement instruction into concise, natural English suitable for FLUX img2img refinement. No SD quality tags or weighted parentheses. Output ONLY the English text.'
+    : 'Translate the image refinement instruction into clear, natural English for high-resolution image refinement. Output ONLY the English text.';
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+  const data = await safeFetchJson(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: sysInst }] },
+      contents: [{ parts: [{ text }] }],
+      safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+      generationConfig: { temperature: 0.25, maxOutputTokens: 400 }
+    })
+  }, 'gemini', 35000);
+  const out = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+  if (out) {
+    appState.estCost += estimateGeminiFlashTextCost(data?.usageMetadata);
+    saveMeta();
+    updateStatsUI();
+    return out;
+  }
+  return text;
+}
+
+async function enhanceRefinePromptWithGemini() {
+  if (appState.isEnhancingRefinePrompt) return;
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) {
+    showToast('英語化＆詳細補完には設定画面で Gemini APIキー の登録が必要です（設定タブ → Gemini）', true);
+    return;
+  }
+
+  const inputEl = document.getElementById('refinePromptInput');
+  const currentText = (inputEl?.value || '').trim();
+  const g = appState.draftGrid || {};
+  if (!currentText && !g.prompt && !g.userPrompt) {
+    showToast('清書の追加指示または元プロンプトがありません', true);
+    inputEl?.focus();
+    return;
+  }
+
+  const resolved = resolveCuratedModelByKey('refine', appState.refineModelKey) || resolveCuratedModelByKey('refine', pickDefaultRefineModelKey());
+  const targetPid = resolved ? resolved.pid : getActiveProviderId();
+  const targetLabel = resolved ? `${getActiveProviderMeta(targetPid).name} / ${resolved.label}` : getActiveProviderMeta(targetPid).name;
+
+  const btn = document.getElementById('refineEnhanceBtn');
+  const origHtml = btn ? btn.innerHTML : '';
+  appState.isEnhancingRefinePrompt = true;
+  if (btn) {
+    btn.disabled = true;
+    btn.classList.add('is-busy');
+    btn.innerHTML = '<span class="btn-mini-spinner"></span><span>英語化＆補完中…</span>';
+  }
+
+  try {
+    const providerRule = (targetPid === 'runpod' || targetPid === 'fal')
+      ? 'Optimize for FLUX (RunPod / fal.ai): fluent natural-language English describing textures, lighting nuance, micro-details, and material realism. Do NOT use SD tags like masterpiece, best quality, 8k, or weighted parentheses.'
+      : (targetPid === 'gemini'
+        ? 'Optimize for Gemini / Imagen: clear, cohesive descriptive English sentences specifying visual intent, lighting refinement, texture clarity, and faithful scene polish.'
+        : 'Optimize for Alibaba (Wanx / Qwen): well-structured, concise, high-clarity English focusing on refined textures, balanced lighting, and crisp visual detail.');
+
+    const sysInst = [
+      'You are an expert image-refinement prompt engineer.',
+      'Convert the user refinement instruction (Japanese or English) into natural, vivid English that elevates fine textures, lighting, and photographic/artistic micro-details while strictly honoring the user instruction and staying consistent with the original draft context.',
+      providerRule,
+      'Output ONLY the final English refinement prompt text (no quotes, no explanations, no markdown).'
+    ].join('\n');
+
+    const userMsg = [
+      `Target refine model: ${targetLabel}`,
+      g.prompt ? `Original draft prompt context: ${g.prompt}` : '',
+      `User refinement instruction: ${currentText || g.userPrompt || g.prompt}`
+    ].filter(Boolean).join('\n');
+
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysInst }] },
+        contents: [{ parts: [{ text: userMsg }] }],
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+        generationConfig: { temperature: 0.45, maxOutputTokens: 500 }
+      })
+    }, 'gemini', 45000);
+
+    const enhanced = (data?.candidates?.[0]?.content?.parts || [])
+      .map(p => p.text || '').join('')
+      .replace(/^```[a-z]*\s*/i, '').replace(/```$/i, '').trim();
+    if (!enhanced) throw new Error('Geminiからの応答が空でした');
+
+    appState.refinePromptUndoText = inputEl ? inputEl.value : currentText;
+    if (inputEl) inputEl.value = enhanced;
+    updateRefineUndoButtonUI();
+
+    appState.estCost += estimateGeminiFlashTextCost(data?.usageMetadata);
+    saveMeta();
+    updateStatsUI();
+    showToast('清書プロンプトを英語化＆詳細補完しました！');
+  } catch (err) {
+    console.error('Refine prompt enhance error:', err);
+    showToast('清書プロンプト補完エラー: ' + (err.message || '失敗しました'), true);
+    showAiErrorModal('清書プロンプト英語化エラー', err);
+  } finally {
+    appState.isEnhancingRefinePrompt = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.classList.remove('is-busy');
+      btn.innerHTML = origHtml || '✨ 英語化＆詳細補完 (Gemini)';
+    }
+  }
+}
+
+function undoRefinePromptEnhancement() {
+  if (typeof appState.refinePromptUndoText !== 'string') return;
+  const inputEl = document.getElementById('refinePromptInput');
+  if (inputEl) inputEl.value = appState.refinePromptUndoText;
+  appState.refinePromptUndoText = null;
+  updateRefineUndoButtonUI();
+  showToast('変換前のテキストに戻しました');
+}
+
+// ==================== AUTO-SELECT OPTIMAL PRESET CHIPS ====================
+function updateAutoChipUndoUI() {
+  const btn = document.getElementById('undoAutoSelectChipsBtn');
+  if (!btn) return;
+  btn.style.display = appState.lastAutoChipUndo ? 'inline-flex' : 'none';
+}
+
+function buildPresetChipsCatalog() {
+  const catalog = [];
+  const pushGroup = (catKey, catName, arr, single) => {
+    (arr || []).forEach((chip, idx) => {
+      if (!chip || !chip.label) return;
+      catalog.push({
+        id: `${catKey}:${idx}`,
+        category: catKey,
+        categoryName: catName,
+        single,
+        label: chip.label,
+        prompt: chip.prompt || chip.label
+      });
+    });
+  };
+  pushGroup('portraits', '人物シチュエーション (単一選択)', appState.portraitChips, true);
+  pushGroup('landscapes', '風景シチュエーション (単一選択)', appState.landscapeChips, true);
+  pushGroup('objects', '物の状態 (複数選択可)', appState.objectChips, false);
+  pushGroup('cameras', 'カメラ・光ディテール (複数選択可)', appState.cameraChips, false);
+  pushGroup('compositions', '構図・フレーミング (複数選択可)', appState.compositionChips, false);
+  return catalog;
+}
+
+async function autoSelectOptimalPresetChips() {
+  if (appState.isAutoSelectingChips) return;
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) {
+    showToast('最適チップ自動選択には設定画面で Gemini APIキー の登録が必要です（設定タブ → Gemini）', true);
+    return;
+  }
+
+  const jaPrompt = (document.getElementById('scenePromptInput')?.value || '').trim();
+  const enPrompt = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
+  const combinedPrompt = [jaPrompt, enPrompt].filter(Boolean).join('\n');
+  if (!combinedPrompt) {
+    showToast('先にプロンプトを入力してから実行してください', true);
+    document.getElementById('scenePromptInput')?.focus();
+    return;
+  }
+
+  const catalog = buildPresetChipsCatalog();
+  if (!catalog.length) {
+    showToast('選択可能なプリセットチップがありません', true);
+    return;
+  }
+
+  const btn1 = document.getElementById('autoSelectChipsBtn');
+  const btn2 = document.getElementById('autoSelectChipsHeaderBtn');
+  const orig1 = btn1 ? btn1.innerHTML : '';
+  const orig2 = btn2 ? btn2.innerHTML : '';
+  appState.isAutoSelectingChips = true;
+  if (btn1) {
+    btn1.disabled = true;
+    btn1.classList.add('is-busy');
+    btn1.innerHTML = '<span class="btn-mini-spinner"></span><span>最適チップ選定中…</span>';
+  }
+  if (btn2) {
+    btn2.disabled = true;
+    btn2.innerHTML = '選定中…';
+  }
+
+  try {
+    const catalogLines = catalog.map(c => `- ${c.id} | [${c.categoryName}] ${c.label}: ${c.prompt}`).join('\n');
+    const sysInst = [
+      'You are a creative director and photography/illustration art director for SceneFlow.',
+      'Given the user prompt and the catalog of available preset chips, select the 2 to 5 most synergistic, non-contradictory chip IDs that best enhance the image.',
+      'Rules:',
+      '- Return ONLY a JSON object: {"selected_ids":["category:index", ...]}',
+      '- Pick between 2 and 5 IDs strictly from the provided catalog.',
+      '- Pick AT MOST 1 ID from "portraits" (only if the prompt features a person/character) and AT MOST 1 ID from "landscapes" (only if the prompt features scenery/environment).',
+      '- Never pick contradictory lighting, weather, mood, or lens/composition chips.',
+      '- Do not invent IDs that are not in the catalog.'
+    ].join('\n');
+
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysInst }] },
+        contents: [{
+          parts: [{
+            text: `User Prompt:\n${combinedPrompt}\n\nAvailable Preset Chips Catalog:\n${catalogLines}`
+          }]
+        }],
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+        generationConfig: {
+          temperature: 0.25,
+          maxOutputTokens: 300,
+          responseMimeType: 'application/json'
+        }
+      })
+    }, 'gemini', 45000);
+
+    const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+    if (!rawText) throw new Error('Geminiからの応答が空でした');
+
+    let parsed = null;
+    try {
+      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
+      parsed = JSON.parse(cleaned);
+    } catch (_) {
+      const m = rawText.match(/\{[\s\S]*\}|\[[\s\S]*\]/);
+      if (m) {
+        try { parsed = JSON.parse(m[0]); } catch (__) {}
+      }
+    }
+
+    const rawIds = Array.isArray(parsed)
+      ? parsed
+      : (Array.isArray(parsed?.selected_ids) ? parsed.selected_ids : []);
+
+    const validMap = new Map(catalog.map(c => [c.id, c]));
+    const picked = [];
+    const seen = new Set();
+    let hasPortrait = false;
+    let hasLandscape = false;
+    for (const rid of rawIds) {
+      const key = String(rid || '').trim();
+      if (!validMap.has(key) || seen.has(key)) continue;
+      const item = validMap.get(key);
+      if (item.category === 'portraits') {
+        if (hasPortrait) continue;
+        hasPortrait = true;
+      } else if (item.category === 'landscapes') {
+        if (hasLandscape) continue;
+        hasLandscape = true;
+      }
+      seen.add(key);
+      picked.push(item);
+      if (picked.length >= 5) break;
+    }
+
+    if (!picked.length) {
+      throw new Error('該当するプリセットチップを選定できませんでした');
+    }
+
+    // Save 1-tap undo snapshot before modifying chip selections
+    appState.lastAutoChipUndo = {
+      selectedPortraitIdx: appState.selectedPortraitIdx,
+      selectedLandscapeIdx: appState.selectedLandscapeIdx,
+      selectedObjectIdxs: [...(appState.selectedObjectIdxs || [])],
+      selectedCameraIdxs: [...(appState.selectedCameraIdxs || [])],
+      selectedCompositionIdxs: [...(appState.selectedCompositionIdxs || [])]
+    };
+
+    // Reset and apply selected chips cleanly to prevent contradictions
+    appState.selectedPortraitIdx = null;
+    appState.selectedLandscapeIdx = null;
+    appState.selectedObjectIdxs = [];
+    appState.selectedCameraIdxs = [];
+    appState.selectedCompositionIdxs = [];
+
+    const touchedCats = new Set();
+    for (const item of picked) {
+      const idx = parseInt(item.id.split(':')[1], 10);
+      if (Number.isNaN(idx)) continue;
+      touchedCats.add(item.category);
+      if (item.category === 'portraits') appState.selectedPortraitIdx = idx;
+      else if (item.category === 'landscapes') appState.selectedLandscapeIdx = idx;
+      else if (item.category === 'objects') appState.selectedObjectIdxs.push(idx);
+      else if (item.category === 'cameras') appState.selectedCameraIdxs.push(idx);
+      else if (item.category === 'compositions') appState.selectedCompositionIdxs.push(idx);
+    }
+
+    // Expand preset chips accordion and affected categories so user can inspect immediately
+    if (appState.studioSectionsCollapsed) {
+      appState.studioSectionsCollapsed.chips = false;
+      applyStudioSectionsUI();
+    }
+    touchedCats.forEach(catKey => {
+      if (appState.chipCollapsed) appState.chipCollapsed[catKey] = false;
+    });
+
+    appState.estCost += estimateGeminiFlashTextCost(data?.usageMetadata);
+    renderAllChips();
+    updatePromptPreview();
+    updateAutoChipUndoUI();
+    saveMeta();
+    updateStatsUI();
+    saveStudioDraftNow();
+
+    showToast(
+      `最適プリセットを${picked.length}件自動選択しました`,
+      false,
+      { label: '選択を元に戻す', onClick: undoAutoSelectPresetChips }
+    );
+  } catch (err) {
+    console.error('Auto-select chips error:', err);
+    showToast('最適チップ自動選択エラー: ' + (err.message || '失敗しました'), true);
+    showAiErrorModal('最適チップ自動選択エラー', err);
+  } finally {
+    appState.isAutoSelectingChips = false;
+    if (btn1) {
+      btn1.disabled = false;
+      btn1.classList.remove('is-busy');
+      btn1.innerHTML = orig1 || '🪄 最適チップ自動選択';
+    }
+    if (btn2) {
+      btn2.disabled = false;
+      btn2.innerHTML = orig2 || '🪄 自動選択';
+    }
+  }
+}
+
+function undoAutoSelectPresetChips() {
+  const snap = appState.lastAutoChipUndo;
+  if (!snap) return;
+  appState.selectedPortraitIdx = snap.selectedPortraitIdx;
+  appState.selectedLandscapeIdx = snap.selectedLandscapeIdx;
+  appState.selectedObjectIdxs = [...(snap.selectedObjectIdxs || [])];
+  appState.selectedCameraIdxs = [...(snap.selectedCameraIdxs || [])];
+  appState.selectedCompositionIdxs = [...(snap.selectedCompositionIdxs || [])];
+  appState.lastAutoChipUndo = null;
+  renderAllChips();
+  updatePromptPreview();
+  updateAutoChipUndoUI();
+  saveMeta();
+  saveStudioDraftNow();
+  showToast('プリセットチップの選択を元に戻しました');
 }
 
 window.addEventListener('DOMContentLoaded', initApp);
