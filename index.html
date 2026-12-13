@@ -15865,10 +15865,16 @@ function buildLingoFlowLaunchUrl(rawUrl, text) {
   const trimmed = String(rawUrl || '').trim();
   if (!trimmed) return '';
   const hashIdx = trimmed.indexOf('#');
-  const base = hashIdx >= 0 ? trimmed.slice(0, hashIdx) : trimmed;
+  const beforeHash = hashIdx >= 0 ? trimmed.slice(0, hashIdx) : trimmed;
   const hash = hashIdx >= 0 ? trimmed.slice(hashIdx) : '';
-  const sep = base.includes('?') ? '&' : '?';
-  return `${base}${sep}text=${encodeURIComponent(String(text || ''))}&from=sceneflow${hash}`;
+  const qIdx = beforeHash.indexOf('?');
+  const pathPart = qIdx >= 0 ? beforeHash.slice(0, qIdx) : beforeHash;
+  const queryPart = qIdx >= 0 ? beforeHash.slice(qIdx + 1) : '';
+  const params = new URLSearchParams(queryPart);
+  params.set('text', String(text || ''));
+  params.set('from', 'sceneflow');
+  params.set('mode', 'image_prompt');
+  return `${pathPart}?${params.toString()}${hash}`;
 }
 
 async function openInLingoFlow() {
