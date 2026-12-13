@@ -4602,6 +4602,149 @@
     flex-shrink: 0;
   }
 
+/* ===== Gemini Nano Banana 3 Options & Transparency Checkerboard ===== */
+.nb3-options-card {
+  display: none;
+  margin-top: 8px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(59, 130, 246, 0.08));
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  flex-direction: column;
+  gap: 8px;
+}
+.nb3-options-card.visible {
+  display: flex;
+}
+.nb3-options-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #7dd3fc;
+}
+.nb3-options-pill {
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  color: #bae6fd;
+}
+.nb3-res-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.nb3-res-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.nb3-res-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.nb3-res-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 6px 4px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.75);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 0.73rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.nb3-res-btn:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  color: var(--text);
+}
+.nb3-res-btn.active {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(99, 102, 241, 0.25));
+  border-color: #38bdf8;
+  color: #f0f9ff;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
+}
+.nb3-res-sub {
+  font-size: 0.63rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.nb3-cost-warn {
+  display: none;
+  font-size: 0.69rem;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 8px;
+  padding: 5px 8px;
+  line-height: 1.45;
+}
+.nb3-cost-warn.visible {
+  display: block;
+}
+.checkerboard-bg {
+  background-color: #1e293b !important;
+  background-image:
+    linear-gradient(45deg, rgba(148, 163, 184, 0.28) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(148, 163, 184, 0.28) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(148, 163, 184, 0.28) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(148, 163, 184, 0.28) 75%) !important;
+  background-size: 16px 16px !important;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0 !important;
+}
+.alpha-png-badge {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  z-index: 4;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #e0f2fe;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  pointer-events: none;
+}
+.upscale-engine-grid.has-three {
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+}
+.upscale-engine-pill.nb3 {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+}
+.upscale-nb3-note {
+  display: none;
+  margin-top: -4px;
+  margin-bottom: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #bae6fd;
+  background: rgba(14, 165, 233, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+.upscale-nb3-note.visible {
+  display: block;
+}
+
 </style>
 </head>
 <body>
@@ -5177,6 +5320,44 @@
                 <input type="checkbox" id="autoEnhanceToggle" checked onchange="onAutoEnhanceToggle(this.checked)">
                 <span class="slider"></span>
               </label>
+            </div>
+
+            <div id="nb3StudioOptionsCard" class="nb3-options-card" aria-label="Nano Banana 3 専用設定">
+              <div class="nb3-options-head">
+                <span>🍌 Nano Banana 3 専用機能 (v1beta)</span>
+                <span class="nb3-options-pill">透過PNG・高解像度対応</span>
+              </div>
+              <div class="toggle-row" style="margin-top:0; padding:4px 0; border-bottom:1px solid rgba(148,163,184,0.16);">
+                <span class="toggle-label-stack">
+                  <span>🏁 背景透過PNGで生成</span>
+                  <span class="toggle-sub-hint">ネイティブRGBA透過PNGで出力（チェッカーボード表示・StampFlow透過連携対応）</span>
+                </span>
+                <label class="switch">
+                  <input type="checkbox" id="nb3TransparentToggle" onchange="onNb3TransparentToggle(this.checked)">
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="nb3-res-row">
+                <div class="nb3-res-label">
+                  <span>📐 出力解像度</span>
+                  <span id="nb3ResCostHint" style="font-size:0.68rem; color:#7dd3fc;">1K標準・約$0.034/枚</span>
+                </div>
+                <div id="nb3ResolutionSeg" class="nb3-res-seg" role="radiogroup" aria-label="Nano Banana 3 出力解像度">
+                  <button type="button" class="nb3-res-btn active" data-nb3-size="1K" onclick="selectNb3ImageSize('1K')">
+                    <span>1K</span>
+                    <span class="nb3-res-sub">標準・約$0.034</span>
+                  </button>
+                  <button type="button" class="nb3-res-btn" data-nb3-size="2K" onclick="selectNb3ImageSize('2K')">
+                    <span>2K</span>
+                    <span class="nb3-res-sub">高精細・約$0.050</span>
+                  </button>
+                  <button type="button" class="nb3-res-btn" data-nb3-size="4K" onclick="selectNb3ImageSize('4K')">
+                    <span>4K</span>
+                    <span class="nb3-res-sub">超高精細・約$0.113</span>
+                  </button>
+                </div>
+                <div id="nb3DraftCostWarn" class="nb3-cost-warn"></div>
+              </div>
             </div>
 
             <details class="prompt-preview-box">
@@ -6692,6 +6873,21 @@
   </div>
 </div>
 
+<!-- ==================== MODAL: NB3 COST CONFIRM ==================== -->
+<div id="nb3CostConfirmModal" class="modal-backdrop" style="z-index:260;" onclick="if(event.target===this) resolveNb3CostConfirm(false)">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="modal-header">
+      <div class="modal-title" id="nb3CostConfirmTitle">⚠️ 高額課金防止の確認</div>
+      <button type="button" class="close-btn" onclick="resolveNb3CostConfirm(false)">×</button>
+    </div>
+    <div id="nb3CostConfirmMessage" style="font-size:0.84rem; line-height:1.65; color:var(--text); white-space:pre-line; margin:10px 0 16px;"></div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button type="button" class="btn btn-secondary" onclick="resolveNb3CostConfirm(false)">キャンセル</button>
+      <button type="button" id="nb3CostConfirmOkBtn" class="btn btn-primary" onclick="resolveNb3CostConfirm(true)">このまま実行</button>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== MODAL: HYBRID UPSCALE ==================== -->
 <div id="hybridUpscaleModal" class="modal-backdrop" style="z-index:235;" onclick="if(event.target===this) closeHybridUpscaleModal()">
   <div class="modal-box" style="max-width:660px;">
@@ -6700,7 +6896,7 @@
       <button type="button" class="close-btn" onclick="closeHybridUpscaleModal()">×</button>
     </div>
 
-    <div class="upscale-engine-grid" role="radiogroup" aria-label="アップスケールエンジン選択">
+    <div class="upscale-engine-grid has-three" role="radiogroup" aria-label="アップスケールエンジン選択">
       <button type="button" id="upscaleEngineRunpodBtn" class="upscale-engine-card active" onclick="selectUpscaleEngine('runpod')">
         <div class="upscale-engine-title">
           <span>RunPod (ComfyUI / Real-ESRGAN)</span>
@@ -6715,19 +6911,32 @@
         </div>
         <div class="upscale-engine-desc">Pod不要・数秒で完了（従量課金）</div>
       </button>
+      <button type="button" id="upscaleEngineGeminiBtn" class="upscale-engine-card" onclick="selectUpscaleEngine('gemini')">
+        <div class="upscale-engine-title">
+          <span>✨ Gemini (Nano Banana 3)</span>
+          <span class="upscale-engine-pill nb3">2K〜8K API</span>
+        </div>
+        <div class="upscale-engine-desc">v1beta公式アップスケール（2K $0.050 / 4K $0.113 / 8K $0.340）</div>
+      </button>
     </div>
 
     <div class="upscale-scale-row">
-      <div style="display:flex; align-items:center; gap:8px;">
-        <span style="font-size:0.78rem; font-weight:700; color:var(--text);">拡大倍率</span>
-        <div class="upscale-scale-group">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span id="upscaleScaleLabel" style="font-size:0.78rem; font-weight:700; color:var(--text);">拡大倍率</span>
+        <div id="upscaleScaleGroupLegacy" class="upscale-scale-group">
           <button type="button" id="upscaleScale2Btn" class="upscale-scale-btn active" onclick="selectUpscaleScale(2)">2倍 (2x)</button>
           <button type="button" id="upscaleScale4Btn" class="upscale-scale-btn" onclick="selectUpscaleScale(4)">4倍 (4x)</button>
           <button type="button" id="upscaleScale8Btn" class="upscale-scale-btn" onclick="selectUpscaleScale(8)">8倍 (8x)</button>
         </div>
+        <div id="upscaleScaleGroupGemini" class="upscale-scale-group" style="display:none;">
+          <button type="button" id="upscaleGemini2KBtn" class="upscale-scale-btn active" onclick="selectGeminiUpscaleTier('2K')">2K ($0.050)</button>
+          <button type="button" id="upscaleGemini4KBtn" class="upscale-scale-btn" onclick="selectGeminiUpscaleTier('4K')">4K ($0.113)</button>
+          <button type="button" id="upscaleGemini8KBtn" class="upscale-scale-btn" onclick="selectGeminiUpscaleTier('8K')">8K ($0.340)</button>
+        </div>
       </div>
       <div id="upscaleDimPreview" class="upscale-dim-preview">元画像: —</div>
     </div>
+    <div id="upscaleNb3Note" class="upscale-nb3-note"></div>
 
     <button type="button" id="runUpscaleExecBtn" class="btn btn-primary" style="width:100%;" onclick="executeHybridUpscale()">⬆ アップスケール実行</button>
 
@@ -7417,6 +7626,9 @@ let appState = {
   geminiApiKey: '',
   geminiModels: [],
   geminiModelId: DEFAULT_GEMINI_MODELS[0].id,
+  geminiTransparentBg: false,
+  geminiImageSize: '1K',
+  upscaleGeminiTier: '2K',
 
   falApiKey: '',
   falModels: [],
@@ -7728,6 +7940,9 @@ function loadSettings() {
 
   appState.geminiApiKey = safeGetLS('sc_geminiApiKey', '');
   appState.geminiModelId = safeGetLS('sc_geminiModelId', DEFAULT_GEMINI_MODELS[0].id);
+  appState.geminiTransparentBg = safeGetLS('sc_geminiTransparentBg', 'false') === 'true';
+  const savedNb3Size = safeGetLS('sc_geminiImageSize', '1K');
+  appState.geminiImageSize = ['1K', '2K', '4K'].includes(savedNb3Size) ? savedNb3Size : '1K';
   buildProviderModels('gemini');
 
   appState.falApiKey = safeGetLS('sc_falApiKey', '');
@@ -7864,6 +8079,8 @@ function saveMeta() {
   safeSetLS('sc_alibabaPromptExtend', String(!!appState.alibabaPromptExtend));
   safeSetLS('sc_alibabaModelId', appState.alibabaModelId);
   safeSetLS('sc_geminiModelId', appState.geminiModelId);
+  safeSetLS('sc_geminiTransparentBg', String(!!appState.geminiTransparentBg));
+  safeSetLS('sc_geminiImageSize', appState.geminiImageSize || '1K');
   safeSetLS('sc_falModelId', appState.falModelId);
   safeSetLS('sc_runpodPodUrl', normalizeRunPodPodUrl(appState.runpodPodUrl || ''));
   safeSetLS('sc_runpodSteps', String(appState.runpodSteps || 25));
@@ -9068,40 +9285,139 @@ async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImag
   return imgSrc.startsWith('data:') ? imgSrc : `data:image/png;base64,${imgSrc}`;
 }
 
-async function callGeminiApi({ modelId, apiKey, prompt, refImageDataUrl, refImage2DataUrl, signal }) {
+const NB3_RESOLUTION_COSTS = {
+  '1K': 0.034,
+  '2K': 0.050,
+  '4K': 0.113,
+  '8K': 0.340
+};
+
+const GEMINI_VALID_ASPECT_RATIOS = new Set([
+  '1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9', '1:4', '4:1', '1:8', '8:1'
+]);
+
+function isNanoBanana3Model(modelId) {
+  return String(modelId || '').trim() === 'gemini-nano-banana-3';
+}
+
+function isNanoBanana3ActiveInStudio() {
+  return getActiveProviderId() === 'gemini' && isNanoBanana3Model(getActiveModelId('gemini'));
+}
+
+function getNb3ResolutionCost(size) {
+  const key = String(size || '1K').toUpperCase();
+  return NB3_RESOLUTION_COSTS[key] ?? 0.034;
+}
+
+let nb3CostConfirmResolver = null;
+function showInPageConfirmDialog(title, message, okLabel = 'このまま実行') {
+  return new Promise(resolve => {
+    const modal = document.getElementById('nb3CostConfirmModal');
+    const titleEl = document.getElementById('nb3CostConfirmTitle');
+    const msgEl = document.getElementById('nb3CostConfirmMessage');
+    const okBtn = document.getElementById('nb3CostConfirmOkBtn');
+    if (!modal || !msgEl) { resolve(true); return; }
+    if (titleEl) titleEl.textContent = title || '⚠️ 確認';
+    msgEl.textContent = message || '';
+    if (okBtn) okBtn.textContent = okLabel || 'このまま実行';
+    nb3CostConfirmResolver = resolve;
+    modal.classList.add('open');
+  });
+}
+function resolveNb3CostConfirm(accepted) {
+  const modal = document.getElementById('nb3CostConfirmModal');
+  if (modal) modal.classList.remove('open');
+  const fn = nb3CostConfirmResolver;
+  nb3CostConfirmResolver = null;
+  if (typeof fn === 'function') fn(!!accepted);
+}
+
+function extractGeminiImagePart(data) {
+  let imgPart = null;
+  for (const cand of (data?.candidates || [])) {
+    for (const p of (cand.content?.parts || [])) {
+      if (p.thought) continue;
+      if (p.inlineData?.data) { imgPart = p.inlineData; }
+      else if (p.inline_data?.data) { imgPart = p.inline_data; }
+    }
+    if (imgPart) break;
+  }
+  return imgPart;
+}
+
+async function detectImageHasAlpha(dataUrl) {
+  if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/png')) return false;
+  try {
+    const img = await loadImage(dataUrl);
+    const cw = Math.min(64, Math.max(1, img.naturalWidth || img.width || 64));
+    const ch = Math.min(64, Math.max(1, img.naturalHeight || img.height || 64));
+    const c = document.createElement('canvas');
+    c.width = cw;
+    c.height = ch;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.drawImage(img, 0, 0, cw, ch);
+    const px = ctx.getImageData(0, 0, cw, ch).data;
+    for (let i = 3; i < px.length; i += 4) {
+      if (px[i] < 250) return true;
+    }
+    return false;
+  } catch (_) {
+    return false;
+  }
+}
+
+async function callGeminiApi({ modelId, apiKey, prompt, refImageDataUrl, refImage2DataUrl, aspectRatio, imageSize, transparentBg, timeoutMs, signal }) {
   const parts = [];
   if (refImageDataUrl) {
     const m = refImageDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
-    if (m) parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
+    if (m) parts.push({ inlineData: { mimeType: m[1], data: m[2] } });
   }
   if (refImage2DataUrl) {
     const m2 = refImage2DataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
-    if (m2) parts.push({ inline_data: { mime_type: m2[1], data: m2[2] } });
+    if (m2) parts.push({ inlineData: { mimeType: m2[1], data: m2[2] } });
   }
-  parts.push({ text: prompt });
+  const isNB3 = isNanoBanana3Model(modelId);
+  let effectivePrompt = prompt;
+  if (isNB3 && transparentBg && effectivePrompt && !/transparent background/i.test(effectivePrompt)) {
+    effectivePrompt = `${effectivePrompt}, isolated subject on a transparent background`;
+  }
+  parts.push({ text: effectivePrompt });
+
+  const generationConfig = { responseModalities: ['TEXT', 'IMAGE'] };
+  if (isNB3) {
+    const imageConfig = {};
+    const normRatio = String(aspectRatio || '').trim();
+    if (GEMINI_VALID_ASPECT_RATIOS.has(normRatio)) {
+      imageConfig.aspectRatio = normRatio;
+    }
+    const normSize = ['1K', '2K', '4K', '8K'].includes(String(imageSize || '').toUpperCase())
+      ? String(imageSize).toUpperCase()
+      : '1K';
+    imageConfig.imageSize = normSize;
+    if (transparentBg) {
+      imageConfig.background = 'TRANSPARENT';
+    }
+    generationConfig.imageConfig = imageConfig;
+  }
+
+  const reqTimeout = timeoutMs || (isNB3 && generationConfig.imageConfig?.imageSize === '4K' ? 180000 : 120000);
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const data = await safeFetchJson(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       contents: [{ parts }],
-      generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
+      generationConfig
     }),
     signal
-  }, 'gemini');
+  }, 'gemini', reqTimeout);
 
-  let imgPart = null;
-  for (const cand of (data.candidates || [])) {
-    for (const p of (cand.content?.parts || [])) {
-      if (p.inlineData?.data) { imgPart = p.inlineData; break; }
-      if (p.inline_data?.data) { imgPart = p.inline_data; break; }
-    }
-    if (imgPart) break;
-  }
+  const imgPart = extractGeminiImagePart(data);
   if (!imgPart) {
     const blockReason = data?.promptFeedback?.blockReason || '';
     const finishReason = data?.candidates?.[0]?.finishReason || '';
-    const textReply = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(' ').trim();
+    const textReply = (data?.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join(' ').trim();
     const detail = blockReason
       ? `セーフティブロック (${blockReason})`
       : (finishReason && finishReason !== 'STOP' ? `終了理由: ${finishReason}` : (textReply ? `テキスト応答: ${textReply.slice(0, 140)}` : '画像パートが空です'));
@@ -11489,6 +11805,19 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
   const aspect = getActiveAspect();
   const modelObj = getActiveModelObj(pid);
   const totalCount = [1, 2, 4].includes(appState.batchCount) ? appState.batchCount : 1;
+  if (pid === 'gemini' && isNanoBanana3Model(modelObj.id)) {
+    const nb3Size = appState.geminiImageSize || '1K';
+    if (totalCount > 1 && (nb3Size === '2K' || nb3Size === '4K')) {
+      const unitC = getNb3ResolutionCost(nb3Size);
+      const totalC = unitC * totalCount;
+      const ok = await showInPageConfirmDialog('⚠️ コスト確認', 
+        `Nano Banana 3（${nb3Size}）で ${totalCount}枚連続生成を実行します。\n` +
+        `概算コスト: 約$${unitC.toFixed(3)} × ${totalCount}枚 = 合計 約$${totalC.toFixed(3)}\n\n` +
+        `このまま生成を実行しますか？`
+      );
+      if (!ok) return;
+    }
+  }
   const baseSeed = (seedOverride !== null && Number.isFinite(Number(seedOverride)))
     ? Math.floor(Number(seedOverride))
     : resolveBaseSeedForGeneration(isRegen);
@@ -11530,10 +11859,14 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
           seed: iterSeed, aspect, onStatus
         });
       } else if (pid === 'gemini') {
+        const useNb3 = isNanoBanana3Model(modelObj.id);
         dataUrl = await callGeminiApi({
           modelId: modelObj.id, apiKey, prompt,
           refImageDataUrl: refBundle.ref1,
-          refImage2DataUrl: refBundle.ref2
+          refImage2DataUrl: refBundle.ref2,
+          aspectRatio: aspect?.id,
+          imageSize: useNb3 ? (appState.geminiImageSize || '1K') : undefined,
+          transparentBg: useNb3 ? !!appState.geminiTransparentBg : false
         });
       } else if (pid === 'runpod') {
         dataUrl = await callRunPodApi({
@@ -11553,8 +11886,10 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
       }
 
       const img = await loadImage(dataUrl);
+      const isAlphaPng = (pid === 'gemini' && isNanoBanana3Model(modelObj.id) && appState.geminiTransparentBg && dataUrl.startsWith('data:image/png'))
+        || await detectImageHasAlpha(dataUrl);
       appState.genCount += 1;
-      appState.estCost += (typeof modelObj.estCost === 'number' ? modelObj.estCost : 0.03);
+      appState.estCost += getModelUnitCost(modelObj);
       saveMeta();
       updateStatsUI();
 
@@ -11570,6 +11905,7 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
       const genRecord = {
         id: 'gen_' + createdAtTs + '_' + i + '_' + Math.random().toString(36).slice(2, 5),
         dataUrl,
+        isTransparent: !!isAlphaPng,
         width: img.naturalWidth || img.width,
         height: img.naturalHeight || img.height,
         aspectId: aspect.id,
@@ -13094,6 +13430,15 @@ async function resizeFileToDataUrl(file, maxDim = 1024) {
 }
 
 async function dataUrlToFormatBlob(dataUrl, format = 'png') {
+  if (format !== 'jpg' && typeof dataUrl === 'string' && dataUrl.startsWith('data:image/png;base64,')) {
+    try {
+      const b64 = dataUrl.slice('data:image/png;base64,'.length);
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Blob([bytes], { type: 'image/png' });
+    } catch (_) {}
+  }
   const img = await loadImage(dataUrl);
   const c = document.createElement('canvas');
   c.width = img.naturalWidth || img.width;
@@ -13105,6 +13450,7 @@ async function dataUrlToFormatBlob(dataUrl, format = 'png') {
     ctx.drawImage(img, 0, 0);
     return await new Promise(res => c.toBlob(res, 'image/jpeg', 0.94));
   }
+  ctx.clearRect(0, 0, c.width, c.height);
   ctx.drawImage(img, 0, 0);
   return await new Promise(res => c.toBlob(res, 'image/png'));
 }
@@ -13862,6 +14208,7 @@ function renderStudioPreviewStage() {
   const r = appState.currentResult;
   if (!r || !r.dataUrl) {
     if (previewImg) previewImg.style.display = 'none';
+    if (stage) stage.classList.remove('checkerboard-bg');
     if (emptyEl) emptyEl.style.display = 'block';
     if (metaEl) metaEl.textContent = '出力待機中';
     if (provEl) provEl.textContent = '';
@@ -13875,11 +14222,14 @@ function renderStudioPreviewStage() {
     previewImg.src = r.dataUrl;
     previewImg.style.display = 'block';
   }
-  if (stage && r.width && r.height) {
-    stage.style.aspectRatio = `${r.width} / ${r.height}`;
-    stage.classList.toggle('ratio-portrait', r.height > r.width);
+  if (stage) {
+    if (r.width && r.height) {
+      stage.style.aspectRatio = `${r.width} / ${r.height}`;
+      stage.classList.toggle('ratio-portrait', r.height > r.width);
+    }
+    stage.classList.toggle('checkerboard-bg', !!r.isTransparent);
   }
-  if (metaEl) metaEl.textContent = `${r.width}×${r.height}px (${r.aspectId || 'IMG'})`;
+  if (metaEl) metaEl.textContent = `${r.width}×${r.height}px (${r.aspectId || 'IMG'}${r.isTransparent ? '・🏁透過PNG' : ''})`;
   if (provEl) provEl.textContent = [r.refined ? '★清書済' : '', r.provider, r.model, (r.seed !== undefined && r.seed !== null) ? `Seed:${r.seed}` : ''].filter(Boolean).join(' / ');
   const pLbl = document.getElementById('previewRatioLabel');
   if (pLbl) pLbl.textContent = r.aspectId || 'IMG';
@@ -15088,6 +15438,7 @@ async function saveCurrentToGallery(overwrite = false) {
     model: r.model,
     hasStyleRef: !!r.hasStyleRef,
     hasSubjectRef: !!r.hasSubjectRef,
+    isTransparent: !!r.isTransparent,
     filenameBase: fnBase,
     downloadFilename: dlName,
     filename: fullFilename,
@@ -15467,7 +15818,8 @@ function renderGallery() {
         ${cmpBadgeHtml}
         <span class="ratio-badge" ${cmpMode ? 'style="display:none;"' : ''}>${escapeHtml(s.aspectId || 'IMG')}</span>
         <button type="button" class="fav-badge ${isFav ? 'is-fav' : ''}" onclick="toggleFavorite(event, '${escapeAttr(s.id)}')" title="お気に入り">${isFav ? '★' : '☆'}</button>
-        <div class="scene-thumb-wrap">
+        <div class="scene-thumb-wrap${s.isTransparent ? ' checkerboard-bg' : ''}">
+          ${s.isTransparent ? '<span class="alpha-png-badge">🏁 透過</span>' : ''}
           <img src="${s.dataUrl}" alt="${escapeHtml(s.title || 'scene')}" loading="lazy">
           ${s.refined ? '<span class="refined-badge">★清書</span>' : ''}
           ${(s.hasStyleRef || s.hasSubjectRef) ? `<div class="scene-ref-badges">${s.hasStyleRef ? '<span class="scene-ref-badge style">🎨画風</span>' : ''}${s.hasSubjectRef ? '<span class="scene-ref-badge subject">👤キャラ</span>' : ''}</div>` : ''}
@@ -15544,7 +15896,9 @@ function openDetailModal(e, id) {
   if (!scene) return;
   appState.detailSceneId = scene.id;
   document.getElementById('detailTitle').textContent = scene.title || '画像詳細';
-  document.getElementById('detailImg').src = scene.dataUrl;
+  const detailImgEl = document.getElementById('detailImg');
+  detailImgEl.src = scene.dataUrl;
+  detailImgEl.classList.toggle('checkerboard-bg', !!scene.isTransparent);
   document.getElementById('detailNameInput').value = scene.title || '';
   document.getElementById('detailCatLabel').textContent = getCategoryLabel(scene.category);
   const dims = (scene.width && scene.height) ? `${scene.width}×${scene.height}px` : '';
@@ -15958,7 +16312,14 @@ function bindLightboxGestures() {
 function openLightbox(src) {
   if (!src) return;
   bindLightboxGestures();
-  document.getElementById('lightboxImg').src = src;
+  const lbImg = document.getElementById('lightboxImg');
+  lbImg.src = src;
+  lbImg.classList.remove('checkerboard-bg');
+  if (typeof src === 'string' && src.startsWith('data:image/png')) {
+    detectImageHasAlpha(src).then(hasAlpha => {
+      if (lbImg.src === src) lbImg.classList.toggle('checkerboard-bg', !!hasAlpha);
+    });
+  }
   resetLightboxZoom();
   document.getElementById('lightboxModal').classList.add('open');
 }
@@ -16077,7 +16438,66 @@ function updateProviderSettingsUI() {
   renderAspectPresets();
 }
 
-function getModelUnitCost(modelObj) {
+function onNb3TransparentToggle(checked) {
+  appState.geminiTransparentBg = !!checked;
+  saveMeta();
+  updateProviderStudioUI();
+}
+
+function selectNb3ImageSize(size) {
+  const norm = ['1K', '2K', '4K'].includes(String(size || '').toUpperCase())
+    ? String(size).toUpperCase()
+    : '1K';
+  appState.geminiImageSize = norm;
+  saveMeta();
+  updateProviderStudioUI();
+}
+
+function updateNb3StudioOptionsUI() {
+  const card = document.getElementById('nb3StudioOptionsCard');
+  const activeNb3 = isNanoBanana3ActiveInStudio();
+  const draftResolved = appState.genMode === 'draft4'
+    ? (resolveCuratedModelByKey('draft', appState.draftModelKey) || resolveCuratedModelByKey('draft', pickDefaultDraftModelKey()))
+    : null;
+  const draftIsNb3 = !!(draftResolved && draftResolved.pid === 'gemini' && isNanoBanana3Model(draftResolved.model?.id));
+  const showCard = activeNb3 || draftIsNb3;
+  if (card) card.classList.toggle('visible', showCard);
+
+  const trToggle = document.getElementById('nb3TransparentToggle');
+  if (trToggle) trToggle.checked = !!appState.geminiTransparentBg;
+
+  const size = ['1K', '2K', '4K'].includes(appState.geminiImageSize) ? appState.geminiImageSize : '1K';
+  document.querySelectorAll('#nb3ResolutionSeg .nb3-res-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.nb3Size === size);
+  });
+
+  const cost = getNb3ResolutionCost(size);
+  const labelMap = { '1K': '1K標準', '2K': '2K高精細', '4K': '4K超高精細' };
+  const hintEl = document.getElementById('nb3ResCostHint');
+  if (hintEl) hintEl.textContent = `${labelMap[size] || size}・約${formatUnitCost(cost)}/枚`;
+
+  const warnEl = document.getElementById('nb3DraftCostWarn');
+  if (warnEl) {
+    if (draftIsNb3 && (size === '2K' || size === '4K')) {
+      const total4 = cost * 4;
+      warnEl.textContent = `⚠️ 4枚ドラフト比較で ${size} を選択中（合計 約${formatUnitCost(total4)}）。高額課金防止のため実行前に確認ダイアログが表示されます（ドラフト時は1K推奨）。`;
+      warnEl.classList.add('visible');
+    } else if (activeNb3 && appState.genMode !== 'draft4' && appState.batchCount > 1 && (size === '2K' || size === '4K')) {
+      const totalN = cost * appState.batchCount;
+      warnEl.textContent = `💡 ${size} × ${appState.batchCount}枚 = 合計 約${formatUnitCost(totalN)}（実行前に確認ダイアログが表示されます）`;
+      warnEl.classList.add('visible');
+    } else {
+      warnEl.textContent = '';
+      warnEl.classList.remove('visible');
+    }
+  }
+}
+
+function getModelUnitCost(modelObj, opts = null) {
+  if (modelObj && isNanoBanana3Model(modelObj.id)) {
+    const size = opts?.imageSize || appState.geminiImageSize || '1K';
+    return getNb3ResolutionCost(size);
+  }
   return (modelObj && typeof modelObj.estCost === 'number' && Number.isFinite(modelObj.estCost))
     ? modelObj.estCost
     : 0.03;
@@ -16093,27 +16513,31 @@ function updateGenCostEstimateUI() {
   if (!badge) return;
   if (appState.genMode === 'draft4') {
     const resolved = resolveCuratedModelByKey('draft', appState.draftModelKey) || resolveCuratedModelByKey('draft', pickDefaultDraftModelKey());
-    const unit = resolved ? resolved.unitCost : 0.003;
+    const isDraftNb3 = !!(resolved && resolved.pid === 'gemini' && isNanoBanana3Model(resolved.model?.id));
+    const unit = resolved ? (isDraftNb3 ? getNb3ResolutionCost(appState.geminiImageSize || '1K') : resolved.unitCost) : 0.003;
     const total = unit * 4;
-    if (label) label.textContent = '4枚ドラフト合計概算（即時実行）';
-    badge.textContent = `約${formatUnitCost(unit)} × 4枚 = 合計 ${formatUnitCost(total)}`;
+    const resTag = isDraftNb3 ? ` [${appState.geminiImageSize || '1K'}]` : '';
+    if (label) label.textContent = `4枚ドラフト合計概算${resTag}`;
+    badge.textContent = `約${formatUnitCost(unit)} × 4枚 = 合計 ${formatUnitCost(total)}${(isDraftNb3 && appState.geminiImageSize === '4K') ? ' ⚠️' : ''}`;
     const hint = document.getElementById('draftModelCostHint');
     if (hint && resolved) {
       const configured = isProviderConfigured(resolved.pid);
-      hint.textContent = configured ? `単価 ${formatUnitCost(unit)}/枚` : `${AI_PROVIDERS[resolved.pid].name} 未設定`;
-      hint.style.color = configured ? '#93c5fd' : '#fca5a5';
+      hint.textContent = configured ? `単価 ${formatUnitCost(unit)}/枚${resTag}` : `${AI_PROVIDERS[resolved.pid].name} 未設定`;
+      hint.style.color = configured ? ((isDraftNb3 && appState.geminiImageSize === '4K') ? '#fde68a' : '#93c5fd') : '#fca5a5';
     }
     return;
   }
   if (label) label.textContent = '概算コスト（選択モデル連動）';
   const pid = getActiveProviderId();
   const m = getActiveModelObj(pid);
+  const isNb3 = pid === 'gemini' && isNanoBanana3Model(m?.id);
   const unit = getModelUnitCost(m);
   const count = [1, 2, 4].includes(appState.batchCount) ? appState.batchCount : 1;
+  const tag = isNb3 ? ` [${appState.geminiImageSize || '1K'}${appState.geminiTransparentBg ? '・透過PNG' : ''}]` : '';
   if (count <= 1) {
-    badge.textContent = `概算: 約${formatUnitCost(unit)}/枚`;
+    badge.textContent = `概算: 約${formatUnitCost(unit)}/枚${tag}`;
   } else {
-    badge.textContent = `概算: 約${formatUnitCost(unit)}/枚 × ${count} = ${formatUnitCost(unit * count)}`;
+    badge.textContent = `概算: 約${formatUnitCost(unit)}/枚 × ${count} = ${formatUnitCost(unit * count)}${tag}`;
   }
 }
 
@@ -16122,15 +16546,34 @@ function updateProviderStudioUI() {
   const pid = getActiveProviderId();
   const meta = getActiveProviderMeta(pid);
   const m = getActiveModelObj(pid);
-  const unitStr = formatUnitCost(getModelUnitCost(m));
-  const pillText = `[${meta.name}] ${m.name} (${unitStr}/枚)`;
+  const isNb3 = pid === 'gemini' && isNanoBanana3Model(m?.id);
+  const nb3Size = appState.geminiImageSize || '1K';
+  const unitVal = getModelUnitCost(m);
+  const unitStr = formatUnitCost(unitVal);
+  const pillText = isNb3
+    ? `[${meta.name}] ${m.name} ${nb3Size} (${unitStr}/枚)`
+    : `[${meta.name}] ${m.name} (${unitStr}/枚)`;
   document.getElementById('activeModelPill').textContent = pillText;
   document.getElementById('headerModelPill').textContent = pillText;
+  updateNb3StudioOptionsUI();
   updateGenCostEstimateUI();
 
   const genBtn = document.getElementById('generateBtn');
   if (genBtn && !appState.isBusy) {
-    genBtn.textContent = appState.genMode === 'draft4' ? '⚡ 4枚ドラフト比較を生成（2×2）' : meta.btnLabel;
+    if (appState.genMode === 'draft4') {
+      const resolved = resolveCuratedModelByKey('draft', appState.draftModelKey) || resolveCuratedModelByKey('draft', pickDefaultDraftModelKey());
+      const isDraftNb3 = !!(resolved && resolved.pid === 'gemini' && isNanoBanana3Model(resolved.model?.id));
+      const dUnit = resolved ? (isDraftNb3 ? getNb3ResolutionCost(nb3Size) : resolved.unitCost) : 0.003;
+      genBtn.textContent = isDraftNb3
+        ? `⚡ 4枚ドラフト比較を生成 (${nb3Size}・計${formatUnitCost(dUnit * 4)})`
+        : '⚡ 4枚ドラフト比較を生成（2×2）';
+    } else if (isNb3) {
+      const cnt = [1, 2, 4].includes(appState.batchCount) ? appState.batchCount : 1;
+      const totStr = formatUnitCost(unitVal * cnt);
+      genBtn.textContent = `${meta.btnLabel} (${nb3Size}${appState.geminiTransparentBg ? '透過' : ''}・約${totStr})`;
+    } else {
+      genBtn.textContent = meta.btnLabel;
+    }
   }
   populateDraftAndRefineSelects();
   updateGenModeUI();
@@ -17879,12 +18322,37 @@ function openGalleryAbCompare() {
   });
 }
 
-/* ----- Hybrid Upscale (RunPod ComfyUI Real-ESRGAN / fal.ai ESRGAN) ----- */
+/* ----- Hybrid Upscale (RunPod ComfyUI / fal.ai ESRGAN / Gemini Nano Banana 3) ----- */
 function selectUpscaleEngine(engine) {
   if (appState.upscaleBusy) return;
-  appState.upscaleEngine = engine === 'fal' ? 'fal' : 'runpod';
+  appState.upscaleEngine = engine === 'gemini' ? 'gemini' : (engine === 'fal' ? 'fal' : 'runpod');
   document.getElementById('upscaleEngineRunpodBtn')?.classList.toggle('active', appState.upscaleEngine === 'runpod');
   document.getElementById('upscaleEngineFalBtn')?.classList.toggle('active', appState.upscaleEngine === 'fal');
+  document.getElementById('upscaleEngineGeminiBtn')?.classList.toggle('active', appState.upscaleEngine === 'gemini');
+
+  const isGemini = appState.upscaleEngine === 'gemini';
+  const lbl = document.getElementById('upscaleScaleLabel');
+  if (lbl) lbl.textContent = isGemini ? '出力解像度' : '拡大倍率';
+  const legacyGrp = document.getElementById('upscaleScaleGroupLegacy');
+  const geminiGrp = document.getElementById('upscaleScaleGroupGemini');
+  if (legacyGrp) legacyGrp.style.display = isGemini ? 'none' : '';
+  if (geminiGrp) geminiGrp.style.display = isGemini ? '' : 'none';
+  if (isGemini) {
+    selectGeminiUpscaleTier(appState.upscaleGeminiTier || '2K');
+  } else {
+    updateUpscaleDimPreview();
+  }
+}
+
+function selectGeminiUpscaleTier(tier) {
+  if (appState.upscaleBusy) return;
+  const norm = ['2K', '4K', '8K'].includes(String(tier || '').toUpperCase())
+    ? String(tier).toUpperCase()
+    : '2K';
+  appState.upscaleGeminiTier = norm;
+  document.getElementById('upscaleGemini2KBtn')?.classList.toggle('active', norm === '2K');
+  document.getElementById('upscaleGemini4KBtn')?.classList.toggle('active', norm === '4K');
+  document.getElementById('upscaleGemini8KBtn')?.classList.toggle('active', norm === '8K');
   updateUpscaleDimPreview();
 }
 
@@ -17898,17 +18366,49 @@ function selectUpscaleScale(scale) {
   updateUpscaleDimPreview();
 }
 
+function isInputBelow2KTier(w, h) {
+  const maxDim = Math.max(Number(w) || 0, Number(h) || 0);
+  const area = (Number(w) || 0) * (Number(h) || 0);
+  return maxDim < 1920 && area < (2048 * 2048 * 0.72);
+}
+
 function updateUpscaleDimPreview() {
   const el = document.getElementById('upscaleDimPreview');
+  const noteEl = document.getElementById('upscaleNb3Note');
+  const execBtn = document.getElementById('runUpscaleExecBtn');
   if (!el) return;
   const src = appState.upscaleSource;
   if (!src || !src.width || !src.height) {
     el.textContent = '元画像サイズを取得中…';
+    if (noteEl) noteEl.classList.remove('visible');
     return;
   }
+
+  if (appState.upscaleEngine === 'gemini') {
+    const tier = appState.upscaleGeminiTier || '2K';
+    const twoStep8k = tier === '8K' && isInputBelow2KTier(src.width, src.height);
+    const estCost = twoStep8k ? (getNb3ResolutionCost('2K') + getNb3ResolutionCost('8K')) : getNb3ResolutionCost(tier);
+    const tierPixels = tier === '8K' ? '約8K（最大67MP）' : (tier === '4K' ? '約4K（長辺~4096px）' : '約2K（長辺~2048px）');
+    el.textContent = `${src.width}×${src.height} → ${tierPixels} / 概算 ${formatUnitCost(estCost)}`;
+    if (noteEl) {
+      noteEl.textContent = twoStep8k
+        ? `ℹ️ Nano Banana 3 の8K直接アップスケールは2K以上の入力が必要です。元画像が1K相当のため自動で「2K経由 → 8K」の2段階処理（合計 約${formatUnitCost(estCost)}・最大5分）を実行します。`
+        : `✨ Nano Banana 3 公式ダイレクトアップスケール（v1beta imageConfig.task: "UPSCALE"・思考トークン課金なし）。${tier === '8K' ? '8Kは最大5分程度かかる場合があります。' : ''}`;
+      noteEl.classList.add('visible');
+    }
+    if (execBtn && !appState.upscaleBusy) {
+      execBtn.textContent = `⬆ Nano Banana 3 で ${tier} アップスケール実行（約${formatUnitCost(estCost)}）`;
+    }
+    return;
+  }
+
+  if (noteEl) noteEl.classList.remove('visible');
   const s = appState.upscaleScale === 8 ? 8 : (appState.upscaleScale === 4 ? 4 : 2);
   const extra = s === 8 ? ' ※2段階処理' : '';
   el.textContent = `${src.width}×${src.height} → 約 ${src.width * s}×${src.height * s} (${s}x${extra})`;
+  if (execBtn && !appState.upscaleBusy) {
+    execBtn.textContent = '⬆ アップスケール実行';
+  }
 }
 
 function setUpscaleStatus(msg, show) {
@@ -18853,59 +19353,182 @@ async function translateInpaintPromptWithGemini() {
   }
 }
 
+async function prepareGeminiHardMaskPayload(sourceDataUrl, maskDataUrl) {
+  const srcImg = await loadImage(sourceDataUrl);
+  const origW = srcImg.naturalWidth || srcImg.width || 1024;
+  const origH = srcImg.naturalHeight || srcImg.height || 1024;
+  let targetW = origW;
+  let targetH = origH;
+
+  // Official Nano Banana 3 hard-mask resolution limits: longest side <= 2048px (2K budget), min side >= 512px
+  const maxDim = Math.max(targetW, targetH);
+  if (maxDim > 2048) {
+    const ratio = 2048 / maxDim;
+    targetW = Math.max(512, Math.round(targetW * ratio));
+    targetH = Math.max(512, Math.round(targetH * ratio));
+  } else {
+    const minDim = Math.min(targetW, targetH);
+    if (minDim < 512) {
+      const ratio = Math.min(512 / minDim, 2048 / maxDim);
+      targetW = Math.round(targetW * ratio);
+      targetH = Math.round(targetH * ratio);
+    }
+  }
+
+  const baseCanvas = document.createElement('canvas');
+  baseCanvas.width = targetW;
+  baseCanvas.height = targetH;
+  const bctx = baseCanvas.getContext('2d');
+  bctx.clearRect(0, 0, targetW, targetH);
+  bctx.drawImage(srcImg, 0, 0, targetW, targetH);
+  const basePngDataUrl = baseCanvas.toDataURL('image/png');
+  const baseB64 = basePngDataUrl.split(',')[1];
+  const hasAlpha = await detectImageHasAlpha(sourceDataUrl);
+
+  let maskB64 = null;
+  if (maskDataUrl) {
+    const maskImg = await loadImage(maskDataUrl);
+    const maskCanvas = document.createElement('canvas');
+    maskCanvas.width = targetW;
+    maskCanvas.height = targetH;
+    const mctx = maskCanvas.getContext('2d', { willReadFrequently: true });
+    mctx.fillStyle = '#000000';
+    mctx.fillRect(0, 0, targetW, targetH);
+    mctx.drawImage(maskImg, 0, 0, targetW, targetH);
+    const imgData = mctx.getImageData(0, 0, targetW, targetH);
+    const d = imgData.data;
+    let whiteCount = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      const luma = (d[i] + d[i + 1] + d[i + 2]) / 3;
+      const isEdit = luma > 127;
+      const v = isEdit ? 255 : 0;
+      d[i] = v;
+      d[i + 1] = v;
+      d[i + 2] = v;
+      d[i + 3] = 255;
+      if (isEdit) whiteCount++;
+    }
+    if (whiteCount > 0) {
+      mctx.putImageData(imgData, 0, 0);
+      maskB64 = maskCanvas.toDataURL('image/png').split(',')[1];
+    }
+  }
+
+  const imageSize = Math.max(targetW, targetH) > 1280 ? '2K' : '1K';
+  return {
+    baseB64,
+    maskB64,
+    targetW,
+    targetH,
+    wasScaledDown: maxDim > 2048,
+    imageSize,
+    hasAlpha
+  };
+}
+
 async function runGeminiInpaint(sourceDataUrl, maskDataUrl, promptText, onStatus) {
   const apiKey = (getActiveApiKey('gemini') || appState.geminiApiKey || '').trim();
   if (!apiKey) {
     throw new Error('設定画面で Gemini APIキーを登録してください。');
   }
   const modelId = appState.geminiModelId || 'gemini-nano-banana-3';
-  if (onStatus) onStatus(`Gemini (${modelId}) で部分修正中…`);
-
-  const srcMatch = sourceDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
-  const maskMatch = maskDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
-  if (!srcMatch || !maskMatch) {
-    throw new Error('元画像またはマスク画像のエンコードに失敗しました。');
-  }
-
-  const editInstruction = [
-    '【厳密な部分修正（インペインティング）指示】',
-    '1枚目は元画像、2枚目は白黒のマスク画像（白＝修正対象領域、黒＝完全保護領域）です。',
-    '・2枚目のマスク画像で「白く塗られた領域の内側のみ」を、以下の修正指示に従って自然に描き変えてください。',
-    '・マスクの「黒い領域（背景・人物の顔立ち・髪・服装・構図・画角・照明・色調・解像度）」は1ピクセルも変更せず、元画像と完全に一致させて厳密に維持してください。',
-    '・修正指示が全体に関わるように見えても、適用範囲は必ず白いマスク領域内に厳密に限定してください。',
-    '・境界部分は元画像の質感・光・影に自然に馴染ませてください。',
-    `修正指示：${promptText}`
-  ].join('\n');
-
+  const isNB3 = isNanoBanana3Model(modelId);
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const data = await safeFetchJson(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
+
+  let reqBody;
+  let usedImageSize = '1K';
+  let usedHardMask = false;
+
+  if (isNB3) {
+    if (onStatus) onStatus('Nano Banana 3 用に元画像とバイナリマスクを最適化中…');
+    const prep = await prepareGeminiHardMaskPayload(sourceDataUrl, maskDataUrl);
+    usedImageSize = prep.imageSize;
+    const scaleNote = prep.wasScaledDown ? `（2K上限 ${prep.targetW}×${prep.targetH}px へ自動最適化）` : '';
+
+    const imageConfig = { imageSize: prep.imageSize };
+    if (prep.hasAlpha) {
+      imageConfig.background = 'TRANSPARENT';
+    }
+
+    if (prep.maskB64) {
+      usedHardMask = true;
+      if (onStatus) onStatus(`Gemini (${modelId}) 公式ハードマスクで部分修正中…${scaleNote}`);
+      const hardMaskInstruction = [
+        'Inside the white masked area only, apply the following edit seamlessly while keeping lighting, perspective, texture, and color tone completely consistent with the base image.',
+        'Do not alter any pixels outside the white mask.',
+        `Edit instruction: ${promptText}`
+      ].join('\n');
+      reqBody = {
+        contents: [{
+          parts: [
+            { inlineData: { mimeType: 'image/png', data: prep.baseB64 }, imageMetadata: { referenceType: 'BASE_IMAGE' } },
+            { inlineData: { mimeType: 'image/png', data: prep.maskB64 }, imageMetadata: { referenceType: 'MASK' } },
+            { text: hardMaskInstruction }
+          ]
+        }],
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+        generationConfig: {
+          responseModalities: ['TEXT', 'IMAGE'],
+          imageConfig
+        }
+      };
+    } else {
+      // Maskless language-directed editing fallback (must omit imageMetadata when no mask is provided)
+      if (onStatus) onStatus(`Gemini (${modelId}) マスクなし自然言語編集を実行中…${scaleNote}`);
+      reqBody = {
+        contents: [{
+          parts: [
+            { inlineData: { mimeType: 'image/png', data: prep.baseB64 } },
+            { text: promptText }
+          ]
+        }],
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+        generationConfig: {
+          responseModalities: ['TEXT', 'IMAGE'],
+          imageConfig
+        }
+      };
+    }
+  } else {
+    if (onStatus) onStatus(`Gemini (${modelId}) で部分修正中…`);
+    const srcMatch = sourceDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+    const maskMatch = maskDataUrl ? maskDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/) : null;
+    if (!srcMatch || !maskMatch) {
+      throw new Error('元画像またはマスク画像のエンコードに失敗しました。');
+    }
+    const editInstruction = [
+      '【厳密な部分修正（インペインティング）指示】',
+      '1枚目は元画像、2枚目は白黒のマスク画像（白＝修正対象領域、黒＝完全保護領域）です。',
+      '・2枚目のマスク画像で「白く塗られた領域の内側のみ」を、以下の修正指示に従って自然に描き変えてください。',
+      '・マスクの「黒い領域（背景・人物の顔立ち・髪・服装・構図・画角・照明・色調・解像度）」は1ピクセルも変更せず、元画像と完全に一致させて厳密に維持してください。',
+      '・修正指示が全体に関わるように見えても、適用範囲は必ず白いマスク領域内に厳密に限定してください。',
+      '・境界部分は元画像の質感・光・影に自然に馴染ませてください。',
+      `修正指示：${promptText}`
+    ].join('\n');
+    reqBody = {
       contents: [{
         parts: [
-          { inline_data: { mime_type: srcMatch[1], data: srcMatch[2] } },
-          { inline_data: { mime_type: maskMatch[1], data: maskMatch[2] } },
+          { inlineData: { mimeType: srcMatch[1], data: srcMatch[2] } },
+          { inlineData: { mimeType: maskMatch[1], data: maskMatch[2] } },
           { text: editInstruction }
         ]
       }],
       safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
       generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
-    })
-  }, 'gemini', 120000);
-
-  let imgPart = null;
-  for (const cand of (data.candidates || [])) {
-    for (const p of (cand.content?.parts || [])) {
-      if (p.inlineData?.data) { imgPart = p.inlineData; break; }
-      if (p.inline_data?.data) { imgPart = p.inline_data; break; }
-    }
-    if (imgPart) break;
+    };
   }
+
+  const data = await safeFetchJson(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(reqBody)
+  }, 'gemini', 150000);
+
+  const imgPart = extractGeminiImagePart(data);
   if (!imgPart) {
     const blockReason = data?.promptFeedback?.blockReason || '';
     const finishReason = data?.candidates?.[0]?.finishReason || '';
-    const textReply = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(' ').trim();
+    const textReply = (data?.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join(' ').trim();
     const detail = blockReason
       ? `セーフティブロック (${blockReason})`
       : (finishReason && finishReason !== 'STOP' ? `終了理由: ${finishReason}` : (textReply ? `テキスト応答: ${textReply.slice(0, 140)}` : '画像パートが空です'));
@@ -18914,15 +19537,18 @@ async function runGeminiInpaint(sourceDataUrl, maskDataUrl, promptText, onStatus
 
   const mime = imgPart.mimeType || imgPart.mime_type || 'image/png';
   const modelObj = (appState.geminiModels || DEFAULT_GEMINI_MODELS).find(m => m.id === modelId);
-  const unitCost = modelObj && typeof modelObj.estCost === 'number' ? modelObj.estCost : 0.034;
+  const unitCost = isNB3
+    ? getNb3ResolutionCost(usedImageSize)
+    : (modelObj && typeof modelObj.estCost === 'number' ? modelObj.estCost : 0.034);
   appState.genCount += 1;
   appState.estCost += unitCost;
   saveMeta();
   updateStatsUI();
 
+  const modeTag = isNB3 ? (usedHardMask ? `・公式マスク ${usedImageSize}` : `・マスクなし編集 ${usedImageSize}`) : '';
   return {
     dataUrl: `data:${mime};base64,${imgPart.data}`,
-    engineLabel: `Gemini (${modelObj ? modelObj.name : modelId})`,
+    engineLabel: `Gemini (${modelObj ? modelObj.name : modelId}${modeTag})`,
     providerId: 'gemini',
     modelLabel: modelId,
     costDelta: unitCost
@@ -19242,8 +19868,11 @@ async function executeInpaint() {
     return;
   }
 
+  const engine = appState.inpaintEngine || 'gemini';
+  const isNb3GeminiInpaint = engine === 'gemini' && isNanoBanana3Model(appState.geminiModelId || 'gemini-nano-banana-3');
   const painter = ensureInpaintPainter();
-  if (!painter.hasPainted()) {
+  const hasMask = painter.hasPainted();
+  if (!hasMask && !isNb3GeminiInpaint) {
     setInpaintError('修正したい箇所を赤いブラシで塗ってから実行してください。');
     showToast('マスクが塗られていません', true);
     return;
@@ -19256,9 +19885,8 @@ async function executeInpaint() {
     return;
   }
 
-  const engine = appState.inpaintEngine || 'gemini';
   const strength = appState.inpaintStrength || 0.80;
-  const maskDataUrl = painter.exportBinaryMaskDataUrl();
+  const maskDataUrl = hasMask ? painter.exportBinaryMaskDataUrl() : null;
 
   const execBtn = document.getElementById('inpaintExecBtn');
   const resultArea = document.getElementById('inpaintResultArea');
@@ -19290,7 +19918,7 @@ async function executeInpaint() {
     }
 
     let finalDataUrl = out.dataUrl;
-    if (appState.inpaintStrictMask) {
+    if (appState.inpaintStrictMask && hasMask) {
       setInpaintStatus('マスク外を厳密保護して合成中…', true);
       finalDataUrl = await compositeInpaintStrictMask(src.dataUrl, out.dataUrl, painter);
     }
@@ -19600,10 +20228,11 @@ async function openHybridUpscaleModal(sourceType, sceneObj) {
   appState.upscaleResult = null;
   appState.upscaleBusy = false;
 
-  // Smart default engine: RunPod if configured, else fal.ai if configured, else RunPod
+  // Smart default engine: RunPod if configured, else fal.ai if configured, else Gemini if configured
   const hasPod = !!getRunPodPodBaseUrl();
   const hasFal = !!(appState.falApiKey && appState.falApiKey.trim());
-  const defaultEngine = hasPod ? 'runpod' : (hasFal ? 'fal' : 'runpod');
+  const hasGemini = !!(getActiveApiKey('gemini') || (appState.geminiApiKey && appState.geminiApiKey.trim()));
+  const defaultEngine = hasPod ? 'runpod' : (hasFal ? 'fal' : (hasGemini ? 'gemini' : 'runpod'));
   selectUpscaleEngine(defaultEngine);
   selectUpscaleScale(2);
 
@@ -19905,6 +20534,91 @@ async function runFalEsrganUpscale(dataUrl, scale, onStatus) {
   };
 }
 
+async function callGeminiUpscaleStep(dataUrl, targetTier, apiKey, hasAlpha) {
+  const m = dataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+  if (!m) throw new Error('アップスケール対象画像のエンコードに失敗しました。');
+  const imageConfig = {
+    task: 'UPSCALE',
+    imageSize: targetTier
+  };
+  if (hasAlpha) {
+    imageConfig.background = 'TRANSPARENT';
+  }
+  const timeoutMs = targetTier === '8K' ? 300000 : (targetTier === '4K' ? 180000 : 120000);
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const data = await safeFetchJson(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{
+        parts: [
+          { inlineData: { mimeType: m[1], data: m[2] } }
+        ]
+      }],
+      generationConfig: {
+        responseModalities: ['IMAGE'],
+        imageConfig
+      }
+    })
+  }, 'gemini', timeoutMs);
+
+  const imgPart = extractGeminiImagePart(data);
+  if (!imgPart) {
+    const finishReason = data?.candidates?.[0]?.finishReason || '';
+    throw new Error(`Nano Banana 3 アップスケールから画像が返されませんでした（${finishReason || 'NO_IMAGE'}）。`);
+  }
+  const mime = imgPart.mimeType || imgPart.mime_type || 'image/png';
+  return `data:${mime};base64,${imgPart.data}`;
+}
+
+async function runGeminiNanoBanana3Upscale(dataUrl, targetTier, onStatus) {
+  const apiKey = (getActiveApiKey('gemini') || appState.geminiApiKey || '').trim();
+  if (!apiKey) {
+    throw new Error('設定画面で Gemini APIキーを登録してください。');
+  }
+  const img = await loadImage(dataUrl);
+  const w = img.naturalWidth || img.width || 0;
+  const h = img.naturalHeight || img.height || 0;
+  const hasAlpha = await detectImageHasAlpha(dataUrl);
+  const twoStep8k = targetTier === '8K' && isInputBelow2KTier(w, h);
+
+  let resultDataUrl;
+  let totalCost = 0;
+
+  if (twoStep8k) {
+    if (onStatus) onStatus('ステップ 1/2: 1K元画像を 2K へ中間アップスケール中…');
+    const mid2k = await callGeminiUpscaleStep(dataUrl, '2K', apiKey, hasAlpha);
+    totalCost += getNb3ResolutionCost('2K');
+    appState.genCount += 1;
+    appState.estCost += getNb3ResolutionCost('2K');
+    saveMeta();
+    updateStatsUI();
+
+    if (onStatus) onStatus('ステップ 2/2: 2K画像から 8K へ最終アップスケール中…（最大5分）');
+    resultDataUrl = await callGeminiUpscaleStep(mid2k, '8K', apiKey, hasAlpha);
+    totalCost += getNb3ResolutionCost('8K');
+    appState.genCount += 1;
+    appState.estCost += getNb3ResolutionCost('8K');
+    saveMeta();
+    updateStatsUI();
+  } else {
+    if (onStatus) onStatus(`Nano Banana 3 で ${targetTier} へダイレクトアップスケール中…${targetTier === '8K' ? '（最大5分）' : ''}`);
+    resultDataUrl = await callGeminiUpscaleStep(dataUrl, targetTier, apiKey, hasAlpha);
+    totalCost = getNb3ResolutionCost(targetTier);
+    appState.genCount += 1;
+    appState.estCost += totalCost;
+    saveMeta();
+    updateStatsUI();
+  }
+
+  return {
+    dataUrl: resultDataUrl,
+    engineLabel: `Gemini Nano Banana 3 (${twoStep8k ? '2K→8K' : targetTier})`,
+    costDelta: totalCost,
+    tierLabel: targetTier
+  };
+}
+
 async function executeHybridUpscale() {
   if (appState.upscaleBusy) return;
   const src = appState.upscaleSource;
@@ -19913,8 +20627,22 @@ async function executeHybridUpscale() {
     return;
   }
 
-  const engine = appState.upscaleEngine === 'fal' ? 'fal' : 'runpod';
+  const engine = appState.upscaleEngine === 'gemini' ? 'gemini' : (appState.upscaleEngine === 'fal' ? 'fal' : 'runpod');
   const scale = appState.upscaleScale === 8 ? 8 : (appState.upscaleScale === 4 ? 4 : 2);
+  const geminiTier = appState.upscaleGeminiTier || '2K';
+
+  if (engine === 'gemini' && geminiTier === '8K') {
+    const twoStep = isInputBelow2KTier(src.width, src.height);
+    const estCost = twoStep ? (getNb3ResolutionCost('2K') + getNb3ResolutionCost('8K')) : getNb3ResolutionCost('8K');
+    const ok = await showInPageConfirmDialog('⚠️ コスト確認', 
+      `⚠️ 8Kアップスケールの確認\n\n` +
+      `Nano Banana 3 で 8K アップスケールを実行します。\n` +
+      `概算コスト: 約$${estCost.toFixed(3)}${twoStep ? '（1K→2K→8Kの2段階処理）' : ''}\n` +
+      `処理に数分かかる場合があります。実行しますか？`
+    );
+    if (!ok) return;
+  }
+
   const execBtn = document.getElementById('runUpscaleExecBtn');
   const resultArea = document.getElementById('upscaleResultArea');
 
@@ -19928,15 +20656,20 @@ async function executeHybridUpscale() {
   if (resultArea) resultArea.style.display = 'none';
 
   try {
-    const out = engine === 'fal'
-      ? await runFalEsrganUpscale(src.dataUrl, scale, (msg) => setUpscaleStatus(msg, true))
-      : await runRunPodComfyUpscale(src.dataUrl, scale, (msg) => setUpscaleStatus(msg, true));
+    const out = engine === 'gemini'
+      ? await runGeminiNanoBanana3Upscale(src.dataUrl, geminiTier, (msg) => setUpscaleStatus(msg, true))
+      : (engine === 'fal'
+        ? await runFalEsrganUpscale(src.dataUrl, scale, (msg) => setUpscaleStatus(msg, true))
+        : await runRunPodComfyUpscale(src.dataUrl, scale, (msg) => setUpscaleStatus(msg, true)));
 
     const outImg = await loadImage(out.dataUrl);
     const outW = outImg.naturalWidth || outImg.width || 0;
     const outH = outImg.naturalHeight || outImg.height || 0;
 
-    const filenameBase = buildUpscaledFilenameBase(src, scale);
+    const scaleTag = engine === 'gemini' ? geminiTier : `${scale}x`;
+    const filenameBase = engine === 'gemini'
+      ? `${buildUpscaledFilenameBase(src, 2).replace(/_up2x$/i, '')}_up${geminiTier}`
+      : buildUpscaledFilenameBase(src, scale);
     const downloadFilename = buildDownloadFilename({
       filenameBase,
       ext: 'png',
@@ -19969,8 +20702,8 @@ async function executeHybridUpscale() {
     const metaEl = document.getElementById('upscaleResultMeta');
     if (metaEl) {
       const sizeText = formatFileSize(estimateDataUrlBytes(out.dataUrl));
-      const costNote = out.costDelta > 0 ? ` / コスト +$${out.costDelta.toFixed(2)}` : ' / 無料';
-      metaEl.textContent = `${out.engineLabel} (${scale}x): ${beforeDim} → ${afterDim} (${sizeText}${costNote})`;
+      const costNote = out.costDelta > 0 ? ` / コスト +$${out.costDelta.toFixed(3)}` : ' / 無料';
+      metaEl.textContent = `${out.engineLabel}${engine === 'gemini' ? '' : ` (${scale}x)`}: ${beforeDim} → ${afterDim} (${sizeText}${costNote})`;
     }
 
     const saveBtn = document.getElementById('upscaleSaveGalleryBtn');
@@ -19990,7 +20723,7 @@ async function executeHybridUpscale() {
     appState.upscaleBusy = false;
     if (execBtn) {
       execBtn.disabled = false;
-      execBtn.textContent = '⬆ アップスケール実行';
+      updateUpscaleDimPreview();
     }
   }
 }
@@ -20572,9 +21305,14 @@ async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativeP
       });
     }
     if (pid === 'gemini') {
+      const useNb3 = isNanoBanana3Model(modelId);
       return await callGeminiApi({
         modelId, apiKey, prompt,
-        refImageDataUrl, refImage2DataUrl, signal
+        refImageDataUrl, refImage2DataUrl,
+        aspectRatio: aspect?.id,
+        imageSize: useNb3 ? (appState.geminiImageSize || '1K') : undefined,
+        transparentBg: useNb3 ? !!appState.geminiTransparentBg : false,
+        signal
       });
     }
     if (pid === 'runpod') {
@@ -20678,6 +21416,21 @@ async function generateDraftGrid() {
   if (!userText && !enOverrideText && !hasChip && !appState.refImageDataUrl && !appState.refImage2DataUrl) {
     showToast('プロンプトを入力するか、チップ・参照画像を選択してください');
     return;
+  }
+
+  if (pid === 'gemini' && isNanoBanana3Model(resolved.model?.id)) {
+    const nb3Size = appState.geminiImageSize || '1K';
+    if (nb3Size === '2K' || nb3Size === '4K') {
+      const unitC = getNb3ResolutionCost(nb3Size);
+      const totalC = unitC * 4;
+      const ok = await showInPageConfirmDialog('⚠️ コスト確認', 
+        `⚠️ 高額課金防止の確認\n\n` +
+        `4枚ドラフト比較を Nano Banana 3（${nb3Size}）で実行します。\n` +
+        `概算コスト: 約$${unitC.toFixed(3)} × 4枚 = 合計 約$${totalC.toFixed(3)}\n\n` +
+        `※ ドラフト比較は通常 1K（合計約$0.136）をおすすめします。このまま ${nb3Size} で4枚生成しますか？`
+      );
+      if (!ok) return;
+    }
   }
 
   const negativePrompt = (document.getElementById('negativePromptInput')?.value || '').trim();
