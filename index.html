@@ -816,6 +816,182 @@
     background: rgba(251, 191, 36, 0.1) !important;
   }
 
+  /* Fix 1: Preset Chips Header non-overlapping layout & footer delete mode */
+  #studioSec-chips .studio-acc-head {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    column-gap: 8px;
+    align-items: center;
+  }
+  #studioSec-chips .studio-acc-left {
+    min-width: 0;
+    flex: 1 1 140px;
+  }
+  #studioSec-chips .studio-acc-summary {
+    max-width: none;
+    flex-shrink: 0;
+  }
+  .chips-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+  .chips-head-actions .btn-xs {
+    padding: 4px 7px;
+    font-size: 0.67rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  @media (max-width: 480px) {
+    #studioSec-chips .studio-acc-left {
+      flex: 1 1 100%;
+    }
+    .chips-head-actions {
+      width: 100%;
+      justify-content: flex-end;
+    }
+  }
+  .chips-footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.2);
+  }
+  .chips-footer-hint {
+    font-size: 0.67rem;
+    color: var(--text-muted);
+  }
+
+  /* Fix 2: Vault Generator & Vault Card 4-Provider Variant Tabs */
+  .vault-gen-info-note {
+    font-size: 0.71rem;
+    color: #bae6fd;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 8px;
+    padding: 6px 9px;
+    line-height: 1.45;
+  }
+  .vault-variant-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .vault-variant-tab {
+    appearance: none;
+    -webkit-appearance: none;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 7px;
+    padding: 5px 4px;
+    font-size: 0.69rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: 0.14s;
+  }
+  .vault-variant-tab:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    color: var(--text);
+  }
+  .vault-variant-tab.active {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: var(--secondary);
+    color: #e0f2fe;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+  }
+  .vault-4prov-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.62rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(139, 92, 246, 0.2);
+    border: 1px solid rgba(167, 139, 250, 0.45);
+    color: #ddd6fe;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vault-card-variant-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .vault-card-variant-tabs button {
+    appearance: none;
+    -webkit-appearance: none;
+    background: rgba(11, 15, 25, 0.85);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 6px;
+    padding: 4px 3px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: 0.14s;
+  }
+  .vault-card-variant-tabs button.active {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: var(--secondary);
+    color: #e0f2fe;
+  }
+
+  /* Fix 4: Compact single-line English Prompt Box Header */
+  #englishPromptBoxWrap .en-opt-box-head {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 6px 8px;
+  }
+  #englishPromptBoxWrap .en-opt-box-head-left {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+  .en-opt-box-title {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  #englishPromptBoxWrap .en-opt-status-pill {
+    font-size: 0.61rem;
+    padding: 2px 6px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .en-opt-box-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+  }
+  .en-opt-box-actions .btn-xs {
+    padding: 3px 6px;
+    font-size: 0.65rem;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
   /* Spinner & Loading Overlay */
   .spinner {
     width: 28px; height: 28px; border: 3px solid var(--surface-3);
@@ -4482,14 +4658,8 @@
           <textarea id="vaultGenKeywordsInput" class="form-textarea" style="min-height:66px;" placeholder="例：雨の夜の渋谷、サイバーパンク、透明な傘を持つ女性、ネオン反射"></textarea>
         </div>
 
-        <div>
-          <span class="vault-gen-label">ターゲットプロバイダ最適化</span>
-          <div id="vaultGenProviderSeg" class="vault-gen-seg">
-            <button type="button" data-vprov="flux" class="active" onclick="selectVaultGenProvider('flux')">FLUX (RunPod / fal.ai)</button>
-            <button type="button" data-vprov="gemini" onclick="selectVaultGenProvider('gemini')">Gemini / Imagen</button>
-            <button type="button" data-vprov="alibaba" onclick="selectVaultGenProvider('alibaba')">Alibaba (Wanx / Qwen)</button>
-            <button type="button" data-vprov="general" onclick="selectVaultGenProvider('general')">汎用（標準）</button>
-          </div>
+        <div class="vault-gen-info-note">
+          ✨ 1回の実行で <strong>FLUX / Gemini / Alibaba / 汎用</strong> の4プロバイダ最適化プロンプトを同時に生成・まとめて保管します。スタジオへセット時は選択中のプロバイダ版を自動で呼び出します。
         </div>
 
         <div>
@@ -4502,13 +4672,22 @@
         </div>
 
         <button type="button" id="vaultGenRunBtn" class="btn btn-primary btn-sm" onclick="generateVaultPrompt()">
-          ✨ Geminiで英語プロンプトを生成
+          ✨ 4プロバイダ分を同時に生成 (Gemini)
         </button>
 
         <div id="vaultGenResultBox" class="vault-gen-result-box" style="display:none;">
           <div>
-            <label class="vault-gen-label" for="vaultGenResultEn">生成された英語プロンプト（編集可）</label>
-            <textarea id="vaultGenResultEn" class="form-textarea" style="min-height:96px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;"></textarea>
+            <span class="vault-gen-label">プロバイダ別プレビュー・個別編集</span>
+            <div id="vaultGenResultTabs" class="vault-variant-tabs">
+              <button type="button" class="vault-variant-tab active" data-vtab="flux" onclick="switchVaultGenResultTab('flux')">FLUX</button>
+              <button type="button" class="vault-variant-tab" data-vtab="gemini" onclick="switchVaultGenResultTab('gemini')">Gemini</button>
+              <button type="button" class="vault-variant-tab" data-vtab="alibaba" onclick="switchVaultGenResultTab('alibaba')">Alibaba</button>
+              <button type="button" class="vault-variant-tab" data-vtab="general" onclick="switchVaultGenResultTab('general')">汎用</button>
+            </div>
+          </div>
+          <div>
+            <label class="vault-gen-label" for="vaultGenResultEn" id="vaultGenResultEnLabel">生成プロンプト [FLUX (RunPod / fal.ai) 用・編集可]</label>
+            <textarea id="vaultGenResultEn" class="form-textarea" style="min-height:96px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" oninput="onVaultGenResultInput()"></textarea>
           </div>
           <div class="vault-gen-meta-grid">
             <div>
@@ -4521,7 +4700,7 @@
             </div>
           </div>
           <div class="vault-gen-actions">
-            <button type="button" class="btn btn-primary btn-xs" onclick="saveVaultGenToVault()">📚 保管庫に保存</button>
+            <button type="button" class="btn btn-primary btn-xs" onclick="saveVaultGenToVault()">📚 4種を保管庫へ</button>
             <button type="button" class="btn btn-secondary btn-xs" onclick="applyVaultGenToStudio()">🚀 スタジオへセット</button>
             <button type="button" class="btn btn-outline btn-xs" onclick="copyVaultGenResult()">📋 コピー</button>
           </div>
@@ -4812,10 +4991,9 @@
               <span class="studio-acc-title">プリセットチップ</span>
               <span id="studioSum-chips" class="studio-acc-summary">未選択</span>
             </div>
-            <div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;" onclick="event.stopPropagation()">
+            <div class="chips-head-actions" onclick="event.stopPropagation()">
               <button type="button" id="autoSelectChipsHeaderBtn" class="btn btn-secondary btn-xs" onclick="autoSelectOptimalPresetChips()" title="プロンプト内容から最適なプリセットチップをAIが自動選択">🪄 自動選択</button>
               <button type="button" id="undoAutoSelectChipsBtn" class="btn btn-outline btn-xs auto-chip-undo-btn" style="display:none;" onclick="undoAutoSelectPresetChips()" title="自動選択前のチップ状態へ戻す">↩️ 元に戻す</button>
-              <button type="button" id="toggleChipEditBtn" class="btn btn-outline btn-xs" onclick="toggleChipEditMode()">削除モード</button>
               <button type="button" class="btn btn-outline btn-xs" onclick="clearAllStudioChips()">全解除</button>
             </div>
           </div>
@@ -4880,6 +5058,10 @@
                 </div>
                 <div class="chip-list-wrap"><div class="chip-list" id="compositionChips"></div></div>
               </div>
+            </div>
+            <div class="chips-footer-bar">
+              <span class="chips-footer-hint">不要なチップを整理したい場合</span>
+              <button type="button" id="toggleChipEditBtn" class="btn btn-outline btn-xs" onclick="toggleChipEditMode()">削除モード</button>
             </div>
           </div>
         </div>
@@ -4949,10 +5131,10 @@
               <div class="en-opt-box-head" onclick="toggleEnglishPromptBox()">
                 <div class="en-opt-box-head-left">
                   <span class="en-opt-box-caret">▾</span>
-                  <span>英語プロンプト確認・編集</span>
+                  <span class="en-opt-box-title">確認・編集</span>
                   <span id="enOptStatusPill" class="en-opt-status-pill is-empty">未入力</span>
                 </div>
-                <div style="display:flex; align-items:center; gap:4px;" onclick="event.stopPropagation()">
+                <div class="en-opt-box-actions" onclick="event.stopPropagation()">
                   <button type="button" class="btn btn-outline btn-xs" onclick="openPromptVaultFromStudio()" title="この英語プロンプトを保管庫へ保存">📚 保管</button>
                   <button type="button" class="btn btn-outline btn-xs prompt-clear-btn" onclick="clearEnglishPromptBox()" title="英語プロンプトと自動ファイル名をクリア">× クリア</button>
                 </div>
@@ -6262,9 +6444,18 @@
       <label for="vaultTitleInput" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">タイトル</label>
       <input type="text" id="vaultTitleInput" class="form-input" placeholder="例：カフェ自然光・日本人女性">
     </div>
+    <div id="vaultModalVariantTabsWrap" style="display:none; margin-bottom:8px;">
+      <label style="font-size:0.74rem; font-weight:700; color:#ddd6fe; display:block; margin-bottom:4px;">✨ 4プロバイダ対応プロンプト（タブ切替で個別編集）</label>
+      <div id="vaultModalVariantTabs" class="vault-variant-tabs">
+        <button type="button" class="vault-variant-tab active" data-mtab="flux" onclick="switchVaultModalVariantTab('flux')">FLUX</button>
+        <button type="button" class="vault-variant-tab" data-mtab="gemini" onclick="switchVaultModalVariantTab('gemini')">Gemini</button>
+        <button type="button" class="vault-variant-tab" data-mtab="alibaba" onclick="switchVaultModalVariantTab('alibaba')">Alibaba</button>
+        <button type="button" class="vault-variant-tab" data-mtab="general" onclick="switchVaultModalVariantTab('general')">汎用</button>
+      </div>
+    </div>
     <div style="margin-bottom:10px;">
-      <label for="vaultPromptEnInput" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">英語プロンプト（本体・必須）</label>
-      <textarea id="vaultPromptEnInput" class="form-textarea" style="min-height:110px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" placeholder="英語プロンプトを貼り付けまたは入力…"></textarea>
+      <label for="vaultPromptEnInput" id="vaultPromptEnLabel" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">英語プロンプト（本体・必須）</label>
+      <textarea id="vaultPromptEnInput" class="form-textarea" style="min-height:110px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" placeholder="英語プロンプトを貼り付けまたは入力…" oninput="onVaultModalPromptEnInput()"></textarea>
     </div>
     <div style="margin-bottom:10px;">
       <label for="vaultMemoJaInput" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">日本語メモ・元の日本語プロンプト（任意）</label>
@@ -6870,6 +7061,12 @@ const REALISM_MODES = [
     label: '夜景・ネオン＆雨夜',
     desc: '暗所低ノイズ・濡れた反射・立体的な街灯グロー',
     prompt: 'Atmospheric night photography with clean low-noise shadow detail, glowing neon and warm streetlamp illumination, glistening wet reflections on dark surfaces, rich moody night-time contrast.'
+  },
+  {
+    id: 'anime_style',
+    label: 'アニメ・イラスト系',
+    desc: '鮮明な線画・セルルック塗り・豊かな色彩とアニメ調ライティング',
+    prompt: 'High-quality Japanese anime key visual illustration, crisp expressive lineart, refined cel-shading and luminous painterly highlights, vibrant harmonious color palette, expressive anime character and background art direction, atmospheric anime lighting and depth.'
   }
 ];
 
@@ -9791,6 +9988,10 @@ function isLogoModeActive() {
   return appState.modeTab === 'logo';
 }
 
+function isAnimeModeActive() {
+  return !isLogoModeActive() && appState.realismMode === 'anime_style';
+}
+
 function getActiveExpressionMode() {
   if (isLogoModeActive()) {
     return LOGO_MODES.find(m => m.id === appState.logoMode) || LOGO_MODES[0];
@@ -10260,11 +10461,20 @@ function buildDownloadFilename({ filenameBase, downloadFilename, fallbackBase, e
   return `${fallbackBase || ('SceneFlow_' + formatFilenameTimestamp(ts))}.${cleanExt}`;
 }
 
-function buildProviderPromptOptimizeInstruction(pid, modelId = '') {
+function buildProviderPromptOptimizeInstruction(pid, modelId = '', isAnime = false) {
+  const animeRule = isAnime
+    ? [
+        'STRICT ANIME / ILLUSTRATION STYLE RULE:',
+        '- The user selected ANIME / ILLUSTRATION mode. Produce a pure high-quality anime / 2D illustration prompt.',
+        '- STRICTLY FORBIDDEN: Do NOT add any real-world photography, photorealistic, DSLR, optical camera lens (85mm, f/1.4, bokeh, film grain), or real human skin-pore descriptors.',
+        '- Instead, emphasize crisp clean anime lineart, cel-shaded or painterly anime coloring, expressive anime eyes/hair/clothing folds, vivid color harmony, and dramatic anime key-visual lighting.'
+      ]
+    : [];
   const baseJsonRule = [
     'You are an expert AI image-generation prompt engineer.',
     'Transform the user\'s Japanese or English description into an optimized English prompt tailored specifically to the target image model, AND generate a concise English snake_case filename.',
     'CRITICAL ATTRIBUTE PRESERVATION RULE: If the input includes specifications for a person\'s nationality, ethnicity, age, hairstyle, or clothing (such as "日本人", "アジア人", "20代", etc.), you MUST NEVER omit or vaguely paraphrase them. Always place clear, explicit English descriptors (e.g., "Japanese woman", "East Asian features", "in her 20s", exact hairstyle and outfit) near the beginning of the prompt.',
+    ...animeRule,
     'Return ONLY a valid JSON object with EXACTLY two string keys: "prompt" and "filename".',
     '- "prompt": The optimized English prompt string.',
     '- "filename": A short 3 to 5 word English snake_case filename describing the image content (lowercase letters, digits, and underscores ONLY, e.g., "cafe_smiling_woman_natural_light").',
@@ -10273,16 +10483,20 @@ function buildProviderPromptOptimizeInstruction(pid, modelId = '') {
 
   if (pid === 'runpod' || pid === 'fal') {
     const modelLabel = pid === 'runpod'
-      ? 'RunPod FLUX.1 [dev] with 3-stage realistic portrait/skin LoRAs'
+      ? 'RunPod FLUX.1 [dev]'
       : `fal.ai FLUX model (${modelId || 'FLUX'})`;
     return [
       ...baseJsonRule,
       `Target model: ${modelLabel}.`,
       'STRICT FLUX OPTIMIZATION RULES:',
       '1. NEVER use outdated booru/quality tag lists such as "masterpiece", "best quality", "8k", "ultra detailed", "photorealistic", or weighted syntax like "(word:1.2)".',
-      '2. Write vivid, natural descriptive English prose in this exact logical order: Subject & facial expression -> Clothing & material textures -> Background & environment -> Lighting & atmosphere -> Camera, lens, and depth of field.',
+      isAnime
+        ? '2. Write vivid, natural descriptive English prose in this logical order: Anime character/subject & expression -> Outfit, hair & lineart style -> Anime background art & environment -> Anime lighting, cel-shading & color atmosphere -> Framing & composition.'
+        : '2. Write vivid, natural descriptive English prose in this exact logical order: Subject & facial expression -> Clothing & material textures -> Background & environment -> Lighting & atmosphere -> Camera, lens, and depth of field.',
       '3. Avoid all negative phrasing (such as "no ...", "without ...", "not ..."); rewrite every intent as positive visual descriptions.',
-      '4. For photographic scenes, subtly and naturally weave in authentic skin texture, fine tactile fabric/material details, and believable natural lighting without sounding artificial.'
+      isAnime
+        ? '4. Keep the entire rendering strictly 2D anime/illustration style with clean linework and luminous cel shading; never drift into live-action photography.'
+        : '4. For photographic scenes, subtly and naturally weave in authentic skin texture, fine tactile fabric/material details, and believable natural lighting without sounding artificial.'
     ].join('\n');
   }
 
@@ -10440,7 +10654,9 @@ async function optimizePromptToEnglish() {
   if (oChips.length) contextParts.push(`Object details: ${oChips.map(c => c.label).join(', ')}`);
   if (cChips.length) contextParts.push(`Camera & lighting: ${cChips.map(c => c.label).join(', ')}`);
   if (compChips.length) contextParts.push(`Composition: ${compChips.map(c => c.label).join(', ')}`);
+  const isAnime = isAnimeModeActive();
   if (isLogoModeActive()) contextParts.push(`Mode: Logo/Design (${getActiveExpressionMode().label}, background: ${appState.logoBg})`);
+  else if (isAnime) contextParts.push('Mode: Anime / Illustration (strictly 2D anime/illustration aesthetic, crisp lineart, cel-shading, NO photorealistic or camera/lens terms)');
 
   if (!contextParts.length) {
     showToast('プロンプトを入力するか、プリセットチップを選択してから実行してください', true);
@@ -10450,7 +10666,7 @@ async function optimizePromptToEnglish() {
 
   const pid = getActiveProviderId();
   const modelId = getActiveModelId(pid);
-  const sysInst = buildProviderPromptOptimizeInstruction(pid, modelId);
+  const sysInst = buildProviderPromptOptimizeInstruction(pid, modelId, isAnime);
   const btn = document.getElementById('optimizePromptBtn');
   const origHtml = btn ? btn.innerHTML : '';
 
@@ -10746,9 +10962,11 @@ function buildAssembledPrompt(options = {}) {
     }
   }
 
+  const isAnime = isAnimeModeActive();
+  const mediumNoun = isAnime ? 'anime illustration' : 'photograph';
   const safeMarginInstruction = isFalFlux
-    ? 'Composition with clean, calm, open negative space near the top and bottom edges, keeping the main subject centered in the middle region, clean edge-to-edge full-bleed photograph.'
-    : 'Composition with clean, calm, unobstructed negative space near the top and bottom edges, keeping the main subject centered in the middle region. Pure full-bleed photograph with absolutely no smartphone UI, no icons, no status bar, no clock, and no screen overlays.';
+    ? `Composition with clean, calm, open negative space near the top and bottom edges, keeping the main subject centered in the middle region, clean edge-to-edge full-bleed ${mediumNoun}.`
+    : `Composition with clean, calm, unobstructed negative space near the top and bottom edges, keeping the main subject centered in the middle region. Pure full-bleed ${mediumNoun} with absolutely no smartphone UI, no icons, no status bar, no clock, and no screen overlays.`;
 
   if (isLogo) {
     const bgWord = appState.logoBg === 'black' ? 'pure solid black (#000000)' : 'pure solid white (#FFFFFF)';
@@ -10838,8 +11056,8 @@ function buildAssembledPrompt(options = {}) {
   }
 
   parts.push(isFalFlux
-    ? `${aspect.promptHint} (${aspect.ratio} aspect ratio), clean edge-to-edge full-bleed photograph.`
-    : `Framing and aspect ratio: ${aspect.promptHint} (${aspect.ratio} aspect ratio), balanced full-bleed photograph with no borders, no frames, no text, and no watermarks.`
+    ? `${aspect.promptHint} (${aspect.ratio} aspect ratio), clean edge-to-edge full-bleed ${mediumNoun}.`
+    : `Framing and aspect ratio: ${aspect.promptHint} (${aspect.ratio} aspect ratio), balanced full-bleed ${mediumNoun} with no borders, no frames, no text, and no watermarks.`
   );
 
   if (aspect.id === '9:16' && appState.safeMargin) {
@@ -10847,7 +11065,9 @@ function buildAssembledPrompt(options = {}) {
   }
 
   if (noAnthroRequested) {
-    parts.push('Pure realistic inanimate subject without any face or eyes.');
+    parts.push(isAnime
+      ? 'Pure inanimate anime illustration subject without any face or eyes.'
+      : 'Pure realistic inanimate subject without any face or eyes.');
   }
 
   if (negText && !isFalFlux) {
@@ -10976,7 +11196,7 @@ function renderRecipePresets() {
     } else {
       customEl.innerHTML = list.map(r => {
         const camCount = Array.isArray(r.cameraLabels) ? r.cameraLabels.length : 0;
-        const modeTag = r.modeTab === 'logo' ? 'ロゴ' : '写真';
+        const modeTag = r.modeTab === 'logo' ? 'ロゴ' : (r.realismMode === 'anime_style' ? 'アニメ' : '写真');
         return `
           <div class="recipe-card ${appState.activeRecipeId === r.id ? 'active' : ''}" onclick="applyRecipePreset('${escapeAttr(r.id)}', true)">
             <div class="recipe-card-head">
@@ -11448,13 +11668,20 @@ function renderRealismModes() {
       b.classList.toggle('active', b.dataset.logobg === appState.logoBg);
     });
   }
+  const isAnime = isAnimeModeActive();
   const autoTitle = document.getElementById('autoEnhanceTitle');
   const autoHint = document.getElementById('autoEnhanceSubHint');
-  if (autoTitle) autoTitle.textContent = isLogo ? 'ロゴ専用自動補完（推奨）' : 'リアル描写自動補完（推奨）';
+  if (autoTitle) {
+    autoTitle.textContent = isLogo
+      ? 'ロゴ専用自動補完（推奨）'
+      : (isAnime ? 'アニメ描写自動補完（推奨）' : 'リアル描写自動補完（推奨）');
+  }
   if (autoHint) {
     autoHint.textContent = isLogo
       ? '単色背景・中央配置・モックアップ除外・エッジ明瞭のロゴ専用指示を自動組み立てします'
-      : '質感・光学描写・比率・余白指定を自然な英語プロンプトに自動組み立てします';
+      : (isAnime
+        ? '鮮明な線画・セルルック塗り・色彩・比率指定をアニメ調英語プロンプトに自動組み立てします（実写補完は無効化）'
+        : '質感・光学描写・比率・余白指定を自然な英語プロンプトに自動組み立てします');
   }
   updateStudioSectionSummaries();
 }
@@ -16495,15 +16722,88 @@ function parseVaultTagsInput(raw) {
   )).slice(0, 12);
 }
 
+const VAULT_VARIANT_KEYS = ['flux', 'gemini', 'alibaba', 'general'];
+const VAULT_VARIANT_LABELS = {
+  flux: 'FLUX用',
+  gemini: 'Gemini用',
+  alibaba: 'Alibaba用',
+  general: '汎用'
+};
+const VAULT_VARIANT_FULL_LABELS = {
+  flux: 'FLUX (RunPod / fal.ai) 用',
+  gemini: 'Gemini / Imagen 用',
+  alibaba: 'Alibaba (Wanx / Qwen) 用',
+  general: '汎用（標準）'
+};
+
+function sanitizeVaultVariants(rawVariants) {
+  if (!rawVariants || typeof rawVariants !== 'object') return null;
+  const out = {};
+  let hasAny = false;
+  for (const k of VAULT_VARIANT_KEYS) {
+    const val = String(rawVariants[k] || '').trim();
+    if (val) {
+      out[k] = val;
+      hasAny = true;
+    }
+  }
+  return hasAny ? out : null;
+}
+
+function getActiveProviderVariantKey() {
+  const pid = getActiveProviderId();
+  if (pid === 'runpod' || pid === 'fal') return 'flux';
+  if (pid === 'gemini') return 'gemini';
+  if (pid === 'alibaba') return 'alibaba';
+  return 'general';
+}
+
+function resolvePromptForActiveProvider(variants, fallbackPromptEn = '') {
+  const cleanVariants = sanitizeVaultVariants(variants);
+  if (cleanVariants) {
+    const targetKey = getActiveProviderVariantKey();
+    if (cleanVariants[targetKey]) {
+      return {
+        promptEn: cleanVariants[targetKey],
+        variantKey: targetKey,
+        variantLabel: VAULT_VARIANT_LABELS[targetKey]
+      };
+    }
+    if (cleanVariants.general) {
+      return {
+        promptEn: cleanVariants.general,
+        variantKey: 'general',
+        variantLabel: VAULT_VARIANT_LABELS.general
+      };
+    }
+    for (const k of VAULT_VARIANT_KEYS) {
+      if (cleanVariants[k]) {
+        return {
+          promptEn: cleanVariants[k],
+          variantKey: k,
+          variantLabel: VAULT_VARIANT_LABELS[k]
+        };
+      }
+    }
+  }
+  return {
+    promptEn: String(fallbackPromptEn || '').trim(),
+    variantKey: null,
+    variantLabel: ''
+  };
+}
+
 function sanitizePromptVaultItem(raw) {
   if (!raw || typeof raw !== 'object') return null;
-  const promptEn = String(raw.promptEn || '').trim();
+  const variants = sanitizeVaultVariants(raw.variants);
+  const promptEn = String(raw.promptEn || (variants && (variants.general || variants.flux || variants.gemini || variants.alibaba)) || '').trim();
   if (!promptEn) return null;
   const now = Date.now();
   return {
     id: String(raw.id || ('pv_' + now + '_' + Math.random().toString(36).slice(2, 6))),
     title: String(raw.title || '').trim().slice(0, 80) || promptEn.slice(0, 28),
     promptEn,
+    variants: variants || null,
     memoJa: String(raw.memoJa || '').trim(),
     tags: parseVaultTagsInput(raw.tags || []),
     createdAt: Number(raw.createdAt) || now,
@@ -16575,25 +16875,48 @@ function renderPromptVault() {
     return;
   }
 
+  const defaultCardTab = getActiveProviderVariantKey();
+  if (!appState.vaultCardActiveTabs) appState.vaultCardActiveTabs = {};
+
   container.innerHTML = filtered.map(item => {
     const dateStr = formatSceneDate(item.updatedAt || item.createdAt, true);
+    const hasVariants = !!(item.variants && Object.keys(item.variants).length > 0);
+    const activeTab = hasVariants
+      ? (appState.vaultCardActiveTabs[item.id] && item.variants[appState.vaultCardActiveTabs[item.id]]
+          ? appState.vaultCardActiveTabs[item.id]
+          : (item.variants[defaultCardTab] ? defaultCardTab : Object.keys(item.variants)[0]))
+      : null;
+    const displayPrompt = hasVariants ? (item.variants[activeTab] || item.promptEn) : item.promptEn;
+    const variantBadgeHtml = hasVariants ? '<span class="vault-4prov-badge">✨ 4種対応</span>' : '';
+    const variantTabsHtml = hasVariants
+      ? `<div class="vault-card-variant-tabs">${VAULT_VARIANT_KEYS.map(k => {
+          const shortLbl = { flux: 'FLUX', gemini: 'Gemini', alibaba: 'Alibaba', general: '汎用' }[k];
+          const exists = !!item.variants[k];
+          return `<button type="button" class="${activeTab === k ? 'active' : ''}" ${exists ? '' : 'disabled style="opacity:0.4;"'} onclick="switchVaultCardVariant('${escapeAttr(item.id)}', '${k}')">${shortLbl}</button>`;
+        }).join('')}</div>`
+      : '';
     const tagsHtml = (item.tags && item.tags.length)
       ? `<div class="vault-tag-row">${item.tags.map(t => `<span class="vault-tag-chip" onclick="setVaultTagFilter('${escapeAttr(t)}')">#${escapeHtml(t)}</span>`).join('')}</div>`
       : '';
     const memoHtml = item.memoJa
       ? `<div class="vault-card-memo">${escapeHtml(item.memoJa)}</div>`
       : '';
+    const activeProvHint = hasVariants ? `（${VAULT_VARIANT_LABELS[getActiveProviderVariantKey()]}を自動選択）` : '';
     return `
       <div class="vault-card">
         <div class="vault-card-head">
-          <div class="vault-card-title">${escapeHtml(item.title || '無題のプロンプト')}</div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0;">
+            <div class="vault-card-title">${escapeHtml(item.title || '無題のプロンプト')}</div>
+            ${variantBadgeHtml}
+          </div>
           <span class="vault-card-date">${escapeHtml(dateStr)}</span>
         </div>
         ${tagsHtml}
-        <div class="vault-card-prompt">${escapeHtml(item.promptEn)}</div>
+        ${variantTabsHtml}
+        <div class="vault-card-prompt" id="vaultCardPrompt_${escapeAttr(item.id)}">${escapeHtml(displayPrompt)}</div>
         ${memoHtml}
         <div class="vault-card-actions">
-          <button type="button" class="btn btn-primary btn-sm btn-apply-studio" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}')">✨ スタジオに適用</button>
+          <button type="button" class="btn btn-primary btn-sm btn-apply-studio" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}')">✨ スタジオに適用${escapeHtml(activeProvHint)}</button>
           <button type="button" class="btn btn-secondary btn-xs" onclick="copyVaultPrompt('${escapeAttr(item.id)}')">📋 コピー</button>
           <div style="display:flex; gap:6px;">
             <button type="button" class="btn btn-outline btn-xs" style="flex:1;" onclick="openPromptVaultModal('${escapeAttr(item.id)}')">編集</button>
@@ -16604,14 +16927,24 @@ function renderPromptVault() {
   }).join('');
 }
 
+function switchVaultCardVariant(id, variantKey) {
+  if (!appState.vaultCardActiveTabs) appState.vaultCardActiveTabs = {};
+  appState.vaultCardActiveTabs[id] = variantKey;
+  renderPromptVault();
+}
+
 function applyVaultPromptToStudio(id) {
   const item = (appState.promptVault || []).find(x => x.id === id);
   if (!item) return;
 
+  const resolved = resolvePromptForActiveProvider(item.variants, item.promptEn);
+  const chosenEn = resolved.promptEn;
+  if (!chosenEn) return;
+
   const enEl = document.getElementById('optimizedEnglishPromptInput');
-  if (enEl) enEl.value = item.promptEn;
-  appState.optimizedEnglishPrompt = item.promptEn;
-  appState.generatedFilenameBase = deriveEnglishFilenameBase(item.promptEn, item.memoJa || '', 40);
+  if (enEl) enEl.value = chosenEn;
+  appState.optimizedEnglishPrompt = chosenEn;
+  appState.generatedFilenameBase = deriveEnglishFilenameBase(chosenEn, item.memoJa || '', 40);
   appState.englishPromptBoxOpen = true;
 
   const jaEl = document.getElementById('scenePromptInput');
@@ -16630,22 +16963,29 @@ function applyVaultPromptToStudio(id) {
   saveStudioDraftNow();
   switchView('studio');
   setTimeout(() => document.getElementById('englishPromptBoxWrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
-  showToast(`「${item.title}」をスタジオの英語確認欄に適用しました！`);
+  const prefix = resolved.variantLabel ? `[${resolved.variantLabel}] ` : '';
+  showToast(`${prefix}「${item.title}」をスタジオへセットしました！`);
 }
 
 async function copyVaultPrompt(id) {
   const item = (appState.promptVault || []).find(x => x.id === id);
-  if (!item || !item.promptEn) return;
+  if (!item) return;
+  const activeTab = appState.vaultCardActiveTabs && appState.vaultCardActiveTabs[id];
+  const textToCopy = (item.variants && activeTab && item.variants[activeTab])
+    ? item.variants[activeTab]
+    : resolvePromptForActiveProvider(item.variants, item.promptEn).promptEn;
+  if (!textToCopy) return;
+  const label = (item.variants && activeTab && VAULT_VARIANT_LABELS[activeTab]) ? `[${VAULT_VARIANT_LABELS[activeTab]}] ` : '';
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(item.promptEn);
-      showToast('英語プロンプトをコピーしました');
+      await navigator.clipboard.writeText(textToCopy);
+      showToast(`${label}英語プロンプトをコピーしました`);
       return;
     }
   } catch (_) {}
   try {
     const ta = document.createElement('textarea');
-    ta.value = item.promptEn;
+    ta.value = textToCopy;
     ta.style.position = 'fixed';
     ta.style.opacity = '0';
     document.body.appendChild(ta);
@@ -16653,7 +16993,7 @@ async function copyVaultPrompt(id) {
     ta.select();
     document.execCommand('copy');
     ta.remove();
-    showToast('英語プロンプトをコピーしました');
+    showToast(`${label}英語プロンプトをコピーしました`);
   } catch (_) {
     showToast('コピーに失敗しました', true);
   }
@@ -16679,6 +17019,30 @@ function toggleVaultQuickTag(tag) {
   renderVaultQuickTagButtons();
 }
 
+let vaultModalVariantDraft = null;
+let vaultModalActiveTab = 'flux';
+
+function switchVaultModalVariantTab(tabKey) {
+  if (!vaultModalVariantDraft) return;
+  const enEl = document.getElementById('vaultPromptEnInput');
+  if (enEl && vaultModalActiveTab) {
+    vaultModalVariantDraft[vaultModalActiveTab] = enEl.value;
+  }
+  vaultModalActiveTab = VAULT_VARIANT_KEYS.includes(tabKey) ? tabKey : 'flux';
+  if (enEl) enEl.value = vaultModalVariantDraft[vaultModalActiveTab] || '';
+  document.querySelectorAll('#vaultModalVariantTabs button').forEach(b => {
+    b.classList.toggle('active', b.dataset.mtab === vaultModalActiveTab);
+  });
+  const lbl = document.getElementById('vaultPromptEnLabel');
+  if (lbl) lbl.textContent = `英語プロンプト [${VAULT_VARIANT_FULL_LABELS[vaultModalActiveTab]}]`;
+}
+
+function onVaultModalPromptEnInput() {
+  if (!vaultModalVariantDraft) return;
+  const enEl = document.getElementById('vaultPromptEnInput');
+  if (enEl) vaultModalVariantDraft[vaultModalActiveTab] = enEl.value;
+}
+
 function openPromptVaultModal(editId = null, prefill = null) {
   const existing = editId ? (appState.promptVault || []).find(x => x.id === editId) : null;
   appState.editingVaultId = existing ? existing.id : null;
@@ -16688,17 +17052,37 @@ function openPromptVaultModal(editId = null, prefill = null) {
   const jaEl = document.getElementById('vaultMemoJaInput');
   const tagsEl = document.getElementById('vaultTagsInput');
   const headEl = document.getElementById('promptVaultModalTitle');
+  const varWrap = document.getElementById('vaultModalVariantTabsWrap');
+  const enLbl = document.getElementById('vaultPromptEnLabel');
 
   if (headEl) {
     headEl.textContent = existing ? '✎ プロンプトを編集' : '📚 プロンプトを保管庫へ登録';
   }
   if (existing) {
     if (titleEl) titleEl.value = existing.title || '';
-    if (enEl) enEl.value = existing.promptEn || '';
     if (jaEl) jaEl.value = existing.memoJa || '';
     if (tagsEl) tagsEl.value = (existing.tags || []).join(', ');
+    if (existing.variants && Object.keys(existing.variants).length > 0) {
+      vaultModalVariantDraft = {
+        flux: existing.variants.flux || '',
+        gemini: existing.variants.gemini || '',
+        alibaba: existing.variants.alibaba || '',
+        general: existing.variants.general || ''
+      };
+      vaultModalActiveTab = getActiveProviderVariantKey();
+      if (varWrap) varWrap.style.display = 'block';
+      switchVaultModalVariantTab(vaultModalActiveTab);
+    } else {
+      vaultModalVariantDraft = null;
+      if (varWrap) varWrap.style.display = 'none';
+      if (enLbl) enLbl.textContent = '英語プロンプト（本体・必須）';
+      if (enEl) enEl.value = existing.promptEn || '';
+    }
   } else {
     const p = prefill || {};
+    vaultModalVariantDraft = null;
+    if (varWrap) varWrap.style.display = 'none';
+    if (enLbl) enLbl.textContent = '英語プロンプト（本体・必須）';
     if (titleEl) titleEl.value = p.title || '';
     if (enEl) enEl.value = p.promptEn || '';
     if (jaEl) jaEl.value = p.memoJa || '';
@@ -16712,13 +17096,22 @@ function openPromptVaultModal(editId = null, prefill = null) {
 function closePromptVaultModal() {
   document.getElementById('promptVaultModal')?.classList.remove('open');
   appState.editingVaultId = null;
+  vaultModalVariantDraft = null;
 }
 
 function savePromptVaultFromModal() {
   const titleRaw = (document.getElementById('vaultTitleInput')?.value || '').trim();
-  const promptEn = (document.getElementById('vaultPromptEnInput')?.value || '').trim();
+  const enInputVal = (document.getElementById('vaultPromptEnInput')?.value || '').trim();
   const memoJa = (document.getElementById('vaultMemoJaInput')?.value || '').trim();
   const tags = parseVaultTagsInput(document.getElementById('vaultTagsInput')?.value || '');
+
+  let cleanVariants = null;
+  let promptEn = enInputVal;
+  if (vaultModalVariantDraft) {
+    vaultModalVariantDraft[vaultModalActiveTab] = enInputVal;
+    cleanVariants = sanitizeVaultVariants(vaultModalVariantDraft);
+    promptEn = (cleanVariants && (cleanVariants.general || cleanVariants.flux || cleanVariants.gemini || cleanVariants.alibaba)) || enInputVal;
+  }
 
   if (!promptEn) {
     showToast('英語プロンプト（本体）を入力してください', true);
@@ -16734,6 +17127,7 @@ function savePromptVaultFromModal() {
     if (target) {
       target.title = title;
       target.promptEn = promptEn;
+      target.variants = cleanVariants;
       target.memoJa = memoJa;
       target.tags = tags;
       target.updatedAt = now;
@@ -16744,6 +17138,7 @@ function savePromptVaultFromModal() {
       id: 'pv_' + now + '_' + Math.random().toString(36).slice(2, 6),
       title,
       promptEn,
+      variants: cleanVariants,
       memoJa,
       tags,
       createdAt: now,
@@ -21245,10 +21640,11 @@ async function initApp() {
   }
 }
 
-// ==================== PROMPT VAULT: PROMPT GENERATOR ====================
+// ==================== PROMPT VAULT: 4-PROVIDER PROMPT GENERATOR ====================
 let vaultGenState = {
-  provider: 'flux',
   detail: 'standard',
+  activeTab: 'flux',
+  variants: { flux: '', gemini: '', alibaba: '', general: '' },
   isBusy: false
 };
 
@@ -21261,13 +21657,6 @@ function toggleVaultGenerator(forceOpen = null) {
   if (badge) badge.textContent = shouldOpen ? '閉じる' : '開く';
 }
 
-function selectVaultGenProvider(prov) {
-  vaultGenState.provider = ['flux', 'gemini', 'alibaba', 'general'].includes(prov) ? prov : 'flux';
-  document.querySelectorAll('#vaultGenProviderSeg button').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.vprov === vaultGenState.provider);
-  });
-}
-
 function selectVaultGenDetail(detail) {
   vaultGenState.detail = ['concise', 'standard', 'ultra'].includes(detail) ? detail : 'standard';
   document.querySelectorAll('#vaultGenDetailSeg button').forEach(btn => {
@@ -21275,27 +21664,44 @@ function selectVaultGenDetail(detail) {
   });
 }
 
-function buildVaultGeneratorSystemInstruction(provider, detail) {
-  const detailRules = {
-    concise: 'Keep the English prompt concise and punchy (around 25–45 words, 1–2 tight sentences focusing on core subject, lighting, and mood).',
-    standard: 'Write a well-balanced, vivid English prompt (around 55–95 words) covering subject, environment, lighting, composition, texture, and atmosphere.',
-    ultra: 'Write an ultra-detailed, richly descriptive English prompt (around 110–170 words) with meticulous attention to micro-textures, lighting physics, lens/depth of field, color palette, environmental storytelling, and composition.'
-  }[detail] || 'Write a well-balanced, vivid English prompt (around 55–95 words).';
+function switchVaultGenResultTab(tabKey) {
+  const enEl = document.getElementById('vaultGenResultEn');
+  if (enEl && vaultGenState.activeTab) {
+    vaultGenState.variants[vaultGenState.activeTab] = enEl.value;
+  }
+  vaultGenState.activeTab = VAULT_VARIANT_KEYS.includes(tabKey) ? tabKey : 'flux';
+  if (enEl) enEl.value = vaultGenState.variants[vaultGenState.activeTab] || '';
+  document.querySelectorAll('#vaultGenResultTabs button').forEach(b => {
+    b.classList.toggle('active', b.dataset.vtab === vaultGenState.activeTab);
+  });
+  const lbl = document.getElementById('vaultGenResultEnLabel');
+  if (lbl) lbl.textContent = `生成プロンプト [${VAULT_VARIANT_FULL_LABELS[vaultGenState.activeTab]}・編集可]`;
+}
 
-  const providerRules = {
-    flux: 'Target model: FLUX (RunPod / fal.ai). Write fluent, natural descriptive English prose describing subject, materials/textures, lighting, lens/camera feel, and composition. STRICTLY FORBIDDEN: Stable Diffusion quality buzzwords or tag lists ("masterpiece", "best quality", "8k", "ultra detailed", "photorealistic", "trending on artstation") and weighted parentheses like (word:1.2).',
-    gemini: 'Target model: Gemini / Imagen. Write well-structured, coherent descriptive English sentences clearly stating scene intent, spatial relationships between subject and background, mood, lighting direction, and photographic or artistic style.',
-    alibaba: 'Target model: Alibaba (Wanx / Qwen). Write well-organized, clear, concrete English descriptions with crisp visual hierarchy, faithfully preserving East Asian / Japanese cultural aesthetics, wardrobe, signage, or art style nuances when relevant.',
-    general: 'Target model: General high-quality image generation models. Write clean, versatile, natural descriptive English that works reliably across modern diffusion and multimodal image models without spammy buzzword tags.'
-  }[provider] || 'Write clean, natural descriptive English.';
+function onVaultGenResultInput() {
+  const enEl = document.getElementById('vaultGenResultEn');
+  if (enEl) {
+    vaultGenState.variants[vaultGenState.activeTab] = enEl.value;
+  }
+}
+
+function buildVaultGenerator4ProviderInstruction(detail) {
+  const detailRules = {
+    concise: 'Keep each prompt concise and punchy (around 25–45 words, 1–2 tight sentences focusing on core subject, lighting, and mood).',
+    standard: 'Write each prompt as a well-balanced, vivid description (around 55–90 words) covering subject, environment, lighting, composition, texture, and atmosphere.',
+    ultra: 'Write each prompt as an ultra-detailed, richly descriptive passage (around 105–155 words) with meticulous attention to textures, lighting, color palette, environmental storytelling, and composition.'
+  }[detail] || 'Write each prompt as a well-balanced, vivid description (around 55–90 words).';
 
   return [
     'You are an expert AI image-generation prompt architect.',
-    'Convert the user keywords/notes (which may be in Japanese or English) into a high-impact English image generation prompt.',
-    providerRules,
+    'Convert the user keywords/notes (Japanese or English) into FOUR tailored English image-generation prompts in a single response:',
+    '1. "flux": Optimized for FLUX (RunPod / fal.ai). Fluent, natural descriptive English prose detailing subject, textures, light, composition, and mood. STRICTLY FORBIDDEN: SD buzzword tag lists ("masterpiece", "best quality", "8k", "ultra detailed", "photorealistic") and weighted parentheses like (word:1.2).',
+    '2. "gemini": Optimized for Gemini / Imagen. Well-structured, coherent descriptive English sentences clearly stating scene intent, spatial relationships between subject and background, mood, lighting direction, and visual style.',
+    '3. "alibaba": Optimized for Alibaba (Wanx / Qwen). Well-organized, concise, crystal-clear English description with unmistakable visual hierarchy, faithfully preserving East Asian / Japanese cultural aesthetics when relevant.',
+    '4. "general": Clean, versatile, high-quality standard English prompt suitable for any modern image generation model.',
     detailRules,
     'Return ONLY valid JSON with this exact schema:',
-    '{"prompt_en":"...","title_ja":"Short Japanese title (8-22 chars)","tags":["JapaneseTag1","JapaneseTag2","JapaneseTag3"]}',
+    '{"variants":{"flux":"...","gemini":"...","alibaba":"...","general":"..."},"title_ja":"Short Japanese title (8-22 chars)","tags":["JapaneseTag1","JapaneseTag2","JapaneseTag3"]}',
     'Do not include markdown code fences or commentary outside the JSON object.'
   ].join('\n');
 }
@@ -21322,12 +21728,12 @@ async function generateVaultPrompt() {
   if (btn) {
     btn.disabled = true;
     btn.classList.add('is-busy');
-    btn.innerHTML = '<span class="btn-mini-spinner"></span><span>英語プロンプトを作成中…</span>';
+    btn.innerHTML = '<span class="btn-mini-spinner"></span><span>4プロバイダ分を同時生成中…</span>';
   }
 
   try {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
-    const sysInst = buildVaultGeneratorSystemInstruction(vaultGenState.provider, vaultGenState.detail);
+    const sysInst = buildVaultGenerator4ProviderInstruction(vaultGenState.detail);
     const data = await safeFetchJson(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -21337,11 +21743,11 @@ async function generateVaultPrompt() {
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
         generationConfig: {
           temperature: 0.55,
-          maxOutputTokens: 700,
+          maxOutputTokens: 1600,
           responseMimeType: 'application/json'
         }
       })
-    }, 'gemini', 45000);
+    }, 'gemini', 55000);
 
     const rawText = (data?.candidates?.[0]?.content?.parts || [])
       .map(p => p.text || '').join('').trim();
@@ -21358,31 +21764,39 @@ async function generateVaultPrompt() {
       }
     }
 
-    const promptEn = (parsed?.prompt_en || rawText).trim();
+    const vObj = (parsed && parsed.variants && typeof parsed.variants === 'object') ? parsed.variants : (parsed || {});
+    const fallbackSingle = String(vObj.general || vObj.flux || vObj.gemini || vObj.alibaba || parsed?.prompt_en || rawText).trim();
+    vaultGenState.variants = {
+      flux: String(vObj.flux || fallbackSingle).trim(),
+      gemini: String(vObj.gemini || fallbackSingle).trim(),
+      alibaba: String(vObj.alibaba || fallbackSingle).trim(),
+      general: String(vObj.general || fallbackSingle).trim()
+    };
+
     const titleJa = (parsed?.title_ja || keywords.slice(0, 22)).trim();
     const tagsArr = Array.isArray(parsed?.tags)
       ? parsed.tags.map(t => String(t).trim()).filter(Boolean).slice(0, 6)
       : [];
 
-    const provTagMap = { flux: 'FLUX', gemini: 'Gemini', alibaba: 'Alibaba', general: '汎用' };
-    const provTag = provTagMap[vaultGenState.provider];
-    if (provTag && !tagsArr.includes(provTag)) tagsArr.unshift(provTag);
-
     const resBox = document.getElementById('vaultGenResultBox');
-    const enEl = document.getElementById('vaultGenResultEn');
     const titleEl = document.getElementById('vaultGenTitleInput');
     const tagsEl = document.getElementById('vaultGenTagsInput');
-    if (enEl) enEl.value = promptEn;
     if (titleEl) titleEl.value = titleJa;
     if (tagsEl) tagsEl.value = tagsArr.join(', ');
+
+    // Auto-select tab matching current studio provider
+    vaultGenState.activeTab = getActiveProviderVariantKey();
+    const enEl = document.getElementById('vaultGenResultEn');
+    if (enEl) enEl.value = vaultGenState.variants[vaultGenState.activeTab] || '';
+    switchVaultGenResultTab(vaultGenState.activeTab);
     if (resBox) resBox.style.display = 'flex';
 
     appState.estCost += estimateGeminiFlashTextCost(data?.usageMetadata);
     saveMeta();
     updateStatsUI();
-    showToast('英語プロンプトを生成しました！');
+    showToast('4プロバイダ分の英語プロンプトを同時に生成しました！');
   } catch (err) {
-    console.error('Vault prompt generation error:', err);
+    console.error('Vault 4-provider prompt generation error:', err);
     showToast('プロンプト生成エラー: ' + (err.message || '失敗しました'), true);
     showAiErrorModal('プロンプトジェネレーター エラー', err);
   } finally {
@@ -21390,26 +21804,29 @@ async function generateVaultPrompt() {
     if (btn) {
       btn.disabled = false;
       btn.classList.remove('is-busy');
-      btn.innerHTML = origHtml || '✨ Geminiで英語プロンプトを生成';
+      btn.innerHTML = origHtml || '✨ 4プロバイダ分を同時に生成 (Gemini)';
     }
   }
 }
 
 function saveVaultGenToVault() {
-  const promptEn = (document.getElementById('vaultGenResultEn')?.value || '').trim();
-  if (!promptEn) {
+  onVaultGenResultInput();
+  const cleanVariants = sanitizeVaultVariants(vaultGenState.variants);
+  if (!cleanVariants) {
     showToast('先にプロンプトを生成してください', true);
     return;
   }
+  const primaryPrompt = cleanVariants.general || cleanVariants.flux || cleanVariants.gemini || cleanVariants.alibaba;
   const memoJa = (document.getElementById('vaultGenKeywordsInput')?.value || '').trim();
   const titleRaw = (document.getElementById('vaultGenTitleInput')?.value || '').trim();
   const tags = parseVaultTagsInput(document.getElementById('vaultGenTagsInput')?.value || '');
-  const title = titleRaw.slice(0, 80) || (memoJa ? memoJa.slice(0, 24) : promptEn.slice(0, 28));
+  const title = titleRaw.slice(0, 80) || (memoJa ? memoJa.slice(0, 24) : primaryPrompt.slice(0, 28));
   const now = Date.now();
   const rec = {
     id: 'pv_' + now + '_' + Math.random().toString(36).slice(2, 6),
     title,
-    promptEn,
+    promptEn: primaryPrompt,
+    variants: cleanVariants,
     memoJa,
     tags,
     createdAt: now,
@@ -21418,21 +21835,22 @@ function saveVaultGenToVault() {
   appState.promptVault = [rec, ...(appState.promptVault || [])];
   saveMeta();
   renderPromptVault();
-  showToast(`「${title}」を保管庫に保存しました！`);
+  showToast(`「${title}」（4プロバイダ対応）を保管庫に保存しました！`);
 }
 
 function applyVaultGenToStudio() {
-  const promptEn = (document.getElementById('vaultGenResultEn')?.value || '').trim();
-  if (!promptEn) {
+  onVaultGenResultInput();
+  const resolved = resolvePromptForActiveProvider(vaultGenState.variants, '');
+  if (!resolved.promptEn) {
     showToast('先にプロンプトを生成してください', true);
     return;
   }
   const memoJa = (document.getElementById('vaultGenKeywordsInput')?.value || '').trim();
 
   const enEl = document.getElementById('optimizedEnglishPromptInput');
-  if (enEl) enEl.value = promptEn;
-  appState.optimizedEnglishPrompt = promptEn;
-  appState.generatedFilenameBase = deriveEnglishFilenameBase(promptEn, memoJa, 40);
+  if (enEl) enEl.value = resolved.promptEn;
+  appState.optimizedEnglishPrompt = resolved.promptEn;
+  appState.generatedFilenameBase = deriveEnglishFilenameBase(resolved.promptEn, memoJa, 40);
   appState.englishPromptBoxOpen = true;
 
   const jaEl = document.getElementById('scenePromptInput');
@@ -21451,19 +21869,21 @@ function applyVaultGenToStudio() {
   saveStudioDraftNow();
   switchView('studio');
   setTimeout(() => document.getElementById('englishPromptBoxWrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
-  showToast('生成プロンプトをスタジオへセットしました！');
+  showToast(`[${resolved.variantLabel || '汎用'}] プロンプトをスタジオへセットしました！`);
 }
 
 async function copyVaultGenResult() {
-  const promptEn = (document.getElementById('vaultGenResultEn')?.value || '').trim();
+  onVaultGenResultInput();
+  const promptEn = (vaultGenState.variants[vaultGenState.activeTab] || '').trim();
   if (!promptEn) {
     showToast('コピーするプロンプトがありません', true);
     return;
   }
+  const label = VAULT_VARIANT_LABELS[vaultGenState.activeTab] || '';
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       await navigator.clipboard.writeText(promptEn);
-      showToast('英語プロンプトをコピーしました');
+      showToast(`[${label}] プロンプトをコピーしました`);
       return;
     }
   } catch (_) {}
@@ -21473,7 +21893,7 @@ async function copyVaultGenResult() {
       ta.select();
       document.execCommand('copy');
       ta.blur();
-      showToast('英語プロンプトをコピーしました');
+      showToast(`[${label}] プロンプトをコピーしました`);
     }
   } catch (_) {
     showToast('コピーに失敗しました', true);
