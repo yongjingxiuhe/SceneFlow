@@ -4765,6 +4765,649 @@
   color: #fde68a !important;
 }
 
+
+    /* ==================== BUILT-IN PROMPT TEMPLATES (v34) ==================== */
+    .vault-subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 12px;
+    }
+    .vault-subtab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .vault-subtab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .vault-subtab-btn.active {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.24), rgba(139, 92, 246, 0.22));
+      border-color: rgba(96, 165, 250, 0.55);
+      color: #f8fafc;
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.18);
+    }
+    .vault-subtab-count {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+    }
+    .vault-subtab-btn.active .vault-subtab-count {
+      background: rgba(59, 130, 246, 0.35);
+      color: #e0f2fe;
+    }
+    .vault-pane {
+      display: none;
+    }
+    .vault-pane.active {
+      display: block;
+    }
+
+    .tpl-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .tpl-cat-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .tpl-cat-chip {
+      appearance: none;
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tpl-cat-chip:hover {
+      border-color: var(--border-light);
+      color: var(--text);
+    }
+    .tpl-cat-chip.active {
+      background: var(--primary-soft);
+      border-color: rgba(59, 130, 246, 0.65);
+      color: #dbeafe;
+    }
+
+    .tpl-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+    }
+    .tpl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.16s ease, transform 0.14s ease, background 0.16s ease;
+      text-align: left;
+    }
+    .tpl-card:hover {
+      border-color: rgba(96, 165, 250, 0.6);
+      background: var(--surface-2);
+      transform: translateY(-1px);
+    }
+    .tpl-card:active {
+      transform: translateY(0);
+    }
+    .tpl-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .tpl-card-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.32;
+    }
+    .tpl-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    .tpl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      line-height: 1.3;
+    }
+    .tpl-badge-cat {
+      background: rgba(59, 130, 246, 0.14);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: #bfdbfe;
+    }
+    .tpl-badge-aspect {
+      background: rgba(139, 92, 246, 0.14);
+      border-color: rgba(139, 92, 246, 0.35);
+      color: #ddd6fe;
+    }
+    .tpl-badge-trans {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.42);
+      color: #a7f3d0;
+    }
+    .tpl-card-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Template Fill Modal */
+    .tpl-fill-subtitle {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin: -2px 0 10px 0;
+    }
+    .tpl-fill-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 11px;
+    }
+    .tpl-fill-field label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+    }
+    .tpl-fill-opt-tag {
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .tpl-preview-box {
+      background: rgba(11, 15, 25, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+    }
+    .tpl-preview-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .tpl-preview-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      line-height: 1.48;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+    .tpl-meta-box {
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tpl-meta-check-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    .tpl-meta-check-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+    .tpl-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tpl-modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tpl-modal-actions .btn {
+      white-space: normal;
+      line-height: 1.3;
+      word-break: break-word;
+      text-align: center;
+      justify-content: center;
+    }
+    .tpl-modal-sub-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .tpl-grid {
+        grid-template-columns: 1fr;
+      }
+      .tpl-modal-sub-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  
+/* ==================== STYLE KIT (v35) ==================== */
+.style-kit-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.style-kit-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.style-kit-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.style-kit-bar-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.style-kit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.style-kit-badge.active {
+  color: #f8fafc;
+  background: rgba(139, 92, 246, 0.22);
+  border-color: rgba(139, 92, 246, 0.55);
+}
+.style-kit-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--accent);
+}
+.style-kit-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.style-kit-sample-link {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: rgba(59, 130, 246, 0.10);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  font-size: 0.72rem;
+}
+.style-kit-sample-link.visible {
+  display: flex;
+}
+.style-kit-sample-link-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.style-kit-sample-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+.style-kit-sample-status {
+  color: #bfdbfe;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.style-kit-sample-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 0.71rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.style-kit-sample-toggle input {
+  accent-color: var(--primary);
+  width: 15px;
+  height: 15px;
+}
+
+/* Style Kit Picker Modal */
+.style-kit-modal-box {
+  max-width: 640px;
+  width: min(96vw, 640px);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+}
+.style-kit-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.style-kit-search-input {
+  flex: 1;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 9px 12px;
+  font-size: 0.84rem;
+  outline: none;
+}
+.style-kit-search-input:focus {
+  border-color: var(--primary);
+}
+.style-kit-cat-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.style-kit-cat-tab {
+  flex-shrink: 0;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.style-kit-cat-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+.style-kit-cat-tab.mystyle-tab.active {
+  background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+  border-color: #8b5cf6;
+}
+.style-kit-grid-wrap {
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 2px;
+  min-height: 220px;
+}
+.style-kit-mystyle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.10);
+  border: 1px dashed rgba(139, 92, 246, 0.42);
+}
+.style-kit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.style-kit-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--sk-accent, #8b5cf6);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+  color: var(--text);
+  min-width: 0;
+}
+.style-kit-card:hover {
+  border-color: var(--border-light);
+  background: #212c42;
+}
+.style-kit-card.selected {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.35);
+  background: rgba(139, 92, 246, 0.16);
+}
+.style-kit-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.style-kit-card-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.16);
+  padding: 2px 6px;
+  border-radius: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.style-kit-card-icon {
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.style-kit-card-name {
+  font-size: 0.80rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  word-break: break-word;
+}
+.style-kit-card-desc {
+  font-size: 0.70rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.style-kit-card-thumb {
+  width: 100%;
+  height: 76px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  margin-bottom: 2px;
+}
+.style-kit-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+.style-kit-mode-pill {
+  font-size: 0.64rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text-muted);
+}
+.style-kit-mystyle-ops {
+  display: flex;
+  gap: 4px;
+}
+.style-kit-mini-btn {
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border-light);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.66rem;
+  cursor: pointer;
+}
+.style-kit-mini-btn:hover {
+  color: var(--text);
+  border-color: var(--primary);
+}
+.style-kit-mini-btn.danger:hover {
+  color: #fecaca;
+  border-color: var(--danger);
+}
+/* My Style Editor Modal */
+.mystyle-img-preview-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px dashed var(--border-light);
+  margin-bottom: 8px;
+}
+.mystyle-img-preview {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.mystyle-img-empty {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px dashed var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.mystyle-img-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+
 </style>
 </head>
 <body>
@@ -4797,88 +5440,117 @@
 <main>
   <!-- ==================== VIEW 0: PROMPT VAULT ==================== -->
   <section id="view-vault" class="view">
-    <div class="vault-header-row">
-      <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-        <h2 style="margin:0; font-size:1.02rem; font-weight:800;">📚 プロンプト保管庫（ライブラリ）</h2>
-        <span id="vaultCountBadge" class="meta-badge">0件</span>
-      </div>
-      <button type="button" class="btn btn-primary btn-sm" onclick="openPromptVaultModal(null)">＋ 新規プロンプトを登録</button>
+    <div id="vaultSubTabs" class="vault-subtabs" role="tablist" aria-label="保管庫切替">
+      <button type="button" class="vault-subtab-btn active" data-vsub="my" role="tab" aria-selected="true" onclick="switchVaultSubTab('my')">
+        <span>📚 マイ保管庫</span>
+        <span id="vaultSubCountMy" class="vault-subtab-count">0</span>
+      </button>
+      <button type="button" class="vault-subtab-btn" data-vsub="templates" role="tab" aria-selected="false" onclick="switchVaultSubTab('templates')">
+        <span>📋 テンプレート</span>
+        <span id="vaultSubCountTpl" class="vault-subtab-count">60</span>
+      </button>
     </div>
 
-    <!-- Collapsible Prompt Generator -->
-    <div id="vaultGeneratorPanel" class="vault-gen-panel collapsed">
-      <div class="vault-gen-head" onclick="toggleVaultGenerator()">
-        <div class="vault-gen-head-left">
-          <span class="vault-gen-caret">▾</span>
-          <span class="vault-gen-title">✨ プロンプトジェネレーター</span>
-          <span class="vault-gen-sub">単語・メモから英語プロンプト自動作成</span>
+    <!-- PANE 1: MY VAULT (EXISTING) -->
+    <div id="vaultMyPane" class="vault-pane active">
+      <div class="vault-header-row">
+        <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+          <h2 style="margin:0; font-size:1.02rem; font-weight:800;">📚 プロンプト保管庫（ライブラリ）</h2>
+          <span id="vaultCountBadge" class="meta-badge">0件</span>
         </div>
-        <span id="vaultGenToggleBadge" class="meta-badge" style="flex-shrink:0;">開く</span>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openPromptVaultModal(null)">＋ 新規プロンプトを登録</button>
       </div>
-      <div class="vault-gen-body">
-        <div>
-          <label class="vault-gen-label" for="vaultGenKeywordsInput">キーワード・イメージメモ（日本語・箇条書きOK）</label>
-          <textarea id="vaultGenKeywordsInput" class="form-textarea" style="min-height:66px;" placeholder="例：雨の夜の渋谷、サイバーパンク、透明な傘を持つ女性、ネオン反射"></textarea>
-        </div>
 
-        <div class="vault-gen-info-note">
-          ✨ 1回の実行で <strong>FLUX / Gemini / Alibaba / 汎用</strong> の4プロバイダ最適化プロンプトを同時に生成・まとめて保管します。スタジオへセット時は選択中のプロバイダ版を自動で呼び出します。
-        </div>
-
-        <div>
-          <span class="vault-gen-label">詳細度</span>
-          <div id="vaultGenDetailSeg" class="vault-gen-seg cols-3">
-            <button type="button" data-vdet="concise" onclick="selectVaultGenDetail('concise')">簡潔</button>
-            <button type="button" data-vdet="standard" class="active" onclick="selectVaultGenDetail('standard')">標準</button>
-            <button type="button" data-vdet="ultra" onclick="selectVaultGenDetail('ultra')">超詳細</button>
+      <!-- Collapsible Prompt Generator -->
+      <div id="vaultGeneratorPanel" class="vault-gen-panel collapsed">
+        <div class="vault-gen-head" onclick="toggleVaultGenerator()">
+          <div class="vault-gen-head-left">
+            <span class="vault-gen-caret">▾</span>
+            <span class="vault-gen-title">✨ プロンプトジェネレーター</span>
+            <span class="vault-gen-sub">単語・メモから英語プロンプト自動作成</span>
           </div>
+          <span id="vaultGenToggleBadge" class="meta-badge" style="flex-shrink:0;">開く</span>
         </div>
-
-        <button type="button" id="vaultGenRunBtn" class="btn btn-primary btn-sm" onclick="generateVaultPrompt()">
-          ✨ 4プロバイダ分を同時に生成 (Gemini)
-        </button>
-
-        <div id="vaultGenResultBox" class="vault-gen-result-box" style="display:none;">
+        <div class="vault-gen-body">
           <div>
-            <span class="vault-gen-label">プロバイダ別プレビュー・個別編集</span>
-            <div id="vaultGenResultTabs" class="vault-variant-tabs">
-              <button type="button" class="vault-variant-tab active" data-vtab="flux" onclick="switchVaultGenResultTab('flux')">FLUX</button>
-              <button type="button" class="vault-variant-tab" data-vtab="gemini" onclick="switchVaultGenResultTab('gemini')">Gemini</button>
-              <button type="button" class="vault-variant-tab" data-vtab="alibaba" onclick="switchVaultGenResultTab('alibaba')">Alibaba</button>
-              <button type="button" class="vault-variant-tab" data-vtab="general" onclick="switchVaultGenResultTab('general')">汎用</button>
-            </div>
+            <label class="vault-gen-label" for="vaultGenKeywordsInput">キーワード・イメージメモ（日本語・箇条書きOK）</label>
+            <textarea id="vaultGenKeywordsInput" class="form-textarea" style="min-height:66px;" placeholder="例：雨の夜の渋谷、サイバーパンク、透明な傘を持つ女性、ネオン反射"></textarea>
           </div>
+
+          <div class="vault-gen-info-note">
+            ✨ 1回の実行で <strong>FLUX / Gemini / Alibaba / 汎用</strong> の4プロバイダ最適化プロンプトを同時に生成・まとめて保管します。スタジオへセット時は選択中のプロバイダ版を自動で呼び出します。
+          </div>
+
           <div>
-            <label class="vault-gen-label" for="vaultGenResultEn" id="vaultGenResultEnLabel">生成プロンプト [FLUX (RunPod / fal.ai) 用・編集可]</label>
-            <textarea id="vaultGenResultEn" class="form-textarea" style="min-height:96px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" oninput="onVaultGenResultInput()"></textarea>
-          </div>
-          <div class="vault-gen-meta-grid">
-            <div>
-              <label class="vault-gen-label" for="vaultGenTitleInput">保管庫タイトル案</label>
-              <input type="text" id="vaultGenTitleInput" class="form-input" placeholder="例：雨の渋谷サイバーパンク">
-            </div>
-            <div>
-              <label class="vault-gen-label" for="vaultGenTagsInput">タグ案（カンマ区切り）</label>
-              <input type="text" id="vaultGenTagsInput" class="form-input" placeholder="例：夜景, サイバーパンク, 人物">
+            <span class="vault-gen-label">詳細度</span>
+            <div id="vaultGenDetailSeg" class="vault-gen-seg cols-3">
+              <button type="button" data-vdet="concise" onclick="selectVaultGenDetail('concise')">簡潔</button>
+              <button type="button" data-vdet="standard" class="active" onclick="selectVaultGenDetail('standard')">標準</button>
+              <button type="button" data-vdet="ultra" onclick="selectVaultGenDetail('ultra')">超詳細</button>
             </div>
           </div>
-          <div class="vault-gen-actions">
-            <button type="button" class="btn btn-primary btn-xs" onclick="saveVaultGenToVault()">📚 4種を保管庫へ</button>
-            <button type="button" class="btn btn-secondary btn-xs" onclick="applyVaultGenToStudio()">🚀 スタジオへセット</button>
-            <button type="button" class="btn btn-outline btn-xs" onclick="copyVaultGenResult()">📋 コピー</button>
+
+          <button type="button" id="vaultGenRunBtn" class="btn btn-primary btn-sm" onclick="generateVaultPrompt()">
+            ✨ 4プロバイダ分を同時に生成 (Gemini)
+          </button>
+
+          <div id="vaultGenResultBox" class="vault-gen-result-box" style="display:none;">
+            <div>
+              <span class="vault-gen-label">プロバイダ別プレビュー・個別編集</span>
+              <div id="vaultGenResultTabs" class="vault-variant-tabs">
+                <button type="button" class="vault-variant-tab active" data-vtab="flux" onclick="switchVaultGenResultTab('flux')">FLUX</button>
+                <button type="button" class="vault-variant-tab" data-vtab="gemini" onclick="switchVaultGenResultTab('gemini')">Gemini</button>
+                <button type="button" class="vault-variant-tab" data-vtab="alibaba" onclick="switchVaultGenResultTab('alibaba')">Alibaba</button>
+                <button type="button" class="vault-variant-tab" data-vtab="general" onclick="switchVaultGenResultTab('general')">汎用</button>
+              </div>
+            </div>
+            <div>
+              <label class="vault-gen-label" for="vaultGenResultEn" id="vaultGenResultEnLabel">生成プロンプト [FLUX (RunPod / fal.ai) 用・編集可]</label>
+              <textarea id="vaultGenResultEn" class="form-textarea" style="min-height:96px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" oninput="onVaultGenResultInput()"></textarea>
+            </div>
+            <div class="vault-gen-meta-grid">
+              <div>
+                <label class="vault-gen-label" for="vaultGenTitleInput">保管庫タイトル案</label>
+                <input type="text" id="vaultGenTitleInput" class="form-input" placeholder="例：雨の渋谷サイバーパンク">
+              </div>
+              <div>
+                <label class="vault-gen-label" for="vaultGenTagsInput">タグ案（カンマ区切り）</label>
+                <input type="text" id="vaultGenTagsInput" class="form-input" placeholder="例：夜景, サイバーパンク, 人物">
+              </div>
+            </div>
+            <div class="vault-gen-actions">
+              <button type="button" class="btn btn-primary btn-xs" onclick="saveVaultGenToVault()">📚 4種を保管庫へ</button>
+              <button type="button" class="btn btn-secondary btn-xs" onclick="applyVaultGenToStudio()">🚀 スタジオへセット</button>
+              <button type="button" class="btn btn-outline btn-xs" onclick="copyVaultGenResult()">📋 コピー</button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="vault-toolbar">
-      <div class="search-box">
-        <input type="text" id="vaultSearchInput" placeholder="タイトル・英語プロンプト・日本語メモ・タグで検索…" oninput="renderPromptVault()">
+      <div class="vault-toolbar">
+        <div class="search-box">
+          <input type="text" id="vaultSearchInput" placeholder="タイトル・英語プロンプト・日本語メモ・タグで検索…" oninput="renderPromptVault()">
+        </div>
+        <div class="tab-group" id="vaultTagFilterBar"></div>
       </div>
-      <div class="tab-group" id="vaultTagFilterBar"></div>
+
+      <div id="promptVaultList" class="vault-grid"></div>
     </div>
 
-    <div id="promptVaultList" class="vault-grid"></div>
+    <!-- PANE 2: BUILT-IN TEMPLATES (60) -->
+    <div id="vaultTemplatesPane" class="vault-pane">
+      <div class="tpl-toolbar">
+        <div class="search-box">
+          <input type="text" id="tplSearchInput" placeholder="テンプレート名・用途・カテゴリ・タグで検索…" oninput="renderTemplateLibrary()">
+        </div>
+        <div id="tplCatChips" class="tpl-cat-bar" role="tablist" aria-label="テンプレートカテゴリ"></div>
+      </div>
+      <div class="tpl-summary-row">
+        <span id="tplResultCountText">60件のテンプレート</span>
+        <span>タップして穴埋め・スタジオ反映</span>
+      </div>
+      <div id="tplGrid" class="tpl-grid"></div>
+    </div>
   </section>
 
   <!-- ==================== VIEW 1: GALLERY ==================== -->
@@ -5143,6 +5815,30 @@
               <div class="ref-quick-title">🪄 部分修正・合成クイック指示（タップでプロンプト欄へ挿入）</div>
               <div id="refQuickTemplatesList" class="chip-list"></div>
             </div>
+          </div>
+        </div>
+
+        <!-- Section 4.5: スタイルタグ（Style Kit）(v35) -->
+        <div id="studioStyleKitBar" class="style-kit-bar">
+          <div class="style-kit-bar-row">
+            <div class="style-kit-bar-left">
+              <span class="style-kit-bar-label">🎨 スタイルタグ</span>
+              <span id="studioStyleTagBadge" class="style-kit-badge" onclick="openStyleKitPickerModal()" style="cursor:pointer;" title="クリックしてスタイルタグを選択">なし</span>
+            </div>
+            <div class="style-kit-bar-actions">
+              <button type="button" class="btn btn-secondary btn-xs" onclick="openStyleKitPickerModal()">選択</button>
+              <button type="button" id="studioStyleTagClearBtn" class="btn btn-outline btn-xs" style="display:none;" onclick="clearSelectedStyleTag()">×解除</button>
+            </div>
+          </div>
+          <div id="studioStyleSampleLinkRow" class="style-kit-sample-link">
+            <div class="style-kit-sample-link-left">
+              <img id="studioStyleSampleThumb" class="style-kit-sample-thumb" src="" alt="見本画像">
+              <span id="studioStyleSampleStatus" class="style-kit-sample-status">🖼 見本画像連動中</span>
+            </div>
+            <label class="style-kit-sample-toggle">
+              <input type="checkbox" id="styleTagUseSampleToggle" checked onchange="toggleStyleTagUseSampleImg(this.checked)">
+              <span>画風参照に連動</span>
+            </label>
           </div>
         </div>
 
@@ -6634,6 +7330,138 @@
   </div>
 </div>
 
+
+<!-- ==================== MODAL: BUILT-IN TEMPLATE FILL (v34) ==================== -->
+<div id="templateFillModal" class="modal-backdrop" style="z-index:252;" onclick="if(event.target===this) closeTemplateFillModal()">
+  <div class="modal-box" style="max-width:540px;">
+    <div class="modal-header">
+      <h3 id="tplModalTitle" style="font-size:0.96rem; line-height:1.35;">📋 テンプレート</h3>
+      <button type="button" class="close-btn" onclick="closeTemplateFillModal()">×</button>
+    </div>
+    <p id="tplModalDesc" class="tpl-fill-subtitle"></p>
+
+    <div id="tplFillFields" class="tpl-fill-fields"></div>
+
+    <div class="tpl-preview-box">
+      <div class="tpl-preview-label">
+        <span>📝 組み立てプレビュー（英語ベース）</span>
+        <span id="tplPreviewHint">未入力項目は自動補完・省略</span>
+      </div>
+      <div id="tplPreviewText" class="tpl-preview-text"></div>
+    </div>
+
+    <div class="tpl-meta-box">
+      <label class="tpl-meta-check-label">
+        <input type="checkbox" id="tplAutoApplyMetaCheck" checked>
+        <span>推奨設定をスタジオへ自動反映</span>
+      </label>
+      <div id="tplMetaPills" class="tpl-meta-pills"></div>
+    </div>
+
+    <div class="tpl-modal-actions">
+      <button type="button" id="tplOptimizeBtn" class="btn btn-primary" onclick="optimizeAndApplyTemplateToStudio()">
+        ✨ 最適化してスタジオへセット
+      </button>
+      <div class="tpl-modal-sub-actions">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="applyTemplateDirectlyToStudio()">
+          そのままスタジオへセット
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="saveTemplateToMyVault()">
+          📚 マイ保管庫へ保存
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: STYLE KIT PICKER (v35) ==================== -->
+<div id="styleKitPickerModal" class="modal-backdrop" style="z-index:249;" onclick="if(event.target===this) closeStyleKitPickerModal()">
+  <div class="modal-box style-kit-modal-box">
+    <div class="modal-header">
+      <h3>🎨 スタイルタグ（Style Kit）</h3>
+      <button type="button" class="icon-btn" onclick="closeStyleKitPickerModal()" aria-label="閉じる">✕</button>
+    </div>
+    <div class="style-kit-search-row">
+      <input type="text" id="styleKitSearchInput" class="style-kit-search-input" placeholder="タグ名・@ID・キーワードで検索…" oninput="onStyleKitSearchInput(this.value)">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="openMyStyleModal(null)" title="新しいマイスタイルを作成">＋ マイスタイル</button>
+    </div>
+    <div id="styleKitCatTabs" class="style-kit-cat-tabs"></div>
+    <div class="style-kit-grid-wrap">
+      <div id="styleKitMyStyleBar" class="style-kit-mystyle-bar" style="display:none;">
+        <span style="font-size:0.74rem; color:var(--text-muted);">見本画像＋画風定義をセット保存して何度でも再利用できます</span>
+        <button type="button" class="btn btn-primary btn-xs" onclick="openMyStyleModal(null)">＋ マイスタイルを作成</button>
+      </div>
+      <div id="styleKitGrid" class="style-kit-grid"></div>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
+      <span id="styleKitFooterCount" style="font-size:0.72rem; color:var(--text-muted);">全60種</span>
+      <div style="display:flex; gap:6px;">
+        <button type="button" id="styleKitModalClearBtn" class="btn btn-outline btn-sm" style="display:none;" onclick="clearSelectedStyleTag(); closeStyleKitPickerModal();">選択を解除</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeStyleKitPickerModal()">閉じる</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: MY STYLE CREATE/EDIT (v35) ==================== -->
+<div id="myStyleModal" class="modal-backdrop" style="z-index:252;" onclick="if(event.target===this) closeMyStyleModal()">
+  <div class="modal-box" style="max-width:520px;">
+    <div class="modal-header">
+      <h3 id="myStyleModalTitle">⭐ マイスタイルを作成</h3>
+      <button type="button" class="icon-btn" onclick="closeMyStyleModal()" aria-label="閉じる">✕</button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div class="form-group" style="margin:0;">
+        <label class="form-label" for="myStyleNameInput">スタイル名 <span style="color:var(--danger);">*</span></label>
+        <input type="text" id="myStyleNameInput" class="input" placeholder="例：透明水彩・淡色ポートレート" maxlength="40">
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+        <div class="form-group" style="margin:0;">
+          <label class="form-label" for="myStyleModeHintSelect">表現タイプ（自動補完制御）</label>
+          <select id="myStyleModeHintSelect" class="select">
+            <option value="photo">📷 写真系（photo）</option>
+            <option value="anime">🎨 アニメ・イラスト系（anime）</option>
+            <option value="art">🖼️ アート・絵画・質感系（art）</option>
+            <option value="3d">🧊 3D・CG・立体系（3d）</option>
+            <option value="graphic">📐 グラフィック・印刷系（graphic）</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="form-label" for="myStyleDescInput">ひとことメモ（任意）</label>
+          <input type="text" id="myStyleDescInput" class="input" placeholder="例：柔らかい逆光と淡い水彩滲み" maxlength="60">
+        </div>
+      </div>
+
+      <div class="form-group" style="margin:0;">
+        <label class="form-label">見本画像（任意・1枚 / 生成時に画風参照として自動添付）</label>
+        <div class="mystyle-img-preview-box">
+          <div id="myStyleImgPreviewSlot" class="mystyle-img-empty">🖼️</div>
+          <div class="mystyle-img-btns">
+            <input type="file" id="myStyleImgFileInput" accept="image/*" style="display:none;" onchange="handleMyStyleImageUpload(event)">
+            <button type="button" class="btn btn-secondary btn-xs" onclick="document.getElementById('myStyleImgFileInput').click()">📁 端末から選択</button>
+            <button type="button" class="btn btn-secondary btn-xs" onclick="loadCurrentStudioResultToMyStyle()">✨ 現在の生成結果</button>
+            <button type="button" class="btn btn-secondary btn-xs" onclick="openRefGalleryPicker('mystyle')">🗂️ ギャラリーから選択</button>
+            <button type="button" id="myStyleClearImgBtn" class="btn btn-outline btn-xs" style="display:none;" onclick="clearMyStyleSampleImage()">× 画像クリア</button>
+          </div>
+        </div>
+        <button type="button" id="myStyleExtractBtn" class="btn btn-secondary btn-sm" style="width:100%;" onclick="extractStyleFromMyStyleImage()">
+          🔍 見本画像から画風だけ自動抽出 (Gemini)
+        </button>
+      </div>
+
+      <div class="form-group" style="margin:0;">
+        <label class="form-label" for="myStyleSnippetInput">スタイル定義（英語プロンプト） <span style="color:var(--danger);">*</span></label>
+        <textarea id="myStyleSnippetInput" class="textarea" rows="4" placeholder="例：delicate translucent watercolor illustration on textured cold-pressed paper, soft pastel color wash, gentle luminous backlight, clean fine ink outlines"></textarea>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeMyStyleModal()">キャンセル</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveMyStyleFromModal()">💾 保存して適用</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== MODAL: PROMPT VAULT ADD/EDIT ==================== -->
 <div id="promptVaultModal" class="modal-backdrop" style="z-index:248;" onclick="if(event.target===this) closePromptVaultModal()">
   <div class="modal-box" style="max-width:500px;">
@@ -7669,6 +8497,9 @@ let appState = {
   stampFlowUrl: '',
   lingoFlowUrl: '',
   promptVault: [],
+  myStyles: [],
+  selectedStyleTagId: null,
+  styleTagUseSampleImg: true,
   vaultSelectedTag: 'all',
   editingVaultId: null,
   genCount: 0,
@@ -8159,9 +8990,10 @@ function saveMeta() {
    3. INDEXEDDB (SceneFlowDB)
    ========================================================================== */
 const DB_NAME = 'SceneFlowDB';
-const DB_VER = 2;
+const DB_VER = 3;
 const STORE_NAME = 'scenes';
 const DRAFT_STORE_NAME = 'studio_drafts';
+const MY_STYLES_STORE_NAME = 'my_styles';
 const STUDIO_DRAFT_ID = 'current_studio';
 const DRAFT_SESSION_ID = 'draft_session_latest';
 let db = null;
@@ -8443,6 +9275,9 @@ function openDB() {
         if (!d.objectStoreNames.contains(DRAFT_STORE_NAME)) {
           d.createObjectStore(DRAFT_STORE_NAME, { keyPath: 'id' });
         }
+        if (!d.objectStoreNames.contains(MY_STYLES_STORE_NAME)) {
+          d.createObjectStore(MY_STYLES_STORE_NAME, { keyPath: 'id' });
+        }
       };
       req.onsuccess = (e) => { db = e.target.result; resolve(db); };
       req.onerror = () => resolve(null);
@@ -8675,6 +9510,8 @@ function buildStudioDraftSnapshot() {
     refImage2DataUrl: appState.refImage2DataUrl || null,
     refImage2Label: appState.refImage2Label || '',
     compositeMode: appState.compositeMode,
+    selectedStyleTagId: appState.selectedStyleTagId || null,
+    styleTagUseSampleImg: appState.styleTagUseSampleImg !== false,
     seedValue: appState.seedValue || '',
     seedLocked: !!appState.seedLocked,
     batchCount: appState.batchCount || 1,
@@ -8743,6 +9580,12 @@ async function restoreStudioDraftIfAvailable() {
     if (draft.saveCategory && getAllCategories().some(c => c.id === draft.saveCategory)) appState.saveCategory = draft.saveCategory;
     if (draft.editorSaveCategory && getAllCategories().some(c => c.id === draft.editorSaveCategory)) appState.editorSaveCategory = draft.editorSaveCategory;
     if (draft.compositeMode && COMPOSITE_MODES.some(c => c.id === draft.compositeMode)) appState.compositeMode = draft.compositeMode;
+    if (typeof draft.styleTagUseSampleImg === 'boolean') appState.styleTagUseSampleImg = draft.styleTagUseSampleImg;
+    if (typeof draft.selectedStyleTagId === 'string' && draft.selectedStyleTagId) {
+      const exists = BUILTIN_STYLE_TAGS.some(t => t.id === draft.selectedStyleTagId) || (appState.myStyles || []).some(m => m.id === draft.selectedStyleTagId);
+      appState.selectedStyleTagId = exists ? draft.selectedStyleTagId : null;
+    }
+    renderStudioStyleKitBar();
     if (typeof draft.seedValue === 'string') appState.seedValue = draft.seedValue;
     if (typeof draft.seedLocked === 'boolean') appState.seedLocked = draft.seedLocked;
     if ([1, 2, 4].includes(draft.batchCount)) appState.batchCount = draft.batchCount;
@@ -10797,7 +11640,20 @@ function buildDownloadFilename({ filenameBase, downloadFilename, fallbackBase, e
   return `${fallbackBase || ('SceneFlow_' + formatFilenameTimestamp(ts))}.${cleanExt}`;
 }
 
-function buildProviderPromptOptimizeInstruction(pid, modelId = '', isAnime = false) {
+function buildProviderPromptOptimizeInstruction(pid, modelId = '', isAnime = false, styleTag = null) {
+  const nonPhotoStyle = !!(styleTag && styleTag.modeHint && styleTag.modeHint !== 'photo');
+  const effectiveNonPhoto = isAnime || nonPhotoStyle;
+  const styleTagRule = styleTag && styleTag.promptSnippet
+    ? [
+        `SELECTED STYLE TAG RULE (${styleTag.name}):`,
+        `- Seamlessly weave this visual style into the prompt: "${styleTag.promptSnippet}".`,
+        ...(nonPhotoStyle
+          ? [
+              '- STRICTLY FORBIDDEN: Because the selected style tag is non-photographic, do NOT add photorealistic, DSLR, live-action camera lens (85mm, f/1.4, film grain), or real human skin-pore descriptors.'
+            ]
+          : [])
+      ]
+    : [];
   const animeRule = isAnime
     ? [
         'STRICT ANIME / ILLUSTRATION STYLE RULE:',
@@ -10811,6 +11667,7 @@ function buildProviderPromptOptimizeInstruction(pid, modelId = '', isAnime = fal
     'Transform the user\'s Japanese or English description into an optimized English prompt tailored specifically to the target image model, AND generate a concise English snake_case filename.',
     'CRITICAL ATTRIBUTE PRESERVATION RULE: If the input includes specifications for a person\'s nationality, ethnicity, age, hairstyle, or clothing (such as "日本人", "アジア人", "20代", etc.), you MUST NEVER omit or vaguely paraphrase them. Always place clear, explicit English descriptors (e.g., "Japanese woman", "East Asian features", "in her 20s", exact hairstyle and outfit) near the beginning of the prompt.',
     ...animeRule,
+    ...styleTagRule,
     'Return ONLY a valid JSON object with EXACTLY two string keys: "prompt" and "filename".',
     '- "prompt": The optimized English prompt string.',
     '- "filename": A short 3 to 5 word English snake_case filename describing the image content (lowercase letters, digits, and underscores ONLY, e.g., "cafe_smiling_woman_natural_light").',
@@ -10826,12 +11683,12 @@ function buildProviderPromptOptimizeInstruction(pid, modelId = '', isAnime = fal
       `Target model: ${modelLabel}.`,
       'STRICT FLUX OPTIMIZATION RULES:',
       '1. NEVER use outdated booru/quality tag lists such as "masterpiece", "best quality", "8k", "ultra detailed", "photorealistic", or weighted syntax like "(word:1.2)".',
-      isAnime
-        ? '2. Write vivid, natural descriptive English prose in this logical order: Anime character/subject & expression -> Outfit, hair & lineart style -> Anime background art & environment -> Anime lighting, cel-shading & color atmosphere -> Framing & composition.'
+      effectiveNonPhoto
+        ? '2. Write vivid, natural descriptive English prose in this logical order: Main subject & expression -> Medium, texture, brushwork or styling details -> Background & environment -> Lighting & color atmosphere -> Framing & composition.'
         : '2. Write vivid, natural descriptive English prose in this exact logical order: Subject & facial expression -> Clothing & material textures -> Background & environment -> Lighting & atmosphere -> Camera, lens, and depth of field.',
       '3. Avoid all negative phrasing (such as "no ...", "without ...", "not ..."); rewrite every intent as positive visual descriptions.',
-      isAnime
-        ? '4. Keep the entire rendering strictly 2D anime/illustration style with clean linework and luminous cel shading; never drift into live-action photography.'
+      effectiveNonPhoto
+        ? '4. Keep the entire rendering faithful to the selected non-photographic art/anime/3D/graphic style; never drift into live-action DSLR photography.'
         : '4. For photographic scenes, subtly and naturally weave in authentic skin texture, fine tactile fabric/material details, and believable natural lighting without sounding artificial.'
     ].join('\n');
   }
@@ -10992,7 +11849,11 @@ async function optimizePromptToEnglish() {
   if (oChips.length) contextParts.push(`Object details: ${oChips.map(c => c.label).join(', ')}`);
   if (cChips.length) contextParts.push(`Camera & lighting: ${cChips.map(c => c.label).join(', ')}`);
   if (compChips.length) contextParts.push(`Composition: ${compChips.map(c => c.label).join(', ')}`);
-  const isAnime = isAnimeModeActive();
+  const activeStyleTag = (typeof getSelectedStyleTag === 'function') ? getSelectedStyleTag() : null;
+  if (activeStyleTag && activeStyleTag.promptSnippet) {
+    contextParts.push(`Style Tag: ${activeStyleTag.name} (${activeStyleTag.promptSnippet})`);
+  }
+  const isAnime = isAnimeModeActive() || activeStyleTag?.modeHint === 'anime';
   if (isLogoModeActive()) contextParts.push(`Mode: Logo/Design (${getActiveExpressionMode().label}, background: ${appState.logoBg})`);
   else if (isAnime) contextParts.push('Mode: Anime / Illustration (strictly 2D anime/illustration aesthetic, crisp lineart, cel-shading, NO photorealistic or camera/lens terms)');
 
@@ -11004,7 +11865,7 @@ async function optimizePromptToEnglish() {
 
   const pid = getActiveProviderId();
   const modelId = getActiveModelId(pid);
-  const sysInst = buildProviderPromptOptimizeInstruction(pid, modelId, isAnime);
+  const sysInst = buildProviderPromptOptimizeInstruction(pid, modelId, isAnime, activeStyleTag);
   const btn = document.getElementById('optimizePromptBtn');
   const origHtml = btn ? btn.innerHTML : '';
 
@@ -11148,7 +12009,11 @@ function describeSelectedStyleElements() {
 }
 
 function resolveRefPayloadForModel(pid, modelId) {
-  const styleImg = appState.refImage2DataUrl || null;
+  const activeStyleTag = (typeof getSelectedStyleTag === 'function') ? getSelectedStyleTag() : null;
+  const myStyleSampleImg = (activeStyleTag && activeStyleTag.isMyStyle && activeStyleTag.sampleImageDataUrl && appState.styleTagUseSampleImg !== false)
+    ? activeStyleTag.sampleImageDataUrl
+    : null;
+  const styleImg = appState.refImage2DataUrl || myStyleSampleImg || null;
   const subjectImg = appState.refImageDataUrl || null;
   const hasStyleRef = !!styleImg;
   const hasSubjectRef = !!subjectImg;
@@ -11210,7 +12075,9 @@ function resolveRefPayloadForModel(pid, modelId) {
 function updateRefSingleModelNotice() {
   const el = document.getElementById('refSingleModelNotice');
   if (!el) return;
-  const hasStyle = !!appState.refImage2DataUrl;
+  const activeStyleTag = (typeof getSelectedStyleTag === 'function') ? getSelectedStyleTag() : null;
+  const hasMyStyleSample = !!(activeStyleTag && activeStyleTag.isMyStyle && activeStyleTag.sampleImageDataUrl && appState.styleTagUseSampleImg !== false);
+  const hasStyle = !!(appState.refImage2DataUrl || hasMyStyleSample);
   const hasSubject = !!appState.refImageDataUrl;
   const target = getEffectiveTargetModelForRefNotice();
   const multiCapable = supportsMultiImageRef(target.pid, target.modelId);
@@ -11254,6 +12121,7 @@ function syncRefRoleControlsUI() {
   if (cwVal) cwVal.textContent = Number(appState.subjectWeight ?? 0.8).toFixed(1);
 
   updateRefSingleModelNotice();
+  if (typeof renderStudioStyleKitBar === 'function') renderStudioStyleKitBar();
 }
 
 function buildAssembledPrompt(options = {}) {
@@ -11300,8 +12168,17 @@ function buildAssembledPrompt(options = {}) {
     }
   }
 
-  const isAnime = isAnimeModeActive();
-  const mediumNoun = isAnime ? 'anime illustration' : 'photograph';
+  const activeStyleTag = (typeof getSelectedStyleTag === 'function') ? getSelectedStyleTag() : null;
+  const styleSnippet = activeStyleTag?.promptSnippet ? String(activeStyleTag.promptSnippet).trim() : '';
+  const nonPhotoStyleTag = !!(activeStyleTag && activeStyleTag.modeHint && activeStyleTag.modeHint !== 'photo');
+  const isAnime = isAnimeModeActive() || activeStyleTag?.modeHint === 'anime';
+  const mediumNoun = isAnime
+    ? 'anime illustration'
+    : (activeStyleTag?.modeHint === '3d'
+      ? '3D render'
+      : (activeStyleTag?.modeHint === 'graphic'
+        ? 'graphic design'
+        : (activeStyleTag?.modeHint === 'art' ? 'artwork' : 'photograph')));
   const safeMarginInstruction = isFalFlux
     ? `Composition with clean, calm, open negative space near the top and bottom edges, keeping the main subject centered in the middle region, clean edge-to-edge full-bleed ${mediumNoun}.`
     : `Composition with clean, calm, unobstructed negative space near the top and bottom edges, keeping the main subject centered in the middle region. Pure full-bleed ${mediumNoun} with absolutely no smartphone UI, no icons, no status bar, no clock, and no screen overlays.`;
@@ -11322,6 +12199,9 @@ function buildAssembledPrompt(options = {}) {
       logoParts.push(prefix + extraConceptParts.join(', ') + '.');
     }
     const hasEnOverride = !!(options.hasEnOverride ?? ((document.getElementById('optimizedEnglishPromptInput')?.value || '').trim().length > 0));
+    if (styleSnippet && !isStyleSnippetAlreadyPresent(primaryUserText, styleSnippet)) {
+      logoParts.push(ensurePromptSentenceEnd(primaryUserText ? `Visual style: ${styleSnippet}` : styleSnippet));
+    }
     if (appState.autoEnhance && !hasEnOverride) {
       logoParts.push(primaryUserText ? `Logo style: ${mode.prompt}` : mode.prompt);
     }
@@ -11352,6 +12232,9 @@ function buildAssembledPrompt(options = {}) {
       if (objectChips.length) rawParts.push(ensurePromptSentenceEnd(objectChips.map(c => c.prompt).join(', ')));
       if (cameraChips.length) rawParts.push(ensurePromptSentenceEnd(cameraChips.map(c => c.prompt).join(', ')));
       if (compChips.length) rawParts.push(ensurePromptSentenceEnd(compChips.map(c => c.prompt).join(', ')));
+    }
+    if (styleSnippet && !isStyleSnippetAlreadyPresent(primaryUserText, styleSnippet)) {
+      rawParts.push(ensurePromptSentenceEnd(primaryUserText ? `Visual style: ${styleSnippet}` : styleSnippet));
     }
     if (refPayload.instruction) rawParts.unshift(refPayload.instruction);
     if (aspect.id === '9:16' && appState.safeMargin) {
@@ -11393,7 +12276,21 @@ function buildAssembledPrompt(options = {}) {
     parts.push('Composition and framing: ' + compChips.map(c => c.prompt).join(', ') + '.');
   }
 
-  parts.push(primaryUserText ? `Visual style and rendering: ${mode.prompt}` : mode.prompt);
+  if (styleSnippet) {
+    if (nonPhotoStyleTag) {
+      // Non-photo Style Tag active: skip photorealistic/optical boilerplate and apply the style tag directly
+      if (!isStyleSnippetAlreadyPresent(primaryUserText, styleSnippet)) {
+        parts.push(ensurePromptSentenceEnd(primaryUserText ? `Visual style and rendering: ${styleSnippet}` : styleSnippet));
+      }
+    } else {
+      if (!isStyleSnippetAlreadyPresent(primaryUserText, styleSnippet)) {
+        parts.push(ensurePromptSentenceEnd(primaryUserText ? `Visual style: ${styleSnippet}` : styleSnippet));
+      }
+      parts.push(primaryUserText ? `Photographic rendering: ${mode.prompt}` : mode.prompt);
+    }
+  } else {
+    parts.push(primaryUserText ? `Visual style and rendering: ${mode.prompt}` : mode.prompt);
+  }
 
   if (refPayload.instruction) {
     parts.unshift(refPayload.instruction);
@@ -11582,6 +12479,12 @@ function applyRecipePreset(id, isCustom = false) {
   appState.selectedLandscapeIdx = null;
   appState.selectedObjectIdxs = [];
   appState.selectedCompositionIdxs = [];
+  if (typeof r.styleTagId === 'string' && r.styleTagId) {
+    const tagExists = BUILTIN_STYLE_TAGS.some(t => t.id === r.styleTagId) || (appState.myStyles || []).some(m => m.id === r.styleTagId);
+    appState.selectedStyleTagId = tagExists ? r.styleTagId : null;
+  } else if (isCustom) {
+    appState.selectedStyleTagId = null;
+  }
 
   const mapLabelsToIdxs = (chips, labels) => {
     if (!Array.isArray(labels) || !labels.length) return [];
@@ -11614,6 +12517,7 @@ function applyRecipePreset(id, isCustom = false) {
 
   autoSuggestSaveCategory();
   saveMeta();
+  renderStudioStyleKitBar();
   renderRealismModes();
   renderAspectPresets();
   updateSafeMarginUI();
@@ -11638,9 +12542,11 @@ function openSaveCustomPresetModal() {
     titleEl.value = defTitle;
   }
   const sumBox = document.getElementById('customPresetSummaryBox');
+  const curStyleTag = getSelectedStyleTag();
   if (sumBox) {
     sumBox.innerHTML = [
       `<div><strong>比率・モード:</strong> ${escapeHtml(asp.ratio)} / ${escapeHtml(mode.label)}</div>`,
+      `<div><strong>スタイルタグ:</strong> ${curStyleTag ? escapeHtml((curStyleTag.isMyStyle ? '⭐ ' : '@' + curStyleTag.id + ' ') + curStyleTag.name) : 'なし'}</div>`,
       `<div><strong>カメラ・照明:</strong> ${camLabels.length ? escapeHtml(camLabels.join(' / ')) : 'なし（リセット）'}</div>`,
       `<div><strong>プロンプト:</strong> ${promptText ? escapeHtml(promptText.slice(0, 90) + (promptText.length > 90 ? '…' : '')) : '（空欄）'}</div>`
     ].join('');
@@ -11669,7 +12575,7 @@ function saveCustomPresetFromModal() {
   const objectLabels = appState.selectedObjectIdxs.map(i => appState.objectChips[i]?.label).filter(Boolean);
   const compLabels = appState.selectedCompositionIdxs.map(i => appState.compositionChips[i]?.label).filter(Boolean);
 
-  if (!promptText && !cameraLabels.length && !objectLabels.length && !compLabels.length) {
+  if (!promptText && !cameraLabels.length && !objectLabels.length && !compLabels.length && !appState.selectedStyleTagId) {
     showToast('プロンプトまたはカメラ・照明設定を入力してから保存してください', true);
     return;
   }
@@ -11687,6 +12593,7 @@ function saveCustomPresetFromModal() {
     cameraLabels,
     objectLabels,
     compLabels,
+    styleTagId: appState.selectedStyleTagId || null,
     createdAt: Date.now()
   };
   appState.customPresets.unshift(item);
@@ -12043,8 +12950,13 @@ function renderRealismModes() {
   }
   if (autoHint) {
     const hasEnPriority = !!((document.getElementById('optimizedEnglishPromptInput')?.value || '').trim());
+    const activeStyleTag = (typeof getSelectedStyleTag === 'function') ? getSelectedStyleTag() : null;
+    const isNonPhotoTag = !!(activeStyleTag && activeStyleTag.modeHint && activeStyleTag.modeHint !== 'photo');
     if (hasEnPriority && appState.autoEnhance) {
-      autoHint.textContent = '※英語優先送信ON時は重複防止のためスタイル定型文の自動追記をスキップします（参照画像・9:16余白・ネガティブのみ反映）';
+      autoHint.textContent = '※英語優先送信ON時は重複防止のためスタイル定型文の自動追記をスキップします（スタイルタグ・参照画像・9:16余白・ネガティブのみ反映）';
+      autoHint.classList.add('auto-enhance-skip-note');
+    } else if (!isLogo && isNonPhotoTag && appState.autoEnhance) {
+      autoHint.textContent = `※スタイルタグ「${activeStyleTag.name}」が非写真系のため、リアル描写・光学カメラ定型文の自動補完を自動スキップします`;
       autoHint.classList.add('auto-enhance-skip-note');
     } else {
       autoHint.classList.remove('auto-enhance-skip-note');
@@ -12892,12 +13804,14 @@ function ensureRefSectionExpanded() {
 }
 
 function openRefGalleryPicker(target) {
-  appState.refPickerTarget = target === 'subject' ? 'subject' : 'style';
+  appState.refPickerTarget = target === 'subject' ? 'subject' : (target === 'mystyle' ? 'mystyle' : 'style');
   const titleEl = document.getElementById('refGalleryPickerTitle');
   if (titleEl) {
-    titleEl.textContent = appState.refPickerTarget === 'style'
-      ? '🎨 画風参照（--sref）にセットする画像を選択'
-      : '👤 キャラ・被写体固定（--cref）にセットする画像を選択';
+    titleEl.textContent = appState.refPickerTarget === 'mystyle'
+      ? '⭐ マイスタイルの見本画像を選択'
+      : (appState.refPickerTarget === 'style'
+        ? '🎨 画風参照（--sref）にセットする画像を選択'
+        : '👤 キャラ・被写体固定（--cref）にセットする画像を選択');
   }
   const grid = document.getElementById('refGalleryPickerGrid');
   if (!grid) return;
@@ -12921,7 +13835,11 @@ function closeRefGalleryPicker() {
 function pickGalleryRefImage(sceneId) {
   const scene = appState.scenes.find(x => x.id === sceneId);
   if (!scene) return;
-  if (appState.refPickerTarget === 'style') {
+  if (appState.refPickerTarget === 'mystyle') {
+    myStyleModalState.sampleImageDataUrl = scene.dataUrl;
+    renderMyStyleModalImageSlot();
+    showToast('マイスタイルの見本画像にセットしました');
+  } else if (appState.refPickerTarget === 'style') {
     setStyleRefImage(scene.dataUrl, `🎨 画風: ${scene.title || 'ギャラリー画像'}`);
     showToast('画風・トーン参照（--sref）にセットしました');
   } else {
@@ -17764,6 +18682,7 @@ function exportBackupJson() {
     compositionChips: appState.compositionChips,
     stylePresets: appState.stylePresets,
     customPresets: appState.customPresets,
+    myStyles: appState.myStyles || [],
     scenes: appState.scenes
   };
   downloadBlob(
@@ -17889,6 +18808,23 @@ async function importBackupJson(event) {
       }
       appState.scenes = (await dbGetAll()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     }
+    if (Array.isArray(data.myStyles)) {
+      for (const ms of data.myStyles) {
+        if (ms && ms.id && ms.name && ms.promptSnippet) {
+          await dbPutMyStyle({
+            id: String(ms.id),
+            name: String(ms.name).slice(0, 40),
+            desc: String(ms.desc || '').slice(0, 60),
+            modeHint: ['photo', 'anime', 'art', '3d', 'graphic'].includes(ms.modeHint) ? ms.modeHint : 'art',
+            promptSnippet: String(ms.promptSnippet),
+            sampleImageDataUrl: typeof ms.sampleImageDataUrl === 'string' ? ms.sampleImageDataUrl : null,
+            createdAt: ms.createdAt || Date.now(),
+            updatedAt: ms.updatedAt || Date.now()
+          });
+        }
+      }
+      appState.myStyles = await dbGetAllMyStyles();
+    }
 
     document.getElementById('alibabaBaseUrlInput').value = appState.alibabaBaseUrl;
     document.getElementById('corsProxyUrlInput').value = appState.corsProxyUrl;
@@ -17900,6 +18836,7 @@ async function importBackupJson(event) {
     renderAllModelLists();
     renderMySubjects();
     renderStylePresets();
+    renderStudioStyleKitBar();
     renderRecipePresets();
     renderAllChips();
     updateSaveCategoryLabel();
@@ -17942,7 +18879,7 @@ function switchView(viewName) {
   });
   if (viewName === 'studio') updateProviderStudioUI();
   if (viewName === 'editor') renderEditorPreviewStage();
-  if (viewName === 'vault') renderPromptVault();
+  if (viewName === 'vault') { renderPromptVault(); renderTemplateLibrary(); }
   if (viewName === 'gallery') renderGallery();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -20874,6 +21811,9 @@ window.addEventListener('keydown', (e) => {
     addChipModal: closeAddChipModal,
     confirmModal: closeConfirmModal,
     promptVaultModal: closePromptVaultModal,
+    templateFillModal: closeTemplateFillModal,
+    styleKitPickerModal: closeStyleKitPickerModal,
+    myStyleModal: closeMyStyleModal,
     saveCustomPresetModal: closeSaveCustomPresetModal,
     img2PromptModal: closeImg2PromptModal,
     aiErrorModal: closeAiErrorModal,
@@ -22370,6 +23310,7 @@ async function initApp() {
   loadSettings();
   await openDB();
   appState.scenes = (await dbGetAll()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  appState.myStyles = await dbGetAllMyStyles();
 
   document.getElementById('alibabaApiKeyInput').value = appState.alibabaApiKey;
   document.getElementById('alibabaBaseUrlInput').value = appState.alibabaBaseUrl;
@@ -22390,6 +23331,7 @@ async function initApp() {
   applyEditorExportAccordionUI();
   applyEditorPanelsCollapseUI();
   renderNegativePresetChips();
+  renderStudioStyleKitBar();
   renderRealismModes();
   renderStylePresets();
   renderRecipePresets();
@@ -22899,15 +23841,19 @@ async function autoSelectOptimalPresetChips() {
 
   try {
     const catalogLines = catalog.map(c => `- ${c.id} | [${c.categoryName}] ${c.label}: ${c.prompt}`).join('\n');
+    const allStyleTags = getAllStyleTags();
+    const styleCatalogLines = allStyleTags.map(t => `- ${t.id} | [${t.modeHint}] ${t.name}: ${t.desc || (t.promptSnippet || '').slice(0, 60)}`).join('\n');
     const sysInst = [
       'You are a creative director and photography/illustration art director for SceneFlow.',
-      'Given the user prompt and the catalog of available preset chips, select the 2 to 5 most synergistic, non-contradictory chip IDs that best enhance the image.',
+      'Given the user prompt, the catalog of available preset chips, and the catalog of Style Tags, select:',
+      '1) 2 to 5 most synergistic, non-contradictory preset chip IDs.',
+      '2) 1 best-matching style_tag_id from the Style Tags catalog that enhances the visual medium/aesthetic (or "" if none clearly fits).',
       'Rules:',
-      '- Return ONLY a JSON object: {"selected_ids":["category:index", ...]}',
-      '- Pick between 2 and 5 IDs strictly from the provided catalog.',
+      '- Return ONLY a JSON object: {"selected_ids":["category:index", ...], "style_tag_id":"tag_id"}',
+      '- Pick between 2 and 5 chip IDs strictly from the Preset Chips catalog.',
       '- Pick AT MOST 1 ID from "portraits" (only if the prompt features a person/character) and AT MOST 1 ID from "landscapes" (only if the prompt features scenery/environment).',
       '- Never pick contradictory lighting, weather, mood, or lens/composition chips.',
-      '- Do not invent IDs that are not in the catalog.'
+      '- Pick AT MOST 1 style_tag_id strictly from the Style Tags catalog (do not invent IDs).'
     ].join('\n');
 
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
@@ -22918,7 +23864,7 @@ async function autoSelectOptimalPresetChips() {
         systemInstruction: { parts: [{ text: sysInst }] },
         contents: [{
           parts: [{
-            text: `User Prompt:\n${combinedPrompt}\n\nAvailable Preset Chips Catalog:\n${catalogLines}`
+            text: `User Prompt:\n${combinedPrompt}\n\nAvailable Preset Chips Catalog:\n${catalogLines}\n\nAvailable Style Tags Catalog:\n${styleCatalogLines}`
           }]
         }],
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
@@ -22973,13 +23919,17 @@ async function autoSelectOptimalPresetChips() {
       throw new Error('該当するプリセットチップを選定できませんでした');
     }
 
-    // Save 1-tap undo snapshot before modifying chip selections
+    const rawStyleId = typeof parsed?.style_tag_id === 'string' ? parsed.style_tag_id.trim().replace(/^@/, '') : '';
+    const matchedStyleTag = rawStyleId ? allStyleTags.find(t => t.id === rawStyleId) : null;
+
+    // Save 1-tap undo snapshot before modifying chip & style tag selections
     appState.lastAutoChipUndo = {
       selectedPortraitIdx: appState.selectedPortraitIdx,
       selectedLandscapeIdx: appState.selectedLandscapeIdx,
       selectedObjectIdxs: [...(appState.selectedObjectIdxs || [])],
       selectedCameraIdxs: [...(appState.selectedCameraIdxs || [])],
-      selectedCompositionIdxs: [...(appState.selectedCompositionIdxs || [])]
+      selectedCompositionIdxs: [...(appState.selectedCompositionIdxs || [])],
+      selectedStyleTagId: appState.selectedStyleTagId || null
     };
 
     // Reset and apply selected chips cleanly to prevent contradictions
@@ -23010,7 +23960,14 @@ async function autoSelectOptimalPresetChips() {
       if (appState.chipCollapsed) appState.chipCollapsed[catKey] = false;
     });
 
+    if (matchedStyleTag) {
+      appState.selectedStyleTagId = matchedStyleTag.id;
+    }
+
     appState.estCost += estimateGeminiFlashTextCost(data?.usageMetadata);
+    renderStudioStyleKitBar();
+    renderRealismModes();
+    updateRefSingleModelNotice();
     renderAllChips();
     updatePromptPreview();
     updateAutoChipUndoUI();
@@ -23018,8 +23975,9 @@ async function autoSelectOptimalPresetChips() {
     updateStatsUI();
     saveStudioDraftNow();
 
+    const styleToastPart = matchedStyleTag ? `＋スタイル「${matchedStyleTag.name}」` : '';
     showToast(
-      `最適プリセットを${picked.length}件自動選択しました`,
+      `最適プリセット${picked.length}件${styleToastPart}を自動選択しました`,
       false,
       { label: '選択を元に戻す', onClick: undoAutoSelectPresetChips }
     );
@@ -23049,16 +24007,2721 @@ function undoAutoSelectPresetChips() {
   appState.selectedObjectIdxs = [...(snap.selectedObjectIdxs || [])];
   appState.selectedCameraIdxs = [...(snap.selectedCameraIdxs || [])];
   appState.selectedCompositionIdxs = [...(snap.selectedCompositionIdxs || [])];
+  if ('selectedStyleTagId' in snap) {
+    appState.selectedStyleTagId = snap.selectedStyleTagId || null;
+  }
   appState.lastAutoChipUndo = null;
+  renderStudioStyleKitBar();
+  renderRealismModes();
+  updateRefSingleModelNotice();
   renderAllChips();
   updatePromptPreview();
   updateAutoChipUndoUI();
   saveMeta();
   saveStudioDraftNow();
-  showToast('プリセットチップの選択を元に戻しました');
+  showToast('プリセットチップとスタイルタグの選択を元に戻しました');
 }
 
-window.addEventListener('DOMContentLoaded', initApp);
+
+/* ==========================================================================
+   BUILT-IN 60-TEMPLATE PROMPT LIBRARY (v34)
+   Strictly separated from user's promptVault / sc_promptVault / JSON backup
+   ========================================================================== */
+const TEMPLATE_CATEGORIES = [
+  { id: 'all', label: 'すべて' },
+  { id: 'portrait', label: 'ポートレート' },
+  { id: 'photobook', label: '写真集・グラビア' },
+  { id: 'anime', label: 'アニメキャラ' },
+  { id: 'manga', label: '漫画・コミック' },
+  { id: 'poster', label: 'ポスター・広告' },
+  { id: 'apparel', label: 'Tシャツ・アパレル' },
+  { id: 'logo', label: 'ロゴ・アイコン' },
+  { id: 'stamp', label: 'スタンプ・透過素材' }
+];
+
+const BUILTIN_PROMPT_TEMPLATES = [
+  // ======================== 1. ポートレート (8) ========================
+  {
+    id: 'tpl_pt_01',
+    category: 'portrait',
+    title: 'スタジオ高精細ポートレート',
+    desc: '85mmレンズとプロ照明で肌質感・瞳の光を精密に描写する人物写真',
+    tags: ['ポートレート', 'スタジオ', '人物', '高精細'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'photo_hd',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'subject', label: '被写体（人物・服装など）', placeholder: '例：白いニットを着た20代の日本人女性', fallback: 'a poised young adult portrait subject in refined minimalist attire' },
+      { key: 'expression', label: '表情・ポーズ', placeholder: '例：穏やかな微笑み、肩越しに振り返る', fallback: 'natural confident expression, relaxed posture', optional: true },
+      { key: 'bg', label: '背景カラー・質感', placeholder: '例：温かみのあるライトグレーの無地背景', fallback: 'clean neutral warm gray seamless studio backdrop', optional: true },
+      { key: 'lighting', label: 'ライティング', placeholder: '例：柔らかなビューティーディッシュ＋リムライト', fallback: 'soft key light with subtle rim lighting and crisp catchlights in the eyes', optional: true }
+    ],
+    build: v => `Ultra-detailed professional studio portrait of ${v.subject}, ${v.expression}, set against ${v.bg}, ${v.lighting}, shot on 85mm f/1.8 prime lens, realistic skin texture, natural hair strands, shallow depth of field, commercial editorial photography`
+  },
+  {
+    id: 'tpl_pt_02',
+    category: 'portrait',
+    title: '自然光ストリートスナップ',
+    desc: '街角の自然光と背景ボケを活かしたリアルなスナップポートレート',
+    tags: ['ストリート', '自然光', 'スナップ', '人物'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'street_snap',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'subject', label: '被写体・ファッション', placeholder: '例：トレンチコートを着た男性、コーヒーを片手に', fallback: 'a stylish person in casual urban streetwear' },
+      { key: 'location', label: '街並み・ロケーション', placeholder: '例：午後の表参道、並木道とガラス張りのカフェ', fallback: 'a sunlit city street with blurred storefronts and trees', optional: true },
+      { key: 'mood', label: '時間帯・雰囲気', placeholder: '例：ゴールデンアワーの柔らかな逆光', fallback: 'warm late afternoon natural sunlight, candid unposed moment', optional: true }
+    ],
+    build: v => `Candid street snap portrait of ${v.subject} in ${v.location}, ${v.mood}, captured on 50mm f/1.4 lens, creamy urban bokeh, authentic documentary color grading, natural motion and lifelike detail`
+  },
+  {
+    id: 'tpl_pt_03',
+    category: 'portrait',
+    title: 'シネマティック映画風人物',
+    desc: '映画のワンシーンのような陰影・色彩・ワイド構図の人物カット',
+    tags: ['映画風', 'シネマティック', '人物', 'ドラマチック'],
+    recommendedAspect: '16:9',
+    recommendedMode: 'cinematic_art',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'subject', label: '登場人物・衣装', placeholder: '例：黒いコートの探偵、雨に濡れた髪', fallback: 'a compelling protagonist in a tailored dark coat' },
+      { key: 'scene', label: 'シチュエーション・背景', placeholder: '例：霧のかかった夜の駅前ホーム、遠くの街灯', fallback: 'an atmospheric rainy night street with glowing distant lights', optional: true },
+      { key: 'palette', label: 'カラーグレーディング', placeholder: '例：ティール＆オレンジ、深い影', fallback: 'cinematic teal and amber color grading with rich shadows', optional: true }
+    ],
+    build: v => `Cinematic film still of ${v.subject}, ${v.scene}, ${v.palette}, anamorphic widescreen framing, dramatic volumetric lighting, subtle film grain, emotional storytelling composition, 35mm cinema lens`
+  },
+  {
+    id: 'tpl_pt_04',
+    category: 'portrait',
+    title: 'ビジネス・プロフィール写真',
+    desc: '信頼感と清潔感のあるプロフィール・宣材・LinkedIn向けヘッドショット',
+    tags: ['ビジネス', 'プロフィール', '宣材', '清潔感'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'photo_hd',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'subject', label: '人物・ビジネス服装', placeholder: '例：ネイビージャケットを着た30代の日本人男性', fallback: 'a professional businessperson in a tailored navy blazer' },
+      { key: 'bg', label: '背景イメージ', placeholder: '例：明るいモダンオフィスの窓際、柔らかなボケ', fallback: 'bright modern glass office interior softly blurred in the background', optional: true },
+      { key: 'impression', label: '与えたい印象', placeholder: '例：誠実で親しみやすい笑顔', fallback: 'approachable confident smile, trustworthy executive presence', optional: true }
+    ],
+    build: v => `Polished corporate headshot portrait of ${v.subject}, ${v.impression}, ${v.bg}, balanced soft daylight illumination, crisp focus on eyes, natural skin retouching, clean professional LinkedIn and press profile photography`
+  },
+  {
+    id: 'tpl_pt_05',
+    category: 'portrait',
+    title: 'フィルムカメラ風ポートレート',
+    desc: 'Kodak Portra風の優しい色味と繊細な粒状感を持つアナログ写真調',
+    tags: ['フィルム', 'アナログ', 'レトロ', '人物'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'film_photo',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'subject', label: '被写体・服装', placeholder: '例：白いシャツを着た若い女性、風に揺れる髪', fallback: 'a young person in a timeless vintage casual outfit' },
+      { key: 'place', label: '撮影場所', placeholder: '例：海辺の防波堤、午後の柔らかい日差し', fallback: 'a quiet sun-drenched roadside near the coast', optional: true },
+      { key: 'film', label: 'フィルム・色調', placeholder: '例：Kodak Portra 400風、淡いパステルと優しいハイライト', fallback: 'Kodak Portra 400 analog color palette, soft highlights and fine organic grain', optional: true }
+    ],
+    build: v => `35mm analog film portrait of ${v.subject} at ${v.place}, ${v.film}, gentle lens halation, natural candid expression, nostalgic sunlit atmosphere, authentic medium-format film photography`
+  },
+  {
+    id: 'tpl_pt_06',
+    category: 'portrait',
+    title: 'ハイファッション・エディトリアル',
+    desc: 'VOGUE等のファッション誌を意識した大胆な構図と洗練されたスタイリング',
+    tags: ['ファッション', 'エディトリアル', 'モード', '雑誌'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'editorial_arch',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'subject', label: 'モデル・衣装スタイル', placeholder: '例：構築的な黒のロングドレスを纏ったモデル', fallback: 'an avant-garde fashion model in sculptural couture attire' },
+      { key: 'pose', label: 'ポージング・アングル', placeholder: '例：ローアングルからの凛とした立ち姿', fallback: 'striking high-fashion editorial pose captured from a slight low angle', optional: true },
+      { key: 'setting', label: '背景・空間', placeholder: '例：ミニマルなコンクリート建築と強い斜光', fallback: 'minimalist brutalist concrete architecture with bold geometric shadows', optional: true }
+    ],
+    build: v => `High-fashion editorial portrait of ${v.subject}, ${v.pose}, set in ${v.setting}, sculptural directional lighting, crisp fabric textures, luxury magazine aesthetic, refined color contrast, shot on medium format camera`
+  },
+  {
+    id: 'tpl_pt_07',
+    category: 'portrait',
+    title: 'スポーツ・アクション人物',
+    desc: '躍動感・汗・スピード感を高速シャッターで捉えたダイナミック写真',
+    tags: ['スポーツ', 'アクション', '躍動感', '人物'],
+    recommendedAspect: '16:9',
+    recommendedMode: 'photo_hd',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'subject', label: 'アスリート・競技', placeholder: '例：全力疾走する陸上選手、鋭い眼差し', fallback: 'an athletic runner in mid-stride with intense focus' },
+      { key: 'action', label: '動き・エフェクト', placeholder: '例：水しぶきと汗が飛び散る決定的瞬間', fallback: 'dynamic motion frozen at peak intensity with flying sweat and dust particles', optional: true },
+      { key: 'venue', label: '場所・照明', placeholder: '例：夕暮れのスタジアム、力強い逆光ライト', fallback: 'dramatic stadium floodlights with backlit haze', optional: true }
+    ],
+    build: v => `High-speed sports action photograph of ${v.subject}, ${v.action}, set in ${v.venue}, 1/2000s shutter speed freezing crisp detail, dramatic rim lighting, commercial sports campaign photography, energetic wide composition`
+  },
+  {
+    id: 'tpl_pt_08',
+    category: 'portrait',
+    title: '劇的モノクロポートレート',
+    desc: '深い黒と繊細なハイライトで人物の存在感を際立たせる白黒ポートレート',
+    tags: ['モノクロ', '白黒', 'アート', '重厚'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'monochrome_art',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'subject', label: '被写体（年齢・雰囲気など）', placeholder: '例：深い皺と穏やかな瞳を持つ熟練の職人', fallback: 'a charismatic subject with expressive eyes and rich character' },
+      { key: 'lighting', label: '光の当て方', placeholder: '例：レンブラントライティング、片側からの強い光', fallback: 'classic Rembrandt side lighting with deep velvety shadows', optional: true },
+      { key: 'tone', label: '質感・仕上げ', placeholder: '例：銀塩プリント風のハイコントラストと繊細な粒状感', fallback: 'high-contrast silver gelatin monochrome print tone with subtle film grain', optional: true }
+    ],
+    build: v => `Dramatic black and white fine-art portrait of ${v.subject}, ${v.lighting}, ${v.tone}, dark minimalist background, razor-sharp focus on eyes and skin texture, timeless Leica monochrome photography`
+  },
+
+  // ======================== 2. 写真集・グラビア (7) ========================
+  {
+    id: 'tpl_pb_01',
+    category: 'photobook',
+    title: '雑誌カバー（表紙＋タイトル配置）',
+    desc: '上部に誌名・見出しを美しく配置したファッション＆カルチャー誌の表紙風',
+    tags: ['雑誌表紙', 'カバー', 'タイトル', '写真集'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'editorial_arch',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'subject', label: '表紙モデル・衣装', placeholder: '例：春色ワンピースの日本人女性、柔らかな笑顔', fallback: 'a radiant editorial cover model in chic seasonal fashion' },
+      { key: 'title', label: '雑誌タイトル（英語推奨）', placeholder: '例：LUMIERE', fallback: 'LUMIERE' },
+      { key: 'subtext', label: 'サブ見出し・特集名（任意）', placeholder: '例：SPRING ISSUE 2026', fallback: '', optional: true },
+      { key: 'bg', label: '背景トーン', placeholder: '例：上品なクリーム色のスタジオ背景', fallback: 'clean refined studio backdrop with ample negative space at the top for typography', optional: true }
+    ],
+    build: v => `Luxury glossy magazine cover photography featuring ${v.subject} against ${v.bg}, bold elegant serif masthead title "${v.title}" cleanly positioned across the top margin${v.subtext ? `, subtle editorial cover line "${v.subtext}" placed neatly along the side` : ''}, balanced negative space, crisp editorial lighting, high-end print layout`
+  },
+  {
+    id: 'tpl_pb_02',
+    category: 'photobook',
+    title: '写真集見開きレイアウト風',
+    desc: '左右に余白とビジュアルの対比を設計したアート写真集の見開き1カット',
+    tags: ['写真集', '見開き', 'レイアウト', '余白'],
+    recommendedAspect: '16:9',
+    recommendedMode: 'editorial_arch',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'subject', label: 'メイン被写体', placeholder: '例：窓辺で読書する白いシャツの女性', fallback: 'a serene subject resting near a sunlit linen-draped window' },
+      { key: 'location', label: '空間・光', placeholder: '例：朝の光が差し込む静かな古民家', fallback: 'a tranquil sunlit interior with soft morning shadows', optional: true },
+      { key: 'mood', label: '全体のトーン', placeholder: '例：透明感のあるペールトーン、静謐な空気感', fallback: 'airy translucent film tones, poetic stillness, generous negative space on one side for photobook spread balance', optional: true }
+    ],
+    build: v => `Artistic photobook double-page spread composition of ${v.subject} in ${v.location}, ${v.mood}, cinematic horizontal balance, delicate natural window light, soft matte fine-art print texture, serene editorial storytelling`
+  },
+  {
+    id: 'tpl_pb_03',
+    category: 'photobook',
+    title: 'ビーチ・リゾートロケーション',
+    desc: '透き通る海と太陽のきらめきを閉じ込めた爽やかなリゾートロケ写真',
+    tags: ['ビーチ', 'リゾート', '海', '夏'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'photo_hd',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'subject', label: '被写体・リゾート衣装', placeholder: '例：白いサマードレスと麦わら帽子の女性', fallback: 'a sun-kissed subject in a breezy white linen summer dress' },
+      { key: 'scene', label: '海・ロケーション', placeholder: '例：エメラルドグリーンの沖縄の砂浜と波打ち際', fallback: 'a sparkling turquoise tropical beach shoreline with gentle waves', optional: true },
+      { key: 'time', label: '時間帯・光', placeholder: '例：透明感のある真昼の陽光とキラキラした海面反射', fallback: 'bright golden sunlight with shimmering water bokeh and warm sea breeze', optional: true }
+    ],
+    build: v => `Sunlit resort photobook portrait of ${v.subject} at ${v.scene}, ${v.time}, natural wind-swept hair, healthy glowing skin, airy crystal-clear colors, shot on 50mm lens, candid summer vacation editorial photography`
+  },
+  {
+    id: 'tpl_pb_04',
+    category: 'photobook',
+    title: '都会のナイト・ネオンロケ',
+    desc: '夜の繁華街のネオンと濡れた路面の反射を活かした艶やかな夜景ロケ',
+    tags: ['夜景', 'ネオン', '都会', 'グラビア'],
+    recommendedAspect: '9:16',
+    recommendedMode: 'night_neon',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'subject', label: '被写体・スタイル', placeholder: '例：レザージャケットの女性、振り返る視線', fallback: 'a stylish subject in sleek evening streetwear looking back over the shoulder' },
+      { key: 'city', label: '都市・背景', placeholder: '例：雨上がりの新宿・歌舞伎町、色鮮やかなネオン看板', fallback: 'a glowing Tokyo night alley with colorful neon signs and rain-slicked reflections', optional: true },
+      { key: 'color', label: 'ネオンの色味', placeholder: '例：マゼンタとシアンのボケ光', fallback: 'vivid magenta and cyan neon bokeh lights illuminating the face softly', optional: true }
+    ],
+    build: v => `Atmospheric night editorial portrait of ${v.subject} in ${v.city}, ${v.color}, shot on 50mm f/1.2 lens, rich low-light detail, cinematic urban reflections, alluring nocturnal photobook mood`
+  },
+  {
+    id: 'tpl_pb_05',
+    category: 'photobook',
+    title: 'カフェ・日常の自然体カット',
+    desc: '気取らない仕草と柔らかな窓辺の光を切り取った親密な日常ポートレート',
+    tags: ['カフェ', '日常', '自然体', '親密'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'film_photo',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'subject', label: '被写体・仕草', placeholder: '例：ラテカップを両手で包みながら微笑む女性', fallback: 'a relaxed subject holding a warm ceramic coffee cup with a gentle candid smile' },
+      { key: 'cafe', label: 'カフェの雰囲気', placeholder: '例：木の温もりがあるアンティーク調の窓際席', fallback: 'a cozy wooden window seat in an artisan sunlit cafe', optional: true },
+      { key: 'mood', label: '光と色調', placeholder: '例：午後の柔らかな木漏れ日、温かみのあるフィルム調', fallback: 'soft dappled afternoon window light, warm intimate film tones', optional: true }
+    ],
+    build: v => `Intimate lifestyle photobook photograph of ${v.subject} at ${v.cafe}, ${v.mood}, candid eye-level framing, shallow depth of field with foreground cup blur, authentic unposed warmth, natural skin texture`
+  },
+  {
+    id: 'tpl_pb_06',
+    category: 'photobook',
+    title: '光と影のアーティスティック表現',
+    desc: 'ブラインド越しやレース越しの光影パターンで魅せる芸術的な1枚',
+    tags: ['光と影', 'アート', '陰影', '幻想'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'cinematic_art',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'subject', label: '被写体・ポーズ', placeholder: '例：目を閉じて光を感じる横顔の女性', fallback: 'a graceful subject in profile with eyes softly closed' },
+      { key: 'shadow', label: '光と影のモチーフ', placeholder: '例：ブラインド越しの縞模様の陽光、空気中の微粒子', fallback: 'dramatic venetian blind light stripes and delicate botanical shadow patterns across face and wall', optional: true },
+      { key: 'tone', label: '色彩・ムード', placeholder: '例：アンバーゴールドと深いセピアの陰影', fallback: 'warm amber golden-hour glow contrasting with poetic deep shadows', optional: true }
+    ],
+    build: v => `Fine-art chiaroscuro photobook portrait of ${v.subject}, ${v.shadow}, ${v.tone}, painterly interplay of light and shadow, refined minimalist room, emotional gallery-grade photography`
+  },
+  {
+    id: 'tpl_pb_07',
+    category: 'photobook',
+    title: '季節ロケーション（桜・紅葉・雪など）',
+    desc: '四季折々の自然と調和する情緒豊かなロケーション写真集カット',
+    tags: ['季節', '桜', '紅葉', '雪', 'ロケ'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'photo_hd',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'subject', label: '被写体・季節の装い', placeholder: '例：淡いコートとマフラーの女性、手にかざす息', fallback: 'a serene subject dressed in seasonal attire blending naturally with the scenery' },
+      { key: 'season', label: '季節・自然モチーフ', placeholder: '例：舞い散る満開の桜並木と春霞', fallback: 'drifting cherry blossom petals in full bloom under soft spring sunlight' },
+      { key: 'mood', label: '雰囲気・光', placeholder: '例：淡く幻想的な逆光、柔らかな前ボケ', fallback: 'delicate backlit glow with dreamy foreground bokeh and poetic atmosphere', optional: true }
+    ],
+    build: v => `Poetic seasonal location photobook portrait of ${v.subject} surrounded by ${v.season}, ${v.mood}, immersive depth of field, natural translucent colors, 85mm telephoto compression, evocative Japanese photobook aesthetic`
+  },
+
+  // ======================== 3. アニメキャラ (8) ========================
+  {
+    id: 'tpl_an_01',
+    category: 'anime',
+    title: 'キャラクター立ち絵（全身）',
+    desc: '頭から足先までシルエットと衣装ディテールを綺麗に収めた全身立ち絵',
+    tags: ['立ち絵', '全身', 'キャラデザ', 'アニメ'],
+    recommendedAspect: '9:16',
+    recommendedMode: 'anime_style',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'char', label: 'キャラクター特徴（髪・瞳・性別等）', placeholder: '例：銀髪ロングと青い瞳のクールな少女', fallback: 'a stylized original anime character with expressive eyes and distinctive hairstyle' },
+      { key: 'outfit', label: '衣装・持ち物', placeholder: '例：白と紺のファンタジー魔法学園制服、杖を持つ', fallback: 'detailed fantasy academy uniform with layered accessories', optional: true },
+      { key: 'pose', label: 'ポーズ・表情', placeholder: '例：自信に満ちた立ち姿、軽い笑顔', fallback: 'clean full-body standing pose facing slightly angled with confident expression', optional: true }
+    ],
+    build: v => `Full-body anime character standing illustration (tachie) of ${v.char}, wearing ${v.outfit}, ${v.pose}, complete figure from head to shoes centered with clean silhouette, crisp cel-shaded anime lineart, vibrant polished game character art on clean plain background`
+  },
+  {
+    id: 'tpl_an_02',
+    category: 'anime',
+    title: 'キャラ三面図（設定資料シート）',
+    desc: '正面・側面・背面の3方向を統一デザインで並べる設定資料シート',
+    tags: ['三面図', '設定資料', 'キャラシート', 'アニメ'],
+    recommendedAspect: '16:9',
+    recommendedMode: 'anime_style',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'char', label: 'キャラクター概要', placeholder: '例：赤いパーカーと黒ショートパンツの活発な少女', fallback: 'an original anime character with distinct hair silhouette and stylish outfit' },
+      { key: 'details', label: 'こだわりディテール', placeholder: '例：背中の小さな翼モチーフとスニーカーの配色', fallback: 'consistent costume proportions, clear accessory details, and balanced color palette', optional: true },
+      { key: 'bg', label: 'シート背景', placeholder: '例：清潔な白無地背景、フラット照明', fallback: 'clean solid white reference sheet background with even flat lighting', optional: true }
+    ],
+    build: v => `Professional anime character design reference sheet (turnaround) showing ${v.char} in three aligned full-body views side by side: front view, side profile view, and back view, ${v.details}, ${v.bg}, consistent height and proportions across all views, crisp production lineart and flat cel colors`
+  },
+  {
+    id: 'tpl_an_03',
+    category: 'anime',
+    title: '迫力の戦闘・アクションシーン',
+    desc: 'エフェクト・スピード感・ダイナミックなパースで魅せるバトルイラスト',
+    tags: ['バトル', 'アクション', 'エフェクト', 'アニメ'],
+    recommendedAspect: '16:9',
+    recommendedMode: 'anime_style',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'char', label: 'キャラクター・武器／能力', placeholder: '例：青い炎を纏う日本刀を構えた剣士', fallback: 'a heroic anime warrior wielding a glowing energy blade' },
+      { key: 'action', label: 'アクション・エフェクト', placeholder: '例：空中で斬撃を放つ瞬間、火花と衝撃波', fallback: 'mid-air slashing strike with explosive sparks, speed lines, and swirling energy trails', optional: true },
+      { key: 'bg', label: '戦場・背景', placeholder: '例：崩壊した古代神殿と雷鳴の夜空', fallback: 'dramatic stormy ruins lit by lightning and flying debris', optional: true }
+    ],
+    build: v => `Dynamic high-impact anime battle illustration of ${v.char}, ${v.action}, set in ${v.bg}, extreme foreshortening and Dutch-angle camera perspective, luminous particle effects, dramatic rim lighting, theatrical anime sakuga quality`
+  },
+  {
+    id: 'tpl_an_04',
+    category: 'anime',
+    title: '感情豊かなバストアップ',
+    desc: '瞳のハイライトと繊細な表情芝居にフォーカスした上半身イラスト',
+    tags: ['バストアップ', '表情', 'アイコン', 'アニメ'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'anime_style',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'char', label: 'キャラクター外見', placeholder: '例：茶髪ボブと大きな琥珀色の瞳の少女', fallback: 'an expressive anime character with detailed luminous eyes' },
+      { key: 'emotion', label: '感情・表情', placeholder: '例：少し照れながら微笑む、頬にほのかな赤み', fallback: 'warm heartfelt smile with sparkling eyes and gentle blush', optional: true },
+      { key: 'lighting', label: '光と背景', placeholder: '例：夕焼けの教室の窓辺、柔らかな逆光', fallback: 'soft golden backlit glow with dreamy bokeh background', optional: true }
+    ],
+    build: v => `Expressive anime bust-up portrait of ${v.char}, ${v.emotion}, ${v.lighting}, intricate eye reflections, delicate hair strands, refined modern Japanese anime illustration style, rich emotional clarity`
+  },
+  {
+    id: 'tpl_an_05',
+    category: 'anime',
+    title: 'ちびキャラ（SDデフォルメ）',
+    desc: '2〜2.5頭身のかわいいSDキャラ。グッズ・アイコン・透過素材に最適',
+    tags: ['ちびキャラ', 'SD', 'デフォルメ', 'かわいい'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'anime_style',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'char', label: 'キャラクター特徴', placeholder: '例：猫耳フードを着たツインテールの女の子', fallback: 'an adorable chibi anime character with big sparkling eyes' },
+      { key: 'pose', label: 'ポーズ・小道具', placeholder: '例：両手でピースしながら元気にジャンプ', fallback: 'cheerful energetic pose holding a cute accessory', optional: true },
+      { key: 'style', label: '塗り・テイスト', placeholder: '例：パステル調のぷっくりしたセル塗り', fallback: 'vibrant pastel cel-shading with clean bold outlines', optional: true }
+    ],
+    build: v => `Cute 2-head-tall chibi SD anime character illustration of ${v.char}, ${v.pose}, ${v.style}, charming rounded proportions, clean centered full-body composition on simple plain background, merchandise-ready mascot quality`
+  },
+  {
+    id: 'tpl_an_06',
+    category: 'anime',
+    title: '幻想風景×キャラクター',
+    desc: '壮大なファンタジー背景と人物が溶け合う新海誠・映画美術風の情景アート',
+    tags: ['幻想風景', '背景美術', 'ファンタジー', 'アニメ'],
+    recommendedAspect: '16:9',
+    recommendedMode: 'anime_style',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'char', label: 'キャラクターと位置', placeholder: '例：丘の上で空を見上げる旅人の後ろ姿', fallback: 'a lone anime traveler standing in silhouette overlooking the vista' },
+      { key: 'world', label: '幻想的な風景・世界観', placeholder: '例：巨大な浮遊島と雲海、天の川が映る鏡面湖', fallback: 'floating islands above a glowing sea of clouds and a mirror-like starlit lake' },
+      { key: 'light', label: '光・大気表現', placeholder: '例：マジックアワーのグラデーション空と降り注ぐ光の筋', fallback: 'breathtaking twilight sky gradient with luminous god rays and floating light motes', optional: true }
+    ],
+    build: v => `Breathtaking theatrical anime scenery illustration featuring ${v.char} gazing across ${v.world}, ${v.light}, painterly atmospheric perspective, hyper-detailed clouds and water reflections, deeply emotional Japanese anime film background art`
+  },
+  {
+    id: 'tpl_an_07',
+    category: 'anime',
+    title: 'アニメキービジュアル風',
+    desc: 'TVアニメ・劇場版の公式ポスターのような主役配置とドラマチックな構図',
+    tags: ['キービジュアル', '公式ポスター', 'アニメ', '主役'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'anime_style',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'chars', label: 'メインキャラクター構成', placeholder: '例：背中合わせに立つ少年剣士と白衣のヒロイン', fallback: 'a heroic anime protagonist and companion in an iconic dramatic stance' },
+      { key: 'theme', label: '物語の世界観・象徴モチーフ', placeholder: '例：舞い上がる桜と壊れた時計塔、青空と雲', fallback: 'soaring clouds, dramatic floating petals, and an iconic monumental city skyline', optional: true },
+      { key: 'mood', label: '色彩・演出', placeholder: '例：爽やかで壮大な光、劇場版クオリティの塗り', fallback: 'luminous theatrical lighting, dramatic lens flare, epic anime promotional key visual composition with clean space at bottom for title logo', optional: true }
+    ],
+    build: v => `Official theatrical anime key visual poster illustration of ${v.chars}, surrounded by ${v.theme}, ${v.mood}, ultra-polished modern anime production rendering, layered depth, dynamic wind-blown hair and fabric`
+  },
+  {
+    id: 'tpl_an_08',
+    category: 'anime',
+    title: 'SF・サイバーパンクアニメキャラ',
+    desc: 'ホログラム・メカ装飾・ネオン都市が映える近未来サイバーパンク表現',
+    tags: ['SF', 'サイバーパンク', '近未来', 'アニメ'],
+    recommendedAspect: '9:16',
+    recommendedMode: 'anime_style',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'char', label: 'キャラクター・装備', placeholder: '例：サイバーバイザーと発光ジャケットを着たハッカー少女', fallback: 'a sleek cyberpunk anime character wearing a glowing techwear jacket and visor' },
+      { key: 'city', label: '近未来背景', placeholder: '例：雨降るネオ東京の高層ビル群とホログラム看板', fallback: 'rainy futuristic neon megacity with towering holographic billboards', optional: true },
+      { key: 'accent', label: '発光カラー・演出', placeholder: '例：エレクトリックシアンとネオンピンクの反射', fallback: 'electric cyan and hot magenta neon reflections, holographic UI overlays', optional: true }
+    ],
+    build: v => `High-detail cyberpunk sci-fi anime illustration of ${v.char}, set against ${v.city}, ${v.accent}, intricate mechanical techwear details, wet reflective surfaces, dramatic anime cinematic lighting, crisp neo-futuristic aesthetic`
+  },
+
+  // ======================== 4. 漫画・コミック (7) ========================
+  {
+    id: 'tpl_mg_01',
+    category: 'manga',
+    title: '4コマ漫画（起承転結構成）',
+    desc: '縦に4つのコマを並べ、オチまでテンポよく見せる4コマ漫画レイアウト',
+    tags: ['4コマ', '漫画', '起承転結', 'コメディ'],
+    recommendedAspect: '9:16',
+    recommendedMode: 'anime_style',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'char', label: '登場キャラクター', placeholder: '例：ドジっ子な黒猫と優しい飼い主の少女', fallback: 'a quirky expressive manga character and a funny sidekick' },
+      { key: 'story', label: '4コマのストーリー（起承転結）', placeholder: '例：1:ケーキを発見 2:こっそり接近 3:くしゃみで失敗 4:クリームまみれで照れ笑い', fallback: '1: calm setup, 2: rising curiosity, 3: unexpected comedic twist, 4: hilarious punchline reaction' },
+      { key: 'style', label: 'タッチ・カラー', placeholder: '例：ポップなフルカラー、すっきりした黒枠', fallback: 'clean vibrant full-color Japanese 4-koma manga style with crisp black panel borders', optional: true }
+    ],
+    build: v => `Vertical 4-panel Japanese 4-koma manga strip stacked cleanly from top to bottom featuring ${v.char}, telling the visual story: ${v.story}, ${v.style}, clear visual storytelling and expressive comedic reactions in each evenly spaced panel, clean white gutters`
+  },
+  {
+    id: 'tpl_mg_02',
+    category: 'manga',
+    title: '少年漫画風アクション見開き',
+    desc: '集中線・効果音・コマを突き破る構図で迫力を出すバトル見開きページ',
+    tags: ['少年漫画', 'アクション', '見開き', 'バトル'],
+    recommendedAspect: '16:9',
+    recommendedMode: 'anime_style',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'hero', label: '主人公・技や武器', placeholder: '例：雷の拳を叩き込む熱血少年', fallback: 'a fiery shonen manga hero unleashing a signature ultimate attack' },
+      { key: 'clash', label: '対決・衝撃の描写', placeholder: '例：巨大なライバルとの正面衝突、砕け散る地面', fallback: 'explosive clash shattering the ground with dramatic shockwaves and flying debris', optional: true },
+      { key: 'sfx', label: '演出・仕上げ', placeholder: '例：力強いGペン線、激しい集中線と白黒ハイコントラスト', fallback: 'bold dynamic G-pen ink linework, intense speed lines, dramatic impact frames, authentic Japanese shonen manga spread', optional: true }
+    ],
+    build: v => `Epic double-page Japanese shonen manga action spread featuring ${v.hero}, ${v.clash}, ${v.sfx}, character breaking dynamically out of panel borders, visceral sense of speed and power, master-level comic composition`
+  },
+  {
+    id: 'tpl_mg_03',
+    category: 'manga',
+    title: '少女漫画・ロマンス風コマ割り',
+    desc: '繊細な瞳・花びら・斜めコマ割りでときめきを描くロマンス漫画ページ',
+    tags: ['少女漫画', 'ロマンス', '恋愛', 'コマ割り'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'anime_style',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'couple', label: 'キャラクター・シチュエーション', placeholder: '例：夕暮れの屋上で目が合う女子高生と黒髪の男子', fallback: 'two anime characters sharing a tender romantic eye-contact moment' },
+      { key: 'decor', label: '演出モチーフ', placeholder: '例：舞い散る桜の花びらとキラキラの光の粒', fallback: 'delicate floating flower petals, soft sparkles, and dreamy screentone gradients', optional: true },
+      { key: 'tone', label: '色調・タッチ', placeholder: '例：淡い水彩パステルカラー、繊細なペン線', fallback: 'delicate shojo manga ink linework with soft pastel watercolor tones', optional: true }
+    ],
+    build: v => `Romantic Japanese shojo manga page layout featuring ${v.couple}, ${v.decor}, ${v.tone}, graceful diagonal overlapping panels, close-up of sparkling emotional eyes, airy dreamy white margins and poetic pacing`
+  },
+  {
+    id: 'tpl_mg_04',
+    category: 'manga',
+    title: 'アメコミ風ヒーローイラスト',
+    desc: '力強いベタ影・ハーフトーン・鮮やかな原色で描くアメリカンコミック調',
+    tags: ['アメコミ', 'ヒーロー', 'コミック', 'ポップ'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'cinematic_art',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'hero', label: 'ヒーロー・コスチューム', placeholder: '例：赤いマントと電撃を纏う未来型スーパーヒーロー', fallback: 'a bold comic-book superhero in an iconic dynamic costume' },
+      { key: 'action', label: 'ポーズ・背景', placeholder: '例：高層ビルの屋上から街を見下ろす力強い構図', fallback: 'heroic perched pose overlooking a dramatic stylized metropolis skyline', optional: true },
+      { key: 'style', label: 'コミック表現', placeholder: '例：太い黒インク、ハーフトーンドット、鮮やかな赤と青', fallback: 'heavy black ink shadows, Ben-Day halftone dots, vibrant primary comic-book colors', optional: true }
+    ],
+    build: v => `Classic modern American comic book cover illustration of ${v.hero}, ${v.action}, ${v.style}, dramatic heroic anatomy and foreshortening, crisp inked crosshatching, high-impact graphic novel art`
+  },
+  {
+    id: 'tpl_mg_05',
+    category: 'manga',
+    title: '白黒ペン画＆スクリーントーン1ページ',
+    desc: '商業誌そのままのGペン線・ベタ・網点トーンで仕上げる本格モノクロ漫画',
+    tags: ['白黒漫画', 'スクリーントーン', 'ペン画', 'モノクロ'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'monochrome_art',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'scene', label: 'シーン内容・登場人物', placeholder: '例：雨のバス停で静かに会話する2人の学生', fallback: 'two expressive manga characters sharing a dramatic quiet conversation' },
+      { key: 'panels', label: 'コマ展開（任意）', placeholder: '例：遠景の全景コマ→手元のアップ→印象的な表情の大きなコマ', fallback: 'cinematic multi-panel page flow from establishing shot to emotional close-up', optional: true },
+      { key: 'mood', label: '雰囲気', placeholder: '例：しっとりした叙情的なムード', fallback: 'atmospheric dramatic mood with rich contrast', optional: true }
+    ],
+    build: v => `Authentic black-and-white Japanese manga page depicting ${v.scene}, ${v.panels}, ${v.mood}, crisp hand-inked G-pen linework, solid ink blacks, fine mechanical screentone dot shading, clean white panel gutters, print-ready magazine quality`
+  },
+  {
+    id: 'tpl_mg_06',
+    category: 'manga',
+    title: 'Webtoon風縦長フルカラーカット',
+    desc: 'スマホ縦スクロール映えする鮮やかな彩色と光の演出を効かせた縦長コマ',
+    tags: ['Webtoon', '縦長', 'フルカラー', 'スマホ漫画'],
+    recommendedAspect: '9:16',
+    recommendedMode: 'anime_style',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'scene', label: 'キャラクター・場面', placeholder: '例：豪華な舞踏会場に現れた銀髪の令嬢', fallback: 'a striking webtoon protagonist making a dramatic entrance' },
+      { key: 'effect', label: '光の演出・装飾', placeholder: '例：シャンデリアの逆光と舞う金色の光の粒', fallback: 'luminous rim lighting, glowing floating dust motes, glossy modern webtoon shading', optional: true },
+      { key: 'framing', label: '縦スクロール構図', placeholder: '例：上から下へ視線が流れる2〜3段の縦長演出', fallback: 'vertical scrolling webtoon panel flow with generous dramatic vertical breathing room', optional: true }
+    ],
+    build: v => `Polished vertical full-color Korean Webtoon episode strip featuring ${v.scene}, ${v.effect}, ${v.framing}, crisp digital lineart, vibrant luminous cel-and-gradient coloring, cinematic mobile-first storytelling`
+  },
+  {
+    id: 'tpl_mg_07',
+    category: 'manga',
+    title: 'セリフ吹き出し付き1コマギャグ',
+    desc: 'ツッコミや決めゼリフを吹き出し入りで見せるSNS向け1コマコミック',
+    tags: ['1コマ漫画', 'ギャグ', '吹き出し', 'SNS'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'anime_style',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'char', label: 'キャラクターと状況', placeholder: '例：締切5分前で大慌てするメガネの会社員', fallback: 'a hilariously panicked cartoon character in an everyday mishap' },
+      { key: 'speech', label: '吹き出しのセリフ（短め推奨）', placeholder: '例：NO WAY!!', fallback: 'WAIT WHAT?!' },
+      { key: 'style', label: '絵柄テイスト', placeholder: '例：親しみやすいポップなコミック調', fallback: 'expressive punchy comic illustration style with bold outlines and bright colors', optional: true }
+    ],
+    build: v => `Single-panel comedic manga gag illustration of ${v.char}, featuring a clean bold comic speech bubble reading "${v.speech}", ${v.style}, exaggerated funny facial expression, punchy background impact lines, clear legible composition`
+  },
+
+  // ======================== 5. ポスター・広告 (8) ========================
+  {
+    id: 'tpl_ps_01',
+    category: 'poster',
+    title: '映画ポスター（タイトル・クレジット風配置）',
+    desc: '主役ビジュアル＋タイトルロゴ＋下部クレジット風の本格劇場映画ポスター',
+    tags: ['映画ポスター', 'タイトル', '広告', 'シネマ'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'cinematic_art',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'visual', label: 'メインビジュアル（人物・世界観）', placeholder: '例：未知の惑星に立つ宇宙飛行士と巨大な青い星', fallback: 'a dramatic lone protagonist standing before a breathtaking epic horizon' },
+      { key: 'title', label: '映画タイトル（英語推奨）', placeholder: '例：HORIZON ZERO', fallback: 'BEYOND THE HORIZON' },
+      { key: 'tagline', label: 'キャッチコピー（任意）', placeholder: '例：THE JOURNEY BEGINS', fallback: '', optional: true },
+      { key: 'genre', label: 'ジャンル・ムード', placeholder: '例：壮大なSFアドベンチャー、青と金のコントラスト', fallback: 'epic sci-fi blockbuster mood, dramatic teal and gold lighting', optional: true }
+    ],
+    build: v => `Official theatrical movie poster featuring ${v.visual}, ${v.genre}, iconic cinematic title typography "${v.title}" boldly integrated near the lower center${v.tagline ? `, clean tagline "${v.tagline}" above the title` : ''}, classic fine billing-block credit lines neatly aligned at the very bottom, theatrical key art lighting and composition`
+  },
+  {
+    id: 'tpl_ps_02',
+    category: 'poster',
+    title: 'ライブ・イベント告知ポスター',
+    desc: '音楽フェスやクラブイベントを盛り上げる高揚感あるグラフィックポスター',
+    tags: ['ライブ', 'イベント', '音楽', 'ポスター'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'night_neon',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'title', label: 'イベント名', placeholder: '例：MIDNIGHT GROOVE 2026', fallback: 'NEON PULSE LIVE' },
+      { key: 'visual', label: 'メインモチーフ', placeholder: '例：レーザー光線とシルエットのDJ、音の波形アート', fallback: 'dynamic glowing stage lights, abstract soundwave geometry, and energetic concert silhouettes' },
+      { key: 'info', label: '日時・場所テキスト（任意）', placeholder: '例：OCT 24 • TOKYO', fallback: '', optional: true },
+      { key: 'color', label: 'カラーテーマ', placeholder: '例：エレクトリックパープルとネオンシアン', fallback: 'vivid electric purple, neon cyan, and hot magenta highlights on deep midnight dark background', optional: true }
+    ],
+    build: v => `High-energy music festival and live event poster featuring ${v.visual}, ${v.color}, bold modern display typography "${v.title}" as the focal headline${v.info ? `, clean event date and venue line "${v.info}" balanced below` : ''}, sleek contemporary graphic design, crisp hierarchy and print-ready layout`
+  },
+  {
+    id: 'tpl_ps_03',
+    category: 'poster',
+    title: '商品プロモーション広告',
+    desc: 'スタジオ照明と高級感ある小道具で商品の魅力を最大化す広告ビジュアル',
+    tags: ['商品広告', 'プロモーション', '物撮り', '商業'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'macro_still',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'product', label: '主役の商品', placeholder: '例：マットブラックの高級ワイヤレスイヤホン', fallback: 'a sleek minimalist luxury perfume bottle with glass reflections' },
+      { key: 'stage', label: '演出・小道具', placeholder: '例：濡れた黒御影石の台座、水滴と柔らかなスポット光', fallback: 'sculptural dark stone podium with subtle water droplets and dramatic rim lighting', optional: true },
+      { key: 'copy', label: 'ブランド名・キャッチ（任意）', placeholder: '例：PURE SOUND', fallback: '', optional: true }
+    ],
+    build: v => `Luxury commercial product advertising photography of ${v.product}, staged on ${v.stage}${v.copy ? `, refined minimal brand headline "${v.copy}" cleanly set in open negative space` : ''}, razor-sharp product texture, studio specular highlights, flagship campaign poster aesthetic`
+  },
+  {
+    id: 'tpl_ps_04',
+    category: 'poster',
+    title: '観光・トラベルポスター',
+    desc: '旅情を誘う絶景と洗練されたタイポグラフィを組み合わせた観光ポスター',
+    tags: ['観光', 'トラベル', '旅行', '風景'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'editorial_arch',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'place', label: '観光地・風景', placeholder: '例：夕焼けの京都・五重塔と石畳の小径', fallback: 'a breathtaking scenic coastal cliff village overlooking turquoise waters at golden hour' },
+      { key: 'title', label: '地名タイトル', placeholder: '例：KYOTO', fallback: 'DISCOVER KYOTO' },
+      { key: 'style', label: '表現スタイル', placeholder: '例：洗練されたイラスト調＋クリーンな余白', fallback: 'iconic modern travel poster illustration blending rich scenic atmosphere with crisp editorial typography', optional: true }
+    ],
+    build: v => `Inviting destination travel poster showcasing ${v.place}, ${v.style}, bold clean destination title "${v.title}" placed harmoniously in the sky area, vibrant memorable color harmony, classic tourism campaign aesthetic`
+  },
+  {
+    id: 'tpl_ps_05',
+    category: 'poster',
+    title: 'レトロ・ヴィンテージポスター',
+    desc: '1960〜70年代のシルクスクリーン印刷と紙質感を持つ味のあるポスター',
+    tags: ['レトロ', 'ヴィンテージ', '昭和', 'ポスター'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'film_photo',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'subject', label: '主役モチーフ', placeholder: '例：クラシックな喫茶店のコーヒーカップと湯気', fallback: 'a classic vintage espresso cup with swirling aromatic steam' },
+      { key: 'title', label: 'タイトル文字', placeholder: '例：ROASTERY 1974', fallback: 'CLASSIC COFFEE' },
+      { key: 'palette', label: 'レトロ配色', placeholder: '例：マスタードイエロー、バーントオレンジ、深いネイビー', fallback: 'warm retro screenprint palette of mustard yellow, burnt orange, cream, and deep navy', optional: true }
+    ],
+    build: v => `Mid-century vintage retro poster design featuring ${v.subject}, bold distressed retro typography "${v.title}", ${v.palette}, authentic aged matte paper texture, subtle halftone ink grain, nostalgic 1970s graphic print aesthetic`
+  },
+  {
+    id: 'tpl_ps_06',
+    category: 'poster',
+    title: 'ミニマル・タイポグラフィポスター',
+    desc: 'スイス・インターナショナルスタイルに着想を得た知的なタイポグラフィ構成',
+    tags: ['ミニマル', 'タイポグラフィ', 'デザイン', 'ポスター'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'logo_typography',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'headline', label: 'メイン文字・言葉', placeholder: '例：LESS IS MORE', fallback: 'DESIGN 2026' },
+      { key: 'motif', label: '幾何学モチーフ・要素', placeholder: '例：大胆な赤い円と斜めのグリッドライン', fallback: 'bold geometric Bauhaus shapes and crisp asymmetric grid lines', optional: true },
+      { key: 'palette', label: '配色（2〜3色）', placeholder: '例：オフホワイト地＋漆黒＋バーミリオンレッド', fallback: 'high-contrast off-white paper background with deep black and vermilion red accents', optional: true }
+    ],
+    build: v => `Swiss international style minimalist graphic design poster featuring bold geometric sans-serif typography "${v.headline}", complemented by ${v.motif}, ${v.palette}, precise modular grid alignment, refined gallery exhibition poster quality`
+  },
+  {
+    id: 'tpl_ps_07',
+    category: 'poster',
+    title: 'SNS縦長プロモーションバナー',
+    desc: 'Instagramストーリー・TikTok・スマホ広告向けの視認性抜群9:16バナー',
+    tags: ['SNS', 'バナー', 'ストーリー', '縦長広告'],
+    recommendedAspect: '9:16',
+    recommendedMode: 'editorial_arch',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'subject', label: '訴求内容・商品／テーマ', placeholder: '例：新作抹茶ラテと氷が輝く爽やかなグラス', fallback: 'an eye-catching signature seasonal iced beverage in a sleek glass' },
+      { key: 'headline', label: 'メインコピー', placeholder: '例：NEW ARRIVAL', fallback: 'LIMITED EDITION' },
+      { key: 'cta', label: 'サブコピー・CTA（任意）', placeholder: '例：SUMMER COLLECTION', fallback: '', optional: true },
+      { key: 'color', label: 'カラー雰囲気', placeholder: '例：爽やかなミントグリーンと白のクリーンデザイン', fallback: 'fresh modern pastel and crisp white aesthetic with high mobile legibility', optional: true }
+    ],
+    build: v => `High-converting vertical 9:16 social media promotional banner featuring ${v.subject}, ${v.color}, bold clean headline "${v.headline}" in the upper third${v.cta ? ` and neat accent label "${v.cta}" in the lower safe zone` : ''}, crisp modern commercial photography, generous breathing room for mobile UI`
+  },
+  {
+    id: 'tpl_ps_08',
+    category: 'poster',
+    title: 'スポーツ大会・クラブ告知ポスター',
+    desc: '熱量とスピード感あふれる大会告知・チーム募集・試合ポスター',
+    tags: ['スポーツ', '大会', 'クラブ', '告知'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'cinematic_art',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'sport', label: '競技・主役ビジュアル', placeholder: '例：ダンクシュートを決めるバスケットボール選手', fallback: 'a dynamic soccer player striking the ball under stadium lights' },
+      { key: 'title', label: '大会名・チーム名', placeholder: '例：CHAMPIONSHIP 2026', fallback: 'CITY CUP 2026' },
+      { key: 'color', label: 'チームカラー・演出', placeholder: '例：情熱のクリムゾンレッドとブラック、飛び散る光粒子', fallback: 'bold team colors of deep navy, crimson red, and electric white with energetic light streaks', optional: true }
+    ],
+    build: v => `High-impact sports tournament promotional poster showcasing ${v.sport}, ${v.color}, powerful athletic display title "${v.title}" integrated seamlessly with dramatic stadium lighting, gritty dynamic texture, energetic championship graphic design`
+  },
+
+  // ======================== 6. Tシャツ・アパレル (7) ========================
+  {
+    id: 'tpl_ap_01',
+    category: 'apparel',
+    title: '黒地映えシンプル線画・幾何学デザイン',
+    desc: '黒Tシャツに映える白・ネオン系のシャープなモノライン＆幾何学プリント',
+    tags: ['Tシャツ', '黒地映え', '線画', '幾何学'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'logo_minimal',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'motif', label: 'メインモチーフ', placeholder: '例：月と山脈、一匹の狼の横顔', fallback: 'a minimalist geometric mountain peak under a crescent moon' },
+      { key: 'lineColor', label: '線・アクセントカラー', placeholder: '例：クリーンな白ライン＋ゴールドのワンポイント', fallback: 'crisp pure white monoline vector strokes with subtle metallic gold geometric accents', optional: true },
+      { key: 'text', label: '添える英字（任意）', placeholder: '例：WILDERNESS', fallback: '', optional: true }
+    ],
+    build: v => `Isolated flat t-shirt print graphic design of ${v.motif}, ${v.lineColor}${v.text ? `, clean minimal sans-serif lettering "${v.text}" balanced underneath` : ''}, designed to pop cleanly on black apparel, crisp vector monoline edges, centered standalone artwork with no t-shirt mockup`
+  },
+  {
+    id: 'tpl_ap_02',
+    category: 'apparel',
+    title: 'ヴィンテージ・カレッジロゴTシャツ',
+    desc: 'アーチ文字とエンブレム、かすれプリントで仕上げる王道アメカジデザイン',
+    tags: ['カレッジロゴ', 'ヴィンテージ', 'アメカジ', 'Tシャツ'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'logo_emblem',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'title', label: 'メインアーチ文字', placeholder: '例：TOKYO ATHLETIC', fallback: 'PACIFIC COAST' },
+      { key: 'sub', label: '年号・サブ文字（任意）', placeholder: '例：EST. 1988', fallback: 'EST. 1992', optional: true },
+      { key: 'emblem', label: '中央モチーフ', placeholder: '例：クラシカルな鷲のエンブレム', fallback: 'classic varsity crest emblem', optional: true },
+      { key: 'color', label: 'プリント色', placeholder: '例：オフホワイトとバーガンディのかすれインク', fallback: 'vintage distressed cream and collegiate burgundy ink', optional: true }
+    ],
+    build: v => `Isolated vintage collegiate varsity t-shirt graphic design featuring bold arched block lettering "${v.title}" above ${v.emblem}${v.sub ? ` and "${v.sub}" below` : ''}, ${v.color}, subtle worn screenprint crackle texture, clean standalone apparel print graphic with no mockup`
+  },
+  {
+    id: 'tpl_ap_03',
+    category: 'apparel',
+    title: 'ストリート系グラフィックプリント',
+    desc: 'スケート・ヒップホップ・現代カルチャー感のあるエッジの効いたプリント',
+    tags: ['ストリート', 'グラフィック', 'スケート', 'アパレル'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'logo_mascot',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'motif', label: 'メインイラスト・モチーフ', placeholder: '例：サングラスをかけたサイバーパンダとスケートボード', fallback: 'a bold streetwear illustration of a stylish cyber tiger with urban attitude' },
+      { key: 'text', label: 'ロゴ・タイポ（任意）', placeholder: '例：TOKYO UNDERGROUND', fallback: '', optional: true },
+      { key: 'palette', label: '配色・テイスト', placeholder: '例：アシッドグリーン、パープル、白の太アウトライン', fallback: 'bold high-contrast streetwear palette of acid lime, electric purple, and crisp white with thick ink outlines', optional: true }
+    ],
+    build: v => `Isolated urban streetwear apparel print graphic of ${v.motif}${v.text ? ` paired with edgy bold street typography "${v.text}"` : ''}, ${v.palette}, screenprint-ready vector illustration with sharp silhouette, standalone graphic art with no t-shirt mockup`
+  },
+  {
+    id: 'tpl_ap_04',
+    category: 'apparel',
+    title: '和風・筆文字／篆書風デザイン',
+    desc: '力強い墨のかすれと朱印（落款）が映えるモダン和風アパレルデザイン',
+    tags: ['和風', '筆文字', '書道', 'アパレル'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'logo_japanese',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'word', label: 'メイン文字・漢字（またはモチーフ）', placeholder: '例：風林火山 / 龍', fallback: 'ZEN' },
+      { key: 'motif', label: '添える和モチーフ（任意）', placeholder: '例：波しぶきと朱色の丸印（落款）', fallback: 'subtle traditional red hanko seal stamp and ink brush splatter accents', optional: true },
+      { key: 'color', label: '墨・配色', placeholder: '例：力強い白筆文字＋朱赤アクセント（黒T向け）', fallback: 'bold dynamic sumi calligraphy brushwork with vermilion red seal accent', optional: true }
+    ],
+    build: v => `Isolated Japanese calligraphy apparel graphic design featuring expressive brushwork of "${v.word}", complemented by ${v.motif}, ${v.color}, dynamic organic brush dry-stroke texture, balanced modern wafu print composition, standalone graphic with no shirt mockup`
+  },
+  {
+    id: 'tpl_ap_05',
+    category: 'apparel',
+    title: 'スポーツチーム・スローガンTシャツ',
+    desc: '部活・ジム・ランニングチーム向けの力強いタイポグラフィスローガン',
+    tags: ['スポーツ', 'スローガン', 'チームT', 'タイポ'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'logo_typography',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'slogan', label: 'スローガン文字（英語推奨）', placeholder: '例：RUN BEYOND LIMITS', fallback: 'NEVER STOP MOVING' },
+      { key: 'accent', label: 'デザイン要素', placeholder: '例：スピード感のある斜体ロゴとシャープな稲妻ライン', fallback: 'dynamic italic athletic typography with sharp speed-stripe accents', optional: true },
+      { key: 'color', label: 'カラー', placeholder: '例：ホワイト×エレクトリックブルー', fallback: 'crisp white and electric cobalt blue high-contrast athletic print', optional: true }
+    ],
+    build: v => `Isolated athletic team t-shirt slogan graphic reading "${v.slogan}", ${v.accent}, ${v.color}, bold energetic sports typography with clean vector edges, centered standalone screenprint artwork with no t-shirt mockup`
+  },
+  {
+    id: 'tpl_ap_06',
+    category: 'apparel',
+    title: 'バックプリント用ビッグアート',
+    desc: '背中に大胆に配置する縦長フレーム・情報量豊かな主役グラフィック',
+    tags: ['バックプリント', 'ビッグアート', 'Tシャツ', '縦長'],
+    recommendedAspect: '3:4',
+    recommendedMode: 'logo_emblem',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'art', label: 'メインアート内容', placeholder: '例：宇宙飛行士がサーフィンするサイケデリックな波', fallback: 'an intricate retro-futuristic illustration of a lone motorcyclist under twin moons' },
+      { key: 'frame', label: '枠・レイアウト', placeholder: '例：ヴィンテージ風の縦長ポスター枠と上部のアーチ文字', fallback: 'structured vertical graphic frame with balanced ornamental borders', optional: true },
+      { key: 'text', label: '添える文字（任意）', placeholder: '例：COSMIC DRIFTER', fallback: '', optional: true }
+    ],
+    build: v => `Isolated large-format apparel back-print artwork featuring ${v.art}, ${v.frame}${v.text ? `, bold stylized lettering "${v.text}" integrated cleanly into the layout` : ''}, rich limited-color screenprint aesthetic, crisp silhouette, standalone graphic without clothing mockup`
+  },
+  {
+    id: 'tpl_ap_07',
+    category: 'apparel',
+    title: '胸元ワンポイント・ミニマルグラフィック',
+    desc: '左胸ポケット上やキャップ刺繍に最適なシンプル・愛嬌あるワンポイント',
+    tags: ['ワンポイント', '刺繍風', 'ミニマル', '胸元'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'logo_minimal',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'icon', label: 'ワンポイントモチーフ', placeholder: '例：湯気の立つ小さなコーヒーカップと三日月', fallback: 'a charming minimalist tiny smiling Shiba Inu head' },
+      { key: 'style', label: 'テイスト・色数', placeholder: '例：2〜3色のクリーンなフラット線画、刺繍にも使えるシンプルさ', fallback: 'ultra-clean 2-color flat minimal icon style suitable for chest embroidery or small print', optional: true }
+    ],
+    build: v => `Isolated minimalist left-chest pocket icon graphic of ${v.icon}, ${v.style}, bold clean readable shapes even at small scale, centered standalone emblem on clean background with no clothing mockup`
+  },
+
+  // ======================== 7. ロゴ・アイコン (8) ========================
+  {
+    id: 'tpl_lg_01',
+    category: 'logo',
+    title: 'モダン・ミニマルフラットロゴ',
+    desc: '企業・SaaS・モダンブランド向けの洗練された幾何学フラットロゴ',
+    tags: ['ミニマルロゴ', 'フラット', 'ブランド', '幾何学'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'logo_minimal',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'brand', label: 'ブランド名・業種', placeholder: '例：AURA（AIクリエイティブツール）', fallback: 'a modern technology and design brand' },
+      { key: 'symbol', label: 'シンボルモチーフ', placeholder: '例：重なり合う光の波と抽象的なAの形', fallback: 'sleek abstract geometric symbol conveying clarity and motion', optional: true },
+      { key: 'color', label: 'ブランドカラー', placeholder: '例：ロイヤルブルーとティールのクリーンな2色', fallback: 'refined royal blue and cyan flat vector palette', optional: true }
+    ],
+    build: v => `Modern minimalist flat vector brand logo mark for ${v.brand}, featuring ${v.symbol}, ${v.color}, golden-ratio geometric precision, scalable clean silhouette, no gradients or clutter, centered standalone logo design`
+  },
+  {
+    id: 'tpl_lg_02',
+    category: 'logo',
+    title: 'エンブレム・紋章ロゴ',
+    desc: 'カフェ・ブルワリー・スポーツクラブに映える重厚なクレスト／バッジロゴ',
+    tags: ['エンブレム', '紋章', 'バッジ', 'ロゴ'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'logo_emblem',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'name', label: 'ブランド名・チーム名', placeholder: '例：NORTHERN ROASTERS', fallback: 'HERITAGE GUILD' },
+      { key: 'motif', label: '中央の象徴モチーフ', placeholder: '例：月桂樹に囲まれた盾とコーヒー豆', fallback: 'classic heraldic shield framed by laurel wreaths and a central crown emblem', optional: true },
+      { key: 'color', label: 'カラー', placeholder: '例：アンティークゴールドとディープネイビー', fallback: 'refined antique gold and deep navy vector ink', optional: true }
+    ],
+    build: v => `Distinguished emblem badge logo featuring ${v.motif} with clean integrated lettering "${v.name}", ${v.color}, symmetrical heraldic craftsmanship, crisp scalable vector linework, centered standalone crest design`
+  },
+  {
+    id: 'tpl_lg_03',
+    category: 'logo',
+    title: 'タイポグラフィ・ワードマーク',
+    desc: '文字造形そのものを主役にした洗練されたブランドロゴタイプ',
+    tags: ['ワードマーク', 'タイポグラフィ', 'ロゴタイプ', '文字'],
+    recommendedAspect: '16:9',
+    recommendedMode: 'logo_typography',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'text', label: 'ブランド表記（英語推奨）', placeholder: '例：SCENEFLOW', fallback: 'VELORA' },
+      { key: 'mood', label: 'フォント印象・業種', placeholder: '例：洗練された高級ラグジュアリー・細身セリフ体', fallback: 'sleek custom geometric sans-serif with one signature ligature detail', optional: true },
+      { key: 'color', label: 'カラー', placeholder: '例：マットブラックまたは白抜き単色', fallback: 'crisp solid monochrome vector finish', optional: true }
+    ],
+    build: v => `Custom professional typography wordmark logo reading "${v.text}", ${v.mood}, ${v.color}, impeccable kerning and bespoke letterform balance, clean flat vector horizontal lockup on clean background`
+  },
+  {
+    id: 'tpl_lg_04',
+    category: 'logo',
+    title: 'マスコット・キャラクターロゴ',
+    desc: 'eスポーツ・配信・ショップ向けの親しみやすく印象的なマスコットロゴ',
+    tags: ['マスコット', 'キャラロゴ', 'eスポーツ', '配信'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'logo_mascot',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'mascot', label: 'マスコット動物・キャラ', placeholder: '例：ヘッドホンをつけたクールなキツネ', fallback: 'a charismatic stylized fox mascot wearing sleek headphones' },
+      { key: 'style', label: 'テイスト', placeholder: '例：太めのアウトラインと鮮やかなセル調シェーディング', fallback: 'bold vector mascot logo style with thick clean outlines and dynamic highlights', optional: true },
+      { key: 'color', label: 'メインカラー', placeholder: '例：鮮やかなオレンジ×ダークネイビー', fallback: 'vibrant orange, electric cyan, and deep navy palette', optional: true }
+    ],
+    build: v => `Professional vector mascot character logo of ${v.mascot}, ${v.style}, ${v.color}, iconic silhouette with expressive attitude, clean badge-ready composition, standalone logo without busy background`
+  },
+  {
+    id: 'tpl_lg_05',
+    category: 'logo',
+    title: 'ネオン・サイバーロゴ',
+    desc: 'テック・ゲーミング・ナイトブランド向けの発光ネオン＆メタリックロゴ',
+    tags: ['ネオン', 'サイバー', '3D', 'ゲーミング'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'logo_3d_metal',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'symbol', label: 'ロゴ文字またはシンボル', placeholder: '例：CYBER X の立体エンブレム', fallback: 'a sharp futuristic geometric phoenix emblem' },
+      { key: 'glow', label: 'ネオン発光色', placeholder: '例：エレクトリックシアンとネオンマゼンタ', fallback: 'glowing electric cyan and vibrant magenta neon rim accents', optional: true },
+      { key: 'finish', label: '質感', placeholder: '例：ダーククローム金属と滑らかなガラス光沢', fallback: 'sleek dark chrome metallic bevels with crisp futuristic lighting', optional: true }
+    ],
+    build: v => `Sleek futuristic neon cyber logo featuring ${v.symbol}, ${v.glow}, ${v.finish}, sharp high-tech silhouette, polished esports and tech brand emblem, centered standalone mark`
+  },
+  {
+    id: 'tpl_lg_06',
+    category: 'logo',
+    title: '和風・家紋／印鑑風ロゴ',
+    desc: '日本料理・和菓子・伝統ブランドに調和する気品ある家紋・落款ロゴ',
+    tags: ['家紋', '和風ロゴ', '印鑑', '伝統'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'logo_japanese',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'motif', label: '和モチーフ・文字', placeholder: '例：丸枠の中に鶴と松、ミニマルな幾何学表現', fallback: 'a stylized crane and wave enclosed in a classic circular kamon ring' },
+      { key: 'color', label: '配色', placeholder: '例：伝統的な朱赤（バーミリオン）または墨黒単色', fallback: 'traditional Japanese vermilion red or deep sumi black monochrome', optional: true },
+      { key: 'texture', label: '仕上げ', placeholder: '例：クリーンなフラットベクター（かすれ少なめ）', fallback: 'crisp balanced traditional vector craftsmanship with subtle artisanal warmth', optional: true }
+    ],
+    build: v => `Refined traditional Japanese kamon and seal-inspired logo featuring ${v.motif}, ${v.color}, ${v.texture}, harmonious circular symmetry, timeless Japanese heritage brand mark, centered standalone design`
+  },
+  {
+    id: 'tpl_lg_07',
+    category: 'logo',
+    title: 'アプリ・SNSプロフィールアイコン',
+    desc: '角丸スクエアに美しく収まる高視認性アプリ＆SNS用アイコン',
+    tags: ['アプリアイコン', 'SNSアイコン', 'UI', 'スクエア'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'logo_minimal',
+    recommendedTransparent: false,
+    fields: [
+      { key: 'symbol', label: '中央のアイコンモチーフ', placeholder: '例：光るカメラレンズと星のシンボライズ', fallback: 'a sleek glowing minimalist sparkle and lens symbol' },
+      { key: 'bg', label: '背景グラデーション', placeholder: '例：深いインディゴからバイオレットへの滑らかなグラデーション', fallback: 'rich modern deep sapphire blue to vibrant violet smooth gradient backdrop', optional: true },
+      { key: 'style', label: '立体感・質感', placeholder: '例：モダンなiOSアプリアイコン風の柔らかなガラス質感', fallback: 'polished modern iOS app icon aesthetic with soft dimensional depth and crisp legibility at small sizes', optional: true }
+    ],
+    build: v => `Polished square app and social profile icon featuring ${v.symbol} centered on ${v.bg}, ${v.style}, balanced generous inner padding, clean iconic silhouette that stays crisp even at 64px`
+  },
+  {
+    id: 'tpl_lg_08',
+    category: 'logo',
+    title: 'モノグラム・イニシャルロゴ',
+    desc: '1〜2文字のイニシャルを美しく融合させたラグジュアリー＆個人ブランドロゴ',
+    tags: ['モノグラム', 'イニシャル', '高級感', 'ロゴ'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'logo_minimal',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'letters', label: 'イニシャル文字（1〜3文字）', placeholder: '例：S F', fallback: 'A M' },
+      { key: 'style', label: 'スタイル', placeholder: '例：絡み合うエレガントなセリフ体、ラグジュアリー調', fallback: 'interlocking luxury geometric serif monogram with refined symmetry', optional: true },
+      { key: 'color', label: 'カラー', placeholder: '例：シャンパンゴールドまたは漆黒単色', fallback: 'timeless champagne gold flat vector finish', optional: true }
+    ],
+    build: v => `Sophisticated luxury monogram logo seamlessly interlocking the initials "${v.letters}", ${v.style}, ${v.color}, crisp balanced negative space, couture and personal brand identity quality, centered standalone mark`
+  },
+
+  // ======================== 8. スタンプ・透過素材 (7) ========================
+  {
+    id: 'tpl_st_01',
+    category: 'stamp',
+    title: 'LINE/WeChat用リアクションスタンプ（文字入り）',
+    desc: 'トーク画面で即戦力になる表情豊かなリアクション＋見やすい文字入りスタンプ',
+    tags: ['LINEスタンプ', 'WeChat', 'リアクション', '透過素材'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'anime_style',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'char', label: 'キャラクター', placeholder: '例：元気な柴犬キャラ / かわいいミニキャラ少女', fallback: 'an expressive cute chibi character' },
+      { key: 'reaction', label: 'ポーズ・感情', placeholder: '例：両手でグッドサインしながら満面の笑顔', fallback: 'enthusiastic thumbs-up pose with sparkling happy eyes' },
+      { key: 'text', label: 'スタンプ文字', placeholder: '例：OK! / ありがとう！', fallback: 'OK!' }
+    ],
+    build: v => `Cute messaging sticker illustration for LINE and WeChat featuring ${v.char} doing ${v.reaction}, accompanied by bold super-legible rounded pop lettering "${v.text}", crisp clean outlines, vibrant flat cel shading, thick subtle white sticker border, isolated centered sticker design`
+  },
+  {
+    id: 'tpl_st_02',
+    category: 'stamp',
+    title: '4表情バリエーション・スタンプシート',
+    desc: '同じキャラで喜怒哀楽の4表情を2×2グリッドに揃えるスタンプ量産シート',
+    tags: ['4表情', 'スタンプシート', '表情差分', '透過素材'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'anime_style',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'char', label: '統一キャラクター', placeholder: '例：白い耳のうさぎキャラ、青いスカーフ', fallback: 'an adorable consistent chibi mascot character' },
+      { key: 'exprs', label: '4つの表情（カンマ区切り）', placeholder: '例：大喜び、照れ笑い、びっくり、しょんぼり涙目', fallback: 'joyful laugh, shy blush, shocked surprise, cute sleepy sigh', optional: true },
+      { key: 'style', label: 'タッチ', placeholder: '例：はっきりした主線、パステル調のやさしい彩色', fallback: 'clean bold sticker outlines with soft vibrant cel coloring', optional: true }
+    ],
+    build: v => `2x2 messaging sticker sheet of the exact same character (${v.char}) showing four distinct emotions evenly spaced with clean margins: ${v.exprs}, ${v.style}, consistent character proportions and colors across all 4 stickers, no text, isolated clean sticker set`
+  },
+  {
+    id: 'tpl_st_03',
+    category: 'stamp',
+    title: 'ゆるかわ手描き風スタンプ',
+    desc: 'クレヨン・色鉛筆風の温かみと脱力感が可愛いゆるキャラスタンプ',
+    tags: ['ゆるかわ', '手描き風', '癒し', 'スタンプ'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'anime_style',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'char', label: 'ゆるキャラ・モチーフ', placeholder: '例：まるっこい白くまが布団でゴロゴロしている', fallback: 'a chubby cozy little white bear relaxing happily' },
+      { key: 'text', label: 'ひとこと（任意）', placeholder: '例：おつかれさま', fallback: '', optional: true },
+      { key: 'touch', label: '画材タッチ', placeholder: '例：やさしい色鉛筆と手描きインク線、淡いパステル', fallback: 'warm hand-drawn colored pencil and soft brown ink linework, cozy pastel palette', optional: true }
+    ],
+    build: v => `Adorable cozy yurukawa hand-drawn sticker illustration of ${v.char}${v.text ? ` with cute handwritten caption "${v.text}"` : ''}, ${v.touch}, charming minimalist rounded silhouette, isolated centered sticker design`
+  },
+  {
+    id: 'tpl_st_04',
+    category: 'stamp',
+    title: 'デフォルメ動物キャラクター素材',
+    desc: 'SNS装飾・動画サムネ・グッズにも使いやすい愛嬌たっぷりの動物マスコット',
+    tags: ['動物', 'マスコット', 'デフォルメ', '透過素材'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'logo_mascot',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'animal', label: '動物と特徴', placeholder: '例：丸メガネをかけた三毛猫、小さなノートを持つ', fallback: 'a cute plump calico cat wearing tiny round glasses' },
+      { key: 'action', label: 'ポーズ・表情', placeholder: '例：しっぽを振って嬉しそうにこちらを見る', fallback: 'cheerful welcoming pose with bright expressive eyes', optional: true },
+      { key: 'style', label: '塗りスタイル', placeholder: '例：滑らかなフラットベクター＋ほのかな立体ハイライト', fallback: 'clean polished vector character illustration with gentle warm shading', optional: true }
+    ],
+    build: v => `Charming stylized cute animal character asset of ${v.animal}, ${v.action}, ${v.style}, crisp clean outer edge ready for transparent PNG cutout, centered full-body mascot design`
+  },
+  {
+    id: 'tpl_st_05',
+    category: 'stamp',
+    title: 'ビジネス・敬語スタンプ素材',
+    desc: '職場チャットや丁寧なやり取りに使える清潔感あるリアクションスタンプ',
+    tags: ['ビジネス', '敬語', '職場チャット', 'スタンプ'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'anime_style',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'char', label: 'キャラクター（スーツ・動物など）', placeholder: '例：ネクタイを締めた礼儀正しい柴犬の会社員', fallback: 'a polite neat chibi office worker character in smart casual attire' },
+      { key: 'action', label: '丁寧な仕草', placeholder: '例：笑顔でペコリとお辞儀する', fallback: 'courteous cheerful bow with warm professional smile' },
+      { key: 'text', label: '敬語フレーズ', placeholder: '例：承知しました！ / ありがとうございます', fallback: 'THANK YOU!' }
+    ],
+    build: v => `Polite workplace chat sticker featuring ${v.char}, ${v.action}, paired with crisp highly legible clean lettering "${v.text}", friendly modern flat-cel illustration style, trustworthy pastel business palette, isolated centered sticker`
+  },
+  {
+    id: 'tpl_st_06',
+    category: 'stamp',
+    title: '吹き出し・装飾アイコンパーツ',
+    desc: '動画編集・サムネ・デザイン合成に使える透過向けの装飾パーツ素材',
+    tags: ['装飾パーツ', '吹き出し', 'アイコン', '透過素材'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'logo_minimal',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'part', label: '欲しいパーツの種類', placeholder: '例：キラキラ星とリボンがついたポップな吹き出しフレーム', fallback: 'a cute glossy pop speech bubble frame accented with sparkles and stars' },
+      { key: 'color', label: 'カラー・質感', placeholder: '例：パステルピンクとゴールドの縁取り、フラットベクター', fallback: 'clean pastel pink and gold vector finish with crisp sharp outlines', optional: true }
+    ],
+    build: v => `Isolated graphic design decorative asset: ${v.part}, ${v.color}, clean spacious center area ready for custom text overlay, sharp vector edges suitable for transparent PNG compositing, no text inside`
+  },
+  {
+    id: 'tpl_st_07',
+    category: 'stamp',
+    title: '白フチ付きダイカットステッカー風',
+    desc: 'PCやスマホケースに貼るような太い白フチ＆光沢仕上げのステッカーデザイン',
+    tags: ['ステッカー', 'ダイカット', '白フチ', 'グッズ'],
+    recommendedAspect: '1:1',
+    recommendedMode: 'logo_mascot',
+    recommendedTransparent: true,
+    fields: [
+      { key: 'motif', label: 'ステッカーのモチーフ', placeholder: '例：ラーメンを食べるサングラスの柴犬', fallback: 'a cool playful cat riding a retro skateboard' },
+      { key: 'style', label: 'アートスタイル', placeholder: '例：鮮やかなポップイラスト、ビニールステッカーの光沢感', fallback: 'vibrant glossy vinyl pop illustration with crisp bold ink outlines', optional: true },
+      { key: 'text', label: 'ステッカー文字（任意）', placeholder: '例：GOOD VIBES', fallback: '', optional: true }
+    ],
+    build: v => `Die-cut vinyl sticker design of ${v.motif}${v.text ? ` with bold integrated badge lettering "${v.text}"` : ''}, ${v.style}, thick uniform crisp white die-cut contour border hugging the entire silhouette, standalone centered sticker graphic`
+  }
+];
+
+const tplLibraryState = {
+  subTab: 'my',
+  activeCat: 'all',
+  activeTemplateId: null,
+  values: {},
+  isOptimizing: false
+};
+
+function switchVaultSubTab(tab) {
+  const target = tab === 'templates' ? 'templates' : 'my';
+  tplLibraryState.subTab = target;
+  document.querySelectorAll('#vaultSubTabs .vault-subtab-btn').forEach(btn => {
+    const isActive = btn.dataset.vsub === target;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+  });
+  const myPane = document.getElementById('vaultMyPane');
+  const tplPane = document.getElementById('vaultTemplatesPane');
+  if (myPane) myPane.classList.toggle('active', target === 'my');
+  if (tplPane) tplPane.classList.toggle('active', target === 'templates');
+  if (target === 'templates') {
+    renderTemplateLibrary();
+  } else {
+    renderPromptVault();
+  }
+}
+
+function selectTemplateCategory(catId) {
+  tplLibraryState.activeCat = catId || 'all';
+  renderTemplateLibrary();
+}
+
+function getTemplateCategoryLabel(catId) {
+  const c = TEMPLATE_CATEGORIES.find(x => x.id === catId);
+  return c ? c.label : catId;
+}
+
+function getTemplateModeLabel(modeId) {
+  const real = (typeof REALISM_MODES !== 'undefined' ? REALISM_MODES : []).find(m => m.id === modeId);
+  if (real) return real.label || modeId;
+  const logo = (typeof LOGO_MODES !== 'undefined' ? LOGO_MODES : []).find(m => m.id === modeId);
+  if (logo) return logo.label || modeId;
+  return modeId || '';
+}
+
+function renderTemplateLibrary() {
+  const subMy = document.getElementById('vaultSubCountMy');
+  if (subMy) subMy.textContent = String((appState.promptVault || []).length);
+  const subTpl = document.getElementById('vaultSubCountTpl');
+  if (subTpl) subTpl.textContent = String(BUILTIN_PROMPT_TEMPLATES.length);
+
+  const catBar = document.getElementById('tplCatChips');
+  if (catBar) {
+    catBar.innerHTML = TEMPLATE_CATEGORIES.map(cat => {
+      const cnt = cat.id === 'all'
+        ? BUILTIN_PROMPT_TEMPLATES.length
+        : BUILTIN_PROMPT_TEMPLATES.filter(t => t.category === cat.id).length;
+      const active = tplLibraryState.activeCat === cat.id ? 'active' : '';
+      return `<button type="button" class="tpl-cat-chip ${active}" role="tab" aria-selected="${active ? 'true' : 'false'}" onclick="selectTemplateCategory('${cat.id}')">${escapeHtml(cat.label)} (${cnt})</button>`;
+    }).join('');
+  }
+
+  const grid = document.getElementById('tplGrid');
+  if (!grid) return;
+
+  const q = (document.getElementById('tplSearchInput')?.value || '').trim().toLowerCase();
+  const filtered = BUILTIN_PROMPT_TEMPLATES.filter(tpl => {
+    if (tplLibraryState.activeCat !== 'all' && tpl.category !== tplLibraryState.activeCat) return false;
+    if (!q) return true;
+    const hay = [
+      tpl.title,
+      tpl.desc,
+      getTemplateCategoryLabel(tpl.category),
+      ...(tpl.tags || []),
+      tpl.recommendedAspect
+    ].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+
+  const countEl = document.getElementById('tplResultCountText');
+  if (countEl) {
+    countEl.textContent = q || tplLibraryState.activeCat !== 'all'
+      ? `${filtered.length}件表示（全${BUILTIN_PROMPT_TEMPLATES.length}件中）`
+      : `全${BUILTIN_PROMPT_TEMPLATES.length}件の組み込みテンプレート`;
+  }
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1; padding:28px 16px;">該当するテンプレートが見つかりません。別のキーワードやカテゴリをお試しください。</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(tpl => {
+    const catLabel = getTemplateCategoryLabel(tpl.category);
+    const transBadge = tpl.recommendedTransparent
+      ? `<span class="tpl-badge tpl-badge-trans">🏁 透過PNG推奨</span>`
+      : '';
+    return `
+      <button type="button" class="tpl-card" onclick="openTemplateFillModal('${tpl.id}')">
+        <div class="tpl-card-head">
+          <div class="tpl-card-title">${escapeHtml(tpl.title)}</div>
+        </div>
+        <div class="tpl-badges">
+          <span class="tpl-badge tpl-badge-cat">${escapeHtml(catLabel)}</span>
+          <span class="tpl-badge tpl-badge-aspect">📐 ${escapeHtml(tpl.recommendedAspect)}</span>
+          ${transBadge}
+        </div>
+        <div class="tpl-card-desc">${escapeHtml(tpl.desc)}</div>
+      </button>
+    `;
+  }).join('');
+}
+
+function assembleTemplatePrompt(tpl, valuesMap) {
+  if (!tpl) return '';
+  const resolved = {};
+  (tpl.fields || []).forEach(f => {
+    const raw = (valuesMap && valuesMap[f.key] != null ? String(valuesMap[f.key]) : '').trim();
+    resolved[f.key] = raw || (f.fallback != null ? String(f.fallback) : '');
+  });
+  let text = '';
+  try {
+    text = typeof tpl.build === 'function' ? String(tpl.build(resolved) || '') : '';
+  } catch (e) {
+    text = '';
+  }
+  return text
+    .replace(/\{\{[^}]+\}\}/g, '')
+    .replace(/,\s*,+/g, ',')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s+,/g, ',')
+    .trim();
+}
+
+function getTemplateFilledMemoJa(tpl, valuesMap) {
+  if (!tpl) return '';
+  const parts = [];
+  (tpl.fields || []).forEach(f => {
+    const raw = (valuesMap && valuesMap[f.key] != null ? String(valuesMap[f.key]) : '').trim();
+    if (raw) parts.push(`${f.label}: ${raw}`);
+  });
+  return parts.length ? `${tpl.title}（${parts.join(' / ')}）` : tpl.title;
+}
+
+function openTemplateFillModal(tplId) {
+  const tpl = BUILTIN_PROMPT_TEMPLATES.find(t => t.id === tplId);
+  if (!tpl) return;
+  tplLibraryState.activeTemplateId = tpl.id;
+  tplLibraryState.values = {};
+  tplLibraryState.isOptimizing = false;
+
+  const titleEl = document.getElementById('tplModalTitle');
+  if (titleEl) titleEl.textContent = `📋 ${tpl.title}`;
+  const descEl = document.getElementById('tplModalDesc');
+  if (descEl) descEl.textContent = tpl.desc;
+
+  const fieldsWrap = document.getElementById('tplFillFields');
+  if (fieldsWrap) {
+    fieldsWrap.innerHTML = (tpl.fields || []).map((f, idx) => {
+      const inputId = `tplFieldInput_${idx}`;
+      const optBadge = f.optional ? `<span class="tpl-fill-opt-tag">任意</span>` : `<span class="tpl-fill-opt-tag" style="color:#93c5fd;">推奨</span>`;
+      return `
+        <div class="tpl-fill-field">
+          <label for="${inputId}">
+            <span>${escapeHtml(f.label)}</span>
+            ${optBadge}
+          </label>
+          <input type="text" id="${inputId}" class="form-input" data-tpl-key="${escapeHtml(f.key)}" placeholder="${escapeHtml(f.placeholder || '')}" oninput="onTemplateFieldInput('${escapeHtml(f.key)}', this.value)">
+        </div>
+      `;
+    }).join('');
+  }
+
+  const metaCheck = document.getElementById('tplAutoApplyMetaCheck');
+  if (metaCheck) metaCheck.checked = true;
+
+  const pillsEl = document.getElementById('tplMetaPills');
+  if (pillsEl) {
+    const modeLabel = getTemplateModeLabel(tpl.recommendedMode);
+    const pills = [
+      `<span class="tpl-badge tpl-badge-aspect">📐 比率: ${escapeHtml(tpl.recommendedAspect)}</span>`,
+      `<span class="tpl-badge tpl-badge-cat">🎨 モード: ${escapeHtml(modeLabel)}</span>`
+    ];
+    if (tpl.recommendedTransparent) {
+      const nb3Ready = typeof isNanoBanana3ActiveInStudio === 'function' && isNanoBanana3ActiveInStudio();
+      pills.push(`<span class="tpl-badge tpl-badge-trans">🏁 透過PNG推奨${nb3Ready ? '（NB3自動ON）' : '（NB3選択時に自動ON）'}</span>`);
+    }
+    pillsEl.innerHTML = pills.join('');
+  }
+
+  const optBtn = document.getElementById('tplOptimizeBtn');
+  if (optBtn) {
+    optBtn.disabled = false;
+    optBtn.textContent = '✨ 最適化してスタジオへセット';
+  }
+
+  updateTemplatePreviewUI();
+
+  // Open modal WITHOUT calling .focus() so mobile OS keyboard does not pop up unexpectedly
+  const modal = document.getElementById('templateFillModal');
+  if (modal) modal.classList.add('open');
+}
+
+function closeTemplateFillModal() {
+  const modal = document.getElementById('templateFillModal');
+  if (modal) modal.classList.remove('open');
+  tplLibraryState.isOptimizing = false;
+}
+
+function onTemplateFieldInput(key, val) {
+  tplLibraryState.values[key] = val;
+  updateTemplatePreviewUI();
+}
+
+function updateTemplatePreviewUI() {
+  const tpl = BUILTIN_PROMPT_TEMPLATES.find(t => t.id === tplLibraryState.activeTemplateId);
+  const pre = document.getElementById('tplPreviewText');
+  if (!tpl || !pre) return;
+  pre.textContent = assembleTemplatePrompt(tpl, tplLibraryState.values);
+}
+
+function applyTemplateRecommendedSettings(tpl) {
+  const shouldApply = document.getElementById('tplAutoApplyMetaCheck')?.checked !== false;
+  if (!shouldApply || !tpl) return [];
+  const applied = [];
+
+  // 1. Recommended aspect ratio
+  if (tpl.recommendedAspect && ASPECT_PRESETS.some(a => a.id === tpl.recommendedAspect)) {
+    if (typeof selectAspectPreset === 'function') {
+      selectAspectPreset(tpl.recommendedAspect);
+    } else {
+      appState.aspectId = tpl.recommendedAspect;
+      renderAspectPresets();
+    }
+    applied.push(`比率 ${tpl.recommendedAspect}`);
+  }
+
+  // 2. Recommended expression mode (Real / Logo)
+  if (tpl.recommendedMode) {
+    const isLogo = typeof LOGO_MODES !== 'undefined' && LOGO_MODES.some(m => m.id === tpl.recommendedMode);
+    const isReal = typeof REALISM_MODES !== 'undefined' && REALISM_MODES.some(m => m.id === tpl.recommendedMode);
+    if (isLogo) {
+      appState.modeTab = 'logo';
+      appState.logoMode = tpl.recommendedMode;
+      applied.push(getTemplateModeLabel(tpl.recommendedMode));
+    } else if (isReal) {
+      appState.modeTab = 'real';
+      appState.realismMode = tpl.recommendedMode;
+      applied.push(getTemplateModeLabel(tpl.recommendedMode));
+    }
+    if (typeof syncModeTabUI === 'function') syncModeTabUI();
+    if (typeof renderRealismModes === 'function') renderRealismModes();
+    if (typeof autoSuggestSaveCategory === 'function') autoSuggestSaveCategory();
+  }
+
+  // 3. Transparent PNG auto-toggle (ONLY when Nano Banana 3 is active in Studio)
+  if (typeof isNanoBanana3ActiveInStudio === 'function' && isNanoBanana3ActiveInStudio()) {
+    const wantTrans = !!tpl.recommendedTransparent;
+    if (typeof onNb3TransparentToggle === 'function') {
+      onNb3TransparentToggle(wantTrans);
+    } else {
+      appState.geminiTransparentBg = wantTrans;
+    }
+    const cb = document.getElementById('nb3TransparentToggle');
+    if (cb) cb.checked = wantTrans;
+    if (wantTrans) applied.push('透過PNG ON');
+  }
+
+  saveMeta();
+  updateProviderStudioUI();
+  updatePromptPreview();
+  return applied;
+}
+
+async function optimizeAndApplyTemplateToStudio() {
+  const tpl = BUILTIN_PROMPT_TEMPLATES.find(t => t.id === tplLibraryState.activeTemplateId);
+  if (!tpl || tplLibraryState.isOptimizing) return;
+
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) {
+    showToast('Gemini APIキーが未設定です。設定タブで登録するか「そのままスタジオへセット」をご利用ください。', true);
+    return;
+  }
+
+  const assembledBase = assembleTemplatePrompt(tpl, tplLibraryState.values);
+  const memoJa = getTemplateFilledMemoJa(tpl, tplLibraryState.values);
+  const pid = getActiveProviderId();
+  const providerStyleGuide = {
+    runpod: 'FLUX.1 [dev] (RunPod): natural descriptive English sentences, vivid visual details, camera/lens/lighting cues, no tag spam or quality buzzwords.',
+    fal: 'FLUX (fal.ai): natural descriptive English sentences, vivid visual details, camera/lens/lighting cues, no tag spam.',
+    gemini: 'Google Gemini Image / Nano Banana: clear, structured natural English narrative with explicit subject, layout, typography (if any), lighting, and clean background instructions.',
+    alibaba: 'Alibaba Wan / Qwen Image: clear concise visual English prompt with strong subject focus, composition, color, and lighting.'
+  }[pid] || 'General high-precision English image generation prompt.';
+
+  const userInputsSummary = (tpl.fields || []).map(f => {
+    const val = (tplLibraryState.values[f.key] || '').trim();
+    return `- ${f.label}: ${val || '(未入力・テンプレートの既定値を使用)'}`;
+  }).join('\n');
+
+  const btn = document.getElementById('tplOptimizeBtn');
+  const origLabel = btn ? btn.textContent : '✨ 最適化してスタジオへセット';
+  tplLibraryState.isOptimizing = true;
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳ Geminiで最適化中…';
+  }
+
+  try {
+    const systemPrompt = [
+      'You are an expert prompt engineer for AI image generation.',
+      'Convert the user\'s template selections (which may contain Japanese) into ONE polished, production-ready English image generation prompt.',
+      `Target provider style: ${providerStyleGuide}`,
+      `Template category: ${getTemplateCategoryLabel(tpl.category)} / ${tpl.title}`,
+      `Recommended aspect ratio: ${tpl.recommendedAspect}`,
+      tpl.recommendedTransparent ? 'Output intent: isolated subject/graphic suitable for transparent PNG background (avoid busy backgrounds or mockups).' : '',
+      'Rules:',
+      '1. Faithfully translate any Japanese user inputs into natural, vivid English (keep quoted titles/slogans/text verbatim if meant to appear in the image).',
+      '2. Do NOT leave any placeholders, brackets, explanations, markdown fences, or labels.',
+      '3. Output ONLY the final English prompt text (1 concise rich paragraph, 40-110 words).'
+    ].filter(Boolean).join('\n');
+
+    const userPrompt = [
+      `Base assembled template:\n${assembledBase}`,
+      `User filled fields:\n${userInputsSummary}`,
+      'Generate the single optimized English prompt now.'
+    ].join('\n\n');
+
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+        generationConfig: { temperature: 0.55, maxOutputTokens: 420 }
+      })
+    }, 'gemini', 30000);
+
+    const optimized = (data?.candidates?.[0]?.content?.parts || [])
+      .map(p => p.text || '')
+      .join('')
+      .trim()
+      .replace(/^["'`]+|["'`]+$/g, '')
+      .trim();
+
+    if (!optimized) {
+      throw new Error('最適化プロンプトの生成結果が空でした');
+    }
+
+    appState.estCost += estimateGeminiFlashTextCost(data?.usageMetadata);
+    updateStatsUI();
+
+    const appliedMeta = applyTemplateRecommendedSettings(tpl);
+
+    const enEl = document.getElementById('optimizedEnglishPromptInput');
+    if (enEl) enEl.value = optimized;
+    appState.optimizedEnglishPrompt = optimized;
+    appState.englishPromptBoxOpen = true;
+    appState.generatedFilenameBase = deriveEnglishFilenameBase(optimized, tpl.title, 40);
+
+    const jaEl = document.getElementById('scenePromptInput');
+    if (jaEl) jaEl.value = memoJa;
+
+    if (appState.studioSectionsCollapsed && appState.studioSectionsCollapsed.prompt) {
+      appState.studioSectionsCollapsed.prompt = false;
+      applyStudioSectionsUI();
+    }
+
+    syncEnglishPromptBoxUI();
+    updatePromptPreview();
+    saveMeta();
+    saveStudioDraftNow();
+    closeTemplateFillModal();
+    switchView('studio');
+    setTimeout(() => document.getElementById('englishPromptBoxWrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+
+    const metaNote = appliedMeta.length ? `（${appliedMeta.join(' / ')}）` : '';
+    showToast(`✨「${tpl.title}」を最適化してスタジオへセットしました${metaNote}`);
+  } catch (err) {
+    console.error('Template optimize error:', err);
+    showToast('テンプレート最適化エラー: ' + (err.message || '失敗しました'), true);
+    showAiErrorModal('テンプレート最適化エラー', err);
+  } finally {
+    tplLibraryState.isOptimizing = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = origLabel;
+    }
+  }
+}
+
+function applyTemplateDirectlyToStudio() {
+  const tpl = BUILTIN_PROMPT_TEMPLATES.find(t => t.id === tplLibraryState.activeTemplateId);
+  if (!tpl) return;
+
+  const assembled = assembleTemplatePrompt(tpl, tplLibraryState.values);
+  const appliedMeta = applyTemplateRecommendedSettings(tpl);
+
+  const jaEl = document.getElementById('scenePromptInput');
+  if (jaEl) jaEl.value = assembled;
+
+  // Clear priority English override so the directly-applied template prompt is actually sent
+  const enEl = document.getElementById('optimizedEnglishPromptInput');
+  if (enEl) enEl.value = '';
+  appState.optimizedEnglishPrompt = '';
+  appState.generatedFilenameBase = deriveEnglishFilenameBase(assembled, tpl.title, 40);
+
+  if (appState.studioSectionsCollapsed && appState.studioSectionsCollapsed.prompt) {
+    appState.studioSectionsCollapsed.prompt = false;
+    applyStudioSectionsUI();
+  }
+
+  syncEnglishPromptBoxUI();
+  updatePromptPreview();
+  saveMeta();
+  saveStudioDraftNow();
+  closeTemplateFillModal();
+  switchView('studio');
+  setTimeout(() => document.getElementById('scenePromptInput')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+
+  const metaNote = appliedMeta.length ? `（${appliedMeta.join(' / ')}）` : '';
+  showToast(`📋「${tpl.title}」をスタジオへセットしました${metaNote}`);
+}
+
+function saveTemplateToMyVault() {
+  const tpl = BUILTIN_PROMPT_TEMPLATES.find(t => t.id === tplLibraryState.activeTemplateId);
+  if (!tpl) return;
+
+  const assembled = assembleTemplatePrompt(tpl, tplLibraryState.values);
+  const memoJa = getTemplateFilledMemoJa(tpl, tplLibraryState.values);
+  const now = Date.now();
+  const catLabel = getTemplateCategoryLabel(tpl.category);
+  const tags = Array.from(new Set([catLabel, ...(tpl.tags || []).slice(0, 3), 'テンプレート']));
+  const rec = {
+    id: 'pv_' + now + '_' + Math.random().toString(36).slice(2, 6),
+    title: tpl.title,
+    promptEn: assembled,
+    memoJa,
+    tags,
+    createdAt: now,
+    updatedAt: now
+  };
+  appState.promptVault = [rec, ...(appState.promptVault || [])];
+  saveMeta();
+  renderPromptVault();
+  renderTemplateLibrary();
+  closeTemplateFillModal();
+  showToast(`📚「${tpl.title}」をマイ保管庫に保存しました！`);
+}
+
+
+/* ==========================================================================
+   STYLE KIT (60 BUILT-IN STYLE TAGS + MY STYLES) (v35)
+   ========================================================================== */
+const STYLE_KIT_CATEGORIES = [
+  { id: 'all', label: 'すべて' },
+  { id: 'mystyle', label: '⭐ マイスタイル' },
+  { id: 'photo', label: '📷 写真・シネマティック' },
+  { id: 'anime', label: '🎨 アニメ・イラスト' },
+  { id: 'art', label: '🖼️ アート・絵画' },
+  { id: '3d', label: '🧊 3D・CG・立体' },
+  { id: 'texture', label: '🧵 質感・素材' },
+  { id: 'graphic', label: '📐 グラフィック・印刷' }
+];
+
+const BUILTIN_STYLE_TAGS = [
+  // 1. 写真・シネマティック (10)
+  {
+    id: '35mm_film',
+    name: '35mmフィルム写真',
+    category: 'photo',
+    modeHint: 'photo',
+    icon: '🎞️',
+    accent: '#f59e0b',
+    desc: '自然な粒状感と温かい発色のアナログ35mmフィルム描写',
+    tags: ['フィルム', '35mm', 'アナログ', 'Kodak', '粒状感'],
+    promptSnippet: 'authentic 35mm analog film photograph with subtle organic film grain, warm halation around highlights, rich natural color rendition, and candid documentary texture'
+  },
+  {
+    id: 'cinematic_film',
+    name: 'シネマティック映画調',
+    category: 'photo',
+    modeHint: 'photo',
+    icon: '🎬',
+    accent: '#0ea5e9',
+    desc: '映画のワンシーンのような奥行きと劇的なライティング',
+    tags: ['映画', 'シネマティック', 'アナモルフィック', 'ドラマチック'],
+    promptSnippet: 'cinematic film still shot on anamorphic cinema lens, atmospheric depth, dramatic directional lighting, refined teal-and-amber color grading, and subtle natural lens bloom'
+  },
+  {
+    id: 'studio_portrait',
+    name: 'スタジオ高精細ポートレート',
+    category: 'photo',
+    modeHint: 'photo',
+    icon: '📸',
+    accent: '#6366f1',
+    desc: '中判スタジオ撮影の端正なライティングと繊細な質感',
+    tags: ['スタジオ', 'ポートレート', '中判', 'ファッション', '人物'],
+    promptSnippet: 'high-precision medium-format studio editorial photograph with sculpted softbox key lighting, delicate catchlights, clean tonal separation, and authentic skin and fabric textures'
+  },
+  {
+    id: 'dramatic_bw',
+    name: '劇的ハイコントラストモノクロ',
+    category: 'photo',
+    modeHint: 'photo',
+    icon: '🖤',
+    accent: '#94a3b8',
+    desc: '深い陰影と銀塩調の階調が際立つ白黒写真',
+    tags: ['モノクロ', '白黒', 'ハイコントラスト', '銀塩', '陰影'],
+    promptSnippet: 'dramatic high-contrast black and white silver-gelatin photograph with deep velvet shadows, luminous specular highlights, rich monochrome tonal range, and crisp architectural shadows'
+  },
+  {
+    id: 'golden_hour',
+    name: 'ゴールデンアワー自然光',
+    category: 'photo',
+    modeHint: 'photo',
+    icon: '🌅',
+    accent: '#fb923c',
+    desc: '夕暮れの黄金色の逆光と柔らかい空気感',
+    tags: ['夕暮れ', '自然光', '逆光', 'ゴールデンアワー', '温かい'],
+    promptSnippet: 'natural golden-hour photograph bathed in warm low-angle sunlight, gentle rim light glowing along edges, soft atmospheric haze, and serene amber highlights'
+  },
+  {
+    id: 'cyberpunk_neon',
+    name: 'サイバーパンク・ネオンナイト',
+    category: 'photo',
+    modeHint: 'photo',
+    icon: '🌃',
+    accent: '#ec4899',
+    desc: '濡れた路面にネオンが反射する近未来の夜景写真',
+    tags: ['サイバーパンク', 'ネオン', '夜景', '雨', '近未来'],
+    promptSnippet: 'moody nocturnal cyberpunk street photograph illuminated by electric magenta and cyan neon signage, rain-slicked reflections on dark pavement, and misty night air'
+  },
+  {
+    id: 'showa_retro',
+    name: '昭和レトロ・写ルンです風',
+    category: 'photo',
+    modeHint: 'photo',
+    icon: '📷',
+    accent: '#14b8a6',
+    desc: '懐かしいフラッシュと少し褪せた色味のスナップ写真',
+    tags: ['昭和', 'レトロ', '写ルンです', 'スナップ', 'ノスタルジー'],
+    promptSnippet: 'nostalgic Japanese disposable-camera snapshot aesthetic with slightly faded greenish-warm shadows, direct gentle flash falloff, soft vintage lens vignette, and candid everyday charm'
+  },
+  {
+    id: 'macro_closeup',
+    name: 'マクロ超接写レンズ',
+    category: 'photo',
+    modeHint: 'photo',
+    icon: '🔍',
+    accent: '#10b981',
+    desc: '微細な表面ディテールと極浅い被写界深度の接写',
+    tags: ['マクロ', '接写', 'ボケ', 'ディテール', 'クローズアップ'],
+    promptSnippet: 'extreme macro close-up photograph capturing intricate microscopic surface details, razor-thin plane of focus, and silky smooth optical background bokeh'
+  },
+  {
+    id: 'drone_aerial',
+    name: 'ドローン空撮・広角',
+    category: 'photo',
+    modeHint: 'photo',
+    icon: '🚁',
+    accent: '#38bdf8',
+    desc: '上空から俯瞰する壮大なスケール感のワイド空撮',
+    tags: ['ドローン', '空撮', '俯瞰', '広角', '絶景'],
+    promptSnippet: 'sweeping wide-angle aerial drone photograph from a high vantage point, crisp expansive horizon, geometric landscape patterns, and clear natural atmospheric perspective'
+  },
+  {
+    id: 'minimal_highkey',
+    name: 'ミニマル・ハイキー白背景',
+    category: 'photo',
+    modeHint: 'photo',
+    icon: '🤍',
+    accent: '#e2e8f0',
+    desc: '明るく洗練された白基調のミニマル写真表現',
+    tags: ['ミニマル', 'ハイキー', '白背景', '清潔感', '商品'],
+    promptSnippet: 'clean minimalist high-key studio photograph on a bright seamless off-white backdrop, soft diffused wrap-around daylight, whisper-light shadows, and airy editorial elegance'
+  },
+
+  // 2. アニメ・イラスト (10)
+  {
+    id: 'modern_cel_anime',
+    name: '現代セルアニメ調',
+    category: 'anime',
+    modeHint: 'anime',
+    icon: '✨',
+    accent: '#3b82f6',
+    desc: '劇場版アニメのような透明感とシャープなセル塗り',
+    tags: ['アニメ', 'セル塗り', '現代', 'キービジュアル', 'イラスト'],
+    promptSnippet: 'modern theatrical Japanese anime key-visual illustration with crisp clean lineart, luminous multi-layered cel shading, expressive highlights, and rich atmospheric anime lighting'
+  },
+  {
+    id: 'retro_90s_anime',
+    name: '90年代レトロアニメ',
+    category: 'anime',
+    modeHint: 'anime',
+    icon: '📼',
+    accent: '#f43f5e',
+    desc: '手描きセル画と柔らかな滲みが懐かしい90sアニメ風',
+    tags: ['90年代', 'レトロアニメ', 'セル画', 'シティポップ', '手描き'],
+    promptSnippet: 'classic 1990s hand-painted cel anime aesthetic with warm analog broadcast color palette, subtle cel-shadow halation, hand-inked line weight variation, and painted gouache background art'
+  },
+  {
+    id: 'watercolor_anime',
+    name: '透明感・水彩イラスト',
+    category: 'anime',
+    modeHint: 'anime',
+    icon: '💧',
+    accent: '#38bdf8',
+    desc: '淡い滲みと光が溶け込む繊細な透明水彩イラスト',
+    tags: ['水彩', '透明感', '淡色', 'イラスト', '柔らかい'],
+    promptSnippet: 'delicate transparent watercolor illustration on textured cold-pressed paper, soft pigment blooms, luminous pastel washes, fine hand-drawn ink lines, and airy poetic light'
+  },
+  {
+    id: 'thick_paint_fantasy',
+    name: '厚塗りファンタジーアート',
+    category: 'anime',
+    modeHint: 'anime',
+    icon: '⚔️',
+    accent: '#a855f7',
+    desc: '重厚な筆致と荘厳な光のデジタル厚塗りイラスト',
+    tags: ['厚塗り', 'ファンタジー', 'コンセプトアート', 'RPG', '重厚'],
+    promptSnippet: 'richly rendered digital impasto fantasy concept illustration with bold painterly brushwork, dramatic chiaroscuro rim lighting, intricate ornate textures, and epic atmospheric depth'
+  },
+  {
+    id: 'delicate_lineart',
+    name: '繊細なモノクロ線画',
+    category: 'anime',
+    modeHint: 'anime',
+    icon: '✒️',
+    accent: '#cbd5e1',
+    desc: '精密なペンタッチと余白の美しさが際立つ線画',
+    tags: ['線画', 'ペン画', 'モノクロ', '精密', '繊細'],
+    promptSnippet: 'intricate monochrome fine-liner ink illustration on clean cream paper, delicate cross-hatching, graceful variable line weights, and crisp minimalist negative space'
+  },
+  {
+    id: 'crayon_picturebook',
+    name: 'ゆるかわ絵本・クレヨン風',
+    category: 'anime',
+    modeHint: 'anime',
+    icon: '🖍️',
+    accent: '#fbbf24',
+    desc: '温かみのあるクレヨンと色鉛筆の手描き絵本タッチ',
+    tags: ['絵本', 'クレヨン', 'ゆるかわ', '色鉛筆', 'ほっこり'],
+    promptSnippet: 'warm whimsical children picture-book illustration drawn with soft wax crayons and colored pencils on toothy paper, gentle rounded forms, cozy pastel tones, and playful handmade charm'
+  },
+  {
+    id: 'pixel_art',
+    name: 'ピクセルアート（ドット絵）',
+    category: 'anime',
+    modeHint: 'anime',
+    icon: '👾',
+    accent: '#22c55e',
+    desc: '16bit〜32bit名作ゲームのような緻密なドット絵表現',
+    tags: ['ドット絵', 'ピクセル', 'レトロゲーム', '16bit', 'ゲーム'],
+    promptSnippet: 'crisp 16-bit and 32-bit pixel art illustration with deliberate pixel clusters, vibrant curated retro game color palette, clean dithering gradients, and zero anti-aliased blur'
+  },
+  {
+    id: 'cyber_anime_neon',
+    name: 'サイバーアニメ・ネオン線画',
+    category: 'anime',
+    modeHint: 'anime',
+    icon: '⚡',
+    accent: '#06b6d4',
+    desc: '発光するネオン線画とスタイリッシュな近未来アニメ調',
+    tags: ['サイバー', 'ネオン', 'アニメ', '発光', 'スタイリッシュ'],
+    promptSnippet: 'stylish futuristic cyber-anime illustration featuring glowing neon contour lines, sharp graphic shadows, electric cyan and magenta accents, and sleek kinetic energy'
+  },
+  {
+    id: 'shonen_manga',
+    name: '少年漫画・スクリーントーン',
+    category: 'anime',
+    modeHint: 'anime',
+    icon: '📖',
+    accent: '#64748b',
+    desc: '迫力あるGペン線と網点トーンの日本漫画スタイル',
+    tags: ['漫画', 'マンガ', 'スクリーントーン', '白黒', 'Gペン'],
+    promptSnippet: 'dynamic Japanese manga illustration inked with expressive G-pen strokes, authentic halftone screentone shading, dramatic speed lines, and bold black-and-white contrast'
+  },
+  {
+    id: 'flat_vector',
+    name: 'フラットベクターイラスト',
+    category: 'anime',
+    modeHint: 'graphic',
+    icon: '🧩',
+    accent: '#f97316',
+    desc: 'モダンな幾何学シェイプと鮮やかな配色のベクター画',
+    tags: ['フラット', 'ベクター', 'モダン', 'UI', 'エディトリアル'],
+    promptSnippet: 'clean modern flat vector editorial illustration with crisp geometric shapes, harmonious bold solid color blocks, subtle grain texture accents, and uncluttered graphic clarity'
+  },
+
+  // 3. アート・絵画 (10)
+  {
+    id: 'classic_impasto',
+    name: 'クラシック油絵（インパスト）',
+    category: 'art',
+    modeHint: 'art',
+    icon: '🖌️',
+    accent: '#d97706',
+    desc: '重厚な絵具の盛り上げとキャンバス地が伝わる油彩画',
+    tags: ['油絵', 'インパスト', '絵画', 'キャンバス', 'クラシック'],
+    promptSnippet: 'classic fine-art oil painting on woven linen canvas with thick sculptural impasto brushstrokes, palette-knife texture, rich luminous glazes, and timeless museum lighting'
+  },
+  {
+    id: 'ukiyoe_woodblock',
+    name: '浮世絵・木版画',
+    category: 'art',
+    modeHint: 'art',
+    icon: '🌊',
+    accent: '#2563eb',
+    desc: '和紙の風合いと藍・朱色が映える伝統的木版画',
+    tags: ['浮世絵', '木版画', '和風', '日本', '伝統'],
+    promptSnippet: 'traditional Japanese ukiyo-e woodblock print on textured mulberry washi paper, crisp carved black sumi outlines, flat mineral pigments of indigo and vermilion, and subtle bokashi gradients'
+  },
+  {
+    id: 'impressionism',
+    name: '印象派・光の筆致',
+    category: 'art',
+    modeHint: 'art',
+    icon: '🌻',
+    accent: '#eab308',
+    desc: '光と空気の揺らぎを細かな筆触分割で描く印象派絵画',
+    tags: ['印象派', 'モネ', '光', '絵画', '筆致'],
+    promptSnippet: 'luminous French Impressionist oil painting with lively broken-color dabs, shimmering dappled sunlight, atmospheric color reflections in shadows, and soft poetic edges'
+  },
+  {
+    id: 'pencil_charcoal',
+    name: '鉛筆・木炭デッサン',
+    category: 'art',
+    modeHint: 'art',
+    icon: '✏️',
+    accent: '#9ca3af',
+    desc: '紙の凹凸と陰影のタッチが美しい本格デッサン画',
+    tags: ['鉛筆', '木炭', 'デッサン', 'スケッチ', '素描'],
+    promptSnippet: 'expressive fine-art graphite pencil and charcoal drawing on textured cotton sketch paper, nuanced tonal shading, smudged soft shadows, and crisp structural hatching lines'
+  },
+  {
+    id: 'sumi_ink_wash',
+    name: '水墨画・日本画',
+    category: 'art',
+    modeHint: 'art',
+    icon: '🎋',
+    accent: '#475569',
+    desc: '墨の濃淡・かすれと余白が響き合う水墨・日本画表現',
+    tags: ['水墨画', '日本画', '墨', '和風', '余白'],
+    promptSnippet: 'serene traditional sumi-e ink wash painting on absorbent rice paper, fluid calligraphic brushwork, expressive dry-brush texture, delicate misty ink gradients, and meditative negative space'
+  },
+  {
+    id: 'stained_glass',
+    name: 'ステンドグラス・モザイク',
+    category: 'art',
+    modeHint: 'art',
+    icon: '⛪',
+    accent: '#8b5cf6',
+    desc: '光を通して宝石のように輝くステンドグラス表現',
+    tags: ['ステンドグラス', 'モザイク', 'ガラス', '光', '装飾'],
+    promptSnippet: 'radiant cathedral stained-glass mosaic artwork with jewel-toned translucent glass panes, dark leaded solder outlines, and glowing backlit prismatic light'
+  },
+  {
+    id: 'art_nouveau',
+    name: 'アールヌーボー装飾画',
+    category: 'art',
+    modeHint: 'art',
+    icon: '🌿',
+    accent: '#10b981',
+    desc: '優美な植物曲線とミュシャ風の装飾枠が彩る華麗な画風',
+    tags: ['アールヌーボー', 'ミュシャ', '装飾', '植物', 'エレガント'],
+    promptSnippet: 'ornate Art Nouveau lithograph illustration with flowing organic botanical curves, graceful sinuous ink contours, muted gold and sage pastel harmonies, and decorative gilded framing motifs'
+  },
+  {
+    id: 'pop_art_halftone',
+    name: 'ポップアート（ハーフトーン）',
+    category: 'art',
+    modeHint: 'art',
+    icon: '💥',
+    accent: '#ef4444',
+    desc: '鮮やかな原色とベンデイドットが弾けるアメリカンポップ',
+    tags: ['ポップアート', 'ハーフトーン', 'アメコミ', 'ビビッド', 'ドット'],
+    promptSnippet: 'bold mid-century Pop Art screenprint illustration with vivid primary colors, crisp heavy black ink outlines, visible Ben-Day halftone dot shading, and punchy graphic energy'
+  },
+  {
+    id: 'surrealism',
+    name: 'シュルレアリスム幻想画',
+    category: 'art',
+    modeHint: 'art',
+    icon: '🕰️',
+    accent: '#6366f1',
+    desc: '夢と現実が交錯する不可思議で詩的な幻想絵画',
+    tags: ['シュルレアリスム', '幻想', '夢', '不思議', 'アート'],
+    promptSnippet: 'poetic fine-art Surrealist painting with dreamlike impossible spatial geometry, hyper-lucid painterly precision, uncanny symbolic juxtaposition, and luminous twilight atmosphere'
+  },
+  {
+    id: 'chalkboard_art',
+    name: 'チョーク・黒板アート',
+    category: 'art',
+    modeHint: 'art',
+    icon: '🖍️',
+    accent: '#84cc16',
+    desc: 'カフェの黒板に粉チョークで描いた温かなハンドアート',
+    tags: ['チョーク', '黒板', 'カフェ', '手描き', 'パステル'],
+    promptSnippet: 'hand-drawn pastel chalk illustration on a matte dark slate chalkboard, dusty textured chalk strokes, soft smudged highlights, and cozy artisan cafe lettering charm'
+  },
+
+  // 4. 3D・CG・立体 (10)
+  {
+    id: 'claymation',
+    name: 'クレイアニメ・粘土細工',
+    category: '3d',
+    modeHint: '3d',
+    icon: '🧸',
+    accent: '#f97316',
+    desc: '指紋の温もりと柔らかい質感が愛らしいストップモーション風',
+    tags: ['クレイ', '粘土', 'ストップモーション', '3D', 'かわいい'],
+    promptSnippet: 'charming handcrafted stop-motion claymation miniature scene sculpted from soft matte modeling clay with subtle fingerprint textures, rounded tactile forms, and warm studio tabletop lighting'
+  },
+  {
+    id: 'isometric_miniature',
+    name: 'アイソメトリック・ミニチュア',
+    category: '3d',
+    modeHint: '3d',
+    icon: '🏙️',
+    accent: '#3b82f6',
+    desc: '斜め上から眺める精巧な箱庭3Dジオラマ表現',
+    tags: ['アイソメトリック', '箱庭', 'ミニチュア', '3D', '等角投影'],
+    promptSnippet: 'crisp 3D isometric miniature cutaway diorama rendered with clean global illumination, charming tiny architectural details, soft matte-and-satin materials, and balanced orthographic perspective'
+  },
+  {
+    id: 'photoreal_3d',
+    name: 'フォトリアル3Dレンダリング',
+    category: '3d',
+    modeHint: '3d',
+    icon: '💎',
+    accent: '#06b6d4',
+    desc: '物理ベース光線追跡による超精細プロダクト3D表現',
+    tags: ['3D', 'レンダリング', 'Octane', 'Blender', 'プロダクト'],
+    promptSnippet: 'sleek physically based 3D CGI render with ray-traced reflections, accurate subsurface scattering, micro-surface specular fidelity, and refined studio rim lighting'
+  },
+  {
+    id: 'pvc_figure',
+    name: 'PVCフィギュア・玩具風',
+    category: '3d',
+    modeHint: '3d',
+    icon: '🎎',
+    accent: '#ec4899',
+    desc: '滑らかな塗装とツヤ感がリアルなコレクターズフィギュア調',
+    tags: ['フィギュア', 'PVC', '玩具', 'おもちゃ', 'ブラインドボックス'],
+    promptSnippet: 'collectible designer vinyl and PVC toy figure aesthetic with smooth satin-matte painted plastic finish, cute stylized proportions, crisp sculpted seams, and clean softbox product lighting'
+  },
+  {
+    id: 'low_poly_game',
+    name: 'ローポリゴン・ゲーム風',
+    category: '3d',
+    modeHint: '3d',
+    icon: '🔷',
+    accent: '#8b5cf6',
+    desc: '多面体のエッジが爽やかなスタイリッシュ3Dローポリ',
+    tags: ['ローポリ', 'ポリゴン', 'ゲーム', '幾何学', '3D'],
+    promptSnippet: 'stylized low-poly 3D game art with crisp faceted geometric polygons, flat-shaded color gradients, vibrant clean lighting, and modern indie-game aesthetic'
+  },
+  {
+    id: 'needle_felt',
+    name: '羊毛フェルト・ぬいぐるみ風',
+    category: '3d',
+    modeHint: '3d',
+    icon: '🧶',
+    accent: '#f472b6',
+    desc: 'ふわふわの羊毛繊維と手芸の温もりが伝わるフェルト立体',
+    tags: ['羊毛フェルト', 'ぬいぐるみ', 'ふわふわ', '手芸', 'かわいい'],
+    promptSnippet: 'adorable handcrafted needle-felted wool sculpture with soft fuzzy fibers, delicate stray wool wisps catching gentle backlight, cozy pastel tones, and tactile handmade warmth'
+  },
+  {
+    id: 'voxel_blocks',
+    name: 'ブロック・ボクセルアート',
+    category: '3d',
+    modeHint: '3d',
+    icon: '🧱',
+    accent: '#22c55e',
+    desc: '立方体ブロックを積み上げたポップで精密なボクセル3D',
+    tags: ['ボクセル', 'ブロック', 'レゴ', 'キューブ', '3D'],
+    promptSnippet: 'detailed 3D voxel art diorama built entirely from crisp colorful cubic blocks, playful architectural stacking, bright ambient occlusion shadows, and clean isometric-friendly lighting'
+  },
+  {
+    id: 'chrome_metallic_3d',
+    name: 'メタリック・クローム3D',
+    category: '3d',
+    modeHint: '3d',
+    icon: '🪩',
+    accent: '#94a3b8',
+    desc: '鏡面クロームと液体金属が輝くY2Kフューチャー3D',
+    tags: ['クローム', 'メタリック', '液体金属', 'Y2K', 'シルバー'],
+    promptSnippet: 'futuristic liquid-chrome and polished mirror-metal 3D sculpture with crisp iridescent environment reflections, sleek sculptural curves, and glossy high-contrast studio highlights'
+  },
+  {
+    id: 'crystal_glass_3d',
+    name: 'ガラス・クリスタル彫刻',
+    category: '3d',
+    modeHint: '3d',
+    icon: '🔮',
+    accent: '#38bdf8',
+    desc: '光の屈折とコースティクスが幻想的な透明ガラス彫刻',
+    tags: ['ガラス', 'クリスタル', '透明', '屈折', '宝石'],
+    promptSnippet: 'translucent hand-blown crystal glass 3D sculpture with delicate light refraction, shimmering prismatic dispersion, glowing caustic light patterns, and pure luminous clarity'
+  },
+  {
+    id: 'tiltshift_diorama',
+    name: 'ジオラマ・チルトシフト風',
+    category: '3d',
+    modeHint: '3d',
+    icon: '🚂',
+    accent: '#f59e0b',
+    desc: '実景が精密な模型のように見えるミニチュア・チルトシフト',
+    tags: ['ジオラマ', 'チルトシフト', '模型', 'ミニチュア', '俯瞰'],
+    promptSnippet: 'miniature tabletop diorama aesthetic with selective tilt-shift shallow focus plane, slightly saturated model-scale textures, crisp tiny props, and warm overhead diorama lighting'
+  },
+
+  // 5. 質感・素材 (10)
+  {
+    id: 'lace',
+    name: '繊細なレース・刺繍（@lace風）',
+    category: 'texture',
+    modeHint: 'art',
+    icon: '🪡',
+    accent: '#f472b6',
+    desc: '透かし編みレースと立体刺繍糸が織りなす繊細な手仕事表現',
+    tags: ['レース', '刺繍', 'lace', 'テキスタイル', '繊細'],
+    promptSnippet: 'intricate handcrafted delicate lace and fine botanical embroidery textile artwork, openwork filigree threads, dimensional satin-stitch silk sheen, and gentle raking studio light revealing every woven fiber'
+  },
+  {
+    id: 'papercut_craft',
+    name: '切り絵・ペーパークラフト',
+    category: 'texture',
+    modeHint: 'art',
+    icon: '✂️',
+    accent: '#fb923c',
+    desc: '重なり合う色紙の層と柔らかな影が生む立体切り絵',
+    tags: ['切り絵', 'ペーパークラフト', '紙', 'レイヤー', '立体'],
+    promptSnippet: 'layered 3D paper-cut lightbox craft artwork made from thick matte textured cardstock sheets, crisp precision-cut silhouettes, soft warm backlight between paper layers, and delicate cast shadows'
+  },
+  {
+    id: 'neon_tube_sign',
+    name: 'ネオン管・発光サイン',
+    category: 'texture',
+    modeHint: 'art',
+    icon: '💡',
+    accent: '#ec4899',
+    desc: 'ガラス管の煌めきと壁面反射が鮮やかなネオンサイン表現',
+    tags: ['ネオン管', 'サイン', '発光', 'ガラス管', '看板'],
+    promptSnippet: 'glowing bent-glass neon tube light sculpture mounted against a dark matte textured wall, vivid electric gas discharge luminance, subtle glass brackets, and soft colored light bloom'
+  },
+  {
+    id: 'holographic_iridescent',
+    name: 'ホログラフィック・玉虫色',
+    category: 'texture',
+    modeHint: 'art',
+    icon: '🌈',
+    accent: '#a855f7',
+    desc: '角度で七色に変化するオーロラパールとホログラム質感',
+    tags: ['ホログラフィック', 'オーロラ', '玉虫色', 'パール', '虹色'],
+    promptSnippet: 'iridescent holographic foil and opalescent pearl surface aesthetic shifting through pastel rainbow prism hues, liquid silk sheen, and luminous dreamy highlights'
+  },
+  {
+    id: 'ceramic_kintsugi',
+    name: '陶器・磁器・金継ぎ',
+    category: 'texture',
+    modeHint: 'art',
+    icon: '🏺',
+    accent: '#eab308',
+    desc: '釉薬の貫入と金の継ぎ目が気品ある和陶器・金継ぎ表現',
+    tags: ['陶器', '磁器', '金継ぎ', '釉薬', '和モダン'],
+    promptSnippet: 'artisan glazed stoneware ceramic and porcelain aesthetic with subtle crackle glaze texture, luminous gold lacquer kintsugi veins, organic wabi-sabi elegance, and soft gallery lighting'
+  },
+  {
+    id: 'wood_carving',
+    name: '木彫り・ウッドクラフト',
+    category: 'texture',
+    modeHint: 'art',
+    icon: '🪵',
+    accent: '#b45309',
+    desc: 'ノミ跡と天然木目の温かみが息づく手彫りウッドクラフト',
+    tags: ['木彫り', '木目', 'ウッド', '彫刻', 'ナチュラル'],
+    promptSnippet: 'hand-carved natural woodcraft sculpture featuring visible chisel facet marks, warm organic timber grain patterns, smooth hand-rubbed beeswax finish, and tactile artisan warmth'
+  },
+  {
+    id: 'denim_fabric',
+    name: 'デニム・ファブリック質感',
+    category: 'texture',
+    modeHint: 'art',
+    icon: '👖',
+    accent: '#2563eb',
+    desc: 'インディゴ織り目とステッチがリアルな布地・パッチワーク',
+    tags: ['デニム', '布地', 'ファブリック', 'ステッチ', 'パッチワーク'],
+    promptSnippet: 'tactile indigo denim and woven canvas fabric collage artwork with visible twill weave threads, contrast golden topstitching, softly frayed raw edges, and realistic textile depth'
+  },
+  {
+    id: 'gold_foil_emboss',
+    name: '箔押し・ゴールドエンボス',
+    category: 'texture',
+    modeHint: 'graphic',
+    icon: '✨',
+    accent: '#f59e0b',
+    desc: '高級紙に金箔が立体的に輝くラグジュアリー印刷表現',
+    tags: ['箔押し', 'ゴールド', 'エンボス', '高級感', '金箔'],
+    promptSnippet: 'luxury metallic gold-foil stamped and blind-embossed artwork on heavy dark textured cotton paper, crisp debossed relief edges, and warm glint of polished gold leaf'
+  },
+  {
+    id: 'frosted_ice_glass',
+    name: '氷・フロストガラス',
+    category: 'texture',
+    modeHint: 'art',
+    icon: '❄️',
+    accent: '#67e8f9',
+    desc: 'すりガラス越しの淡い光と氷結晶のクールな透明感',
+    tags: ['氷', 'フロスト', 'すりガラス', '透明', 'クール'],
+    promptSnippet: 'ethereal frosted glass and sculpted translucent ice aesthetic with delicate crystalline frost patterns, soft milky light diffusion, cool glacial blue-white tones, and crisp icy edges'
+  },
+  {
+    id: 'washi_pastel',
+    name: '和紙・パステル質感',
+    category: 'texture',
+    modeHint: 'art',
+    icon: '🌸',
+    accent: '#f9a8d4',
+    desc: '漉き込まれた繊維と優しいパステルが調和する和紙表現',
+    tags: ['和紙', 'パステル', '繊維', '和風', '優しい'],
+    promptSnippet: 'soft handmade Japanese washi paper collage and dry-pastel artwork with delicate visible mulberry fibers, gentle muted spring pastel hues, torn deckle paper edges, and serene warmth'
+  },
+
+  // 6. グラフィック・印刷 (10)
+  {
+    id: 'risograph_print',
+    name: 'リソグラフ印刷風',
+    category: 'graphic',
+    modeHint: 'graphic',
+    icon: '🖨️',
+    accent: '#f43f5e',
+    desc: '2〜3色の版ズレと網点インクが味のあるレトロ印刷表現',
+    tags: ['リソグラフ', '印刷', '版ズレ', 'レトロ', 'インディーズ'],
+    promptSnippet: 'authentic Risograph stencil print graphic artwork using limited fluorescent coral, teal, and deep indigo soy inks on uncoated off-white paper, grainy halftone texture, and charming slight ink misregistration'
+  },
+  {
+    id: 'vintage_poster',
+    name: 'ヴィンテージ・レトロポスター',
+    category: 'graphic',
+    modeHint: 'graphic',
+    icon: '🎞️',
+    accent: '#d97706',
+    desc: '旅情あふれる中世紀ヨーロッパ＆昭和ポスター調',
+    tags: ['ヴィンテージ', 'ポスター', 'レトロ', 'クラシック', '広告'],
+    promptSnippet: 'classic mid-century vintage travel poster illustration with bold simplified gouache shapes, warm sun-faded lithograph palette, subtle aged paper grain, and iconic graphic silhouette balance'
+  },
+  {
+    id: 'swiss_typography',
+    name: 'スイス・ミニマルタイポグラフィ',
+    category: 'graphic',
+    modeHint: 'graphic',
+    icon: '⬛',
+    accent: '#ef4444',
+    desc: '厳格なグリッドと余白が美しい国際タイポグラフィ様式',
+    tags: ['スイス', 'タイポグラフィ', 'グリッド', 'ミニマル', 'デザイン'],
+    promptSnippet: 'crisp Swiss International Typographic Style graphic design built on asymmetric mathematical grid alignment, clean geometric forms, high-contrast red-black-cream palette, and disciplined negative space'
+  },
+  {
+    id: 'diecut_sticker',
+    name: 'ダイカット・白フチステッカー',
+    category: 'graphic',
+    modeHint: 'graphic',
+    icon: '🏷️',
+    accent: '#22c55e',
+    desc: 'くっきりした白い縁取りとポップな彩色のステッカー表現',
+    tags: ['ステッカー', 'シール', '白フチ', 'ダイカット', 'ポップ'],
+    promptSnippet: 'clean die-cut vinyl sticker illustration with a crisp uniform white border outline, bold smooth vector ink lines, vibrant matte-laminate colors, and clean isolated graphic readability'
+  },
+  {
+    id: 'bauhaus_geo',
+    name: 'バウハウス幾何学デザイン',
+    category: 'graphic',
+    modeHint: 'graphic',
+    icon: '🔺',
+    accent: '#3b82f6',
+    desc: '円・三角・四角と原色が織りなすモダニズム造形',
+    tags: ['バウハウス', '幾何学', 'モダン', '原色', 'デザイン'],
+    promptSnippet: 'iconic Bauhaus modernist geometric composition combining clean circles, triangles, and architectural lines in primary red, cobalt blue, ochre yellow, and matte black on warm archival paper'
+  },
+  {
+    id: 'grunge_zine',
+    name: 'グランジ・ZINEコラージュ',
+    category: 'graphic',
+    modeHint: 'graphic',
+    icon: '📰',
+    accent: '#a3e635',
+    desc: '切り抜き・コピー機ノイズ・テープが交差するZINE表現',
+    tags: ['グランジ', 'ZINE', 'コラージュ', 'パンク', 'ストリート'],
+    promptSnippet: 'edgy underground indie ZINE mixed-media collage with torn halftone paper cutouts, gritty photocopier grain, masking-tape accents, bold punk graphic contrast, and raw tactile layering'
+  },
+  {
+    id: 'psychedelic_70s',
+    name: '70sサイケデリックグラフィック',
+    category: 'graphic',
+    modeHint: 'graphic',
+    icon: '🌀',
+    accent: '#c084fc',
+    desc: 'うねる曲線と鮮やかな色彩が躍る70年代アートポスター調',
+    tags: ['70s', 'サイケデリック', 'レトロ', '曲線', 'ポップ'],
+    promptSnippet: 'vibrant 1970s psychedelic poster illustration with swirling organic liquid contours, rich tangerine, magenta, mustard, and turquoise color waves, and playful retro optical rhythm'
+  },
+  {
+    id: 'blueprint_draft',
+    name: 'ブループリント青焼き設計図',
+    category: 'graphic',
+    modeHint: 'graphic',
+    icon: '📐',
+    accent: '#0284c7',
+    desc: '深い紺青に白線で精密に描く工業・建築設計図スタイル',
+    tags: ['ブループリント', '設計図', '青焼き', 'テクニカル', '建築'],
+    promptSnippet: 'precision architectural cyanotype blueprint technical drawing rendered in crisp fine white drafting lines on deep Prussian blue grid paper, orthographic callout geometry, and schematic clarity'
+  },
+  {
+    id: 'letterpress_print',
+    name: '活版印刷・レタープレス',
+    category: 'graphic',
+    modeHint: 'graphic',
+    icon: '📜',
+    accent: '#78716c',
+    desc: '厚紙に深く刻まれたインキの凹みが美しいクラシカル活版',
+    tags: ['活版印刷', 'レタープレス', 'エンボス', '紙', 'クラシカル'],
+    promptSnippet: 'artisan letterpress print on thick uncoated cotton rag paper with crisp deeply debossed ink impression, refined vintage woodcut linework, and warm understated two-tone ink palette'
+  },
+  {
+    id: 'glassmorphism_ui',
+    name: 'グラスモーフィズムUI風',
+    category: 'graphic',
+    modeHint: 'graphic',
+    icon: '🪟',
+    accent: '#818cf8',
+    desc: '半透明すりガラスと柔らかな光沢が洗練されたモダンUI調',
+    tags: ['グラスモーフィズム', 'UI', '半透明', 'モダン', 'グラデーション'],
+    promptSnippet: 'sleek modern glassmorphism graphic aesthetic with translucent frosted glass panels, delicate luminous hairline borders, soft ambient aurora gradient mesh glow, and refined floating depth'
+  }
+];
+
+let styleKitModalState = {
+  category: 'all',
+  query: ''
+};
+
+let myStyleModalState = {
+  editingId: null,
+  sampleImageDataUrl: null,
+  isExtracting: false
+};
+
+function getAllStyleTags() {
+  const custom = (appState.myStyles || []).map(ms => ({
+    ...ms,
+    category: 'mystyle',
+    isMyStyle: true,
+    icon: '⭐',
+    accent: '#8b5cf6'
+  }));
+  return [...custom, ...BUILTIN_STYLE_TAGS];
+}
+
+function getSelectedStyleTag() {
+  const id = appState.selectedStyleTagId;
+  if (!id) return null;
+  const custom = (appState.myStyles || []).find(ms => ms.id === id);
+  if (custom) {
+    return { ...custom, category: 'mystyle', isMyStyle: true, icon: '⭐', accent: '#8b5cf6' };
+  }
+  return BUILTIN_STYLE_TAGS.find(t => t.id === id) || null;
+}
+
+function isNonPhotoStyleTagActive() {
+  const tag = getSelectedStyleTag();
+  return !!(tag && tag.modeHint && tag.modeHint !== 'photo');
+}
+
+function isStyleSnippetAlreadyPresent(baseText, snippet) {
+  const base = String(baseText || '').toLowerCase();
+  const snip = String(snippet || '').trim().toLowerCase();
+  if (!base || !snip) return false;
+  if (base.includes(snip)) return true;
+  const firstClause = snip.split(',')[0].trim();
+  if (firstClause.length >= 16 && base.includes(firstClause)) return true;
+  return false;
+}
+
+function renderStudioStyleKitBar() {
+  const badge = document.getElementById('studioStyleTagBadge');
+  const clearBtn = document.getElementById('studioStyleTagClearBtn');
+  const sampleRow = document.getElementById('studioStyleSampleLinkRow');
+  const sampleThumb = document.getElementById('studioStyleSampleThumb');
+  const sampleStatus = document.getElementById('studioStyleSampleStatus');
+  const sampleToggle = document.getElementById('styleTagUseSampleToggle');
+  const tag = getSelectedStyleTag();
+
+  if (badge) {
+    if (!tag) {
+      badge.className = 'style-kit-badge';
+      badge.innerHTML = 'なし';
+    } else if (tag.isMyStyle) {
+      badge.className = 'style-kit-badge active';
+      badge.innerHTML = `<span class="style-kit-badge-dot" style="background:#a78bfa;"></span><span>⭐ ${escapeHtml(tag.name)}</span>`;
+    } else {
+      badge.className = 'style-kit-badge active';
+      badge.innerHTML = `<span class="style-kit-badge-dot" style="background:${escapeAttr(tag.accent || '#8b5cf6')};"></span><span>@${escapeHtml(tag.id)} ${escapeHtml(tag.name)}</span>`;
+    }
+  }
+  if (clearBtn) {
+    clearBtn.style.display = tag ? 'inline-flex' : 'none';
+  }
+  const hasSampleImg = !!(tag && tag.isMyStyle && tag.sampleImageDataUrl);
+  if (sampleRow) {
+    sampleRow.classList.toggle('visible', hasSampleImg);
+  }
+  if (hasSampleImg) {
+    if (sampleThumb) sampleThumb.src = tag.sampleImageDataUrl;
+    const useSample = appState.styleTagUseSampleImg !== false;
+    if (sampleToggle) sampleToggle.checked = useSample;
+    if (sampleStatus) {
+      const manualStyleExists = !!appState.refImage2DataUrl;
+      if (!useSample) {
+        sampleStatus.textContent = '🖼 見本画像連動OFF（テキスト定義のみ適用）';
+      } else if (manualStyleExists) {
+        sampleStatus.textContent = '🖼 手動の画風参照画像を優先中';
+      } else {
+        sampleStatus.textContent = '🖼 見本画像連動中（生成時に自動添付）';
+      }
+    }
+  }
+}
+
+function selectStyleTag(id, options = {}) {
+  if (!id || appState.selectedStyleTagId === id) {
+    appState.selectedStyleTagId = null;
+  } else {
+    appState.selectedStyleTagId = id;
+  }
+  renderStudioStyleKitBar();
+  renderRealismModes();
+  updateRefSingleModelNotice();
+  updatePromptPreview();
+  saveMeta();
+  saveStudioDraftNow();
+  if (!options.silent) {
+    const tag = getSelectedStyleTag();
+    if (tag) {
+      showToast(tag.isMyStyle ? `⭐ マイスタイル「${tag.name}」を適用しました` : `🎨 スタイルタグ「@${tag.id} ${tag.name}」を適用しました`);
+    } else {
+      showToast('スタイルタグを解除しました');
+    }
+  }
+}
+
+function clearSelectedStyleTag() {
+  if (!appState.selectedStyleTagId) return;
+  appState.selectedStyleTagId = null;
+  renderStudioStyleKitBar();
+  renderRealismModes();
+  updateRefSingleModelNotice();
+  updatePromptPreview();
+  saveMeta();
+  saveStudioDraftNow();
+  showToast('スタイルタグを解除しました');
+}
+
+function toggleStyleTagUseSampleImg(checked) {
+  appState.styleTagUseSampleImg = !!checked;
+  renderStudioStyleKitBar();
+  updateRefSingleModelNotice();
+  updatePromptPreview();
+  saveMeta();
+  saveStudioDraftNow();
+}
+
+function openStyleKitPickerModal(initialCat = null) {
+  if (initialCat) styleKitModalState.category = initialCat;
+  const searchEl = document.getElementById('styleKitSearchInput');
+  if (searchEl) searchEl.value = styleKitModalState.query || '';
+  renderStyleKitPickerModal();
+  const modal = document.getElementById('styleKitPickerModal');
+  if (modal) modal.classList.add('open');
+  // NOTE: Intentionally do NOT call searchEl.focus() so mobile keyboard does not pop up automatically
+}
+
+function closeStyleKitPickerModal() {
+  const modal = document.getElementById('styleKitPickerModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function onStyleKitSearchInput(val) {
+  styleKitModalState.query = String(val || '');
+  renderStyleKitPickerModal();
+}
+
+function selectStyleKitCategory(catId) {
+  styleKitModalState.category = catId || 'all';
+  renderStyleKitPickerModal();
+}
+
+function getStyleModeHintLabel(modeHint) {
+  return {
+    photo: '写真',
+    anime: 'アニメ',
+    art: 'アート',
+    '3d': '3D',
+    graphic: 'グラフィック'
+  }[modeHint] || 'スタイル';
+}
+
+function renderStyleKitPickerModal() {
+  const tabsEl = document.getElementById('styleKitCatTabs');
+  const gridEl = document.getElementById('styleKitGrid');
+  const myBar = document.getElementById('styleKitMyStyleBar');
+  const footerCount = document.getElementById('styleKitFooterCount');
+  const clearBtn = document.getElementById('styleKitModalClearBtn');
+  if (!tabsEl || !gridEl) return;
+
+  const myCount = (appState.myStyles || []).length;
+  const totalCount = BUILTIN_STYLE_TAGS.length + myCount;
+
+  tabsEl.innerHTML = STYLE_KIT_CATEGORIES.map(cat => {
+    const active = styleKitModalState.category === cat.id;
+    let label = cat.label;
+    if (cat.id === 'all') label = `すべて (${totalCount})`;
+    else if (cat.id === 'mystyle') label = `⭐ マイスタイル (${myCount})`;
+    return `<button type="button" class="style-kit-cat-tab ${cat.id === 'mystyle' ? 'mystyle-tab' : ''} ${active ? 'active' : ''}" onclick="selectStyleKitCategory('${cat.id}')">${escapeHtml(label)}</button>`;
+  }).join('');
+
+  if (myBar) {
+    myBar.style.display = styleKitModalState.category === 'mystyle' ? 'flex' : 'none';
+  }
+  if (clearBtn) {
+    clearBtn.style.display = appState.selectedStyleTagId ? 'inline-flex' : 'none';
+  }
+
+  const q = (styleKitModalState.query || '').trim().toLowerCase();
+  let items = getAllStyleTags();
+  if (styleKitModalState.category !== 'all') {
+    items = items.filter(it => it.category === styleKitModalState.category);
+  }
+  if (q) {
+    const qNoAt = q.replace(/^@/, '');
+    items = items.filter(it => {
+      const hay = [
+        it.id,
+        '@' + it.id,
+        it.name,
+        it.desc || '',
+        it.promptSnippet || '',
+        ...(it.tags || [])
+      ].join(' ').toLowerCase();
+      return hay.includes(q) || hay.includes(qNoAt);
+    });
+  }
+
+  if (footerCount) {
+    footerCount.textContent = `${items.length}件表示 / 組み込み${BUILTIN_STYLE_TAGS.length}種・マイスタイル${myCount}件`;
+  }
+
+  if (!items.length) {
+    gridEl.innerHTML = styleKitModalState.category === 'mystyle' && !q
+      ? '<div style="grid-column:1/-1; text-align:center; padding:32px 12px; color:var(--text-muted); font-size:0.80rem;">マイスタイルはまだ登録されていません。<br>上の「＋ マイスタイルを作成」から見本画像と画風定義を保存できます。</div>'
+      : '<div style="grid-column:1/-1; text-align:center; padding:28px 12px; color:var(--text-muted); font-size:0.80rem;">条件に一致するスタイルタグが見つかりませんでした。</div>';
+    return;
+  }
+
+  gridEl.innerHTML = items.map(it => {
+    const isSel = appState.selectedStyleTagId === it.id;
+    const modeLabel = getStyleModeHintLabel(it.modeHint);
+    if (it.isMyStyle) {
+      const thumbHtml = it.sampleImageDataUrl
+        ? `<img class="style-kit-card-thumb" src="${it.sampleImageDataUrl}" alt="${escapeHtml(it.name)}" loading="lazy">`
+        : '';
+      const descText = it.desc || (it.promptSnippet || '').slice(0, 60);
+      return `
+        <div class="style-kit-card ${isSel ? 'selected' : ''}" style="--sk-accent:#8b5cf6;" onclick="onPickStyleTagCard('${escapeAttr(it.id)}')">
+          ${thumbHtml}
+          <div class="style-kit-card-top">
+            <span class="style-kit-card-id">⭐ マイスタイル</span>
+            ${it.sampleImageDataUrl ? '<span class="style-kit-card-icon" title="見本画像あり">🖼️</span>' : '<span class="style-kit-card-icon">⭐</span>'}
+          </div>
+          <div class="style-kit-card-name">${escapeHtml(it.name)}</div>
+          <div class="style-kit-card-desc">${escapeHtml(descText)}</div>
+          <div class="style-kit-card-foot">
+            <span class="style-kit-mode-pill">${escapeHtml(modeLabel)}</span>
+            <div class="style-kit-mystyle-ops" onclick="event.stopPropagation()">
+              <button type="button" class="style-kit-mini-btn" onclick="openMyStyleModal('${escapeAttr(it.id)}')">編集</button>
+              <button type="button" class="style-kit-mini-btn danger" onclick="requestDeleteMyStyle('${escapeAttr(it.id)}')">削除</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    return `
+      <button type="button" class="style-kit-card ${isSel ? 'selected' : ''}" style="--sk-accent:${escapeAttr(it.accent || '#8b5cf6')};" onclick="onPickStyleTagCard('${escapeAttr(it.id)}')">
+        <div class="style-kit-card-top">
+          <span class="style-kit-card-id">@${escapeHtml(it.id)}</span>
+          <span class="style-kit-card-icon">${escapeHtml(it.icon || '🎨')}</span>
+        </div>
+        <div class="style-kit-card-name">${escapeHtml(it.name)}</div>
+        <div class="style-kit-card-desc">${escapeHtml(it.desc)}</div>
+        <div class="style-kit-card-foot">
+          <span class="style-kit-mode-pill">${escapeHtml(modeLabel)}</span>
+          ${isSel ? '<span style="font-size:0.66rem; color:#c4b5fd; font-weight:700;">選択中</span>' : ''}
+        </div>
+      </button>
+    `;
+  }).join('');
+}
+
+function onPickStyleTagCard(id) {
+  selectStyleTag(id);
+  closeStyleKitPickerModal();
+}
+
+// ==================== MY STYLE CRUD & GEMINI STYLE EXTRACTION (v35) ====================
+function dbGetAllMyStyles() {
+  if (!db) return Promise.resolve([]);
+  return new Promise((res) => {
+    try {
+      if (!db.objectStoreNames.contains(MY_STYLES_STORE_NAME)) return res([]);
+      const req = db.transaction(MY_STYLES_STORE_NAME, 'readonly').objectStore(MY_STYLES_STORE_NAME).getAll();
+      req.onsuccess = () => res((req.result || []).sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0)));
+      req.onerror = () => res([]);
+    } catch (e) { res([]); }
+  });
+}
+
+function dbPutMyStyle(item) {
+  if (!db) return Promise.resolve(false);
+  return new Promise((res) => {
+    try {
+      if (!db.objectStoreNames.contains(MY_STYLES_STORE_NAME)) return res(false);
+      const tx = db.transaction(MY_STYLES_STORE_NAME, 'readwrite');
+      tx.objectStore(MY_STYLES_STORE_NAME).put(item);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    } catch (e) { res(false); }
+  });
+}
+
+function dbDeleteMyStyle(id) {
+  if (!db) return Promise.resolve(false);
+  return new Promise((res) => {
+    try {
+      if (!db.objectStoreNames.contains(MY_STYLES_STORE_NAME)) return res(false);
+      const tx = db.transaction(MY_STYLES_STORE_NAME, 'readwrite');
+      tx.objectStore(MY_STYLES_STORE_NAME).delete(id);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    } catch (e) { res(false); }
+  });
+}
+
+function renderMyStyleModalImageSlot() {
+  const slot = document.getElementById('myStyleImgPreviewSlot');
+  const clrBtn = document.getElementById('myStyleClearImgBtn');
+  if (!slot) return;
+  if (myStyleModalState.sampleImageDataUrl) {
+    slot.outerHTML = `<img id="myStyleImgPreviewSlot" class="mystyle-img-preview" src="${myStyleModalState.sampleImageDataUrl}" alt="見本画像">`;
+    if (clrBtn) clrBtn.style.display = 'inline-flex';
+  } else {
+    slot.outerHTML = `<div id="myStyleImgPreviewSlot" class="mystyle-img-empty">🖼️</div>`;
+    if (clrBtn) clrBtn.style.display = 'none';
+  }
+}
+
+function openMyStyleModal(editId = null) {
+  const existing = editId ? (appState.myStyles || []).find(x => x.id === editId) : null;
+  myStyleModalState.editingId = existing ? existing.id : null;
+  myStyleModalState.sampleImageDataUrl = existing?.sampleImageDataUrl || null;
+  myStyleModalState.isExtracting = false;
+
+  const titleEl = document.getElementById('myStyleModalTitle');
+  const nameEl = document.getElementById('myStyleNameInput');
+  const modeEl = document.getElementById('myStyleModeHintSelect');
+  const descEl = document.getElementById('myStyleDescInput');
+  const snipEl = document.getElementById('myStyleSnippetInput');
+
+  if (titleEl) titleEl.textContent = existing ? '⭐ マイスタイルを編集' : '⭐ マイスタイルを作成';
+  if (nameEl) nameEl.value = existing ? existing.name : '';
+  if (modeEl) modeEl.value = existing?.modeHint || 'art';
+  if (descEl) descEl.value = existing?.desc || '';
+  if (snipEl) snipEl.value = existing?.promptSnippet || '';
+  renderMyStyleModalImageSlot();
+
+  document.getElementById('myStyleModal')?.classList.add('open');
+}
+
+function closeMyStyleModal() {
+  document.getElementById('myStyleModal')?.classList.remove('open');
+}
+
+async function handleMyStyleImageUpload(event) {
+  const file = event?.target?.files?.[0];
+  if (!file) return;
+  try {
+    const decoded = await decodeUploadedImageFile(file, 1024);
+    myStyleModalState.sampleImageDataUrl = decoded.dataUrl;
+    renderMyStyleModalImageSlot();
+    showToast('見本画像をセットしました');
+  } catch (err) {
+    showToast('画像の読み込みに失敗しました: ' + (err.message || ''), true);
+  } finally {
+    if (event && event.target) event.target.value = '';
+  }
+}
+
+function loadCurrentStudioResultToMyStyle() {
+  const dataUrl = appState.currentResult?.dataUrl;
+  if (!dataUrl) {
+    showToast('スタジオに表示中の生成画像がありません', true);
+    return;
+  }
+  myStyleModalState.sampleImageDataUrl = dataUrl;
+  renderMyStyleModalImageSlot();
+  showToast('現在の生成結果を見本画像にセットしました');
+}
+
+function clearMyStyleSampleImage() {
+  myStyleModalState.sampleImageDataUrl = null;
+  renderMyStyleModalImageSlot();
+}
+
+async function extractStyleFromMyStyleImage() {
+  if (myStyleModalState.isExtracting) return;
+  if (!myStyleModalState.sampleImageDataUrl) {
+    showToast('先に見本画像をセットしてください', true);
+    return;
+  }
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) {
+    showToast('画風の自動抽出には設定画面で Gemini APIキー の登録が必要です', true);
+    return;
+  }
+  const btn = document.getElementById('myStyleExtractBtn');
+  const origText = btn ? btn.textContent : '🔍 見本画像から画風だけ自動抽出 (Gemini)';
+  myStyleModalState.isExtracting = true;
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳ Geminiで画風を解析中…';
+  }
+  try {
+    const parsedImg = parseDataUrl(myStyleModalState.sampleImageDataUrl);
+    if (!parsedImg || !parsedImg.base64) throw new Error('見本画像の解析に失敗しました');
+
+    const sysInst = [
+      'You are an expert visual style analyst for AI image generation.',
+      'Analyze the provided reference image and extract ONLY its visual style, artistic medium, brushwork/rendering technique, surface texture, lighting mood, and color palette.',
+      'CRITICAL EXCLUSION RULE: Do NOT describe the specific subject, person, character, animal, pose, clothing, text, or background objects in the image. The extracted style snippet must be reusable on completely different subjects.',
+      'Also classify the style into one modeHint: "photo", "anime", "art", "3d", or "graphic".',
+      'Return ONLY a valid JSON object with keys:',
+      '- "promptSnippet": 1 concise natural English style description (20-55 words, no tag spam like masterpiece/8k)',
+      '- "modeHint": one of "photo" | "anime" | "art" | "3d" | "graphic"',
+      '- "suggestedName": a short Japanese style name (under 20 characters)',
+      '- "desc": a short 1-line Japanese summary of the visual style (under 35 characters)'
+    ].join('\n');
+
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysInst }] },
+        contents: [{
+          parts: [
+            { inlineData: { mimeType: parsedImg.mime || 'image/jpeg', data: parsedImg.base64 } },
+            { text: 'Extract ONLY the reusable visual style from this image as JSON.' }
+          ]
+        }],
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+        generationConfig: {
+          temperature: 0.25,
+          maxOutputTokens: 350,
+          responseMimeType: 'application/json'
+        }
+      })
+    }, 'gemini', 45000);
+
+    const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+    if (!rawText) throw new Error('Geminiからの応答が空でした');
+
+    let parsed = null;
+    try {
+      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
+      parsed = JSON.parse(cleaned);
+    } catch (_) {
+      const m = rawText.match(/\{[\s\S]*\}/);
+      if (m) parsed = JSON.parse(m[0]);
+    }
+    if (!parsed || !parsed.promptSnippet) throw new Error('画風定義を抽出できませんでした');
+
+    const snipEl = document.getElementById('myStyleSnippetInput');
+    const modeEl = document.getElementById('myStyleModeHintSelect');
+    const nameEl = document.getElementById('myStyleNameInput');
+    const descEl = document.getElementById('myStyleDescInput');
+
+    if (snipEl) snipEl.value = String(parsed.promptSnippet).trim();
+    if (modeEl && ['photo', 'anime', 'art', '3d', 'graphic'].includes(parsed.modeHint)) {
+      modeEl.value = parsed.modeHint;
+    }
+    if (nameEl && !nameEl.value.trim() && parsed.suggestedName) {
+      nameEl.value = String(parsed.suggestedName).trim().slice(0, 40);
+    }
+    if (descEl && !descEl.value.trim() && parsed.desc) {
+      descEl.value = String(parsed.desc).trim().slice(0, 60);
+    }
+
+    appState.estCost += estimateGeminiFlashTextCost(data?.usageMetadata);
+    saveMeta();
+    updateStatsUI();
+    showToast('🔍 見本画像から画風を抽出しました！');
+  } catch (err) {
+    console.error('Extract my style error:', err);
+    showToast('画風抽出エラー: ' + (err.message || '失敗しました'), true);
+    showAiErrorModal('画風抽出エラー', err);
+  } finally {
+    myStyleModalState.isExtracting = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = origText;
+    }
+  }
+}
+
+async function saveMyStyleFromModal() {
+  const name = (document.getElementById('myStyleNameInput')?.value || '').trim();
+  const modeHint = document.getElementById('myStyleModeHintSelect')?.value || 'art';
+  const desc = (document.getElementById('myStyleDescInput')?.value || '').trim();
+  const promptSnippet = (document.getElementById('myStyleSnippetInput')?.value || '').trim();
+
+  if (!name) {
+    showToast('スタイル名を入力してください', true);
+    document.getElementById('myStyleNameInput')?.focus();
+    return;
+  }
+  if (!promptSnippet) {
+    showToast('スタイル定義（英語プロンプト）を入力するか自動抽出してください', true);
+    document.getElementById('myStyleSnippetInput')?.focus();
+    return;
+  }
+
+  const now = Date.now();
+  const existing = myStyleModalState.editingId
+    ? (appState.myStyles || []).find(x => x.id === myStyleModalState.editingId)
+    : null;
+
+  const item = {
+    id: existing ? existing.id : ('ms_' + now + '_' + Math.random().toString(36).slice(2, 6)),
+    name: name.slice(0, 40),
+    desc: desc.slice(0, 60),
+    modeHint: ['photo', 'anime', 'art', '3d', 'graphic'].includes(modeHint) ? modeHint : 'art',
+    promptSnippet,
+    sampleImageDataUrl: myStyleModalState.sampleImageDataUrl || null,
+    createdAt: existing ? (existing.createdAt || now) : now,
+    updatedAt: now
+  };
+
+  await dbPutMyStyle(item);
+  appState.myStyles = await dbGetAllMyStyles();
+  if (!appState.myStyles.some(x => x.id === item.id)) {
+    appState.myStyles = [item, ...(appState.myStyles || []).filter(x => x.id !== item.id)];
+  }
+  appState.selectedStyleTagId = item.id;
+  appState.styleTagUseSampleImg = true;
+
+  renderStudioStyleKitBar();
+  renderRealismModes();
+  updateRefSingleModelNotice();
+  updatePromptPreview();
+  saveMeta();
+  saveStudioDraftNow();
+
+  closeMyStyleModal();
+  if (document.getElementById('styleKitPickerModal')?.classList.contains('open')) {
+    renderStyleKitPickerModal();
+  }
+  showToast(`⭐ マイスタイル「${item.name}」を保存して適用しました！`);
+}
+
+function requestDeleteMyStyle(id) {
+  const target = (appState.myStyles || []).find(x => x.id === id);
+  if (!target) return;
+  confirmAction(`マイスタイル「${target.name}」を削除しますか？`, async () => {
+    await dbDeleteMyStyle(id);
+    appState.myStyles = (appState.myStyles || []).filter(x => x.id !== id);
+    if (appState.selectedStyleTagId === id) {
+      appState.selectedStyleTagId = null;
+    }
+    renderStudioStyleKitBar();
+    renderRealismModes();
+    updateRefSingleModelNotice();
+    updatePromptPreview();
+    renderStyleKitPickerModal();
+    saveMeta();
+    saveStudioDraftNow();
+    showToast(`マイスタイル「${target.name}」を削除しました`);
+  });
+}
+
+window.addEventListener('DOMContentLoaded', () => { initApp(); renderTemplateLibrary(); });
 </script>
 </body>
 </html>
