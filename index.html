@@ -477,6 +477,142 @@
   }
   .runpod-cancel-btn:hover { background: rgba(185, 28, 28, 0.95); color: #fff; }
   .runpod-cancel-btn.visible { display: inline-flex; }
+  /* v37: Tweak Compose Modal & Universal Single-Gen Cancel Button */
+  .single-gen-cancel-btn {
+    margin-top: 10px;
+    padding: 8px 16px;
+    border-radius: 9px;
+    border: 1px solid rgba(239, 68, 68, 0.75);
+    background: rgba(127, 29, 29, 0.9);
+    color: #fecaca;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    display: none;
+    align-items: center;
+    gap: 6px;
+  }
+  .single-gen-cancel-btn:hover { background: rgba(185, 28, 28, 0.96); color: #ffffff; }
+  .single-gen-cancel-btn.visible { display: inline-flex; }
+
+  .tweak-modal-card {
+    max-width: 580px;
+    width: 94%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .tweak-modal-body {
+    overflow-y: auto;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .tweak-preview-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .tweak-preview-thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid var(--border-light);
+    background: #0b0f19;
+    flex-shrink: 0;
+  }
+  .tweak-preview-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
+  }
+  .tweak-preview-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 0.7rem;
+  }
+  .tweak-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    color: #93c5fd;
+    font-weight: 600;
+    font-size: 0.69rem;
+  }
+  .tweak-section-box {
+    background: rgba(15, 23, 42, 0.48);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tweak-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tweak-section-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+  .tweak-tags-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-height: 22px;
+  }
+  .tweak-strength-guides {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .tweak-seed-seg {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .tweak-seed-btn {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+  .tweak-seed-btn.active {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: var(--primary);
+    color: #dbeafe;
+  }
+  .recipe-tag-style {
+    font-weight: 700;
+  }
+
   .runpod-param-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px;
   }
@@ -6201,7 +6337,7 @@
             <button type="button" id="regenBtn" class="btn btn-secondary" onclick="generateScene(true)" disabled>
               同じ条件で再生成
             </button>
-            <button type="button" id="tweakSeedBtn" class="btn btn-accent" onclick="tweakSceneWithNextSeed()" disabled title="現在のSeed値 + 1 で構図・雰囲気を保ったまま微調整します">
+            <button type="button" id="tweakSeedBtn" class="btn btn-accent" onclick="openTweakModal()" disabled title="プロンプト・変化強度・Seed・スタイル設定を指定して構図維持で微調整します">
               🎯 構図維持で微調整
             </button>
           </div>
@@ -6317,6 +6453,7 @@
             <div id="studioLoading" class="loading-overlay">
               <div class="spinner"></div>
               <span id="studioLoadingText">画像を生成中…</span>
+              <button type="button" id="cancelSingleGenBtn" class="single-gen-cancel-btn" onclick="cancelSingleGeneration()">✕ 生成を中止</button>
               <button type="button" id="cancelRunpodJobBtn" class="runpod-cancel-btn" onclick="cancelActiveRunpodJobs()">✕ キャンセル（課金停止）</button>
             </div>
             <img id="studioPreviewImg" src="" alt="Generated Scene" onclick="openCurrentPreviewLightbox()" style="cursor:zoom-in;">
@@ -7612,6 +7749,80 @@
 </div>
 
 <!-- ==================== MODAL: SAVE CUSTOM PRESET ==================== -->
+<!-- Tweak Compose Modal (v37) -->
+<div id="tweakComposeModal" class="modal-backdrop" style="z-index: 246;" onclick="if(event.target===this) closeTweakModal()">
+  <div class="modal-card tweak-modal-card">
+    <div class="modal-header">
+      <div class="modal-title">🎯 構図維持で微調整（事前設定）</div>
+      <button type="button" class="modal-close" onclick="closeTweakModal()" aria-label="閉じる">✕</button>
+    </div>
+    <div class="tweak-modal-body">
+      <div class="tweak-preview-strip">
+        <img id="tweakPreviewThumb" class="tweak-preview-thumb" src="" alt="元画像プレビュー">
+        <div class="tweak-preview-meta">
+          <div style="font-size:0.78rem; font-weight:700; color:#f1f5f9;">元画像の構図をベースに微調整します</div>
+          <div id="tweakPreviewBadges" class="tweak-preview-badges"></div>
+        </div>
+      </div>
+
+      <!-- 1. Prompt & Edit Instruction -->
+      <div class="tweak-section-box">
+        <div class="tweak-section-head">
+          <span class="tweak-section-title">1. 微調整プロンプト（変更・追加指示）</span>
+          <button type="button" id="tweakTranslateBtn" class="btn btn-xs btn-secondary" onclick="translateTweakPromptWithGemini()">✨ 英語化 (Gemini)</button>
+        </div>
+        <label for="tweakBasePromptInput" style="font-size:0.71rem; color:var(--text-muted);">ベースプロンプト（編集可）</label>
+        <textarea id="tweakBasePromptInput" class="form-textarea" rows="3" placeholder="元画像のプロンプト..." oninput="syncTweakDraftState()"></textarea>
+        <label for="tweakInstructionInput" style="font-size:0.71rem; color:var(--text-muted);">変更・追加したいポイント（日本語OK・例：夕暮れの暖かい光に変更、背景に桜の花びらを追加）</label>
+        <textarea id="tweakInstructionInput" class="form-textarea" rows="2" placeholder="例：髪色を少し明るく、夕方の柔らかい逆光に変更" oninput="syncTweakDraftState()"></textarea>
+      </div>
+
+      <!-- 2. Studio Style Tag & Preset Chips -->
+      <div class="tweak-section-box">
+        <div class="tweak-section-head">
+          <span class="tweak-section-title">2. スタジオのスタイルタグ・プリセットチップ反映</span>
+          <button type="button" class="btn btn-xs btn-secondary" onclick="returnToStudioForTweakSettings()">🎛️ スタジオに戻ってチップ・タグを調整</button>
+        </div>
+        <div id="tweakStudioTagsPreview" class="tweak-tags-preview"></div>
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.74rem; color:#cbd5e1; cursor:pointer; margin-top:2px;">
+          <input type="checkbox" id="tweakApplyStudioSettingsToggle" checked onchange="syncTweakDraftState()">
+          <span>現在のスタジオのスタイルタグ・プリセットチップ変更を反映する</span>
+        </label>
+      </div>
+
+      <!-- 3. Strength / Denoise Slider -->
+      <div class="tweak-section-box">
+        <div class="tweak-section-head">
+          <span class="tweak-section-title">3. 変化の強さ（Denoise / 微調整強度）</span>
+          <span id="tweakStrengthVal" class="tweak-badge">0.45（バランス）</span>
+        </div>
+        <input type="range" id="tweakStrengthSlider" min="0.25" max="0.75" step="0.05" value="0.45" oninput="onTweakStrengthInput(this.value)" style="width:100%; accent-color:var(--primary);">
+        <div class="tweak-strength-guides">
+          <span>0.25〜0.35 構図厳守</span>
+          <span>0.45 バランス</span>
+          <span>0.60〜0.75 大きめ変化</span>
+        </div>
+      </div>
+
+      <!-- 4. Seed Mode -->
+      <div class="tweak-section-box">
+        <div class="tweak-section-head">
+          <span class="tweak-section-title">4. Seed設定</span>
+          <span id="tweakSeedHint" style="font-size:0.7rem; color:var(--text-muted);"></span>
+        </div>
+        <div id="tweakSeedModeSeg" class="tweak-seed-seg">
+          <button type="button" id="tweakSeedKeepBtn" class="tweak-seed-btn active" onclick="setTweakSeedMode('keep')">🔒 元のSeedを維持（微調整向け）</button>
+          <button type="button" id="tweakSeedRandomBtn" class="tweak-seed-btn" onclick="setTweakSeedMode('random')">🎲 新しいランダムSeed</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:8px; padding:12px 16px; border-top:1px solid var(--border);">
+      <button type="button" class="btn btn-secondary" onclick="closeTweakModal()">キャンセル</button>
+      <button type="button" id="tweakExecuteBtn" class="btn btn-accent" onclick="executeTweakGeneration()">🎯 微調整を実行</button>
+    </div>
+  </div>
+</div>
+
 <div id="saveCustomPresetModal" class="modal-backdrop" style="z-index:245;" onclick="if(event.target===this) closeSaveCustomPresetModal()">
   <div class="modal-box" style="max-width:440px;">
     <div class="modal-header">
@@ -8107,6 +8318,7 @@ const BUILTIN_RECIPE_PRESETS = [
     logoMode: 'logo_minimal',
     logoBg: 'white',
     aspectId: '3:4',
+    styleTagId: 'studio_portrait',
     cameraLabels: ['85mm単焦点・背景ボケ', '窓際のゴッドレイ（光条）'],
     prompt: 'Candid natural portrait of a young woman standing near a sunlit window indoors, authentic unretouched skin texture with subtle natural pores and fine facial details, tactile woven knit sweater fabric texture, soft diffused natural window light, relaxed genuine expression, shot on full-frame DSLR with 85mm f/1.4 lens, creamy shallow depth of field, true-to-life natural color rendering without artificial beauty smoothing.'
   },
@@ -8119,6 +8331,7 @@ const BUILTIN_RECIPE_PRESETS = [
     logoMode: 'logo_minimal',
     logoBg: 'white',
     aspectId: '16:9',
+    styleTagId: '35mm_film',
     cameraLabels: ['35mmスナップ・標準画角', '曇天のやわらかい拡散光'],
     prompt: 'Candid everyday Tokyo street snapshot captured on a Leica rangefinder with a 35mm lens, authentic Kodak Portra 400 analog color film aesthetic, subtle organic film grain, soft overcast natural daylight, quiet neighborhood storefront and passing pedestrian in natural unposed motion, understated nostalgic palette and gentle highlight roll-off.'
   },
@@ -8131,6 +8344,7 @@ const BUILTIN_RECIPE_PRESETS = [
     logoMode: 'logo_minimal',
     logoBg: 'white',
     aspectId: '9:16',
+    styleTagId: 'cyberpunk_neon',
     cameraLabels: ['24mm広角・ダイナミック構図', 'ブルーアワー・蒼い薄暮'],
     prompt: 'Authentic handheld smartphone night photograph of a narrow Japanese city backstreet right after rain, glistening dark wet asphalt reflecting warm shopfront signs and distant neon lights, realistic low-light ambient street illumination, natural candid urban depth, subtle organic low-light sensor grain, unedited real-world street atmosphere.'
   },
@@ -8143,6 +8357,7 @@ const BUILTIN_RECIPE_PRESETS = [
     logoMode: 'logo_minimal',
     logoBg: 'white',
     aspectId: '1:1',
+    styleTagId: 'golden_hour',
     cameraLabels: ['50mm標準・自然な遠近感', '窓際のゴッドレイ（光条）'],
     prompt: 'Natural-light cafe tabletop food photography of a freshly poured hot cafe latte with delicate rising steam beside a flaky golden croissant on a handmade ceramic plate and a chilled water glass catching soft window reflections, directional side natural light from a nearby window, rich appetizing textures and fresh sizzle, rustic wooden table, shallow depth of field.'
   },
@@ -8155,6 +8370,7 @@ const BUILTIN_RECIPE_PRESETS = [
     logoMode: 'logo_minimal',
     logoBg: 'white',
     aspectId: '1:1',
+    styleTagId: 'flat_vector',
     cameraLabels: [],
     prompt: 'Modern minimalist flat vector brand logo mark featuring a clean geometric mountain and wave emblem, bold balanced negative space, crisp razor-sharp vector curves, refined two-tone deep navy and cyan color palette, centered on a pure solid white background, high legibility and iconic simplicity.'
   }
@@ -10879,7 +11095,7 @@ async function cancelActiveRunpodJobs() {
   showToast('ComfyUI に中断リクエスト（/interrupt）を送信しました');
 }
 
-async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus, signal = null }) {
+async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDataUrl = null, strength = null, onStatus, signal = null }) {
   const podBaseUrl = getRunPodPodBaseUrl();
   if (!podBaseUrl) {
     throw new Error('設定画面で RunPod Pod の ComfyUI URL（または Pod ID）を登録してください。');
@@ -10889,20 +11105,37 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus, 
   }
 
   const dims = getRunPodDimensions(aspect);
-  const workflow = buildRunPodComfyWorkflow({
-    prompt,
-    width: dims.width,
-    height: dims.height,
-    seed,
-    steps: appState.runpodSteps || 25,
-    guidance: appState.runpodGuidance || 3.5,
-    modelId,
-    loraStrengths: [
-      appState.runpodLora1Strength,
-      appState.runpodLora2Strength,
-      appState.runpodLora3Strength
-    ]
-  });
+  let workflow;
+  if (refImageDataUrl && typeof strength === 'number') {
+    if (onStatus) onStatus('RunPod (ComfyUI) へ元画像をアップロード中…');
+    const uploadedName = await uploadImageToRunPodComfy(podBaseUrl, refImageDataUrl, `sceneflow_tweak_${Date.now()}.png`);
+    if (signal && signal.aborted) {
+      throw createUserCancelledError('runpod', 'ComfyUI 生成をユーザー操作により中断しました。');
+    }
+    workflow = buildRunPodComfyImg2ImgWorkflow({
+      prompt,
+      width: dims.width,
+      height: dims.height,
+      seed,
+      steps: appState.runpodSteps || 25,
+      guidance: appState.runpodGuidance || 3.5,
+      modelId,
+      loraStrengths: [appState.runpodLora1Strength, appState.runpodLora2Strength, appState.runpodLora3Strength],
+      imageName: uploadedName,
+      denoise: strength
+    });
+  } else {
+    workflow = buildRunPodComfyWorkflow({
+      prompt,
+      width: dims.width,
+      height: dims.height,
+      seed,
+      steps: appState.runpodSteps || 25,
+      guidance: appState.runpodGuidance || 3.5,
+      modelId,
+      loraStrengths: [appState.runpodLora1Strength, appState.runpodLora2Strength, appState.runpodLora3Strength]
+    });
+  }
 
   const clientId = 'sceneflow_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
   if (onStatus) onStatus('RunPod Pod ComfyUI へワークフローを投入中…');
@@ -11030,8 +11263,71 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus, 
   }
 }
 
-async function callRunPodApi({ modelId, prompt, seed, aspect, onStatus, signal = null }) {
-  return await callRunPodPodComfyApi({ modelId, prompt, seed, aspect, onStatus, signal });
+function buildRunPodComfyImg2ImgWorkflow({ prompt, width, height, seed, steps, guidance, modelId, loraStrengths, imageName, denoise }) {
+  const safeW = Math.max(512, Math.round((Number(width) || 1024) / 64) * 64);
+  const safeH = Math.max(512, Math.round((Number(height) || 1024) / 64) * 64);
+  const safeSeed = Number.isFinite(Number(seed)) ? Math.abs(Math.floor(Number(seed))) : Math.floor(Math.random() * 2000000000) + 1;
+  const safeSteps = (Number.isFinite(Number(steps)) && Number(steps) >= 1) ? Math.min(60, Math.round(Number(steps))) : (appState.runpodSteps || 25);
+  const safeGuidance = (Number.isFinite(Number(guidance)) && Number(guidance) >= 1) ? Number(guidance) : (appState.runpodGuidance || 3.5);
+  const safeDenoise = Math.max(0.15, Math.min(0.95, Number(denoise) || 0.45));
+  const unetName = (modelId && /\.(safetensors|gguf)$/i.test(String(modelId).trim()))
+    ? String(modelId).trim()
+    : RUNPOD_COMFY_STACK.unet;
+
+  const s1 = clampLoraStrength(loraStrengths?.[0] ?? appState.runpodLora1Strength, 1.0);
+  const s2 = clampLoraStrength(loraStrengths?.[1] ?? appState.runpodLora2Strength, 1.0);
+  const s3 = clampLoraStrength(loraStrengths?.[2] ?? appState.runpodLora3Strength, 1.0);
+
+  return {
+    "10": { "class_type": "UNETLoader", "inputs": { "unet_name": unetName, "weight_dtype": "default" } },
+    "11": {
+      "class_type": "DualCLIPLoader",
+      "inputs": { "clip_name1": RUNPOD_COMFY_STACK.clip1, "clip_name2": RUNPOD_COMFY_STACK.clip2, "type": RUNPOD_COMFY_STACK.clipType }
+    },
+    "12": { "class_type": "VAELoader", "inputs": { "vae_name": RUNPOD_COMFY_STACK.vae } },
+    "21": {
+      "class_type": "LoraLoader",
+      "inputs": { "lora_name": RUNPOD_COMFY_STACK.loras[0], "strength_model": s1, "strength_clip": s1, "model": ["10", 0], "clip": ["11", 0] }
+    },
+    "22": {
+      "class_type": "LoraLoader",
+      "inputs": { "lora_name": RUNPOD_COMFY_STACK.loras[1], "strength_model": s2, "strength_clip": s2, "model": ["21", 0], "clip": ["21", 1] }
+    },
+    "23": {
+      "class_type": "LoraLoader",
+      "inputs": { "lora_name": RUNPOD_COMFY_STACK.loras[2], "strength_model": s3, "strength_clip": s3, "model": ["22", 0], "clip": ["22", 1] }
+    },
+    "6": { "class_type": "CLIPTextEncode", "inputs": { "text": String(prompt || ''), "clip": ["23", 1] } },
+    "35": { "class_type": "FluxGuidance", "inputs": { "guidance": safeGuidance, "conditioning": ["6", 0] } },
+    "33": { "class_type": "CLIPTextEncode", "inputs": { "text": "", "clip": ["23", 1] } },
+    "40": { "class_type": "LoadImage", "inputs": { "image": imageName } },
+    "41": {
+      "class_type": "ImageScale",
+      "inputs": { "image": ["40", 0], "upscale_method": "lanczos", "width": safeW, "height": safeH, "crop": "center" }
+    },
+    "42": { "class_type": "VAEEncode", "inputs": { "pixels": ["41", 0], "vae": ["12", 0] } },
+    "31": {
+      "class_type": "KSampler",
+      "inputs": {
+        "seed": safeSeed,
+        "steps": safeSteps,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": safeDenoise,
+        "model": ["23", 0],
+        "positive": ["35", 0],
+        "negative": ["33", 0],
+        "latent_image": ["42", 0]
+      }
+    },
+    "8": { "class_type": "VAEDecode", "inputs": { "samples": ["31", 0], "vae": ["12", 0] } },
+    "9": { "class_type": "SaveImage", "inputs": { "filename_prefix": "SceneFlow_FLUX_Tweak", "images": ["8", 0] } }
+  };
+}
+
+async function callRunPodApi({ modelId, prompt, seed, aspect, refImageDataUrl = null, strength = null, onStatus, signal = null }) {
+  return await callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDataUrl, strength, onStatus, signal });
 }
 
 async function callImageToPromptApi(dataUrl, onStatus) {
@@ -12530,6 +12826,23 @@ function clearPromptField(inputId) {
   if (hadText) showToast('プロンプトをクリアしました');
 }
 
+function resolveStyleTagById(styleTagId) {
+  if (!styleTagId || typeof styleTagId !== 'string') return null;
+  const custom = (appState.myStyles || []).find(ms => ms.id === styleTagId);
+  if (custom) {
+    return { ...custom, category: 'mystyle', isMyStyle: true, icon: '⭐', accent: getStyleKitCategoryColor('mystyle') };
+  }
+  return BUILTIN_STYLE_TAGS.find(t => t.id === styleTagId) || null;
+}
+
+function renderRecipeStyleBadgeHtml(styleTagId) {
+  const tag = resolveStyleTagById(styleTagId);
+  if (!tag) return '';
+  const color = getStyleKitCategoryColor(tag.category);
+  const label = tag.isMyStyle ? `⭐ ${tag.name}` : `🎨 @${tag.id}`;
+  return `<span class="recipe-tag recipe-tag-style" style="border-color:${color}66; color:${color}; background:${color}18;">${escapeHtml(label)}</span>`;
+}
+
 function renderRecipePresets() {
   const builtinEl = document.getElementById('builtinRecipeGrid');
   if (builtinEl) {
@@ -12539,6 +12852,7 @@ function renderRecipePresets() {
           <div class="recipe-card-title">${escapeHtml(r.title)}</div>
         </div>
         <div class="recipe-card-tags">
+          ${renderRecipeStyleBadgeHtml(r.styleTagId)}
           ${(r.tags || []).map(t => `<span class="recipe-tag">${escapeHtml(t)}</span>`).join('')}
         </div>
       </div>
@@ -12549,7 +12863,7 @@ function renderRecipePresets() {
   if (customEl) {
     const list = appState.customPresets || [];
     if (!list.length) {
-      customEl.innerHTML = `<div style="grid-column:1/-1; font-size:0.71rem; color:var(--text-muted); padding:4px 2px;">未保存（現在のプロンプト＋カメラ・照明・比率を名前付きで保存できます）</div>`;
+      customEl.innerHTML = `<div style="grid-column:1/-1; font-size:0.71rem; color:var(--text-muted); padding:4px 2px;">未保存（現在のプロンプト＋スタイルタグ・カメラ・照明・比率を名前付きで保存できます）</div>`;
     } else {
       customEl.innerHTML = list.map(r => {
         const camCount = Array.isArray(r.cameraLabels) ? r.cameraLabels.length : 0;
@@ -12561,6 +12875,7 @@ function renderRecipePresets() {
               <button type="button" class="recipe-card-del" onclick="requestDeleteCustomPreset(event, '${escapeAttr(r.id)}')" title="このマイプリセットを削除" aria-label="削除">×</button>
             </div>
             <div class="recipe-card-tags">
+              ${renderRecipeStyleBadgeHtml(r.styleTagId)}
               <span class="recipe-tag">${escapeHtml(r.aspectId || '16:9')}</span>
               <span class="recipe-tag">${escapeHtml(modeTag)}</span>
               <span class="recipe-tag">${camCount > 0 ? `カメラ・光 ${camCount}件` : 'カメラ・光なし'}</span>
@@ -12595,11 +12910,12 @@ function applyRecipePreset(id, isCustom = false) {
   appState.selectedObjectIdxs = [];
   appState.selectedCompositionIdxs = [];
   if (typeof r.styleTagId === 'string' && r.styleTagId) {
-    const tagExists = BUILTIN_STYLE_TAGS.some(t => t.id === r.styleTagId) || (appState.myStyles || []).some(m => m.id === r.styleTagId);
+    const tagExists = !!resolveStyleTagById(r.styleTagId);
     appState.selectedStyleTagId = tagExists ? r.styleTagId : null;
-  } else if (isCustom) {
+  } else {
     appState.selectedStyleTagId = null;
   }
+  appState.styleTagUseSampleImg = (typeof r.styleTagUseSampleImg === 'boolean') ? r.styleTagUseSampleImg : true;
 
   const mapLabelsToIdxs = (chips, labels) => {
     if (!Array.isArray(labels) || !labels.length) return [];
@@ -12634,13 +12950,16 @@ function applyRecipePreset(id, isCustom = false) {
   saveMeta();
   renderStudioStyleKitBar();
   renderRealismModes();
+  updateRefSingleModelNotice();
   renderAspectPresets();
   updateSafeMarginUI();
   renderAllChips();
   renderRecipePresets();
   updatePromptPreview();
   saveStudioDraftNow();
-  showToast(`プリセット「${r.title}」を適用しました`);
+  const appliedTag = getSelectedStyleTag();
+  const tagNote = appliedTag ? `（スタイル: ${appliedTag.isMyStyle ? '⭐ ' + appliedTag.name : '@' + appliedTag.id}）` : '';
+  showToast(`プリセット「${r.title}」を適用しました${tagNote}`);
 }
 
 function openSaveCustomPresetModal() {
@@ -12661,7 +12980,7 @@ function openSaveCustomPresetModal() {
   if (sumBox) {
     sumBox.innerHTML = [
       `<div><strong>比率・モード:</strong> ${escapeHtml(asp.ratio)} / ${escapeHtml(mode.label)}</div>`,
-      `<div><strong>スタイルタグ:</strong> ${curStyleTag ? escapeHtml((curStyleTag.isMyStyle ? '⭐ ' : '@' + curStyleTag.id + ' ') + curStyleTag.name) : 'なし'}</div>`,
+      `<div><strong>スタイルタグ:</strong> ${curStyleTag ? escapeHtml((curStyleTag.isMyStyle ? '⭐ ' : '@' + curStyleTag.id + ' ') + curStyleTag.name) + ` <span style="opacity:0.8;">（見本画像連動: ${appState.styleTagUseSampleImg !== false ? 'ON' : 'OFF'}）</span>` : 'なし'}</div>`,
       `<div><strong>カメラ・照明:</strong> ${camLabels.length ? escapeHtml(camLabels.join(' / ')) : 'なし（リセット）'}</div>`,
       `<div><strong>プロンプト:</strong> ${promptText ? escapeHtml(promptText.slice(0, 90) + (promptText.length > 90 ? '…' : '')) : '（空欄）'}</div>`
     ].join('');
@@ -12709,6 +13028,7 @@ function saveCustomPresetFromModal() {
     objectLabels,
     compLabels,
     styleTagId: appState.selectedStyleTagId || null,
+    styleTagUseSampleImg: appState.styleTagUseSampleImg !== false,
     createdAt: Date.now()
   };
   appState.customPresets.unshift(item);
@@ -12811,22 +13131,458 @@ function resolveBaseSeedForGeneration(isRegen = false) {
   return Math.floor(Math.random() * 2147483647);
 }
 
-async function tweakSceneWithNextSeed() {
+function updateSingleGenCancelButtonUI(visible) {
+  const btn = document.getElementById('cancelSingleGenBtn');
+  if (!btn) return;
+  btn.classList.toggle('visible', !!visible);
+  btn.disabled = false;
+  btn.textContent = '✕ 生成を中止';
+}
+
+async function cancelSingleGeneration() {
+  const btn = document.getElementById('cancelSingleGenBtn');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳ 中止中…';
+  }
+  const loadingText = document.getElementById('studioLoadingText');
+  if (loadingText) loadingText.textContent = '生成を中止しています…';
+
+  if (appState.singleGenAbortController) {
+    try { appState.singleGenAbortController.abort(); } catch (_) {}
+  }
+  if (Array.isArray(appState.activeRunpodJobs) && appState.activeRunpodJobs.some(j => !j.cancelled)) {
+    try { await cancelActiveRunpodJobs(); } catch (_) {}
+  }
+}
+
+function getTweakStrengthLabel(val) {
+  const n = Number(val) || 0.45;
+  if (n <= 0.35) return `${n.toFixed(2)}（構図厳守）`;
+  if (n <= 0.55) return `${n.toFixed(2)}（バランス）`;
+  return `${n.toFixed(2)}（大きめ変化）`;
+}
+
+function onTweakStrengthInput(val) {
+  const n = Math.max(0.25, Math.min(0.75, Number(val) || 0.45));
+  const badge = document.getElementById('tweakStrengthVal');
+  if (badge) badge.textContent = getTweakStrengthLabel(n);
+  if (!appState.tweakDraft) appState.tweakDraft = {};
+  appState.tweakDraft.strength = n;
+}
+
+function setTweakSeedMode(mode) {
+  const clean = mode === 'random' ? 'random' : 'keep';
+  if (!appState.tweakDraft) appState.tweakDraft = {};
+  appState.tweakDraft.seedMode = clean;
+  const keepBtn = document.getElementById('tweakSeedKeepBtn');
+  const randBtn = document.getElementById('tweakSeedRandomBtn');
+  if (keepBtn) keepBtn.classList.toggle('active', clean === 'keep');
+  if (randBtn) randBtn.classList.toggle('active', clean === 'random');
+}
+
+function syncTweakDraftState() {
+  if (!appState.tweakDraft) appState.tweakDraft = {};
+  const baseEl = document.getElementById('tweakBasePromptInput');
+  const instEl = document.getElementById('tweakInstructionInput');
+  const applyEl = document.getElementById('tweakApplyStudioSettingsToggle');
+  if (baseEl) appState.tweakDraft.basePrompt = baseEl.value;
+  if (instEl) appState.tweakDraft.instruction = instEl.value;
+  if (applyEl) appState.tweakDraft.applyStudioSettings = !!applyEl.checked;
+}
+
+function renderTweakStudioTagsPreview() {
+  const wrap = document.getElementById('tweakStudioTagsPreview');
+  if (!wrap) return;
+  const badges = [];
+  const st = getSelectedStyleTag();
+  if (st) {
+    const color = getStyleKitCategoryColor(st.category);
+    const lbl = st.isMyStyle ? `⭐ ${st.name}` : `🎨 @${st.id}`;
+    badges.push(`<span class="tweak-badge" style="border-color:${color}66; color:${color}; background:${color}18;">${escapeHtml(lbl)}</span>`);
+  }
+  const addChip = (arr, idx) => {
+    if (idx !== null && idx !== undefined && arr && arr[idx]) {
+      badges.push(`<span class="tweak-badge" style="border-color:rgba(16,185,129,0.4); color:#6ee7b7; background:rgba(16,185,129,0.12);">${escapeHtml(arr[idx].label)}</span>`);
+    }
+  };
+  addChip(appState.portraitChips, appState.selectedPortraitIdx);
+  addChip(appState.landscapeChips, appState.selectedLandscapeIdx);
+  (appState.selectedObjectIdxs || []).forEach(i => addChip(appState.objectChips, i));
+  (appState.selectedCameraIdxs || []).forEach(i => addChip(appState.cameraChips, i));
+  (appState.selectedCompositionIdxs || []).forEach(i => addChip(appState.compositionChips, i));
+
+  wrap.innerHTML = badges.length
+    ? badges.join('')
+    : '<span style="font-size:0.71rem; color:var(--text-muted);">現在スタジオで選択中のスタイルタグ・プリセットチップはありません</span>';
+}
+
+function openTweakModal() {
   if (appState.isBusy) return;
   if (!appState.currentResult || !appState.currentResult.dataUrl) {
     showToast('先に画像を生成してください');
     return;
   }
-  let curSeed = appState.currentResult.seed;
-  if (curSeed === undefined || curSeed === null || !Number.isFinite(Number(curSeed))) {
-    const raw = String(appState.seedValue || '').trim();
-    curSeed = /^\d+$/.test(raw) ? parseInt(raw, 10) : Math.floor(Math.random() * 2147483646);
+  const cur = appState.currentResult;
+  const pid = getActiveProviderId();
+  const modelObj = getActiveModelObj(pid);
+
+  const thumb = document.getElementById('tweakPreviewThumb');
+  if (thumb) thumb.src = cur.dataUrl;
+
+  const curSeed = (cur.seed !== undefined && cur.seed !== null && Number.isFinite(Number(cur.seed)))
+    ? Math.floor(Number(cur.seed))
+    : null;
+  const badgesEl = document.getElementById('tweakPreviewBadges');
+  if (badgesEl) {
+    badgesEl.innerHTML = [
+      `<span class="tweak-badge">${escapeHtml(getActiveProviderMeta(pid).name)} / ${escapeHtml(modelObj.name)}</span>`,
+      `<span class="tweak-badge">📐 ${escapeHtml(cur.aspectId || getActiveAspect().id)}</span>`,
+      `<span class="tweak-badge">Seed: ${curSeed !== null ? curSeed : '自動'}</span>`
+    ].join('');
   }
-  const nextSeed = (Math.floor(Number(curSeed)) + 1) % 2147483647;
-  appState.seedValue = String(nextSeed);
+
+  const seedHint = document.getElementById('tweakSeedHint');
+  if (seedHint) {
+    seedHint.textContent = curSeed !== null ? `元のSeed: ${curSeed}` : '元のSeedなし（自動採番）';
+  }
+
+  // Restore draft if returning from Studio for the same image, otherwise prefill from currentResult
+  const draft = appState.tweakDraft;
+  const sameSource = draft && draft.sourceId === cur.id;
+  const defaultBase = (cur.userPrompt || cur.prompt || document.getElementById('scenePromptInput')?.value || '').trim();
+
+  const baseEl = document.getElementById('tweakBasePromptInput');
+  const instEl = document.getElementById('tweakInstructionInput');
+  const applyEl = document.getElementById('tweakApplyStudioSettingsToggle');
+  const sliderEl = document.getElementById('tweakStrengthSlider');
+
+  if (baseEl) baseEl.value = sameSource && typeof draft.basePrompt === 'string' ? draft.basePrompt : defaultBase;
+  if (instEl) instEl.value = sameSource && typeof draft.instruction === 'string' ? draft.instruction : '';
+  if (applyEl) applyEl.checked = sameSource && typeof draft.applyStudioSettings === 'boolean' ? draft.applyStudioSettings : true;
+
+  const strengthVal = sameSource && Number.isFinite(Number(draft.strength)) ? Number(draft.strength) : 0.45;
+  if (sliderEl) sliderEl.value = String(strengthVal);
+  onTweakStrengthInput(strengthVal);
+  setTweakSeedMode(sameSource && draft.seedMode ? draft.seedMode : 'keep');
+
+  appState.tweakDraft = {
+    sourceId: cur.id,
+    basePrompt: baseEl ? baseEl.value : defaultBase,
+    instruction: instEl ? instEl.value : '',
+    applyStudioSettings: applyEl ? !!applyEl.checked : true,
+    strength: strengthVal,
+    seedMode: sameSource && draft.seedMode ? draft.seedMode : 'keep'
+  };
+
+  renderTweakStudioTagsPreview();
+
+  // Open WITHOUT calling .focus() so mobile OS keyboard does not pop up unexpectedly
+  const modal = document.getElementById('tweakComposeModal');
+  if (modal) modal.classList.add('open');
+}
+
+function closeTweakModal() {
+  const modal = document.getElementById('tweakComposeModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function returnToStudioForTweakSettings() {
+  syncTweakDraftState();
+  closeTweakModal();
+  switchView('studio');
+  if (appState.studioSectionsCollapsed) {
+    appState.studioSectionsCollapsed.chips = false;
+    applyStudioSectionsUI();
+  }
+  const target = document.getElementById('studioStyleKitBar') || document.getElementById('studioSec-chips');
+  if (target) {
+    setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+  }
+  showToast('スタイルタグ・プリセットチップを調整後、再度「🎯 構図維持で微調整」を押すと入力内容を引き継ぎます');
+}
+
+async function translateTweakPromptWithGemini() {
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) {
+    showToast('Gemini APIキーが未設定です。設定タブで登録してください。', true);
+    return;
+  }
+  const baseEl = document.getElementById('tweakBasePromptInput');
+  const instEl = document.getElementById('tweakInstructionInput');
+  const baseText = (baseEl?.value || '').trim();
+  const instText = (instEl?.value || '').trim();
+  if (!baseText && !instText) {
+    showToast('ベースプロンプトまたは変更指示を入力してください', true);
+    return;
+  }
+
+  const btn = document.getElementById('tweakTranslateBtn');
+  const origText = btn ? btn.textContent : '✨ 英語化 (Gemini)';
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ 英語化中…'; }
+
+  try {
+    const sysInst = [
+      'You are an expert AI image-editing prompt translator.',
+      'Combine the Base Prompt and the Edit/Addition Instruction into ONE clean, natural English image generation prompt that preserves the original composition while applying the requested tweaks.',
+      'Translate any Japanese faithfully into vivid English. Output ONLY the final English prompt (no markdown, no labels, no quotes).'
+    ].join('\n');
+    const userMsg = [
+      baseText ? `Base prompt:\n${baseText}` : '',
+      instText ? `Requested tweak/addition:\n${instText}` : ''
+    ].filter(Boolean).join('\n\n');
+
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysInst }] },
+        contents: [{ role: 'user', parts: [{ text: userMsg }] }],
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+        generationConfig: { temperature: 0.35, maxOutputTokens: 380 }
+      })
+    }, 'gemini', 30000);
+
+    const out = (data?.candidates?.[0]?.content?.parts || [])
+      .map(p => p.text || '')
+      .join('')
+      .trim()
+      .replace(/^["'`]+|["'`]+$/g, '')
+      .trim();
+    if (!out) throw new Error('英語プロンプトを取得できませんでした');
+
+    appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data?.usageMetadata);
+    saveMeta();
+    updateStatsUI();
+
+    if (baseEl) baseEl.value = out;
+    if (instEl) instEl.value = '';
+    syncTweakDraftState();
+    showToast('✨ 微調整プロンプトを英語化しました');
+  } catch (err) {
+    console.error(err);
+    showToast('英語化に失敗しました: ' + (err.message || '通信エラー'), true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = origText; }
+  }
+}
+
+function buildStudioStyleAndChipSnippetsForTweak() {
+  const snippets = [];
+  const st = getSelectedStyleTag();
+  if (st && st.promptSnippet) snippets.push(st.promptSnippet);
+  if (appState.selectedPortraitIdx !== null && appState.portraitChips[appState.selectedPortraitIdx]) {
+    snippets.push(appState.portraitChips[appState.selectedPortraitIdx].prompt || appState.portraitChips[appState.selectedPortraitIdx].label);
+  }
+  if (appState.selectedLandscapeIdx !== null && appState.landscapeChips[appState.selectedLandscapeIdx]) {
+    snippets.push(appState.landscapeChips[appState.selectedLandscapeIdx].prompt || appState.landscapeChips[appState.selectedLandscapeIdx].label);
+  }
+  (appState.selectedObjectIdxs || []).forEach(i => {
+    const c = appState.objectChips[i];
+    if (c) snippets.push(c.prompt || c.label);
+  });
+  (appState.selectedCameraIdxs || []).forEach(i => {
+    const c = appState.cameraChips[i];
+    if (c) snippets.push(c.prompt || c.label);
+  });
+  (appState.selectedCompositionIdxs || []).forEach(i => {
+    const c = appState.compositionChips[i];
+    if (c) snippets.push(c.prompt || c.label);
+  });
+  return snippets.filter(Boolean);
+}
+
+async function executeTweakGeneration() {
+  if (appState.isBusy) return;
+  if (!appState.currentResult || !appState.currentResult.dataUrl) {
+    showToast('先に画像を生成してください');
+    return;
+  }
+
+  const pid = getActiveProviderId();
+  const apiKey = getActiveApiKey(pid);
+  const cfgErr = getProviderConfigError(pid);
+  if (cfgErr) {
+    updateProviderStudioUI();
+    showToast(cfgErr, true);
+    return;
+  }
+
+  syncTweakDraftState();
+  const sourceResult = appState.currentResult;
+  const basePromptRaw = (document.getElementById('tweakBasePromptInput')?.value || '').trim();
+  const instructionRaw = (document.getElementById('tweakInstructionInput')?.value || '').trim();
+  const applyStudioSettings = document.getElementById('tweakApplyStudioSettingsToggle')?.checked !== false;
+  const tweakStrength = Math.max(0.25, Math.min(0.75, Number(document.getElementById('tweakStrengthSlider')?.value) || 0.45));
+  const seedMode = (appState.tweakDraft && appState.tweakDraft.seedMode === 'random') ? 'random' : 'keep';
+
+  let targetSeed;
+  if (seedMode === 'keep' && sourceResult.seed !== undefined && sourceResult.seed !== null && Number.isFinite(Number(sourceResult.seed))) {
+    targetSeed = Math.floor(Number(sourceResult.seed));
+  } else {
+    targetSeed = Math.floor(Math.random() * 2147483646) + 1;
+  }
+  appState.seedValue = String(targetSeed);
   saveMeta();
   updateSeedAndBatchUI();
-  return generateScene(true, nextSeed, 'tweakSeedBtn');
+
+  closeTweakModal();
+
+  const aspect = ASPECT_PRESETS.find(a => a.id === sourceResult.aspectId) || getActiveAspect();
+  const modelObj = getActiveModelObj(pid);
+  const negativePrompt = (document.getElementById('negativePromptInput')?.value || '').trim();
+  const loading = document.getElementById('studioLoading');
+  const loadingText = document.getElementById('studioLoadingText');
+
+  const abortCtrl = new AbortController();
+  appState.singleGenAbortController = abortCtrl;
+  setBusyState(true, 'tweakSeedBtn', '微調整生成中…');
+  loading.classList.add('active');
+  updateSingleGenCancelButtonUI(true);
+
+  try {
+    let baseEn = basePromptRaw;
+    let instEn = instructionRaw;
+
+    // Auto-translate Japanese for RunPod / fal.ai if still present
+    if ((pid === 'runpod' || pid === 'fal') && (needsEnglishTranslation(baseEn) || needsEnglishTranslation(instEn))) {
+      loadingText.textContent = '微調整プロンプトを英語へ自動翻訳中…';
+      if (baseEn && needsEnglishTranslation(baseEn) && typeof translateUserPromptToEnglish === 'function') {
+        baseEn = await translateUserPromptToEnglish(baseEn, { onStatus: (m) => { loadingText.textContent = m; } });
+      }
+      if (instEn && needsEnglishTranslation(instEn) && typeof translateUserPromptToEnglish === 'function') {
+        instEn = await translateUserPromptToEnglish(instEn, { onStatus: (m) => { loadingText.textContent = m; } });
+      }
+    }
+    if (abortCtrl.signal.aborted) {
+      throw createUserCancelledError(pid, '構図維持の微調整を中止しました');
+    }
+
+    const parts = [];
+    if (baseEn) parts.push(baseEn);
+    if (instEn) parts.push(`Requested adjustment: ${instEn}`);
+    if (applyStudioSettings) {
+      const studioSnippets = buildStudioStyleAndChipSnippetsForTweak();
+      studioSnippets.forEach(snip => {
+        if (!isStyleSnippetAlreadyPresent(parts.join(', '), snip)) {
+          parts.push(snip);
+        }
+      });
+    }
+
+    // Strength-calibrated composition preservation instruction for Gemini / Alibaba
+    if (pid === 'gemini' || pid === 'alibaba') {
+      const strengthHint = tweakStrength <= 0.35
+        ? 'Strictly preserve the exact composition, camera framing, subject pose, and spatial layout of the reference image; apply only subtle, refined adjustments.'
+        : (tweakStrength <= 0.55
+          ? 'Keep the core composition, framing, and main subject placement of the reference image while naturally applying the requested visual adjustments.'
+          : 'Use the reference image as the structural and compositional base, keeping the main subject recognizable while allowing noticeable creative refinements as requested.');
+      parts.unshift(strengthHint);
+    }
+
+    const finalPrompt = parts.join('. ').trim() || sourceResult.prompt || 'Subtle artistic refinement preserving composition';
+    const onStatus = (msg) => { loadingText.textContent = msg; };
+    loadingText.textContent = `[${getActiveProviderMeta(pid).name}] ${modelObj.name} で構図維持の微調整を実行中…`;
+
+    // Secondary reference image (e.g. Style Tag sample image if enabled)
+    let secondaryRef = null;
+    if (applyStudioSettings) {
+      const st = getSelectedStyleTag();
+      if (st && appState.styleTagUseSampleImg !== false) {
+        const sampleImg = getEffectiveStyleTagSampleImage(st);
+        if (sampleImg) secondaryRef = sampleImg;
+      }
+    }
+
+    const dataUrl = await callSingleProviderImage({
+      pid,
+      modelId: modelObj.id,
+      apiKey,
+      prompt: finalPrompt,
+      negativePrompt,
+      refImageDataUrl: sourceResult.dataUrl,
+      refImage2DataUrl: secondaryRef,
+      seed: targetSeed,
+      aspect,
+      strength: tweakStrength,
+      onStatus,
+      signal: abortCtrl.signal
+    });
+
+    const img = await loadImage(dataUrl);
+    const isAlphaPng = (pid === 'gemini' && isNanoBanana3Model(modelObj.id) && appState.geminiTransparentBg && dataUrl.startsWith('data:image/png'))
+      || await detectImageHasAlpha(dataUrl);
+    appState.genCount += 1;
+    appState.estCost += getModelUnitCost(modelObj);
+    saveMeta();
+    updateStatsUI();
+
+    const createdAtTs = Date.now();
+    const autoFnBase = await resolveUnifiedAutoFilenameBaseAsync({
+      explicitBase: '',
+      sentEnglishPrompt: finalPrompt,
+      finalPrompt,
+      userPrompt: instructionRaw || basePromptRaw
+    });
+    const dlStem = autoFnBase ? `${autoFnBase}_${formatFilenameTimestamp(createdAtTs)}` : '';
+    const resolvedPngName = dlStem ? `${dlStem}.png` : '';
+    const genRecord = {
+      id: 'gen_' + createdAtTs + '_tweak_' + Math.random().toString(36).slice(2, 5),
+      dataUrl,
+      isTransparent: !!isAlphaPng,
+      width: img.naturalWidth || img.width,
+      height: img.naturalHeight || img.height,
+      aspectId: aspect.id,
+      prompt: finalPrompt,
+      userPrompt: basePromptRaw + (instructionRaw ? ` / 微調整: ${instructionRaw}` : ''),
+      translatedUserPrompt: finalPrompt,
+      negativePrompt,
+      seed: targetSeed,
+      provider: getActiveProviderMeta(pid).name,
+      model: modelObj.name,
+      hasStyleRef: !!secondaryRef,
+      hasSubjectRef: true,
+      filenameBase: autoFnBase,
+      downloadFilename: dlStem,
+      filename: resolvedPngName,
+      createdAt: createdAtTs,
+      sourceSceneId: sourceResult.id || null,
+      title: resolvedPngName || ''
+    };
+    appState.currentResult = genRecord;
+    appState.sessionHistory.unshift(genRecord);
+    if (appState.sessionHistory.length > 12) appState.sessionHistory.length = 12;
+
+    appState.previewTab = 'single';
+    autoSuggestSaveCategory();
+    renderStudioPreviewStage();
+    updateStudioPreviewTabsUI();
+    renderSessionHistory();
+    updateStudioButtons();
+    saveStudioDraftNow();
+    showToast(`🎯 構図維持の微調整が完了しました（強度 ${tweakStrength.toFixed(2)} / Seed ${targetSeed}）`);
+  } catch (err) {
+    console.error(err);
+    const isAborted = (err && (err.isUserCancelled || err.name === 'AbortError')) || abortCtrl.signal.aborted;
+    if (isAborted) {
+      showToast('構図維持の微調整を中止しました');
+    } else {
+      showApiErrorAlert(err, { title: '構図維持の微調整に失敗しました', providerId: pid, modelId: modelObj.id });
+    }
+  } finally {
+    if (appState.singleGenAbortController === abortCtrl) {
+      appState.singleGenAbortController = null;
+    }
+    updateSingleGenCancelButtonUI(false);
+    loading.classList.remove('active');
+    setBusyState(false);
+    updateStudioButtons();
+  }
+}
+
+async function tweakSceneWithNextSeed() {
+  return openTweakModal();
 }
 
 async function generateScene(isRegen = false, seedOverride = null, triggerBtnId = null) {
@@ -12879,8 +13635,11 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
   const busyLabel = totalCount > 1
     ? `連続生成中 (1/${totalCount})…`
     : (activeBtnId === 'tweakSeedBtn' ? '微調整生成中…' : (isRegen ? '再生成中…' : '生成中…'));
+  const singleAbortCtrl = new AbortController();
+  appState.singleGenAbortController = singleAbortCtrl;
   setBusyState(true, activeBtnId, busyLabel);
   loading.classList.add('active');
+  updateSingleGenCancelButtonUI(true);
 
   let succeeded = 0;
   try {
@@ -12901,13 +13660,17 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
       loadingText.textContent = `${prefix}[${getActiveProviderMeta(pid).name}] ${modelObj.name} で生成中…`;
       const onStatus = (msg) => { loadingText.textContent = `${prefix}${msg}`; };
 
+      if (singleAbortCtrl.signal.aborted) {
+        throw createUserCancelledError(pid, '生成をキャンセルしました');
+      }
       let dataUrl;
       if (pid === 'alibaba') {
         dataUrl = await callAlibabaApi({
           modelId: modelObj.id, apiKey, prompt, negativePrompt: effectiveNegativePrompt,
           refImageDataUrl: refBundle.ref1,
           refImage2DataUrl: refBundle.ref2,
-          seed: iterSeed, aspect, onStatus
+          seed: iterSeed, aspect, onStatus,
+          signal: singleAbortCtrl.signal
         });
       } else if (pid === 'gemini') {
         const useNb3 = isNanoBanana3Model(modelObj.id);
@@ -12917,7 +13680,8 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
           refImage2DataUrl: refBundle.ref2,
           aspectRatio: aspect?.id,
           imageSize: useNb3 ? (appState.geminiImageSize || '1K') : undefined,
-          transparentBg: useNb3 ? !!appState.geminiTransparentBg : false
+          transparentBg: useNb3 ? !!appState.geminiTransparentBg : false,
+          signal: singleAbortCtrl.signal
         });
       } else if (pid === 'runpod') {
         dataUrl = await callRunPodApi({
@@ -12925,14 +13689,16 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
           prompt,
           seed: iterSeed,
           aspect,
-          onStatus
+          onStatus,
+          signal: singleAbortCtrl.signal
         });
       } else {
         dataUrl = await callFalApi({
           modelId: modelObj.id, apiKey, prompt, negativePrompt: effectiveNegativePrompt,
           refImageDataUrl: refBundle.ref1,
           refImage2DataUrl: refBundle.ref2,
-          seed: iterSeed, aspect, onStatus
+          seed: iterSeed, aspect, onStatus,
+          signal: singleAbortCtrl.signal
         });
       }
 
@@ -12996,9 +13762,9 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
     showToast(totalCount > 1 ? `${succeeded}枚の画像を連続生成しました！履歴ストリップで比較できます` : '画像を生成しました！');
   } catch (err) {
     console.error(err);
-    if (err && err.isUserCancelled) {
+    if ((err && (err.isUserCancelled || err.name === 'AbortError')) || singleAbortCtrl.signal.aborted) {
       if (succeeded > 0) saveStudioDraftNow();
-      showToast('生成をキャンセルしました');
+      showToast('生成を中止しました');
     } else {
       if (succeeded > 0) {
         saveStudioDraftNow();
@@ -13009,6 +13775,8 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
       showAiErrorModal('画像生成エラー', err);
     }
   } finally {
+    if (appState.singleGenAbortController === singleAbortCtrl) appState.singleGenAbortController = null;
+    updateSingleGenCancelButtonUI(false);
     loading.classList.remove('active');
     setBusyState(false);
   }
@@ -21965,6 +22733,7 @@ window.addEventListener('keydown', (e) => {
   openModals.sort((a, b) => (parseInt(getComputedStyle(a).zIndex, 10) || 200) - (parseInt(getComputedStyle(b).zIndex, 10) || 200));
   const topModal = openModals[openModals.length - 1];
   const closer = {
+    tweakComposeModal: closeTweakModal,
     detailModal: closeDetailModal,
     mySubjectModal: closeMySubjectModal,
     categoryModal: closeCategoryModal,
@@ -22465,6 +23234,8 @@ async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativeP
         prompt,
         seed,
         aspect,
+        refImageDataUrl,
+        strength,
         onStatus,
         signal
       });
@@ -24213,6 +24984,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'photo_hd',
     recommendedTransparent: false,
+    recommendedStyleTag: 'studio_portrait',
+    recommendedChips: ['portraits:4', 'cameras:0', 'cameras:10', 'compositions:0'],
     fields: [
       { key: 'subject', label: '被写体（人物・服装など）', placeholder: '例：白いニットを着た20代の日本人女性', fallback: 'a poised young adult portrait subject in refined minimalist attire' },
       { key: 'expression', label: '表情・ポーズ', placeholder: '例：穏やかな微笑み、肩越しに振り返る', fallback: 'natural confident expression, relaxed posture', optional: true },
@@ -24230,6 +25003,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'street_snap',
     recommendedTransparent: false,
+    recommendedStyleTag: '35mm_film',
+    recommendedChips: ['portraits:2', 'cameras:2', 'cameras:9', 'compositions:0'],
     fields: [
       { key: 'subject', label: '被写体・ファッション', placeholder: '例：トレンチコートを着た男性、コーヒーを片手に', fallback: 'a stylish person in casual urban streetwear' },
       { key: 'location', label: '街並み・ロケーション', placeholder: '例：午後の表参道、並木道とガラス張りのカフェ', fallback: 'a sunlit city street with blurred storefronts and trees', optional: true },
@@ -24246,6 +25021,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '16:9',
     recommendedMode: 'cinematic_art',
     recommendedTransparent: false,
+    recommendedStyleTag: 'cinematic_film',
+    recommendedChips: ['portraits:2', 'cameras:16', 'cameras:31', 'compositions:4'],
     fields: [
       { key: 'subject', label: '登場人物・衣装', placeholder: '例：黒いコートの探偵、雨に濡れた髪', fallback: 'a compelling protagonist in a tailored dark coat' },
       { key: 'scene', label: 'シチュエーション・背景', placeholder: '例：霧のかかった夜の駅前ホーム、遠くの街灯', fallback: 'an atmospheric rainy night street with glowing distant lights', optional: true },
@@ -24262,6 +25039,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'photo_hd',
     recommendedTransparent: false,
+    recommendedStyleTag: 'studio_portrait',
+    recommendedChips: ['portraits:4', 'cameras:0', 'cameras:28', 'compositions:0'],
     fields: [
       { key: 'subject', label: '人物・ビジネス服装', placeholder: '例：ネイビージャケットを着た30代の日本人男性', fallback: 'a professional businessperson in a tailored navy blazer' },
       { key: 'bg', label: '背景イメージ', placeholder: '例：明るいモダンオフィスの窓際、柔らかなボケ', fallback: 'bright modern glass office interior softly blurred in the background', optional: true },
@@ -24278,6 +25057,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'film_photo',
     recommendedTransparent: false,
+    recommendedStyleTag: '35mm_film',
+    recommendedChips: ['portraits:1', 'cameras:2', 'cameras:18', 'compositions:0'],
     fields: [
       { key: 'subject', label: '被写体・服装', placeholder: '例：白いシャツを着た若い女性、風に揺れる髪', fallback: 'a young person in a timeless vintage casual outfit' },
       { key: 'place', label: '撮影場所', placeholder: '例：海辺の防波堤、午後の柔らかい日差し', fallback: 'a quiet sun-drenched roadside near the coast', optional: true },
@@ -24294,6 +25075,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'editorial_arch',
     recommendedTransparent: false,
+    recommendedStyleTag: 'minimal_highkey',
+    recommendedChips: ['portraits:12', 'cameras:11', 'cameras:4', 'compositions:1'],
     fields: [
       { key: 'subject', label: 'モデル・衣装スタイル', placeholder: '例：構築的な黒のロングドレスを纏ったモデル', fallback: 'an avant-garde fashion model in sculptural couture attire' },
       { key: 'pose', label: 'ポージング・アングル', placeholder: '例：ローアングルからの凛とした立ち姿', fallback: 'striking high-fashion editorial pose captured from a slight low angle', optional: true },
@@ -24310,6 +25093,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '16:9',
     recommendedMode: 'photo_hd',
     recommendedTransparent: false,
+    recommendedStyleTag: 'cinematic_film',
+    recommendedChips: ['portraits:5', 'cameras:25', 'cameras:6', 'compositions:2'],
     fields: [
       { key: 'subject', label: 'アスリート・競技', placeholder: '例：全力疾走する陸上選手、鋭い眼差し', fallback: 'an athletic runner in mid-stride with intense focus' },
       { key: 'action', label: '動き・エフェクト', placeholder: '例：水しぶきと汗が飛び散る決定的瞬間', fallback: 'dynamic motion frozen at peak intensity with flying sweat and dust particles', optional: true },
@@ -24326,6 +25111,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'monochrome_art',
     recommendedTransparent: false,
+    recommendedStyleTag: 'dramatic_bw',
+    recommendedChips: ['portraits:10', 'cameras:20', 'cameras:29', 'compositions:6'],
     fields: [
       { key: 'subject', label: '被写体（年齢・雰囲気など）', placeholder: '例：深い皺と穏やかな瞳を持つ熟練の職人', fallback: 'a charismatic subject with expressive eyes and rich character' },
       { key: 'lighting', label: '光の当て方', placeholder: '例：レンブラントライティング、片側からの強い光', fallback: 'classic Rembrandt side lighting with deep velvety shadows', optional: true },
@@ -24344,6 +25131,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'editorial_arch',
     recommendedTransparent: false,
+    recommendedStyleTag: 'studio_portrait',
+    recommendedChips: ['portraits:12', 'cameras:0', 'cameras:28', 'compositions:1'],
     fields: [
       { key: 'subject', label: '表紙モデル・衣装', placeholder: '例：春色ワンピースの日本人女性、柔らかな笑顔', fallback: 'a radiant editorial cover model in chic seasonal fashion' },
       { key: 'title', label: '雑誌タイトル（英語推奨）', placeholder: '例：LUMIERE', fallback: 'LUMIERE' },
@@ -24361,6 +25150,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '16:9',
     recommendedMode: 'editorial_arch',
     recommendedTransparent: false,
+    recommendedStyleTag: '35mm_film',
+    recommendedChips: ['portraits:1', 'cameras:2', 'cameras:9', 'compositions:7'],
     fields: [
       { key: 'subject', label: 'メイン被写体', placeholder: '例：窓辺で読書する白いシャツの女性', fallback: 'a serene subject resting near a sunlit linen-draped window' },
       { key: 'location', label: '空間・光', placeholder: '例：朝の光が差し込む静かな古民家', fallback: 'a tranquil sunlit interior with soft morning shadows', optional: true },
@@ -24377,6 +25168,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'photo_hd',
     recommendedTransparent: false,
+    recommendedStyleTag: 'golden_hour',
+    recommendedChips: ['portraits:5', 'landscapes:4', 'cameras:13', 'compositions:0'],
     fields: [
       { key: 'subject', label: '被写体・リゾート衣装', placeholder: '例：白いサマードレスと麦わら帽子の女性', fallback: 'a sun-kissed subject in a breezy white linen summer dress' },
       { key: 'scene', label: '海・ロケーション', placeholder: '例：エメラルドグリーンの沖縄の砂浜と波打ち際', fallback: 'a sparkling turquoise tropical beach shoreline with gentle waves', optional: true },
@@ -24393,6 +25186,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '9:16',
     recommendedMode: 'night_neon',
     recommendedTransparent: false,
+    recommendedStyleTag: 'cyberpunk_neon',
+    recommendedChips: ['portraits:3', 'cameras:21', 'cameras:18', 'compositions:0'],
     fields: [
       { key: 'subject', label: '被写体・スタイル', placeholder: '例：レザージャケットの女性、振り返る視線', fallback: 'a stylish subject in sleek evening streetwear looking back over the shoulder' },
       { key: 'city', label: '都市・背景', placeholder: '例：雨上がりの新宿・歌舞伎町、色鮮やかなネオン看板', fallback: 'a glowing Tokyo night alley with colorful neon signs and rain-slicked reflections', optional: true },
@@ -24409,6 +25204,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'film_photo',
     recommendedTransparent: false,
+    recommendedStyleTag: '35mm_film',
+    recommendedChips: ['portraits:0', 'cameras:2', 'cameras:22', 'compositions:0'],
     fields: [
       { key: 'subject', label: '被写体・仕草', placeholder: '例：ラテカップを両手で包みながら微笑む女性', fallback: 'a relaxed subject holding a warm ceramic coffee cup with a gentle candid smile' },
       { key: 'cafe', label: 'カフェの雰囲気', placeholder: '例：木の温もりがあるアンティーク調の窓際席', fallback: 'a cozy wooden window seat in an artisan sunlit cafe', optional: true },
@@ -24425,6 +25222,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'cinematic_art',
     recommendedTransparent: false,
+    recommendedStyleTag: 'cinematic_film',
+    recommendedChips: ['portraits:9', 'cameras:8', 'cameras:29', 'compositions:4'],
     fields: [
       { key: 'subject', label: '被写体・ポーズ', placeholder: '例：目を閉じて光を感じる横顔の女性', fallback: 'a graceful subject in profile with eyes softly closed' },
       { key: 'shadow', label: '光と影のモチーフ', placeholder: '例：ブラインド越しの縞模様の陽光、空気中の微粒子', fallback: 'dramatic venetian blind light stripes and delicate botanical shadow patterns across face and wall', optional: true },
@@ -24441,6 +25240,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'photo_hd',
     recommendedTransparent: false,
+    recommendedStyleTag: 'golden_hour',
+    recommendedChips: ['portraits:11', 'cameras:0', 'cameras:12', 'compositions:0'],
     fields: [
       { key: 'subject', label: '被写体・季節の装い', placeholder: '例：淡いコートとマフラーの女性、手にかざす息', fallback: 'a serene subject dressed in seasonal attire blending naturally with the scenery' },
       { key: 'season', label: '季節・自然モチーフ', placeholder: '例：舞い散る満開の桜並木と春霞', fallback: 'drifting cherry blossom petals in full bloom under soft spring sunlight' },
@@ -24459,6 +25260,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '9:16',
     recommendedMode: 'anime_style',
     recommendedTransparent: true,
+    recommendedStyleTag: 'modern_cel_anime',
+    recommendedChips: ['portraits:12', 'cameras:28', 'compositions:1'],
     fields: [
       { key: 'char', label: 'キャラクター特徴（髪・瞳・性別等）', placeholder: '例：銀髪ロングと青い瞳のクールな少女', fallback: 'a stylized original anime character with expressive eyes and distinctive hairstyle' },
       { key: 'outfit', label: '衣装・持ち物', placeholder: '例：白と紺のファンタジー魔法学園制服、杖を持つ', fallback: 'detailed fantasy academy uniform with layered accessories', optional: true },
@@ -24475,6 +25278,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '16:9',
     recommendedMode: 'anime_style',
     recommendedTransparent: false,
+    recommendedStyleTag: 'modern_cel_anime',
+    recommendedChips: ['objects:4', 'cameras:28', 'compositions:1'],
     fields: [
       { key: 'char', label: 'キャラクター概要', placeholder: '例：赤いパーカーと黒ショートパンツの活発な少女', fallback: 'an original anime character with distinct hair silhouette and stylish outfit' },
       { key: 'details', label: 'こだわりディテール', placeholder: '例：背中の小さな翼モチーフとスニーカーの配色', fallback: 'consistent costume proportions, clear accessory details, and balanced color palette', optional: true },
@@ -24491,6 +25296,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '16:9',
     recommendedMode: 'anime_style',
     recommendedTransparent: false,
+    recommendedStyleTag: 'modern_cel_anime',
+    recommendedChips: ['cameras:1', 'cameras:6', 'compositions:2'],
     fields: [
       { key: 'char', label: 'キャラクター・武器／能力', placeholder: '例：青い炎を纏う日本刀を構えた剣士', fallback: 'a heroic anime warrior wielding a glowing energy blade' },
       { key: 'action', label: 'アクション・エフェクト', placeholder: '例：空中で斬撃を放つ瞬間、火花と衝撃波', fallback: 'mid-air slashing strike with explosive sparks, speed lines, and swirling energy trails', optional: true },
@@ -24507,6 +25314,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'anime_style',
     recommendedTransparent: false,
+    recommendedStyleTag: 'modern_cel_anime',
+    recommendedChips: ['portraits:11', 'cameras:8', 'compositions:6'],
     fields: [
       { key: 'char', label: 'キャラクター外見', placeholder: '例：茶髪ボブと大きな琥珀色の瞳の少女', fallback: 'an expressive anime character with detailed luminous eyes' },
       { key: 'emotion', label: '感情・表情', placeholder: '例：少し照れながら微笑む、頬にほのかな赤み', fallback: 'warm heartfelt smile with sparkling eyes and gentle blush', optional: true },
@@ -24523,6 +25332,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'anime_style',
     recommendedTransparent: true,
+    recommendedStyleTag: 'modern_cel_anime',
+    recommendedChips: ['cameras:28', 'compositions:1'],
     fields: [
       { key: 'char', label: 'キャラクター特徴', placeholder: '例：猫耳フードを着たツインテールの女の子', fallback: 'an adorable chibi anime character with big sparkling eyes' },
       { key: 'pose', label: 'ポーズ・小道具', placeholder: '例：両手でピースしながら元気にジャンプ', fallback: 'cheerful energetic pose holding a cute accessory', optional: true },
@@ -24539,6 +25350,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '16:9',
     recommendedMode: 'anime_style',
     recommendedTransparent: false,
+    recommendedStyleTag: 'watercolor_anime',
+    recommendedChips: ['landscapes:0', 'cameras:24', 'compositions:7'],
     fields: [
       { key: 'char', label: 'キャラクターと位置', placeholder: '例：丘の上で空を見上げる旅人の後ろ姿', fallback: 'a lone anime traveler standing in silhouette overlooking the vista' },
       { key: 'world', label: '幻想的な風景・世界観', placeholder: '例：巨大な浮遊島と雲海、天の川が映る鏡面湖', fallback: 'floating islands above a glowing sea of clouds and a mirror-like starlit lake' },
@@ -24555,6 +25368,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'anime_style',
     recommendedTransparent: false,
+    recommendedStyleTag: 'thick_paint_fantasy',
+    recommendedChips: ['cameras:1', 'cameras:8', 'compositions:2'],
     fields: [
       { key: 'chars', label: 'メインキャラクター構成', placeholder: '例：背中合わせに立つ少年剣士と白衣のヒロイン', fallback: 'a heroic anime protagonist and companion in an iconic dramatic stance' },
       { key: 'theme', label: '物語の世界観・象徴モチーフ', placeholder: '例：舞い上がる桜と壊れた時計塔、青空と雲', fallback: 'soaring clouds, dramatic floating petals, and an iconic monumental city skyline', optional: true },
@@ -24571,6 +25386,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '9:16',
     recommendedMode: 'anime_style',
     recommendedTransparent: false,
+    recommendedStyleTag: 'cyber_anime_neon',
+    recommendedChips: ['portraits:3', 'cameras:21', 'compositions:2'],
     fields: [
       { key: 'char', label: 'キャラクター・装備', placeholder: '例：サイバーバイザーと発光ジャケットを着たハッカー少女', fallback: 'a sleek cyberpunk anime character wearing a glowing techwear jacket and visor' },
       { key: 'city', label: '近未来背景', placeholder: '例：雨降るネオ東京の高層ビル群とホログラム看板', fallback: 'rainy futuristic neon megacity with towering holographic billboards', optional: true },
@@ -24589,6 +25406,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '9:16',
     recommendedMode: 'anime_style',
     recommendedTransparent: false,
+    recommendedStyleTag: 'shonen_manga',
+    recommendedChips: ['objects:4', 'compositions:1'],
     fields: [
       { key: 'char', label: '登場キャラクター', placeholder: '例：ドジっ子な黒猫と優しい飼い主の少女', fallback: 'a quirky expressive manga character and a funny sidekick' },
       { key: 'story', label: '4コマのストーリー（起承転結）', placeholder: '例：1:ケーキを発見 2:こっそり接近 3:くしゃみで失敗 4:クリームまみれで照れ笑い', fallback: '1: calm setup, 2: rising curiosity, 3: unexpected comedic twist, 4: hilarious punchline reaction' },
@@ -24605,6 +25424,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '16:9',
     recommendedMode: 'anime_style',
     recommendedTransparent: false,
+    recommendedStyleTag: 'shonen_manga',
+    recommendedChips: ['cameras:1', 'cameras:6', 'compositions:2'],
     fields: [
       { key: 'hero', label: '主人公・技や武器', placeholder: '例：雷の拳を叩き込む熱血少年', fallback: 'a fiery shonen manga hero unleashing a signature ultimate attack' },
       { key: 'clash', label: '対決・衝撃の描写', placeholder: '例：巨大なライバルとの正面衝突、砕け散る地面', fallback: 'explosive clash shattering the ground with dramatic shockwaves and flying debris', optional: true },
@@ -24621,6 +25442,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'anime_style',
     recommendedTransparent: false,
+    recommendedStyleTag: 'delicate_lineart',
+    recommendedChips: ['portraits:11', 'cameras:28', 'compositions:6'],
     fields: [
       { key: 'couple', label: 'キャラクター・シチュエーション', placeholder: '例：夕暮れの屋上で目が合う女子高生と黒髪の男子', fallback: 'two anime characters sharing a tender romantic eye-contact moment' },
       { key: 'decor', label: '演出モチーフ', placeholder: '例：舞い散る桜の花びらとキラキラの光の粒', fallback: 'delicate floating flower petals, soft sparkles, and dreamy screentone gradients', optional: true },
@@ -24637,6 +25460,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'cinematic_art',
     recommendedTransparent: false,
+    recommendedStyleTag: 'pop_art_halftone',
+    recommendedChips: ['cameras:6', 'cameras:11', 'compositions:2'],
     fields: [
       { key: 'hero', label: 'ヒーロー・コスチューム', placeholder: '例：赤いマントと電撃を纏う未来型スーパーヒーロー', fallback: 'a bold comic-book superhero in an iconic dynamic costume' },
       { key: 'action', label: 'ポーズ・背景', placeholder: '例：高層ビルの屋上から街を見下ろす力強い構図', fallback: 'heroic perched pose overlooking a dramatic stylized metropolis skyline', optional: true },
@@ -24653,6 +25478,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'monochrome_art',
     recommendedTransparent: false,
+    recommendedStyleTag: 'shonen_manga',
+    recommendedChips: ['cameras:11', 'cameras:29', 'compositions:0'],
     fields: [
       { key: 'scene', label: 'シーン内容・登場人物', placeholder: '例：雨のバス停で静かに会話する2人の学生', fallback: 'two expressive manga characters sharing a dramatic quiet conversation' },
       { key: 'panels', label: 'コマ展開（任意）', placeholder: '例：遠景の全景コマ→手元のアップ→印象的な表情の大きなコマ', fallback: 'cinematic multi-panel page flow from establishing shot to emotional close-up', optional: true },
@@ -24669,6 +25496,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '9:16',
     recommendedMode: 'anime_style',
     recommendedTransparent: false,
+    recommendedStyleTag: 'modern_cel_anime',
+    recommendedChips: ['cameras:8', 'cameras:31', 'compositions:0'],
     fields: [
       { key: 'scene', label: 'キャラクター・場面', placeholder: '例：豪華な舞踏会場に現れた銀髪の令嬢', fallback: 'a striking webtoon protagonist making a dramatic entrance' },
       { key: 'effect', label: '光の演出・装飾', placeholder: '例：シャンデリアの逆光と舞う金色の光の粒', fallback: 'luminous rim lighting, glowing floating dust motes, glossy modern webtoon shading', optional: true },
@@ -24685,6 +25514,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'anime_style',
     recommendedTransparent: false,
+    recommendedStyleTag: 'shonen_manga',
+    recommendedChips: ['compositions:1', 'compositions:6'],
     fields: [
       { key: 'char', label: 'キャラクターと状況', placeholder: '例：締切5分前で大慌てするメガネの会社員', fallback: 'a hilariously panicked cartoon character in an everyday mishap' },
       { key: 'speech', label: '吹き出しのセリフ（短め推奨）', placeholder: '例：NO WAY!!', fallback: 'WAIT WHAT?!' },
@@ -24703,6 +25534,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'cinematic_art',
     recommendedTransparent: false,
+    recommendedStyleTag: 'cinematic_film',
+    recommendedChips: ['cameras:16', 'cameras:29', 'compositions:1'],
     fields: [
       { key: 'visual', label: 'メインビジュアル（人物・世界観）', placeholder: '例：未知の惑星に立つ宇宙飛行士と巨大な青い星', fallback: 'a dramatic lone protagonist standing before a breathtaking epic horizon' },
       { key: 'title', label: '映画タイトル（英語推奨）', placeholder: '例：HORIZON ZERO', fallback: 'BEYOND THE HORIZON' },
@@ -24720,6 +25553,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'night_neon',
     recommendedTransparent: false,
+    recommendedStyleTag: 'cyberpunk_neon',
+    recommendedChips: ['cameras:21', 'cameras:11', 'compositions:1'],
     fields: [
       { key: 'title', label: 'イベント名', placeholder: '例：MIDNIGHT GROOVE 2026', fallback: 'NEON PULSE LIVE' },
       { key: 'visual', label: 'メインモチーフ', placeholder: '例：レーザー光線とシルエットのDJ、音の波形アート', fallback: 'dynamic glowing stage lights, abstract soundwave geometry, and energetic concert silhouettes' },
@@ -24737,6 +25572,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'macro_still',
     recommendedTransparent: false,
+    recommendedStyleTag: 'macro_closeup',
+    recommendedChips: ['objects:2', 'cameras:10', 'cameras:5', 'compositions:1'],
     fields: [
       { key: 'product', label: '主役の商品', placeholder: '例：マットブラックの高級ワイヤレスイヤホン', fallback: 'a sleek minimalist luxury perfume bottle with glass reflections' },
       { key: 'stage', label: '演出・小道具', placeholder: '例：濡れた黒御影石の台座、水滴と柔らかなスポット光', fallback: 'sculptural dark stone podium with subtle water droplets and dramatic rim lighting', optional: true },
@@ -24753,6 +25590,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'editorial_arch',
     recommendedTransparent: false,
+    recommendedStyleTag: 'vintage_poster',
+    recommendedChips: ['landscapes:0', 'cameras:13', 'compositions:7'],
     fields: [
       { key: 'place', label: '観光地・風景', placeholder: '例：夕焼けの京都・五重塔と石畳の小径', fallback: 'a breathtaking scenic coastal cliff village overlooking turquoise waters at golden hour' },
       { key: 'title', label: '地名タイトル', placeholder: '例：KYOTO', fallback: 'DISCOVER KYOTO' },
@@ -24769,6 +25608,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'film_photo',
     recommendedTransparent: false,
+    recommendedStyleTag: 'vintage_poster',
+    recommendedChips: ['objects:1', 'cameras:11', 'compositions:1'],
     fields: [
       { key: 'subject', label: '主役モチーフ', placeholder: '例：クラシックな喫茶店のコーヒーカップと湯気', fallback: 'a classic vintage espresso cup with swirling aromatic steam' },
       { key: 'title', label: 'タイトル文字', placeholder: '例：ROASTERY 1974', fallback: 'CLASSIC COFFEE' },
@@ -24785,6 +25626,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'logo_typography',
     recommendedTransparent: false,
+    recommendedStyleTag: 'swiss_typography',
+    recommendedChips: ['objects:4', 'compositions:1'],
     fields: [
       { key: 'headline', label: 'メイン文字・言葉', placeholder: '例：LESS IS MORE', fallback: 'DESIGN 2026' },
       { key: 'motif', label: '幾何学モチーフ・要素', placeholder: '例：大胆な赤い円と斜めのグリッドライン', fallback: 'bold geometric Bauhaus shapes and crisp asymmetric grid lines', optional: true },
@@ -24801,6 +25644,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '9:16',
     recommendedMode: 'editorial_arch',
     recommendedTransparent: false,
+    recommendedStyleTag: 'glassmorphism_ui',
+    recommendedChips: ['objects:4', 'cameras:28', 'compositions:1'],
     fields: [
       { key: 'subject', label: '訴求内容・商品／テーマ', placeholder: '例：新作抹茶ラテと氷が輝く爽やかなグラス', fallback: 'an eye-catching signature seasonal iced beverage in a sleek glass' },
       { key: 'headline', label: 'メインコピー', placeholder: '例：NEW ARRIVAL', fallback: 'LIMITED EDITION' },
@@ -24818,6 +25663,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'cinematic_art',
     recommendedTransparent: false,
+    recommendedStyleTag: 'cinematic_film',
+    recommendedChips: ['cameras:6', 'cameras:25', 'compositions:2'],
     fields: [
       { key: 'sport', label: '競技・主役ビジュアル', placeholder: '例：ダンクシュートを決めるバスケットボール選手', fallback: 'a dynamic soccer player striking the ball under stadium lights' },
       { key: 'title', label: '大会名・チーム名', placeholder: '例：CHAMPIONSHIP 2026', fallback: 'CITY CUP 2026' },
@@ -24836,6 +25683,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'logo_minimal',
     recommendedTransparent: true,
+    recommendedStyleTag: 'flat_vector',
+    recommendedChips: ['objects:4', 'compositions:1'],
     fields: [
       { key: 'motif', label: 'メインモチーフ', placeholder: '例：月と山脈、一匹の狼の横顔', fallback: 'a minimalist geometric mountain peak under a crescent moon' },
       { key: 'lineColor', label: '線・アクセントカラー', placeholder: '例：クリーンな白ライン＋ゴールドのワンポイント', fallback: 'crisp pure white monoline vector strokes with subtle metallic gold geometric accents', optional: true },
@@ -24852,6 +25701,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'logo_emblem',
     recommendedTransparent: true,
+    recommendedStyleTag: 'vintage_poster',
+    recommendedChips: ['objects:1', 'compositions:1'],
     fields: [
       { key: 'title', label: 'メインアーチ文字', placeholder: '例：TOKYO ATHLETIC', fallback: 'PACIFIC COAST' },
       { key: 'sub', label: '年号・サブ文字（任意）', placeholder: '例：EST. 1988', fallback: 'EST. 1992', optional: true },
@@ -24869,6 +25720,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'logo_mascot',
     recommendedTransparent: true,
+    recommendedStyleTag: 'grunge_zine',
+    recommendedChips: ['cameras:11', 'compositions:1'],
     fields: [
       { key: 'motif', label: 'メインイラスト・モチーフ', placeholder: '例：サングラスをかけたサイバーパンダとスケートボード', fallback: 'a bold streetwear illustration of a stylish cyber tiger with urban attitude' },
       { key: 'text', label: 'ロゴ・タイポ（任意）', placeholder: '例：TOKYO UNDERGROUND', fallback: '', optional: true },
@@ -24885,6 +25738,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'logo_japanese',
     recommendedTransparent: true,
+    recommendedStyleTag: 'sumi_ink_wash',
+    recommendedChips: ['objects:4', 'compositions:1'],
     fields: [
       { key: 'word', label: 'メイン文字・漢字（またはモチーフ）', placeholder: '例：風林火山 / 龍', fallback: 'ZEN' },
       { key: 'motif', label: '添える和モチーフ（任意）', placeholder: '例：波しぶきと朱色の丸印（落款）', fallback: 'subtle traditional red hanko seal stamp and ink brush splatter accents', optional: true },
@@ -24901,6 +25756,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'logo_typography',
     recommendedTransparent: true,
+    recommendedStyleTag: 'swiss_typography',
+    recommendedChips: ['objects:4', 'compositions:1'],
     fields: [
       { key: 'slogan', label: 'スローガン文字（英語推奨）', placeholder: '例：RUN BEYOND LIMITS', fallback: 'NEVER STOP MOVING' },
       { key: 'accent', label: 'デザイン要素', placeholder: '例：スピード感のある斜体ロゴとシャープな稲妻ライン', fallback: 'dynamic italic athletic typography with sharp speed-stripe accents', optional: true },
@@ -24917,6 +25774,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '3:4',
     recommendedMode: 'logo_emblem',
     recommendedTransparent: true,
+    recommendedStyleTag: 'ukiyoe_woodblock',
+    recommendedChips: ['compositions:1'],
     fields: [
       { key: 'art', label: 'メインアート内容', placeholder: '例：宇宙飛行士がサーフィンするサイケデリックな波', fallback: 'an intricate retro-futuristic illustration of a lone motorcyclist under twin moons' },
       { key: 'frame', label: '枠・レイアウト', placeholder: '例：ヴィンテージ風の縦長ポスター枠と上部のアーチ文字', fallback: 'structured vertical graphic frame with balanced ornamental borders', optional: true },
@@ -24933,6 +25792,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'logo_minimal',
     recommendedTransparent: true,
+    recommendedStyleTag: 'flat_vector',
+    recommendedChips: ['objects:4', 'compositions:1'],
     fields: [
       { key: 'icon', label: 'ワンポイントモチーフ', placeholder: '例：湯気の立つ小さなコーヒーカップと三日月', fallback: 'a charming minimalist tiny smiling Shiba Inu head' },
       { key: 'style', label: 'テイスト・色数', placeholder: '例：2〜3色のクリーンなフラット線画、刺繍にも使えるシンプルさ', fallback: 'ultra-clean 2-color flat minimal icon style suitable for chest embroidery or small print', optional: true }
@@ -24950,6 +25811,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'logo_minimal',
     recommendedTransparent: true,
+    recommendedStyleTag: 'flat_vector',
+    recommendedChips: ['objects:4', 'compositions:1'],
     fields: [
       { key: 'brand', label: 'ブランド名・業種', placeholder: '例：AURA（AIクリエイティブツール）', fallback: 'a modern technology and design brand' },
       { key: 'symbol', label: 'シンボルモチーフ', placeholder: '例：重なり合う光の波と抽象的なAの形', fallback: 'sleek abstract geometric symbol conveying clarity and motion', optional: true },
@@ -24966,6 +25829,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'logo_emblem',
     recommendedTransparent: true,
+    recommendedStyleTag: 'gold_foil_emboss',
+    recommendedChips: ['objects:3', 'compositions:1'],
     fields: [
       { key: 'name', label: 'ブランド名・チーム名', placeholder: '例：NORTHERN ROASTERS', fallback: 'HERITAGE GUILD' },
       { key: 'motif', label: '中央の象徴モチーフ', placeholder: '例：月桂樹に囲まれた盾とコーヒー豆', fallback: 'classic heraldic shield framed by laurel wreaths and a central crown emblem', optional: true },
@@ -24982,6 +25847,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '16:9',
     recommendedMode: 'logo_typography',
     recommendedTransparent: true,
+    recommendedStyleTag: 'swiss_typography',
+    recommendedChips: ['objects:4', 'compositions:1'],
     fields: [
       { key: 'text', label: 'ブランド表記（英語推奨）', placeholder: '例：SCENEFLOW', fallback: 'VELORA' },
       { key: 'mood', label: 'フォント印象・業種', placeholder: '例：洗練された高級ラグジュアリー・細身セリフ体', fallback: 'sleek custom geometric sans-serif with one signature ligature detail', optional: true },
@@ -24998,6 +25865,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'logo_mascot',
     recommendedTransparent: true,
+    recommendedStyleTag: 'flat_vector',
+    recommendedChips: ['cameras:28', 'compositions:1'],
     fields: [
       { key: 'mascot', label: 'マスコット動物・キャラ', placeholder: '例：ヘッドホンをつけたクールなキツネ', fallback: 'a charismatic stylized fox mascot wearing sleek headphones' },
       { key: 'style', label: 'テイスト', placeholder: '例：太めのアウトラインと鮮やかなセル調シェーディング', fallback: 'bold vector mascot logo style with thick clean outlines and dynamic highlights', optional: true },
@@ -25014,6 +25883,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'logo_3d_metal',
     recommendedTransparent: true,
+    recommendedStyleTag: 'neon_tube_sign',
+    recommendedChips: ['cameras:21', 'compositions:1'],
     fields: [
       { key: 'symbol', label: 'ロゴ文字またはシンボル', placeholder: '例：CYBER X の立体エンブレム', fallback: 'a sharp futuristic geometric phoenix emblem' },
       { key: 'glow', label: 'ネオン発光色', placeholder: '例：エレクトリックシアンとネオンマゼンタ', fallback: 'glowing electric cyan and vibrant magenta neon rim accents', optional: true },
@@ -25030,6 +25901,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'logo_japanese',
     recommendedTransparent: true,
+    recommendedStyleTag: 'sumi_ink_wash',
+    recommendedChips: ['objects:4', 'compositions:1'],
     fields: [
       { key: 'motif', label: '和モチーフ・文字', placeholder: '例：丸枠の中に鶴と松、ミニマルな幾何学表現', fallback: 'a stylized crane and wave enclosed in a classic circular kamon ring' },
       { key: 'color', label: '配色', placeholder: '例：伝統的な朱赤（バーミリオン）または墨黒単色', fallback: 'traditional Japanese vermilion red or deep sumi black monochrome', optional: true },
@@ -25046,6 +25919,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'logo_minimal',
     recommendedTransparent: false,
+    recommendedStyleTag: 'flat_vector',
+    recommendedChips: ['objects:4', 'compositions:1'],
     fields: [
       { key: 'symbol', label: '中央のアイコンモチーフ', placeholder: '例：光るカメラレンズと星のシンボライズ', fallback: 'a sleek glowing minimalist sparkle and lens symbol' },
       { key: 'bg', label: '背景グラデーション', placeholder: '例：深いインディゴからバイオレットへの滑らかなグラデーション', fallback: 'rich modern deep sapphire blue to vibrant violet smooth gradient backdrop', optional: true },
@@ -25062,6 +25937,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'logo_minimal',
     recommendedTransparent: true,
+    recommendedStyleTag: 'gold_foil_emboss',
+    recommendedChips: ['objects:3', 'compositions:1'],
     fields: [
       { key: 'letters', label: 'イニシャル文字（1〜3文字）', placeholder: '例：S F', fallback: 'A M' },
       { key: 'style', label: 'スタイル', placeholder: '例：絡み合うエレガントなセリフ体、ラグジュアリー調', fallback: 'interlocking luxury geometric serif monogram with refined symmetry', optional: true },
@@ -25080,6 +25957,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'anime_style',
     recommendedTransparent: true,
+    recommendedStyleTag: 'diecut_sticker',
+    recommendedChips: ['cameras:28', 'compositions:1'],
     fields: [
       { key: 'char', label: 'キャラクター', placeholder: '例：元気な柴犬キャラ / かわいいミニキャラ少女', fallback: 'an expressive cute chibi character' },
       { key: 'reaction', label: 'ポーズ・感情', placeholder: '例：両手でグッドサインしながら満面の笑顔', fallback: 'enthusiastic thumbs-up pose with sparkling happy eyes' },
@@ -25096,6 +25975,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'anime_style',
     recommendedTransparent: true,
+    recommendedStyleTag: 'diecut_sticker',
+    recommendedChips: ['objects:4', 'compositions:1'],
     fields: [
       { key: 'char', label: '統一キャラクター', placeholder: '例：白い耳のうさぎキャラ、青いスカーフ', fallback: 'an adorable consistent chibi mascot character' },
       { key: 'exprs', label: '4つの表情（カンマ区切り）', placeholder: '例：大喜び、照れ笑い、びっくり、しょんぼり涙目', fallback: 'joyful laugh, shy blush, shocked surprise, cute sleepy sigh', optional: true },
@@ -25112,6 +25993,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'anime_style',
     recommendedTransparent: true,
+    recommendedStyleTag: 'crayon_picturebook',
+    recommendedChips: ['cameras:28', 'compositions:1'],
     fields: [
       { key: 'char', label: 'ゆるキャラ・モチーフ', placeholder: '例：まるっこい白くまが布団でゴロゴロしている', fallback: 'a chubby cozy little white bear relaxing happily' },
       { key: 'text', label: 'ひとこと（任意）', placeholder: '例：おつかれさま', fallback: '', optional: true },
@@ -25128,6 +26011,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'logo_mascot',
     recommendedTransparent: true,
+    recommendedStyleTag: 'diecut_sticker',
+    recommendedChips: ['cameras:28', 'compositions:1'],
     fields: [
       { key: 'animal', label: '動物と特徴', placeholder: '例：丸メガネをかけた三毛猫、小さなノートを持つ', fallback: 'a cute plump calico cat wearing tiny round glasses' },
       { key: 'action', label: 'ポーズ・表情', placeholder: '例：しっぽを振って嬉しそうにこちらを見る', fallback: 'cheerful welcoming pose with bright expressive eyes', optional: true },
@@ -25144,6 +26029,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'anime_style',
     recommendedTransparent: true,
+    recommendedStyleTag: 'flat_vector',
+    recommendedChips: ['objects:4', 'compositions:1'],
     fields: [
       { key: 'char', label: 'キャラクター（スーツ・動物など）', placeholder: '例：ネクタイを締めた礼儀正しい柴犬の会社員', fallback: 'a polite neat chibi office worker character in smart casual attire' },
       { key: 'action', label: '丁寧な仕草', placeholder: '例：笑顔でペコリとお辞儀する', fallback: 'courteous cheerful bow with warm professional smile' },
@@ -25160,6 +26047,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'logo_minimal',
     recommendedTransparent: true,
+    recommendedStyleTag: 'diecut_sticker',
+    recommendedChips: ['objects:4', 'compositions:1'],
     fields: [
       { key: 'part', label: '欲しいパーツの種類', placeholder: '例：キラキラ星とリボンがついたポップな吹き出しフレーム', fallback: 'a cute glossy pop speech bubble frame accented with sparkles and stars' },
       { key: 'color', label: 'カラー・質感', placeholder: '例：パステルピンクとゴールドの縁取り、フラットベクター', fallback: 'clean pastel pink and gold vector finish with crisp sharp outlines', optional: true }
@@ -25175,6 +26064,8 @@ const BUILTIN_PROMPT_TEMPLATES = [
     recommendedAspect: '1:1',
     recommendedMode: 'logo_mascot',
     recommendedTransparent: true,
+    recommendedStyleTag: 'diecut_sticker',
+    recommendedChips: ['cameras:28', 'compositions:1'],
     fields: [
       { key: 'motif', label: 'ステッカーのモチーフ', placeholder: '例：ラーメンを食べるサングラスの柴犬', fallback: 'a cool playful cat riding a retro skateboard' },
       { key: 'style', label: 'アートスタイル', placeholder: '例：鮮やかなポップイラスト、ビニールステッカーの光沢感', fallback: 'vibrant glossy vinyl pop illustration with crisp bold ink outlines', optional: true },
@@ -25362,10 +26253,19 @@ function openTemplateFillModal(tplId) {
   const pillsEl = document.getElementById('tplMetaPills');
   if (pillsEl) {
     const modeLabel = getTemplateModeLabel(tpl.recommendedMode);
+    const recTag = tpl.recommendedStyleTag ? resolveStyleTagById(tpl.recommendedStyleTag) : null;
+    const recChipCount = Array.isArray(tpl.recommendedChips) ? tpl.recommendedChips.length : 0;
     const pills = [
       `<span class="tpl-badge tpl-badge-aspect">📐 比率: ${escapeHtml(tpl.recommendedAspect)}</span>`,
       `<span class="tpl-badge tpl-badge-cat">🎨 モード: ${escapeHtml(modeLabel)}</span>`
     ];
+    if (recTag) {
+      const c = getStyleKitCategoryColor(recTag.category);
+      pills.push(`<span class="tpl-badge" style="border:1px solid ${c}66; color:${c}; background:${c}18;">🏷️ スタイル: @${escapeHtml(recTag.id)}</span>`);
+    }
+    if (recChipCount > 0) {
+      pills.push(`<span class="tpl-badge" style="border:1px solid rgba(16,185,129,0.45); color:#6ee7b7; background:rgba(16,185,129,0.12);">✨ 推奨チップ: ${recChipCount}個</span>`);
+    }
     if (tpl.recommendedTransparent) {
       const nb3Ready = typeof isNanoBanana3ActiveInStudio === 'function' && isNanoBanana3ActiveInStudio();
       pills.push(`<span class="tpl-badge tpl-badge-trans">🏁 透過PNG推奨${nb3Ready ? '（NB3自動ON）' : '（NB3選択時に自動ON）'}</span>`);
@@ -25404,9 +26304,73 @@ function updateTemplatePreviewUI() {
   pre.textContent = assembleTemplatePrompt(tpl, tplLibraryState.values);
 }
 
-function applyTemplateRecommendedSettings(tpl) {
+function applyPresetChipIdsWithUndo(chipIds, styleTagIdOpt) {
+  // Save undo snapshot before overwriting so 「↩️ 元に戻す」 restores previous state
+  appState.lastAutoChipUndo = {
+    selectedPortraitIdx: appState.selectedPortraitIdx,
+    selectedLandscapeIdx: appState.selectedLandscapeIdx,
+    selectedObjectIdxs: [...(appState.selectedObjectIdxs || [])],
+    selectedCameraIdxs: [...(appState.selectedCameraIdxs || [])],
+    selectedCompositionIdxs: [...(appState.selectedCompositionIdxs || [])],
+    selectedStyleTagId: appState.selectedStyleTagId || null
+  };
+
+  const validChipIds = new Set(buildPresetChipsCatalog().map(c => c.id));
+  appState.selectedPortraitIdx = null;
+  appState.selectedLandscapeIdx = null;
+  appState.selectedObjectIdxs = [];
+  appState.selectedCameraIdxs = [];
+  appState.selectedCompositionIdxs = [];
+
+  let appliedChipCount = 0;
+  const seen = new Set();
+  (Array.isArray(chipIds) ? chipIds : []).forEach(rawId => {
+    const id = String(rawId || '').trim();
+    if (!id || seen.has(id) || !validChipIds.has(id)) return;
+    seen.add(id);
+    const [cat, idxStr] = id.split(':');
+    const idx = parseInt(idxStr, 10);
+    if (!Number.isInteger(idx) || idx < 0) return;
+    if (cat === 'portraits' && appState.selectedPortraitIdx === null && appState.portraitChips[idx]) {
+      appState.selectedPortraitIdx = idx;
+      appliedChipCount++;
+    } else if (cat === 'landscapes' && appState.selectedLandscapeIdx === null && appState.landscapeChips[idx]) {
+      appState.selectedLandscapeIdx = idx;
+      appliedChipCount++;
+    } else if (cat === 'objects' && appState.objectChips[idx] && !appState.selectedObjectIdxs.includes(idx)) {
+      appState.selectedObjectIdxs.push(idx);
+      appliedChipCount++;
+    } else if (cat === 'cameras' && appState.cameraChips[idx] && !appState.selectedCameraIdxs.includes(idx)) {
+      appState.selectedCameraIdxs.push(idx);
+      appliedChipCount++;
+    } else if (cat === 'compositions' && appState.compositionChips[idx] && !appState.selectedCompositionIdxs.includes(idx)) {
+      appState.selectedCompositionIdxs.push(idx);
+      appliedChipCount++;
+    }
+  });
+
+  let appliedStyleTag = null;
+  if (styleTagIdOpt !== undefined) {
+    const resolved = styleTagIdOpt ? resolveStyleTagById(styleTagIdOpt) : null;
+    if (resolved) {
+      appState.selectedStyleTagId = resolved.id;
+      appliedStyleTag = resolved;
+    } else if (styleTagIdOpt === null) {
+      appState.selectedStyleTagId = null;
+    }
+  }
+
+  renderStudioStyleKitBar();
+  renderRealismModes();
+  updateRefSingleModelNotice();
+  renderAllChips();
+  updateAutoChipUndoUI();
+  return { chipCount: appliedChipCount, styleTag: appliedStyleTag };
+}
+
+function applyTemplateRecommendedSettings(tpl, overrideOptions = null) {
   const shouldApply = document.getElementById('tplAutoApplyMetaCheck')?.checked !== false;
-  if (!shouldApply || !tpl) return [];
+  if (!shouldApply || !tpl) return { applied: [], chipCount: 0, styleTagName: '' };
   const applied = [];
 
   // 1. Recommended aspect ratio
@@ -25438,7 +26402,35 @@ function applyTemplateRecommendedSettings(tpl) {
     if (typeof autoSuggestSaveCategory === 'function') autoSuggestSaveCategory();
   }
 
-  // 3. Transparent PNG auto-toggle (ONLY when Nano Banana 3 is active in Studio)
+  // 3. Recommended Style Tag + Preset Chips (with Undo snapshot)
+  const validCatalogIds = new Set(buildPresetChipsCatalog().map(c => c.id));
+  const overrideChips = Array.isArray(overrideOptions?.chipIds)
+    ? overrideOptions.chipIds.filter(id => validCatalogIds.has(String(id || '').trim()))
+    : [];
+  const chipsToApply = overrideChips.length
+    ? overrideChips
+    : (Array.isArray(tpl.recommendedChips) ? tpl.recommendedChips : []);
+
+  const overrideStyleId = (overrideOptions && typeof overrideOptions.styleTagId === 'string' && resolveStyleTagById(overrideOptions.styleTagId))
+    ? overrideOptions.styleTagId
+    : null;
+  const styleIdToApply = overrideStyleId || (tpl.recommendedStyleTag && resolveStyleTagById(tpl.recommendedStyleTag) ? tpl.recommendedStyleTag : undefined);
+
+  let chipCount = 0;
+  let styleTagName = '';
+  if (chipsToApply.length > 0 || styleIdToApply !== undefined) {
+    const res = applyPresetChipIdsWithUndo(chipsToApply, styleIdToApply);
+    chipCount = res.chipCount;
+    if (res.styleTag) {
+      styleTagName = res.styleTag.isMyStyle ? `⭐ ${res.styleTag.name}` : `@${res.styleTag.id}`;
+      applied.push(`スタイル ${styleTagName}`);
+    }
+    if (chipCount > 0) {
+      applied.push(`チップ ${chipCount}個`);
+    }
+  }
+
+  // 4. Transparent PNG auto-toggle (ONLY when Nano Banana 3 is active in Studio)
   if (typeof isNanoBanana3ActiveInStudio === 'function' && isNanoBanana3ActiveInStudio()) {
     const wantTrans = !!tpl.recommendedTransparent;
     if (typeof onNb3TransparentToggle === 'function') {
@@ -25454,7 +26446,7 @@ function applyTemplateRecommendedSettings(tpl) {
   saveMeta();
   updateProviderStudioUI();
   updatePromptPreview();
-  return applied;
+  return { applied, chipCount, styleTagName };
 }
 
 async function optimizeAndApplyTemplateToStudio() {
@@ -25491,23 +26483,32 @@ async function optimizeAndApplyTemplateToStudio() {
   }
 
   try {
+    const chipCatalog = buildPresetChipsCatalog();
+    const chipCatalogLines = chipCatalog.map(c => `${c.id} | ${c.label}`).join('\n');
+    const styleCatalogIds = BUILTIN_STYLE_TAGS.map(t => `${t.id}(${t.name})`).join(', ');
+
     const systemPrompt = [
       'You are an expert prompt engineer for AI image generation.',
-      'Convert the user\'s template selections (which may contain Japanese) into ONE polished, production-ready English image generation prompt.',
+      'Convert the user\'s template selections (which may contain Japanese) into ONE polished, production-ready English image generation prompt, AND select the 2-5 best matching preset chip IDs and 1 style tag ID from the provided catalogs.',
       `Target provider style: ${providerStyleGuide}`,
       `Template category: ${getTemplateCategoryLabel(tpl.category)} / ${tpl.title}`,
       `Recommended aspect ratio: ${tpl.recommendedAspect}`,
+      tpl.recommendedStyleTag ? `Template default style_tag_id: ${tpl.recommendedStyleTag}` : '',
       tpl.recommendedTransparent ? 'Output intent: isolated subject/graphic suitable for transparent PNG background (avoid busy backgrounds or mockups).' : '',
       'Rules:',
       '1. Faithfully translate any Japanese user inputs into natural, vivid English (keep quoted titles/slogans/text verbatim if meant to appear in the image).',
-      '2. Do NOT leave any placeholders, brackets, explanations, markdown fences, or labels.',
-      '3. Output ONLY the final English prompt text (1 concise rich paragraph, 40-110 words).'
+      '2. Do NOT leave any placeholders, brackets, explanations, or labels inside prompt.',
+      '3. Select 2-5 best chip IDs strictly from the Chip Catalog (at most 1 from portraits:*, at most 1 from landscapes:*, and best matching cameras/objects/compositions).',
+      '4. Select 1 best style_tag_id strictly from the Style Tag Catalog (prefer template default if it fits well).',
+      '5. Output STRICT JSON only: {"prompt":"...","selected_chip_ids":["..."],"style_tag_id":"..."}'
     ].filter(Boolean).join('\n');
 
     const userPrompt = [
       `Base assembled template:\n${assembledBase}`,
       `User filled fields:\n${userInputsSummary}`,
-      'Generate the single optimized English prompt now.'
+      `Chip Catalog (id | label):\n${chipCatalogLines}`,
+      `Style Tag Catalog:\n${styleCatalogIds}`,
+      'Return JSON with "prompt", "selected_chip_ids", and "style_tag_id".'
     ].join('\n\n');
 
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
@@ -25518,16 +26519,36 @@ async function optimizeAndApplyTemplateToStudio() {
         contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
         systemInstruction: { parts: [{ text: systemPrompt }] },
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: { temperature: 0.55, maxOutputTokens: 420 }
+        generationConfig: {
+          temperature: 0.45,
+          maxOutputTokens: 640,
+          responseMimeType: 'application/json'
+        }
       })
-    }, 'gemini', 30000);
+    }, 'gemini', 35000);
 
-    const optimized = (data?.candidates?.[0]?.content?.parts || [])
+    const rawOut = (data?.candidates?.[0]?.content?.parts || [])
       .map(p => p.text || '')
       .join('')
-      .trim()
-      .replace(/^["'`]+|["'`]+$/g, '')
       .trim();
+
+    let optimized = '';
+    let aiChipIds = [];
+    let aiStyleTagId = '';
+    try {
+      const cleanedJson = rawOut.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      const parsed = JSON.parse(cleanedJson);
+      optimized = String(parsed.prompt || '').trim();
+      if (Array.isArray(parsed.selected_chip_ids)) {
+        aiChipIds = parsed.selected_chip_ids.map(x => String(x || '').trim()).filter(Boolean);
+      }
+      if (typeof parsed.style_tag_id === 'string') {
+        aiStyleTagId = parsed.style_tag_id.trim();
+      }
+    } catch (_) {
+      // Fallback if response was plain text instead of JSON
+      optimized = rawOut.replace(/^["'`]+|["'`]+$/g, '').trim();
+    }
 
     if (!optimized) {
       throw new Error('最適化プロンプトの生成結果が空でした');
@@ -25536,7 +26557,11 @@ async function optimizeAndApplyTemplateToStudio() {
     appState.estCost += estimateGeminiFlashTextCost(data?.usageMetadata);
     updateStatsUI();
 
-    const appliedMeta = applyTemplateRecommendedSettings(tpl);
+    // Apply recommended settings; if Gemini chip selection failed/empty, falls back cleanly to tpl.recommendedChips
+    const appliedRes = applyTemplateRecommendedSettings(tpl, {
+      chipIds: aiChipIds,
+      styleTagId: aiStyleTagId || tpl.recommendedStyleTag
+    });
 
     const enEl = document.getElementById('optimizedEnglishPromptInput');
     if (enEl) enEl.value = optimized;
@@ -25560,8 +26585,13 @@ async function optimizeAndApplyTemplateToStudio() {
     switchView('studio');
     setTimeout(() => document.getElementById('englishPromptBoxWrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
 
-    const metaNote = appliedMeta.length ? `（${appliedMeta.join(' / ')}）` : '';
-    showToast(`✨「${tpl.title}」を最適化してスタジオへセットしました${metaNote}`);
+    const metaNote = appliedRes.applied.length ? `（${appliedRes.applied.join(' / ')}）` : '';
+    const canUndo = appliedRes.chipCount > 0 || !!appliedRes.styleTagName;
+    showToast(
+      `✨「${tpl.title}」を英語最適化してセットしました${metaNote}`,
+      false,
+      canUndo ? { label: '選択を元に戻す', onClick: undoAutoSelectPresetChips } : null
+    );
   } catch (err) {
     console.error('Template optimize error:', err);
     showToast('テンプレート最適化エラー: ' + (err.message || '失敗しました'), true);
@@ -25580,7 +26610,7 @@ function applyTemplateDirectlyToStudio() {
   if (!tpl) return;
 
   const assembled = assembleTemplatePrompt(tpl, tplLibraryState.values);
-  const appliedMeta = applyTemplateRecommendedSettings(tpl);
+  const appliedRes = applyTemplateRecommendedSettings(tpl);
 
   const jaEl = document.getElementById('scenePromptInput');
   if (jaEl) jaEl.value = assembled;
@@ -25604,8 +26634,13 @@ function applyTemplateDirectlyToStudio() {
   switchView('studio');
   setTimeout(() => document.getElementById('scenePromptInput')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
 
-  const metaNote = appliedMeta.length ? `（${appliedMeta.join(' / ')}）` : '';
-  showToast(`📋「${tpl.title}」をスタジオへセットしました${metaNote}`);
+  const metaNote = appliedRes.applied.length ? `（${appliedRes.applied.join(' / ')}）` : '';
+  const canUndo = appliedRes.chipCount > 0 || !!appliedRes.styleTagName;
+  showToast(
+    `📋「${tpl.title}」をスタジオへセットしました${metaNote}`,
+    false,
+    canUndo ? { label: '選択を元に戻す', onClick: undoAutoSelectPresetChips } : null
+  );
 }
 
 function saveTemplateToMyVault() {
