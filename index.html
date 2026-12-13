@@ -2490,6 +2490,33 @@
     flex-wrap: wrap;
     margin-top: 5px;
   }
+  .ref-slot-edit-row {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    width: 100%;
+    margin-top: 2px;
+  }
+  .ref-role-card.has-image .ref-slot-edit-row {
+    display: grid;
+  }
+  .ref-slot-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+    padding: 6px 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+    border-radius: 7px;
+  }
   .ref-slot-ctrl {
     display: flex;
     flex-direction: column;
@@ -4494,6 +4521,10 @@
                     </div>
                   </div>
                 </div>
+                <div id="styleRefEditRow" class="ref-slot-edit-row">
+                  <button type="button" id="styleRefInpaintBtn" class="btn btn-secondary ref-slot-edit-btn" onclick="openRefSlotInpaint('style')" title="この画風参照画像を部分修正（インペインティング）">🖌️ 部分修正</button>
+                  <button type="button" id="styleRefEditorBtn" class="btn btn-outline ref-slot-edit-btn" onclick="openRefSlotInEditor('style')" title="この画風参照画像を画像編集タブで開く">🎛️ 画像編集</button>
+                </div>
                 <div class="ref-slot-ctrl">
                   <div class="ref-weight-row">
                     <span>適用強度</span>
@@ -4543,6 +4574,10 @@
                       <button type="button" id="ref1Img2PromptBtn" class="btn btn-secondary btn-xs" style="display:none;" onclick="analyzeImageToPrompt('ref1')">🔍 解析</button>
                     </div>
                   </div>
+                </div>
+                <div id="subjectRefEditRow" class="ref-slot-edit-row">
+                  <button type="button" id="subjectRefInpaintBtn" class="btn btn-secondary ref-slot-edit-btn" onclick="openRefSlotInpaint('subject')" title="このキャラ・被写体参照画像を部分修正（インペインティング）">🖌️ 部分修正</button>
+                  <button type="button" id="subjectRefEditorBtn" class="btn btn-outline ref-slot-edit-btn" onclick="openRefSlotInEditor('subject')" title="このキャラ・被写体参照画像を画像編集タブで開く">🎛️ 画像編集</button>
                 </div>
                 <div class="ref-slot-ctrl">
                   <div class="ref-scope-seg">
@@ -5409,7 +5444,8 @@
               <button type="button" id="editorSavePngBtn" class="btn btn-outline" onclick="downloadEditorImage('png')" disabled>PNG保存</button>
               <button type="button" id="editorSaveJpgBtn" class="btn btn-outline" onclick="downloadEditorImage('jpg')" disabled>JPG保存</button>
               <button type="button" id="editorShareBtn" class="btn btn-outline" onclick="shareEditorImage()" disabled>OS共有</button>
-              <button type="button" id="editorSetRefBtn" class="btn btn-outline" onclick="useEditorImageAsRef()" disabled>参照画像にセット</button>
+              <button type="button" id="editorSetStyleRefBtn" class="btn btn-outline" onclick="useEditorImageAsStyleRef()" disabled>🎨 画風参照に反映</button>
+              <button type="button" id="editorSetRefBtn" class="btn btn-outline" onclick="useEditorImageAsRef()" disabled>👤 キャラ固定に反映</button>
               <button type="button" id="editorImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('editor')" disabled>🔍 プロンプト作成</button>
               <button type="button" id="editorSendStampFlowBtn" class="btn btn-secondary" onclick="sendEditorToStampFlow()" disabled>StampFlowへ送る</button>
             </div>
@@ -6192,6 +6228,7 @@
         </div>
 
         <div class="btn-grid-2" style="margin-top:10px;">
+          <button type="button" id="inpaintApplyRefBtn" class="btn btn-accent" onclick="applyInpaintedToReference()" style="display:none; grid-column:1/-1;">参照画像に反映（差し替え）</button>
           <button type="button" id="inpaintSaveGalleryBtn" class="btn btn-primary" onclick="saveInpaintedToGallery()">ギャラリーに保存</button>
           <button type="button" class="btn btn-secondary" onclick="downloadInpaintedImage()">PNGダウンロード</button>
           <button type="button" class="btn btn-outline" onclick="openInpaintResultInFullCompare()" style="grid-column:1/-1;">🔍 大画面でA/B比較</button>
@@ -12104,6 +12141,54 @@ async function openCurrentStudioInEditor() {
   }
 }
 
+async function openRefSlotInEditor(slot) {
+  const isStyle = slot === 'style';
+  const dataUrl = isStyle ? appState.refImage2DataUrl : appState.refImageDataUrl;
+  const slotLabel = isStyle ? '画風参照' : 'キャラ・被写体固定';
+  if (!dataUrl) {
+    showToast(`${slotLabel}の画像がセットされていません`, true);
+    return;
+  }
+  try {
+    const img = await loadImage(dataUrl);
+    const w = img.naturalWidth || img.width || 1024;
+    const h = img.naturalHeight || img.height || 1024;
+    const rawLabel = (isStyle ? appState.refImage2Label : appState.refImageLabel) || slotLabel;
+    const cleanTitle = rawLabel.replace(/^[🎨👤🖼️\s]+/, '').trim() || slotLabel;
+    appState.editorResult = {
+      dataUrl,
+      width: w,
+      height: h,
+      title: cleanTitle,
+      aspectId: `${w}×${h}`,
+      category: appState.saveCategory || 'portrait',
+      provider: 'reference',
+      model: isStyle ? 'Style Ref (--sref)' : 'Subject Ref (--cref)',
+      sourceRefSlot: isStyle ? 'style' : 'subject',
+      filenameBase: isStyle ? 'ref_style' : 'ref_subject',
+      prompt: '',
+      userPrompt: ''
+    };
+    appState.editorSaveCategory = appState.saveCategory || 'portrait';
+    appState.adjustSourceImg = img;
+    appState.adjust = createDefaultAdjust();
+    appState.adjustUndoStack = [];
+    appState.upscaleBackup = null;
+    appState.adjustComparing = false;
+    appState.adjustHoldComparing = false;
+    updateEditorSaveCategoryLabel();
+    syncAdjustControlsUI();
+    renderEditorPreviewStage();
+    updateUpscalePanelUI();
+    updateEditorButtons();
+    switchView('editor');
+    saveStudioDraftNow();
+    showToast(`「${slotLabel}」を画像編集タブで開きました`);
+  } catch (err) {
+    showToast('参照画像の画像編集への読み込みに失敗しました', true);
+  }
+}
+
 async function clearStudioPreview() {
   const hasDrafts = !!(appState.draftGrid && appState.draftGrid.items && appState.draftGrid.items.length > 0);
   if (!appState.currentResult && !hasDrafts) return;
@@ -12159,13 +12244,26 @@ function updateEditorButtons() {
   const has = !!(appState.editorResult && appState.editorResult.dataUrl && appState.adjustSourceImg);
   const ids = [
     'editorSaveGalleryBtn', 'editorCopyBtn', 'editorSavePngBtn', 'editorSaveJpgBtn',
-    'editorShareBtn', 'editorSetRefBtn', 'editorImg2PromptBtn', 'editorSendStampFlowBtn',
+    'editorShareBtn', 'editorSetRefBtn', 'editorSetStyleRefBtn', 'editorImg2PromptBtn', 'editorSendStampFlowBtn',
     'compareBeforeBtn', 'autoEnhanceEditorBtn', 'clearEditorImageBtn'
   ];
   ids.forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = !has;
   });
+  const srcRefSlot = has ? (appState.editorResult?.sourceRefSlot || '') : '';
+  const styleRefBtn = document.getElementById('editorSetStyleRefBtn');
+  const subjRefBtn = document.getElementById('editorSetRefBtn');
+  if (styleRefBtn) {
+    styleRefBtn.classList.toggle('btn-secondary', srcRefSlot === 'style');
+    styleRefBtn.classList.toggle('btn-outline', srcRefSlot !== 'style');
+    styleRefBtn.textContent = srcRefSlot === 'style' ? '🎨 画風参照へ戻す（差し替え）' : '🎨 画風参照に反映';
+  }
+  if (subjRefBtn) {
+    subjRefBtn.classList.toggle('btn-secondary', srcRefSlot === 'subject');
+    subjRefBtn.classList.toggle('btn-outline', srcRefSlot !== 'subject');
+    subjRefBtn.textContent = srcRefSlot === 'subject' ? '👤 キャラ固定へ戻す（差し替え）' : '👤 キャラ固定に反映';
+  }
   const overwriteBtn = document.getElementById('editorOverwriteGalleryBtn');
   if (overwriteBtn) {
     const canOverwrite = has && !!appState.editorResult.sourceSceneId && appState.scenes.some(s => s.id === appState.editorResult.sourceSceneId);
@@ -14529,12 +14627,26 @@ async function shareEditorImage() {
   }
 }
 
-async function useEditorImageAsRef() {
+async function useEditorImageAsSubjectRef() {
   if (!appState.editorResult) return;
   const out = await getEffectiveEditorImage('png');
-  setRefImage(out.dataUrl, `参照: ${appState.editorResult.title || '編集画像'} (${out.aspectId})`);
+  const title = appState.editorResult.title || '編集画像';
+  setSubjectRefImage(out.dataUrl, `👤 キャラ: ${title} (${out.width}×${out.height})`);
   switchView('studio');
-  showToast('編集画像を参照画像にセットしました');
+  showToast('編集画像を「キャラ・被写体固定」に反映しました');
+}
+
+async function useEditorImageAsStyleRef() {
+  if (!appState.editorResult) return;
+  const out = await getEffectiveEditorImage('png');
+  const title = appState.editorResult.title || '編集画像';
+  setStyleRefImage(out.dataUrl, `🎨 画風: ${title} (${out.width}×${out.height})`);
+  switchView('studio');
+  showToast('編集画像を「画風・トーン参照」に反映しました');
+}
+
+async function useEditorImageAsRef() {
+  return useEditorImageAsSubjectRef();
 }
 
 async function sendEditorToStampFlow() {
@@ -17514,17 +17626,105 @@ function setInpaintError(msg) {
   }
 }
 
+function readBlobAsDataUrlForInpaint(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(new Error('画像データの読み込みに失敗しました'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function prepareInpaintSourceImage(input, options = {}) {
+  const maxEdge = options.maxEdge || 1536;
+  const alignMultipleOf8 = !!options.alignMultipleOf8;
+  let dataUrl = '';
+  if (typeof input === 'string') {
+    dataUrl = input;
+  } else if (input instanceof Blob) {
+    dataUrl = await readBlobAsDataUrlForInpaint(input);
+  }
+  if (!dataUrl) throw new Error('対象画像データが空です');
+
+  const img = await loadImage(dataUrl);
+  const origW = img.naturalWidth || img.width || 1024;
+  const origH = img.naturalHeight || img.height || 1024;
+  let targetW = origW;
+  let targetH = origH;
+  let resized = false;
+
+  const longest = Math.max(origW, origH);
+  if (longest > maxEdge) {
+    const scale = maxEdge / longest;
+    targetW = Math.max(64, Math.round(origW * scale));
+    targetH = Math.max(64, Math.round(origH * scale));
+    resized = true;
+  }
+
+  if (alignMultipleOf8) {
+    const alignedW = Math.max(64, Math.round(targetW / 8) * 8);
+    const alignedH = Math.max(64, Math.round(targetH / 8) * 8);
+    if (alignedW !== targetW || alignedH !== targetH) {
+      targetW = alignedW;
+      targetH = alignedH;
+      resized = true;
+    }
+  }
+
+  const isNonPng = !/^data:image\/png;/i.test(dataUrl);
+  if (resized || isNonPng || options.forceNormalize) {
+    const canvas = document.createElement('canvas');
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.clearRect(0, 0, targetW, targetH);
+    ctx.drawImage(img, 0, 0, targetW, targetH);
+    dataUrl = canvas.toDataURL('image/png');
+  }
+
+  return {
+    dataUrl,
+    width: targetW,
+    height: targetH,
+    origWidth: origW,
+    origHeight: origH,
+    resized
+  };
+}
+
+function openRefSlotInpaint(slot) {
+  const isStyle = slot === 'style';
+  const dataUrl = isStyle ? appState.refImage2DataUrl : appState.refImageDataUrl;
+  const slotLabel = isStyle ? '画風参照' : 'キャラ・被写体固定';
+  if (!dataUrl) {
+    showToast(`${slotLabel}の画像がセットされていません`, true);
+    return;
+  }
+  const rawLabel = (isStyle ? appState.refImage2Label : appState.refImageLabel) || slotLabel;
+  openInpaintModal('reference', {
+    refSlot: isStyle ? 'style' : 'subject',
+    dataUrl,
+    label: rawLabel,
+    title: rawLabel.replace(/^[🎨👤🖼️\s]+/, '').trim() || slotLabel,
+    category: appState.saveCategory || 'portrait',
+    filenameBase: isStyle ? 'ref_style' : 'ref_subject'
+  });
+}
+
 async function openInpaintModal(sourceType, sceneObj) {
   let src = null;
-  if (sourceType === 'studio') {
-    const cur = appState.currentResult;
-    if (!cur || !cur.dataUrl) {
+  if (sourceType === 'studio' || sourceType === 'generated') {
+    const cur = (sceneObj && (sceneObj.dataUrl || sceneObj.blob)) ? sceneObj : appState.currentResult;
+    if (!cur || (!cur.dataUrl && !cur.blob)) {
       showToast('部分修正する画像がありません', true);
       return;
     }
     src = {
-      sourceType: 'studio',
-      dataUrl: cur.dataUrl,
+      sourceType: sourceType === 'generated' ? 'generated' : 'studio',
+      dataUrl: cur.dataUrl || '',
+      blob: cur.blob || null,
       width: cur.width || 0,
       height: cur.height || 0,
       title: cur.title || cur.filename || (cur.userPrompt ? cur.userPrompt.slice(0, 18) : '') || 'スタジオ生成画像',
@@ -17541,11 +17741,12 @@ async function openInpaintModal(sourceType, sceneObj) {
       downloadFilename: cur.downloadFilename || '',
       filename: cur.filename || ''
     };
-  } else if (sourceType === 'gallery' && sceneObj && sceneObj.dataUrl) {
+  } else if (sourceType === 'gallery' && sceneObj && (sceneObj.dataUrl || sceneObj.blob)) {
     src = {
       sourceType: 'gallery',
       sourceId: sceneObj.id,
-      dataUrl: sceneObj.dataUrl,
+      dataUrl: sceneObj.dataUrl || '',
+      blob: sceneObj.blob || null,
       width: sceneObj.width || 0,
       height: sceneObj.height || 0,
       title: sceneObj.title || sceneObj.filename || '無題のシーン',
@@ -17562,6 +17763,56 @@ async function openInpaintModal(sourceType, sceneObj) {
       downloadFilename: sceneObj.downloadFilename || '',
       filename: sceneObj.filename || ''
     };
+  } else if (sourceType === 'reference' && sceneObj && (sceneObj.dataUrl || sceneObj.blob)) {
+    const refSlot = sceneObj.refSlot === 'style' ? 'style' : 'subject';
+    const slotDefaultTitle = refSlot === 'style' ? '画風参照画像' : 'キャラ固定参照画像';
+    src = {
+      sourceType: 'reference',
+      refSlot,
+      refLabel: sceneObj.label || slotDefaultTitle,
+      dataUrl: sceneObj.dataUrl || '',
+      blob: sceneObj.blob || null,
+      width: sceneObj.width || 0,
+      height: sceneObj.height || 0,
+      title: sceneObj.title || slotDefaultTitle,
+      prompt: sceneObj.prompt || '',
+      userPrompt: sceneObj.userPrompt || '',
+      translatedUserPrompt: sceneObj.translatedUserPrompt || '',
+      negativePrompt: sceneObj.negativePrompt || '',
+      aspectId: sceneObj.aspectId || '',
+      category: sceneObj.category || appState.saveCategory || 'portrait',
+      provider: 'reference',
+      model: refSlot === 'style' ? 'Style Ref (--sref)' : 'Subject Ref (--cref)',
+      seed: sceneObj.seed,
+      filenameBase: sceneObj.filenameBase || (refSlot === 'style' ? 'ref_style' : 'ref_subject'),
+      downloadFilename: sceneObj.downloadFilename || '',
+      filename: sceneObj.filename || ''
+    };
+  } else if (sourceType && typeof sourceType === 'object' && (sourceType.dataUrl || sourceType.blob)) {
+    const payload = sourceType;
+    src = {
+      sourceType: payload.sourceType || 'custom',
+      refSlot: payload.refSlot || '',
+      refLabel: payload.label || '',
+      sourceId: payload.sourceId || payload.id || '',
+      dataUrl: payload.dataUrl || '',
+      blob: payload.blob || null,
+      width: payload.width || 0,
+      height: payload.height || 0,
+      title: payload.title || '対象画像',
+      prompt: payload.prompt || '',
+      userPrompt: payload.userPrompt || '',
+      translatedUserPrompt: payload.translatedUserPrompt || '',
+      negativePrompt: payload.negativePrompt || '',
+      aspectId: payload.aspectId || '',
+      category: payload.category || appState.saveCategory || 'portrait',
+      provider: payload.provider || '',
+      model: payload.model || '',
+      seed: payload.seed,
+      filenameBase: payload.filenameBase || '',
+      downloadFilename: payload.downloadFilename || '',
+      filename: payload.filename || ''
+    };
   }
 
   if (!src) {
@@ -17570,9 +17821,19 @@ async function openInpaintModal(sourceType, sceneObj) {
   }
 
   try {
-    const img = await loadImage(src.dataUrl);
-    src.width = img.naturalWidth || img.width || src.width || 1024;
-    src.height = img.naturalHeight || img.height || src.height || 1024;
+    const isRef = src.sourceType === 'reference';
+    const prepared = await prepareInpaintSourceImage(src.dataUrl || src.blob, {
+      maxEdge: isRef ? 1536 : 2048,
+      alignMultipleOf8: isRef,
+      forceNormalize: isRef
+    });
+    src.dataUrl = prepared.dataUrl;
+    src.width = prepared.width;
+    src.height = prepared.height;
+    src.origWidth = prepared.origWidth;
+    src.origHeight = prepared.origHeight;
+    src.wasNormalized = prepared.resized;
+    if (!src.aspectId) src.aspectId = `${src.width}×${src.height}`;
   } catch (err) {
     showToast('画像の読み込みに失敗しました', true);
     return;
@@ -17592,7 +17853,27 @@ async function openInpaintModal(sourceType, sceneObj) {
 
   const metaEl = document.getElementById('inpaintSourceMeta');
   if (metaEl) {
-    metaEl.textContent = `対象: ${src.width}×${src.height}px`;
+    let metaText = `対象: ${src.width}×${src.height}px`;
+    if (src.sourceType === 'reference') {
+      const slotTag = src.refSlot === 'style' ? '🎨 画風参照' : '👤 キャラ固定';
+      metaText = `${slotTag} / ${src.width}×${src.height}px`;
+      if (src.wasNormalized && (src.origWidth !== src.width || src.origHeight !== src.height)) {
+        metaText += ` (最適化済)`;
+      }
+    }
+    metaEl.textContent = metaText;
+  }
+
+  const applyRefBtn = document.getElementById('inpaintApplyRefBtn');
+  if (applyRefBtn) {
+    const showApply = src.sourceType === 'reference';
+    applyRefBtn.style.display = showApply ? 'inline-flex' : 'none';
+    applyRefBtn.disabled = false;
+    if (showApply) {
+      applyRefBtn.textContent = src.refSlot === 'style'
+        ? '🎨 画風参照に反映（差し替え）'
+        : '👤 キャラ固定に反映（差し替え）';
+    }
   }
 
   const promptEl = document.getElementById('inpaintPromptInput');
@@ -18193,6 +18474,17 @@ async function executeInpaint() {
       saveBtn.disabled = false;
       saveBtn.textContent = 'ギャラリーに保存';
     }
+    const applyRefBtn = document.getElementById('inpaintApplyRefBtn');
+    if (applyRefBtn) {
+      const showApply = src.sourceType === 'reference';
+      applyRefBtn.style.display = showApply ? 'inline-flex' : 'none';
+      applyRefBtn.disabled = false;
+      if (showApply) {
+        applyRefBtn.textContent = src.refSlot === 'style'
+          ? '🎨 画風参照に反映（差し替え）'
+          : '👤 キャラ固定に反映（差し替え）';
+      }
+    }
 
     if (resultArea) resultArea.style.display = 'block';
     setInpaintStatus('', false);
@@ -18307,7 +18599,9 @@ async function saveInpaintedToGallery() {
     filenameBase: res.filenameBase,
     downloadFilename: res.downloadStem,
     filename: res.downloadFilename,
-    inpaintedFrom: src.sourceId || '',
+    inpaintedFrom: src.sourceId || (src.sourceType === 'reference' ? `reference:${src.refSlot || 'subject'}` : ''),
+    inpaintedFromSourceType: src.sourceType || '',
+    inpaintedFromRefSlot: src.sourceType === 'reference' ? (src.refSlot || 'subject') : '',
     dataUrl: res.dataUrl,
     createdAt: now
   };
@@ -18327,6 +18621,37 @@ async function saveInpaintedToGallery() {
   } catch (err) {
     showToast('ギャラリー保存に失敗しました: ' + (err?.message || err), true);
   }
+}
+
+async function applyInpaintedToReference() {
+  const src = appState.inpaintSource;
+  const res = appState.inpaintResult;
+  if (!src || src.sourceType !== 'reference' || !res || !res.dataUrl) {
+    showToast('参照画像に反映できる結果がありません', true);
+    return;
+  }
+  const isStyle = src.refSlot === 'style';
+  const baseTitle = (src.title || (isStyle ? '画風参照' : 'キャラ固定')).replace(/\s*\(部分修正済\)$/, '');
+  const updatedLabel = isStyle
+    ? `🎨 画風: ${baseTitle} (部分修正済)`
+    : `👤 キャラ: ${baseTitle} (部分修正済)`;
+
+  if (isStyle) {
+    setStyleRefImage(res.dataUrl, updatedLabel);
+  } else {
+    setSubjectRefImage(res.dataUrl, updatedLabel);
+  }
+  res.appliedToRef = true;
+  await saveStudioDraftNow();
+
+  const applyRefBtn = document.getElementById('inpaintApplyRefBtn');
+  if (applyRefBtn) {
+    applyRefBtn.disabled = true;
+    applyRefBtn.textContent = isStyle
+      ? '✓ 画風参照に反映済み'
+      : '✓ キャラ固定に反映済み';
+  }
+  showToast(isStyle ? '画風参照画像を部分修正の結果で更新しました' : 'キャラ固定の参照画像を部分修正の結果で更新しました');
 }
 
 async function downloadInpaintedImage() {
