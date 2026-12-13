@@ -4745,6 +4745,26 @@
   display: block;
 }
 
+
+#runUpscaleExecBtn {
+  white-space: normal;
+  line-height: 1.3;
+  word-break: break-word;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  text-align: center;
+  min-height: 42px;
+}
+.upscale-launch-btn {
+  white-space: normal;
+  line-height: 1.3;
+  word-break: break-word;
+  text-align: center;
+}
+.auto-enhance-skip-note {
+  color: #fde68a !important;
+}
+
 </style>
 </head>
 <body>
@@ -5562,7 +5582,7 @@
           <button type="button" id="saveJpgBtn" class="btn btn-outline" onclick="downloadCurrentImage('jpg')" disabled>JPG保存</button>
           <button type="button" id="setRef2StudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsStyleRef()" disabled>🎨 画風にセット</button>
           <button type="button" id="setRefStudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsSubjectRef()" disabled>👤 キャラ固定にセット</button>
-          <button type="button" id="upscaleStudioBtn" class="btn btn-accent" onclick="openHybridUpscaleModal('studio')" disabled>⬆ アップスケール</button>
+          <button type="button" id="upscaleStudioBtn" class="btn btn-accent upscale-launch-btn" onclick="openHybridUpscaleModal('studio')" disabled title="RunPod / fal.ai / Gemini (Nano Banana 3) 対応">⬆ アップスケール</button>
           <button type="button" id="inpaintStudioBtn" class="btn btn-accent" onclick="openInpaintModal('studio')" disabled>🖌 部分修正</button>
           <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
           <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" onclick="sendCurrentToStampFlow()" disabled>StampFlowへ送る</button>
@@ -6435,7 +6455,7 @@
 
     <div class="btn-grid-2">
       <button type="button" class="btn btn-primary" onclick="detailAction('open_adjust')" style="grid-column: 1 / -1;">画像補正で開く</button>
-      <button type="button" class="btn btn-accent" onclick="detailAction('upscale')" style="grid-column: 1 / -1;">⬆ アップスケール (RunPod / fal.ai)</button>
+      <button type="button" class="btn btn-accent upscale-launch-btn" onclick="detailAction('upscale')" style="grid-column: 1 / -1;">⬆ アップスケール (RunPod / fal.ai / Gemini)</button>
       <button type="button" class="btn btn-accent" onclick="detailAction('inpaint')" style="grid-column: 1 / -1;">🖌 部分修正 (インペイント)</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('use_style_ref')">🎨 画風にセット</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('use_subject_ref')">👤 キャラ固定にセット</button>
@@ -10922,6 +10942,7 @@ function syncEnglishPromptBoxUI() {
 }
 
 function onOptimizedEnglishPromptInput() {
+  if (typeof renderRealismModes === 'function') renderRealismModes();
   const ta = document.getElementById('optimizedEnglishPromptInput');
   appState.optimizedEnglishPrompt = ta ? ta.value : '';
   if (!appState.optimizedEnglishPrompt.trim()) {
@@ -10932,6 +10953,7 @@ function onOptimizedEnglishPromptInput() {
 }
 
 function clearEnglishPromptBox() {
+  setTimeout(() => { if (typeof renderRealismModes === 'function') renderRealismModes(); }, 0);
   const ta = document.getElementById('optimizedEnglishPromptInput');
   const hadContent = !!(ta && ta.value.trim()) || !!appState.generatedFilenameBase;
   if (ta) {
@@ -11299,7 +11321,8 @@ function buildAssembledPrompt(options = {}) {
         : 'Logo subject and concept: ';
       logoParts.push(prefix + extraConceptParts.join(', ') + '.');
     }
-    if (appState.autoEnhance) {
+    const hasEnOverride = !!(options.hasEnOverride ?? ((document.getElementById('optimizedEnglishPromptInput')?.value || '').trim().length > 0));
+    if (appState.autoEnhance && !hasEnOverride) {
       logoParts.push(primaryUserText ? `Logo style: ${mode.prompt}` : mode.prompt);
     }
     if (refPayload.instruction) {
@@ -11318,21 +11341,26 @@ function buildAssembledPrompt(options = {}) {
     return joinPromptSegments(logoParts, ' ');
   }
 
-  if (!appState.autoEnhance) {
+  const hasEnOverride = !!(options.hasEnOverride ?? ((document.getElementById('optimizedEnglishPromptInput')?.value || '').trim().length > 0));
+  if (!appState.autoEnhance || hasEnOverride) {
     const rawParts = [];
     if (primaryUserText) rawParts.push(ensurePromptSentenceEnd(primaryUserText));
-    if (subjPromptText) rawParts.push(ensurePromptSentenceEnd(subjPromptText));
-    if (portraitChip) rawParts.push(ensurePromptSentenceEnd(portraitChip.prompt));
-    if (landscapeChip) rawParts.push(ensurePromptSentenceEnd(landscapeChip.prompt));
-    if (objectChips.length) rawParts.push(ensurePromptSentenceEnd(objectChips.map(c => c.prompt).join(', ')));
-    if (cameraChips.length) rawParts.push(ensurePromptSentenceEnd(cameraChips.map(c => c.prompt).join(', ')));
-    if (compChips.length) rawParts.push(ensurePromptSentenceEnd(compChips.map(c => c.prompt).join(', ')));
+    if (!hasEnOverride) {
+      if (subjPromptText) rawParts.push(ensurePromptSentenceEnd(subjPromptText));
+      if (portraitChip) rawParts.push(ensurePromptSentenceEnd(portraitChip.prompt));
+      if (landscapeChip) rawParts.push(ensurePromptSentenceEnd(landscapeChip.prompt));
+      if (objectChips.length) rawParts.push(ensurePromptSentenceEnd(objectChips.map(c => c.prompt).join(', ')));
+      if (cameraChips.length) rawParts.push(ensurePromptSentenceEnd(cameraChips.map(c => c.prompt).join(', ')));
+      if (compChips.length) rawParts.push(ensurePromptSentenceEnd(compChips.map(c => c.prompt).join(', ')));
+    }
     if (refPayload.instruction) rawParts.unshift(refPayload.instruction);
     if (aspect.id === '9:16' && appState.safeMargin) {
       rawParts.push(safeMarginInstruction);
     }
     if (noAnthroRequested) {
-      rawParts.push('Pure realistic inanimate subject without any face or eyes.');
+      rawParts.push(isAnime
+        ? 'Pure inanimate anime illustration subject without any face or eyes.'
+        : 'Pure realistic inanimate subject without any face or eyes.');
     }
     if (negText && !isFalFlux) {
       rawParts.push(`Avoid and exclude: ${negText}.`);
@@ -11414,6 +11442,7 @@ async function buildFinalPromptForGeneration(onStatus, targetOverride = null) {
     translatedUserText,
     translatedNegativeText,
     translatedSubjectText,
+    hasEnOverride: !!enOverrideText,
     forPreview: false,
     targetProviderId: targetOverride?.pid,
     targetModelId: targetOverride?.modelId
@@ -12013,11 +12042,18 @@ function renderRealismModes() {
       : (isAnime ? 'アニメ描写自動補完（推奨）' : 'リアル描写自動補完（推奨）');
   }
   if (autoHint) {
-    autoHint.textContent = isLogo
-      ? '単色背景・中央配置・モックアップ除外・エッジ明瞭のロゴ専用指示を自動組み立てします'
-      : (isAnime
-        ? '鮮明な線画・セルルック塗り・色彩・比率指定をアニメ調英語プロンプトに自動組み立てします（実写補完は無効化）'
-        : '質感・光学描写・比率・余白指定を自然な英語プロンプトに自動組み立てします');
+    const hasEnPriority = !!((document.getElementById('optimizedEnglishPromptInput')?.value || '').trim());
+    if (hasEnPriority && appState.autoEnhance) {
+      autoHint.textContent = '※英語優先送信ON時は重複防止のためスタイル定型文の自動追記をスキップします（参照画像・9:16余白・ネガティブのみ反映）';
+      autoHint.classList.add('auto-enhance-skip-note');
+    } else {
+      autoHint.classList.remove('auto-enhance-skip-note');
+      autoHint.textContent = isLogo
+        ? '単色背景・中央配置・モックアップ除外・エッジ明瞭のロゴ専用指示を自動追記します（英語優先送信ON時は自動スキップ）'
+        : (isAnime
+          ? '鮮明な線画・セルルック塗り・色彩・比率指定をアニメ調で自動追記します（実写補完なし・英語優先送信ON時は自動スキップ）'
+          : '未最適化プロンプト生成時に、質感・光学描写・比率指定を自然な英語で自動追記します（英語優先送信ON時は自動スキップ）');
+    }
   }
   updateStudioSectionSummaries();
 }
@@ -18397,7 +18433,8 @@ function updateUpscaleDimPreview() {
       noteEl.classList.add('visible');
     }
     if (execBtn && !appState.upscaleBusy) {
-      execBtn.textContent = `⬆ Nano Banana 3 で ${tier} アップスケール実行（約${formatUnitCost(estCost)}）`;
+      const tierLbl = twoStep8k ? '2K→8K' : tier;
+      execBtn.textContent = `⬆ Nano Banana 3 / ${tierLbl} 実行 (約${formatUnitCost(estCost)})`;
     }
     return;
   }
@@ -18407,7 +18444,12 @@ function updateUpscaleDimPreview() {
   const extra = s === 8 ? ' ※2段階処理' : '';
   el.textContent = `${src.width}×${src.height} → 約 ${src.width * s}×${src.height * s} (${s}x${extra})`;
   if (execBtn && !appState.upscaleBusy) {
-    execBtn.textContent = '⬆ アップスケール実行';
+    if (appState.upscaleEngine === 'fal') {
+      const falCost = s === 8 ? '$0.02' : '$0.01';
+      execBtn.textContent = `⬆ fal.ai / ${s}x 実行 (約${falCost})`;
+    } else {
+      execBtn.textContent = `⬆ RunPod / ${s}x 実行 (無料)`;
+    }
   }
 }
 
