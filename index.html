@@ -2124,6 +2124,9 @@
       gap: 6px;
       margin-top: 7px;
     }
+    .smart-route-grid .smart-route-btn:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
     .smart-route-btn {
       display: flex;
       flex-direction: column;
@@ -2168,7 +2171,10 @@
     }
     @media (min-width: 820px) {
       .smart-route-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .smart-route-grid .smart-route-btn:last-child:nth-child(odd) {
+        grid-column: auto;
       }
     }
     @media (max-width: 430px) {
@@ -5188,15 +5194,22 @@
   max-height: 88vh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+}
+.style-kit-modal-box > .modal-header,
+.style-kit-modal-footer {
+  flex-shrink: 0;
 }
 .style-kit-search-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
 }
 .style-kit-search-input {
   flex: 1;
+  min-width: 0;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -5209,17 +5222,26 @@
   border-color: var(--primary);
 }
 .style-kit-cat-tabs {
+  flex-shrink: 0;
+  min-height: 40px;
   display: flex;
+  align-items: center;
   gap: 6px;
   overflow-x: auto;
-  padding-bottom: 6px;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding: 2px 0 6px;
   margin-bottom: 8px;
   scrollbar-width: thin;
   -webkit-overflow-scrolling: touch;
 }
 .style-kit-cat-tab {
   flex-shrink: 0;
-  padding: 6px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 5px 11px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface-2);
@@ -5230,20 +5252,75 @@
   transition: all 0.15s ease;
   white-space: nowrap;
 }
-.style-kit-cat-tab.active {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #ffffff;
+.style-kit-cat-tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sk-cat-color, var(--primary));
+  flex-shrink: 0;
 }
-.style-kit-cat-tab.mystyle-tab.active {
-  background: linear-gradient(135deg, #8b5cf6, #3b82f6);
-  border-color: #8b5cf6;
+.style-kit-cat-tab.active {
+  background: var(--sk-cat-color, var(--primary));
+  border-color: var(--sk-cat-color, var(--primary));
+  color: var(--sk-cat-fg, #ffffff);
+}
+.style-kit-cat-tab.active .style-kit-cat-tab-dot {
+  background: currentColor;
+  opacity: 0.85;
 }
 .style-kit-grid-wrap {
   overflow-y: auto;
-  flex: 1;
+  flex: 1 1 auto;
   padding-right: 2px;
-  min-height: 220px;
+  min-height: 180px;
+}
+.style-kit-group {
+  margin-bottom: 14px;
+}
+.style-kit-group:last-child {
+  margin-bottom: 2px;
+}
+.style-kit-group-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  border-left: 3px solid var(--sk-group-color, var(--primary));
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.style-kit-group-count {
+  margin-left: auto;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--sk-group-color, var(--text-muted));
+}
+.style-kit-sample-pill {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  padding: 1px 5px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.realism-style-priority-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: #e2e8f0;
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(139, 92, 246, 0.36);
 }
 .style-kit-mystyle-bar {
   display: flex;
@@ -5295,8 +5372,10 @@
 .style-kit-card-id {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.68rem;
-  color: #c4b5fd;
-  background: rgba(139, 92, 246, 0.16);
+  font-weight: 700;
+  color: var(--sk-accent, #c4b5fd);
+  background: color-mix(in srgb, var(--sk-accent, #8b5cf6) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sk-accent, #8b5cf6) 30%, transparent);
   padding: 2px 6px;
   border-radius: 6px;
   overflow: hidden;
@@ -5642,6 +5721,7 @@
               <button type="button" data-modetab="real" class="active" onclick="selectModeTab('real')">写真・リアル系</button>
               <button type="button" data-modetab="logo" onclick="selectModeTab('logo')">ロゴ・デザイン系</button>
             </div>
+            <div id="realismStylePriorityHint" class="realism-style-priority-hint" style="display:none;"></div>
             <div id="realismModeGrid" class="mode-grid"></div>
             <div id="logoBgControl" class="logo-bg-row" style="display:none;">
               <span style="font-weight:700; color:var(--text-muted);">単色背景（透過加工向け）</span>
@@ -7391,9 +7471,9 @@
         <span style="font-size:0.74rem; color:var(--text-muted);">見本画像＋画風定義をセット保存して何度でも再利用できます</span>
         <button type="button" class="btn btn-primary btn-xs" onclick="openMyStyleModal(null)">＋ マイスタイルを作成</button>
       </div>
-      <div id="styleKitGrid" class="style-kit-grid"></div>
+      <div id="styleKitGrid"></div>
     </div>
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
+    <div class="style-kit-modal-footer" style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
       <span id="styleKitFooterCount" style="font-size:0.72rem; color:var(--text-muted);">全60種</span>
       <div style="display:flex; gap:6px;">
         <button type="button" id="styleKitModalClearBtn" class="btn btn-outline btn-sm" style="display:none;" onclick="clearSelectedStyleTag(); closeStyleKitPickerModal();">選択を解除</button>
@@ -7457,6 +7537,35 @@
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
         <button type="button" class="btn btn-outline btn-sm" onclick="closeMyStyleModal()">キャンセル</button>
         <button type="button" class="btn btn-primary btn-sm" onclick="saveMyStyleFromModal()">💾 保存して適用</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: BUILTIN STYLE SAMPLE IMAGE (v36) ==================== -->
+<div id="builtinStyleSampleModal" class="modal-backdrop" style="z-index:253;" onclick="if(event.target===this) closeBuiltinStyleSampleModal()">
+  <div class="modal-box" style="max-width:460px;">
+    <div class="modal-header">
+      <h3 id="builtinStyleSampleModalTitle">🖼 見本画像を設定</h3>
+      <button type="button" class="icon-btn" onclick="closeBuiltinStyleSampleModal()" aria-label="閉じる">✕</button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div id="builtinStyleSampleTagMeta" style="font-size:0.76rem; color:var(--text-muted); line-height:1.4;"></div>
+      <div class="mystyle-img-preview-box">
+        <div id="builtinStyleSamplePreviewSlot" class="mystyle-img-empty">🖼️</div>
+        <div class="mystyle-img-btns">
+          <input type="file" id="builtinStyleSampleFileInput" accept="image/*" style="display:none;" onchange="handleBuiltinStyleSampleUpload(event)">
+          <button type="button" class="btn btn-secondary btn-xs" onclick="document.getElementById('builtinStyleSampleFileInput').click()">📁 端末から画像を選択</button>
+          <button type="button" class="btn btn-secondary btn-xs" onclick="openRefGalleryPicker('builtin_style_sample')">🗂️ ギャラリーから選択</button>
+          <button type="button" id="builtinStyleSampleFromCurrentBtn" class="btn btn-secondary btn-xs" onclick="setBuiltinStyleSampleFromCurrentResult()">✨ 現在の生成結果からセット</button>
+        </div>
+      </div>
+      <div style="font-size:0.71rem; color:var(--text-muted); line-height:1.4;">
+        設定した見本画像はタグカードに表示され、選択中は生成時の「画風参照（Style Ref）」として自動連動します（長辺1024pxへ自動圧縮して保存）。
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:4px;">
+        <button type="button" id="builtinStyleSampleClearBtn" class="btn btn-outline btn-sm" style="display:none; color:var(--danger); border-color:rgba(239,68,68,0.45);" onclick="clearBuiltinStyleSample()">🗑 見本画像を解除</button>
+        <button type="button" class="btn btn-secondary btn-sm" style="margin-left:auto;" onclick="closeBuiltinStyleSampleModal()">閉じる</button>
       </div>
     </div>
   </div>
@@ -7984,7 +8093,8 @@ const SMART_ROUTE_PRESETS = [
   { id: 'fast_rough',  tag: '⚡ 高速ラフ試験',   provider: 'fal',     modelId: 'fal-ai/flux/schnell',     shortModel: 'FLUX Schnell' },
   { id: 'photoreal',   tag: '📸 高精細写実',     provider: 'fal',     modelId: 'fal-ai/flux-2-pro',       shortModel: 'FLUX 2 Pro' },
   { id: 'text_design', tag: '🔤 文字・デザイン', provider: 'alibaba', modelId: 'qwen-image-3.0',          shortModel: 'Qwen 3.0' },
-  { id: 'multi_edit',  tag: '🧩 合成・文脈編集', provider: 'gemini',  modelId: 'gemini-nano-banana-3',    shortModel: 'Nano Banana 3' }
+  { id: 'multi_edit',  tag: '🧩 合成・文脈編集', provider: 'gemini',  modelId: 'gemini-nano-banana-3',    shortModel: 'Nano Banana 3' },
+  { id: 'runpod_free', tag: '🚀 無料・LoRA / 自由生成', provider: 'runpod', modelId: 'flux1-dev-comfyui', shortModel: 'RunPod FLUX.1 [dev]' }
 ];
 
 const BUILTIN_RECIPE_PRESETS = [
@@ -8498,6 +8608,7 @@ let appState = {
   lingoFlowUrl: '',
   promptVault: [],
   myStyles: [],
+  builtinStyleSamples: {},
   selectedStyleTagId: null,
   styleTagUseSampleImg: true,
   vaultSelectedTag: 'all',
@@ -8990,10 +9101,11 @@ function saveMeta() {
    3. INDEXEDDB (SceneFlowDB)
    ========================================================================== */
 const DB_NAME = 'SceneFlowDB';
-const DB_VER = 3;
+const DB_VER = 4;
 const STORE_NAME = 'scenes';
 const DRAFT_STORE_NAME = 'studio_drafts';
 const MY_STYLES_STORE_NAME = 'my_styles';
+const BUILTIN_STYLE_REFS_STORE_NAME = 'builtin_style_refs';
 const STUDIO_DRAFT_ID = 'current_studio';
 const DRAFT_SESSION_ID = 'draft_session_latest';
 let db = null;
@@ -9277,6 +9389,9 @@ function openDB() {
         }
         if (!d.objectStoreNames.contains(MY_STYLES_STORE_NAME)) {
           d.createObjectStore(MY_STYLES_STORE_NAME, { keyPath: 'id' });
+        }
+        if (!d.objectStoreNames.contains(BUILTIN_STYLE_REFS_STORE_NAME)) {
+          d.createObjectStore(BUILTIN_STYLE_REFS_STORE_NAME, { keyPath: 'tagId' });
         }
       };
       req.onsuccess = (e) => { db = e.target.result; resolve(db); };
@@ -12010,10 +12125,10 @@ function describeSelectedStyleElements() {
 
 function resolveRefPayloadForModel(pid, modelId) {
   const activeStyleTag = (typeof getSelectedStyleTag === 'function') ? getSelectedStyleTag() : null;
-  const myStyleSampleImg = (activeStyleTag && activeStyleTag.isMyStyle && activeStyleTag.sampleImageDataUrl && appState.styleTagUseSampleImg !== false)
-    ? activeStyleTag.sampleImageDataUrl
+  const tagSampleImg = (activeStyleTag && typeof getEffectiveStyleTagSampleImage === 'function' && appState.styleTagUseSampleImg !== false)
+    ? getEffectiveStyleTagSampleImage(activeStyleTag)
     : null;
-  const styleImg = appState.refImage2DataUrl || myStyleSampleImg || null;
+  const styleImg = appState.refImage2DataUrl || tagSampleImg || null;
   const subjectImg = appState.refImageDataUrl || null;
   const hasStyleRef = !!styleImg;
   const hasSubjectRef = !!subjectImg;
@@ -12076,8 +12191,8 @@ function updateRefSingleModelNotice() {
   const el = document.getElementById('refSingleModelNotice');
   if (!el) return;
   const activeStyleTag = (typeof getSelectedStyleTag === 'function') ? getSelectedStyleTag() : null;
-  const hasMyStyleSample = !!(activeStyleTag && activeStyleTag.isMyStyle && activeStyleTag.sampleImageDataUrl && appState.styleTagUseSampleImg !== false);
-  const hasStyle = !!(appState.refImage2DataUrl || hasMyStyleSample);
+  const hasTagSample = !!(activeStyleTag && typeof getEffectiveStyleTagSampleImage === 'function' && getEffectiveStyleTagSampleImage(activeStyleTag) && appState.styleTagUseSampleImg !== false);
+  const hasStyle = !!(appState.refImage2DataUrl || hasTagSample);
   const hasSubject = !!appState.refImageDataUrl;
   const target = getEffectiveTargetModelForRefNotice();
   const multiCapable = supportsMultiImageRef(target.pid, target.modelId);
@@ -12924,6 +13039,24 @@ function renderRealismModes() {
   });
   const list = isLogo ? LOGO_MODES : REALISM_MODES;
   const activeId = isLogo ? appState.logoMode : appState.realismMode;
+  const prioEl = document.getElementById('realismStylePriorityHint');
+  if (prioEl) {
+    const activeStyleTag = (typeof getSelectedStyleTag === 'function') ? getSelectedStyleTag() : null;
+    if (activeStyleTag) {
+      const catColor = (typeof getStyleKitCategoryColor === 'function') ? getStyleKitCategoryColor(activeStyleTag.category || 'mystyle') : '#8b5cf6';
+      prioEl.style.display = 'flex';
+      prioEl.style.borderColor = catColor;
+      const hintText = (activeStyleTag.modeHint === 'photo')
+        ? `🎨 スタイルタグ「${activeStyleTag.name}」と連動中（写真系モード）`
+        : (activeStyleTag.modeHint === 'anime'
+          ? `🎨 スタイルタグ「${activeStyleTag.name}」と連動中（アニメ・イラスト調）`
+          : `🎨 スタイルタグ「${activeStyleTag.name}」を優先適用中（実写・光学定型文は自動スキップ）`);
+      prioEl.textContent = hintText;
+    } else {
+      prioEl.style.display = 'none';
+      prioEl.textContent = '';
+    }
+  }
   const el = document.getElementById('realismModeGrid');
   if (el) {
     el.innerHTML = list.map(m => `
@@ -13804,14 +13937,20 @@ function ensureRefSectionExpanded() {
 }
 
 function openRefGalleryPicker(target) {
-  appState.refPickerTarget = target === 'subject' ? 'subject' : (target === 'mystyle' ? 'mystyle' : 'style');
+  appState.refPickerTarget = target === 'subject'
+    ? 'subject'
+    : (target === 'mystyle'
+      ? 'mystyle'
+      : (target === 'builtin_style_sample' ? 'builtin_style_sample' : 'style'));
   const titleEl = document.getElementById('refGalleryPickerTitle');
   if (titleEl) {
     titleEl.textContent = appState.refPickerTarget === 'mystyle'
       ? '⭐ マイスタイルの見本画像を選択'
-      : (appState.refPickerTarget === 'style'
-        ? '🎨 画風参照（--sref）にセットする画像を選択'
-        : '👤 キャラ・被写体固定（--cref）にセットする画像を選択');
+      : (appState.refPickerTarget === 'builtin_style_sample'
+        ? '🖼 スタイルタグの見本画像を選択'
+        : (appState.refPickerTarget === 'style'
+          ? '🎨 画風参照（--sref）にセットする画像を選択'
+          : '👤 キャラ・被写体固定（--cref）にセットする画像を選択'));
   }
   const grid = document.getElementById('refGalleryPickerGrid');
   if (!grid) return;
@@ -13839,6 +13978,8 @@ function pickGalleryRefImage(sceneId) {
     myStyleModalState.sampleImageDataUrl = scene.dataUrl;
     renderMyStyleModalImageSlot();
     showToast('マイスタイルの見本画像にセットしました');
+  } else if (appState.refPickerTarget === 'builtin_style_sample') {
+    applyBuiltinStyleSampleDataUrl(scene.dataUrl, 'ギャラリーから見本画像をセットしました');
   } else if (appState.refPickerTarget === 'style') {
     setStyleRefImage(scene.dataUrl, `🎨 画風: ${scene.title || 'ギャラリー画像'}`);
     showToast('画風・トーン参照（--sref）にセットしました');
@@ -17569,15 +17710,22 @@ function renderSmartRouteBar() {
   if (badge) badge.textContent = getModelUseCaseBadge(curModel, curPid);
 
   grid.innerHTML = SMART_ROUTE_PRESETS.map(p => {
-    const list = p.provider === 'alibaba' ? appState.alibabaModels : (p.provider === 'gemini' ? appState.geminiModels : appState.falModels);
+    const list = p.provider === 'alibaba'
+      ? appState.alibabaModels
+      : (p.provider === 'gemini'
+        ? appState.geminiModels
+        : (p.provider === 'runpod' ? appState.runpodModels : appState.falModels));
     const mObj = (list || []).find(x => x.id === p.modelId);
-    const costStr = mObj ? formatUnitCost(getModelUnitCost(mObj)) : '$0.030';
+    const isRunpod = p.provider === 'runpod';
+    const costStr = isRunpod ? '自前GPU' : (mObj ? formatUnitCost(getModelUnitCost(mObj)) : '$0.030');
     const isActive = curPid === p.provider && curModel.id === p.modelId;
-    const hasKey = !!getActiveApiKey(p.provider);
+    const isReady = isProviderConfigured(p.provider);
+    const missingHint = isRunpod ? ' ※Pod URL未設定' : ' ※APIキー未設定';
+    const missingBadge = isRunpod ? ' 🔗' : ' 🔑';
     return `
-      <button type="button" class="smart-route-btn ${isActive ? 'active' : ''} ${hasKey ? '' : 'no-key'}" onclick="applySmartRoutePreset('${p.id}')" title="${escapeHtml(AI_PROVIDERS[p.provider].fullName)} / ${escapeHtml(p.shortModel)} (${costStr}/枚)${hasKey ? '' : ' ※APIキー未設定'}">
+      <button type="button" class="smart-route-btn ${isActive ? 'active' : ''} ${isReady ? '' : 'no-key'}" onclick="applySmartRoutePreset('${p.id}')" title="${escapeHtml(AI_PROVIDERS[p.provider].fullName)} / ${escapeHtml(p.shortModel)} (${isRunpod ? '自前GPU・従量課金なし' : costStr + '/枚'})${isReady ? '' : missingHint}">
         <span class="smart-route-tag">${escapeHtml(p.tag)}</span>
-        <span class="smart-route-sub">${escapeHtml(p.shortModel)}・${costStr}${hasKey ? '' : ' 🔑'}</span>
+        <span class="smart-route-sub">${escapeHtml(p.shortModel)}・${costStr}${isReady ? '' : missingBadge}</span>
       </button>`;
   }).join('');
 }
@@ -17597,14 +17745,18 @@ function applySmartRoutePreset(presetId) {
   if (p.provider === 'alibaba') appState.alibabaModelId = p.modelId;
   else if (p.provider === 'gemini') appState.geminiModelId = p.modelId;
   else if (p.provider === 'fal') appState.falModelId = p.modelId;
+  else if (p.provider === 'runpod') appState.runpodModelId = p.modelId;
   saveMeta();
   updateProviderSettingsUI();
   renderAllModelLists();
   updatePromptPreview();
-  const hasKey = !!getActiveApiKey(p.provider);
-  showToast(hasKey
+  const isReady = isProviderConfigured(p.provider);
+  const setupHint = p.provider === 'runpod'
+    ? 'RunPod Pod URL を設定画面で登録してください'
+    : `${AI_PROVIDERS[p.provider].name}のAPIキーを設定画面で登録してください`;
+  showToast(isReady
     ? `「${p.tag}」推奨モデル（${p.shortModel}）へ切り替えました`
-    : `${p.shortModel} へ切替済（${AI_PROVIDERS[p.provider].name}のAPIキーを設定画面で登録してください）`
+    : `${p.shortModel} へ切替済（${setupHint}）`
   );
 }
 
@@ -18683,6 +18835,7 @@ function exportBackupJson() {
     stylePresets: appState.stylePresets,
     customPresets: appState.customPresets,
     myStyles: appState.myStyles || [],
+    builtinStyleRefs: Object.values(appState.builtinStyleSamples || {}),
     scenes: appState.scenes
   };
   downloadBlob(
@@ -18824,6 +18977,14 @@ async function importBackupJson(event) {
         }
       }
       appState.myStyles = await dbGetAllMyStyles();
+    }
+    if (Array.isArray(data.builtinStyleRefs)) {
+      for (const ref of data.builtinStyleRefs) {
+        if (ref && ref.tagId && typeof ref.dataUrl === 'string' && ref.dataUrl.startsWith('data:image/')) {
+          await dbPutBuiltinStyleRef(String(ref.tagId), ref.dataUrl, ref.updatedAt || Date.now());
+        }
+      }
+      appState.builtinStyleSamples = await dbGetAllBuiltinStyleRefs();
     }
 
     document.getElementById('alibabaBaseUrlInput').value = appState.alibabaBaseUrl;
@@ -21814,6 +21975,7 @@ window.addEventListener('keydown', (e) => {
     templateFillModal: closeTemplateFillModal,
     styleKitPickerModal: closeStyleKitPickerModal,
     myStyleModal: closeMyStyleModal,
+    builtinStyleSampleModal: closeBuiltinStyleSampleModal,
     saveCustomPresetModal: closeSaveCustomPresetModal,
     img2PromptModal: closeImg2PromptModal,
     aiErrorModal: closeAiErrorModal,
@@ -23311,6 +23473,7 @@ async function initApp() {
   await openDB();
   appState.scenes = (await dbGetAll()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   appState.myStyles = await dbGetAllMyStyles();
+  appState.builtinStyleSamples = await dbGetAllBuiltinStyleRefs();
 
   document.getElementById('alibabaApiKeyInput').value = appState.alibabaApiKey;
   document.getElementById('alibabaBaseUrlInput').value = appState.alibabaBaseUrl;
@@ -25476,15 +25639,29 @@ function saveTemplateToMyVault() {
    STYLE KIT (60 BUILT-IN STYLE TAGS + MY STYLES) (v35)
    ========================================================================== */
 const STYLE_KIT_CATEGORIES = [
-  { id: 'all', label: 'すべて' },
-  { id: 'mystyle', label: '⭐ マイスタイル' },
-  { id: 'photo', label: '📷 写真・シネマティック' },
-  { id: 'anime', label: '🎨 アニメ・イラスト' },
-  { id: 'art', label: '🖼️ アート・絵画' },
-  { id: '3d', label: '🧊 3D・CG・立体' },
-  { id: 'texture', label: '🧵 質感・素材' },
-  { id: 'graphic', label: '📐 グラフィック・印刷' }
+  { id: 'all', label: 'すべて', color: '#3b82f6', fg: '#ffffff' },
+  { id: 'mystyle', label: '⭐ マイスタイル', color: '#eab308', fg: '#0b0f19' },
+  { id: 'photo', label: '📷 写真・シネマティック', color: '#06b6d4', fg: '#0b0f19' },
+  { id: 'anime', label: '🎨 アニメ・イラスト', color: '#ec4899', fg: '#ffffff' },
+  { id: 'art', label: '🖼️ アート・絵画', color: '#f59e0b', fg: '#0b0f19' },
+  { id: '3d', label: '🧊 3D・CG・立体', color: '#a855f7', fg: '#ffffff' },
+  { id: 'texture', label: '🧵 質感・素材', color: '#10b981', fg: '#0b0f19' },
+  { id: 'graphic', label: '📐 グラフィック・印刷', color: '#3b82f6', fg: '#ffffff' }
 ];
+
+const STYLE_KIT_CATEGORY_COLOR_MAP = Object.fromEntries(
+  STYLE_KIT_CATEGORIES.map(c => [c.id, c.color])
+);
+
+function getStyleKitCategoryColor(catId) {
+  return STYLE_KIT_CATEGORY_COLOR_MAP[catId] || '#8b5cf6';
+}
+
+function getEffectiveStyleTagSampleImage(tag) {
+  if (!tag) return null;
+  if (tag.isMyStyle) return tag.sampleImageDataUrl || null;
+  return appState.builtinStyleSamples?.[tag.id]?.dataUrl || null;
+}
 
 const BUILTIN_STYLE_TAGS = [
   // 1. 写真・シネマティック (10)
@@ -26221,22 +26398,25 @@ function renderStudioStyleKitBar() {
       badge.className = 'style-kit-badge';
       badge.innerHTML = 'なし';
     } else if (tag.isMyStyle) {
+      const myColor = getStyleKitCategoryColor('mystyle');
       badge.className = 'style-kit-badge active';
-      badge.innerHTML = `<span class="style-kit-badge-dot" style="background:#a78bfa;"></span><span>⭐ ${escapeHtml(tag.name)}</span>`;
+      badge.innerHTML = `<span class="style-kit-badge-dot" style="background:${myColor};"></span><span>⭐ ${escapeHtml(tag.name)}</span>`;
     } else {
+      const catColor = getStyleKitCategoryColor(tag.category);
       badge.className = 'style-kit-badge active';
-      badge.innerHTML = `<span class="style-kit-badge-dot" style="background:${escapeAttr(tag.accent || '#8b5cf6')};"></span><span>@${escapeHtml(tag.id)} ${escapeHtml(tag.name)}</span>`;
+      badge.innerHTML = `<span class="style-kit-badge-dot" style="background:${catColor};"></span><span>@${escapeHtml(tag.id)} ${escapeHtml(tag.name)}</span>`;
     }
   }
   if (clearBtn) {
     clearBtn.style.display = tag ? 'inline-flex' : 'none';
   }
-  const hasSampleImg = !!(tag && tag.isMyStyle && tag.sampleImageDataUrl);
+  const effectiveSampleImg = getEffectiveStyleTagSampleImage(tag);
+  const hasSampleImg = !!effectiveSampleImg;
   if (sampleRow) {
     sampleRow.classList.toggle('visible', hasSampleImg);
   }
   if (hasSampleImg) {
-    if (sampleThumb) sampleThumb.src = tag.sampleImageDataUrl;
+    if (sampleThumb) sampleThumb.src = effectiveSampleImg;
     const useSample = appState.styleTagUseSampleImg !== false;
     if (sampleToggle) sampleToggle.checked = useSample;
     if (sampleStatus) {
@@ -26252,12 +26432,32 @@ function renderStudioStyleKitBar() {
   }
 }
 
+function syncRealismModeForStyleTag(tag) {
+  if (!tag || !tag.modeHint) return null;
+  if (tag.modeHint === 'photo') {
+    if (appState.modeTab === 'logo' || appState.realismMode === 'anime_style') {
+      appState.modeTab = 'real';
+      appState.realismMode = 'photo_hd';
+      return '写真リアル (高精細)';
+    }
+  } else if (tag.modeHint === 'anime') {
+    if (appState.modeTab === 'logo' || appState.realismMode !== 'anime_style') {
+      appState.modeTab = 'real';
+      appState.realismMode = 'anime_style';
+      return 'アニメ・イラスト調';
+    }
+  }
+  return null;
+}
+
 function selectStyleTag(id, options = {}) {
   if (!id || appState.selectedStyleTagId === id) {
     appState.selectedStyleTagId = null;
   } else {
     appState.selectedStyleTagId = id;
   }
+  const tag = getSelectedStyleTag();
+  const autoSwitchedMode = tag ? syncRealismModeForStyleTag(tag) : null;
   renderStudioStyleKitBar();
   renderRealismModes();
   updateRefSingleModelNotice();
@@ -26265,9 +26465,11 @@ function selectStyleTag(id, options = {}) {
   saveMeta();
   saveStudioDraftNow();
   if (!options.silent) {
-    const tag = getSelectedStyleTag();
     if (tag) {
-      showToast(tag.isMyStyle ? `⭐ マイスタイル「${tag.name}」を適用しました` : `🎨 スタイルタグ「@${tag.id} ${tag.name}」を適用しました`);
+      const baseMsg = tag.isMyStyle
+        ? `⭐ マイスタイル「${tag.name}」を適用しました`
+        : `🎨 スタイルタグ「@${tag.id} ${tag.name}」を適用しました`;
+      showToast(autoSwitchedMode ? `${baseMsg}（表現モードを「${autoSwitchedMode}」へ自動切替）` : baseMsg);
     } else {
       showToast('スタイルタグを解除しました');
     }
@@ -26346,7 +26548,8 @@ function renderStyleKitPickerModal() {
     let label = cat.label;
     if (cat.id === 'all') label = `すべて (${totalCount})`;
     else if (cat.id === 'mystyle') label = `⭐ マイスタイル (${myCount})`;
-    return `<button type="button" class="style-kit-cat-tab ${cat.id === 'mystyle' ? 'mystyle-tab' : ''} ${active ? 'active' : ''}" onclick="selectStyleKitCategory('${cat.id}')">${escapeHtml(label)}</button>`;
+    const dotHtml = cat.id !== 'all' ? '<span class="style-kit-cat-tab-dot"></span>' : '';
+    return `<button type="button" class="style-kit-cat-tab ${cat.id === 'mystyle' ? 'mystyle-tab' : ''} ${active ? 'active' : ''}" style="--sk-cat-color:${cat.color}; --sk-cat-fg:${cat.fg || '#ffffff'};" onclick="selectStyleKitCategory('${cat.id}')">${dotHtml}<span>${escapeHtml(label)}</span></button>`;
   }).join('');
 
   if (myBar) {
@@ -26377,30 +26580,32 @@ function renderStyleKitPickerModal() {
   }
 
   if (footerCount) {
-    footerCount.textContent = `${items.length}件表示 / 組み込み${BUILTIN_STYLE_TAGS.length}種・マイスタイル${myCount}件`;
+    const sampleCnt = Object.keys(appState.builtinStyleSamples || {}).length;
+    footerCount.textContent = `${items.length}件表示 / 組み込み${BUILTIN_STYLE_TAGS.length}種(見本${sampleCnt})・マイスタイル${myCount}件`;
   }
 
   if (!items.length) {
     gridEl.innerHTML = styleKitModalState.category === 'mystyle' && !q
-      ? '<div style="grid-column:1/-1; text-align:center; padding:32px 12px; color:var(--text-muted); font-size:0.80rem;">マイスタイルはまだ登録されていません。<br>上の「＋ マイスタイルを作成」から見本画像と画風定義を保存できます。</div>'
-      : '<div style="grid-column:1/-1; text-align:center; padding:28px 12px; color:var(--text-muted); font-size:0.80rem;">条件に一致するスタイルタグが見つかりませんでした。</div>';
+      ? '<div style="text-align:center; padding:32px 12px; color:var(--text-muted); font-size:0.80rem;">マイスタイルはまだ登録されていません。<br>上の「＋ マイスタイルを作成」から見本画像と画風定義を保存できます。</div>'
+      : '<div style="text-align:center; padding:28px 12px; color:var(--text-muted); font-size:0.80rem;">条件に一致するスタイルタグが見つかりませんでした。</div>';
     return;
   }
 
-  gridEl.innerHTML = items.map(it => {
+  const renderCardHtml = (it) => {
     const isSel = appState.selectedStyleTagId === it.id;
     const modeLabel = getStyleModeHintLabel(it.modeHint);
+    const catColor = getStyleKitCategoryColor(it.isMyStyle ? 'mystyle' : it.category);
     if (it.isMyStyle) {
       const thumbHtml = it.sampleImageDataUrl
         ? `<img class="style-kit-card-thumb" src="${it.sampleImageDataUrl}" alt="${escapeHtml(it.name)}" loading="lazy">`
         : '';
       const descText = it.desc || (it.promptSnippet || '').slice(0, 60);
       return `
-        <div class="style-kit-card ${isSel ? 'selected' : ''}" style="--sk-accent:#8b5cf6;" onclick="onPickStyleTagCard('${escapeAttr(it.id)}')">
+        <div class="style-kit-card ${isSel ? 'selected' : ''}" role="button" tabindex="0" style="--sk-accent:${catColor};" onclick="onPickStyleTagCard('${escapeAttr(it.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();onPickStyleTagCard('${escapeAttr(it.id)}');}">
           ${thumbHtml}
           <div class="style-kit-card-top">
             <span class="style-kit-card-id">⭐ マイスタイル</span>
-            ${it.sampleImageDataUrl ? '<span class="style-kit-card-icon" title="見本画像あり">🖼️</span>' : '<span class="style-kit-card-icon">⭐</span>'}
+            ${it.sampleImageDataUrl ? '<span class="style-kit-sample-pill">🖼 見本あり</span>' : '<span class="style-kit-card-icon">⭐</span>'}
           </div>
           <div class="style-kit-card-name">${escapeHtml(it.name)}</div>
           <div class="style-kit-card-desc">${escapeHtml(descText)}</div>
@@ -26414,21 +26619,50 @@ function renderStyleKitPickerModal() {
         </div>
       `;
     }
+    const sampleUrl = getEffectiveStyleTagSampleImage(it);
+    const thumbHtml = sampleUrl
+      ? `<img class="style-kit-card-thumb" src="${sampleUrl}" alt="${escapeHtml(it.name)}" loading="lazy">`
+      : '';
     return `
-      <button type="button" class="style-kit-card ${isSel ? 'selected' : ''}" style="--sk-accent:${escapeAttr(it.accent || '#8b5cf6')};" onclick="onPickStyleTagCard('${escapeAttr(it.id)}')">
+      <div class="style-kit-card ${isSel ? 'selected' : ''}" role="button" tabindex="0" style="--sk-accent:${catColor};" onclick="onPickStyleTagCard('${escapeAttr(it.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();onPickStyleTagCard('${escapeAttr(it.id)}');}">
+        ${thumbHtml}
         <div class="style-kit-card-top">
           <span class="style-kit-card-id">@${escapeHtml(it.id)}</span>
-          <span class="style-kit-card-icon">${escapeHtml(it.icon || '🎨')}</span>
+          ${sampleUrl ? '<span class="style-kit-sample-pill">🖼 見本あり</span>' : `<span class="style-kit-card-icon">${escapeHtml(it.icon || '🎨')}</span>`}
         </div>
         <div class="style-kit-card-name">${escapeHtml(it.name)}</div>
         <div class="style-kit-card-desc">${escapeHtml(it.desc)}</div>
         <div class="style-kit-card-foot">
-          <span class="style-kit-mode-pill">${escapeHtml(modeLabel)}</span>
-          ${isSel ? '<span style="font-size:0.66rem; color:#c4b5fd; font-weight:700;">選択中</span>' : ''}
+          <span class="style-kit-mode-pill">${escapeHtml(modeLabel)}${isSel ? '・選択中' : ''}</span>
+          <div class="style-kit-mystyle-ops" onclick="event.stopPropagation()">
+            <button type="button" class="style-kit-mini-btn" onclick="openBuiltinStyleSampleModal('${escapeAttr(it.id)}')" title="このスタイルタグに見本画像を紐付ける">${sampleUrl ? '🖼 見本変更' : '🖼 見本設定'}</button>
+          </div>
         </div>
-      </button>
+      </div>
     `;
-  }).join('');
+  };
+
+  if (styleKitModalState.category === 'all') {
+    const groupCats = STYLE_KIT_CATEGORIES.filter(c => c.id !== 'all');
+    const sectionsHtml = groupCats.map(cat => {
+      const groupItems = items.filter(it => it.category === cat.id);
+      if (!groupItems.length) return '';
+      return `
+        <div class="style-kit-group">
+          <div class="style-kit-group-head" style="--sk-group-color:${cat.color};">
+            <span>${escapeHtml(cat.label)}</span>
+            <span class="style-kit-group-count">(${groupItems.length})</span>
+          </div>
+          <div class="style-kit-grid">
+            ${groupItems.map(renderCardHtml).join('')}
+          </div>
+        </div>
+      `;
+    }).filter(Boolean).join('');
+    gridEl.innerHTML = sectionsHtml;
+  } else {
+    gridEl.innerHTML = `<div class="style-kit-grid">${items.map(renderCardHtml).join('')}</div>`;
+  }
 }
 
 function onPickStyleTagCard(id) {
@@ -26686,6 +26920,7 @@ async function saveMyStyleFromModal() {
   }
   appState.selectedStyleTagId = item.id;
   appState.styleTagUseSampleImg = true;
+  syncRealismModeForStyleTag(item);
 
   renderStudioStyleKitBar();
   renderRealismModes();
@@ -26719,6 +26954,175 @@ function requestDeleteMyStyle(id) {
     saveStudioDraftNow();
     showToast(`マイスタイル「${target.name}」を削除しました`);
   });
+}
+
+// ==================== BUILT-IN STYLE TAG SAMPLE IMAGE CRUD (v36) ====================
+let builtinStyleSampleModalTagId = null;
+
+function dbGetAllBuiltinStyleRefs() {
+  if (!db) return Promise.resolve({});
+  return new Promise((res) => {
+    try {
+      if (!db.objectStoreNames.contains(BUILTIN_STYLE_REFS_STORE_NAME)) return res({});
+      const req = db.transaction(BUILTIN_STYLE_REFS_STORE_NAME, 'readonly').objectStore(BUILTIN_STYLE_REFS_STORE_NAME).getAll();
+      req.onsuccess = () => {
+        const map = {};
+        (req.result || []).forEach(r => {
+          if (r && r.tagId && r.dataUrl) map[r.tagId] = r;
+        });
+        res(map);
+      };
+      req.onerror = () => res({});
+    } catch (e) { res({}); }
+  });
+}
+
+function dbPutBuiltinStyleRef(tagId, dataUrl, updatedAt = Date.now()) {
+  if (!db || !tagId || !dataUrl) return Promise.resolve(false);
+  return new Promise((res) => {
+    try {
+      if (!db.objectStoreNames.contains(BUILTIN_STYLE_REFS_STORE_NAME)) return res(false);
+      const tx = db.transaction(BUILTIN_STYLE_REFS_STORE_NAME, 'readwrite');
+      tx.objectStore(BUILTIN_STYLE_REFS_STORE_NAME).put({ tagId, dataUrl, updatedAt });
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    } catch (e) { res(false); }
+  });
+}
+
+function dbDeleteBuiltinStyleRef(tagId) {
+  if (!db || !tagId) return Promise.resolve(false);
+  return new Promise((res) => {
+    try {
+      if (!db.objectStoreNames.contains(BUILTIN_STYLE_REFS_STORE_NAME)) return res(false);
+      const tx = db.transaction(BUILTIN_STYLE_REFS_STORE_NAME, 'readwrite');
+      tx.objectStore(BUILTIN_STYLE_REFS_STORE_NAME).delete(tagId);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    } catch (e) { res(false); }
+  });
+}
+
+function compressStyleSampleImage(dataUrl, maxEdge = 1024) {
+  return new Promise((resolve) => {
+    try {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const w = img.naturalWidth || img.width || 1;
+          const h = img.naturalHeight || img.height || 1;
+          const scale = Math.min(1, maxEdge / Math.max(w, h));
+          const tw = Math.max(1, Math.round(w * scale));
+          const th = Math.max(1, Math.round(h * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = tw;
+          canvas.height = th;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, tw, th);
+          let out = canvas.toDataURL('image/webp', 0.82);
+          if (!out || !out.startsWith('data:image/webp')) {
+            out = canvas.toDataURL('image/jpeg', 0.85);
+          }
+          resolve(out || dataUrl);
+        } catch (_) {
+          resolve(dataUrl);
+        }
+      };
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
+    } catch (_) {
+      resolve(dataUrl);
+    }
+  });
+}
+
+function renderBuiltinStyleSampleModalSlot() {
+  const tag = BUILTIN_STYLE_TAGS.find(t => t.id === builtinStyleSampleModalTagId);
+  const slot = document.getElementById('builtinStyleSamplePreviewSlot');
+  const clearBtn = document.getElementById('builtinStyleSampleClearBtn');
+  const currentBtn = document.getElementById('builtinStyleSampleFromCurrentBtn');
+  const sampleUrl = tag ? getEffectiveStyleTagSampleImage(tag) : null;
+  if (slot) {
+    if (sampleUrl) {
+      slot.outerHTML = `<img id="builtinStyleSamplePreviewSlot" class="mystyle-img-preview" src="${sampleUrl}" alt="見本画像">`;
+    } else {
+      slot.outerHTML = `<div id="builtinStyleSamplePreviewSlot" class="mystyle-img-empty">🖼️</div>`;
+    }
+  }
+  if (clearBtn) clearBtn.style.display = sampleUrl ? 'inline-flex' : 'none';
+  if (currentBtn) currentBtn.disabled = !(appState.currentResult && appState.currentResult.dataUrl);
+}
+
+function openBuiltinStyleSampleModal(tagId) {
+  const tag = BUILTIN_STYLE_TAGS.find(t => t.id === tagId);
+  if (!tag) return;
+  builtinStyleSampleModalTagId = tag.id;
+  const titleEl = document.getElementById('builtinStyleSampleModalTitle');
+  const metaEl = document.getElementById('builtinStyleSampleTagMeta');
+  if (titleEl) titleEl.textContent = `🖼 見本画像を設定：${tag.name}`;
+  if (metaEl) metaEl.textContent = `@${tag.id} — ${tag.desc}`;
+  renderBuiltinStyleSampleModalSlot();
+  document.getElementById('builtinStyleSampleModal')?.classList.add('open');
+}
+
+function closeBuiltinStyleSampleModal() {
+  document.getElementById('builtinStyleSampleModal')?.classList.remove('open');
+}
+
+async function applyBuiltinStyleSampleDataUrl(rawDataUrl, toastMsg) {
+  if (!builtinStyleSampleModalTagId || !rawDataUrl) return;
+  const compressed = await compressStyleSampleImage(rawDataUrl, 1024);
+  const now = Date.now();
+  await dbPutBuiltinStyleRef(builtinStyleSampleModalTagId, compressed, now);
+  appState.builtinStyleSamples = {
+    ...(appState.builtinStyleSamples || {}),
+    [builtinStyleSampleModalTagId]: { tagId: builtinStyleSampleModalTagId, dataUrl: compressed, updatedAt: now }
+  };
+  renderBuiltinStyleSampleModalSlot();
+  renderStyleKitPickerModal();
+  renderStudioStyleKitBar();
+  updateRefSingleModelNotice();
+  updatePromptPreview();
+  showToast(toastMsg || '見本画像を保存しました');
+}
+
+async function handleBuiltinStyleSampleUpload(event) {
+  const file = event?.target?.files?.[0];
+  if (!file) return;
+  try {
+    const decoded = await decodeUploadedImageFile(file, 1024);
+    await applyBuiltinStyleSampleDataUrl(decoded.dataUrl, '見本画像をセットしました');
+  } catch (err) {
+    showToast('画像の読み込みに失敗しました: ' + (err.message || ''), true);
+  } finally {
+    if (event && event.target) event.target.value = '';
+  }
+}
+
+async function setBuiltinStyleSampleFromCurrentResult() {
+  const dataUrl = appState.currentResult?.dataUrl;
+  if (!dataUrl) {
+    showToast('スタジオに表示中の生成画像がありません', true);
+    return;
+  }
+  await applyBuiltinStyleSampleDataUrl(dataUrl, '現在の生成結果を見本画像にセットしました');
+}
+
+async function clearBuiltinStyleSample() {
+  if (!builtinStyleSampleModalTagId) return;
+  const tagId = builtinStyleSampleModalTagId;
+  await dbDeleteBuiltinStyleRef(tagId);
+  if (appState.builtinStyleSamples && appState.builtinStyleSamples[tagId]) {
+    const next = { ...appState.builtinStyleSamples };
+    delete next[tagId];
+    appState.builtinStyleSamples = next;
+  }
+  renderBuiltinStyleSampleModalSlot();
+  renderStyleKitPickerModal();
+  renderStudioStyleKitBar();
+  updateRefSingleModelNotice();
+  updatePromptPreview();
+  showToast('見本画像を解除しました');
 }
 
 window.addEventListener('DOMContentLoaded', () => { initApp(); renderTemplateLibrary(); });
