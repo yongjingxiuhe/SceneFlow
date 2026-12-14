@@ -6344,6 +6344,481 @@
   }
 }
 
+
+/* ==========================================================================
+   MY CHARACTERS (マイキャラ機能 Step 1) - Scoped myChar_ Styles
+   ========================================================================== */
+.myChar_bar {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: rgba(17, 24, 39, 0.72);
+  border: 1px solid rgba(99, 102, 241, 0.28);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.myChar_barRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.myChar_barLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 180px;
+}
+.myChar_barLabel {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #c7d2fe;
+  white-space: nowrap;
+}
+.myChar_miniThumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  background: #0f172a;
+  flex-shrink: 0;
+  display: none;
+}
+.myChar_miniThumb.visible {
+  display: block;
+}
+.myChar_select {
+  flex: 1 1 120px;
+  min-width: 110px;
+  max-width: 260px;
+  background: #0b0f19;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+.myChar_barActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.myChar_notice {
+  font-size: 0.71rem;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  border-radius: 6px;
+  padding: 4px 8px;
+  line-height: 1.4;
+  display: none;
+}
+.myChar_notice.visible {
+  display: block;
+}
+.myChar_modeRow {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+.myChar_modeRow.visible {
+  display: flex;
+}
+.myChar_modeChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.85);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.myChar_modeChip.active {
+  border-color: #818cf8;
+  background: rgba(99, 102, 241, 0.22);
+  color: #e0e7ff;
+}
+.myChar_editorPanel {
+  margin-bottom: 12px;
+}
+.myChar_editorStatus {
+  display: none;
+  font-size: 0.76rem;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 8px;
+  padding: 7px 10px;
+  margin-top: 8px;
+}
+.myChar_editorStatus.visible {
+  display: block;
+}
+.myChar_editorError {
+  display: none;
+  font-size: 0.76rem;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-top: 8px;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+.myChar_editorError.visible {
+  display: block;
+}
+    /* --- My Characters Step 2 UI --- */
+    .myChar_maskBadge {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #fecaca;
+      white-space: nowrap;
+    }
+    .myChar_maskBadge.visible {
+      display: inline-flex;
+    }
+    .myChar_turnaroundBar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .myChar_turnaroundHint {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .myChar_turnaroundBox {
+      display: none;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+    }
+    .myChar_turnaroundBox.visible {
+      display: block;
+    }
+    .myChar_turnaroundImg {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #0b0f19;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .myChar_turnaroundActions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .myChar_btnHighlight {
+      border-color: rgba(129, 140, 248, 0.85) !important;
+      background: rgba(79, 70, 229, 0.28) !important;
+      color: #e0e7ff !important;
+    }
+    .myChar_backupOption {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.75rem;
+      color: var(--text);
+      margin-bottom: 10px;
+      cursor: pointer;
+      user-select: none;
+      flex-wrap: wrap;
+    }
+.myChar_resultArea {
+  display: none;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.myChar_resultArea.visible {
+  display: block;
+}
+.myChar_compareGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.myChar_compareBox {
+  background: #0b0f19;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px;
+  text-align: center;
+}
+.myChar_compareBox span {
+  display: block;
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.myChar_compareBox img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  border-radius: 5px;
+  background: #050810;
+}
+.myChar_resultActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Modal (z-index 215: above .modal-backdrop 200 & nb3Layer 210, below confirmModal 250 & toast 300) */
+#myChar_modal {
+  z-index: 215;
+}
+.myChar_modalBox {
+  width: min(920px, 96vw);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0f1626;
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  border-radius: 14px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+.myChar_modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 15, 25, 0.9);
+}
+.myChar_modalTitle {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.myChar_modalBody {
+  padding: 14px 16px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: minmax(250px, 0.95fr) minmax(300px, 1.25fr);
+  gap: 16px;
+}
+@media (max-width: 760px) {
+  .myChar_modalBody {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+  .myChar_compareGrid {
+    grid-template-columns: 1fr;
+  }
+}
+.myChar_sectionCard {
+  background: rgba(11, 15, 25, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.myChar_sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+.myChar_list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 58vh;
+  overflow-y: auto;
+}
+.myChar_card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  background: #111827;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  transition: border-color 0.15s ease;
+}
+.myChar_card.selected {
+  border-color: #818cf8;
+  background: rgba(79, 70, 229, 0.14);
+}
+.myChar_cardThumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #0b0f19;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  flex-shrink: 0;
+}
+.myChar_cardInfo {
+  flex: 1;
+  min-width: 0;
+}
+.myChar_cardName {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.myChar_cardBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 3px;
+}
+.myChar_badge {
+  font-size: 0.67rem;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.18);
+  color: #c7d2fe;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+.myChar_badge.ok {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+.myChar_badge.warn {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+.myChar_cardBtns {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.myChar_dropZone {
+  border: 1.5px dashed rgba(129, 140, 248, 0.45);
+  border-radius: 9px;
+  padding: 12px;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.55);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.myChar_dropZone.dragover {
+  border-color: #818cf8;
+  background: rgba(99, 102, 241, 0.16);
+}
+.myChar_imgGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+}
+.myChar_imgTile {
+  position: relative;
+  background: #0b0f19;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.myChar_imgTile img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+.myChar_imgTileTag {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #e0e7ff;
+  border: 1px solid rgba(129, 140, 248, 0.45);
+}
+.myChar_imgTileActions {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(11, 15, 25, 0.92);
+}
+.myChar_imgTileBtn {
+  border: none;
+  background: rgba(30, 41, 59, 0.9);
+  color: #cbd5e1;
+  font-size: 0.65rem;
+  padding: 2px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.myChar_imgTileBtn:hover {
+  background: rgba(99, 102, 241, 0.4);
+  color: #fff;
+}
+.myChar_imgTileBtn.del:hover {
+  background: rgba(239, 68, 68, 0.45);
+}
+.myChar_fieldLabel {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+}
+.myChar_emptyState {
+  padding: 18px 10px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
 </style>
 </head>
 <body>
@@ -6777,6 +7252,24 @@
               <span>画風参照に連動</span>
             </label>
           </div>
+        </div>
+
+        <!-- Section 4.6: マイキャラ（My Characters Step 1） -->
+        <div id="myChar_studioBar" class="myChar_bar">
+          <div class="myChar_barRow">
+            <div class="myChar_barLeft">
+              <span class="myChar_barLabel">👤 マイキャラ</span>
+              <img id="myChar_studioThumb" class="myChar_miniThumb" src="" alt="マイキャラ">
+              <select id="myChar_studioSelect" class="myChar_select" onchange="myChar_onStudioSelectChange(this.value)" aria-label="スタジオで使うマイキャラ">
+                <option value="">なし（使用しない）</option>
+              </select>
+            </div>
+            <div class="myChar_barActions">
+              <button type="button" id="myChar_studioClearBtn" class="btn btn-outline btn-xs" style="display:none;" onclick="myChar_clearSelection('studio')">×解除</button>
+              <button type="button" class="btn btn-secondary btn-xs" onclick="myChar_openModal('studio')">管理</button>
+            </div>
+          </div>
+          <div id="myChar_studioNotice" class="myChar_notice">※複数枚顔参照はNano Banana 3選択時に有効です（他モデルでは外見プロファイルのみ反映）</div>
         </div>
 
         <!-- Section 5: プリセットチップ -->
@@ -7646,6 +8139,73 @@
         </div>
       </div>
 
+      <!-- My Character Composite / Replace Panel (NB3) -->
+      <div class="panel myChar_editorPanel" id="myChar_editorPanel">
+        <div id="myChar_editorAcc" class="studio-acc-sec">
+          <div class="studio-acc-head" onclick="myChar_toggleEditorAccordion()">
+            <div class="studio-acc-left">
+              <span class="studio-acc-caret">▾</span>
+              <span class="studio-acc-title">👤 マイキャラ合成・差し替え（NB3）</span>
+              <span id="myChar_editorSummary" class="studio-acc-summary">未選択</span>
+            </div>
+          </div>
+          <div class="studio-acc-body">
+            <div class="myChar_barRow" style="margin-bottom:8px;">
+              <div class="myChar_barLeft">
+                <img id="myChar_editorThumb" class="myChar_miniThumb" src="" alt="マイキャラ">
+                <select id="myChar_editorSelect" class="myChar_select" onchange="myChar_onEditorSelectChange(this.value)" aria-label="画像編集で使うマイキャラ">
+                  <option value="">マイキャラを選択…</option>
+                </select>
+              </div>
+              <div class="myChar_barActions">
+                <button type="button" id="myChar_editorClearBtn" class="btn btn-outline btn-xs" style="display:none;" onclick="myChar_clearSelection('editor')">×解除</button>
+                <button type="button" class="btn btn-secondary btn-xs" onclick="myChar_openModal('editor')">管理</button>
+              </div>
+            </div>
+
+            <div id="myChar_editorModeRow" class="myChar_modeRow" style="margin-bottom:8px;">
+              <button type="button" class="myChar_modeChip active" data-mode="replace" onclick="myChar_setCompositeMode('editor', 'replace')">🔄 人物差し替え（Replace）</button>
+              <button type="button" class="myChar_modeChip" data-mode="insert" onclick="myChar_setCompositeMode('editor', 'insert')">➕ 人物追加（Insert）</button>
+            </div>
+
+            <div style="margin-bottom:8px;">
+              <label for="myChar_editorPromptInput" class="myChar_fieldLabel">追加の指示（任意・日本語／英語可）</label>
+              <textarea id="myChar_editorPromptInput" class="input-field" rows="2" placeholder="例：左側の人物を差し替える / カフェのテーブル席に自然に座らせる / 笑顔でカメラ目線"></textarea>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="myChar_editorExecBtn" class="btn btn-primary btn-sm" style="flex:1; min-width:180px;" onclick="myChar_runEditorComposite()">👤 マイキャラ合成・差し替えを実行（NB3）</button>
+              <button type="button" id="myChar_editorMaskBridgeBtn" class="btn btn-secondary btn-sm" onclick="myChar_openMaskInpaintFromEditor()" title="赤いブラシで範囲を塗ってピンポイントで差し替え・追加">🎯 マスク指定で適用</button>
+            </div>
+            <div style="font-size:0.7rem; color:var(--text-muted); margin-top:5px;">
+              ※ Nano Banana 3（Gemini API）を使用します。参照写真は最大4枚まで自動送信されます。
+            </div>
+
+            <div id="myChar_editorStatus" class="myChar_editorStatus"></div>
+            <div id="myChar_editorError" class="myChar_editorError"></div>
+
+            <div id="myChar_editorResultArea" class="myChar_resultArea">
+              <div class="myChar_compareGrid">
+                <div class="myChar_compareBox">
+                  <span>Before（元画像）</span>
+                  <img id="myChar_editorBeforeImg" src="" alt="Before">
+                </div>
+                <div class="myChar_compareBox">
+                  <span>After（合成結果）</span>
+                  <img id="myChar_editorAfterImg" src="" alt="After">
+                </div>
+              </div>
+              <div class="myChar_resultActions">
+                <button type="button" class="btn btn-primary btn-xs" onclick="myChar_applyEditorResultToEditor()">✅ 画像編集に適用</button>
+                <button type="button" class="btn btn-secondary btn-xs" onclick="myChar_applyEditorResultToStudio()">🎨 スタジオへ送る</button>
+                <button type="button" class="btn btn-secondary btn-xs" onclick="myChar_saveEditorResultToGallery()">💾 ギャラリー保存</button>
+                <button type="button" class="btn btn-outline btn-xs" onclick="myChar_downloadEditorResult()">⬇ PNG保存</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Export & Share Panel (below tools on mobile, right column below tools on wide screen) -->
       <div class="panel editor-export-panel" id="editorExportPanel">
         <div id="editorExportAcc" class="studio-acc-sec editor-export-acc">
@@ -7993,8 +8553,13 @@
 
         <h3><span>JSONバックアップ / 復元</span></h3>
         <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0; line-height:1.5;">
-          ギャラリー画像・お気に入り・カスタムチップ・モデル設定・プロバイダ設定をJSONで書き出し／復元できます。（APIキーは含まれません）
+          ギャラリー画像・マイキャラ・お気に入り・カスタムチップ・モデル設定・プロバイダ設定をJSONで書き出し／復元できます。（APIキーは含まれません）
         </p>
+        <label class="myChar_backupOption" for="myChar_backupIncludeToggle">
+          <input type="checkbox" id="myChar_backupIncludeToggle" checked>
+          <span>マイキャラを含める</span>
+          <span id="myChar_backupMetaBadge" class="myChar_badge">0件 / 約0.00 MB</span>
+        </label>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
           <button type="button" class="btn btn-secondary btn-sm" onclick="exportBackupJson()">JSONバックアップ</button>
           <label for="importJsonInput" class="btn btn-outline btn-sm file-picker-btn" onclick="event.stopPropagation()">
@@ -8606,6 +9171,28 @@
         </div>
       </div>
 
+      <div id="myChar_inpaintBar" class="myChar_bar" style="margin-top:0;">
+        <div class="myChar_barRow">
+          <div class="myChar_barLeft">
+            <span class="myChar_barLabel">👤 マイキャラ（NB3）</span>
+            <img id="myChar_inpaintThumb" class="myChar_miniThumb" src="" alt="マイキャラ">
+            <select id="myChar_inpaintSelect" class="myChar_select" onchange="myChar_onInpaintSelectChange(this.value)" aria-label="部分修正で使うマイキャラ">
+              <option value="">なし（通常修正）</option>
+            </select>
+          </div>
+          <div class="myChar_barActions">
+            <button type="button" id="myChar_inpaintClearBtn" class="btn btn-outline btn-xs" style="display:none;" onclick="myChar_clearSelection('inpaint')">×解除</button>
+            <button type="button" class="btn btn-secondary btn-xs" onclick="myChar_openModal('inpaint')">管理</button>
+          </div>
+        </div>
+        <div id="myChar_inpaintModeRow" class="myChar_modeRow">
+          <button type="button" class="myChar_modeChip active" data-mode="replace" onclick="myChar_setCompositeMode('inpaint', 'replace')">🔄 人物差し替え（Replace）</button>
+          <button type="button" class="myChar_modeChip" data-mode="insert" onclick="myChar_setCompositeMode('inpaint', 'insert')">➕ 人物追加（Insert）</button>
+          <span id="myChar_inpaintMaskBadge" class="myChar_maskBadge">🎯 マスク領域限定で適用</span>
+        </div>
+        <div id="myChar_inpaintNotice" class="myChar_notice">※マイキャラ複数枚顔参照は「Gemini (Nano Banana 3)」選択時に有効です（参照写真は最大4枚を自動送信）</div>
+      </div>
+
       <div>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
           <label for="inpaintPromptInput" style="font-size:0.78rem; font-weight:700; color:var(--text);">修正指示プロンプト（日本語・英語どちらも可）</label>
@@ -8943,6 +9530,93 @@
 
 
 <!-- Nano Banana 3 Layer Decomposition & Editable SVG Modal (nb3Layer_ / nb3Svg_) -->
+<!-- My Character Manager Modal (Step 1) -->
+<div class="modal-backdrop" id="myChar_modal" onclick="if(event.target===this) myChar_closeModal()">
+  <div class="myChar_modalBox" role="dialog" aria-modal="true" aria-labelledby="myChar_modalTitle">
+    <div class="myChar_modalHeader">
+      <div class="myChar_modalTitle" id="myChar_modalTitle">👤 マイキャラ管理（My Characters）</div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" class="btn btn-secondary btn-xs" onclick="myChar_resetForm()">＋ 新規作成</button>
+        <button type="button" class="btn btn-outline btn-xs" onclick="myChar_closeModal()">✕ 閉じる</button>
+      </div>
+    </div>
+    <div class="myChar_modalBody">
+      <!-- Left: Registered List -->
+      <div class="myChar_sectionCard">
+        <div class="myChar_sectionHead">
+          <span>登録済みマイキャラ</span>
+          <span id="myChar_listCount" class="myChar_badge">0件</span>
+        </div>
+        <div id="myChar_listContainer" class="myChar_list"></div>
+      </div>
+
+      <!-- Right: Create / Edit Form -->
+      <div class="myChar_sectionCard">
+        <div class="myChar_sectionHead">
+          <span id="myChar_formTitle">新規マイキャラ登録</span>
+          <button type="button" id="myChar_cancelEditBtn" class="btn btn-outline btn-xs" style="display:none;" onclick="myChar_resetForm()">編集キャンセル</button>
+        </div>
+
+        <div>
+          <label for="myChar_nameInput" class="myChar_fieldLabel">キャラクター名（必須）</label>
+          <input type="text" id="myChar_nameInput" class="input-field" maxlength="40" placeholder="例：太郎 / さくら / 主人公A">
+        </div>
+
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+            <label class="myChar_fieldLabel" style="margin-bottom:0;">参照写真（1〜5枚・自動896px WebP圧縮）</label>
+            <span id="myChar_imgCountBadge" class="myChar_badge">0 / 5 枚</span>
+          </div>
+          <div id="myChar_dropZone" class="myChar_dropZone" onclick="document.getElementById('myChar_fileInput').click()">
+            <div style="font-size:0.8rem; font-weight:600; color:#e0e7ff;">📷 写真を選択 または ここにドラッグ＆ドロップ</div>
+            <div style="font-size:0.71rem; color:var(--text-muted); margin-top:3px;">正面・斜め・笑顔など別角度の写真を2〜5枚登録すると顔の再現精度が上がります</div>
+          </div>
+          <input type="file" id="myChar_fileInput" accept="image/*" multiple style="display:none;" onchange="myChar_handleFileInput(event)">
+          <div id="myChar_imgGrid" class="myChar_imgGrid" style="margin-top:8px;"></div>
+          <div class="myChar_turnaroundBar">
+            <button type="button" id="myChar_turnaroundBtn" class="btn btn-secondary btn-xs" onclick="myChar_generateTurnaroundSheet()" disabled title="先に参照写真を1枚以上追加してください">✨ 三面図を自動生成（Nano Banana 3）</button>
+            <span id="myChar_turnaroundHint" class="myChar_turnaroundHint">手持ち写真1〜2枚から正面・斜め45°・横顔シートを作成</span>
+          </div>
+          <div id="myChar_turnaroundStatus" style="font-size:0.71rem; color:#93c5fd; margin-top:5px; display:none;"></div>
+          <div id="myChar_turnaroundError" class="myChar_editorError" style="margin-top:5px;"></div>
+          <div id="myChar_turnaroundBox" class="myChar_turnaroundBox">
+            <div style="font-size:0.73rem; font-weight:700; color:#c7d2fe; margin-bottom:6px;">✨ 生成された三面図プレビュー（確認後に参照画像へ追加）</div>
+            <img id="myChar_turnaroundPreviewImg" class="myChar_turnaroundImg" src="" alt="三面図プレビュー">
+            <div class="myChar_turnaroundActions">
+              <button type="button" id="myChar_turnaroundAcceptBtn" class="btn btn-primary btn-xs" onclick="myChar_acceptTurnaroundSheet()">➕ 参照画像に追加</button>
+              <button type="button" id="myChar_turnaroundRetryBtn" class="btn btn-secondary btn-xs" onclick="myChar_generateTurnaroundSheet()">🔄 再生成</button>
+              <button type="button" id="myChar_turnaroundDiscardBtn" class="btn btn-outline btn-xs" onclick="myChar_discardTurnaroundSheet()">✕ 破棄</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
+            <label for="myChar_identityInput" class="myChar_fieldLabel" style="margin-bottom:0;">外見プロファイル（Identity Anchor / 英語推奨）</label>
+            <button type="button" id="myChar_extractBtn" class="btn btn-secondary btn-xs" onclick="myChar_extractIdentityProfile()">✨ 外見プロファイルをAI抽出</button>
+          </div>
+          <textarea id="myChar_identityInput" class="input-field" rows="4" placeholder="写真からAI自動抽出するか、英語で顔立ち・髪型・肌色・年齢感などを入力（手動編集可）"></textarea>
+          <div id="myChar_extractStatus" style="font-size:0.71rem; color:#93c5fd; margin-top:4px; display:none;"></div>
+        </div>
+
+        <div>
+          <label for="myChar_noteInput" class="myChar_fieldLabel">補足メモ（任意：よく着る服・雰囲気など）</label>
+          <input type="text" id="myChar_noteInput" class="input-field" maxlength="140" placeholder="例：黒のカジュアルジャケット、落ち着いた雰囲気">
+        </div>
+
+        <label style="display:flex; align-items:center; gap:6px; font-size:0.74rem; color:var(--text-muted); cursor:pointer;">
+          <input type="checkbox" id="myChar_autoExtractOnSave" checked>
+          <span>外見プロファイルが空のとき、保存時にAI自動抽出を試みる（Gemini APIキー設定時）</span>
+        </label>
+
+        <div style="display:flex; align-items:center; justify-content:flex-end; gap:8px; margin-top:4px;">
+          <button type="button" id="myChar_saveBtn" class="btn btn-primary btn-sm" onclick="myChar_saveForm()">💾 マイキャラを保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="nb3Layer_modal" class="modal-backdrop nb3Layer_modalBackdrop" onclick="if(event.target===this) nb3Layer_closeModal()">
   <div class="nb3Layer_modalCard" role="dialog" aria-modal="true" aria-labelledby="nb3Layer_modalTitleText">
     <div class="nb3Layer_modalHeader">
@@ -10212,11 +10886,12 @@ function saveMeta() {
    3. INDEXEDDB (SceneFlowDB)
    ========================================================================== */
 const DB_NAME = 'SceneFlowDB';
-const DB_VER = 4;
+const DB_VER = 5;
 const STORE_NAME = 'scenes';
 const DRAFT_STORE_NAME = 'studio_drafts';
 const MY_STYLES_STORE_NAME = 'my_styles';
 const BUILTIN_STYLE_REFS_STORE_NAME = 'builtin_style_refs';
+const MY_CHARS_STORE_NAME = 'my_characters';
 const STUDIO_DRAFT_ID = 'current_studio';
 const DRAFT_SESSION_ID = 'draft_session_latest';
 let db = null;
@@ -10503,6 +11178,9 @@ function openDB() {
         }
         if (!d.objectStoreNames.contains(BUILTIN_STYLE_REFS_STORE_NAME)) {
           d.createObjectStore(BUILTIN_STYLE_REFS_STORE_NAME, { keyPath: 'tagId' });
+        }
+        if (!d.objectStoreNames.contains(MY_CHARS_STORE_NAME)) {
+          d.createObjectStore(MY_CHARS_STORE_NAME, { keyPath: 'id' });
         }
       };
       req.onsuccess = (e) => { db = e.target.result; resolve(db); };
@@ -11456,7 +12134,7 @@ async function detectImageHasAlpha(dataUrl) {
   }
 }
 
-async function callGeminiApi({ modelId, apiKey, prompt, refImageDataUrl, refImage2DataUrl, aspectRatio, imageSize, transparentBg, timeoutMs, signal }) {
+async function callGeminiApi({ modelId, apiKey, prompt, refImageDataUrl, refImage2DataUrl, extraRefImages, aspectRatio, imageSize, transparentBg, timeoutMs, signal }) {
   const parts = [];
   if (refImageDataUrl) {
     const m = refImageDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
@@ -11465,6 +12143,13 @@ async function callGeminiApi({ modelId, apiKey, prompt, refImageDataUrl, refImag
   if (refImage2DataUrl) {
     const m2 = refImage2DataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
     if (m2) parts.push({ inlineData: { mimeType: m2[1], data: m2[2] } });
+  }
+  if (Array.isArray(extraRefImages) && extraRefImages.length) {
+    for (const extraUrl of extraRefImages) {
+      if (typeof extraUrl !== 'string') continue;
+      const mx = extraUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+      if (mx) parts.push({ inlineData: { mimeType: mx[1], data: mx[2] } });
+    }
   }
   const isNB3 = isNanoBanana3Model(modelId);
   let effectivePrompt = prompt;
@@ -14543,9 +15228,17 @@ async function generateScene(seedOverride = null, triggerBtnId = null) {
     const built = await buildFinalPromptForGeneration((msg) => {
       loadingText.textContent = msg;
     }, { pid, modelId: modelObj.id });
-    const prompt = built.prompt;
     const effectiveNegativePrompt = built.translatedNegativeText || negativePrompt;
     const refBundle = resolveRefPayloadForModel(pid, modelObj.id);
+    const myCharApplied = myChar_applyToStudioRequest({
+      pid,
+      modelId: modelObj.id,
+      prompt: built.prompt,
+      ref1: refBundle.ref1,
+      ref2: refBundle.ref2
+    });
+    const prompt = myCharApplied.prompt;
+    const myCharExtraRefs = myCharApplied.extraRefImages;
     updatePromptPreview();
 
     for (let i = 0; i < totalCount; i++) {
@@ -14568,15 +15261,23 @@ async function generateScene(seedOverride = null, triggerBtnId = null) {
         });
       } else if (pid === 'gemini') {
         const useNb3 = isNanoBanana3Model(modelObj.id);
-        dataUrl = await callGeminiApi({
-          modelId: modelObj.id, apiKey, prompt,
-          refImageDataUrl: refBundle.ref1,
-          refImage2DataUrl: refBundle.ref2,
-          aspectRatio: aspect?.id,
-          imageSize: useNb3 ? (appState.geminiImageSize || '1K') : undefined,
-          transparentBg: useNb3 ? !!appState.geminiTransparentBg : false,
-          signal: singleAbortCtrl.signal
-        });
+        try {
+          dataUrl = await callGeminiApi({
+            modelId: modelObj.id, apiKey, prompt,
+            refImageDataUrl: refBundle.ref1,
+            refImage2DataUrl: refBundle.ref2,
+            extraRefImages: myCharExtraRefs,
+            aspectRatio: aspect?.id,
+            imageSize: useNb3 ? (appState.geminiImageSize || '1K') : undefined,
+            transparentBg: useNb3 ? !!appState.geminiTransparentBg : false,
+            signal: singleAbortCtrl.signal
+          });
+        } catch (gemErr) {
+          if (myCharExtraRefs && myCharExtraRefs.length && !(gemErr && gemErr.isUserCancelled)) {
+            gemErr.message = myChar_formatApiError(gemErr, myCharExtraRefs.length);
+          }
+          throw gemErr;
+        }
       } else if (pid === 'runpod') {
         dataUrl = await callRunPodApi({
           modelId: modelObj.id,
@@ -19330,6 +20031,7 @@ function updateProviderStudioUI() {
   warn.style.display = cfgErr ? 'block' : 'none';
   renderSmartRouteBar();
   syncEnglishPromptBoxUI();
+  if (typeof myChar_updateStudioNotice === 'function') myChar_updateStudioNotice();
 }
 
 function getModelUseCaseBadge(modelObj, pid) {
@@ -20487,9 +21189,20 @@ function exportBackupJson() {
     builtinStyleRefs: Object.values(appState.builtinStyleSamples || {}),
     scenes: appState.scenes
   };
+  const includeMyCharsToggle = document.getElementById('myChar_backupIncludeToggle');
+  const includeMyChars = includeMyCharsToggle ? !!includeMyCharsToggle.checked : true;
+  const myCharExportList = includeMyChars && Array.isArray(appState.myCharacters) ? appState.myCharacters : [];
+  if (includeMyChars) {
+    payload.my_characters = myCharExportList;
+  }
   downloadBlob(
     new Blob([JSON.stringify(payload)], { type: 'application/json' }),
     `SceneFlow_backup_${new Date().toISOString().slice(0, 10)}.json`
+  );
+  showToast(
+    includeMyChars
+      ? `JSONバックアップを書き出しました（マイキャラ ${myCharExportList.length}件含む）`
+      : 'JSONバックアップを書き出しました（マイキャラ除外）'
   );
 }
 
@@ -20627,6 +21340,18 @@ async function importBackupJson(event) {
       }
       appState.myStyles = await dbGetAllMyStyles();
     }
+    let restoredMyCharCount = 0;
+    const incomingMyChars = Array.isArray(data.my_characters)
+      ? data.my_characters
+      : (Array.isArray(data.myCharacters) ? data.myCharacters : null);
+    if (incomingMyChars !== null && typeof myChar_applySyncedCharacters === 'function') {
+      try {
+        const mcRes = await myChar_applySyncedCharacters(incomingMyChars);
+        restoredMyCharCount = mcRes.importedCount || 0;
+      } catch (mcErr) {
+        console.warn('[MyChar] Backup restore skipped due to error:', mcErr);
+      }
+    }
     if (Array.isArray(data.builtinStyleRefs)) {
       for (const ref of data.builtinStyleRefs) {
         if (ref && ref.tagId && typeof ref.dataUrl === 'string' && ref.dataUrl.startsWith('data:image/')) {
@@ -20653,7 +21378,8 @@ async function importBackupJson(event) {
     updateStatsUI();
     renderPromptVault();
     renderGallery();
-    showToast(`復元完了（画像 ${restoredCount}件 / 保管庫 ${(appState.promptVault || []).length}件）`);
+    const mcToastSeg = incomingMyChars !== null ? ` / マイキャラ ${restoredMyCharCount}件` : '';
+    showToast(`復元完了（画像 ${restoredCount}件${mcToastSeg} / 保管庫 ${(appState.promptVault || []).length}件）`);
   } catch (err) {
     showToast('復元エラー: ' + (err.message || 'JSONの読み込みに失敗しました'), true);
   } finally {
@@ -21461,6 +22187,7 @@ class InpaintMaskPainter {
         this.isDrawing = false;
         this.drawPointerId = null;
         this.lastPt = null;
+        if (typeof myChar_updateInpaintMaskBadge === 'function') myChar_updateInpaintMaskBadge();
       }
     };
 
@@ -21551,6 +22278,7 @@ class InpaintMaskPainter {
     if (btn) btn.disabled = disabled;
     const btnInline = document.getElementById('inpaintUndoBtnInline');
     if (btnInline) btnInline.disabled = disabled;
+    if (typeof myChar_updateInpaintMaskBadge === 'function') myChar_updateInpaintMaskBadge();
   }
 
   hasPainted() {
@@ -22012,6 +22740,7 @@ async function openInpaintModal(sourceType, sceneObj) {
 
   const painter = ensureInpaintPainter();
   painter.initForImage(src.width, src.height);
+  if (typeof myChar_updateInpaintMaskBadge === 'function') myChar_updateInpaintMaskBadge();
   setInpaintTool('pen');
   setInpaintBrushSizePreset('md');
 
@@ -22239,7 +22968,29 @@ async function runGeminiInpaint(sourceDataUrl, maskDataUrl, promptText, onStatus
       imageConfig.background = 'TRANSPARENT';
     }
 
-    if (prep.maskB64) {
+    const inpaintMyChar = typeof myChar_getSelected === 'function' ? myChar_getSelected('inpaint') : null;
+    if (inpaintMyChar) {
+      const charPayload = myChar_buildEditPayloadParts({
+        baseB64: prep.baseB64,
+        baseMime: 'image/png',
+        maskB64: prep.maskB64 || null,
+        character: inpaintMyChar,
+        mode: myChar_state.inpaintMode || 'replace',
+        userInstruction: promptText
+      });
+      usedHardMask = !!prep.maskB64;
+      const modeLabel = (myChar_state.inpaintMode === 'insert') ? '人物追加' : '人物差し替え';
+      const maskTag = usedHardMask ? 'マスク領域限定・' : '';
+      if (onStatus) onStatus(`Gemini (${modelId}) マイキャラ「${inpaintMyChar.name}」${modeLabel}を実行中（${maskTag}参照${charPayload.refCount}枚）…${scaleNote}`);
+      reqBody = {
+        contents: [{ parts: charPayload.parts }],
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+        generationConfig: {
+          responseModalities: ['TEXT', 'IMAGE'],
+          imageConfig
+        }
+      };
+    } else if (prep.maskB64) {
       usedHardMask = true;
       if (onStatus) onStatus(`Gemini (${modelId}) 公式ハードマスクで部分修正中…${scaleNote}`);
       const hardMaskInstruction = [
@@ -22668,7 +23419,8 @@ async function executeInpaint() {
   }
 
   const rawPrompt = (document.getElementById('inpaintPromptInput')?.value || '').trim();
-  if (!rawPrompt) {
+  const hasInpaintMyChar = isNb3GeminiInpaint && !!myChar_getSelected('inpaint');
+  if (!rawPrompt && !hasInpaintMyChar) {
     setInpaintError('修正指示プロンプトを入力してください（例：自然な笑顔に変える）。');
     showToast('修正指示を入力してください', true);
     return;
@@ -23632,7 +24384,8 @@ window.addEventListener('keydown', (e) => {
     modelPickerModal: closeModelPickerModal,
     inpaintModal: closeInpaintModal,
     hybridUpscaleModal: closeHybridUpscaleModal,
-    abCompareModal: closeAbCompareModal
+    abCompareModal: closeAbCompareModal,
+    myChar_modal: myChar_closeModal
   }[topModal.id];
   if (closer) closer();
   else topModal.classList.remove('open');
@@ -24092,17 +24845,27 @@ function updateStudioPreviewTabsUI() {
 
 async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, strength, onStatus, signal = null }) {
   try {
+    const myCharApplied = myChar_applyToStudioRequest({
+      pid,
+      modelId,
+      prompt,
+      ref1: refImageDataUrl,
+      ref2: refImage2DataUrl
+    });
+    const effectivePrompt = myCharApplied.prompt;
+    const myCharExtraRefs = myCharApplied.extraRefImages;
     if (pid === 'alibaba') {
       return await callAlibabaApi({
-        modelId, apiKey, prompt, negativePrompt,
+        modelId, apiKey, prompt: effectivePrompt, negativePrompt,
         refImageDataUrl, refImage2DataUrl, seed, aspect, onStatus, signal
       });
     }
     if (pid === 'gemini') {
       const useNb3 = isNanoBanana3Model(modelId);
       return await callGeminiApi({
-        modelId, apiKey, prompt,
+        modelId, apiKey, prompt: effectivePrompt,
         refImageDataUrl, refImage2DataUrl,
+        extraRefImages: myCharExtraRefs,
         aspectRatio: aspect?.id,
         imageSize: useNb3 ? (appState.geminiImageSize || '1K') : undefined,
         transparentBg: useNb3 ? !!appState.geminiTransparentBg : false,
@@ -24112,7 +24875,7 @@ async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativeP
     if (pid === 'runpod') {
       return await callRunPodApi({
         modelId,
-        prompt,
+        prompt: effectivePrompt,
         seed,
         aspect,
         refImageDataUrl,
@@ -24122,7 +24885,7 @@ async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativeP
       });
     }
     return await callFalApi({
-      modelId, apiKey, prompt, negativePrompt,
+      modelId, apiKey, prompt: effectivePrompt, negativePrompt,
       refImageDataUrl, refImage2DataUrl, seed, aspect, strength, onStatus, signal
     });
   } catch (err) {
@@ -25126,6 +25889,7 @@ async function initApp() {
   appState.scenes = (await dbGetAll()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   appState.myStyles = await dbGetAllMyStyles();
   appState.builtinStyleSamples = await dbGetAllBuiltinStyleRefs();
+  appState.myCharacters = await myChar_dbGetAll();
 
   document.getElementById('alibabaApiKeyInput').value = appState.alibabaApiKey;
   document.getElementById('alibabaBaseUrlInput').value = appState.alibabaBaseUrl;
@@ -25147,6 +25911,7 @@ async function initApp() {
   applyEditorPanelsCollapseUI();
   renderNegativePresetChips();
   renderStudioStyleKitBar();
+  if (typeof myChar_initUI === 'function') myChar_initUI();
   renderRealismModes();
   renderStylePresets();
   renderRecipePresets();
@@ -30249,6 +31014,1320 @@ async function nb3Svg_applyPngToPreview() {
   } catch (e) {
     showToast('メインプレビューへの反映に失敗しました: ' + (e.message || e), true);
   }
+}
+
+
+/* ==========================================================================
+   MY CHARACTERS (マイキャラ機能 Step 1) - Scoped myChar_ Module
+   ========================================================================== */
+const myChar_MAX_IMAGES = 5;
+const myChar_EDIT_MAX_REFS = 4;
+const myChar_IMG_MAX_EDGE = 896;
+const myChar_THUMB_MAX_EDGE = 256;
+const myChar_WEBP_QUALITY = 0.8;
+const myChar_FLASH_MODEL = 'gemini-3.5-flash-lite';
+
+const myChar_state = {
+  modalContext: 'studio', // 'studio' | 'editor' | 'inpaint'
+  editingId: null,
+  draftImages: [], // [{ id, dataUrl, width, height }]
+  studioSelectedId: '',
+  editorSelectedId: '',
+  editorMode: 'replace', // 'replace' | 'insert'
+  inpaintSelectedId: '',
+  inpaintMode: 'replace', // 'replace' | 'insert'
+  extracting: false,
+  editorBusy: false,
+  editorResult: null, // { dataUrl, width, height, charName, mode, instruction, beforeDataUrl, saved }
+  dropBound: false
+};
+
+function myChar_dbGetAll() {
+  if (!db) return Promise.resolve([]);
+  return new Promise((res) => {
+    try {
+      if (!db.objectStoreNames.contains(MY_CHARS_STORE_NAME)) { res([]); return; }
+      const req = db.transaction(MY_CHARS_STORE_NAME, 'readonly').objectStore(MY_CHARS_STORE_NAME).getAll();
+      req.onsuccess = () => {
+        const rows = Array.isArray(req.result) ? req.result : [];
+        rows.sort((a, b) => String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || '')));
+        res(rows);
+      };
+      req.onerror = () => res([]);
+    } catch (e) { res([]); }
+  });
+}
+
+function myChar_dbPut(record) {
+  if (!db) return Promise.resolve();
+  return new Promise((res, rej) => {
+    try {
+      const tx = db.transaction(MY_CHARS_STORE_NAME, 'readwrite');
+      tx.objectStore(MY_CHARS_STORE_NAME).put(record);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error || new Error('マイキャラの保存に失敗しました'));
+    } catch (e) { rej(e); }
+  });
+}
+
+function myChar_dbDelete(id) {
+  if (!db) return Promise.resolve();
+  return new Promise((res, rej) => {
+    try {
+      const tx = db.transaction(MY_CHARS_STORE_NAME, 'readwrite');
+      tx.objectStore(MY_CHARS_STORE_NAME).delete(id);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error || new Error('マイキャラの削除に失敗しました'));
+    } catch (e) { rej(e); }
+  });
+}
+
+function myChar_getById(id) {
+  if (!id || !Array.isArray(appState.myCharacters)) return null;
+  return appState.myCharacters.find(c => c && c.id === id) || null;
+}
+
+function myChar_getSelected(context) {
+  const id = context === 'editor'
+    ? myChar_state.editorSelectedId
+    : (context === 'inpaint' ? myChar_state.inpaintSelectedId : myChar_state.studioSelectedId);
+  return myChar_getById(id);
+}
+
+function myChar_encodeCanvasWebpOrJpeg(canvas, quality = myChar_WEBP_QUALITY) {
+  let dataUrl = '';
+  try {
+    dataUrl = canvas.toDataURL('image/webp', quality);
+  } catch (_) {}
+  if (!dataUrl || !dataUrl.startsWith('data:image/webp')) {
+    dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+  }
+  return dataUrl;
+}
+
+async function myChar_resizeDataUrlToWebp(sourceDataUrl, maxEdge, quality = myChar_WEBP_QUALITY) {
+  const img = await loadImage(sourceDataUrl);
+  const srcW = img.naturalWidth || img.width || 1;
+  const srcH = img.naturalHeight || img.height || 1;
+  const longest = Math.max(srcW, srcH);
+  const scale = longest > maxEdge ? (maxEdge / longest) : 1;
+  const outW = Math.max(1, Math.round(srcW * scale));
+  const outH = Math.max(1, Math.round(srcH * scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = outW;
+  canvas.height = outH;
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, outW, outH);
+  const dataUrl = myChar_encodeCanvasWebpOrJpeg(canvas, quality);
+  return { dataUrl, width: outW, height: outH };
+}
+
+async function myChar_compressImageFile(file) {
+  let rawDataUrl = '';
+  if (typeof decodeUploadedImageFile === 'function') {
+    const decoded = await decodeUploadedImageFile(file, 1600);
+    rawDataUrl = typeof decoded === 'string' ? decoded : (decoded && decoded.dataUrl ? decoded.dataUrl : '');
+  }
+  if (!rawDataUrl) {
+    rawDataUrl = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('画像ファイルの読み込みに失敗しました'));
+      reader.readAsDataURL(file);
+    });
+  }
+  const resized = await myChar_resizeDataUrlToWebp(rawDataUrl, myChar_IMG_MAX_EDGE, myChar_WEBP_QUALITY);
+  return {
+    id: 'mci_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+    dataUrl: resized.dataUrl,
+    width: resized.width,
+    height: resized.height
+  };
+}
+
+async function myChar_makeThumbnailFromDataUrl(dataUrl) {
+  const res = await myChar_resizeDataUrlToWebp(dataUrl, myChar_THUMB_MAX_EDGE, myChar_WEBP_QUALITY);
+  return res.dataUrl;
+}
+
+function myChar_formatApiError(err, refCount = 0) {
+  const raw = String((err && err.message) || err || '');
+  const low = raw.toLowerCase();
+  if (low.includes('セーフティ') || low.includes('safety') || low.includes('prohibited') || low.includes('blocked') || low.includes('recitation')) {
+    return `セーフティフィルタにより生成がブロックされました。指示文や参照写真の組み合わせを調整してお試しください。\n（詳細: ${raw.slice(0, 140)}）`;
+  }
+  if (low.includes('413') || low.includes('payload') || low.includes('too large') || low.includes('request size') || low.includes('exceeds')) {
+    return `送信データサイズが上限を超えました。マイキャラの参照写真を2〜3枚に減らしてから再試行してください。\n（詳細: ${raw.slice(0, 140)}）`;
+  }
+  if (low.includes('429') || low.includes('resource_exhausted') || low.includes('quota') || low.includes('rate limit')) {
+    return `Gemini APIの利用上限（レート制限）に達しました。しばらく待ってから再試行してください。\n（詳細: ${raw.slice(0, 140)}）`;
+  }
+  if (low.includes('timeout') || low.includes('タイムアウト') || low.includes('aborterror')) {
+    const hint = refCount >= 4 ? '参照写真を2〜3枚に減らすか、' : '';
+    return `処理がタイムアウトしました。${hint}通信環境を確認して再試行してください。`;
+  }
+  return raw || 'Nano Banana 3での処理に失敗しました。';
+}
+
+function myChar_applyToStudioRequest({ pid, modelId, prompt, ref1, ref2 }) {
+  const char = myChar_getSelected('studio');
+  if (!char) {
+    return { prompt, extraRefImages: [] };
+  }
+  const cleanName = String(char.name || 'Character').trim();
+  const profile = String(char.identityProfile || '').trim();
+  const note = String(char.defaultNote || '').trim();
+  const isNb3 = pid === 'gemini' && typeof isNanoBanana3Model === 'function' && isNanoBanana3Model(modelId);
+
+  if (isNb3 && Array.isArray(char.images) && char.images.length > 0) {
+    const extraRefImages = char.images.slice(0, myChar_MAX_IMAGES).map(x => x.dataUrl).filter(Boolean);
+    if (extraRefImages.length > 0) {
+      const existingCount = (ref1 ? 1 : 0) + (ref2 ? 1 : 0);
+      const startIdx = existingCount + 1;
+      const endIdx = existingCount + extraRefImages.length;
+      const imgRange = startIdx === endIdx
+        ? `Image ${startIdx} is a reference photo`
+        : `Images ${startIdx} to ${endIdx} are reference photos`;
+      const refPronoun = startIdx === endIdx ? 'this reference photo' : 'these reference photos';
+      const profileSeg = profile ? ` Character profile: ${profile}.` : '';
+      const noteSeg = note ? ` Additional character notes: ${note}.` : '';
+      const prefix = `${imgRange} of the character "${cleanName}". Strictly preserve the exact facial identity, facial structure, hairstyle, and likeness from ${refPronoun}.${profileSeg}${noteSeg} Generate the following scene featuring "${cleanName}": `;
+      return {
+        prompt: `${prefix}${prompt || ''}`,
+        extraRefImages
+      };
+    }
+  }
+
+  // Non-NB3 fallback: never inject multi-images, safely inject identityProfile text only
+  const fallbackParts = [];
+  if (profile) {
+    fallbackParts.push(`Character "${cleanName}" appearance: ${profile}`);
+  } else {
+    fallbackParts.push(`Character "${cleanName}"`);
+  }
+  if (note) fallbackParts.push(`Notes: ${note}`);
+  return {
+    prompt: `${fallbackParts.join('. ')}. ${prompt || ''}`,
+    extraRefImages: []
+  };
+}
+
+function myChar_buildEditPayloadParts({ baseB64, baseMime = 'image/png', maskB64 = null, character, mode = 'replace', userInstruction = '' }) {
+  const parts = [];
+  if (maskB64) {
+    parts.push({ inlineData: { mimeType: baseMime, data: baseB64 }, imageMetadata: { referenceType: 'BASE_IMAGE' } });
+    parts.push({ inlineData: { mimeType: 'image/png', data: maskB64 }, imageMetadata: { referenceType: 'MASK' } });
+  } else {
+    parts.push({ inlineData: { mimeType: baseMime, data: baseB64 } });
+  }
+
+  const refList = (Array.isArray(character?.images) ? character.images : [])
+    .slice(0, myChar_EDIT_MAX_REFS)
+    .map(x => x && x.dataUrl)
+    .filter(Boolean);
+
+  let addedRefs = 0;
+  for (const dataUrl of refList) {
+    const m = dataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+    if (m) {
+      parts.push({ inlineData: { mimeType: m[1], data: m[2] } });
+      addedRefs++;
+    }
+  }
+
+  const startIdx = maskB64 ? 3 : 2;
+  const endIdx = startIdx + Math.max(0, addedRefs - 1);
+  const refSpan = addedRefs <= 1
+    ? `Image ${startIdx}`
+    : `Images ${startIdx} to ${endIdx}`;
+  const refLabel = addedRefs <= 1
+    ? `${refSpan} is a reference photo`
+    : `${refSpan} are reference photos`;
+
+  const cleanName = String(character?.name || 'Character').trim();
+  const profile = String(character?.identityProfile || '').trim();
+  const profileParens = profile ? ` (${profile})` : '';
+  const note = String(character?.defaultNote || '').trim();
+  const noteLine = note ? ` Additional notes: ${note}.` : '';
+  const extraInst = String(userInstruction || '').trim();
+
+  let promptText = '';
+  if (maskB64) {
+    if (mode === 'insert') {
+      promptText = `Image 1 is the BASE PHOTO. Image 2 is the BINARY MASK (white/painted area = insertion zone, black/unpainted area = strictly preserve unchanged). ${refLabel} of the character "${cleanName}"${profileParens}. Naturally insert "${cleanName}" ONLY within the masked area of Image 1, strictly preserving the exact facial identity from ${refSpan} while matching the perspective, scale, lighting, and shadows of Image 1. Do not alter anything outside the masked area.${noteLine}`;
+    } else {
+      promptText = `Image 1 is the BASE PHOTO. Image 2 is the BINARY MASK (white/painted area = edit target, black/unpainted area = strictly preserve unchanged). ${refLabel} of the character "${cleanName}"${profileParens}. Replace ONLY the person/subject inside the masked area of Image 1 with "${cleanName}", strictly preserving the exact facial identity from ${refSpan}. Keep every pixel outside the mask—including other people, background, and composition—completely unchanged. Match the lighting, color tone, shadows, and camera angle of Image 1 naturally.${noteLine}`;
+    }
+  } else if (mode === 'insert') {
+    promptText = `Image 1 is the BASE PHOTO to edit. ${refLabel} of the character "${cleanName}"${profileParens}. Naturally insert "${cleanName}" into the scene of Image 1, strictly preserving the exact facial identity from ${refSpan} while matching the lighting, perspective, shadows, and atmosphere of Image 1.${noteLine}`;
+  } else {
+    promptText = `Image 1 is the BASE PHOTO to edit. ${refLabel} of the character "${cleanName}"${profileParens}. Replace the target person in Image 1 with "${cleanName}", strictly preserving the exact facial identity from ${refSpan} while matching the lighting, color tone, camera angle, shadows, and background of Image 1 naturally.${noteLine}`;
+  }
+
+  if (extraInst) {
+    promptText += `\nUser instruction: ${extraInst}`;
+  }
+
+  parts.push({ text: promptText });
+  return { parts, refCount: addedRefs, promptText };
+}
+
+function myChar_initUI() {
+  if (!Array.isArray(appState.myCharacters)) appState.myCharacters = [];
+  myChar_bindDropZone();
+  myChar_refreshAllUI();
+}
+
+function myChar_bindDropZone() {
+  if (myChar_state.dropBound) return;
+  const dz = document.getElementById('myChar_dropZone');
+  if (!dz) return;
+  myChar_state.dropBound = true;
+  dz.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dz.classList.add('dragover');
+  });
+  dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+  dz.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dz.classList.remove('dragover');
+    const files = Array.from(e.dataTransfer?.files || []).filter(f => f.type.startsWith('image/') || /\.(heic|heif|webp|png|jpe?g)$/i.test(f.name));
+    if (files.length) myChar_addFilesToDraft(files);
+  });
+}
+
+function myChar_refreshAllUI() {
+  const list = Array.isArray(appState.myCharacters) ? appState.myCharacters : [];
+  // Clear stale selections if deleted
+  if (myChar_state.studioSelectedId && !myChar_getById(myChar_state.studioSelectedId)) myChar_state.studioSelectedId = '';
+  if (myChar_state.editorSelectedId && !myChar_getById(myChar_state.editorSelectedId)) myChar_state.editorSelectedId = '';
+  if (myChar_state.inpaintSelectedId && !myChar_getById(myChar_state.inpaintSelectedId)) myChar_state.inpaintSelectedId = '';
+
+  const populateSelect = (elId, selectedId, emptyLabel) => {
+    const sel = document.getElementById(elId);
+    if (!sel) return;
+    sel.innerHTML = `<option value="">${escapeHtml(emptyLabel)}</option>` +
+      list.map(c => `<option value="${escapeAttr(c.id)}">${escapeHtml(c.name)} (${(c.images || []).length}枚)</option>`).join('');
+    sel.value = selectedId || '';
+  };
+
+  populateSelect('myChar_studioSelect', myChar_state.studioSelectedId, 'なし（使用しない）');
+  populateSelect('myChar_editorSelect', myChar_state.editorSelectedId, 'マイキャラを選択…');
+  populateSelect('myChar_inpaintSelect', myChar_state.inpaintSelectedId, 'なし（通常修正）');
+
+  myChar_syncBarVisuals('studio', myChar_state.studioSelectedId);
+  myChar_syncBarVisuals('editor', myChar_state.editorSelectedId);
+  myChar_syncBarVisuals('inpaint', myChar_state.inpaintSelectedId);
+  myChar_updateStudioNotice();
+  myChar_updateBackupMetaBadge();
+  myChar_renderList();
+}
+
+function myChar_syncBarVisuals(ctx, selectedId) {
+  const char = myChar_getById(selectedId);
+  const thumbEl = document.getElementById(`myChar_${ctx}Thumb`);
+  const clearBtn = document.getElementById(`myChar_${ctx}ClearBtn`);
+  if (thumbEl) {
+    if (char && (char.thumbnail || char.images?.[0]?.dataUrl)) {
+      thumbEl.src = char.thumbnail || char.images[0].dataUrl;
+      thumbEl.classList.add('visible');
+    } else {
+      thumbEl.src = '';
+      thumbEl.classList.remove('visible');
+    }
+  }
+  if (clearBtn) {
+    clearBtn.style.display = char ? '' : 'none';
+  }
+  if (ctx === 'editor') {
+    const modeRow = document.getElementById('myChar_editorModeRow');
+    if (modeRow) modeRow.classList.toggle('visible', !!char);
+    const sumEl = document.getElementById('myChar_editorSummary');
+    if (sumEl) {
+      sumEl.textContent = char
+        ? `${char.name}（${myChar_state.editorMode === 'insert' ? '追加' : '差し替え'}）`
+        : '未選択';
+    }
+  }
+  if (ctx === 'inpaint') {
+    const modeRow = document.getElementById('myChar_inpaintModeRow');
+    if (modeRow) modeRow.classList.toggle('visible', !!char);
+    const noticeEl = document.getElementById('myChar_inpaintNotice');
+    if (noticeEl) noticeEl.classList.toggle('visible', !!char);
+    myChar_updateInpaintMaskBadge();
+  }
+}
+
+function myChar_updateStudioNotice() {
+  const noticeEl = document.getElementById('myChar_studioNotice');
+  if (!noticeEl) return;
+  const char = myChar_getSelected('studio');
+  if (!char) {
+    noticeEl.classList.remove('visible');
+    return;
+  }
+  const pid = typeof getActiveProviderId === 'function' ? getActiveProviderId() : 'gemini';
+  const m = typeof getActiveModelObj === 'function' ? getActiveModelObj(pid) : null;
+  const isNb3 = pid === 'gemini' && typeof isNanoBanana3Model === 'function' && isNanoBanana3Model(m?.id);
+  noticeEl.classList.toggle('visible', !isNb3);
+}
+
+function myChar_onStudioSelectChange(id) {
+  myChar_state.studioSelectedId = id || '';
+  myChar_syncBarVisuals('studio', myChar_state.studioSelectedId);
+  myChar_updateStudioNotice();
+}
+
+function myChar_onEditorSelectChange(id) {
+  myChar_state.editorSelectedId = id || '';
+  myChar_syncBarVisuals('editor', myChar_state.editorSelectedId);
+}
+
+function myChar_onInpaintSelectChange(id) {
+  myChar_state.inpaintSelectedId = id || '';
+  myChar_syncBarVisuals('inpaint', myChar_state.inpaintSelectedId);
+}
+
+function myChar_clearSelection(ctx) {
+  if (ctx === 'studio') myChar_onStudioSelectChange('');
+  else if (ctx === 'editor') myChar_onEditorSelectChange('');
+  else if (ctx === 'inpaint') myChar_onInpaintSelectChange('');
+  const sel = document.getElementById(`myChar_${ctx}Select`);
+  if (sel) sel.value = '';
+}
+
+function myChar_setCompositeMode(ctx, mode) {
+  const norm = mode === 'insert' ? 'insert' : 'replace';
+  if (ctx === 'editor') myChar_state.editorMode = norm;
+  else if (ctx === 'inpaint') myChar_state.inpaintMode = norm;
+  const row = document.getElementById(`myChar_${ctx}ModeRow`);
+  if (row) {
+    row.querySelectorAll('.myChar_modeChip').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mode === norm);
+    });
+  }
+  if (ctx === 'editor') myChar_syncBarVisuals('editor', myChar_state.editorSelectedId);
+}
+
+function myChar_toggleEditorAccordion() {
+  const acc = document.getElementById('myChar_editorAcc');
+  if (acc) acc.classList.toggle('collapsed');
+}
+
+function myChar_openModal(context = 'studio') {
+  myChar_state.modalContext = context || 'studio';
+  myChar_bindDropZone();
+  myChar_renderList();
+  myChar_renderDraftImages();
+  const modal = document.getElementById('myChar_modal');
+  if (modal) modal.classList.add('open');
+}
+
+function myChar_closeModal() {
+  const modal = document.getElementById('myChar_modal');
+  if (modal) modal.classList.remove('open');
+}
+
+function myChar_renderList() {
+  const container = document.getElementById('myChar_listContainer');
+  const countEl = document.getElementById('myChar_listCount');
+  const list = Array.isArray(appState.myCharacters) ? appState.myCharacters : [];
+  if (countEl) countEl.textContent = `${list.length}件`;
+  if (!container) return;
+
+  if (!list.length) {
+    container.innerHTML = '<div class="myChar_emptyState">まだマイキャラが登録されていません。<br>右側のフォームから写真1〜5枚を登録してください。</div>';
+    return;
+  }
+
+  const activeId = myChar_state.modalContext === 'editor'
+    ? myChar_state.editorSelectedId
+    : (myChar_state.modalContext === 'inpaint' ? myChar_state.inpaintSelectedId : myChar_state.studioSelectedId);
+
+  container.innerHTML = list.map(c => {
+    const thumb = c.thumbnail || c.images?.[0]?.dataUrl || '';
+    const imgCount = Array.isArray(c.images) ? c.images.length : 0;
+    const hasProfile = !!(c.identityProfile && c.identityProfile.trim());
+    const isSel = c.id === activeId;
+    return `
+      <div class="myChar_card ${isSel ? 'selected' : ''}">
+        <img class="myChar_cardThumb" src="${escapeAttr(thumb)}" alt="${escapeAttr(c.name)}">
+        <div class="myChar_cardInfo">
+          <div class="myChar_cardName">${escapeHtml(c.name)}</div>
+          <div class="myChar_cardBadges">
+            <span class="myChar_badge">写真 ${imgCount}枚</span>
+            <span class="myChar_badge ${hasProfile ? 'ok' : 'warn'}">${hasProfile ? 'プロファイル済' : '未抽出'}</span>
+          </div>
+        </div>
+        <div class="myChar_cardBtns">
+          <button type="button" class="btn ${isSel ? 'btn-primary' : 'btn-secondary'} btn-xs" onclick="myChar_selectFromModal('${escapeAttr(c.id)}')">${isSel ? '選択中' : '選択'}</button>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="btn btn-outline btn-xs" onclick="myChar_loadIntoForm('${escapeAttr(c.id)}')">編集</button>
+            <button type="button" class="btn btn-outline btn-xs" onclick="myChar_confirmDelete('${escapeAttr(c.id)}')">削除</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function myChar_selectFromModal(id) {
+  const ctx = myChar_state.modalContext || 'studio';
+  if (ctx === 'editor') myChar_onEditorSelectChange(id);
+  else if (ctx === 'inpaint') myChar_onInpaintSelectChange(id);
+  else myChar_onStudioSelectChange(id);
+  const sel = document.getElementById(`myChar_${ctx}Select`);
+  if (sel) sel.value = id;
+  myChar_renderList();
+  const c = myChar_getById(id);
+  if (c) showToast(`マイキャラ「${c.name}」を選択しました`);
+  myChar_closeModal();
+}
+
+function myChar_resetForm() {
+  myChar_state.editingId = null;
+  myChar_state.draftImages = [];
+  const titleEl = document.getElementById('myChar_formTitle');
+  const cancelBtn = document.getElementById('myChar_cancelEditBtn');
+  const nameEl = document.getElementById('myChar_nameInput');
+  const idEl = document.getElementById('myChar_identityInput');
+  const noteEl = document.getElementById('myChar_noteInput');
+  const stEl = document.getElementById('myChar_extractStatus');
+  if (titleEl) titleEl.textContent = '新規マイキャラ登録';
+  if (cancelBtn) cancelBtn.style.display = 'none';
+  if (nameEl) nameEl.value = '';
+  if (idEl) idEl.value = '';
+  if (noteEl) noteEl.value = '';
+  if (stEl) { stEl.textContent = ''; stEl.style.display = 'none'; }
+  myChar_discardTurnaroundSheet();
+  myChar_resetExtractBtnCue();
+  myChar_renderDraftImages();
+}
+
+function myChar_loadIntoForm(id) {
+  const c = myChar_getById(id);
+  if (!c) return;
+  myChar_state.editingId = c.id;
+  myChar_state.draftImages = (c.images || []).map(x => ({ ...x }));
+  const titleEl = document.getElementById('myChar_formTitle');
+  const cancelBtn = document.getElementById('myChar_cancelEditBtn');
+  const nameEl = document.getElementById('myChar_nameInput');
+  const idEl = document.getElementById('myChar_identityInput');
+  const noteEl = document.getElementById('myChar_noteInput');
+  if (titleEl) titleEl.textContent = `編集中：${c.name}`;
+  if (cancelBtn) cancelBtn.style.display = '';
+  if (nameEl) nameEl.value = c.name || '';
+  if (idEl) idEl.value = c.identityProfile || '';
+  if (noteEl) noteEl.value = c.defaultNote || '';
+  myChar_discardTurnaroundSheet();
+  myChar_resetExtractBtnCue();
+  myChar_renderDraftImages();
+}
+
+async function myChar_handleFileInput(event) {
+  const files = Array.from(event.target?.files || []);
+  if (event.target) event.target.value = '';
+  if (!files.length) return;
+  await myChar_addFilesToDraft(files);
+}
+
+async function myChar_addFilesToDraft(files) {
+  const remaining = myChar_MAX_IMAGES - myChar_state.draftImages.length;
+  if (remaining <= 0) {
+    showToast(`参照写真は最大${myChar_MAX_IMAGES}枚までです`, true);
+    return;
+  }
+  const toProcess = files.slice(0, remaining);
+  if (files.length > remaining) {
+    showToast(`上限${myChar_MAX_IMAGES}枚のため、先頭${remaining}枚のみ追加します`);
+  }
+  for (const file of toProcess) {
+    try {
+      const compressed = await myChar_compressImageFile(file);
+      myChar_state.draftImages.push(compressed);
+    } catch (e) {
+      showToast(`「${file.name}」の読み込みに失敗しました: ${e.message || e}`, true);
+    }
+  }
+  myChar_renderDraftImages();
+}
+
+function myChar_removeDraftImage(idx) {
+  myChar_state.draftImages.splice(idx, 1);
+  myChar_renderDraftImages();
+}
+
+function myChar_makeDraftImageFirst(idx) {
+  if (idx <= 0 || idx >= myChar_state.draftImages.length) return;
+  const [picked] = myChar_state.draftImages.splice(idx, 1);
+  myChar_state.draftImages.unshift(picked);
+  myChar_renderDraftImages();
+}
+
+function myChar_renderDraftImages() {
+  const grid = document.getElementById('myChar_imgGrid');
+  const badge = document.getElementById('myChar_imgCountBadge');
+  const imgs = myChar_state.draftImages;
+  if (badge) badge.textContent = `${imgs.length} / ${myChar_MAX_IMAGES} 枚`;
+  myChar_updateTurnaroundBtn();
+  if (!grid) return;
+  if (!imgs.length) {
+    grid.innerHTML = '';
+    return;
+  }
+  grid.innerHTML = imgs.map((img, idx) => `
+    <div class="myChar_imgTile">
+      <img src="${escapeAttr(img.dataUrl)}" alt="参照${idx + 1}">
+      <span class="myChar_imgTileTag">${idx === 0 ? '★サムネ' : `#${idx + 1}`}</span>
+      <div class="myChar_imgTileActions">
+        ${idx > 0 ? `<button type="button" class="myChar_imgTileBtn" onclick="myChar_makeDraftImageFirst(${idx})" title="1枚目（サムネイル）にする">★先頭</button>` : '<span style="font-size:0.62rem;color:#94a3b8;padding:2px 3px;">1枚目</span>'}
+        <button type="button" class="myChar_imgTileBtn del" onclick="myChar_removeDraftImage(${idx})" title="削除">×</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function myChar_extractIdentityProfile(silent = false) {
+  if (myChar_state.extracting) return '';
+  if (!myChar_state.draftImages.length) {
+    if (!silent) showToast('先に参照写真を1枚以上アップロードしてください', true);
+    return '';
+  }
+  const apiKey = (typeof getActiveApiKey === 'function' ? getActiveApiKey('gemini') : appState.geminiApiKey || '').trim();
+  if (!apiKey) {
+    if (!silent) showToast('設定画面で Gemini APIキーを登録してください', true);
+    return '';
+  }
+
+  const btn = document.getElementById('myChar_extractBtn');
+  const statusEl = document.getElementById('myChar_extractStatus');
+  myChar_state.extracting = true;
+  if (btn) { btn.disabled = true; btn.textContent = '✨ 抽出中…'; }
+  if (statusEl) { statusEl.textContent = `Gemini (${myChar_FLASH_MODEL}) で外見特徴を解析中…`; statusEl.style.display = 'block'; }
+
+  try {
+    const parts = [];
+    for (const item of myChar_state.draftImages.slice(0, myChar_MAX_IMAGES)) {
+      const m = item.dataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+      if (m) parts.push({ inlineData: { mimeType: m[1], data: m[2] } });
+    }
+    parts.push({
+      text: [
+        'Analyze these reference photos of the same character/person and write a concise, objective English Identity Anchor description (100 to 150 words) for consistent image generation.',
+        'Include: approximate age, gender presentation, face shape, eyes (shape/color), eyebrows, nose, lips, skin tone, hair (color, length, texture, style), notable permanent features (e.g., glasses, freckles, facial hair), and general build.',
+        'Exclude temporary clothing, poses, expressions, or backgrounds. Output ONLY the plain English description paragraph without markdown or headings.'
+      ].join('\n')
+    });
+
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(myChar_FLASH_MODEL)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts }],
+        safetySettings: typeof GEMINI_RELAXED_SAFETY_SETTINGS !== 'undefined' ? GEMINI_RELAXED_SAFETY_SETTINGS : undefined,
+        generationConfig: { temperature: 0.2, maxOutputTokens: 320 }
+      })
+    }, 'gemini', 45000);
+
+    const text = (data?.candidates?.[0]?.content?.parts || [])
+      .filter(p => p && !p.thought && typeof p.text === 'string')
+      .map(p => p.text)
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (!text) throw new Error('外見プロファイルのテキストを取得できませんでした');
+
+    const inputEl = document.getElementById('myChar_identityInput');
+    if (inputEl) inputEl.value = text;
+    if (typeof estimateGeminiFlashTextCost === 'function' && data?.usageMetadata) {
+      appState.estCost = (appState.estCost || 0) + estimateGeminiFlashTextCost(data.usageMetadata);
+      if (typeof saveMeta === 'function') saveMeta();
+      if (typeof updateStatsUI === 'function') updateStatsUI();
+    }
+    if (statusEl) { statusEl.textContent = '✓ 外見プロファイルを抽出しました（必要に応じて手動編集できます）'; statusEl.style.display = 'block'; }
+    if (!silent) showToast('外見プロファイルを抽出しました');
+    return text;
+  } catch (e) {
+    const msg = myChar_formatApiError(e, myChar_state.draftImages.length);
+    if (statusEl) { statusEl.textContent = '抽出失敗: ' + msg; statusEl.style.display = 'block'; }
+    if (!silent) showToast('外見プロファイルの抽出に失敗しました', true);
+    return '';
+  } finally {
+    myChar_state.extracting = false;
+    myChar_resetExtractBtnCue();
+    if (btn) { btn.disabled = false; }
+  }
+}
+
+async function myChar_saveForm() {
+  const nameEl = document.getElementById('myChar_nameInput');
+  const idEl = document.getElementById('myChar_identityInput');
+  const noteEl = document.getElementById('myChar_noteInput');
+  const autoChk = document.getElementById('myChar_autoExtractOnSave');
+  const saveBtn = document.getElementById('myChar_saveBtn');
+
+  const name = (nameEl?.value || '').trim();
+  if (!name) {
+    showToast('キャラクター名を入力してください', true);
+    return;
+  }
+  if (!myChar_state.draftImages.length) {
+    showToast('参照写真を1枚以上アップロードしてください', true);
+    return;
+  }
+
+  if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = '保存中…'; }
+  try {
+    let identityProfile = (idEl?.value || '').trim();
+    const apiKey = (typeof getActiveApiKey === 'function' ? getActiveApiKey('gemini') : appState.geminiApiKey || '').trim();
+    if (!identityProfile && autoChk && autoChk.checked && apiKey) {
+      identityProfile = await myChar_extractIdentityProfile(true);
+    }
+
+    const nowIso = new Date().toISOString();
+    const existing = myChar_state.editingId ? myChar_getById(myChar_state.editingId) : null;
+    const thumbnail = await myChar_makeThumbnailFromDataUrl(myChar_state.draftImages[0].dataUrl);
+
+    const record = {
+      id: existing ? existing.id : ('mychar_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
+      name: name.slice(0, 40),
+      images: myChar_state.draftImages.slice(0, myChar_MAX_IMAGES),
+      thumbnail,
+      identityProfile,
+      defaultNote: (noteEl?.value || '').trim().slice(0, 140),
+      createdAt: existing ? existing.createdAt : nowIso,
+      updatedAt: nowIso
+    };
+
+    await myChar_dbPut(record);
+    appState.myCharacters = await myChar_dbGetAll();
+    myChar_resetForm();
+    myChar_refreshAllUI();
+    showToast(`マイキャラ「${record.name}」を保存しました`);
+  } catch (e) {
+    showToast('マイキャラの保存に失敗しました: ' + (e.message || e), true);
+  } finally {
+    if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = '💾 マイキャラを保存'; }
+  }
+}
+
+function myChar_confirmDelete(id) {
+  const c = myChar_getById(id);
+  if (!c) return;
+  const doDelete = async () => {
+    try {
+      await myChar_dbDelete(id);
+      if (myChar_state.editingId === id) myChar_resetForm();
+      appState.myCharacters = await myChar_dbGetAll();
+      myChar_refreshAllUI();
+      showToast(`マイキャラ「${c.name}」を削除しました`);
+    } catch (e) {
+      showToast('削除に失敗しました: ' + (e.message || e), true);
+    }
+  };
+  if (typeof confirmAction === 'function') {
+    confirmAction(`マイキャラ「${c.name}」を削除しますか？`, doDelete);
+  } else {
+    doDelete();
+  }
+}
+
+// ==========================================================================
+// Image Edit Tab (#view-editor) Direct My Character Replace / Insert (NB3)
+// ==========================================================================
+function myChar_setEditorStatus(msg) {
+  const el = document.getElementById('myChar_editorStatus');
+  if (!el) return;
+  el.textContent = msg || '';
+  el.classList.toggle('visible', !!msg);
+}
+
+function myChar_setEditorError(msg) {
+  const el = document.getElementById('myChar_editorError');
+  if (!el) return;
+  el.textContent = msg || '';
+  el.classList.toggle('visible', !!msg);
+}
+
+async function myChar_runEditorComposite() {
+  if (myChar_state.editorBusy) return;
+  const char = myChar_getSelected('editor');
+  if (!char) {
+    showToast('先にマイキャラを選択してください', true);
+    return;
+  }
+  if (!appState.editorResult || !appState.editorResult.dataUrl) {
+    showToast('先に画像編集タブへ対象写真を読み込んでください', true);
+    return;
+  }
+  const apiKey = (typeof getActiveApiKey === 'function' ? getActiveApiKey('gemini') : appState.geminiApiKey || '').trim();
+  if (!apiKey) {
+    myChar_setEditorError('設定画面で Gemini APIキーを登録してください。');
+    showToast('Gemini APIキーが未設定です', true);
+    return;
+  }
+
+  const modelId = (typeof isNanoBanana3Model === 'function' && isNanoBanana3Model(appState.geminiModelId))
+    ? appState.geminiModelId
+    : 'gemini-nano-banana-3';
+  const mode = myChar_state.editorMode || 'replace';
+  const userInstruction = (document.getElementById('myChar_editorPromptInput')?.value || '').trim();
+  const execBtn = document.getElementById('myChar_editorExecBtn');
+  const resultArea = document.getElementById('myChar_editorResultArea');
+
+  myChar_state.editorBusy = true;
+  if (execBtn) { execBtn.disabled = true; execBtn.textContent = '合成・差し替えを実行中…'; }
+  myChar_setEditorError('');
+  myChar_setEditorStatus('ベース画像を準備中…');
+  if (resultArea) resultArea.classList.remove('visible');
+
+  let refCount = 0;
+  try {
+    const eff = await getEffectiveEditorImage('png');
+    const baseDataUrl = (eff && eff.dataUrl) ? eff.dataUrl : appState.editorResult.dataUrl;
+    const baseMatch = baseDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+    if (!baseMatch) throw new Error('ベース画像のエンコードに失敗しました');
+
+    const payload = myChar_buildEditPayloadParts({
+      baseB64: baseMatch[2],
+      baseMime: baseMatch[1],
+      maskB64: null,
+      character: char,
+      mode,
+      userInstruction
+    });
+    refCount = payload.refCount;
+
+    const modeLabel = mode === 'insert' ? '人物追加' : '人物差し替え';
+    myChar_setEditorStatus(`Nano Banana 3 で「${char.name}」の${modeLabel}を実行中（参照${refCount}枚）…`);
+
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const reqBody = {
+      contents: [{ parts: payload.parts }],
+      safetySettings: typeof GEMINI_RELAXED_SAFETY_SETTINGS !== 'undefined' ? GEMINI_RELAXED_SAFETY_SETTINGS : undefined,
+      generationConfig: {
+        responseModalities: ['TEXT', 'IMAGE'],
+        imageConfig: { imageSize: appState.geminiImageSize || '1K' }
+      }
+    };
+
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(reqBody)
+    }, 'gemini', 150000);
+
+    const imgPart = extractGeminiImagePart(data);
+    if (!imgPart) {
+      const blockReason = data?.promptFeedback?.blockReason || '';
+      const finishReason = data?.candidates?.[0]?.finishReason || '';
+      throw new Error(blockReason ? `セーフティブロック (${blockReason})` : (finishReason || '画像が返されませんでした'));
+    }
+
+    const mime = imgPart.mimeType || imgPart.mime_type || 'image/png';
+    const outDataUrl = `data:${mime};base64,${imgPart.data}`;
+    const outImg = await loadImage(outDataUrl);
+    const outW = outImg.naturalWidth || outImg.width || 0;
+    const outH = outImg.naturalHeight || outImg.height || 0;
+
+    myChar_state.editorResult = {
+      dataUrl: outDataUrl,
+      width: outW,
+      height: outH,
+      charName: char.name,
+      mode,
+      instruction: userInstruction,
+      promptText: payload.promptText,
+      beforeDataUrl: baseDataUrl,
+      saved: false
+    };
+
+    const beforeEl = document.getElementById('myChar_editorBeforeImg');
+    const afterEl = document.getElementById('myChar_editorAfterImg');
+    if (beforeEl) beforeEl.src = baseDataUrl;
+    if (afterEl) afterEl.src = outDataUrl;
+    if (resultArea) resultArea.classList.add('visible');
+    myChar_setEditorStatus(`完了しました（${outW}×${outH}px）`);
+    showToast(`マイキャラ「${char.name}」の${modeLabel}が完了しました！`);
+  } catch (e) {
+    const friendly = myChar_formatApiError(e, refCount);
+    myChar_setEditorStatus('');
+    myChar_setEditorError(friendly);
+    showToast('マイキャラ合成・差し替えに失敗しました', true);
+  } finally {
+    myChar_state.editorBusy = false;
+    if (execBtn) { execBtn.disabled = false; execBtn.textContent = '👤 マイキャラ合成・差し替えを実行（NB3）'; }
+  }
+}
+
+async function myChar_applyEditorResultToEditor() {
+  const res = myChar_state.editorResult;
+  if (!res || !res.dataUrl) return;
+  try {
+    const img = await loadImage(res.dataUrl);
+    appState.editorResult = {
+      ...(appState.editorResult || {}),
+      dataUrl: res.dataUrl,
+      width: img.naturalWidth || img.width || res.width,
+      height: img.naturalHeight || img.height || res.height,
+      provider: 'Gemini (NB3)',
+      model: 'gemini-nano-banana-3 (MyChar)',
+      createdAt: Date.now(),
+      title: `${res.charName}_${res.mode}`
+    };
+    appState.adjustSourceImg = img;
+    appState.adjust = createDefaultAdjust();
+    appState.adjustUndoStack = [];
+    appState.upscaleBackup = null;
+    appState.adjustComparing = false;
+    appState.adjustHoldComparing = false;
+    syncAdjustControlsUI();
+    renderEditorPreviewStage();
+    updateEditorButtons();
+    if (typeof saveStudioDraftNow === 'function') saveStudioDraftNow();
+    showToast('合成結果を画像編集キャンバスに適用しました');
+  } catch (e) {
+    showToast('画像編集への適用に失敗しました: ' + (e.message || e), true);
+  }
+}
+
+async function myChar_applyEditorResultToStudio() {
+  const res = myChar_state.editorResult;
+  if (!res || !res.dataUrl) return;
+  try {
+    const nowTs = Date.now();
+    const baseName = `mychar_${res.mode}_${formatFilenameTimestamp(nowTs)}`;
+    const hasAlpha = typeof detectImageHasAlpha === 'function' ? await detectImageHasAlpha(res.dataUrl) : false;
+    const genRecord = {
+      id: baseName,
+      dataUrl: res.dataUrl,
+      isTransparent: !!hasAlpha,
+      width: res.width,
+      height: res.height,
+      aspectId: (appState.editorResult && appState.editorResult.aspectId) || appState.aspectId || '1:1',
+      prompt: res.promptText || res.instruction || `MyChar ${res.charName}`,
+      userPrompt: res.instruction || `${res.charName} (${res.mode})`,
+      translatedUserPrompt: '',
+      negativePrompt: '',
+      seed: null,
+      provider: 'Gemini',
+      model: 'gemini-nano-banana-3',
+      hasStyleRef: false,
+      hasSubjectRef: true,
+      filenameBase: baseName,
+      downloadFilename: `${baseName}.png`,
+      filename: `${baseName}.png`,
+      createdAt: nowTs,
+      sourceSceneId: null,
+      title: `マイキャラ: ${res.charName}`
+    };
+    appState.currentResult = genRecord;
+    if (!Array.isArray(appState.sessionHistory)) appState.sessionHistory = [];
+    appState.sessionHistory.unshift(genRecord);
+    if (appState.sessionHistory.length > 12) appState.sessionHistory.length = 12;
+    appState.previewTab = 'single';
+    if (typeof renderStudioPreviewStage === 'function') renderStudioPreviewStage();
+    if (typeof updateStudioPreviewTabsUI === 'function') updateStudioPreviewTabsUI();
+    if (typeof renderSessionHistory === 'function') renderSessionHistory();
+    if (typeof updateStudioButtons === 'function') updateStudioButtons();
+    if (typeof saveStudioDraftNow === 'function') saveStudioDraftNow();
+    if (typeof switchView === 'function') switchView('studio');
+    showToast('合成結果をスタジオプレビューへ送りました');
+  } catch (e) {
+    showToast('スタジオへの送信に失敗しました: ' + (e.message || e), true);
+  }
+}
+
+async function myChar_saveEditorResultToGallery() {
+  const res = myChar_state.editorResult;
+  if (!res || !res.dataUrl) return;
+  if (res.saved) {
+    showToast('すでにギャラリーに保存済みです');
+    return;
+  }
+  const now = Date.now();
+  const stem = `mychar_${res.mode}_${formatFilenameTimestamp(now)}`;
+  const newScene = {
+    id: 'scene_' + now + '_' + Math.random().toString(36).slice(2, 7),
+    title: `${res.charName} (${res.mode === 'insert' ? '追加' : '差し替え'})`,
+    category: appState.editorSaveCategory || 'portrait',
+    aspectId: (appState.editorResult && appState.editorResult.aspectId) || '1:1',
+    prompt: res.promptText || '',
+    userPrompt: res.instruction || '',
+    translatedUserPrompt: '',
+    negativePrompt: '',
+    provider: 'gemini',
+    model: 'gemini-nano-banana-3 (MyChar)',
+    modelId: 'gemini-nano-banana-3',
+    width: res.width || 0,
+    height: res.height || 0,
+    filenameBase: stem,
+    downloadFilename: stem,
+    filename: `${stem}.png`,
+    dataUrl: res.dataUrl,
+    createdAt: now
+  };
+  try {
+    await dbPut(newScene);
+    appState.scenes.unshift(newScene);
+    res.saved = true;
+    if (typeof renderGallery === 'function') renderGallery();
+    showToast('ギャラリーに保存しました！');
+  } catch (e) {
+    showToast('ギャラリー保存に失敗しました: ' + (e.message || e), true);
+  }
+}
+
+function myChar_downloadEditorResult() {
+  const res = myChar_state.editorResult;
+  if (!res || !res.dataUrl) return;
+  const stem = `mychar_${res.mode}_${formatFilenameTimestamp(Date.now())}`;
+  fetch(res.dataUrl)
+    .then(r => r.blob())
+    .then(blob => downloadBlob(blob, `${stem}.png`))
+    .catch(() => showToast('PNG保存に失敗しました', true));
+}
+
+// === My Characters Step 2: Mask Badge, Editor Bridge, Turnaround Sheet, Sync Merge ===
+function myChar_updateInpaintMaskBadge() {
+  const badge = document.getElementById('myChar_inpaintMaskBadge');
+  if (!badge) return;
+  const char = myChar_getSelected('inpaint');
+  const hasMask = !!(typeof inpaintMaskPainter !== 'undefined' && inpaintMaskPainter && typeof inpaintMaskPainter.hasPainted === 'function' && inpaintMaskPainter.hasPainted());
+  badge.classList.toggle('visible', !!(char && hasMask));
+}
+
+async function myChar_openMaskInpaintFromEditor() {
+  if (!appState.editorResult || !appState.editorResult.dataUrl) {
+    showToast('先に画像編集タブへ対象画像を読み込んでください', true);
+    return;
+  }
+  const editorCharId = myChar_state.editorSelectedId || '';
+  const editorMode = myChar_state.editorMode || 'replace';
+  const editorPrompt = (document.getElementById('myChar_editorPromptInput')?.value || '').trim();
+
+  let dataUrl = appState.editorResult.dataUrl;
+  try {
+    if (typeof getEffectiveEditorImage === 'function') {
+      const eff = await getEffectiveEditorImage('png');
+      if (eff && eff.dataUrl) dataUrl = eff.dataUrl;
+    }
+  } catch (_) {}
+
+  await openInpaintModal({
+    sourceType: 'editor',
+    dataUrl,
+    width: appState.editorResult.width || 0,
+    height: appState.editorResult.height || 0,
+    title: appState.editorResult.title || '画像編集タブの画像'
+  });
+
+  if (typeof selectInpaintEngine === 'function') {
+    selectInpaintEngine('gemini');
+  }
+  if (editorCharId && myChar_getById(editorCharId)) {
+    myChar_state.inpaintSelectedId = editorCharId;
+    myChar_state.inpaintMode = editorMode;
+    const sel = document.getElementById('myChar_inpaintSelect');
+    if (sel) sel.value = editorCharId;
+    myChar_setCompositeMode('inpaint', editorMode);
+    myChar_syncBarVisuals('inpaint', editorCharId);
+  }
+  if (editorPrompt) {
+    const inp = document.getElementById('inpaintPromptInput');
+    if (inp) inp.value = editorPrompt;
+  }
+}
+
+function myChar_updateTurnaroundBtn() {
+  const btn = document.getElementById('myChar_turnaroundBtn');
+  if (!btn) return;
+  const count = (myChar_state.draftImages || []).length;
+  const busy = !!myChar_state.turnaroundBusy;
+  if (busy) {
+    btn.disabled = true;
+    btn.textContent = '✨ 三面図を生成中…';
+    btn.title = 'Nano Banana 3で三面図を生成中';
+    return;
+  }
+  if (count === 0) {
+    btn.disabled = true;
+    btn.textContent = '✨ 三面図を自動生成（Nano Banana 3）';
+    btn.title = '先に参照写真を1枚以上追加してください';
+  } else if (count >= myChar_MAX_IMAGES) {
+    btn.disabled = true;
+    btn.textContent = '✨ 三面図を自動生成（上限5枚のため追加不可）';
+    btn.title = '上限5枚のため追加不可';
+  } else {
+    btn.disabled = false;
+    btn.textContent = '✨ 三面図を自動生成（Nano Banana 3）';
+    btn.title = '手持ち写真から正面・斜め45度・横顔の三面図を自動生成します';
+  }
+}
+
+function myChar_setTurnaroundStatus(msg) {
+  const el = document.getElementById('myChar_turnaroundStatus');
+  if (!el) return;
+  if (msg) {
+    el.textContent = msg;
+    el.style.display = 'block';
+  } else {
+    el.textContent = '';
+    el.style.display = 'none';
+  }
+}
+
+function myChar_setTurnaroundError(msg) {
+  const el = document.getElementById('myChar_turnaroundError');
+  if (!el) return;
+  if (msg) {
+    el.textContent = msg;
+    el.classList.add('visible');
+  } else {
+    el.textContent = '';
+    el.classList.remove('visible');
+  }
+}
+
+function myChar_resetExtractBtnCue() {
+  const btn = document.getElementById('myChar_extractBtn');
+  if (!btn) return;
+  btn.textContent = '✨ 外見プロファイルをAI抽出';
+  btn.classList.remove('myChar_btnHighlight');
+}
+
+function myChar_discardTurnaroundSheet() {
+  myChar_state.turnaroundPreviewDataUrl = '';
+  const box = document.getElementById('myChar_turnaroundBox');
+  const img = document.getElementById('myChar_turnaroundPreviewImg');
+  if (box) box.classList.remove('visible');
+  if (img) img.src = '';
+  myChar_setTurnaroundStatus('');
+  myChar_setTurnaroundError('');
+}
+
+async function myChar_generateTurnaroundSheet() {
+  if (myChar_state.turnaroundBusy) return;
+  const imgs = myChar_state.draftImages || [];
+  if (!imgs.length) {
+    showToast('先に参照写真を1枚以上追加してください', true);
+    return;
+  }
+  if (imgs.length >= myChar_MAX_IMAGES) {
+    showToast('上限5枚のため追加不可です（不要な写真を1枚削除してください）', true);
+    return;
+  }
+  const apiKey = (typeof getActiveApiKey === 'function' ? getActiveApiKey('gemini') : appState.geminiApiKey || '').trim();
+  if (!apiKey) {
+    showToast('設定画面で Gemini APIキーを登録してください', true);
+    return;
+  }
+
+  const modelId = (typeof isNanoBanana3Model === 'function' && isNanoBanana3Model(appState.geminiModelId))
+    ? appState.geminiModelId
+    : 'gemini-nano-banana-3';
+  const refSlice = imgs.slice(0, 3);
+
+  myChar_state.turnaroundBusy = true;
+  myChar_updateTurnaroundBtn();
+  myChar_setTurnaroundError('');
+  myChar_setTurnaroundStatus(`Nano Banana 3 (${modelId}) で三面図を生成中（参照${refSlice.length}枚）…`);
+
+  const acceptBtn = document.getElementById('myChar_turnaroundAcceptBtn');
+  const retryBtn = document.getElementById('myChar_turnaroundRetryBtn');
+  if (acceptBtn) acceptBtn.disabled = true;
+  if (retryBtn) retryBtn.disabled = true;
+
+  try {
+    const parts = [];
+    for (const item of refSlice) {
+      const m = String(item?.dataUrl || '').match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+      if (m) parts.push({ inlineData: { mimeType: m[1], data: m[2] } });
+    }
+    if (!parts.length) throw new Error('有効な参照写真がありません');
+
+    parts.push({
+      text: 'Using the provided reference photo(s) of the person, create a clean character reference turnaround sheet showing 3 consistent head-and-shoulders portraits side-by-side: (1) front view, (2) 45-degree three-quarter view, and (3) side profile view. Strictly maintain the exact same facial identity, bone structure, hairstyle, eye shape, and skin tone across all three views. Neutral even studio lighting, plain light-gray background, sharp focus, photorealistic, no text or labels.'
+    });
+
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const reqBody = {
+      contents: [{ parts }],
+      safetySettings: typeof GEMINI_RELAXED_SAFETY_SETTINGS !== 'undefined' ? GEMINI_RELAXED_SAFETY_SETTINGS : undefined,
+      generationConfig: {
+        responseModalities: ['TEXT', 'IMAGE'],
+        imageConfig: { aspectRatio: '16:9', imageSize: '1K' }
+      }
+    };
+
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(reqBody)
+    }, 'gemini', 150000);
+
+    const imgPart = extractGeminiImagePart(data);
+    if (!imgPart) {
+      const blockReason = data?.promptFeedback?.blockReason || '';
+      const finishReason = data?.candidates?.[0]?.finishReason || '';
+      throw new Error(blockReason ? `セーフティブロック (${blockReason})` : (finishReason || '三面図の画像が返されませんでした'));
+    }
+
+    const mime = imgPart.mimeType || imgPart.mime_type || 'image/png';
+    const outDataUrl = `data:${mime};base64,${imgPart.data}`;
+    myChar_state.turnaroundPreviewDataUrl = outDataUrl;
+
+    const previewImg = document.getElementById('myChar_turnaroundPreviewImg');
+    const box = document.getElementById('myChar_turnaroundBox');
+    if (previewImg) previewImg.src = outDataUrl;
+    if (box) box.classList.add('visible');
+
+    if (typeof recordGenCost === 'function') {
+      try { recordGenCost('gemini', modelId, 1, '1K'); } catch (_) {}
+    }
+    myChar_setTurnaroundStatus('✓ 三面図を生成しました。内容を確認し「参照画像に追加」または「再生成」を選んでください。');
+    showToast('三面図を生成しました');
+  } catch (e) {
+    const msg = myChar_formatApiError(e, refSlice.length);
+    myChar_setTurnaroundStatus('');
+    myChar_setTurnaroundError(msg);
+    showToast('三面図の生成に失敗しました', true);
+  } finally {
+    myChar_state.turnaroundBusy = false;
+    myChar_updateTurnaroundBtn();
+    if (acceptBtn) acceptBtn.disabled = false;
+    if (retryBtn) retryBtn.disabled = false;
+  }
+}
+
+async function myChar_acceptTurnaroundSheet() {
+  const rawUrl = myChar_state.turnaroundPreviewDataUrl;
+  if (!rawUrl) return;
+  if ((myChar_state.draftImages || []).length >= myChar_MAX_IMAGES) {
+    showToast('上限5枚のため追加不可です', true);
+    return;
+  }
+  try {
+    const compressed = await myChar_resizeDataUrlToWebp(rawUrl, myChar_IMG_MAX_EDGE, myChar_WEBP_QUALITY);
+    myChar_state.draftImages.push({
+      id: 'mci_ta_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      dataUrl: compressed.dataUrl,
+      width: compressed.width,
+      height: compressed.height
+    });
+    myChar_discardTurnaroundSheet();
+    myChar_renderDraftImages();
+
+    const extractBtn = document.getElementById('myChar_extractBtn');
+    const extractStatus = document.getElementById('myChar_extractStatus');
+    if (extractBtn) {
+      extractBtn.textContent = '✨ 外見プロファイルを再抽出';
+      extractBtn.classList.add('myChar_btnHighlight');
+    }
+    if (extractStatus) {
+      extractStatus.textContent = '💡 三面図を参照画像に追加しました。「✨ 外見プロファイルを再抽出」を押すと横顔・斜めの特徴も反映されます。';
+      extractStatus.style.display = 'block';
+    }
+    showToast('三面図を896px WebPに圧縮して参照画像へ追加しました');
+  } catch (e) {
+    showToast('三面図の圧縮・追加に失敗しました: ' + (e?.message || e), true);
+  }
+}
+
+function myChar_updateBackupMetaBadge() {
+  const badge = document.getElementById('myChar_backupMetaBadge');
+  if (!badge) return;
+  const list = Array.isArray(appState.myCharacters) ? appState.myCharacters : [];
+  let mb = 0;
+  try {
+    const bytes = new Blob([JSON.stringify(list)]).size;
+    mb = bytes / (1024 * 1024);
+  } catch (_) {
+    mb = (JSON.stringify(list).length) / (1024 * 1024);
+  }
+  badge.textContent = `${list.length}件 / 約${mb.toFixed(2)} MB`;
+}
+
+function myChar_sanitizeRecord(mc) {
+  if (!mc || !mc.id || !mc.name || !Array.isArray(mc.images)) return null;
+  const cleanImgs = mc.images
+    .slice(0, myChar_MAX_IMAGES)
+    .filter(x => x && typeof x.dataUrl === 'string' && x.dataUrl.startsWith('data:image/'))
+    .map((x, idx) => ({
+      id: String(x.id || `img_${idx}`),
+      dataUrl: x.dataUrl,
+      width: Number(x.width) || 0,
+      height: Number(x.height) || 0
+    }));
+  if (!cleanImgs.length) return null;
+  const nowIso = new Date().toISOString();
+  const createdAt = typeof mc.createdAt === 'string' && mc.createdAt ? mc.createdAt : nowIso;
+  const updatedAt = typeof mc.updatedAt === 'string' && mc.updatedAt ? mc.updatedAt : createdAt;
+  return {
+    id: String(mc.id),
+    name: String(mc.name).slice(0, 40),
+    images: cleanImgs,
+    thumbnail: typeof mc.thumbnail === 'string' && mc.thumbnail.startsWith('data:image/')
+      ? mc.thumbnail
+      : cleanImgs[0].dataUrl,
+    identityProfile: String(mc.identityProfile || ''),
+    defaultNote: String(mc.defaultNote || '').slice(0, 140),
+    createdAt,
+    updatedAt
+  };
+}
+
+function myChar_parseTimestampMs(val) {
+  if (typeof val === 'number' && Number.isFinite(val)) return val;
+  if (typeof val === 'string' && val) {
+    const parsed = Date.parse(val);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return 0;
+}
+
+function myChar_mergeCharacterRecords(localList, remoteList) {
+  const map = new Map();
+  for (const item of (Array.isArray(localList) ? localList : [])) {
+    const clean = myChar_sanitizeRecord(item);
+    if (clean) map.set(clean.id, clean);
+  }
+  let appliedRemoteCount = 0;
+  for (const item of (Array.isArray(remoteList) ? remoteList : [])) {
+    const clean = myChar_sanitizeRecord(item);
+    if (!clean) continue;
+    const existing = map.get(clean.id);
+    if (!existing) {
+      map.set(clean.id, clean);
+      appliedRemoteCount++;
+    } else {
+      const localTs = myChar_parseTimestampMs(existing.updatedAt || existing.createdAt);
+      const remoteTs = myChar_parseTimestampMs(clean.updatedAt || clean.createdAt);
+      if (remoteTs >= localTs) {
+        map.set(clean.id, clean);
+        appliedRemoteCount++;
+      }
+    }
+  }
+  const merged = Array.from(map.values()).sort((a, b) =>
+    myChar_parseTimestampMs(b.updatedAt || b.createdAt) - myChar_parseTimestampMs(a.updatedAt || a.createdAt)
+  );
+  return { merged, appliedRemoteCount };
+}
+
+async function myChar_applySyncedCharacters(remoteList) {
+  const localList = await myChar_dbGetAll();
+  const { merged, appliedRemoteCount } = myChar_mergeCharacterRecords(localList, remoteList);
+  for (const rec of merged) {
+    await myChar_dbPut(rec);
+  }
+  appState.myCharacters = await myChar_dbGetAll();
+  myChar_refreshAllUI();
+  return { importedCount: appliedRemoteCount, totalCount: appState.myCharacters.length };
 }
 
 window.addEventListener('DOMContentLoaded', () => { initApp(); renderTemplateLibrary(); });
