@@ -5681,6 +5681,669 @@
   flex: 1;
 }
 
+
+/* ==========================================================================
+   NANO BANANA 3: RASTER LAYER DECOMPOSITION & EDITABLE SVG (nb3Layer_ / nb3Svg_)
+   ========================================================================== */
+.nb3Layer_launchBtn {
+  grid-column: 1 / -1;
+  border-color: rgba(139, 92, 246, 0.55) !important;
+  color: #ddd6fe !important;
+  background: rgba(139, 92, 246, 0.12) !important;
+  font-weight: 700;
+}
+.nb3Layer_launchBtn:hover:not(:disabled) {
+  background: rgba(139, 92, 246, 0.22) !important;
+  border-color: rgba(167, 139, 250, 0.85) !important;
+}
+
+.nb3Layer_modalBackdrop {
+  z-index: 1200;
+  padding: 12px;
+}
+.nb3Layer_modalCard {
+  width: min(1140px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: #0f1626;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+.nb3Layer_modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #0b0f19;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+.nb3Layer_modalTitle {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.nb3Layer_badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.22);
+  color: #c4b5fd;
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  white-space: nowrap;
+}
+.nb3Layer_closeBtn {
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.nb3Layer_closeBtn:hover {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.nb3Layer_tabBar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 16px 0;
+  background: #0b0f19;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  overflow-x: auto;
+}
+.nb3Layer_tabBtn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-bottom: none;
+  background: rgba(30, 41, 59, 0.55);
+  color: #94a3b8;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.nb3Layer_tabBtn.nb3Layer_tabActive {
+  background: #0f1626;
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow: inset 0 2px 0 #8b5cf6;
+}
+
+.nb3Layer_modalBody {
+  padding: 14px 16px 18px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nb3Layer_sourceBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 10px;
+}
+.nb3Layer_sourceLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.nb3Layer_sourceThumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #0b0f19;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  flex-shrink: 0;
+}
+.nb3Layer_sourceMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.nb3Layer_sourceTitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nb3Layer_sourceSub {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+.nb3Layer_sourceBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.nb3Layer_miniBtn {
+  font-size: 0.74rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.8);
+  color: #e2e8f0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nb3Layer_miniBtn:hover:not(:disabled) {
+  background: rgba(51, 65, 85, 0.95);
+  border-color: rgba(148, 163, 184, 0.5);
+}
+.nb3Layer_miniBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nb3Layer_pane {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+.nb3Layer_pane.nb3Layer_paneActive {
+  display: flex;
+}
+
+.nb3Layer_controlBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(11, 15, 25, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 10px;
+}
+.nb3Layer_label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.nb3Layer_textarea {
+  width: 100%;
+  min-height: 58px;
+  resize: vertical;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #0b0f19;
+  color: #f8fafc;
+  font-size: 0.82rem;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+.nb3Layer_actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.nb3Layer_primaryBtn {
+  padding: 9px 16px;
+  border-radius: 9px;
+  border: none;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nb3Layer_primaryBtn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.nb3Layer_primaryBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.nb3Layer_dangerBtn {
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  background: rgba(239, 68, 68, 0.16);
+  color: #fecaca;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nb3Layer_billingNote {
+  font-size: 0.71rem;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.nb3Layer_statusBox {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: #bfdbfe;
+  font-size: 0.8rem;
+}
+.nb3Layer_statusBox.nb3Layer_visible {
+  display: flex;
+}
+.nb3Layer_spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(191, 219, 254, 0.35);
+  border-top-color: #60a5fa;
+  border-radius: 50%;
+  animation: nb3Layer_spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes nb3Layer_spin {
+  to { transform: rotate(360deg); }
+}
+
+.nb3Layer_errorBox {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.42);
+  color: #fecaca;
+  font-size: 0.8rem;
+}
+.nb3Layer_errorBox.nb3Layer_visible {
+  display: flex;
+}
+
+.nb3Layer_workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 14px;
+  align-items: start;
+}
+.nb3Layer_previewCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.nb3Layer_previewToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+}
+.nb3Layer_checkerLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+.nb3Layer_stage {
+  position: relative;
+  width: 100%;
+  min-height: 260px;
+  max-height: 52vh;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: #0b0f19;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 8px;
+  box-sizing: border-box;
+}
+.nb3Layer_stage.nb3Layer_checkerBg {
+  background-color: #1e293b;
+  background-image:
+    linear-gradient(45deg, #334155 25%, transparent 25%),
+    linear-gradient(-45deg, #334155 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #334155 75%),
+    linear-gradient(-45deg, transparent 75%, #334155 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+.nb3Layer_canvas {
+  max-width: 100%;
+  max-height: 48vh;
+  width: auto;
+  height: auto;
+  display: block;
+}
+.nb3Layer_emptyHint {
+  color: #64748b;
+  font-size: 0.82rem;
+  text-align: center;
+  padding: 24px 12px;
+  line-height: 1.5;
+}
+.nb3Layer_exportBar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.nb3Layer_exportBtn {
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.85);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+.nb3Layer_exportBtn:hover:not(:disabled) {
+  background: rgba(51, 65, 85, 0.95);
+}
+.nb3Layer_exportBtn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.nb3Layer_exportBtnPrimary {
+  background: rgba(37, 99, 235, 0.85);
+  border-color: rgba(96, 165, 250, 0.6);
+}
+.nb3Layer_exportBtnPrimary:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.95);
+}
+
+.nb3Layer_listCol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 58vh;
+  overflow-y: auto;
+  padding-right: 2px;
+  min-width: 0;
+}
+.nb3Layer_card {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 10px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nb3Layer_cardHidden {
+  opacity: 0.55;
+}
+.nb3Layer_cardHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.nb3Layer_cardThumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  object-fit: contain;
+  background-color: #1e293b;
+  background-image:
+    linear-gradient(45deg, #334155 25%, transparent 25%),
+    linear-gradient(-45deg, #334155 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #334155 75%),
+    linear-gradient(-45deg, transparent 75%, #334155 75%);
+  background-size: 10px 10px;
+  background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  flex-shrink: 0;
+}
+.nb3Layer_cardName {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nb3Layer_cardTools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.nb3Layer_iconBtn {
+  padding: 4px 7px;
+  font-size: 0.72rem;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(30, 41, 59, 0.8);
+  color: #e2e8f0;
+  cursor: pointer;
+}
+.nb3Layer_iconBtn:hover:not(:disabled) {
+  background: rgba(71, 85, 105, 0.9);
+}
+.nb3Layer_iconBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.nb3Layer_sliderGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+.nb3Layer_sliderItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+.nb3Layer_sliderItem input[type="range"] {
+  width: 100%;
+  accent-color: #8b5cf6;
+  margin: 0;
+}
+
+/* --- SVG_LAYERING Tab (nb3Svg_) --- */
+.nb3Svg_modeBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+}
+.nb3Svg_modeGroup {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nb3Svg_modeBtn {
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(30, 41, 59, 0.7);
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.nb3Svg_modeBtn.nb3Svg_modeActive {
+  background: rgba(139, 92, 246, 0.25);
+  border-color: rgba(167, 139, 250, 0.75);
+  color: #f5f3ff;
+}
+.nb3Svg_sizeWrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+}
+.nb3Svg_sizeSelect {
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: #0b0f19;
+  color: #f8fafc;
+  font-size: 0.78rem;
+}
+.nb3Svg_fallbackHint {
+  font-size: 0.7rem;
+  color: #fbbf24;
+}
+.nb3Svg_previewInner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nb3Svg_previewInner svg,
+.nb3Svg_previewInner img {
+  max-width: 100%;
+  max-height: 46vh;
+  width: auto;
+  height: auto;
+  display: block;
+}
+.nb3Svg_exportBar3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.nb3Svg_sectionTitle {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  padding: 4px 2px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nb3Svg_textRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 36px;
+  gap: 6px;
+  align-items: center;
+}
+.nb3Svg_input {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #0b0f19;
+  color: #f8fafc;
+  font-size: 0.78rem;
+  box-sizing: border-box;
+}
+.nb3Svg_colorInput {
+  width: 36px;
+  height: 30px;
+  padding: 2px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: #0b0f19;
+  cursor: pointer;
+}
+.nb3Svg_offsetRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+.nb3Svg_groupItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  font-size: 0.76rem;
+  color: #e2e8f0;
+}
+.nb3Svg_groupLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  cursor: pointer;
+  flex: 1;
+}
+.nb3Svg_groupTag {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (max-width: 760px) {
+  .nb3Layer_modalBackdrop {
+    padding: 6px;
+  }
+  .nb3Layer_modalCard {
+    max-height: 96vh;
+    border-radius: 12px;
+  }
+  .nb3Layer_modalHeader {
+    padding: 10px 12px;
+  }
+  .nb3Layer_modalBody {
+    padding: 10px 12px 14px;
+  }
+  .nb3Layer_workspace {
+    grid-template-columns: 1fr;
+  }
+  .nb3Layer_listCol {
+    max-height: none;
+    overflow-y: visible;
+  }
+  .nb3Layer_exportBar,
+  .nb3Svg_exportBar3 {
+    grid-template-columns: 1fr;
+  }
+  .nb3Layer_sliderGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -6554,6 +7217,7 @@
           <button type="button" id="inpaintStudioBtn" class="btn btn-accent" onclick="openInpaintModal('studio')" disabled>🖌 部分修正</button>
           <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
           <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" onclick="sendCurrentToStampFlow()" disabled>StampFlowへ送る</button>
+          <button type="button" id="nb3Layer_openFromStudioBtn" class="btn btn-outline nb3Layer_launchBtn" onclick="nb3Layer_openModal('studio')" title="Nano Banana 3でラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化（NB3）</button>
         </div>
       </div>
     </div>
@@ -7017,6 +7681,7 @@
               <button type="button" id="editorSetRefBtn" class="btn btn-outline" onclick="useEditorImageAsRef()" disabled>👤 キャラ固定に反映</button>
               <button type="button" id="editorImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('editor')" disabled>🔍 プロンプト作成</button>
               <button type="button" id="editorSendStampFlowBtn" class="btn btn-secondary" onclick="sendEditorToStampFlow()" disabled>StampFlowへ送る</button>
+              <button type="button" id="nb3Layer_openFromEditorBtn" class="btn btn-outline nb3Layer_launchBtn" onclick="nb3Layer_openModal('editor')" title="Nano Banana 3でラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化（NB3）</button>
             </div>
           </div>
         </div>
@@ -8273,6 +8938,181 @@
   <div id="lightboxStage" class="lightbox-stage">
     <img id="lightboxImg" src="" alt="Enlarged Preview">
     <div class="lightbox-hint">ピンチ / ホイール / ダブルタップでさらに拡大・ドラッグで移動</div>
+  </div>
+</div>
+
+
+<!-- Nano Banana 3 Layer Decomposition & Editable SVG Modal (nb3Layer_ / nb3Svg_) -->
+<div id="nb3Layer_modal" class="modal-backdrop nb3Layer_modalBackdrop" onclick="if(event.target===this) nb3Layer_closeModal()">
+  <div class="nb3Layer_modalCard" role="dialog" aria-modal="true" aria-labelledby="nb3Layer_modalTitleText">
+    <div class="nb3Layer_modalHeader">
+      <h3 class="nb3Layer_modalTitle" id="nb3Layer_modalTitleText">
+        <span>🧩 レイヤー分解 / SVG化</span>
+        <span class="nb3Layer_badge">Nano Banana 3</span>
+      </h3>
+      <button type="button" id="nb3Layer_closeBtn" class="nb3Layer_closeBtn" onclick="nb3Layer_closeModal()" aria-label="閉じる">✕</button>
+    </div>
+
+    <div class="nb3Layer_tabBar" role="tablist">
+      <button type="button" id="nb3Layer_tabRaster" class="nb3Layer_tabBtn nb3Layer_tabActive" role="tab" aria-selected="true" onclick="nb3Layer_switchTab('raster')">🗂 ラスターレイヤー分解</button>
+      <button type="button" id="nb3Svg_tabSvg" class="nb3Layer_tabBtn" role="tab" aria-selected="false" onclick="nb3Layer_switchTab('svg')">✒ 編集可能SVG（SVG_LAYERING）</button>
+    </div>
+
+    <div class="nb3Layer_modalBody">
+      <!-- Shared Source Image Selector -->
+      <div id="nb3Layer_sourceBar" class="nb3Layer_sourceBar">
+        <div class="nb3Layer_sourceLeft">
+          <img id="nb3Layer_sourceThumb" class="nb3Layer_sourceThumb" alt="入力画像プレビュー" style="display:none;">
+          <div class="nb3Layer_sourceMeta">
+            <div id="nb3Layer_sourceTitle" class="nb3Layer_sourceTitle">入力画像が未選択です</div>
+            <div id="nb3Layer_sourceSub" class="nb3Layer_sourceSub">スタジオ・編集中の画像、またはローカル画像を読み込んでください</div>
+          </div>
+        </div>
+        <div class="nb3Layer_sourceBtns">
+          <button type="button" id="nb3Layer_loadStudioBtn" class="nb3Layer_miniBtn" onclick="nb3Layer_loadFromApp('studio')">スタジオ画像</button>
+          <button type="button" id="nb3Layer_loadEditorBtn" class="nb3Layer_miniBtn" onclick="nb3Layer_loadFromApp('editor')">編集画像</button>
+          <button type="button" id="nb3Layer_uploadBtn" class="nb3Layer_miniBtn" onclick="document.getElementById('nb3Layer_fileInput').click()">📁 ローカル画像</button>
+          <input type="file" id="nb3Layer_fileInput" accept="image/*" style="display:none;" onchange="nb3Layer_handleLocalUpload(event)">
+        </div>
+      </div>
+
+      <!-- TAB A: RASTER LAYER DECOMPOSITION -->
+      <div id="nb3Layer_paneRaster" class="nb3Layer_pane nb3Layer_paneActive">
+        <div class="nb3Layer_controlBox">
+          <label class="nb3Layer_label" for="nb3Layer_extraPrompt">
+            <span>追加指示（任意）</span>
+            <span style="font-weight:400; color:#94a3b8; font-size:0.7rem;">Layer 0=補完済み背景 / Layer 1以降=透過前景PNG</span>
+          </label>
+          <textarea id="nb3Layer_extraPrompt" class="nb3Layer_textarea" placeholder="例：人物・手前の小物・ロゴをそれぞれ別レイヤーに分離してください（空欄でも標準指示で分解します）"></textarea>
+          <div class="nb3Layer_actionRow">
+            <button type="button" id="nb3Layer_runBtn" class="nb3Layer_primaryBtn" onclick="nb3Layer_runDecompose()">🗂 ラスターレイヤー分解を実行</button>
+            <button type="button" id="nb3Layer_abortBtn" class="nb3Layer_dangerBtn" onclick="nb3Layer_abortDecompose()" style="display:none;">⏹ 中断</button>
+            <span class="nb3Layer_billingNote">※レイヤー枚数分の画像出力トークンが課金されます（タイムアウト上限：6分）</span>
+          </div>
+        </div>
+
+        <div id="nb3Layer_statusBox" class="nb3Layer_statusBox">
+          <span class="nb3Layer_spinner"></span>
+          <span id="nb3Layer_statusText">Nano Banana 3 でレイヤー分解を実行中…</span>
+        </div>
+
+        <div id="nb3Layer_errorBox" class="nb3Layer_errorBox">
+          <span id="nb3Layer_errorText"></span>
+          <button type="button" id="nb3Layer_retryBtn" class="nb3Layer_miniBtn" onclick="nb3Layer_runDecompose()">🔄 再試行</button>
+        </div>
+
+        <div class="nb3Layer_workspace">
+          <div class="nb3Layer_previewCol">
+            <div class="nb3Layer_previewToolbar">
+              <span id="nb3Layer_canvasMeta">合成プレビュー（未生成）</span>
+              <label class="nb3Layer_checkerLabel">
+                <input type="checkbox" id="nb3Layer_checkerToggle" checked onchange="nb3Layer_toggleChecker()">
+                <span>透過市松模様</span>
+              </label>
+            </div>
+            <div id="nb3Layer_stage" class="nb3Layer_stage nb3Layer_checkerBg">
+              <canvas id="nb3Layer_canvas" class="nb3Layer_canvas" style="display:none;"></canvas>
+              <div id="nb3Layer_emptyHint" class="nb3Layer_emptyHint">「ラスターレイヤー分解を実行」を押すと、<br>背景プレート（Layer 0）と透過前景レイヤーに分解され、ここで合成編集できます。</div>
+            </div>
+            <div class="nb3Layer_exportBar">
+              <button type="button" id="nb3Layer_downloadCompositeBtn" class="nb3Layer_exportBtn" onclick="nb3Layer_downloadCompositePng()" disabled>💾 合成PNGをダウンロード</button>
+              <button type="button" id="nb3Layer_applyPreviewBtn" class="nb3Layer_exportBtn nb3Layer_exportBtnPrimary" onclick="nb3Layer_applyCompositeToPreview()" disabled>✨ 合成結果をメインプレビューに反映</button>
+            </div>
+          </div>
+
+          <div id="nb3Layer_layerList" class="nb3Layer_listCol">
+            <div class="nb3Layer_emptyHint">分解されたレイヤー一覧がここに表示されます。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB B: EDITABLE SVG (SVG_LAYERING) -->
+      <div id="nb3Svg_paneSvg" class="nb3Layer_pane">
+        <div class="nb3Layer_controlBox">
+          <div class="nb3Svg_modeBar">
+            <div class="nb3Svg_modeGroup">
+              <button type="button" id="nb3Svg_modeImageBtn" class="nb3Svg_modeBtn nb3Svg_modeActive" onclick="nb3Svg_setInputMode('image')">🖼 現在の画像からSVG化</button>
+              <button type="button" id="nb3Svg_modePromptBtn" class="nb3Svg_modeBtn" onclick="nb3Svg_setInputMode('prompt')">✏ プロンプトから新規SVG生成</button>
+            </div>
+            <div class="nb3Svg_sizeWrap">
+              <label for="nb3Svg_sizeSelect">解像度（1K/2K限定）:</label>
+              <select id="nb3Svg_sizeSelect" class="nb3Svg_sizeSelect" onchange="nb3Svg_onSizeChange()">
+                <option value="1K">1K</option>
+                <option value="2K">2K</option>
+              </select>
+            </div>
+          </div>
+          <div id="nb3Svg_fallbackHint" class="nb3Svg_fallbackHint" style="display:none;"></div>
+
+          <label class="nb3Layer_label" for="nb3Svg_promptInput">
+            <span id="nb3Svg_promptLabel">SVG化への追加指示（任意）</span>
+          </label>
+          <textarea id="nb3Svg_promptInput" class="nb3Layer_textarea" placeholder="例：見出しテキストと図形パーツを編集しやすいレイヤー構造のSVGに変換してください"></textarea>
+
+          <div class="nb3Layer_actionRow">
+            <button type="button" id="nb3Svg_runBtn" class="nb3Layer_primaryBtn" onclick="nb3Svg_runGenerate()">✒ 編集可能SVGを生成</button>
+            <button type="button" id="nb3Svg_abortBtn" class="nb3Layer_dangerBtn" onclick="nb3Svg_abortGenerate()" style="display:none;">⏹ 中断</button>
+            <span class="nb3Layer_billingNote">※SVG_LAYERING生成トークンが課金されます（4K/8K選択時は自動で2Kにフォールバック・上限6分）</span>
+          </div>
+        </div>
+
+        <div id="nb3Svg_statusBox" class="nb3Layer_statusBox">
+          <span class="nb3Layer_spinner"></span>
+          <span id="nb3Svg_statusText">Nano Banana 3（SVG_LAYERING）で編集可能SVGを生成中…</span>
+        </div>
+
+        <div id="nb3Svg_errorBox" class="nb3Layer_errorBox">
+          <span id="nb3Svg_errorText"></span>
+          <button type="button" id="nb3Svg_retryBtn" class="nb3Layer_miniBtn" onclick="nb3Svg_runGenerate()">🔄 再試行</button>
+        </div>
+
+        <div class="nb3Layer_workspace">
+          <div class="nb3Layer_previewCol">
+            <div class="nb3Layer_previewToolbar">
+              <span id="nb3Svg_previewMeta">SVGプレビュー（未生成）</span>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <label id="nb3Svg_comparePngWrap" class="nb3Layer_checkerLabel" style="display:none;">
+                  <input type="checkbox" id="nb3Svg_comparePngToggle" onchange="nb3Svg_renderPreview()">
+                  <span>参考PNGを表示</span>
+                </label>
+                <label class="nb3Layer_checkerLabel">
+                  <input type="checkbox" id="nb3Svg_checkerToggle" checked onchange="nb3Svg_toggleChecker()">
+                  <span>透過市松模様</span>
+                </label>
+              </div>
+            </div>
+            <div id="nb3Svg_stage" class="nb3Layer_stage nb3Layer_checkerBg">
+              <div id="nb3Svg_previewInner" class="nb3Svg_previewInner">
+                <div class="nb3Layer_emptyHint">「編集可能SVGを生成」を押すと、<br>サニタイズ済みの編集可能SVGがここに表示され、文字・色・レイヤー表示を編集できます。</div>
+              </div>
+            </div>
+            <div class="nb3Svg_exportBar3">
+              <button type="button" id="nb3Svg_downloadSvgBtn" class="nb3Layer_exportBtn" onclick="nb3Svg_downloadSvg()" disabled>💾 SVGをダウンロード</button>
+              <button type="button" id="nb3Svg_downloadPngBtn" class="nb3Layer_exportBtn" onclick="nb3Svg_downloadPng()" disabled>🖼 PNGに書き出し</button>
+              <button type="button" id="nb3Svg_applyPreviewBtn" class="nb3Layer_exportBtn nb3Layer_exportBtnPrimary" onclick="nb3Svg_applyPngToPreview()" disabled>✨ PNG化して反映</button>
+            </div>
+          </div>
+
+          <div class="nb3Layer_listCol">
+            <div class="nb3Svg_sectionTitle">
+              <span>🔤 テキスト要素編集</span>
+              <span id="nb3Svg_textCount" style="font-weight:400; color:#94a3b8;">0件</span>
+            </div>
+            <div id="nb3Svg_textList" style="display:flex; flex-direction:column; gap:8px;">
+              <div class="nb3Layer_emptyHint" style="padding:12px;">検出された &lt;text&gt; / &lt;tspan&gt; 要素がここに表示されます。</div>
+            </div>
+
+            <div class="nb3Svg_sectionTitle" style="margin-top:6px;">
+              <span>🗂 レイヤー / 主要要素の表示切替</span>
+              <span id="nb3Svg_groupCount" style="font-weight:400; color:#94a3b8;">0件</span>
+            </div>
+            <div id="nb3Svg_groupList" style="display:flex; flex-direction:column; gap:6px;">
+              <div class="nb3Layer_emptyHint" style="padding:12px;">SVG内の主要グループ・要素がここに表示されます。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -28199,6 +29039,1195 @@ async function clearBuiltinStyleSample() {
   updateRefSingleModelNotice();
   updatePromptPreview();
   showToast('見本画像を解除しました');
+}
+
+
+/* ==========================================================================
+   NANO BANANA 3: RASTER LAYER DECOMPOSITION & EDITABLE SVG (nb3Layer_ / nb3Svg_)
+   Self-contained module — zero mutations to existing SceneFlow schemas/logic.
+   ========================================================================== */
+const nb3Layer_MODEL_ID = 'gemini-nano-banana-3';
+const nb3Layer_TIMEOUT_MS = 360000; // 360s (>= 300s requirement)
+const nb3Layer_DEFAULT_PROMPT =
+  'Decompose this image into separate aligned layers ordered from back to front on the exact same canvas size. ' +
+  'Output Layer 0 as an opaque background plate with all foreground objects cleanly removed and inpainted. ' +
+  'Output Layer 1 and subsequent layers (3 to 6 layers total) as individual foreground objects on transparent backgrounds (RGBA PNG).';
+
+const nb3Layer_state = {
+  activeTab: 'raster',
+  sourceDataUrl: '',
+  sourceLabel: '',
+  sourceWidth: 0,
+  sourceHeight: 0,
+  busy: false,
+  abortController: null,
+  layers: [], // [{ id, name, dataUrl, img, visible, opacity, offsetX, offsetY, scale }]
+  canvasWidth: 0,
+  canvasHeight: 0
+};
+
+const nb3Svg_state = {
+  inputMode: 'image', // 'image' | 'prompt'
+  imageSize: '2K',    // strictly '1K' or '2K'
+  busy: false,
+  abortController: null,
+  rawSvgText: '',
+  svgDoc: null,
+  svgRoot: null,
+  previewPngDataUrl: '',
+  textItems: [],  // [{ id, el, baseTransform, offsetX, offsetY }]
+  groupItems: []  // [{ id, el, label, tag, visible }]
+};
+
+function nb3Layer_parseDataUrl(dataUrl) {
+  const m = String(dataUrl || '').match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+  if (!m) return null;
+  return { mimeType: m[1], base64: m[2] };
+}
+
+function nb3Layer_getGeminiKey() {
+  return (typeof getActiveApiKey === 'function' ? getActiveApiKey('gemini') : (appState.geminiApiKey || '')).trim();
+}
+
+function nb3Layer_decodeBase64Utf8(b64) {
+  const clean = String(b64 || '').replace(/\s+/g, '');
+  const bin = atob(clean);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) {
+    bytes[i] = bin.charCodeAt(i);
+  }
+  return new TextDecoder('utf-8').decode(bytes);
+}
+
+function nb3Svg_resolveSafeImageSize(requestedSize) {
+  const norm = String(requestedSize || '').trim().toUpperCase();
+  return norm === '1K' ? '1K' : '2K';
+}
+
+function nb3Svg_syncSizeSelectFromApp() {
+  const appSize = String(appState.geminiImageSize || '2K').trim().toUpperCase();
+  const safeSize = nb3Svg_resolveSafeImageSize(appSize);
+  nb3Svg_state.imageSize = safeSize;
+  const sel = document.getElementById('nb3Svg_sizeSelect');
+  if (sel) sel.value = safeSize;
+  const hint = document.getElementById('nb3Svg_fallbackHint');
+  if (hint) {
+    if (appSize === '4K' || appSize === '8K') {
+      hint.textContent = `※SceneFlow本体の解像度設定が ${appSize} ですが、SVG_LAYERING仕様により自動で 2K にフォールバックしました。`;
+      hint.style.display = 'block';
+    } else {
+      hint.textContent = '';
+      hint.style.display = 'none';
+    }
+  }
+}
+
+function nb3Svg_onSizeChange() {
+  const sel = document.getElementById('nb3Svg_sizeSelect');
+  nb3Svg_state.imageSize = nb3Svg_resolveSafeImageSize(sel ? sel.value : '2K');
+  if (sel) sel.value = nb3Svg_state.imageSize;
+}
+
+function nb3Layer_updateSourceBarUI() {
+  const bar = document.getElementById('nb3Layer_sourceBar');
+  const thumb = document.getElementById('nb3Layer_sourceThumb');
+  const title = document.getElementById('nb3Layer_sourceTitle');
+  const sub = document.getElementById('nb3Layer_sourceSub');
+  if (bar) {
+    const hideForPromptSvg = nb3Layer_state.activeTab === 'svg' && nb3Svg_state.inputMode === 'prompt';
+    bar.style.display = hideForPromptSvg ? 'none' : 'flex';
+  }
+  if (nb3Layer_state.sourceDataUrl) {
+    if (thumb) {
+      thumb.src = nb3Layer_state.sourceDataUrl;
+      thumb.style.display = 'block';
+    }
+    if (title) title.textContent = nb3Layer_state.sourceLabel || '読み込み済み画像';
+    if (sub) {
+      sub.textContent = (nb3Layer_state.sourceWidth && nb3Layer_state.sourceHeight)
+        ? `${nb3Layer_state.sourceWidth} × ${nb3Layer_state.sourceHeight} px`
+        : '入力画像準備完了';
+    }
+  } else {
+    if (thumb) {
+      thumb.removeAttribute('src');
+      thumb.style.display = 'none';
+    }
+    if (title) title.textContent = '入力画像が未選択です';
+    if (sub) sub.textContent = 'スタジオ・編集中の画像、またはローカル画像を読み込んでください';
+  }
+  const loadStudioBtn = document.getElementById('nb3Layer_loadStudioBtn');
+  const loadEditorBtn = document.getElementById('nb3Layer_loadEditorBtn');
+  if (loadStudioBtn) loadStudioBtn.disabled = !(appState.currentResult && appState.currentResult.dataUrl);
+  if (loadEditorBtn) loadEditorBtn.disabled = !(appState.editorResult && appState.editorResult.dataUrl);
+}
+
+async function nb3Layer_setSourceImage(dataUrl, label) {
+  if (!dataUrl) return;
+  try {
+    const img = await loadImage(dataUrl);
+    nb3Layer_state.sourceDataUrl = dataUrl;
+    nb3Layer_state.sourceLabel = label || '入力画像';
+    nb3Layer_state.sourceWidth = img.naturalWidth || img.width || 0;
+    nb3Layer_state.sourceHeight = img.naturalHeight || img.height || 0;
+    nb3Layer_updateSourceBarUI();
+  } catch (e) {
+    showToast('入力画像の読み込みに失敗しました', true);
+  }
+}
+
+async function nb3Layer_loadFromApp(origin) {
+  if (origin === 'editor') {
+    if (!appState.editorResult || !appState.editorResult.dataUrl) {
+      showToast('画像編集に読み込み中の画像がありません', true);
+      return;
+    }
+    try {
+      const eff = (typeof getEffectiveEditorImage === 'function')
+        ? await getEffectiveEditorImage('png')
+        : { dataUrl: appState.editorResult.dataUrl };
+      await nb3Layer_setSourceImage(eff.dataUrl, '画像編集の現在画像');
+    } catch (e) {
+      await nb3Layer_setSourceImage(appState.editorResult.dataUrl, '画像編集の現在画像');
+    }
+    return;
+  }
+  if (appState.currentResult && appState.currentResult.dataUrl) {
+    await nb3Layer_setSourceImage(appState.currentResult.dataUrl, '生成スタジオの現在画像');
+  } else {
+    showToast('生成スタジオにプレビュー画像がありません', true);
+  }
+}
+
+async function nb3Layer_handleLocalUpload(event) {
+  const file = event && event.target && event.target.files ? event.target.files[0] : null;
+  if (event && event.target) event.target.value = '';
+  if (!file) return;
+  try {
+    const decoded = await decodeUploadedImageFile(file, 2048);
+    await nb3Layer_setSourceImage(decoded.dataUrl, `ローカル画像: ${file.name}`);
+    showToast('ローカル画像を読み込みました');
+  } catch (e) {
+    showToast('ローカル画像の読み込みに失敗しました: ' + (e.message || e), true);
+  }
+}
+
+async function nb3Layer_openModal(origin) {
+  const modal = document.getElementById('nb3Layer_modal');
+  if (!modal) return;
+  nb3Svg_syncSizeSelectFromApp();
+  modal.classList.add('active');
+
+  if (origin === 'editor' && appState.editorResult && appState.editorResult.dataUrl) {
+    await nb3Layer_loadFromApp('editor');
+  } else if (origin === 'studio' && appState.currentResult && appState.currentResult.dataUrl) {
+    await nb3Layer_loadFromApp('studio');
+  } else if (!nb3Layer_state.sourceDataUrl) {
+    if (appState.currentResult && appState.currentResult.dataUrl) {
+      await nb3Layer_loadFromApp('studio');
+    } else if (appState.editorResult && appState.editorResult.dataUrl) {
+      await nb3Layer_loadFromApp('editor');
+    }
+  }
+  nb3Layer_updateSourceBarUI();
+}
+
+function nb3Layer_closeModal() {
+  const modal = document.getElementById('nb3Layer_modal');
+  if (modal) modal.classList.remove('active');
+}
+
+function nb3Layer_switchTab(tabName) {
+  nb3Layer_state.activeTab = tabName === 'svg' ? 'svg' : 'raster';
+  const tabR = document.getElementById('nb3Layer_tabRaster');
+  const tabS = document.getElementById('nb3Svg_tabSvg');
+  const paneR = document.getElementById('nb3Layer_paneRaster');
+  const paneS = document.getElementById('nb3Svg_paneSvg');
+  const isSvg = nb3Layer_state.activeTab === 'svg';
+  if (tabR) {
+    tabR.classList.toggle('nb3Layer_tabActive', !isSvg);
+    tabR.setAttribute('aria-selected', String(!isSvg));
+  }
+  if (tabS) {
+    tabS.classList.toggle('nb3Layer_tabActive', isSvg);
+    tabS.setAttribute('aria-selected', String(isSvg));
+  }
+  if (paneR) paneR.classList.toggle('nb3Layer_paneActive', !isSvg);
+  if (paneS) paneS.classList.toggle('nb3Layer_paneActive', isSvg);
+  nb3Layer_updateSourceBarUI();
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const modal = document.getElementById('nb3Layer_modal');
+    if (modal && modal.classList.contains('active')) {
+      nb3Layer_closeModal();
+    }
+  }
+});
+
+/* --------------------------------------------------------------------------
+   TAB A: RASTER LAYER DECOMPOSITION
+   -------------------------------------------------------------------------- */
+function nb3Layer_setBusyUI(isBusy, statusMsg) {
+  nb3Layer_state.busy = isBusy;
+  const runBtn = document.getElementById('nb3Layer_runBtn');
+  const abortBtn = document.getElementById('nb3Layer_abortBtn');
+  const statusBox = document.getElementById('nb3Layer_statusBox');
+  const statusText = document.getElementById('nb3Layer_statusText');
+  if (runBtn) runBtn.disabled = isBusy;
+  if (abortBtn) abortBtn.style.display = isBusy ? 'inline-block' : 'none';
+  if (statusBox) statusBox.classList.toggle('nb3Layer_visible', isBusy);
+  if (statusText && statusMsg) statusText.textContent = statusMsg;
+}
+
+function nb3Layer_showError(msg) {
+  const box = document.getElementById('nb3Layer_errorBox');
+  const txt = document.getElementById('nb3Layer_errorText');
+  if (!box || !txt) return;
+  if (!msg) {
+    box.classList.remove('nb3Layer_visible');
+    txt.textContent = '';
+  } else {
+    txt.textContent = msg;
+    box.classList.add('nb3Layer_visible');
+  }
+}
+
+function nb3Layer_abortDecompose() {
+  if (nb3Layer_state.abortController) {
+    nb3Layer_state.abortController.abort();
+  }
+}
+
+function nb3Layer_extractAllImageParts(data) {
+  const parts = data?.candidates?.[0]?.content?.parts || [];
+  const results = [];
+  for (const p of parts) {
+    if (!p || p.thought) continue;
+    const inline = p.inlineData || p.inline_data;
+    if (!inline || !inline.data) continue;
+    const mime = String(inline.mimeType || inline.mime_type || 'image/png').toLowerCase();
+    if (mime.startsWith('image/') && !mime.includes('svg')) {
+      results.push({ mimeType: mime, data: inline.data });
+    }
+  }
+  return results;
+}
+
+function nb3Layer_getBlockReason(data) {
+  const promptBlock = data?.promptFeedback?.blockReason;
+  if (promptBlock) return `ブロック理由: ${promptBlock}`;
+  const finish = data?.candidates?.[0]?.finishReason;
+  if (finish && finish !== 'STOP' && finish !== 'MAX_TOKENS') {
+    return `終了理由: ${finish}`;
+  }
+  return '';
+}
+
+async function nb3Layer_runDecompose() {
+  if (nb3Layer_state.busy) return;
+  nb3Layer_showError('');
+
+  const apiKey = nb3Layer_getGeminiKey();
+  if (!apiKey) {
+    nb3Layer_showError('設定画面で Gemini APIキーを登録してください。');
+    return;
+  }
+  if (!nb3Layer_state.sourceDataUrl) {
+    nb3Layer_showError('分解する入力画像を選択してください（スタジオ画像・編集画像・ローカル画像）。');
+    return;
+  }
+  const parsed = nb3Layer_parseDataUrl(nb3Layer_state.sourceDataUrl);
+  if (!parsed) {
+    nb3Layer_showError('入力画像のBase64エンコード解析に失敗しました。別の画像を読み込んでください。');
+    return;
+  }
+
+  const extra = (document.getElementById('nb3Layer_extraPrompt')?.value || '').trim();
+  const fullPrompt = extra
+    ? `${nb3Layer_DEFAULT_PROMPT}\n\nAdditional user instructions:\n${extra}`
+    : nb3Layer_DEFAULT_PROMPT;
+
+  const abortCtrl = new AbortController();
+  nb3Layer_state.abortController = abortCtrl;
+  nb3Layer_setBusyUI(true, 'Nano Banana 3 で背景プレートと透過前景レイヤーに分解中…（最大6分）');
+
+  try {
+    // IMPORTANT: Never send background: "TRANSPARENT" even if appState.geminiTransparentBg is ON.
+    // Never send temperature, top_p, top_k, seed, or logprobs.
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${nb3Layer_MODEL_ID}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const payload = {
+      contents: [{
+        role: 'user',
+        parts: [
+          { inlineData: { mimeType: parsed.mimeType, data: parsed.base64 } },
+          { text: fullPrompt }
+        ]
+      }],
+      generationConfig: {
+        responseModalities: ['IMAGE'],
+        imageConfig: {
+          background: 'AUTO',
+          imageOutputOptions: {
+            mimeType: 'image/png'
+          }
+        }
+      }
+    };
+
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: abortCtrl.signal
+    }, 'gemini', nb3Layer_TIMEOUT_MS);
+
+    const imgParts = nb3Layer_extractAllImageParts(data);
+    const blockReason = nb3Layer_getBlockReason(data);
+
+    if (imgParts.length === 0) {
+      nb3Layer_showError(`レイヤー画像が返されませんでした${blockReason ? `（${blockReason}）` : ''}。再試行するか、追加指示を調整してください。`);
+      return;
+    }
+
+    // Load all returned images sequentially preserving order
+    const loadedLayers = [];
+    for (let i = 0; i < imgParts.length; i++) {
+      const dataUrl = `data:${imgParts[i].mimeType};base64,${imgParts[i].data}`;
+      const img = await loadImage(dataUrl);
+      loadedLayers.push({
+        id: `nb3Layer_item_${Date.now()}_${i}`,
+        name: i === 0 ? 'Layer 0（背景）' : `Layer ${i}`,
+        dataUrl,
+        img,
+        visible: true,
+        opacity: 100,
+        offsetX: 0,
+        offsetY: 0,
+        scale: 100
+      });
+    }
+
+    nb3Layer_state.layers = loadedLayers;
+    nb3Layer_state.canvasWidth = loadedLayers[0].img.naturalWidth || loadedLayers[0].img.width || 1024;
+    nb3Layer_state.canvasHeight = loadedLayers[0].img.naturalHeight || loadedLayers[0].img.height || 1024;
+
+    nb3Layer_renderLayerList();
+    nb3Layer_renderCanvas();
+
+    // Update cost/usage counters safely
+    try {
+      const unitCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost('1K') : 0.034;
+      appState.genCount = (appState.genCount || 0) + 1;
+      appState.estCost = (appState.estCost || 0) + (unitCost * loadedLayers.length);
+      if (typeof saveMeta === 'function') saveMeta();
+      if (typeof updateStatsUI === 'function') updateStatsUI();
+    } catch (_) {}
+
+    if (loadedLayers.length === 1) {
+      nb3Layer_showError('画像が1枚しか返されませんでした（背景と前景に分離されませんでした）。追加指示で分離したい被写体を明記して「再試行」をお試しください。');
+    } else {
+      showToast(`ラスターレイヤー分解が完了しました（全${loadedLayers.length}レイヤー）`);
+    }
+  } catch (err) {
+    const isAborted = (err && (err.isUserCancelled || err.name === 'AbortError')) || abortCtrl.signal.aborted;
+    if (isAborted) {
+      nb3Layer_showError('レイヤー分解を中断しました。');
+    } else {
+      nb3Layer_showError(`レイヤー分解に失敗しました: ${err?.message || err}`);
+    }
+  } finally {
+    if (nb3Layer_state.abortController === abortCtrl) {
+      nb3Layer_state.abortController = null;
+    }
+    nb3Layer_setBusyUI(false);
+  }
+}
+
+function nb3Layer_toggleChecker() {
+  const stage = document.getElementById('nb3Layer_stage');
+  const chk = document.getElementById('nb3Layer_checkerToggle');
+  if (stage && chk) {
+    stage.classList.toggle('nb3Layer_checkerBg', chk.checked);
+  }
+}
+
+function nb3Layer_renderCanvas() {
+  const canvas = document.getElementById('nb3Layer_canvas');
+  const emptyHint = document.getElementById('nb3Layer_emptyHint');
+  const metaEl = document.getElementById('nb3Layer_canvasMeta');
+  const dlBtn = document.getElementById('nb3Layer_downloadCompositeBtn');
+  const applyBtn = document.getElementById('nb3Layer_applyPreviewBtn');
+  const hasLayers = nb3Layer_state.layers.length > 0;
+
+  if (dlBtn) dlBtn.disabled = !hasLayers;
+  if (applyBtn) applyBtn.disabled = !hasLayers;
+  if (!canvas) return;
+
+  if (!hasLayers) {
+    canvas.style.display = 'none';
+    if (emptyHint) emptyHint.style.display = 'block';
+    if (metaEl) metaEl.textContent = '合成プレビュー（未生成）';
+    return;
+  }
+
+  const w = nb3Layer_state.canvasWidth;
+  const h = nb3Layer_state.canvasHeight;
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, w, h);
+
+  // Render from index 0 (back) to highest index (front)
+  for (let i = 0; i < nb3Layer_state.layers.length; i++) {
+    const layer = nb3Layer_state.layers[i];
+    if (!layer.visible || !layer.img) continue;
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, Math.min(1, layer.opacity / 100));
+    const scale = Math.max(0.05, layer.scale / 100);
+    const cx = w / 2 + layer.offsetX;
+    const cy = h / 2 + layer.offsetY;
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+    ctx.drawImage(layer.img, -w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
+
+  canvas.style.display = 'block';
+  if (emptyHint) emptyHint.style.display = 'none';
+  if (metaEl) {
+    const visCount = nb3Layer_state.layers.filter(l => l.visible).length;
+    metaEl.textContent = `合成プレビュー（${w}×${h} / 表示 ${visCount}/${nb3Layer_state.layers.length}層）`;
+  }
+}
+
+function nb3Layer_renderLayerList() {
+  const listEl = document.getElementById('nb3Layer_layerList');
+  if (!listEl) return;
+  const layers = nb3Layer_state.layers;
+  if (!layers.length) {
+    listEl.innerHTML = '<div class="nb3Layer_emptyHint">分解されたレイヤー一覧がここに表示されます。</div>';
+    return;
+  }
+
+  // Display top-most (front) layer at the top of the UI list, down to Layer 0 (back) at the bottom
+  const htmlParts = [];
+  for (let idx = layers.length - 1; idx >= 0; idx--) {
+    const l = layers[idx];
+    const canMoveUp = idx < layers.length - 1;
+    const canMoveDown = idx > 0;
+    htmlParts.push(`
+      <div class="nb3Layer_card ${l.visible ? '' : 'nb3Layer_cardHidden'}">
+        <div class="nb3Layer_cardHead">
+          <img class="nb3Layer_cardThumb" src="${l.dataUrl}" alt="${escapeHtml(l.name)}">
+          <div class="nb3Layer_cardName" title="${escapeHtml(l.name)}">${escapeHtml(l.name)}</div>
+          <div class="nb3Layer_cardTools">
+            <button type="button" class="nb3Layer_iconBtn" onclick="nb3Layer_toggleLayerVis(${idx})" title="表示/非表示">${l.visible ? '👁' : '🚫'}</button>
+            <button type="button" class="nb3Layer_iconBtn" onclick="nb3Layer_moveLayer(${idx}, 1)" ${canMoveUp ? '' : 'disabled'} title="前面へ移動">▲</button>
+            <button type="button" class="nb3Layer_iconBtn" onclick="nb3Layer_moveLayer(${idx}, -1)" ${canMoveDown ? '' : 'disabled'} title="背面へ移動">▼</button>
+            <button type="button" class="nb3Layer_iconBtn" onclick="nb3Layer_resetLayer(${idx})" title="位置・拡大・不透明度をリセット">↺</button>
+            <button type="button" class="nb3Layer_iconBtn" onclick="nb3Layer_downloadSingleLayer(${idx})" title="このレイヤーをPNG保存">⬇</button>
+          </div>
+        </div>
+        <div class="nb3Layer_sliderGrid">
+          <label class="nb3Layer_sliderItem">
+            <span>不透明度: <strong id="nb3Layer_opVal_${idx}">${l.opacity}%</strong></span>
+            <input type="range" min="0" max="100" step="1" value="${l.opacity}" oninput="nb3Layer_updateLayerProp(${idx}, 'opacity', Number(this.value))">
+          </label>
+          <label class="nb3Layer_sliderItem">
+            <span>拡大縮小: <strong id="nb3Layer_scVal_${idx}">${l.scale}%</strong></span>
+            <input type="range" min="10" max="300" step="1" value="${l.scale}" oninput="nb3Layer_updateLayerProp(${idx}, 'scale', Number(this.value))">
+          </label>
+          <label class="nb3Layer_sliderItem">
+            <span>位置 X: <strong id="nb3Layer_xVal_${idx}">${l.offsetX}px</strong></span>
+            <input type="range" min="-500" max="500" step="1" value="${l.offsetX}" oninput="nb3Layer_updateLayerProp(${idx}, 'offsetX', Number(this.value))">
+          </label>
+          <label class="nb3Layer_sliderItem">
+            <span>位置 Y: <strong id="nb3Layer_yVal_${idx}">${l.offsetY}px</strong></span>
+            <input type="range" min="-500" max="500" step="1" value="${l.offsetY}" oninput="nb3Layer_updateLayerProp(${idx}, 'offsetY', Number(this.value))">
+          </label>
+        </div>
+      </div>
+    `);
+  }
+  listEl.innerHTML = htmlParts.join('');
+}
+
+function nb3Layer_toggleLayerVis(idx) {
+  const l = nb3Layer_state.layers[idx];
+  if (!l) return;
+  l.visible = !l.visible;
+  nb3Layer_renderLayerList();
+  nb3Layer_renderCanvas();
+}
+
+function nb3Layer_moveLayer(idx, delta) {
+  const target = idx + delta;
+  if (target < 0 || target >= nb3Layer_state.layers.length) return;
+  const arr = nb3Layer_state.layers;
+  const tmp = arr[idx];
+  arr[idx] = arr[target];
+  arr[target] = tmp;
+  nb3Layer_renderLayerList();
+  nb3Layer_renderCanvas();
+}
+
+function nb3Layer_resetLayer(idx) {
+  const l = nb3Layer_state.layers[idx];
+  if (!l) return;
+  l.opacity = 100;
+  l.scale = 100;
+  l.offsetX = 0;
+  l.offsetY = 0;
+  nb3Layer_renderLayerList();
+  nb3Layer_renderCanvas();
+}
+
+function nb3Layer_updateLayerProp(idx, prop, val) {
+  const l = nb3Layer_state.layers[idx];
+  if (!l || Number.isNaN(val)) return;
+  l[prop] = val;
+  if (prop === 'opacity') {
+    const el = document.getElementById(`nb3Layer_opVal_${idx}`);
+    if (el) el.textContent = `${val}%`;
+  } else if (prop === 'scale') {
+    const el = document.getElementById(`nb3Layer_scVal_${idx}`);
+    if (el) el.textContent = `${val}%`;
+  } else if (prop === 'offsetX') {
+    const el = document.getElementById(`nb3Layer_xVal_${idx}`);
+    if (el) el.textContent = `${val}px`;
+  } else if (prop === 'offsetY') {
+    const el = document.getElementById(`nb3Layer_yVal_${idx}`);
+    if (el) el.textContent = `${val}px`;
+  }
+  nb3Layer_renderCanvas();
+}
+
+async function nb3Layer_downloadSingleLayer(idx) {
+  const l = nb3Layer_state.layers[idx];
+  if (!l || !l.dataUrl) return;
+  try {
+    const resp = await fetch(l.dataUrl);
+    const blob = await resp.blob();
+    const safeName = l.name.replace(/[^\w\u3040-\u30ff\u4e00-\u9faf-]+/g, '_');
+    downloadBlob(blob, `sceneflow_${safeName}_${formatFilenameTimestamp(Date.now())}.png`);
+  } catch (e) {
+    showToast('個別レイヤーの保存に失敗しました', true);
+  }
+}
+
+function nb3Layer_downloadCompositePng() {
+  const canvas = document.getElementById('nb3Layer_canvas');
+  if (!canvas || !nb3Layer_state.layers.length) return;
+  canvas.toBlob((blob) => {
+    if (!blob) {
+      showToast('合成PNGの書き出しに失敗しました', true);
+      return;
+    }
+    downloadBlob(blob, `sceneflow_nb3_layers_${formatFilenameTimestamp(Date.now())}.png`);
+  }, 'image/png');
+}
+
+function nb3Layer_pushPngToMainPreview(dataUrl, width, height, titleText, promptText, filenamePrefix) {
+  const nowTs = Date.now();
+  const baseName = `${filenamePrefix}_${formatFilenameTimestamp(nowTs)}`;
+  const aspectId = (appState.currentResult && appState.currentResult.aspectId) || appState.aspectId || '1:1';
+  const genRecord = {
+    id: `${filenamePrefix}_${nowTs}`,
+    dataUrl,
+    isTransparent: true,
+    width,
+    height,
+    aspectId,
+    prompt: promptText || titleText,
+    userPrompt: promptText || titleText,
+    translatedUserPrompt: '',
+    negativePrompt: '',
+    seed: null,
+    provider: 'Gemini',
+    model: nb3Layer_MODEL_ID,
+    hasStyleRef: false,
+    hasSubjectRef: false,
+    filenameBase: baseName,
+    downloadFilename: `${baseName}.png`,
+    filename: `${baseName}.png`,
+    createdAt: nowTs,
+    sourceSceneId: null,
+    title: titleText
+  };
+  appState.currentResult = genRecord;
+  if (!Array.isArray(appState.sessionHistory)) appState.sessionHistory = [];
+  appState.sessionHistory.unshift(genRecord);
+  if (appState.sessionHistory.length > 12) appState.sessionHistory.length = 12;
+  appState.previewTab = 'single';
+  if (typeof renderStudioPreviewStage === 'function') renderStudioPreviewStage();
+  if (typeof updateStudioPreviewTabsUI === 'function') updateStudioPreviewTabsUI();
+  if (typeof renderSessionHistory === 'function') renderSessionHistory();
+  if (typeof updateStudioButtons === 'function') updateStudioButtons();
+  if (typeof saveStudioDraftNow === 'function') saveStudioDraftNow();
+  if (typeof switchView === 'function') switchView('studio');
+  nb3Layer_closeModal();
+}
+
+function nb3Layer_applyCompositeToPreview() {
+  const canvas = document.getElementById('nb3Layer_canvas');
+  if (!canvas || !nb3Layer_state.layers.length) return;
+  const dataUrl = canvas.toDataURL('image/png');
+  nb3Layer_pushPngToMainPreview(
+    dataUrl,
+    canvas.width,
+    canvas.height,
+    'NB3 レイヤー合成結果',
+    (document.getElementById('nb3Layer_extraPrompt')?.value || '').trim() || 'Nano Banana 3 ラスターレイヤー合成',
+    'nb3_layer_composite'
+  );
+  showToast('レイヤー合成結果をメインプレビューに反映しました');
+}
+
+/* --------------------------------------------------------------------------
+   TAB B: EDITABLE SVG (SVG_LAYERING)
+   -------------------------------------------------------------------------- */
+function nb3Svg_setInputMode(mode) {
+  nb3Svg_state.inputMode = mode === 'prompt' ? 'prompt' : 'image';
+  const imgBtn = document.getElementById('nb3Svg_modeImageBtn');
+  const prmBtn = document.getElementById('nb3Svg_modePromptBtn');
+  const lbl = document.getElementById('nb3Svg_promptLabel');
+  const ta = document.getElementById('nb3Svg_promptInput');
+  const isPrompt = nb3Svg_state.inputMode === 'prompt';
+  if (imgBtn) imgBtn.classList.toggle('nb3Svg_modeActive', !isPrompt);
+  if (prmBtn) prmBtn.classList.toggle('nb3Svg_modeActive', isPrompt);
+  if (lbl) {
+    lbl.textContent = isPrompt
+      ? '新規SVG生成プロンプト（必須）'
+      : 'SVG化への追加指示（任意）';
+  }
+  if (ta) {
+    ta.placeholder = isPrompt
+      ? '例：モダンなカフェのメニューカード。上部にタイトル「MORNING COFFEE」、価格リスト、シンプルなコーヒーカップのベクターイラストをレイヤー分けして作成'
+      : '例：見出しテキストと図形パーツを編集しやすいレイヤー構造のSVGに変換してください';
+  }
+  nb3Layer_updateSourceBarUI();
+}
+
+function nb3Svg_setBusyUI(isBusy, statusMsg) {
+  nb3Svg_state.busy = isBusy;
+  const runBtn = document.getElementById('nb3Svg_runBtn');
+  const abortBtn = document.getElementById('nb3Svg_abortBtn');
+  const statusBox = document.getElementById('nb3Svg_statusBox');
+  const statusText = document.getElementById('nb3Svg_statusText');
+  if (runBtn) runBtn.disabled = isBusy;
+  if (abortBtn) abortBtn.style.display = isBusy ? 'inline-block' : 'none';
+  if (statusBox) statusBox.classList.toggle('nb3Layer_visible', isBusy);
+  if (statusText && statusMsg) statusText.textContent = statusMsg;
+}
+
+function nb3Svg_showError(msg) {
+  const box = document.getElementById('nb3Svg_errorBox');
+  const txt = document.getElementById('nb3Svg_errorText');
+  if (!box || !txt) return;
+  if (!msg) {
+    box.classList.remove('nb3Layer_visible');
+    txt.textContent = '';
+  } else {
+    txt.textContent = msg;
+    box.classList.add('nb3Layer_visible');
+  }
+}
+
+function nb3Svg_abortGenerate() {
+  if (nb3Svg_state.abortController) {
+    nb3Svg_state.abortController.abort();
+  }
+}
+
+function nb3Svg_sanitizeSvgDoc(svgText) {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(svgText, 'image/svg+xml');
+  const parseErr = doc.querySelector('parsererror');
+  if (parseErr) {
+    throw new Error('返却されたSVGのXML構文解析に失敗しました。');
+  }
+  const svgRoot = doc.documentElement;
+  if (!svgRoot || svgRoot.tagName.toLowerCase() !== 'svg') {
+    throw new Error('有効な <svg> ルート要素が見つかりませんでした。');
+  }
+  if (!svgRoot.getAttribute('xmlns')) {
+    svgRoot.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  }
+
+  // Strip dangerous elements (<script>, <iframe>, <object>, <embed>)
+  const blockedTags = ['script', 'iframe', 'object', 'embed'];
+  blockedTags.forEach((tag) => {
+    const nodes = Array.from(svgRoot.getElementsByTagName(tag));
+    nodes.forEach((n) => n.parentNode && n.parentNode.removeChild(n));
+  });
+
+  // Strip on* event handlers and javascript: / data:text/html URLs
+  const allEls = [svgRoot, ...Array.from(svgRoot.getElementsByTagName('*'))];
+  for (const el of allEls) {
+    const attrs = Array.from(el.attributes || []);
+    for (const attr of attrs) {
+      const nameLower = attr.name.toLowerCase();
+      const valTrim = String(attr.value || '').trim().toLowerCase();
+      if (nameLower.startsWith('on')) {
+        el.removeAttribute(attr.name);
+        continue;
+      }
+      if (
+        (nameLower === 'href' || nameLower === 'xlink:href' || nameLower === 'src') &&
+        (valTrim.startsWith('javascript:') || valTrim.startsWith('data:text/html'))
+      ) {
+        el.removeAttribute(attr.name);
+      }
+    }
+  }
+
+  // Ensure viewBox exists for reliable preview & PNG rasterization
+  if (!svgRoot.getAttribute('viewBox')) {
+    const w = parseFloat(svgRoot.getAttribute('width')) || 1024;
+    const h = parseFloat(svgRoot.getAttribute('height')) || 1024;
+    svgRoot.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  }
+  return { doc, svgRoot };
+}
+
+function nb3Svg_normalizeHexColor(val) {
+  const s = String(val || '').trim();
+  if (/^#[0-9a-fA-F]{6}$/.test(s)) return s;
+  if (/^#[0-9a-fA-F]{3}$/.test(s)) {
+    return '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3];
+  }
+  const rgbMatch = s.match(/^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/i);
+  if (rgbMatch) {
+    const hex = (n) => Math.max(0, Math.min(255, Number(n))).toString(16).padStart(2, '0');
+    return `#${hex(rgbMatch[1])}${hex(rgbMatch[2])}${hex(rgbMatch[3])}`;
+  }
+  return '#ffffff';
+}
+
+function nb3Svg_parseSvgParts(data) {
+  const parts = data?.candidates?.[0]?.content?.parts || [];
+  let svgText = '';
+  let previewPngDataUrl = '';
+  for (const p of parts) {
+    if (!p || p.thought) continue;
+    const inline = p.inlineData || p.inline_data;
+    if (inline && inline.data) {
+      const mime = String(inline.mimeType || inline.mime_type || '').toLowerCase();
+      if (mime === 'image/svg+xml' || mime.includes('svg')) {
+        svgText = nb3Layer_decodeBase64Utf8(inline.data);
+      } else if (mime.startsWith('image/') && !previewPngDataUrl) {
+        previewPngDataUrl = `data:${mime};base64,${inline.data}`;
+      }
+    } else if (typeof p.text === 'string' && !svgText) {
+      const m = p.text.match(/<svg[\s\S]*?<\/svg>/i);
+      if (m) svgText = m[0];
+    }
+  }
+  return { svgText, previewPngDataUrl };
+}
+
+async function nb3Svg_runGenerate() {
+  if (nb3Svg_state.busy) return;
+  nb3Svg_showError('');
+
+  const apiKey = nb3Layer_getGeminiKey();
+  if (!apiKey) {
+    nb3Svg_showError('設定画面で Gemini APIキーを登録してください。');
+    return;
+  }
+
+  const userText = (document.getElementById('nb3Svg_promptInput')?.value || '').trim();
+  const reqParts = [];
+
+  if (nb3Svg_state.inputMode === 'image') {
+    if (!nb3Layer_state.sourceDataUrl) {
+      nb3Svg_showError('SVG化する入力画像を選択してください（または「プロンプトから新規SVG生成」へ切替えてください）。');
+      return;
+    }
+    const parsed = nb3Layer_parseDataUrl(nb3Layer_state.sourceDataUrl);
+    if (!parsed) {
+      nb3Svg_showError('入力画像の解析に失敗しました。別の画像を読み込んでください。');
+      return;
+    }
+    reqParts.push({ inlineData: { mimeType: parsed.mimeType, data: parsed.base64 } });
+    reqParts.push({
+      text: userText || 'Convert this image into a clean, well-organized editable layered SVG with separate groups and editable <text> elements.'
+    });
+  } else {
+    if (!userText) {
+      nb3Svg_showError('新規SVG生成のプロンプトを入力してください。');
+      return;
+    }
+    reqParts.push({ text: userText });
+  }
+
+  // Strictly enforce 1K or 2K (never 4K/8K)
+  const safeSize = nb3Svg_resolveSafeImageSize(nb3Svg_state.imageSize);
+  nb3Svg_state.imageSize = safeSize;
+
+  const abortCtrl = new AbortController();
+  nb3Svg_state.abortController = abortCtrl;
+  nb3Svg_setBusyUI(true, `Nano Banana 3（SVG_LAYERING / ${safeSize}）で編集可能SVGを生成中…（最大6分）`);
+
+  try {
+    // IMPORTANT: Strictly imageConfig.task = "SVG_LAYERING" and imageSize in {"1K","2K"}.
+    // Never send temperature, top_p, top_k, seed, or logprobs.
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${nb3Layer_MODEL_ID}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const payload = {
+      contents: [{
+        role: 'user',
+        parts: reqParts
+      }],
+      generationConfig: {
+        responseModalities: ['IMAGE'],
+        imageConfig: {
+          task: 'SVG_LAYERING',
+          imageSize: safeSize
+        }
+      }
+    };
+
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: abortCtrl.signal
+    }, 'gemini', nb3Layer_TIMEOUT_MS);
+
+    const { svgText, previewPngDataUrl } = nb3Svg_parseSvgParts(data);
+    const blockReason = nb3Layer_getBlockReason(data);
+
+    if (!svgText) {
+      nb3Svg_showError(`編集可能SVG（image/svg+xml）が返されませんでした${blockReason ? `（${blockReason}）` : ''}。再試行するか指示を調整してください。`);
+      return;
+    }
+
+    const { doc, svgRoot } = nb3Svg_sanitizeSvgDoc(svgText);
+    nb3Svg_state.rawSvgText = svgText;
+    nb3Svg_state.svgDoc = doc;
+    nb3Svg_state.svgRoot = svgRoot;
+    nb3Svg_state.previewPngDataUrl = previewPngDataUrl;
+
+    const cmpWrap = document.getElementById('nb3Svg_comparePngWrap');
+    const cmpToggle = document.getElementById('nb3Svg_comparePngToggle');
+    if (cmpToggle) cmpToggle.checked = false;
+    if (cmpWrap) cmpWrap.style.display = previewPngDataUrl ? 'inline-flex' : 'none';
+
+    nb3Svg_indexEditableElements();
+    nb3Svg_renderEditors();
+    nb3Svg_renderPreview();
+
+    try {
+      const unitCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost(safeSize) : 0.034;
+      appState.genCount = (appState.genCount || 0) + 1;
+      appState.estCost = (appState.estCost || 0) + unitCost;
+      if (typeof saveMeta === 'function') saveMeta();
+      if (typeof updateStatsUI === 'function') updateStatsUI();
+    } catch (_) {}
+
+    showToast(`編集可能SVGの生成が完了しました（テキスト ${nb3Svg_state.textItems.length}件 / レイヤー ${nb3Svg_state.groupItems.length}件）`);
+  } catch (err) {
+    const isAborted = (err && (err.isUserCancelled || err.name === 'AbortError')) || abortCtrl.signal.aborted;
+    if (isAborted) {
+      nb3Svg_showError('SVG生成を中断しました。');
+    } else {
+      nb3Svg_showError(`SVG生成に失敗しました: ${err?.message || err}`);
+    }
+  } finally {
+    if (nb3Svg_state.abortController === abortCtrl) {
+      nb3Svg_state.abortController = null;
+    }
+    nb3Svg_setBusyUI(false);
+  }
+}
+
+function nb3Svg_indexEditableElements() {
+  nb3Svg_state.textItems = [];
+  nb3Svg_state.groupItems = [];
+  const root = nb3Svg_state.svgRoot;
+  if (!root) return;
+
+  // 1. Collect editable <text> / <tspan> elements
+  const textEls = Array.from(root.querySelectorAll('text'));
+  let tIdx = 0;
+  for (const textEl of textEls) {
+    const tspans = Array.from(textEl.querySelectorAll('tspan')).filter(ts => (ts.textContent || '').trim().length > 0);
+    if (tspans.length > 0) {
+      for (const ts of tspans) {
+        nb3Svg_state.textItems.push({
+          id: tIdx++,
+          el: ts,
+          parentTextEl: textEl,
+          baseTransform: textEl.getAttribute('transform') || '',
+          offsetX: 0,
+          offsetY: 0
+        });
+      }
+    } else if ((textEl.textContent || '').trim().length > 0) {
+      nb3Svg_state.textItems.push({
+        id: tIdx++,
+        el: textEl,
+        parentTextEl: textEl,
+        baseTransform: textEl.getAttribute('transform') || '',
+        offsetX: 0,
+        offsetY: 0
+      });
+    }
+  }
+
+  // 2. Collect top-level <g> or major drawable children
+  const ignoreTags = new Set(['defs', 'style', 'title', 'desc', 'metadata']);
+  let gIdx = 0;
+  for (const child of Array.from(root.children)) {
+    const tag = child.tagName.toLowerCase();
+    if (ignoreTags.has(tag)) continue;
+    const rawId = child.getAttribute('id') || child.getAttribute('data-name') || '';
+    const label = rawId ? `${rawId}` : `要素 ${gIdx + 1} (${tag})`;
+    nb3Svg_state.groupItems.push({
+      id: gIdx++,
+      el: child,
+      label,
+      tag,
+      visible: child.getAttribute('display') !== 'none'
+    });
+  }
+}
+
+function nb3Svg_getSerializedSvg() {
+  if (!nb3Svg_state.svgRoot) return '';
+  return new XMLSerializer().serializeToString(nb3Svg_state.svgRoot);
+}
+
+function nb3Svg_toggleChecker() {
+  const stage = document.getElementById('nb3Svg_stage');
+  const chk = document.getElementById('nb3Svg_checkerToggle');
+  if (stage && chk) {
+    stage.classList.toggle('nb3Layer_checkerBg', chk.checked);
+  }
+}
+
+function nb3Svg_renderPreview() {
+  const inner = document.getElementById('nb3Svg_previewInner');
+  const metaEl = document.getElementById('nb3Svg_previewMeta');
+  const dlSvgBtn = document.getElementById('nb3Svg_downloadSvgBtn');
+  const dlPngBtn = document.getElementById('nb3Svg_downloadPngBtn');
+  const applyBtn = document.getElementById('nb3Svg_applyPreviewBtn');
+  const hasSvg = !!nb3Svg_state.svgRoot;
+
+  if (dlSvgBtn) dlSvgBtn.disabled = !hasSvg;
+  if (dlPngBtn) dlPngBtn.disabled = !hasSvg;
+  if (applyBtn) applyBtn.disabled = !hasSvg;
+  if (!inner) return;
+
+  if (!hasSvg) {
+    inner.innerHTML = '<div class="nb3Layer_emptyHint">「編集可能SVGを生成」を押すと、<br>サニタイズ済みの編集可能SVGがここに表示され、文字・色・レイヤー表示を編集できます。</div>';
+    if (metaEl) metaEl.textContent = 'SVGプレビュー（未生成）';
+    return;
+  }
+
+  const showRefPng = !!(document.getElementById('nb3Svg_comparePngToggle')?.checked && nb3Svg_state.previewPngDataUrl);
+  inner.innerHTML = '';
+  if (showRefPng) {
+    const img = document.createElement('img');
+    img.src = nb3Svg_state.previewPngDataUrl;
+    img.alt = 'API参考プレビューPNG';
+    inner.appendChild(img);
+    if (metaEl) metaEl.textContent = '参考プレビューPNG（比較表示中）';
+  } else {
+    const imported = document.importNode(nb3Svg_state.svgRoot, true);
+    inner.appendChild(imported);
+    const vb = nb3Svg_state.svgRoot.getAttribute('viewBox') || '';
+    if (metaEl) metaEl.textContent = `編集可能SVGプレビュー${vb ? ` (viewBox: ${vb})` : ''}`;
+  }
+}
+
+function nb3Svg_renderEditors() {
+  const textList = document.getElementById('nb3Svg_textList');
+  const textCount = document.getElementById('nb3Svg_textCount');
+  const groupList = document.getElementById('nb3Svg_groupList');
+  const groupCount = document.getElementById('nb3Svg_groupCount');
+
+  if (textCount) textCount.textContent = `${nb3Svg_state.textItems.length}件`;
+  if (groupCount) groupCount.textContent = `${nb3Svg_state.groupItems.length}件`;
+
+  if (textList) {
+    if (!nb3Svg_state.textItems.length) {
+      textList.innerHTML = '<div class="nb3Layer_emptyHint" style="padding:12px;">このSVG内に編集可能な &lt;text&gt; 要素はありません。</div>';
+    } else {
+      textList.innerHTML = nb3Svg_state.textItems.map((item, idx) => {
+        const el = item.el;
+        const pEl = item.parentTextEl || el;
+        const txt = el.textContent || '';
+        const fsRaw = el.getAttribute('font-size') || pEl.getAttribute('font-size') || '';
+        const fsNum = parseFloat(fsRaw) || 24;
+        const fillRaw = el.getAttribute('fill') || pEl.getAttribute('fill') || '#ffffff';
+        const fillHex = nb3Svg_normalizeHexColor(fillRaw);
+        return `
+          <div class="nb3Layer_card">
+            <div class="nb3Svg_textRow">
+              <input type="text" class="nb3Svg_input" value="${escapeHtml(txt)}" oninput="nb3Svg_updateTextContent(${idx}, this.value)" aria-label="テキスト内容 ${idx + 1}">
+              <input type="number" class="nb3Svg_input" min="4" max="400" step="1" value="${Math.round(fsNum)}" oninput="nb3Svg_updateTextFontSize(${idx}, this.value)" title="フォントサイズ (px)">
+              <input type="color" class="nb3Svg_colorInput" value="${fillHex}" oninput="nb3Svg_updateTextColor(${idx}, this.value)" title="文字色">
+            </div>
+            <div class="nb3Svg_offsetRow">
+              <label>X移動: <strong id="nb3Svg_txVal_${idx}">${item.offsetX}</strong>
+                <input type="range" min="-200" max="200" step="1" value="${item.offsetX}" style="width:100%; accent-color:#8b5cf6;" oninput="nb3Svg_updateTextOffset(${idx}, 'x', Number(this.value))">
+              </label>
+              <label>Y移動: <strong id="nb3Svg_tyVal_${idx}">${item.offsetY}</strong>
+                <input type="range" min="-200" max="200" step="1" value="${item.offsetY}" style="width:100%; accent-color:#8b5cf6;" oninput="nb3Svg_updateTextOffset(${idx}, 'y', Number(this.value))">
+              </label>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  if (groupList) {
+    if (!nb3Svg_state.groupItems.length) {
+      groupList.innerHTML = '<div class="nb3Layer_emptyHint" style="padding:12px;">切替可能な主要要素がありません。</div>';
+    } else {
+      groupList.innerHTML = nb3Svg_state.groupItems.map((g, idx) => `
+        <div class="nb3Svg_groupItem">
+          <label class="nb3Svg_groupLabel">
+            <input type="checkbox" ${g.visible ? 'checked' : ''} onchange="nb3Svg_toggleGroupVis(${idx}, this.checked)">
+            <span>${escapeHtml(g.label)}</span>
+          </label>
+          <span class="nb3Svg_groupTag">&lt;${escapeHtml(g.tag)}&gt;</span>
+        </div>
+      `).join('');
+    }
+  }
+}
+
+function nb3Svg_updateTextContent(idx, value) {
+  const item = nb3Svg_state.textItems[idx];
+  if (!item) return;
+  item.el.textContent = value;
+  nb3Svg_renderPreview();
+}
+
+function nb3Svg_updateTextFontSize(idx, value) {
+  const item = nb3Svg_state.textItems[idx];
+  const n = parseFloat(value);
+  if (!item || Number.isNaN(n) || n <= 0) return;
+  item.el.setAttribute('font-size', String(n));
+  if (item.el.style && item.el.style.fontSize) item.el.style.fontSize = `${n}px`;
+  nb3Svg_renderPreview();
+}
+
+function nb3Svg_updateTextColor(idx, hex) {
+  const item = nb3Svg_state.textItems[idx];
+  if (!item) return;
+  item.el.setAttribute('fill', hex);
+  if (item.el.style && item.el.style.fill) item.el.style.fill = hex;
+  nb3Svg_renderPreview();
+}
+
+function nb3Svg_updateTextOffset(idx, axis, val) {
+  const item = nb3Svg_state.textItems[idx];
+  if (!item || Number.isNaN(val)) return;
+  if (axis === 'x') {
+    item.offsetX = val;
+    const el = document.getElementById(`nb3Svg_txVal_${idx}`);
+    if (el) el.textContent = String(val);
+  } else {
+    item.offsetY = val;
+    const el = document.getElementById(`nb3Svg_tyVal_${idx}`);
+    if (el) el.textContent = String(val);
+  }
+  const target = item.parentTextEl || item.el;
+  const base = item.baseTransform ? `${item.baseTransform} ` : '';
+  if (item.offsetX === 0 && item.offsetY === 0) {
+    if (item.baseTransform) target.setAttribute('transform', item.baseTransform);
+    else target.removeAttribute('transform');
+  } else {
+    target.setAttribute('transform', `${base}translate(${item.offsetX}, ${item.offsetY})`);
+  }
+  nb3Svg_renderPreview();
+}
+
+function nb3Svg_toggleGroupVis(idx, visible) {
+  const g = nb3Svg_state.groupItems[idx];
+  if (!g) return;
+  g.visible = !!visible;
+  if (g.visible) {
+    g.el.removeAttribute('display');
+    if (g.el.style && g.el.style.display === 'none') g.el.style.display = '';
+  } else {
+    g.el.setAttribute('display', 'none');
+  }
+  nb3Svg_renderPreview();
+}
+
+function nb3Svg_downloadSvg() {
+  const svgStr = nb3Svg_getSerializedSvg();
+  if (!svgStr) return;
+  const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+  downloadBlob(blob, `sceneflow_nb3_editable_${formatFilenameTimestamp(Date.now())}.svg`);
+}
+
+async function nb3Svg_rasterizeToPngDataUrl() {
+  const svgRoot = nb3Svg_state.svgRoot;
+  if (!svgRoot) throw new Error('SVGがありません');
+  const vb = (svgRoot.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+  let w = (vb.length === 4 && vb[2] > 0) ? vb[2] : (parseFloat(svgRoot.getAttribute('width')) || 1024);
+  let h = (vb.length === 4 && vb[3] > 0) ? vb[3] : (parseFloat(svgRoot.getAttribute('height')) || 1024);
+  const maxDim = nb3Svg_state.imageSize === '2K' ? 2048 : 1024;
+  const scale = Math.min(2, maxDim / Math.max(w, h));
+  const outW = Math.max(64, Math.round(w * scale));
+  const outH = Math.max(64, Math.round(h * scale));
+
+  const clone = svgRoot.cloneNode(true);
+  clone.setAttribute('width', String(outW));
+  clone.setAttribute('height', String(outH));
+  const svgStr = new XMLSerializer().serializeToString(clone);
+  const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(svgBlob);
+  try {
+    const img = await loadImage(url);
+    const canvas = document.createElement('canvas');
+    canvas.width = outW;
+    canvas.height = outH;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, outW, outH);
+    ctx.drawImage(img, 0, 0, outW, outH);
+    return { dataUrl: canvas.toDataURL('image/png'), width: outW, height: outH };
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function nb3Svg_downloadPng() {
+  try {
+    const { dataUrl } = await nb3Svg_rasterizeToPngDataUrl();
+    const resp = await fetch(dataUrl);
+    const blob = await resp.blob();
+    downloadBlob(blob, `sceneflow_nb3_svg_${formatFilenameTimestamp(Date.now())}.png`);
+  } catch (e) {
+    showToast('SVGのPNG書き出しに失敗しました: ' + (e.message || e), true);
+  }
+}
+
+async function nb3Svg_applyPngToPreview() {
+  try {
+    const { dataUrl, width, height } = await nb3Svg_rasterizeToPngDataUrl();
+    nb3Layer_pushPngToMainPreview(
+      dataUrl,
+      width,
+      height,
+      'NB3 編集可能SVG (PNG化)',
+      (document.getElementById('nb3Svg_promptInput')?.value || '').trim() || 'Nano Banana 3 SVG_LAYERING',
+      'nb3_svg_raster'
+    );
+    showToast('編集後SVGをPNG化してメインプレビューに反映しました');
+  } catch (e) {
+    showToast('メインプレビューへの反映に失敗しました: ' + (e.message || e), true);
+  }
 }
 
 window.addEventListener('DOMContentLoaded', () => { initApp(); renderTemplateLibrary(); });
