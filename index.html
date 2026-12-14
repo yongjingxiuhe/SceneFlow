@@ -5698,7 +5698,7 @@
 }
 
 .nb3Layer_modalBackdrop {
-  z-index: 1200;
+  z-index: 210;
   padding: 12px;
 }
 .nb3Layer_modalCard {
@@ -29216,7 +29216,7 @@ async function nb3Layer_openModal(origin) {
   const modal = document.getElementById('nb3Layer_modal');
   if (!modal) return;
   nb3Svg_syncSizeSelectFromApp();
-  modal.classList.add('active');
+  modal.classList.add('open');
 
   if (origin === 'editor' && appState.editorResult && appState.editorResult.dataUrl) {
     await nb3Layer_loadFromApp('editor');
@@ -29234,7 +29234,7 @@ async function nb3Layer_openModal(origin) {
 
 function nb3Layer_closeModal() {
   const modal = document.getElementById('nb3Layer_modal');
-  if (modal) modal.classList.remove('active');
+  if (modal) modal.classList.remove('open');
 }
 
 function nb3Layer_switchTab(tabName) {
@@ -29257,14 +29257,7 @@ function nb3Layer_switchTab(tabName) {
   nb3Layer_updateSourceBarUI();
 }
 
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    const modal = document.getElementById('nb3Layer_modal');
-    if (modal && modal.classList.contains('active')) {
-      nb3Layer_closeModal();
-    }
-  }
-});
+// Escape key closing is handled by SceneFlow's global .modal-backdrop.open z-index handler.
 
 /* --------------------------------------------------------------------------
    TAB A: RASTER LAYER DECOMPOSITION
@@ -29631,14 +29624,15 @@ function nb3Layer_downloadCompositePng() {
   }, 'image/png');
 }
 
-function nb3Layer_pushPngToMainPreview(dataUrl, width, height, titleText, promptText, filenamePrefix) {
+async function nb3Layer_pushPngToMainPreview(dataUrl, width, height, titleText, promptText, filenamePrefix) {
   const nowTs = Date.now();
   const baseName = `${filenamePrefix}_${formatFilenameTimestamp(nowTs)}`;
   const aspectId = (appState.currentResult && appState.currentResult.aspectId) || appState.aspectId || '1:1';
+  const hasAlpha = typeof detectImageHasAlpha === 'function' ? await detectImageHasAlpha(dataUrl) : false;
   const genRecord = {
     id: `${filenamePrefix}_${nowTs}`,
     dataUrl,
-    isTransparent: true,
+    isTransparent: !!hasAlpha,
     width,
     height,
     aspectId,
@@ -29672,11 +29666,11 @@ function nb3Layer_pushPngToMainPreview(dataUrl, width, height, titleText, prompt
   nb3Layer_closeModal();
 }
 
-function nb3Layer_applyCompositeToPreview() {
+async function nb3Layer_applyCompositeToPreview() {
   const canvas = document.getElementById('nb3Layer_canvas');
   if (!canvas || !nb3Layer_state.layers.length) return;
   const dataUrl = canvas.toDataURL('image/png');
-  nb3Layer_pushPngToMainPreview(
+  await nb3Layer_pushPngToMainPreview(
     dataUrl,
     canvas.width,
     canvas.height,
@@ -29756,6 +29750,9 @@ function nb3Svg_sanitizeSvgDoc(svgText) {
   }
   if (!svgRoot.getAttribute('xmlns')) {
     svgRoot.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  }
+  if (svgText.includes('xlink:') && !svgRoot.getAttribute('xmlns:xlink')) {
+    svgRoot.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
   }
 
   // Strip dangerous elements (<script>, <iframe>, <object>, <embed>)
@@ -29962,7 +29959,12 @@ function nb3Svg_indexEditableElements() {
           id: tIdx++,
           el: ts,
           parentTextEl: textEl,
+          isTspan: true,
           baseTransform: textEl.getAttribute('transform') || '',
+          baseX: ts.getAttribute('x'),
+          baseY: ts.getAttribute('y'),
+          baseDx: ts.getAttribute('dx'),
+          baseDy: ts.getAttribute('dy'),
           offsetX: 0,
           offsetY: 0
         });
@@ -30062,9 +30064,9 @@ function nb3Svg_renderEditors() {
         const el = item.el;
         const pEl = item.parentTextEl || el;
         const txt = el.textContent || '';
-        const fsRaw = el.getAttribute('font-size') || pEl.getAttribute('font-size') || '';
+        const fsRaw = (el.style && el.style.fontSize) || el.getAttribute('font-size') || (pEl.style && pEl.style.fontSize) || pEl.getAttribute('font-size') || '';
         const fsNum = parseFloat(fsRaw) || 24;
-        const fillRaw = el.getAttribute('fill') || pEl.getAttribute('fill') || '#ffffff';
+        const fillRaw = (el.style && el.style.fill) || el.getAttribute('fill') || (pEl.style && pEl.style.fill) || pEl.getAttribute('fill') || '#ffffff';
         const fillHex = nb3Svg_normalizeHexColor(fillRaw);
         return `
           <div class="nb3Layer_card">
@@ -30116,7 +30118,7 @@ function nb3Svg_updateTextFontSize(idx, value) {
   const n = parseFloat(value);
   if (!item || Number.isNaN(n) || n <= 0) return;
   item.el.setAttribute('font-size', String(n));
-  if (item.el.style && item.el.style.fontSize) item.el.style.fontSize = `${n}px`;
+  if (item.el.style) item.el.style.fontSize = `${n}px`;
   nb3Svg_renderPreview();
 }
 
@@ -30124,7 +30126,7 @@ function nb3Svg_updateTextColor(idx, hex) {
   const item = nb3Svg_state.textItems[idx];
   if (!item) return;
   item.el.setAttribute('fill', hex);
-  if (item.el.style && item.el.style.fill) item.el.style.fill = hex;
+  if (item.el.style) item.el.style.fill = hex;
   nb3Svg_renderPreview();
 }
 
@@ -30140,13 +30142,32 @@ function nb3Svg_updateTextOffset(idx, axis, val) {
     const el = document.getElementById(`nb3Svg_tyVal_${idx}`);
     if (el) el.textContent = String(val);
   }
-  const target = item.parentTextEl || item.el;
-  const base = item.baseTransform ? `${item.baseTransform} ` : '';
-  if (item.offsetX === 0 && item.offsetY === 0) {
-    if (item.baseTransform) target.setAttribute('transform', item.baseTransform);
-    else target.removeAttribute('transform');
+  if (item.isTspan) {
+    const applyCoord = (attr, baseVal, fallbackAttr, baseFallback, delta) => {
+      const parsed = baseVal !== null && baseVal !== '' ? parseFloat(baseVal) : NaN;
+      if (!Number.isNaN(parsed)) {
+        item.el.setAttribute(attr, String(parsed + delta));
+      } else {
+        const parsedFb = baseFallback !== null && baseFallback !== '' ? parseFloat(baseFallback) : 0;
+        const nextFb = (Number.isNaN(parsedFb) ? 0 : parsedFb) + delta;
+        if (nextFb === 0 && (baseFallback === null || baseFallback === '')) {
+          item.el.removeAttribute(fallbackAttr);
+        } else {
+          item.el.setAttribute(fallbackAttr, String(nextFb));
+        }
+      }
+    };
+    applyCoord('x', item.baseX, 'dx', item.baseDx, item.offsetX);
+    applyCoord('y', item.baseY, 'dy', item.baseDy, item.offsetY);
   } else {
-    target.setAttribute('transform', `${base}translate(${item.offsetX}, ${item.offsetY})`);
+    const target = item.parentTextEl || item.el;
+    const base = item.baseTransform ? `${item.baseTransform} ` : '';
+    if (item.offsetX === 0 && item.offsetY === 0) {
+      if (item.baseTransform) target.setAttribute('transform', item.baseTransform);
+      else target.removeAttribute('transform');
+    } else {
+      target.setAttribute('transform', `${base}translate(${item.offsetX}, ${item.offsetY})`);
+    }
   }
   nb3Svg_renderPreview();
 }
@@ -30216,7 +30237,7 @@ async function nb3Svg_downloadPng() {
 async function nb3Svg_applyPngToPreview() {
   try {
     const { dataUrl, width, height } = await nb3Svg_rasterizeToPngDataUrl();
-    nb3Layer_pushPngToMainPreview(
+    await nb3Layer_pushPngToMainPreview(
       dataUrl,
       width,
       height,
