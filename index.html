@@ -1902,8 +1902,25 @@
     outline: none;
   }
   .seed-control-row input[type="number"]:focus { border-color: var(--primary); }
-  .gen-action-row {
-    display: flex; align-items: stretch; gap: 7px; width: 100%;
+  .gen-primary-row {
+    width: 100%;
+  }
+  .btn-gen-primary {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    font-size: 0.94rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gen-secondary-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
   }
   .batch-seg {
     display: inline-flex; background: var(--bg);
@@ -1918,7 +1935,48 @@
   .batch-seg button.active {
     background: var(--secondary); color: #0b0f19;
   }
-  .gen-action-row .btn-primary { flex: 1; min-width: 0; }
+  .btn-tweak-subtle {
+    flex: 1;
+    min-width: 0;
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: rgba(139, 92, 246, 0.08);
+    color: #c4b5fd;
+    border: 1px solid rgba(139, 92, 246, 0.45);
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .btn-tweak-subtle:hover:not(:disabled) {
+    background: rgba(139, 92, 246, 0.16);
+    border-color: rgba(139, 92, 246, 0.72);
+    color: #ddd6fe;
+  }
+  .btn-tweak-subtle:disabled {
+    opacity: 0.36;
+    cursor: not-allowed;
+  }
+  #studioPreviewPanel > h2 {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .preview-panel-title {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  #studioPreviewPanel .panel-head-right {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  #previewRatioLabel {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 120px;
+  }
 
   /* 10-tool Snapseed Grid (5x2) & New Tool Controls */
   .snapseed-tool-grid {
@@ -6320,24 +6378,21 @@
             <span id="genCostEstimateLabel">概算コスト（選択モデル連動）</span>
             <span id="genCostEstimateBadge" class="gen-cost-val">概算: 約$0.025/枚</span>
           </div>
-          <div class="gen-action-row">
-            <div id="batchCountSeg" class="batch-seg" role="group" aria-label="生成枚数">
-              <button type="button" data-batch="1" class="active" onclick="selectBatchCount(1)">1枚</button>
-              <button type="button" data-batch="2" onclick="selectBatchCount(2)">2枚</button>
-              <button type="button" data-batch="4" onclick="selectBatchCount(4)">4枚</button>
-            </div>
-            <button type="button" id="generateBtn" class="btn btn-primary" onclick="generateScene(false)">
-              Alibabaで画像を生成
+          <div class="gen-primary-row">
+            <button type="button" id="generateBtn" class="btn btn-primary btn-gen-primary" onclick="generateScene()">
+              Alibabaで生成
             </button>
           </div>
           <button type="button" id="cancelDraftStudioBtn" class="btn btn-danger draft-studio-cancel-btn" onclick="cancelDraftGridGeneration()">
             ✕ 生成を中止
           </button>
-          <div class="btn-grid-2">
-            <button type="button" id="regenBtn" class="btn btn-secondary" onclick="generateScene(true)" disabled>
-              同じ条件で再生成
-            </button>
-            <button type="button" id="tweakSeedBtn" class="btn btn-accent" onclick="openTweakModal()" disabled title="プロンプト・変化強度・Seed・スタイル設定を指定して構図維持で微調整します">
+          <div class="gen-secondary-row">
+            <div id="batchCountSeg" class="batch-seg" role="group" aria-label="生成枚数">
+              <button type="button" data-batch="1" class="active" onclick="selectBatchCount(1)">1枚</button>
+              <button type="button" data-batch="2" onclick="selectBatchCount(2)">2枚</button>
+              <button type="button" data-batch="4" onclick="selectBatchCount(4)">4枚</button>
+            </div>
+            <button type="button" id="tweakSeedBtn" class="btn btn-tweak-subtle" onclick="openTweakModal()" disabled title="プロンプト・変化強度・Seed・スタイル設定を指定して構図維持で微調整します">
               🎯 構図維持で微調整
             </button>
           </div>
@@ -6352,7 +6407,7 @@
       <!-- Right Panel: Generation Preview & Export -->
       <div class="panel" id="studioPreviewPanel">
         <h2>
-          <span>生成プレビュー &amp; 書き出し</span>
+          <span class="preview-panel-title">プレビュー</span>
           <div class="panel-head-right">
             <span id="previewRatioLabel" class="meta-badge">16:9</span>
             <button type="button" id="clearStudioPreviewBtn" class="btn btn-danger btn-xs" onclick="clearStudioPreview()" disabled title="現在のプレビュー画像・ドラフトをクリア">🗑 クリア</button>
@@ -8251,10 +8306,10 @@
    1. CONSTANTS & PRESETS
    ========================================================================== */
 const AI_PROVIDERS = {
-  gemini:  { id: 'gemini',  name: 'Gemini',  fullName: 'Gemini (Google)',  btnLabel: 'Geminiで画像を生成' },
-  alibaba: { id: 'alibaba', name: 'Alibaba', fullName: 'Alibaba (Qwen)',   btnLabel: 'Alibabaで画像を生成' },
-  fal:     { id: 'fal',     name: 'fal.ai',  fullName: 'fal.ai (FLUX)',    btnLabel: 'fal.aiで画像を生成' },
-  runpod:  { id: 'runpod',  name: 'RunPod',  fullName: 'RunPod (ComfyUI)', btnLabel: 'RunPodで画像を生成' }
+  gemini:  { id: 'gemini',  name: 'Gemini',  fullName: 'Gemini (Google)',  btnLabel: 'Geminiで生成' },
+  alibaba: { id: 'alibaba', name: 'Alibaba', fullName: 'Alibaba (Qwen)',   btnLabel: 'Alibabaで生成' },
+  fal:     { id: 'fal',     name: 'fal.ai',  fullName: 'fal.ai (FLUX)',    btnLabel: 'fal.aiで生成' },
+  runpod:  { id: 'runpod',  name: 'RunPod',  fullName: 'RunPod (ComfyUI)', btnLabel: 'RunPodで生成' }
 };
 
 const ALIBABA_REGIONS = {
@@ -13086,9 +13141,8 @@ function updatePromptPreview() {
 function setBusyState(busy, activeBtnId = null, label = '生成中…') {
   appState.isBusy = !!busy;
   const genBtn = document.getElementById('generateBtn');
-  const regenBtn = document.getElementById('regenBtn');
   const tweakBtn = document.getElementById('tweakSeedBtn');
-  [genBtn, regenBtn, tweakBtn].forEach(btn => {
+  [genBtn, tweakBtn].forEach(btn => {
     if (!btn) return;
     if (busy) {
       btn.disabled = true;
@@ -13112,7 +13166,7 @@ function setBusyState(busy, activeBtnId = null, label = '生成中…') {
   }
 }
 
-function resolveBaseSeedForGeneration(isRegen = false) {
+function resolveBaseSeedForGeneration() {
   const raw = String(appState.seedValue || '').trim();
   if (appState.seedLocked) {
     if (raw !== '' && /^\d+$/.test(raw)) {
@@ -13125,7 +13179,7 @@ function resolveBaseSeedForGeneration(isRegen = false) {
     saveMeta();
     return rndLocked;
   }
-  if (!isRegen && raw !== '' && /^\d+$/.test(raw)) {
+  if (raw !== '' && /^\d+$/.test(raw)) {
     return Math.min(2147483647, Math.max(0, parseInt(raw, 10)));
   }
   return Math.floor(Math.random() * 2147483647);
@@ -13585,9 +13639,9 @@ async function tweakSceneWithNextSeed() {
   return openTweakModal();
 }
 
-async function generateScene(isRegen = false, seedOverride = null, triggerBtnId = null) {
+async function generateScene(seedOverride = null, triggerBtnId = null) {
   if (appState.isBusy) return;
-  if (!isRegen && seedOverride === null && !triggerBtnId && appState.genMode === 'draft4') {
+  if (seedOverride === null && !triggerBtnId && appState.genMode === 'draft4') {
     return generateDraftGrid();
   }
   const pid = getActiveProviderId();
@@ -13627,14 +13681,14 @@ async function generateScene(isRegen = false, seedOverride = null, triggerBtnId 
   }
   const baseSeed = (seedOverride !== null && Number.isFinite(Number(seedOverride)))
     ? Math.floor(Number(seedOverride))
-    : resolveBaseSeedForGeneration(isRegen);
+    : resolveBaseSeedForGeneration();
   const loading = document.getElementById('studioLoading');
   const loadingText = document.getElementById('studioLoadingText');
 
-  const activeBtnId = triggerBtnId || (isRegen ? 'regenBtn' : 'generateBtn');
+  const activeBtnId = triggerBtnId || 'generateBtn';
   const busyLabel = totalCount > 1
     ? `連続生成中 (1/${totalCount})…`
-    : (activeBtnId === 'tweakSeedBtn' ? '微調整生成中…' : (isRegen ? '再生成中…' : '生成中…'));
+    : (activeBtnId === 'tweakSeedBtn' ? '微調整生成中…' : '生成中…');
   const singleAbortCtrl = new AbortController();
   appState.singleGenAbortController = singleAbortCtrl;
   setBusyState(true, activeBtnId, busyLabel);
@@ -14059,7 +14113,7 @@ function applyAspectToPreviewStage() {
   const badge = document.getElementById('activeResBadge');
   if (badge) badge.textContent = getTargetResolutionText(asp);
   const pLbl = document.getElementById('previewRatioLabel');
-  if (pLbl) pLbl.textContent = `${asp.label} (${asp.ratio})`;
+  if (pLbl) pLbl.textContent = asp.ratio;
   updateSafeMarginUI();
 }
 
@@ -15118,8 +15172,6 @@ function updateStudioButtons() {
   });
   const clrBtn = document.getElementById('clearStudioPreviewBtn');
   if (clrBtn) clrBtn.disabled = busy || (!has && !hasDrafts);
-  const regen = document.getElementById('regenBtn');
-  if (regen) regen.disabled = busy || !has;
   const tweak = document.getElementById('tweakSeedBtn');
   if (tweak) tweak.disabled = busy || !has;
 }
@@ -18423,20 +18475,9 @@ function updateProviderStudioUI() {
 
   const genBtn = document.getElementById('generateBtn');
   if (genBtn && !appState.isBusy) {
-    if (appState.genMode === 'draft4') {
-      const resolved = resolveCuratedModelByKey('draft', appState.draftModelKey) || resolveCuratedModelByKey('draft', pickDefaultDraftModelKey());
-      const isDraftNb3 = !!(resolved && resolved.pid === 'gemini' && isNanoBanana3Model(resolved.model?.id));
-      const dUnit = resolved ? (isDraftNb3 ? getNb3ResolutionCost(nb3Size) : resolved.unitCost) : 0.003;
-      genBtn.textContent = isDraftNb3
-        ? `⚡ 4枚ドラフト比較を生成 (${nb3Size}・計${formatUnitCost(dUnit * 4)})`
-        : '⚡ 4枚ドラフト比較を生成（2×2）';
-    } else if (isNb3) {
-      const cnt = [1, 2, 4].includes(appState.batchCount) ? appState.batchCount : 1;
-      const totStr = formatUnitCost(unitVal * cnt);
-      genBtn.textContent = `${meta.btnLabel} (${nb3Size}${appState.geminiTransparentBg ? '透過' : ''}・約${totStr})`;
-    } else {
-      genBtn.textContent = meta.btnLabel;
-    }
+    genBtn.textContent = appState.genMode === 'draft4'
+      ? '⚡ 4枚ドラフトを生成（2×2）'
+      : meta.btnLabel;
   }
   populateDraftAndRefineSelects();
   updateGenModeUI();
@@ -23154,7 +23195,7 @@ function selectGenMode(mode) {
   const genBtn = document.getElementById('generateBtn');
   if (genBtn && !appState.isBusy) {
     genBtn.textContent = appState.genMode === 'draft4'
-      ? '⚡ 4枚ドラフト比較を生成（2×2）'
+      ? '⚡ 4枚ドラフトを生成（2×2）'
       : getActiveProviderMeta(getActiveProviderId()).btnLabel;
   }
 }
