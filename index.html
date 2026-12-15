@@ -702,6 +702,78 @@
   .settings-sub-desc {
     font-size: 0.71rem; color: var(--text-muted); line-height: 1.48; margin: 0 0 8px;
   }
+  /* --- Settings Parameter Lock (prevent accidental mobile scroll edits) --- */
+  .param-lock-box {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .param-lock-box.is-unlocked {
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.18);
+  }
+  .param-lock-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(30, 41, 59, 0.85);
+    color: #cbd5e1;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .param-lock-toggle-btn:hover {
+    border-color: rgba(56, 189, 248, 0.55);
+    color: #f8fafc;
+  }
+  .param-lock-box.is-unlocked .param-lock-toggle-btn {
+    background: rgba(14, 165, 233, 0.2);
+    border-color: rgba(56, 189, 248, 0.7);
+    color: #7dd3fc;
+  }
+  .param-lock-body-wrap {
+    position: relative;
+    margin-top: 6px;
+    border-radius: 8px;
+  }
+  .param-lock-body {
+    transition: opacity 0.18s ease, filter 0.18s ease;
+  }
+  .param-lock-box.is-locked .param-lock-body {
+    opacity: 0.68;
+    pointer-events: none;
+    user-select: none;
+  }
+  .param-lock-shield {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: 8px;
+    background: rgba(11, 15, 25, 0.08);
+    cursor: pointer;
+    touch-action: pan-y;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .param-lock-box.is-unlocked .param-lock-shield {
+    display: none;
+  }
+  .param-lock-shield-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+  }
   .endpoint-pill {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.68rem; color: var(--secondary);
@@ -8717,11 +8789,16 @@ textarea.input-field {
           </div>
 
           <!-- FLUX.1 [dev] + 3-STAGE LORA PARAMS -->
-          <div class="settings-sub-box" style="margin-top:8px;">
-            <div class="settings-sub-box-title">
+          <div id="settingsLockPanel_runpodFlux" class="settings-sub-box param-lock-box is-locked" data-param-lock-panel="runpodFlux" style="margin-top:8px;">
+            <div class="settings-sub-box-title" style="flex-wrap:wrap; gap:6px;">
               <span>FLUX.1 [dev] + 3段LoRA 生成パラメータ</span>
-              <span style="font-size:0.66rem; color:var(--text-muted);">UNETLoader + DualCLIP + VAE</span>
+              <button type="button" class="param-lock-toggle-btn" onclick="toggleSettingsParamLock('runpodFlux', event)">🔒 タップして編集</button>
             </div>
+            <div class="param-lock-body-wrap">
+              <div class="param-lock-shield" onclick="unlockSettingsParamPanel('runpodFlux', event)" title="タップしてパラメータ編集を有効化">
+                <span class="param-lock-shield-badge">🔒 タップして編集（スクロール誤操作防止中）</span>
+              </div>
+              <div class="param-lock-body">
             <div class="runpod-param-grid" style="margin-top:4px;">
               <div class="runpod-param-field">
                 <label for="runpodStepsInput">Steps（既定: 25）</label>
@@ -8770,6 +8847,9 @@ textarea.input-field {
               <button type="button" class="btn btn-outline btn-xs" onclick="resetRunpodLoraStrengths()">↺ LoRA強度をすべて 1.0 に戻す</button>
             </div>
 
+              </div>
+            </div>
+
             <div class="runpod-stack-note">
               UNET: flux1-dev-fp8.safetensors<br>
               DualCLIP (flux): clip_l.safetensors + t5xxl_fp8_e4m3fn.safetensors<br>
@@ -8778,17 +8858,23 @@ textarea.input-field {
           </div>
 
           <!-- PULID-FLUX MY CHARACTER FACE LOCK -->
-          <div class="settings-sub-box" style="margin-top:8px;">
+          <div id="settingsLockPanel_runpodPulid" class="settings-sub-box param-lock-box is-locked" data-param-lock-panel="runpodPulid" style="margin-top:8px;">
             <div class="settings-sub-box-title" style="flex-wrap:wrap; gap:6px;">
               <span>👤 マイキャラ顔固定（PuLID-Flux 連携）</span>
-              <div style="display:flex; align-items:center; gap:6px;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                 <span id="myChar_pulidStatusPill" class="myChar_pulidStatusPill">未確認</span>
                 <button type="button" id="myChar_pulidCheckBtn" class="btn btn-outline btn-xs" onclick="myChar_checkRunpodPulidFromUI()">🔍 PuLID検出</button>
+                <button type="button" class="param-lock-toggle-btn" onclick="toggleSettingsParamLock('runpodPulid', event)">🔒 タップして編集</button>
               </div>
             </div>
             <p class="settings-sub-desc" style="margin-top:4px;">
               RunPod Pod に <code>ComfyUI_PuLID_Flux_ll</code> が導入されている場合、マイキャラ1枚目の写真をそのまま参照してスタジオ新規生成・マスク部分修正で顔固定を行います。
             </p>
+            <div class="param-lock-body-wrap">
+              <div class="param-lock-shield" onclick="unlockSettingsParamPanel('runpodPulid', event)" title="タップしてPuLIDパラメータ編集を有効化">
+                <span class="param-lock-shield-badge">🔒 タップして編集（スクロール誤操作防止中）</span>
+              </div>
+              <div class="param-lock-body">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:6px;">
               <span style="font-size:0.72rem; font-weight:700; color:var(--text-muted);">動作モード</span>
               <div id="myChar_pulidModeGroup" class="myChar_pulidModeGroup">
@@ -8831,6 +8917,8 @@ textarea.input-field {
                   <button type="button" class="myChar_pulidPill active" data-provider="CUDA" onclick="myChar_setRunpodPulidProvider('CUDA')">CUDA (GPU)</button>
                   <button type="button" class="myChar_pulidPill" data-provider="CPU" onclick="myChar_setRunpodPulidProvider('CPU')">CPU</button>
                 </div>
+              </div>
+            </div>
               </div>
             </div>
             <div class="runpod-stack-note" style="margin-top:7px;">
@@ -14425,7 +14513,10 @@ function clearEnglishPromptBox() {
   const hadContent = !!(ta && ta.value.trim()) || !!appState.generatedFilenameBase;
   if (ta) {
     ta.value = '';
-    ta.focus();
+    try { ta.blur(); } catch (_) {}
+  }
+  if (document.activeElement && (document.activeElement === ta || document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT')) {
+    try { document.activeElement.blur(); } catch (_) {}
   }
   appState.optimizedEnglishPrompt = '';
   appState.generatedFilenameBase = '';
@@ -15014,7 +15105,10 @@ function clearPromptField(inputId) {
   if (!el) return;
   const hadText = el.value.length > 0;
   el.value = '';
-  el.focus();
+  try { el.blur(); } catch (_) {}
+  if (document.activeElement && (document.activeElement === el || document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT')) {
+    try { document.activeElement.blur(); } catch (_) {}
+  }
   updatePromptCharCounts();
   if (inputId === 'scenePromptInput' || inputId === 'negativePromptInput') {
     if (inputId === 'scenePromptInput') appState.activeRecipeId = null;
@@ -20761,11 +20855,19 @@ function saveAlibabaBaseUrl() {
 }
 
 function clearAlibabaBaseUrl() {
-  document.getElementById('alibabaBaseUrlInput').value = '';
-  appState.alibabaBaseUrl = '';
-  saveMeta();
-  updateProviderSettingsUI();
-  showToast('専用ベースURLを消去しました');
+  const el = document.getElementById('alibabaBaseUrlInput');
+  const hasVal = !!(appState.alibabaBaseUrl || (el && el.value.trim()));
+  if (!hasVal) {
+    showToast('Alibaba 専用ベースURLはすでに空です');
+    return;
+  }
+  confirmAction('設定済みの Alibaba 専用ベースURL を消去しますか？\n（消去すると既定のリージョンURLが使用されます）', () => {
+    if (el) el.value = '';
+    appState.alibabaBaseUrl = '';
+    saveMeta();
+    updateProviderSettingsUI();
+    showToast('専用ベースURLを消去しました');
+  });
 }
 
 function toggleAlibabaPromptExtend(val) {
@@ -20788,10 +20890,18 @@ function saveProviderApiKey(pid) {
   const cfg = map[pid];
   if (!cfg) return;
   const val = (document.getElementById(cfg.input).value || '').trim();
-  appState[cfg.prop] = val;
-  safeSetLS(cfg.key, val);
-  updateProviderStudioUI();
-  showToast(val ? `${AI_PROVIDERS[pid].fullName} のAPIキーを保存しました` : `${AI_PROVIDERS[pid].fullName} のAPIキーをクリアしました`);
+  const prevVal = String(appState[cfg.prop] || '').trim();
+  const commitSave = () => {
+    appState[cfg.prop] = val;
+    safeSetLS(cfg.key, val);
+    updateProviderStudioUI();
+    showToast(val ? `${AI_PROVIDERS[pid].fullName} のAPIキーを保存しました` : `${AI_PROVIDERS[pid].fullName} のAPIキーを消去しました`);
+  };
+  if (!val && prevVal) {
+    confirmAction(`入力欄が空のため、保存済みの ${AI_PROVIDERS[pid].fullName} APIキーを消去します。よろしいですか？`, commitSave);
+    return;
+  }
+  commitSave();
 }
 
 function saveRunpodPodUrl() {
@@ -20806,11 +20916,18 @@ function saveRunpodPodUrl() {
 
 function clearRunpodPodUrl() {
   const el = document.getElementById('runpodPodUrlInput');
-  if (el) el.value = '';
-  appState.runpodPodUrl = '';
-  saveMeta();
-  updateProviderSettingsUI();
-  showToast('RunPod Pod URL を消去しました');
+  const hasVal = !!(appState.runpodPodUrl || (el && el.value.trim()));
+  if (!hasVal) {
+    showToast('RunPod Pod URL はすでに空です');
+    return;
+  }
+  confirmAction('設定済みの RunPod Pod URL を消去しますか？', () => {
+    if (el) el.value = '';
+    appState.runpodPodUrl = '';
+    saveMeta();
+    updateProviderSettingsUI();
+    showToast('RunPod Pod URL を消去しました');
+  });
 }
 
 async function testRunpodPodConnection() {
@@ -20857,6 +20974,77 @@ function syncRunpodLoraRange(idx, val) {
   if (rngEl) rngEl.value = String(v);
   appState[`runpodLora${idx}Strength`] = v;
 }
+
+/* --- Settings Parameter Lock Controller (Prevent mobile scroll accidental edits) --- */
+function setSettingsParamPanelLocked(panelKey, locked) {
+  const box = document.querySelector(`.param-lock-box[data-param-lock-panel="${panelKey}"]`);
+  if (!box) return;
+  const isLocked = !!locked;
+  box.classList.toggle('is-locked', isLocked);
+  box.classList.toggle('is-unlocked', !isLocked);
+  const btn = box.querySelector('.param-lock-toggle-btn');
+  if (btn) {
+    btn.textContent = isLocked ? '🔒 タップして編集' : '✓ 編集完了';
+    btn.setAttribute('aria-pressed', isLocked ? 'false' : 'true');
+  }
+  const body = box.querySelector('.param-lock-body');
+  if (body) {
+    body.querySelectorAll('input, select, textarea, button').forEach(el => {
+      if (isLocked) {
+        el.setAttribute('tabindex', '-1');
+        try { if (document.activeElement === el) el.blur(); } catch (_) {}
+      } else {
+        el.removeAttribute('tabindex');
+      }
+    });
+  }
+}
+
+function unlockSettingsParamPanel(panelKey, event) {
+  if (event) event.stopPropagation();
+  // Re-lock other panels so only one is active at a time
+  document.querySelectorAll('.param-lock-box[data-param-lock-panel]').forEach(el => {
+    const k = el.getAttribute('data-param-lock-panel');
+    if (k && k !== panelKey) setSettingsParamPanelLocked(k, true);
+  });
+  setSettingsParamPanelLocked(panelKey, false);
+}
+
+function toggleSettingsParamLock(panelKey, event) {
+  if (event) event.stopPropagation();
+  const box = document.querySelector(`.param-lock-box[data-param-lock-panel="${panelKey}"]`);
+  if (!box) return;
+  const currentlyLocked = box.classList.contains('is-locked');
+  if (currentlyLocked) {
+    unlockSettingsParamPanel(panelKey);
+  } else {
+    setSettingsParamPanelLocked(panelKey, true);
+  }
+}
+
+function lockAllSettingsParamPanels() {
+  document.querySelectorAll('.param-lock-box[data-param-lock-panel]').forEach(el => {
+    const k = el.getAttribute('data-param-lock-panel');
+    if (k) setSettingsParamPanelLocked(k, true);
+  });
+}
+
+(function bindSettingsParamLockOutsideClick() {
+  if (window._scSettingsParamLockBound) return;
+  window._scSettingsParamLockBound = true;
+  document.addEventListener('click', (e) => {
+    const unlocked = document.querySelectorAll('.param-lock-box.is-unlocked[data-param-lock-panel]');
+    if (!unlocked.length) return;
+    // Do not auto-lock while interacting with the confirmation modal
+    if (e.target && e.target.closest && e.target.closest('#confirmModal')) return;
+    unlocked.forEach(box => {
+      if (!box.contains(e.target)) {
+        const k = box.getAttribute('data-param-lock-panel');
+        if (k) setSettingsParamPanelLocked(k, true);
+      }
+    });
+  });
+})();
 
 function syncRunpodParamInputsUI() {
   const sEl = document.getElementById('runpodStepsInput');
@@ -20993,12 +21181,14 @@ async function myChar_checkRunpodPulidFromUI() {
 }
 
 function resetRunpodLoraStrengths() {
-  appState.runpodLora1Strength = 1.0;
-  appState.runpodLora2Strength = 1.0;
-  appState.runpodLora3Strength = 1.0;
-  syncRunpodParamInputsUI();
-  saveMeta();
-  showToast('3段LoRAの強度をすべて 1.0 に戻しました');
+  confirmAction('FLUX.1 [dev] の3段LoRA強度をすべて初期値（1.0）に戻しますか？', () => {
+    appState.runpodLora1Strength = 1.0;
+    appState.runpodLora2Strength = 1.0;
+    appState.runpodLora3Strength = 1.0;
+    syncRunpodParamInputsUI();
+    saveMeta();
+    showToast('3段LoRAの強度をすべて 1.0 に戻しました');
+  });
 }
 
 function saveRunpodGenParams() {
@@ -21262,10 +21452,18 @@ function saveCorsProxyUrl() {
 }
 
 function clearCorsProxyUrl() {
-  document.getElementById('corsProxyUrlInput').value = '';
-  appState.corsProxyUrl = '';
-  saveMeta();
-  showToast('CORSプロキシURLを消去しました');
+  const el = document.getElementById('corsProxyUrlInput');
+  const hasVal = !!(appState.corsProxyUrl || (el && el.value.trim()));
+  if (!hasVal) {
+    showToast('CORSプロキシURLはすでに空です');
+    return;
+  }
+  confirmAction('設定済みの CORSプロキシURL を消去しますか？\n（消去するとプロキシ経由の通信が無効になります）', () => {
+    if (el) el.value = '';
+    appState.corsProxyUrl = '';
+    saveMeta();
+    showToast('CORSプロキシURLを消去しました');
+  });
 }
 
 function saveStampFlowUrl() {
@@ -21278,10 +21476,17 @@ function saveStampFlowUrl() {
 
 function clearStampFlowUrl() {
   const el = document.getElementById('stampFlowUrlInput');
-  if (el) el.value = '';
-  appState.stampFlowUrl = '';
-  saveMeta();
-  showToast('StampFlowのURLを消去しました');
+  const hasVal = !!(appState.stampFlowUrl || (el && el.value.trim()));
+  if (!hasVal) {
+    showToast('StampFlow 連携URLはすでに空です');
+    return;
+  }
+  confirmAction('設定済みの StampFlow 連携URL を消去しますか？', () => {
+    if (el) el.value = '';
+    appState.stampFlowUrl = '';
+    saveMeta();
+    showToast('StampFlowのURLを消去しました');
+  });
 }
 
 /* --- LingoFlow Integration --- */
@@ -21295,10 +21500,17 @@ function saveLingoFlowUrl() {
 
 function clearLingoFlowUrl() {
   const el = document.getElementById('lingoFlowUrlInput');
-  if (el) el.value = '';
-  appState.lingoFlowUrl = '';
-  saveMeta();
-  showToast('LingoFlow 連携URLを消去しました');
+  const hasVal = !!(appState.lingoFlowUrl || (el && el.value.trim()));
+  if (!hasVal) {
+    showToast('LingoFlow 連携URLはすでに空です');
+    return;
+  }
+  confirmAction('設定済みの LingoFlow 連携URL を消去しますか？', () => {
+    if (el) el.value = '';
+    appState.lingoFlowUrl = '';
+    saveMeta();
+    showToast('LingoFlow 連携URLを消去しました');
+  });
 }
 
 function buildLingoFlowLaunchUrl(rawUrl, text) {
@@ -21876,11 +22088,13 @@ function updateStatsUI() {
 }
 
 function resetGenStats() {
-  appState.genCount = 0;
-  appState.estCost = 0;
-  saveMeta();
-  updateStatsUI();
-  showToast('利用状況をリセットしました');
+  confirmAction('累計生成枚数と推定コストの利用状況カウントをリセット（0に戻す）しますか？', () => {
+    appState.genCount = 0;
+    appState.estCost = 0;
+    saveMeta();
+    updateStatsUI();
+    showToast('利用状況をリセットしました');
+  });
 }
 
 function exportBackupJson() {
@@ -22148,6 +22362,7 @@ async function clearAllGallery() {
 }
 
 function switchView(viewName) {
+  if (typeof lockAllSettingsParamPanels === 'function') lockAllSettingsParamPanels();
   if (!['studio', 'editor', 'vault', 'gallery', 'settings'].includes(viewName)) viewName = 'studio';
   appState.view = viewName;
   safeSetLS('sc_activeView', viewName);
@@ -26828,8 +27043,9 @@ function buildVaultGenerator4ProviderInstruction(detail) {
 async function generateVaultPrompt() {
   if (vaultGenState.isBusy) return;
   const geminiKey = getActiveApiKey('gemini');
-  if (!geminiKey) {
-    showToast('プロンプト生成には設定画面で Gemini APIキー の登録が必要です（設定タブ → Gemini）', true);
+  const alibabaKey = getActiveApiKey('alibaba');
+  if (!geminiKey && !alibabaKey) {
+    showToast('プロンプト最適化・生成には Gemini または Alibaba の APIキー設定が必要です', true);
     return;
   }
 
@@ -26851,26 +27067,16 @@ async function generateVaultPrompt() {
   }
 
   try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
     const sysInst = buildVaultGenerator4ProviderInstruction(vaultGenState.detail);
-    const data = await safeFetchJson(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: sysInst }] },
-        contents: [{ parts: [{ text: `User keywords / notes:\n${keywords}` }] }],
-        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: {
-          temperature: 0.55,
-          maxOutputTokens: 1600,
-          responseMimeType: 'application/json'
-        }
-      })
-    }, 'gemini', 55000);
-
-    const rawText = (data?.candidates?.[0]?.content?.parts || [])
-      .map(p => p.text || '').join('').trim();
-    if (!rawText) throw new Error('Geminiからの応答が空でした');
+    const llmRes = await callPromptOptimizationTextLLM({
+      systemPrompt: sysInst,
+      userPrompt: `User keywords / notes:\n${keywords}`,
+      temperature: 0.55,
+      maxOutputTokens: 1600,
+      jsonMode: true,
+      timeoutMs: 55000
+    });
+    const rawText = llmRes.text;
 
     let parsed = null;
     try {
@@ -28897,13 +29103,98 @@ function applyTemplateRecommendedSettings(tpl, overrideOptions = null) {
   return { applied, chipCount, styleTagName };
 }
 
+async function callPromptOptimizationTextLLM({ systemPrompt, userPrompt, temperature = 0.45, maxOutputTokens = 640, jsonMode = true, timeoutMs = 35000, onProviderStart = null }) {
+  const geminiKey = getActiveApiKey('gemini');
+  const alibabaKey = getActiveApiKey('alibaba');
+  if (!geminiKey && !alibabaKey) {
+    const err = new Error('プロンプト最適化には Gemini または Alibaba の APIキー設定が必要です（「そのままスタジオへセット」はそのまま利用できます）');
+    err.isMissingOptimizationKeys = true;
+    throw err;
+  }
+
+  const runGemini = async () => {
+    if (typeof onProviderStart === 'function') onProviderStart('gemini');
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const genCfg = { temperature, maxOutputTokens };
+    if (jsonMode) genCfg.responseMimeType = 'application/json';
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+        generationConfig: genCfg
+      })
+    }, 'gemini', timeoutMs);
+    const text = (data?.candidates?.[0]?.content?.parts || [])
+      .map(p => p.text || '')
+      .join('')
+      .trim();
+    if (!text) throw new Error('Geminiからの応答が空でした');
+    return { text, provider: 'gemini', usageMetadata: data?.usageMetadata || null };
+  };
+
+  const runAlibaba = async () => {
+    if (typeof onProviderStart === 'function') onProviderStart('alibaba');
+    const baseUrl = getAlibabaBaseUrl();
+    const endpoint = `${baseUrl}/api/v1/services/aigc/text-generation/generation`;
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${alibabaKey}`
+      },
+      body: JSON.stringify({
+        model: 'qwen-plus',
+        input: {
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userPrompt }
+          ]
+        },
+        parameters: {
+          result_format: 'message',
+          temperature,
+          max_tokens: maxOutputTokens
+        }
+      })
+    }, 'alibaba', timeoutMs);
+    const rawContent = data?.output?.choices?.[0]?.message?.content;
+    let text = '';
+    if (typeof rawContent === 'string') {
+      text = rawContent.trim();
+    } else if (Array.isArray(rawContent)) {
+      text = rawContent.map(c => (typeof c === 'string' ? c : (c?.text || ''))).join('').trim();
+    } else if (data?.output?.text) {
+      text = String(data.output.text).trim();
+    }
+    if (!text) throw new Error('Alibaba (Qwen) からの応答が空でした');
+    return { text, provider: 'alibaba', usageMetadata: null };
+  };
+
+  if (geminiKey) {
+    try {
+      return await runGemini();
+    } catch (geminiErr) {
+      if (alibabaKey) {
+        console.warn('[SceneFlow] Prompt optimization via Gemini failed, falling back to Alibaba Qwen:', geminiErr);
+        return await runAlibaba();
+      }
+      throw geminiErr;
+    }
+  }
+  return await runAlibaba();
+}
+
 async function optimizeAndApplyTemplateToStudio() {
   const tpl = BUILTIN_PROMPT_TEMPLATES.find(t => t.id === tplLibraryState.activeTemplateId);
   if (!tpl || tplLibraryState.isOptimizing) return;
 
   const geminiKey = getActiveApiKey('gemini');
-  if (!geminiKey) {
-    showToast('Gemini APIキーが未設定です。設定タブで登録するか「そのままスタジオへセット」をご利用ください。', true);
+  const alibabaKey = getActiveApiKey('alibaba');
+  if (!geminiKey && !alibabaKey) {
+    showToast('プロンプト最適化には Gemini または Alibaba の APIキー設定が必要です（「そのままスタジオへセット」はそのまま利用できます）', true);
     return;
   }
 
@@ -28959,26 +29250,20 @@ async function optimizeAndApplyTemplateToStudio() {
       'Return JSON with "prompt", "selected_chip_ids", and "style_tag_id".'
     ].join('\n\n');
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
-    const data = await safeFetchJson(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: {
-          temperature: 0.45,
-          maxOutputTokens: 640,
-          responseMimeType: 'application/json'
+    const llmRes = await callPromptOptimizationTextLLM({
+      systemPrompt,
+      userPrompt,
+      temperature: 0.45,
+      maxOutputTokens: 640,
+      jsonMode: true,
+      timeoutMs: 35000,
+      onProviderStart: (usedProv) => {
+        if (btn) {
+          btn.textContent = usedProv === 'alibaba' ? '⏳ Alibaba (Qwen) で最適化中…' : '⏳ Geminiで最適化中…';
         }
-      })
-    }, 'gemini', 35000);
-
-    const rawOut = (data?.candidates?.[0]?.content?.parts || [])
-      .map(p => p.text || '')
-      .join('')
-      .trim();
+      }
+    });
+    const rawOut = llmRes.text;
 
     let optimized = '';
     let aiChipIds = [];
@@ -29002,8 +29287,10 @@ async function optimizeAndApplyTemplateToStudio() {
       throw new Error('最適化プロンプトの生成結果が空でした');
     }
 
-    appState.estCost += estimateGeminiFlashTextCost(data?.usageMetadata);
-    updateStatsUI();
+    if (llmRes.provider === 'gemini' && llmRes.usageMetadata) {
+      appState.estCost += estimateGeminiFlashTextCost(llmRes.usageMetadata);
+      updateStatsUI();
+    }
 
     // Apply recommended settings; if Gemini chip selection failed/empty, falls back cleanly to tpl.recommendedChips
     const appliedRes = applyTemplateRecommendedSettings(tpl, {
@@ -29033,7 +29320,9 @@ async function optimizeAndApplyTemplateToStudio() {
     switchView('studio');
     setTimeout(() => document.getElementById('englishPromptBoxWrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
 
-    const metaNote = appliedRes.applied.length ? `（${appliedRes.applied.join(' / ')}）` : '';
+    const provTag = llmRes.provider === 'alibaba' ? 'Alibaba Qwen最適化' : '';
+    const metaParts = [provTag, ...appliedRes.applied].filter(Boolean);
+    const metaNote = metaParts.length ? `（${metaParts.join(' / ')}）` : '';
     const canUndo = appliedRes.chipCount > 0 || !!appliedRes.styleTagName;
     showToast(
       `✨「${tpl.title}」を英語最適化してセットしました${metaNote}`,
@@ -31951,8 +32240,14 @@ async function myChar_compressImageFile(file) {
 }
 
 async function myChar_makeThumbnailFromDataUrl(dataUrl) {
-  const res = await myChar_resizeDataUrlToWebp(dataUrl, myChar_THUMB_MAX_EDGE, myChar_WEBP_QUALITY);
-  return res.dataUrl;
+  if (!dataUrl || typeof dataUrl !== 'string') return '';
+  try {
+    const res = await myChar_resizeDataUrlToWebp(dataUrl, myChar_THUMB_MAX_EDGE, myChar_WEBP_QUALITY);
+    if (res && res.dataUrl) return res.dataUrl;
+  } catch (e) {
+    console.warn('[MyChar] Thumbnail generation fallback to source image:', e);
+  }
+  return dataUrl;
 }
 
 function myChar_formatApiError(err, refCount = 0) {
@@ -32162,10 +32457,7 @@ function myChar_refreshAllUI() {
   myChar_updateInpaintNotice();
   myChar_updateBackupMetaBadge();
   myChar_renderList();
-  const pickerModal = document.getElementById('myChar_pickerModal');
-  if (pickerModal && pickerModal.classList.contains('open')) {
-    myChar_renderPickerList(myChar_state.pickerContext || 'studio');
-  }
+  myChar_renderPickerList(myChar_state.pickerContext || 'studio');
 }
 
 function myChar_syncBarVisuals(ctx, selectedId) {
@@ -32190,11 +32482,15 @@ function myChar_syncBarVisuals(ctx, selectedId) {
     }
   }
   if (thumbEl) {
-    if (char && (char.thumbnail || char.images?.[0]?.dataUrl)) {
-      thumbEl.src = char.thumbnail || char.images[0].dataUrl;
+    const thumbSrc = char ? (char.thumbnail || char.images?.[0]?.dataUrl || '') : '';
+    if (thumbSrc) {
+      if (thumbEl.getAttribute('src') !== thumbSrc) {
+        thumbEl.removeAttribute('src');
+        thumbEl.src = thumbSrc;
+      }
       thumbEl.classList.add('visible');
     } else {
-      thumbEl.src = '';
+      thumbEl.removeAttribute('src');
       thumbEl.classList.remove('visible');
     }
   }
@@ -32581,6 +32877,16 @@ function myChar_makeDraftImageFirst(idx) {
   myChar_renderDraftImages();
 }
 
+function myChar_moveDraftImage(idx, delta) {
+  const target = idx + delta;
+  if (idx < 0 || idx >= myChar_state.draftImages.length) return;
+  if (target < 0 || target >= myChar_state.draftImages.length) return;
+  const tmp = myChar_state.draftImages[idx];
+  myChar_state.draftImages[idx] = myChar_state.draftImages[target];
+  myChar_state.draftImages[target] = tmp;
+  myChar_renderDraftImages();
+}
+
 function myChar_renderDraftImages() {
   const grid = document.getElementById('myChar_imgGrid');
   const badge = document.getElementById('myChar_imgCountBadge');
@@ -32597,7 +32903,11 @@ function myChar_renderDraftImages() {
       <img src="${escapeAttr(img.dataUrl)}" alt="参照${idx + 1}">
       <span class="myChar_imgTileTag">${idx === 0 ? '★サムネ' : `#${idx + 1}`}</span>
       <div class="myChar_imgTileActions">
-        ${idx > 0 ? `<button type="button" class="myChar_imgTileBtn" onclick="myChar_makeDraftImageFirst(${idx})" title="1枚目（サムネイル）にする">★先頭</button>` : '<span style="font-size:0.62rem;color:#94a3b8;padding:2px 3px;">1枚目</span>'}
+        <div style="display:flex; gap:2px; align-items:center;">
+          ${idx > 0 ? `<button type="button" class="myChar_imgTileBtn" onclick="myChar_moveDraftImage(${idx}, -1)" title="左へ移動">◀</button>` : ''}
+          ${idx < imgs.length - 1 ? `<button type="button" class="myChar_imgTileBtn" onclick="myChar_moveDraftImage(${idx}, 1)" title="右へ移動">▶</button>` : ''}
+          ${idx > 0 ? `<button type="button" class="myChar_imgTileBtn" onclick="myChar_makeDraftImageFirst(${idx})" title="1枚目（サムネイル）にする">★</button>` : ''}
+        </div>
         <button type="button" class="myChar_imgTileBtn del" onclick="myChar_removeDraftImage(${idx})" title="削除">×</button>
       </div>
     </div>
@@ -32705,13 +33015,16 @@ async function myChar_saveForm() {
 
     const nowIso = new Date().toISOString();
     const existing = myChar_state.editingId ? myChar_getById(myChar_state.editingId) : null;
-    const thumbnail = await myChar_makeThumbnailFromDataUrl(myChar_state.draftImages[0].dataUrl);
+    const orderedImages = myChar_state.draftImages.slice(0, myChar_MAX_IMAGES).map(x => ({ ...x }));
+    // Always regenerate thumbnail strictly from the latest #1 photo
+    const firstPhotoDataUrl = orderedImages[0]?.dataUrl || '';
+    const thumbnail = firstPhotoDataUrl ? await myChar_makeThumbnailFromDataUrl(firstPhotoDataUrl) : '';
 
     const record = {
       id: existing ? existing.id : ('mychar_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
       name: name.slice(0, 40),
-      images: myChar_state.draftImages.slice(0, myChar_MAX_IMAGES),
-      thumbnail,
+      images: orderedImages,
+      thumbnail: thumbnail || firstPhotoDataUrl,
       identityProfile,
       defaultNote: (noteEl?.value || '').trim().slice(0, 140),
       createdAt: existing ? existing.createdAt : nowIso,
@@ -32719,7 +33032,16 @@ async function myChar_saveForm() {
     };
 
     await myChar_dbPut(record);
-    appState.myCharacters = await myChar_dbGetAll();
+    const dbRows = await myChar_dbGetAll();
+    if (Array.isArray(dbRows) && dbRows.length) {
+      appState.myCharacters = dbRows.map(r => (r.id === record.id ? record : r));
+      if (!appState.myCharacters.some(r => r.id === record.id)) {
+        appState.myCharacters.unshift(record);
+      }
+    } else {
+      const prev = Array.isArray(appState.myCharacters) ? appState.myCharacters.filter(r => r.id !== record.id) : [];
+      appState.myCharacters = [record, ...prev];
+    }
     myChar_resetForm();
     myChar_refreshAllUI();
     showToast(`マイキャラ「${record.name}」を保存しました`);
