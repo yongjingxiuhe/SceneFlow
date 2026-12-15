@@ -7121,17 +7121,22 @@ textarea.input-field {
 }
 .myChar_imgGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 10px;
 }
 .myChar_imgTile {
   position: relative;
   background: #0b0f19;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.myChar_imgTile.is-primary {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.55), 0 4px 12px rgba(79, 70, 229, 0.25);
 }
 .myChar_imgTile img {
   width: 100%;
@@ -7139,40 +7144,73 @@ textarea.input-field {
   object-fit: cover;
   display: block;
 }
+.myChar_imgTile.is-clickable img {
+  cursor: pointer;
+}
 .myChar_imgTileTag {
   position: absolute;
-  top: 4px;
-  left: 4px;
-  font-size: 0.62rem;
+  top: 5px;
+  left: 5px;
+  font-size: 0.64rem;
   font-weight: 700;
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: rgba(15, 23, 42, 0.85);
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(15, 23, 42, 0.88);
   color: #e0e7ff;
   border: 1px solid rgba(129, 140, 248, 0.45);
+  pointer-events: none;
+}
+.myChar_imgTile.is-primary .myChar_imgTileTag {
+  background: rgba(79, 70, 229, 0.92);
+  color: #fff;
+  border-color: rgba(199, 210, 254, 0.7);
 }
 .myChar_imgTileActions {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 2px;
-  padding: 3px;
-  background: rgba(11, 15, 25, 0.92);
+  gap: 3px;
+  padding: 4px;
+  background: rgba(11, 15, 25, 0.96);
 }
 .myChar_imgTileBtn {
   border: none;
-  background: rgba(30, 41, 59, 0.9);
+  background: rgba(30, 41, 59, 0.95);
   color: #cbd5e1;
-  font-size: 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  min-width: 24px;
+  min-height: 26px;
   padding: 2px 5px;
-  border-radius: 4px;
+  border-radius: 5px;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  touch-action: manipulation;
 }
 .myChar_imgTileBtn:hover {
-  background: rgba(99, 102, 241, 0.4);
+  background: rgba(99, 102, 241, 0.45);
+  color: #fff;
+}
+.myChar_imgTileBtn.primary-btn {
+  background: rgba(79, 70, 229, 0.35);
+  color: #e0e7ff;
+}
+.myChar_imgTileBtn.primary-btn:hover {
+  background: rgba(99, 102, 241, 0.7);
   color: #fff;
 }
 .myChar_imgTileBtn.del:hover {
-  background: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.5);
+  color: #fff;
+}
+.myChar_autoSaveHint {
+  font-size: 0.71rem;
+  color: #86efac;
+  margin-top: 6px;
+  display: none;
 }
 .myChar_fieldLabel {
   display: block;
@@ -10035,6 +10073,7 @@ textarea.input-field {
           </label>
           <input type="file" id="myChar_fileInput" accept="image/*" multiple style="display:none;" onchange="myChar_handleFileInput(event)">
           <div id="myChar_imgGrid" class="myChar_imgGrid" style="margin-top:8px;"></div>
+          <div id="myChar_autoSaveHint" class="myChar_autoSaveHint"></div>
           <div class="myChar_turnaroundBar">
             <button type="button" id="myChar_turnaroundBtn" class="btn btn-secondary btn-xs" onclick="myChar_generateTurnaroundSheet()" disabled title="先に参照写真を1枚以上追加してください">✨ 三面図を自動生成（Nano Banana 3）</button>
             <span id="myChar_turnaroundHint" class="myChar_turnaroundHint">手持ち写真1〜2枚から正面・斜め45°・横顔シートを作成</span>
@@ -32131,7 +32170,8 @@ const myChar_state = {
   extracting: false,
   editorBusy: false,
   editorResult: null, // { dataUrl, width, height, charName, mode, instruction, beforeDataUrl, saved }
-  dropBound: false
+  dropBound: false,
+  persistChain: Promise.resolve()
 };
 
 function myChar_dbGetAll() {
@@ -32151,7 +32191,7 @@ function myChar_dbGetAll() {
 }
 
 function myChar_dbPut(record) {
-  if (!db) return Promise.resolve();
+  if (!db || !db.objectStoreNames.contains(MY_CHARS_STORE_NAME)) return Promise.resolve();
   return new Promise((res, rej) => {
     try {
       const tx = db.transaction(MY_CHARS_STORE_NAME, 'readwrite');
@@ -32163,7 +32203,7 @@ function myChar_dbPut(record) {
 }
 
 function myChar_dbDelete(id) {
-  if (!db) return Promise.resolve();
+  if (!db || !db.objectStoreNames.contains(MY_CHARS_STORE_NAME)) return Promise.resolve();
   return new Promise((res, rej) => {
     try {
       const tx = db.transaction(MY_CHARS_STORE_NAME, 'readwrite');
@@ -32715,6 +32755,20 @@ function myChar_toggleEditorAccordion() {
 function myChar_openModal(context = 'studio') {
   myChar_state.modalContext = context || 'studio';
   myChar_bindDropZone();
+  // まだ編集中ではなく新規下書きも空なら、選択中のマイキャラを自動で編集フォームへ読み込む
+  const nameVal = (document.getElementById('myChar_nameInput')?.value || '').trim();
+  const hasUnsavedNewDraft = !myChar_state.editingId && (myChar_state.draftImages.length > 0 || !!nameVal);
+  if (!myChar_state.editingId && !hasUnsavedNewDraft) {
+    const activeChar = myChar_getSelected(myChar_state.modalContext);
+    if (activeChar) {
+      myChar_loadIntoForm(activeChar.id, false);
+    }
+  } else if (myChar_state.editingId) {
+    // 編集中キャラが削除されていたらリセット
+    if (!myChar_getById(myChar_state.editingId)) {
+      myChar_resetForm();
+    }
+  }
   myChar_renderList();
   myChar_renderDraftImages();
   const modal = document.getElementById('myChar_modal');
@@ -32796,6 +32850,19 @@ function myChar_startNewCharacter() {
   showToast('新規マイキャラ登録フォームを表示しました');
 }
 
+function myChar_setAutoSaveHint(msg = '', isWarn = false) {
+  const el = document.getElementById('myChar_autoSaveHint');
+  if (!el) return;
+  if (!msg) {
+    el.textContent = '';
+    el.style.display = 'none';
+    return;
+  }
+  el.textContent = msg;
+  el.style.color = isWarn ? '#fca5a5' : '#86efac';
+  el.style.display = 'block';
+}
+
 function myChar_resetForm() {
   myChar_state.editingId = null;
   myChar_state.draftImages = [];
@@ -32811,12 +32878,13 @@ function myChar_resetForm() {
   if (idEl) idEl.value = '';
   if (noteEl) noteEl.value = '';
   if (stEl) { stEl.textContent = ''; stEl.style.display = 'none'; }
+  myChar_setAutoSaveHint('');
   myChar_discardTurnaroundSheet();
   myChar_resetExtractBtnCue();
   myChar_renderDraftImages();
 }
 
-function myChar_loadIntoForm(id) {
+function myChar_loadIntoForm(id, shouldScroll = true) {
   const c = myChar_getById(id);
   if (!c) return;
   myChar_state.editingId = c.id;
@@ -32831,10 +32899,75 @@ function myChar_loadIntoForm(id) {
   if (nameEl) nameEl.value = c.name || '';
   if (idEl) idEl.value = c.identityProfile || '';
   if (noteEl) noteEl.value = c.defaultNote || '';
+  myChar_setAutoSaveHint('');
   myChar_discardTurnaroundSheet();
   myChar_resetExtractBtnCue();
   myChar_renderDraftImages();
-  myChar_scrollToFormCard();
+  if (shouldScroll) myChar_scrollToFormCard();
+}
+
+function myChar_persistDraftImagesIfEditing(statusLabel = '') {
+  const targetId = myChar_state.editingId;
+  if (!targetId) return Promise.resolve(false);
+
+  const runPersist = async () => {
+    // 実行時点でも同じマイキャラを編集中か確認（連続タップ時の競合防止）
+    if (myChar_state.editingId !== targetId) return false;
+    const existing = myChar_getById(targetId);
+    if (!existing) return false;
+
+    const orderedImages = (myChar_state.draftImages || []).slice(0, myChar_MAX_IMAGES).map(x => ({ ...x }));
+    if (!orderedImages.length) {
+      myChar_setAutoSaveHint('※参照写真は最低1枚必要です。写真を追加してから保存してください。', true);
+      return false;
+    }
+
+    const firstPhotoDataUrl = orderedImages[0]?.dataUrl || '';
+    const thumbnail = firstPhotoDataUrl ? await myChar_makeThumbnailFromDataUrl(firstPhotoDataUrl) : '';
+
+    // 再度チェック（サムネイル生成中に編集対象が切り替わっていないか確認）
+    if (myChar_state.editingId !== targetId) return false;
+
+    const nameEl = document.getElementById('myChar_nameInput');
+    const idEl = document.getElementById('myChar_identityInput');
+    const noteEl = document.getElementById('myChar_noteInput');
+    const cleanName = (nameEl?.value || '').trim() || existing.name;
+    const nowIso = new Date().toISOString();
+
+    const record = {
+      ...existing,
+      name: cleanName.slice(0, 40),
+      images: orderedImages,
+      thumbnail: thumbnail || firstPhotoDataUrl,
+      identityProfile: idEl ? idEl.value.trim() : (existing.identityProfile || ''),
+      defaultNote: noteEl ? noteEl.value.trim().slice(0, 140) : (existing.defaultNote || ''),
+      updatedAt: nowIso
+    };
+
+    await myChar_dbPut(record);
+    const list = Array.isArray(appState.myCharacters) ? appState.myCharacters : [];
+    const idx = list.findIndex(r => r && r.id === record.id);
+    if (idx >= 0) {
+      list[idx] = record;
+    } else {
+      list.unshift(record);
+    }
+    appState.myCharacters = list;
+    myChar_refreshAllUI();
+    if (statusLabel) {
+      myChar_setAutoSaveHint(`✓ ${statusLabel}`);
+    }
+    return true;
+  };
+
+  myChar_state.persistChain = (myChar_state.persistChain || Promise.resolve())
+    .then(runPersist, runPersist)
+    .catch((e) => {
+      console.error('[MyChar] Auto-persist failed:', e);
+      myChar_setAutoSaveHint('自動保存に失敗しました。「💾 マイキャラを保存」を押してください。', true);
+      return false;
+    });
+  return myChar_state.persistChain;
 }
 
 async function myChar_handleFileInput(event) {
@@ -32854,30 +32987,47 @@ async function myChar_addFilesToDraft(files) {
   if (files.length > remaining) {
     showToast(`上限${myChar_MAX_IMAGES}枚のため、先頭${remaining}枚のみ追加します`);
   }
+  let addedCount = 0;
   for (const file of toProcess) {
     try {
       const compressed = await myChar_compressImageFile(file);
       myChar_state.draftImages.push(compressed);
+      addedCount++;
     } catch (e) {
       showToast(`「${file.name}」の読み込みに失敗しました: ${e.message || e}`, true);
     }
   }
   myChar_renderDraftImages();
+  if (addedCount > 0 && myChar_state.editingId) {
+    const saved = await myChar_persistDraftImagesIfEditing(`写真${addedCount}枚を追加して自動保存しました（計${myChar_state.draftImages.length}枚）`);
+    if (saved) showToast(`写真${addedCount}枚を追加して保存しました`);
+  }
 }
 
-function myChar_removeDraftImage(idx) {
+async function myChar_removeDraftImage(idx) {
+  if (idx < 0 || idx >= myChar_state.draftImages.length) return;
   myChar_state.draftImages.splice(idx, 1);
   myChar_renderDraftImages();
+  if (myChar_state.editingId) {
+    const saved = await myChar_persistDraftImagesIfEditing(`写真を削除し、最新の1枚目（サムネ）を自動保存しました`);
+    if (saved) showToast('写真を削除して保存しました');
+  }
 }
 
-function myChar_makeDraftImageFirst(idx) {
+async function myChar_makeDraftImageFirst(idx) {
   if (idx <= 0 || idx >= myChar_state.draftImages.length) return;
   const [picked] = myChar_state.draftImages.splice(idx, 1);
   myChar_state.draftImages.unshift(picked);
   myChar_renderDraftImages();
+  if (myChar_state.editingId) {
+    const saved = await myChar_persistDraftImagesIfEditing('1枚目（サムネイル＆顔固定写真）を更新して自動保存しました');
+    if (saved) showToast('先頭（1枚目）に設定して保存しました');
+  } else {
+    showToast('先頭（1枚目）に設定しました');
+  }
 }
 
-function myChar_moveDraftImage(idx, delta) {
+async function myChar_moveDraftImage(idx, delta) {
   const target = idx + delta;
   if (idx < 0 || idx >= myChar_state.draftImages.length) return;
   if (target < 0 || target >= myChar_state.draftImages.length) return;
@@ -32885,6 +33035,14 @@ function myChar_moveDraftImage(idx, delta) {
   myChar_state.draftImages[idx] = myChar_state.draftImages[target];
   myChar_state.draftImages[target] = tmp;
   myChar_renderDraftImages();
+  if (myChar_state.editingId) {
+    const primaryChanged = idx === 0 || target === 0;
+    const msg = primaryChanged
+      ? '順番と先頭（1枚目・サムネイル）を更新して自動保存しました'
+      : '写真の順番を更新して自動保存しました';
+    const saved = await myChar_persistDraftImagesIfEditing(msg);
+    if (saved && primaryChanged) showToast('先頭（1枚目）を更新して保存しました');
+  }
 }
 
 function myChar_renderDraftImages() {
@@ -32899,14 +33057,14 @@ function myChar_renderDraftImages() {
     return;
   }
   grid.innerHTML = imgs.map((img, idx) => `
-    <div class="myChar_imgTile">
-      <img src="${escapeAttr(img.dataUrl)}" alt="参照${idx + 1}">
-      <span class="myChar_imgTileTag">${idx === 0 ? '★サムネ' : `#${idx + 1}`}</span>
+    <div class="myChar_imgTile ${idx === 0 ? 'is-primary' : 'is-clickable'}">
+      <img src="${escapeAttr(img.dataUrl)}" alt="参照${idx + 1}" ${idx > 0 ? `onclick="myChar_makeDraftImageFirst(${idx})" title="タップで1枚目（サムネイル）にする"` : ''}>
+      <span class="myChar_imgTileTag">${idx === 0 ? '★ 1枚目' : `#${idx + 1}`}</span>
       <div class="myChar_imgTileActions">
-        <div style="display:flex; gap:2px; align-items:center;">
+        <div style="display:flex; gap:3px; align-items:center;">
           ${idx > 0 ? `<button type="button" class="myChar_imgTileBtn" onclick="myChar_moveDraftImage(${idx}, -1)" title="左へ移動">◀</button>` : ''}
           ${idx < imgs.length - 1 ? `<button type="button" class="myChar_imgTileBtn" onclick="myChar_moveDraftImage(${idx}, 1)" title="右へ移動">▶</button>` : ''}
-          ${idx > 0 ? `<button type="button" class="myChar_imgTileBtn" onclick="myChar_makeDraftImageFirst(${idx})" title="1枚目（サムネイル）にする">★</button>` : ''}
+          ${idx > 0 ? `<button type="button" class="myChar_imgTileBtn primary-btn" onclick="myChar_makeDraftImageFirst(${idx})" title="1枚目（サムネイル）にする">★</button>` : ''}
         </div>
         <button type="button" class="myChar_imgTileBtn del" onclick="myChar_removeDraftImage(${idx})" title="削除">×</button>
       </div>
@@ -33007,6 +33165,9 @@ async function myChar_saveForm() {
 
   if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = '保存中…'; }
   try {
+    if (myChar_state.persistChain) {
+      try { await myChar_state.persistChain; } catch (_) {}
+    }
     let identityProfile = (idEl?.value || '').trim();
     const apiKey = (typeof getActiveApiKey === 'function' ? getActiveApiKey('gemini') : appState.geminiApiKey || '').trim();
     if (!identityProfile && autoChk && autoChk.checked && apiKey) {
@@ -33605,6 +33766,9 @@ async function myChar_acceptTurnaroundSheet() {
     });
     myChar_discardTurnaroundSheet();
     myChar_renderDraftImages();
+    if (myChar_state.editingId) {
+      await myChar_persistDraftImagesIfEditing(`三面図を追加して自動保存しました（計${myChar_state.draftImages.length}枚）`);
+    }
 
     const extractBtn = document.getElementById('myChar_extractBtn');
     const extractStatus = document.getElementById('myChar_extractStatus');
