@@ -24547,6 +24547,46 @@ async function uploadImageToRunPodComfy(podBaseUrl, dataUrl, filename) {
   return parsed.subfolder ? `${parsed.subfolder}/${parsed.name}` : parsed.name;
 }
 
+const runpodInpaintBlendCapsCache = {
+  podBaseUrl: '',
+  checkedAt: 0,
+  hasDifferentialDiffusion: false,
+  hasMaskBlur: false,
+  maskBlurHasDevice: false
+};
+
+async function detectRunpodInpaintBlendCapabilities(podBaseUrl) {
+  const norm = normalizeRunPodPodUrl(podBaseUrl || '');
+  if (!norm) {
+    return { hasDifferentialDiffusion: false, hasMaskBlur: false, maskBlurHasDevice: false };
+  }
+  const now = Date.now();
+  if (runpodInpaintBlendCapsCache.podBaseUrl === norm && (now - runpodInpaintBlendCapsCache.checkedAt) < 120000) {
+    return { ...runpodInpaintBlendCapsCache };
+  }
+  try {
+    const [diffRes, blurRes] = await Promise.all([
+      safeFetchJson(`${norm}/object_info/DifferentialDiffusion`, { method: 'GET' }, 'runpod', 8000).catch(() => null),
+      safeFetchJson(`${norm}/object_info/MaskBlur`, { method: 'GET' }, 'runpod', 8000).catch(() => null)
+    ]);
+    const diffInfo = diffRes && diffRes.DifferentialDiffusion;
+    const hasDiff = !!(diffInfo && diffInfo.input && diffInfo.input.required && diffInfo.input.required.model);
+    const blurInfo = blurRes && blurRes.MaskBlur;
+    const blurReq = blurInfo && blurInfo.input && blurInfo.input.required;
+    const hasBlur = !!(blurReq && blurReq.mask && blurReq.amount);
+    const hasDevice = !!(blurReq && blurReq.device);
+
+    runpodInpaintBlendCapsCache.podBaseUrl = norm;
+    runpodInpaintBlendCapsCache.checkedAt = now;
+    runpodInpaintBlendCapsCache.hasDifferentialDiffusion = hasDiff;
+    runpodInpaintBlendCapsCache.hasMaskBlur = hasBlur;
+    runpodInpaintBlendCapsCache.maskBlurHasDevice = hasDevice;
+    return { ...runpodInpaintBlendCapsCache };
+  } catch (_) {
+    return { hasDifferentialDiffusion: false, hasMaskBlur: false, maskBlurHasDevice: false };
+  }
+}
+
 async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, strength, onStatus) {
   const podBaseUrl = getRunPodPodBaseUrl();
   if (!podBaseUrl) {
@@ -24596,7 +24636,11 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
   const denoise = Math.max(0.40, Math.min(1.00, Number(strength) || 0.80));
   const seed = Math.floor(Math.random() * 2147483647);
 
-  // Standard ComfyUI nodes (+ optional ApplyPulidFlux when MyChar is selected)
+  // Detect optional boundary-blending nodes (DifferentialDiffusion / MaskBlur) with safe fallback
+  const blendCaps = await detectRunpodInpaintBlendCapabilities(podBaseUrl);
+
+  // Standard ComfyUI core nodes for FLUX.1 [dev] inpainting:
+  // VAEEncode (preserves original pixels without #808080 gray fill) + GrowMask + SetLatentNoiseMask
   const workflow = {
     '1': {
       class_type: 'UNETLoader',
@@ -24622,13 +24666,19 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
       class_type: 'ImageToMask',
       inputs: { image: ['5', 0], channel: 'red' }
     },
+    '14': {
+      class_type: 'GrowMask',
+      inputs: {
+        mask: ['6', 0],
+        expand: 6,
+        tapered_corners: true
+      }
+    },
     '7': {
-      class_type: 'VAEEncodeForInpaint',
+      class_type: 'VAEEncode',
       inputs: {
         pixels: ['4', 0],
-        vae: ['3', 0],
-        mask: ['6', 0],
-        grow_mask_by: 8
+        vae: ['3', 0]
       }
     },
     '8': {
@@ -24655,7 +24705,7 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
         model: ['1', 0],
         positive: ['9', 0],
         negative: ['10', 0],
-        latent_image: ['7', 0]
+        latent_image: ['15', 0]
       }
     },
     '12': {
@@ -24668,9 +24718,41 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
     }
   };
 
+  let activeModelRef = ['1', 0];
+  let activeMaskRef = ['14', 0];
+
+  // Optional soft-mask blur (only when MaskBlur is installed on the Pod)
+  if (blendCaps.hasMaskBlur) {
+    const blurInputs = { mask: activeMaskRef, amount: 6 };
+    if (blendCaps.maskBlurHasDevice) blurInputs.device = 'auto';
+    workflow['17'] = {
+      class_type: 'MaskBlur',
+      inputs: blurInputs
+    };
+    activeMaskRef = ['17', 0];
+  }
+
+  // Optional DifferentialDiffusion (ComfyUI core node for smoother inpaint seam blending)
+  if (blendCaps.hasDifferentialDiffusion) {
+    workflow['16'] = {
+      class_type: 'DifferentialDiffusion',
+      inputs: { model: activeModelRef }
+    };
+    activeModelRef = ['16', 0];
+    workflow['11'].inputs.model = activeModelRef;
+  }
+
+  workflow['15'] = {
+    class_type: 'SetLatentNoiseMask',
+    inputs: {
+      samples: ['7', 0],
+      mask: activeMaskRef
+    }
+  };
+
   if (pulidConfig && pulidConfig.faceImageName) {
     myChar_attachPulidNodesToWorkflow(workflow, {
-      modelSourceRef: ['1', 0],
+      modelSourceRef: activeModelRef,
       samplerNodeId: '11',
       faceImageName: pulidConfig.faceImageName,
       pulidFile: pulidConfig.pulidFile,
@@ -24679,7 +24761,7 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
       endAt: pulidConfig.endAt,
       provider: pulidConfig.provider,
       caps: pulidConfig.caps,
-      maskSourceRef: ['6', 0]
+      maskSourceRef: activeMaskRef
     });
   }
 
