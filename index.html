@@ -4673,7 +4673,7 @@
     }
     #editorPreviewPanel {
       grid-column: 1;
-      grid-row: 1 / span 2;
+      grid-row: 1 / span 3;
       position: sticky;
       top: calc(var(--header-h) + 12px);
       z-index: 20;
@@ -4709,9 +4709,13 @@
       grid-column: 2;
       grid-row: 1;
     }
-    #editorExportPanel {
+    #myChar_editorPanel {
       grid-column: 2;
       grid-row: 2;
+    }
+    #editorExportPanel {
+      grid-column: 2;
+      grid-row: 3;
     }
   }
 
@@ -6802,7 +6806,11 @@ textarea.input-field {
   color: #e0e7ff;
 }
 .myChar_editorPanel {
-  margin-bottom: 12px;
+  margin-bottom: 0;
+  padding: 10px 12px;
+}
+#myChar_editorPanel #myChar_editorAcc {
+  margin-bottom: 0;
 }
 .myChar_editorStatus {
   display: none;
@@ -7590,12 +7598,226 @@ textarea.input-field {
   color: #e0e7ff;
 }
 
+
+  /* === Global Back Button (Item 1) === */
+  .global-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: rgba(30, 41, 59, 0.85);
+    color: var(--text);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+    white-space: nowrap;
+  }
+  .global-back-btn:hover:not(:disabled) {
+    background: rgba(59, 130, 246, 0.22);
+    border-color: rgba(96, 165, 250, 0.55);
+  }
+  .global-back-btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .global-back-btn:disabled {
+    opacity: 0.32;
+    cursor: default;
+    pointer-events: none;
+  }
+  @media (max-width: 480px) {
+    .global-back-btn {
+      padding: 5px 8px;
+      font-size: 0.72rem;
+    }
+  }
+  .studio-quick-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  /* === Prompt Vault & Template Japanese Translation + Resizable Boxes (Items 2 & 3) === */
+  .resizable-prompt-wrap {
+    position: relative;
+    width: 100%;
+  }
+  .resizable-prompt-box {
+    overflow-y: auto;
+    padding-bottom: 22px !important;
+    min-height: 48px;
+    box-sizing: border-box;
+  }
+  .prompt-resize-grip {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 4px;
+    cursor: ns-resize;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    z-index: 4;
+    border-radius: 4px;
+    color: rgba(148, 163, 184, 0.72);
+  }
+  .prompt-resize-grip:hover,
+  .prompt-resize-grip.is-dragging {
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.16);
+  }
+  .prompt-resize-grip svg {
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+    display: block;
+  }
+  .vault-card-ja-label,
+  .tpl-card-box-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.67rem;
+    font-weight: 700;
+    color: #93c5fd;
+    margin-bottom: 3px;
+    letter-spacing: 0.02em;
+  }
+  .vault-card-ja-missing {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px dashed rgba(148, 163, 184, 0.28);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+  .tpl-card {
+    text-align: left;
+    cursor: pointer;
+  }
+  .tpl-card-prompt {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    line-height: 1.48;
+    color: #cbd5e1;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 8px;
+    padding: 7px 9px;
+    height: 76px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .tpl-card-ja {
+    font-size: 0.74rem;
+    line-height: 1.5;
+    color: #dbeafe;
+    background: rgba(30, 58, 138, 0.18);
+    border: 1px solid rgba(96, 165, 250, 0.24);
+    border-radius: 8px;
+    padding: 7px 9px;
+    height: 62px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* === Dismissible Vault Info Note (Item 7) === */
+  .vault-gen-info-note.dismissible-tip {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .vault-gen-info-note.dismissible-tip.is-dismissed {
+    display: none !important;
+  }
+
+  /* === Inpaint RunPod FLUX + 3-Stage LoRA + PuLID Panel (Item 4) === */
+  .inpaint-rp-acc {
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    border-radius: 11px;
+    background: rgba(30, 27, 75, 0.26);
+    overflow: hidden;
+  }
+  .inpaint-rp-acc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 11px;
+    cursor: pointer;
+    user-select: none;
+    background: rgba(139, 92, 246, 0.12);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #ddd6fe;
+  }
+  .inpaint-rp-acc-body {
+    padding: 10px 11px;
+    display: none;
+  }
+  .inpaint-rp-acc.is-open .inpaint-rp-acc-body {
+    display: block;
+  }
+  .inpaint-rp-acc.is-open .inpaint-rp-caret {
+    transform: rotate(180deg);
+  }
+  .inpaint-rp-caret {
+    display: inline-block;
+    transition: transform 0.15s ease;
+  }
+  .inpaint-rp-lora-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .inpaint-rp-lora-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .inpaint-rp-lora-toggle input[type="checkbox"] {
+    accent-color: #8b5cf6;
+    width: 15px;
+    height: 15px;
+  }
+  .inpaint-rp-subhead {
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: #c4b5fd;
+    margin: 10px 0 6px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+  }
+
 </style>
 </head>
 <body>
 
 <header>
   <div class="header-left">
+    <button type="button" id="globalBackBtn" class="global-back-btn" onclick="navigateBackGlobal()" disabled aria-label="前の画面に戻る" title="前の画面に戻る">← 戻る</button>
     <div class="brand">
       <div class="brand-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -7659,8 +7881,9 @@ textarea.input-field {
             <textarea id="vaultGenKeywordsInput" class="form-textarea" style="min-height:66px;" placeholder="例：雨の夜の渋谷、サイバーパンク、透明な傘を持つ女性、ネオン反射"></textarea>
           </div>
 
-          <div class="vault-gen-info-note">
-            ✨ 1回の実行で <strong>FLUX / Gemini / Alibaba / 汎用</strong> の4プロバイダ最適化プロンプトを同時に生成・まとめて保管します。スタジオへセット時は選択中のプロバイダ版を自動で呼び出します。
+          <div class="vault-gen-info-note dismissible-tip" data-tip-id="tip_vault_4prov">
+            <span class="dismissible-tip-text">✨ 1回の実行で <strong>FLUX / Gemini / Alibaba / 汎用</strong> の4プロバイダ最適化プロンプトを同時に生成・まとめて保管します。スタジオへセット時は選択中のプロバイダ版を自動で呼び出します。</span>
+            <button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_vault_4prov')">×</button>
           </div>
 
           <div>
@@ -7798,7 +8021,10 @@ textarea.input-field {
 
         <div class="studio-quick-bar">
           <span id="studioQuickSummary" class="studio-quick-summary">写真高精細 / 16:9</span>
-          <button type="button" id="toggleAllStudioSecBtn" class="btn btn-outline btn-xs" onclick="toggleAllStudioSections()">すべて折りたたむ</button>
+          <div class="studio-quick-actions">
+            <button type="button" id="clearStudioNonPromptBtn" class="btn btn-outline btn-xs" onclick="confirmClearStudioNonPromptSelections()" title="入力済みのプロンプトは残し、チップ・参照画像・マイキャラ・画風等の選択のみ一括解除">🧹 選択全解除</button>
+            <button type="button" id="toggleAllStudioSecBtn" class="btn btn-outline btn-xs" onclick="toggleAllStudioSections()">すべて折りたたむ</button>
+          </div>
         </div>
 
         <!-- Smart Routing Bar (Pillar 4) -->
@@ -8528,6 +8754,7 @@ textarea.input-field {
             📷 写真変更
             <input type="file" id="adjustQuickFileInput" class="file-input-overlay" accept="image/*" onclick="this.value=''; event.stopPropagation();" onchange="handleAdjustLocalUpload(event)">
           </label>
+          <button type="button" id="editorOpenInpaintBtn" class="btn btn-accent btn-xs" style="flex:0 0 auto;" onclick="openEditorInpaint()" disabled title="現在の編集画像で部分修正（マスク編集）を開く">🖌 部分修正</button>
           <button type="button" id="clearEditorImageBtn" class="btn btn-danger btn-xs" style="flex:0 0 auto;" onclick="clearEditorImage()" disabled title="編集中の画像と現像パラメータをクリア">🗑 クリア</button>
         </div>
       </div>
@@ -9021,6 +9248,7 @@ textarea.input-field {
               <button type="button" id="editorSetRefBtn" class="btn btn-outline" onclick="useEditorImageAsRef()" disabled>👤 キャラ固定に反映</button>
               <button type="button" id="editorImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('editor')" disabled>🔍 プロンプト作成</button>
               <button type="button" id="editorSendStampFlowBtn" class="btn btn-secondary" onclick="sendEditorToStampFlow()" disabled>StampFlowへ送る</button>
+              <button type="button" id="editorInpaintExportBtn" class="btn btn-accent" onclick="openEditorInpaint()" disabled title="現在の現像調整を反映した状態で部分修正（マスク編集）を開く">🖌 部分修正（マスク編集）</button>
               <button type="button" id="nb3Layer_openFromEditorBtn" class="btn btn-outline nb3Layer_launchBtn" onclick="nb3Layer_openModal('editor')" title="Nano Banana 3でラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化（NB3）</button>
             </div>
           </div>
@@ -10059,7 +10287,7 @@ textarea.input-field {
       <div>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
           <label for="inpaintPromptInput" style="font-size:0.78rem; font-weight:700; color:var(--text);">修正指示プロンプト（日本語・英語どちらも可）</label>
-          <button type="button" id="inpaintTranslateBtn" class="btn btn-outline btn-sm" onclick="translateInpaintPromptWithGemini()" style="padding:4px 10px; font-size:0.74rem;">✨ 英語化 (Gemini)</button>
+          <button type="button" id="inpaintTranslateBtn" class="btn btn-outline btn-sm" onclick="translateInpaintPromptWithGemini()" style="padding:4px 10px; font-size:0.74rem;">✨ 英語最適化</button>
         </div>
         <div class="inpaint-prompt-row">
           <textarea id="inpaintPromptInput" class="input-field" placeholder="例：柔らかな自然光で自然な笑顔に / 背景の電柱を自然に消去 / モノトーンのトレンチコートに変更"></textarea>
@@ -10111,6 +10339,116 @@ textarea.input-field {
         <div class="dismissible-tip" data-tip-id="tip_inpaint_strength" style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;" id="inpaintStrengthHint">
           <span class="dismissible-tip-text">※ RunPod / fal.ai 実行時に有効（値が大きいほど元画像を大きく描き変えます）。Gemini / Alibaba は自動最適化されます。</span>
           <button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_inpaint_strength')">×</button>
+        </div>
+      </div>
+
+      <div id="inpaintRunpodParamsWrap" style="display:none;">
+        <div id="inpaintRunpodParamsAcc" class="inpaint-rp-acc">
+          <div class="inpaint-rp-acc-head" onclick="toggleInpaintRunpodParamsAcc()">
+            <span>⚙️ 生成パラメータ（Flux + 3段LoRA / PuLID）</span>
+            <span style="display:inline-flex; align-items:center; gap:6px;">
+              <span id="inpaintRpSummaryBadge" style="font-size:0.69rem; font-weight:600; color:#c4b5fd;">25step / CFG 3.5</span>
+              <span class="inpaint-rp-caret">▾</span>
+            </span>
+          </div>
+          <div class="inpaint-rp-acc-body">
+            <div class="param-lock-box is-locked" data-param-lock-panel="inpaint-runpod" onclick="unlockSettingsParamPanel(this, event)">
+              <div class="param-lock-bar">
+                <span class="param-lock-badge">🔒 ロック中（タップして編集）</span>
+                <button type="button" class="btn btn-outline btn-xs param-lock-toggle" onclick="toggleSettingsParamLock(this, event)">編集する</button>
+              </div>
+              <div class="param-lock-body">
+                <div class="runpod-param-grid" style="margin-top:4px;">
+                  <div class="runpod-param-field">
+                    <label for="inpaintRpStepsInput">Steps（既定: 25）</label>
+                    <input type="number" id="inpaintRpStepsInput" class="form-input" min="1" max="60" step="1" value="25" onchange="saveRunpodGenParamsFromInpaint()">
+                  </div>
+                  <div class="runpod-param-field">
+                    <label for="inpaintRpGuidanceInput">Guidance / CFG（既定: 3.5）</label>
+                    <input type="number" id="inpaintRpGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="3.5" onchange="saveRunpodGenParamsFromInpaint()">
+                  </div>
+                </div>
+
+                <div style="margin-top:8px;">
+                  <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.74rem; font-weight:700; margin-bottom:3px;">
+                    <label for="inpaintRpDenoiseRange">Denoise（描き変え強度・上スライダー連動）</label>
+                    <span id="inpaintRpDenoiseVal" style="color:#c4b5fd;">0.80</span>
+                  </div>
+                  <input type="range" id="inpaintRpDenoiseRange" min="0.40" max="1.00" step="0.05" value="0.80" style="width:100%; accent-color:#8b5cf6;" oninput="onInpaintStrengthInput(this.value)">
+                </div>
+
+                <div class="inpaint-rp-subhead">🧩 3段LoRA（ON/OFF・強度／設定画面と双方向同期）</div>
+                <div class="runpod-lora-list">
+                  <div class="runpod-lora-row">
+                    <div class="inpaint-rp-lora-head">
+                      <label class="inpaint-rp-lora-toggle">
+                        <input type="checkbox" id="inpaintRpLora1Toggle" checked onchange="onInpaintLoraToggle(1, this.checked)">
+                        <span>1段目 LoRA</span>
+                      </label>
+                      <span class="runpod-lora-file">flux_base_660169.safetensors</span>
+                    </div>
+                    <div class="runpod-lora-ctrl">
+                      <input type="range" id="inpaintRpLora1Range" min="0" max="2" step="0.05" value="1.0" oninput="onInpaintLoraSlider(1, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                      <input type="number" id="inpaintRpLora1Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="onInpaintLoraNumber(1, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                    </div>
+                  </div>
+                  <div class="runpod-lora-row">
+                    <div class="inpaint-rp-lora-head">
+                      <label class="inpaint-rp-lora-toggle">
+                        <input type="checkbox" id="inpaintRpLora2Toggle" checked onchange="onInpaintLoraToggle(2, this.checked)">
+                        <span>2段目 LoRA</span>
+                      </label>
+                      <span class="runpod-lora-file">skin_texture_1081450.safetensors</span>
+                    </div>
+                    <div class="runpod-lora-ctrl">
+                      <input type="range" id="inpaintRpLora2Range" min="0" max="2" step="0.05" value="1.0" oninput="onInpaintLoraSlider(2, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                      <input type="number" id="inpaintRpLora2Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="onInpaintLoraNumber(2, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                    </div>
+                  </div>
+                  <div class="runpod-lora-row">
+                    <div class="inpaint-rp-lora-head">
+                      <label class="inpaint-rp-lora-toggle">
+                        <input type="checkbox" id="inpaintRpLora3Toggle" checked onchange="onInpaintLoraToggle(3, this.checked)">
+                        <span>3段目 LoRA</span>
+                      </label>
+                      <span class="runpod-lora-file">portrait_engine_2426731.safetensors</span>
+                    </div>
+                    <div class="runpod-lora-ctrl">
+                      <input type="range" id="inpaintRpLora3Range" min="0" max="2" step="0.05" value="1.0" oninput="onInpaintLoraSlider(3, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                      <input type="number" id="inpaintRpLora3Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="onInpaintLoraNumber(3, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="inpaint-rp-subhead">🪪 PuLID-Flux 顔固定設定（設定画面と双方向同期）</div>
+                <div id="inpaintRpPulidModeGroup" class="myChar_pulidModeGroup" style="margin-bottom:8px;">
+                  <button type="button" class="myChar_pulidPill active" data-mode="auto" onclick="myChar_setRunpodPulidMode('auto')">自動 (Auto)</button>
+                  <button type="button" class="myChar_pulidPill" data-mode="on" onclick="myChar_setRunpodPulidMode('on')">強制ON</button>
+                  <button type="button" class="myChar_pulidPill" data-mode="off" onclick="myChar_setRunpodPulidMode('off')">OFF</button>
+                </div>
+                <div class="runpod-lora-row" style="margin-bottom:6px;">
+                  <div class="runpod-lora-head">
+                    <span class="runpod-lora-name">顔固定の強さ (Weight)</span>
+                    <span class="runpod-lora-file">推奨 0.70〜0.95</span>
+                  </div>
+                  <div class="runpod-lora-ctrl">
+                    <input type="range" id="inpaintRpPulidWeightRange" min="0" max="1.2" step="0.05" value="0.85" oninput="onInpaintPulidWeightSlider(this.value)" onchange="saveRunpodPulidParamsFromInpaint()">
+                    <input type="number" id="inpaintRpPulidWeightInput" class="form-input" min="0" max="1.2" step="0.05" value="0.85" oninput="onInpaintPulidWeightNumber(this.value)" onchange="saveRunpodPulidParamsFromInpaint()">
+                  </div>
+                </div>
+                <div class="runpod-param-grid">
+                  <div class="runpod-param-field">
+                    <label for="inpaintRpPulidStartInput">Start At (0.0〜1.0)</label>
+                    <input type="number" id="inpaintRpPulidStartInput" class="form-input" min="0" max="1" step="0.05" value="0.00" onchange="saveRunpodPulidParamsFromInpaint()">
+                  </div>
+                  <div class="runpod-param-field">
+                    <label for="inpaintRpPulidEndInput">End At (0.0〜1.0)</label>
+                    <input type="number" id="inpaintRpPulidEndInput" class="form-input" min="0" max="1" step="0.05" value="1.00" onchange="saveRunpodPulidParamsFromInpaint()">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -17929,6 +18267,7 @@ function updateEditorButtons() {
   const ids = [
     'editorSaveGalleryBtn', 'editorCopyBtn', 'editorSavePngBtn', 'editorSaveJpgBtn',
     'editorShareBtn', 'editorSetRefBtn', 'editorSetStyleRefBtn', 'editorImg2PromptBtn', 'editorSendStampFlowBtn',
+    'editorOpenInpaintBtn', 'editorInpaintExportBtn',
     'compareBeforeBtn', 'autoEnhanceEditorBtn', 'clearEditorImageBtn'
   ];
   ids.forEach(id => {
@@ -21553,6 +21892,7 @@ function syncRunpodParamInputsUI() {
     if (num) num.value = v.toFixed(2);
   });
   myChar_syncRunpodPulidUI();
+  if (typeof syncInpaintRunpodParamsUI === 'function') syncInpaintRunpodParamsUI();
 }
 
 function myChar_syncRunpodPulidUI() {
@@ -21576,6 +21916,7 @@ function myChar_syncRunpodPulidUI() {
   if (eEl) eEl.value = Number(appState.runpodPulidEndAt ?? 1.0).toFixed(2);
   if (mEl) mEl.value = appState.runpodPulidModel || 'pulid_flux_v0.9.1.safetensors';
   myChar_updatePulidStatusUI();
+  if (typeof syncInpaintRunpodPulidUI === 'function') syncInpaintRunpodPulidUI();
 }
 
 function myChar_updatePulidStatusUI() {
@@ -22251,9 +22592,20 @@ function renderPromptVault() {
     const tagsHtml = (item.tags && item.tags.length)
       ? `<div class="vault-tag-row">${item.tags.map(t => `<span class="vault-tag-chip" onclick="setVaultTagFilter('${escapeAttr(t)}')">#${escapeHtml(t)}</span>`).join('')}</div>`
       : '';
-    const memoHtml = item.memoJa
-      ? `<div class="vault-card-memo">${escapeHtml(item.memoJa)}</div>`
-      : '';
+    const gripSvg = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="11" x2="11" y2="3"/><line x1="7" y1="11" x2="11" y2="7"/></svg>`;
+    const hasMemoJa = !!(item.memoJa && String(item.memoJa).trim());
+    const memoHtml = hasMemoJa
+      ? `<div>
+          <div class="vault-card-ja-label">🇯🇵 日本語訳</div>
+          <div class="resizable-prompt-wrap">
+            <div class="vault-card-memo resizable-prompt-box" id="vaultCardMemo_${escapeAttr(item.id)}">${escapeHtml(item.memoJa)}</div>
+            <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整">${gripSvg}</span>
+          </div>
+        </div>`
+      : `<div class="vault-card-ja-missing">
+          <span>日本語訳が未登録です</span>
+          <button type="button" class="btn btn-outline btn-xs" onclick="translateVaultItemToJapanese('${escapeAttr(item.id)}', this)">🇯🇵 日本語訳を自動生成</button>
+        </div>`;
     const activeProvHint = hasVariants ? `（${VAULT_VARIANT_LABELS[getActiveProviderVariantKey()]}を自動選択）` : '';
     return `
       <div class="vault-card">
@@ -22266,7 +22618,10 @@ function renderPromptVault() {
         </div>
         ${tagsHtml}
         ${variantTabsHtml}
-        <div class="vault-card-prompt" id="vaultCardPrompt_${escapeAttr(item.id)}">${escapeHtml(displayPrompt)}</div>
+        <div class="resizable-prompt-wrap">
+          <div class="vault-card-prompt resizable-prompt-box" id="vaultCardPrompt_${escapeAttr(item.id)}">${escapeHtml(displayPrompt)}</div>
+          <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整">${gripSvg}</span>
+        </div>
         ${memoHtml}
         <div class="vault-card-actions">
           <button type="button" class="btn btn-primary btn-sm btn-apply-studio" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}')">✨ スタジオに適用${escapeHtml(activeProvHint)}</button>
@@ -22499,6 +22854,9 @@ function savePromptVaultFromModal() {
     };
     appState.promptVault = [rec, ...(appState.promptVault || [])];
     showToast(`「${title}」を保管庫に登録しました！`);
+    if (!memoJa && (getActiveApiKey('gemini') || getActiveApiKey('alibaba'))) {
+      setTimeout(() => { autoFillVaultItemJapaneseTranslation(rec.id); }, 60);
+    }
   }
 
   saveMeta();
@@ -22577,6 +22935,21 @@ function saveExtractedPromptToVault() {
     memoJa: '',
     tags: ['逆算']
   });
+  if (getActiveApiKey('gemini') || getActiveApiKey('alibaba')) {
+    const memoEl = document.getElementById('vaultMemoJaInput');
+    if (memoEl && !memoEl.value.trim()) {
+      memoEl.placeholder = '日本語訳を自動生成中…';
+      translateEnglishPromptToJapaneseRaw(promptEn).then(res => {
+        if (memoEl && !memoEl.value.trim() && res?.text) {
+          memoEl.value = res.text;
+        }
+      }).catch(e => {
+        console.warn('Auto Japanese translation for extracted prompt skipped:', e);
+      }).finally(() => {
+        if (memoEl) memoEl.placeholder = 'このプロンプトの用途・日本語メモ（任意）';
+      });
+    }
+  }
 }
 
 function updateStatsUI() {
@@ -22883,9 +23256,43 @@ async function clearAllGallery() {
   showToast('ギャラリー画像とドラフトをすべて削除しました');
 }
 
-function switchView(viewName) {
+const navHistoryStack = [];
+function updateGlobalBackButtonUI() {
+  const btn = document.getElementById('globalBackBtn');
+  if (!btn) return;
+  const hasHistory = navHistoryStack.length > 0;
+  btn.disabled = !hasHistory;
+  btn.setAttribute('aria-disabled', hasHistory ? 'false' : 'true');
+}
+
+function pushNavHistoryEntry(entry) {
+  if (!entry || !entry.view) return;
+  const top = navHistoryStack[navHistoryStack.length - 1];
+  if (top && top.view === entry.view && (top.vaultSubTab || 'my') === (entry.vaultSubTab || 'my')) return;
+  navHistoryStack.push({ view: entry.view, vaultSubTab: entry.vaultSubTab || 'my' });
+  if (navHistoryStack.length > 50) navHistoryStack.shift();
+  updateGlobalBackButtonUI();
+}
+
+function navigateBackGlobal() {
+  if (!navHistoryStack.length) return;
+  const prev = navHistoryStack.pop();
+  updateGlobalBackButtonUI();
+  if (!prev || !prev.view) return;
+  switchView(prev.view, { fromBack: true });
+  if (prev.view === 'vault' && prev.vaultSubTab && typeof switchVaultSubTab === 'function') {
+    switchVaultSubTab(prev.vaultSubTab, { fromBack: true });
+  }
+}
+
+function switchView(viewName, opts = {}) {
   if (typeof lockAllSettingsParamPanels === 'function') lockAllSettingsParamPanels();
   if (!['studio', 'editor', 'vault', 'gallery', 'settings'].includes(viewName)) viewName = 'studio';
+  const prevView = appState.view;
+  if (!opts.fromBack && !opts.skipHistory && prevView && prevView !== viewName) {
+    const curSub = (typeof tplLibraryState !== 'undefined' && tplLibraryState?.subTab) ? tplLibraryState.subTab : 'my';
+    pushNavHistoryEntry({ view: prevView, vaultSubTab: curSub });
+  }
   appState.view = viewName;
   safeSetLS('sc_activeView', viewName);
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -22897,6 +23304,7 @@ function switchView(viewName) {
   if (viewName === 'editor') renderEditorPreviewStage();
   if (viewName === 'vault') { renderPromptVault(); renderTemplateLibrary(); }
   if (viewName === 'gallery') renderGallery();
+  updateGlobalBackButtonUI();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -23970,6 +24378,13 @@ function selectInpaintEngine(engine) {
   if (strengthBox) {
     strengthBox.classList.toggle('is-dimmed', !isDiffusion);
   }
+  const rpWrap = document.getElementById('inpaintRunpodParamsWrap');
+  if (rpWrap) {
+    rpWrap.style.display = appState.inpaintEngine === 'runpod' ? 'block' : 'none';
+  }
+  if (appState.inpaintEngine === 'runpod' && typeof syncInpaintRunpodParamsUI === 'function') {
+    syncInpaintRunpodParamsUI();
+  }
   if (typeof myChar_updateInpaintNotice === 'function') {
     myChar_updateInpaintNotice();
   }
@@ -23980,6 +24395,12 @@ function onInpaintStrengthInput(val) {
   appState.inpaintStrength = num;
   const el = document.getElementById('inpaintStrengthVal');
   if (el) el.textContent = num.toFixed(2);
+  const s1 = document.getElementById('inpaintStrengthSlider');
+  if (s1 && Math.abs(Number(s1.value) - num) > 0.001) s1.value = num.toFixed(2);
+  const s2 = document.getElementById('inpaintRpDenoiseRange');
+  if (s2 && Math.abs(Number(s2.value) - num) > 0.001) s2.value = num.toFixed(2);
+  const v2 = document.getElementById('inpaintRpDenoiseVal');
+  if (v2) v2.textContent = num.toFixed(2);
 }
 
 function setInpaintStatus(text, show = true) {
@@ -24299,30 +24720,58 @@ function resetInpaintAbView() {
   if (inpaintAbController) inpaintAbController.reset();
 }
 
-async function translateInpaintPromptToEnglishRaw(japaneseText) {
-  const apiKey = (getActiveApiKey('gemini') || appState.geminiApiKey || '').trim();
-  if (!apiKey) {
-    throw new Error('英語化には設定画面で Gemini APIキーの登録が必要です。');
+function buildInpaintEnglishOptimizationSystemPrompt(engine) {
+  if (engine === 'runpod') {
+    return [
+      'You are an expert prompt engineer for FLUX.1 [dev] + LoRA inpainting (ComfyUI).',
+      'Convert the user edit request into natural, concrete English describing the COMPLETED FINAL VISUAL STATE of the masked region.',
+      'CRITICAL RULES FOR FLUX:',
+      '- NEVER use imperative edit commands like "Change X to Y", "Replace", "Remove", "Erase", "Make it", or "Edit".',
+      '- Instead, directly depict what is visible in the final image inside the masked area (subject appearance, clothing/objects, materials, textures, lighting direction, and seamless match with surrounding scene).',
+      '- If the user asks to remove an object, describe the clean natural background/surface that seamlessly fills that area instead.',
+      '- Output ONLY the final English prompt as a single concise paragraph with no quotes, markdown, or explanations.'
+    ].join('\n');
   }
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const prompt = [
-    'Translate this image inpainting edit instruction into natural, concise English suitable for FLUX inpainting models.',
-    'Keep the instruction clear, direct, and faithful to the requested visual edit.',
-    'Output ONLY the English translation with no quotes, markdown, or extra explanation.',
-    `Instruction: ${japaneseText}`
+  if (engine === 'gemini') {
+    return [
+      'You are an expert prompt engineer for Gemini (Nano Banana 3) image editing and inpainting.',
+      'Convert the user edit request into a clear, natural-language English editing instruction.',
+      'RULES FOR GEMINI:',
+      '- Clearly state the exact edit intent for the masked area.',
+      '- Explicitly note to preserve surrounding unmasked details, subject identity, lighting, perspective, and natural seamless blending.',
+      '- Output ONLY the final English instruction with no quotes, markdown, or extra commentary.'
+    ].join('\n');
+  }
+  if (engine === 'fal') {
+    return [
+      'You are an expert prompt engineer for fal.ai FLUX Inpainting.',
+      'Convert the user edit request into vivid, concise English describing the desired completed visual appearance of the masked area with natural lighting, realistic textures, and seamless blending.',
+      'Avoid imperative command phrasing where a direct visual description works better.',
+      'Output ONLY the final English prompt with no quotes, markdown, or extra explanation.'
+    ].join('\n');
+  }
+  return [
+    'You are an expert prompt engineer for Alibaba Cloud (Wanx / Qwen) image inpainting.',
+    'Convert the user edit request into a clear, concise, direct English visual editing prompt focused on the masked region with coherent style and lighting.',
+    'Output ONLY the final English prompt with no quotes, markdown, or extra explanation.'
   ].join('\n');
-  const data = await safeFetchJson(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-      generationConfig: { temperature: 0.2, maxOutputTokens: 256 }
-    })
-  }, 'gemini', 20000);
-  const out = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(' ').trim();
-  if (!out) throw new Error('Gemini APIから翻訳結果が返されませんでした。');
-  return out.replace(/^["'`]+|["'`]+$/g, '').trim();
+}
+
+async function translateInpaintPromptToEnglishRaw(japaneseText, engineOverride = null) {
+  const engine = engineOverride || appState.inpaintEngine || 'gemini';
+  const systemPrompt = buildInpaintEnglishOptimizationSystemPrompt(engine);
+  const userPrompt = `Target Engine: ${engine}\nUser Edit Request: ${japaneseText}`;
+  const res = await callPromptOptimizationTextLLM({
+    systemPrompt,
+    userPrompt,
+    temperature: 0.22,
+    maxOutputTokens: 320,
+    jsonMode: false,
+    timeoutMs: 25000
+  });
+  const out = String(res?.text || '').replace(/^["'`]+|["'`]+$/g, '').trim();
+  if (!out) throw new Error('英語最適化の結果が空でした。');
+  return out;
 }
 
 async function translateInpaintPromptWithGemini() {
@@ -24334,22 +24783,37 @@ async function translateInpaintPromptWithGemini() {
     showToast('先に修正指示を入力してください');
     return;
   }
+  const engine = appState.inpaintEngine || 'gemini';
+  const engineNames = { runpod: 'RunPod (FLUX)', gemini: 'Gemini (NB3)', fal: 'fal.ai (FLUX)', alibaba: 'Alibaba' };
+  let usedProv = 'gemini';
   if (btn) {
     btn.disabled = true;
-    btn.textContent = '翻訳中…';
+    btn.textContent = '最適化中…';
   }
   setInpaintError('');
   try {
-    const translated = await translateInpaintPromptToEnglishRaw(raw);
+    const systemPrompt = buildInpaintEnglishOptimizationSystemPrompt(engine);
+    const res = await callPromptOptimizationTextLLM({
+      systemPrompt,
+      userPrompt: `Target Engine: ${engine}\nUser Edit Request: ${raw}`,
+      temperature: 0.22,
+      maxOutputTokens: 320,
+      jsonMode: false,
+      timeoutMs: 25000,
+      onProviderStart: (p) => { usedProv = p; }
+    });
+    const translated = String(res?.text || '').replace(/^["'`]+|["'`]+$/g, '').trim();
+    if (!translated) throw new Error('英語最適化の結果が空でした。');
     inputEl.value = translated;
-    showToast('修正指示を英語に翻訳しました');
+    const provLbl = (res?.provider || usedProv) === 'alibaba' ? 'Alibaba' : 'Gemini';
+    showToast(`${engineNames[engine] || engine} 向けに英語最適化しました（${provLbl}）`);
   } catch (err) {
     setInpaintError(err?.message || String(err));
-    showToast('英語化に失敗しました', true);
+    showToast('英語最適化に失敗しました', true);
   } finally {
     if (btn) {
       btn.disabled = false;
-      btn.textContent = '✨ 英語化 (Gemini)';
+      btn.textContent = '✨ 英語最適化';
     }
   }
 }
@@ -24662,7 +25126,7 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
     try {
       if (onStatus) onStatus('マイキャラ注記・修正指示を英語へ自動翻訳中…');
       if (typeof translateInpaintPromptToEnglishRaw === 'function') {
-        effectivePrompt = await translateInpaintPromptToEnglishRaw(effectivePrompt);
+        effectivePrompt = await translateInpaintPromptToEnglishRaw(effectivePrompt, 'runpod');
       } else if (typeof translateUserPromptToEnglish === 'function') {
         effectivePrompt = await translateUserPromptToEnglish(effectivePrompt, { onStatus });
       }
@@ -25161,7 +25625,7 @@ async function executeInpaint() {
     let promptForEngine = rawPrompt;
     if ((engine === 'runpod' || engine === 'fal') && typeof needsEnglishTranslation === 'function' && needsEnglishTranslation(rawPrompt)) {
       setInpaintStatus('修正指示を英語へ自動翻訳中…', true);
-      promptForEngine = await translateInpaintPromptToEnglishRaw(rawPrompt);
+      promptForEngine = await translateInpaintPromptToEnglishRaw(rawPrompt, engine);
     }
     if (inpaintAbortCtrl.signal.aborted) {
       throw createUserCancelledError(engine, '部分修正をユーザー操作により中断しました。');
@@ -25250,8 +25714,50 @@ async function executeInpaint() {
       }
     }
 
-    if (resultArea) resultArea.style.display = 'block';
+    // 1. 先にステータス表示を消去して上部レイアウトの収縮によるガタつきを防止
     setInpaintStatus('', false);
+    // 2. Before/After両画像のデコード完了を待機してから結果領域を表示（高さ確定後の描画でジャンプ防止）
+    const waitImgDecoded = (imgEl) => {
+      if (!imgEl || !imgEl.src) return Promise.resolve();
+      if (imgEl.complete && imgEl.naturalWidth > 0) {
+        return typeof imgEl.decode === 'function' ? imgEl.decode().catch(() => {}) : Promise.resolve();
+      }
+      return new Promise(resolve => {
+        const done = () => {
+          imgEl.removeEventListener('load', done);
+          imgEl.removeEventListener('error', done);
+          if (typeof imgEl.decode === 'function') {
+            imgEl.decode().catch(() => {}).finally(resolve);
+          } else {
+            resolve();
+          }
+        };
+        imgEl.addEventListener('load', done, { once: true });
+        imgEl.addEventListener('error', done, { once: true });
+        setTimeout(resolve, 1500);
+      });
+    };
+    await Promise.all([
+      waitImgDecoded(document.getElementById('inpaintAbLeftImg')),
+      waitImgDecoded(document.getElementById('inpaintAbRightImg'))
+    ]);
+    if (resultArea) {
+      resultArea.style.display = 'block';
+      // 3. レイアウト確定後（2フレーム後）に比較エリアへ滑らかにスクロール
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const modalBox = document.querySelector('#inpaintModal .modal-box');
+          if (modalBox && resultArea) {
+            const boxRect = modalBox.getBoundingClientRect();
+            const resRect = resultArea.getBoundingClientRect();
+            const targetTop = Math.max(0, modalBox.scrollTop + (resRect.top - boxRect.top) - 12);
+            modalBox.scrollTo({ top: targetTop, behavior: 'smooth' });
+          } else if (resultArea && typeof resultArea.scrollIntoView === 'function') {
+            resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
     showToast('部分修正が完了しました！スライダーで比較できます');
   } catch (err) {
     setInpaintStatus('', false);
@@ -27675,6 +28181,9 @@ async function initApp() {
   applyDevToolOrderToDOM();
   initDevToolReorderHandlers();
   applyDismissedTipsUI();
+  initPromptBoxResizeHandlers();
+  navHistoryStack.length = 0;
+  updateGlobalBackButtonUI();
   syncAdjustControlsUI();
   selectAdjustTool('look', true);
   populateDraftAndRefineSelects();
@@ -28363,6 +28872,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'portrait',
     title: 'スタジオ高精細ポートレート',
     desc: '85mmレンズとプロ照明で肌質感・瞳の光を精密に描写する人物写真',
+    ja: '洗練されたミニマル衣装の人物を、柔らかなスタジオライティングと美しいキャッチライトで捉えた高精細スタジオポートレート。自然な肌の質感と立体感のあるボケ表現。',
     tags: ['ポートレート', 'スタジオ', '人物', '高精細'],
     recommendedAspect: '3:4',
     recommendedMode: 'photo_hd',
@@ -28382,6 +28892,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'portrait',
     title: '自然光ストリートスナップ',
     desc: '街角の自然光と背景ボケを活かしたリアルなスナップポートレート',
+    ja: '陽光が差し込む都会の街角で、カジュアルなストリートファッションの人物を自然な仕草のまま切り取った自然光ストリートスナップ。背景の店舗や街路樹が柔らかくボケる構図。',
     tags: ['ストリート', '自然光', 'スナップ', '人物'],
     recommendedAspect: '3:4',
     recommendedMode: 'street_snap',
@@ -28400,6 +28911,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'portrait',
     title: 'シネマティック映画風人物',
     desc: '映画のワンシーンのような陰影・色彩・ワイド構図の人物カット',
+    ja: '雨上がりのネオン街に佇むダークコート姿の主人公を、映画のスチル写真のような深い陰影とドラマチックな色彩設計（シネマティック・カラーグレーディング）で描く一枚。',
     tags: ['映画風', 'シネマティック', '人物', 'ドラマチック'],
     recommendedAspect: '16:9',
     recommendedMode: 'cinematic_art',
@@ -28418,6 +28930,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'portrait',
     title: 'ビジネス・プロフィール写真',
     desc: '信頼感と清潔感のあるプロフィール・宣材・LinkedIn向けヘッドショット',
+    ja: 'ネイビーのジャケットを端正に着こなし、親しみやすく信頼感のある笑顔を見せるビジネス・プロフィール写真。清潔感のある明るい背景とスタジオ品質のライティング。',
     tags: ['ビジネス', 'プロフィール', '宣材', '清潔感'],
     recommendedAspect: '3:4',
     recommendedMode: 'photo_hd',
@@ -28436,6 +28949,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'portrait',
     title: 'フィルムカメラ風ポートレート',
     desc: 'Kodak Portra風の優しい色味と繊細な粒状感を持つアナログ写真調',
+    ja: '海沿いの陽だまりの道で、ヴィンテージ風の私服を着た人物を35mmアナログフィルムカメラ（Kodak Portra調）で撮影したような、粒子感と温かみのあるポートレート。',
     tags: ['フィルム', 'アナログ', 'レトロ', '人物'],
     recommendedAspect: '3:4',
     recommendedMode: 'film_photo',
@@ -28454,6 +28968,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'portrait',
     title: 'ハイファッション・エディトリアル',
     desc: 'VOGUE等のファッション誌を意識した大胆な構図と洗練されたスタイリング',
+    ja: '彫刻的なクチュール衣装を纏ったファッションモデルを、雑誌エディトリアルのような大胆なポージングと鋭いスタジオ光で仕上げたハイファッション・ポートレート。',
     tags: ['ファッション', 'エディトリアル', 'モード', '雑誌'],
     recommendedAspect: '3:4',
     recommendedMode: 'editorial_arch',
@@ -28472,6 +28987,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'portrait',
     title: 'スポーツ・アクション人物',
     desc: '躍動感・汗・スピード感を高速シャッターで捉えたダイナミック写真',
+    ja: '全力疾走するアスリートの決定的な一瞬を高速シャッターで止めたスポーツ・アクション写真。飛び散る汗や躍動感あふれる筋肉の動き、臨場感のあるスタジアム照明。',
     tags: ['スポーツ', 'アクション', '躍動感', '人物'],
     recommendedAspect: '16:9',
     recommendedMode: 'photo_hd',
@@ -28490,6 +29006,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'portrait',
     title: '劇的モノクロポートレート',
     desc: '深い黒と繊細なハイライトで人物の存在感を際立たせる白黒ポートレート',
+    ja: '印象的な瞳と豊かな表情を持つ被写体を、クラシックなレンブラント光と深い黒のコントラストで格調高く描き出す劇的なモノクロ・ファインアートポートレート。',
     tags: ['モノクロ', '白黒', 'アート', '重厚'],
     recommendedAspect: '3:4',
     recommendedMode: 'monochrome_art',
@@ -28510,6 +29027,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'photobook',
     title: '雑誌カバー（表紙＋タイトル配置）',
     desc: '上部に誌名・見出しを美しく配置したファッション＆カルチャー誌の表紙風',
+    ja: '洗練されたスタジオ背景の前で季節感のあるシックな装いを魅せる、高級ファッション誌の表紙カット。タイトルや見出しを配置しやすい上品な余白設計。',
     tags: ['雑誌表紙', 'カバー', 'タイトル', '写真集'],
     recommendedAspect: '3:4',
     recommendedMode: 'editorial_arch',
@@ -28529,6 +29047,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'photobook',
     title: '写真集見開きレイアウト風',
     desc: '左右に余白とビジュアルの対比を設計したアート写真集の見開き1カット',
+    ja: 'リネンのカーテン越しに柔らかな陽射しが差し込む静かな室内でくつろぐ被写体を、アート写真集の見開きレイアウトのように余白を活かして構成したカット。',
     tags: ['写真集', '見開き', 'レイアウト', '余白'],
     recommendedAspect: '16:9',
     recommendedMode: 'editorial_arch',
@@ -28547,6 +29066,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'photobook',
     title: 'ビーチ・リゾートロケーション',
     desc: '透き通る海と太陽のきらめきを閉じ込めた爽やかなリゾートロケ写真',
+    ja: '透き通るターコイズブルーの南国ビーチで、風になびく白いリネンワンピース姿の被写体を眩しい太陽の下で捉えたリゾート写真集ポートレート。',
     tags: ['ビーチ', 'リゾート', '海', '夏'],
     recommendedAspect: '3:4',
     recommendedMode: 'photo_hd',
@@ -28565,6 +29085,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'photobook',
     title: '都会のナイト・ネオンロケ',
     desc: '夜の繁華街のネオンと濡れた路面の反射を活かした艶やかな夜景ロケ',
+    ja: 'ネオンが輝く夜の都会の路上で、スタイリッシュなナイトウェア姿の被写体がふと振り返る瞬間を捉えた、情緒的で艶やかなナイト・エディトリアルポートレート。',
     tags: ['夜景', 'ネオン', '都会', 'グラビア'],
     recommendedAspect: '9:16',
     recommendedMode: 'night_neon',
@@ -28583,6 +29104,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'photobook',
     title: 'カフェ・日常の自然体カット',
     desc: '気取らない仕草と柔らかな窓辺の光を切り取った親密な日常ポートレート',
+    ja: '温かみのある木製カフェの窓際で、陶器のコーヒーカップを手に穏やかな笑顔を見せる自然体のライフスタイル写真集カット。',
     tags: ['カフェ', '日常', '自然体', '親密'],
     recommendedAspect: '3:4',
     recommendedMode: 'film_photo',
@@ -28601,6 +29123,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'photobook',
     title: '光と影のアーティスティック表現',
     desc: 'ブラインド越しやレース越しの光影パターンで魅せる芸術的な1枚',
+    ja: 'そっと目を閉じた美しい横顔に、ブラインド越しの縞模様の光と影がドラマチックに落ちる、キアロスクーロ調のアーティスティックな写真集ポートレート。',
     tags: ['光と影', 'アート', '陰影', '幻想'],
     recommendedAspect: '3:4',
     recommendedMode: 'cinematic_art',
@@ -28619,6 +29142,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'photobook',
     title: '季節ロケーション（桜・紅葉・雪など）',
     desc: '四季折々の自然と調和する情緒豊かなロケーション写真集カット',
+    ja: '桜・紅葉・雪など季節の風景に自然に溶け込む装いの被写体を、詩的な空気感と美しい季節光の中で捉えたロケーション写真集ポートレート。',
     tags: ['季節', '桜', '紅葉', '雪', 'ロケ'],
     recommendedAspect: '3:4',
     recommendedMode: 'photo_hd',
@@ -28639,6 +29163,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'anime',
     title: 'キャラクター立ち絵（全身）',
     desc: '頭から足先までシルエットと衣装ディテールを綺麗に収めた全身立ち絵',
+    ja: '個性的な髪型と表情豊かな瞳を持つオリジナルアニメキャラクターの全身立ち絵イラスト。衣装の細部まで丁寧に描き込まれたクリアな線画とアニメ塗り。',
     tags: ['立ち絵', '全身', 'キャラデザ', 'アニメ'],
     recommendedAspect: '9:16',
     recommendedMode: 'anime_style',
@@ -28657,6 +29182,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'anime',
     title: 'キャラ三面図（設定資料シート）',
     desc: '正面・側面・背面の3方向を統一デザインで並べる設定資料シート',
+    ja: 'アニメ制作現場の公式設定資料のような、正面・横・背面の三面図（ターンアラウンド）キャラクターデザインシート。シルエットと配色が一目で分かる構成。',
     tags: ['三面図', '設定資料', 'キャラシート', 'アニメ'],
     recommendedAspect: '16:9',
     recommendedMode: 'anime_style',
@@ -28675,6 +29201,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'anime',
     title: '迫力の戦闘・アクションシーン',
     desc: 'エフェクト・スピード感・ダイナミックなパースで魅せるバトルイラスト',
+    ja: '光のエネルギーブレードを振るうアニメの戦士が、空中で激しい斬撃を放つ迫力のバトルシーン。躍動的なカメラアングルと爆発的なエフェクト演出。',
     tags: ['バトル', 'アクション', 'エフェクト', 'アニメ'],
     recommendedAspect: '16:9',
     recommendedMode: 'anime_style',
@@ -28693,6 +29220,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'anime',
     title: '感情豊かなバストアップ',
     desc: '瞳のハイライトと繊細な表情芝居にフォーカスした上半身イラスト',
+    ja: 'きらめく大きな瞳と心温まる笑顔をクローズアップで描いた、感情豊かなアニメ調バストアップポートレート。繊細なハイライトと柔らかな色彩。',
     tags: ['バストアップ', '表情', 'アイコン', 'アニメ'],
     recommendedAspect: '3:4',
     recommendedMode: 'anime_style',
@@ -28711,6 +29239,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'anime',
     title: 'ちびキャラ（SDデフォルメ）',
     desc: '2〜2.5頭身のかわいいSDキャラ。グッズ・アイコン・透過素材に最適',
+    ja: '大きな瞳と愛らしい2頭身プロポーションで元気いっぱいにポーズを決める、キュートなちびキャラ（SDデフォルメ）イラスト。',
     tags: ['ちびキャラ', 'SD', 'デフォルメ', 'かわいい'],
     recommendedAspect: '1:1',
     recommendedMode: 'anime_style',
@@ -28729,6 +29258,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'anime',
     title: '幻想風景×キャラクター',
     desc: '壮大なファンタジー背景と人物が溶け合う新海誠・映画美術風の情景アート',
+    ja: '壮大な幻想風景を見渡す丘の上に佇む旅人のシルエットを、劇場版アニメのような繊細な空と光の表現で描き出した背景×キャラクターイラスト。',
     tags: ['幻想風景', '背景美術', 'ファンタジー', 'アニメ'],
     recommendedAspect: '16:9',
     recommendedMode: 'anime_style',
@@ -28747,6 +29277,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'anime',
     title: 'アニメキービジュアル風',
     desc: 'TVアニメ・劇場版の公式ポスターのような主役配置とドラマチックな構図',
+    ja: '主人公と仲間がドラマチックな決めポーズで並び立つ、劇場版アニメの公式キービジュアル風ポスターイラスト。壮大な世界観を凝縮した構図。',
     tags: ['キービジュアル', '公式ポスター', 'アニメ', '主役'],
     recommendedAspect: '3:4',
     recommendedMode: 'anime_style',
@@ -28765,6 +29296,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'anime',
     title: 'SF・サイバーパンクアニメキャラ',
     desc: 'ホログラム・メカ装飾・ネオン都市が映える近未来サイバーパンク表現',
+    ja: '発光するテックウェアジャケットとバイザーを身につけたサイバーパンク調アニメキャラクターを、ネオン輝く近未来都市の背景とともに描いた高密度SFイラスト。',
     tags: ['SF', 'サイバーパンク', '近未来', 'アニメ'],
     recommendedAspect: '9:16',
     recommendedMode: 'anime_style',
@@ -28785,6 +29317,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'manga',
     title: '4コマ漫画（起承転結構成）',
     desc: '縦に4つのコマを並べ、オチまでテンポよく見せる4コマ漫画レイアウト',
+    ja: '個性豊かなキャラクターのコミカルな日常を、上から下へ起・承・転・結の4コマ縦並びレイアウトですっきり描いた日本式4コマ漫画。',
     tags: ['4コマ', '漫画', '起承転結', 'コメディ'],
     recommendedAspect: '9:16',
     recommendedMode: 'anime_style',
@@ -28803,6 +29336,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'manga',
     title: '少年漫画風アクション見開き',
     desc: '集中線・効果音・コマを突き破る構図で迫力を出すバトル見開きページ',
+    ja: '熱血少年漫画の主人公が必殺技を放つ瞬間を、スピード線と迫力の擬音・ダイナミックなコマ割りで魅せる見開きアクションページ。',
     tags: ['少年漫画', 'アクション', '見開き', 'バトル'],
     recommendedAspect: '16:9',
     recommendedMode: 'anime_style',
@@ -28821,6 +29355,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'manga',
     title: '少女漫画・ロマンス風コマ割り',
     desc: '繊細な瞳・花びら・斜めコマ割りでときめきを描くロマンス漫画ページ',
+    ja: '視線が交わるロマンチックな一瞬を、舞い散る花びらや繊細なキラキラ演出、柔らかなコマ割りで彩る少女漫画風の1ページ。',
     tags: ['少女漫画', 'ロマンス', '恋愛', 'コマ割り'],
     recommendedAspect: '3:4',
     recommendedMode: 'anime_style',
@@ -28839,6 +29374,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'manga',
     title: 'アメコミ風ヒーローイラスト',
     desc: '力強いベタ影・ハーフトーン・鮮やかな原色で描くアメリカンコミック調',
+    ja: '象徴的なコスチュームのスーパーヒーローが摩天楼を見下ろす迫力のポーズを、力強いインクの陰影と鮮やかなアメコミ彩色で仕上げたコミック表紙イラスト。',
     tags: ['アメコミ', 'ヒーロー', 'コミック', 'ポップ'],
     recommendedAspect: '3:4',
     recommendedMode: 'cinematic_art',
@@ -28857,6 +29393,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'manga',
     title: '白黒ペン画＆スクリーントーン1ページ',
     desc: '商業誌そのままのGペン線・ベタ・網点トーンで仕上げる本格モノクロ漫画',
+    ja: '繊細なGペン線画とスクリーントーンで静かなドラマの会話劇を描く、本格的な白黒・日本式漫画の1ページ。映画的なコマ割り構成。',
     tags: ['白黒漫画', 'スクリーントーン', 'ペン画', 'モノクロ'],
     recommendedAspect: '3:4',
     recommendedMode: 'monochrome_art',
@@ -28875,6 +29412,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'manga',
     title: 'Webtoon風縦長フルカラーカット',
     desc: 'スマホ縦スクロール映えする鮮やかな彩色と光の演出を効かせた縦長コマ',
+    ja: '縦スクロールで映えるフルカラーの韓国Webtoon風エピソードカット。ドラマチックな登場シーンを鮮やかなリムライトと洗練されたデジタル彩色で演出。',
     tags: ['Webtoon', '縦長', 'フルカラー', 'スマホ漫画'],
     recommendedAspect: '9:16',
     recommendedMode: 'anime_style',
@@ -28893,6 +29431,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'manga',
     title: 'セリフ吹き出し付き1コマギャグ',
     desc: 'ツッコミや決めゼリフを吹き出し入りで見せるSNS向け1コマコミック',
+    ja: '日常のハプニングに大慌てするコミカルなキャラクターを、読みやすい吹き出しと勢いのある表情で面白く描いた1コマギャグ漫画。',
     tags: ['1コマ漫画', 'ギャグ', '吹き出し', 'SNS'],
     recommendedAspect: '1:1',
     recommendedMode: 'anime_style',
@@ -28913,6 +29452,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'poster',
     title: '映画ポスター（タイトル・クレジット風配置）',
     desc: '主役ビジュアル＋タイトルロゴ＋下部クレジット風の本格劇場映画ポスター',
+    ja: '壮大な地平線の前に佇む孤高の主人公を中央に配し、上下にタイトルやクレジット配置の余白を備えた劇場版超大作映画ポスター風ビジュアル。',
     tags: ['映画ポスター', 'タイトル', '広告', 'シネマ'],
     recommendedAspect: '3:4',
     recommendedMode: 'cinematic_art',
@@ -28932,6 +29472,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'poster',
     title: 'ライブ・イベント告知ポスター',
     desc: '音楽フェスやクラブイベントを盛り上げる高揚感あるグラフィックポスター',
+    ja: 'まばゆいステージライトと音波モチーフの幾何学グラフィックが交錯する、躍動感あふれる音楽フェス・ライブイベント告知ポスター。',
     tags: ['ライブ', 'イベント', '音楽', 'ポスター'],
     recommendedAspect: '3:4',
     recommendedMode: 'night_neon',
@@ -28951,6 +29492,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'poster',
     title: '商品プロモーション広告',
     desc: 'スタジオ照明と高級感ある小道具で商品の魅力を最大化す広告ビジュアル',
+    ja: 'ガラスの反射が美しいミニマルな高級香水ボトルを、彫刻的な台座と上質なスタジオ照明で引き立てたラグジュアリー商品プロモーション広告。',
     tags: ['商品広告', 'プロモーション', '物撮り', '商業'],
     recommendedAspect: '3:4',
     recommendedMode: 'macro_still',
@@ -28969,6 +29511,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'poster',
     title: '観光・トラベルポスター',
     desc: '旅情を誘う絶景と洗練されたタイポグラフィを組み合わせた観光ポスター',
+    ja: '黄金色の夕陽に染まる海沿いの断崖の村とターコイズの海を絵画のように切り取った、旅心を誘う観光・トラベルポスター。',
     tags: ['観光', 'トラベル', '旅行', '風景'],
     recommendedAspect: '3:4',
     recommendedMode: 'editorial_arch',
@@ -28987,6 +29530,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'poster',
     title: 'レトロ・ヴィンテージポスター',
     desc: '1960〜70年代のシルクスクリーン印刷と紙質感を持つ味のあるポスター',
+    ja: '香り立つ湯気が渦巻くヴィンテージ調のエスプレッソカップと、かすれ質感のレトロタイポグラフィを組み合わせたミッドセンチュリー風ポスター。',
     tags: ['レトロ', 'ヴィンテージ', '昭和', 'ポスター'],
     recommendedAspect: '3:4',
     recommendedMode: 'film_photo',
@@ -29005,6 +29549,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'poster',
     title: 'ミニマル・タイポグラフィポスター',
     desc: 'スイス・インターナショナルスタイルに着想を得た知的なタイポグラフィ構成',
+    ja: '大胆な幾何学サンセリフ書体「DESIGN 2026」と計算されたグリッド構成が際立つ、スイス国際様式風のミニマル・タイポグラフィポスター。',
     tags: ['ミニマル', 'タイポグラフィ', 'デザイン', 'ポスター'],
     recommendedAspect: '3:4',
     recommendedMode: 'logo_typography',
@@ -29023,6 +29568,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'poster',
     title: 'SNS縦長プロモーションバナー',
     desc: 'Instagramストーリー・TikTok・スマホ広告向けの視認性抜群9:16バナー',
+    ja: 'スタイリッシュなグラスに入った季節限定アイスドリンクを主役に、SNSストーリーズや広告で視線を奪う縦長9:16プロモーションバナー。',
     tags: ['SNS', 'バナー', 'ストーリー', '縦長広告'],
     recommendedAspect: '9:16',
     recommendedMode: 'editorial_arch',
@@ -29042,6 +29588,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'poster',
     title: 'スポーツ大会・クラブ告知ポスター',
     desc: '熱量とスピード感あふれる大会告知・チーム募集・試合ポスター',
+    ja: 'ナイター照明の下でシュートを放つサッカー選手の迫力ある瞬間と、力強いチームカラー・タイポグラフィを融合させたスポーツ大会告知ポスター。',
     tags: ['スポーツ', '大会', 'クラブ', '告知'],
     recommendedAspect: '3:4',
     recommendedMode: 'cinematic_art',
@@ -29062,6 +29609,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'apparel',
     title: '黒地映えシンプル線画・幾何学デザイン',
     desc: '黒Tシャツに映える白・ネオン系のシャープなモノライン＆幾何学プリント',
+    ja: '黒地Tシャツに映える、三日月の下に佇む幾何学的な山並みを純白の均一ラインで描いたシンプル・ミニマルな線画プリントデザイン。',
     tags: ['Tシャツ', '黒地映え', '線画', '幾何学'],
     recommendedAspect: '1:1',
     recommendedMode: 'logo_minimal',
@@ -29080,6 +29628,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'apparel',
     title: 'ヴィンテージ・カレッジロゴTシャツ',
     desc: 'アーチ文字とエンブレム、かすれプリントで仕上げる王道アメカジデザイン',
+    ja: 'アーチ状の太字カレッジロゴ「PACIFIC COAST」と伝統的な紋章モチーフをヴィンテージ風のかすれ質感で仕上げたアメカジTシャツデザイン。',
     tags: ['カレッジロゴ', 'ヴィンテージ', 'アメカジ', 'Tシャツ'],
     recommendedAspect: '1:1',
     recommendedMode: 'logo_emblem',
@@ -29099,6 +29648,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'apparel',
     title: 'ストリート系グラフィックプリント',
     desc: 'スケート・ヒップホップ・現代カルチャー感のあるエッジの効いたプリント',
+    ja: 'クールなストリート感あふれるサイバータイガーを、高コントラストな配色と大胆なグラフィックで仕上げたストリート系アパレルプリント。',
     tags: ['ストリート', 'グラフィック', 'スケート', 'アパレル'],
     recommendedAspect: '3:4',
     recommendedMode: 'logo_mascot',
@@ -29117,6 +29667,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'apparel',
     title: '和風・筆文字／篆書風デザイン',
     desc: '力強い墨のかすれと朱印（落款）が映えるモダン和風アパレルデザイン',
+    ja: '力強い筆致の書道文字「ZEN」に伝統的な朱色の落款印を添えた、洗練された和風・筆文字アパレルグラフィックデザイン。',
     tags: ['和風', '筆文字', '書道', 'アパレル'],
     recommendedAspect: '1:1',
     recommendedMode: 'logo_japanese',
@@ -29135,6 +29686,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'apparel',
     title: 'スポーツチーム・スローガンTシャツ',
     desc: '部活・ジム・ランニングチーム向けの力強いタイポグラフィスローガン',
+    ja: 'スピード感のある斜体アスレチック書体「NEVER STOP MOVING」にシャープなスピードラインを組み合わせたスポーツチーム向けスローガンTシャツデザイン。',
     tags: ['スポーツ', 'スローガン', 'チームT', 'タイポ'],
     recommendedAspect: '1:1',
     recommendedMode: 'logo_typography',
@@ -29153,6 +29705,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'apparel',
     title: 'バックプリント用ビッグアート',
     desc: '背中に大胆に配置する縦長フレーム・情報量豊かな主役グラフィック',
+    ja: '双子の月の下を駆け抜ける孤高のライダーをレトロフューチャー調の緻密なイラストで描いた、存在感抜群のバックプリント用ビッグアート。',
     tags: ['バックプリント', 'ビッグアート', 'Tシャツ', '縦長'],
     recommendedAspect: '3:4',
     recommendedMode: 'logo_emblem',
@@ -29171,6 +29724,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'apparel',
     title: '胸元ワンポイント・ミニマルグラフィック',
     desc: '左胸ポケット上やキャップ刺繍に最適なシンプル・愛嬌あるワンポイント',
+    ja: 'にっこり微笑む柴犬の顔をわずか2色のクリーンなフラット線画で仕上げた、Tシャツやポロシャツの左胸ワンポイント用ミニマルアイコン。',
     tags: ['ワンポイント', '刺繍風', 'ミニマル', '胸元'],
     recommendedAspect: '1:1',
     recommendedMode: 'logo_minimal',
@@ -29190,6 +29744,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'logo',
     title: 'モダン・ミニマルフラットロゴ',
     desc: '企業・SaaS・モダンブランド向けの洗練された幾何学フラットロゴ',
+    ja: 'テクノロジー＆デザインブランド向けに、先進性と信頼感を抽象的な幾何学シンボルで端正に表現したモダン・ミニマルなフラットベクターロゴ。',
     tags: ['ミニマルロゴ', 'フラット', 'ブランド', '幾何学'],
     recommendedAspect: '1:1',
     recommendedMode: 'logo_minimal',
@@ -29208,6 +29763,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'logo',
     title: 'エンブレム・紋章ロゴ',
     desc: 'カフェ・ブルワリー・スポーツクラブに映える重厚なクレスト／バッジロゴ',
+    ja: '月桂樹のリースと王冠をあしらった格調高い盾型エンブレムにタイポグラフィを統合した、伝統と品格のある紋章バッジロゴ。',
     tags: ['エンブレム', '紋章', 'バッジ', 'ロゴ'],
     recommendedAspect: '1:1',
     recommendedMode: 'logo_emblem',
@@ -29226,6 +29782,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'logo',
     title: 'タイポグラフィ・ワードマーク',
     desc: '文字造形そのものを主役にした洗練されたブランドロゴタイプ',
+    ja: '印象的なリガチャ（合字）をアクセントにしたカスタム幾何学サンセリフ書体「VELORA」の、洗練されたタイポグラフィ・ワードマークロゴ。',
     tags: ['ワードマーク', 'タイポグラフィ', 'ロゴタイプ', '文字'],
     recommendedAspect: '16:9',
     recommendedMode: 'logo_typography',
@@ -29244,6 +29801,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'logo',
     title: 'マスコット・キャラクターロゴ',
     desc: 'eスポーツ・配信・ショップ向けの親しみやすく印象的なマスコットロゴ',
+    ja: 'ヘッドホンを着けたクールなキツネのマスコットキャラクターを、はっきりした輪郭と鮮やかなベクター塗りで仕上げたeスポーツ・配信向けマスコットロゴ。',
     tags: ['マスコット', 'キャラロゴ', 'eスポーツ', '配信'],
     recommendedAspect: '1:1',
     recommendedMode: 'logo_mascot',
@@ -29262,6 +29820,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'logo',
     title: 'ネオン・サイバーロゴ',
     desc: 'テック・ゲーミング・ナイトブランド向けの発光ネオン＆メタリックロゴ',
+    ja: '鋭い幾何学フォルムのフェニックスを、シアンとマゼンタの発光ネオンラインで浮かび上がらせた近未来的なネオン・サイバーロゴ。',
     tags: ['ネオン', 'サイバー', '3D', 'ゲーミング'],
     recommendedAspect: '1:1',
     recommendedMode: 'logo_3d_metal',
@@ -29280,6 +29839,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'logo',
     title: '和風・家紋／印鑑風ロゴ',
     desc: '日本料理・和菓子・伝統ブランドに調和する気品ある家紋・落款ロゴ',
+    ja: '鶴と波を端正な丸紋の中に収めた、日本の伝統的な家紋・印鑑の美意識を現代的に昇華させた和風ロゴデザイン。',
     tags: ['家紋', '和風ロゴ', '印鑑', '伝統'],
     recommendedAspect: '1:1',
     recommendedMode: 'logo_japanese',
@@ -29298,6 +29858,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'logo',
     title: 'アプリ・SNSプロフィールアイコン',
     desc: '角丸スクエアに美しく収まる高視認性アプリ＆SNS用アイコン',
+    ja: '深いサファイア色の背景の中央に、洗練された光彩のスパークル＆レンズシンボルを配した正方形のアプリ・SNSプロフィールアイコン。',
     tags: ['アプリアイコン', 'SNSアイコン', 'UI', 'スクエア'],
     recommendedAspect: '1:1',
     recommendedMode: 'logo_minimal',
@@ -29316,6 +29877,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'logo',
     title: 'モノグラム・イニシャルロゴ',
     desc: '1〜2文字のイニシャルを美しく融合させたラグジュアリー＆個人ブランドロゴ',
+    ja: 'イニシャル「A M」を美しい対称バランスで優美に絡み合わせた、ハイブランド風の洗練されたモノグラム・イニシャルロゴ。',
     tags: ['モノグラム', 'イニシャル', '高級感', 'ロゴ'],
     recommendedAspect: '1:1',
     recommendedMode: 'logo_minimal',
@@ -29336,6 +29898,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'stamp',
     title: 'LINE/WeChat用リアクションスタンプ（文字入り）',
     desc: 'トーク画面で即戦力になる表情豊かなリアクション＋見やすい文字入りスタンプ',
+    ja: '元気いっぱいにサムズアップを決めるちびキャラと読みやすいリアクション文字を組み合わせた、LINE・WeChat向けトークスタンプイラスト。',
     tags: ['LINEスタンプ', 'WeChat', 'リアクション', '透過素材'],
     recommendedAspect: '1:1',
     recommendedMode: 'anime_style',
@@ -29354,6 +29917,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'stamp',
     title: '4表情バリエーション・スタンプシート',
     desc: '同じキャラで喜怒哀楽の4表情を2×2グリッドに揃えるスタンプ量産シート',
+    ja: '同一のちびマスコットキャラクターの「喜・怒・哀・楽」など4つの表情バリエーションを2×2グリッドに均等配置したスタンプシート素材。',
     tags: ['4表情', 'スタンプシート', '表情差分', '透過素材'],
     recommendedAspect: '1:1',
     recommendedMode: 'anime_style',
@@ -29372,6 +29936,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'stamp',
     title: 'ゆるかわ手描き風スタンプ',
     desc: 'クレヨン・色鉛筆風の温かみと脱力感が可愛いゆるキャラスタンプ',
+    ja: 'ころんと丸い白くまがのんびりくつろぐ姿を、色鉛筆のような優しい手描きタッチで描いたゆるかわ癒し系スタンプイラスト。',
     tags: ['ゆるかわ', '手描き風', '癒し', 'スタンプ'],
     recommendedAspect: '1:1',
     recommendedMode: 'anime_style',
@@ -29390,6 +29955,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'stamp',
     title: 'デフォルメ動物キャラクター素材',
     desc: 'SNS装飾・動画サムネ・グッズにも使いやすい愛嬌たっぷりの動物マスコット',
+    ja: '小さな丸メガネをかけたぽっちゃり三毛猫が明るく出迎える、親しみやすいデフォルメ動物キャラクター素材。',
     tags: ['動物', 'マスコット', 'デフォルメ', '透過素材'],
     recommendedAspect: '1:1',
     recommendedMode: 'logo_mascot',
@@ -29408,6 +29974,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'stamp',
     title: 'ビジネス・敬語スタンプ素材',
     desc: '職場チャットや丁寧なやり取りに使える清潔感あるリアクションスタンプ',
+    ja: 'スマートカジュアル姿の礼儀正しいちびオフィスワーカーが丁寧にお辞儀をする、職場チャットで使いやすいビジネス敬語スタンプ素材。',
     tags: ['ビジネス', '敬語', '職場チャット', 'スタンプ'],
     recommendedAspect: '1:1',
     recommendedMode: 'anime_style',
@@ -29426,6 +29993,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'stamp',
     title: '吹き出し・装飾アイコンパーツ',
     desc: '動画編集・サムネ・デザイン合成に使える透過向けの装飾パーツ素材',
+    ja: 'パステルピンクとゴールドのキラキラ星を添えた、ポップでツヤ感のある吹き出しフレーム＆装飾アイコンパーツ素材。',
     tags: ['装飾パーツ', '吹き出し', 'アイコン', '透過素材'],
     recommendedAspect: '1:1',
     recommendedMode: 'logo_minimal',
@@ -29443,6 +30011,7 @@ const BUILTIN_PROMPT_TEMPLATES = [
     category: 'stamp',
     title: '白フチ付きダイカットステッカー風',
     desc: 'PCやスマホケースに貼るような太い白フチ＆光沢仕上げのステッカーデザイン',
+    ja: 'レトロなスケートボードに乗るクールな猫を、くっきりした主線と白いダイカット縁取りで仕上げたポップなステッカー風デザイン。',
     tags: ['ステッカー', 'ダイカット', '白フチ', 'グッズ'],
     recommendedAspect: '1:1',
     recommendedMode: 'logo_mascot',
@@ -29466,8 +30035,12 @@ const tplLibraryState = {
   isOptimizing: false
 };
 
-function switchVaultSubTab(tab) {
+function switchVaultSubTab(tab, opts = {}) {
   const target = tab === 'templates' ? 'templates' : 'my';
+  const prevSub = tplLibraryState.subTab || 'my';
+  if (!opts.fromBack && !opts.skipHistory && appState.view === 'vault' && prevSub !== target) {
+    pushNavHistoryEntry({ view: 'vault', vaultSubTab: prevSub });
+  }
   tplLibraryState.subTab = target;
   document.querySelectorAll('#vaultSubTabs .vault-subtab-btn').forEach(btn => {
     const isActive = btn.dataset.vsub === target;
@@ -29530,6 +30103,7 @@ function renderTemplateLibrary() {
     const hay = [
       tpl.title,
       tpl.desc,
+      tpl.ja || '',
       getTemplateCategoryLabel(tpl.category),
       ...(tpl.tags || []),
       tpl.recommendedAspect
@@ -29549,13 +30123,16 @@ function renderTemplateLibrary() {
     return;
   }
 
+  const gripSvg = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="11" x2="11" y2="3"/><line x1="7" y1="11" x2="11" y2="7"/></svg>`;
   grid.innerHTML = filtered.map(tpl => {
     const catLabel = getTemplateCategoryLabel(tpl.category);
     const transBadge = tpl.recommendedTransparent
       ? `<span class="tpl-badge tpl-badge-trans">🏁 透過PNG推奨</span>`
       : '';
+    const previewEn = assembleTemplatePrompt(tpl, {});
+    const jaText = tpl.ja || tpl.desc || '';
     return `
-      <button type="button" class="tpl-card" onclick="openTemplateFillModal('${tpl.id}')">
+      <div class="tpl-card" role="button" tabindex="0" onclick="handleTemplateCardClick(event, '${tpl.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTemplateFillModal('${tpl.id}');}">
         <div class="tpl-card-head">
           <div class="tpl-card-title">${escapeHtml(tpl.title)}</div>
         </div>
@@ -29565,7 +30142,21 @@ function renderTemplateLibrary() {
           ${transBadge}
         </div>
         <div class="tpl-card-desc">${escapeHtml(tpl.desc)}</div>
-      </button>
+        <div style="margin-top:6px;" onclick="event.stopPropagation()">
+          <div class="tpl-card-box-label">🇬🇧 英語プロンプト</div>
+          <div class="resizable-prompt-wrap">
+            <div class="tpl-card-prompt resizable-prompt-box">${escapeHtml(previewEn)}</div>
+            <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整">${gripSvg}</span>
+          </div>
+        </div>
+        <div style="margin-top:6px;" onclick="event.stopPropagation()">
+          <div class="tpl-card-box-label">🇯🇵 日本語訳</div>
+          <div class="resizable-prompt-wrap">
+            <div class="tpl-card-ja resizable-prompt-box">${escapeHtml(jaText)}</div>
+            <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整">${gripSvg}</span>
+          </div>
+        </div>
+      </div>
     `;
   }).join('');
 }
@@ -35089,6 +35680,338 @@ async function myChar_confirmGalleryPicker() {
 }
 
 window.addEventListener('DOMContentLoaded', () => { initApp(); renderTemplateLibrary(); });
+
+/* ==================== V8 BUNDLED IMPROVEMENTS (ITEMS 1-8) ==================== */
+
+// Item 1: Studio "Clear Non-Prompt Selections" (preserves JP/EN/Negative prompt text)
+function confirmClearStudioNonPromptSelections() {
+  confirmAction(
+    '入力済みのプロンプト（日本語・英語・ネガティブ）は残したまま、プリセットチップ・参照画像・マイキャラ・マイスタイル・レシピ等の選択状態のみをすべて解除しますか？',
+    () => clearStudioNonPromptSelections()
+  );
+}
+
+function clearStudioNonPromptSelections() {
+  appState.selectedPortraitIdx = null;
+  appState.selectedLandscapeIdx = null;
+  appState.selectedObjectIdxs = [];
+  appState.selectedCameraIdxs = [];
+  appState.selectedCompositionIdxs = [];
+  appState.activeRecipeId = null;
+  appState.selectedStyleTagId = null;
+  if ('activeMySubjectId' in appState) appState.activeMySubjectId = null;
+
+  try { if (typeof clearStyleRefImage === 'function') clearStyleRefImage(true); } catch (_) {}
+  try { if (typeof clearSubjectRefImage === 'function') clearSubjectRefImage(true); } catch (_) {}
+  try { if (typeof myChar_onStudioSelectChange === 'function') myChar_onStudioSelectChange(''); } catch (_) {}
+
+  saveMeta();
+  try { if (typeof renderStudioStyleKitBar === 'function') renderStudioStyleKitBar(); } catch (_) {}
+  try { if (typeof renderRecipePresets === 'function') renderRecipePresets(); } catch (_) {}
+  try { if (typeof renderMySubjects === 'function') renderMySubjects(); } catch (_) {}
+  try { if (typeof renderAllChips === 'function') renderAllChips(); } catch (_) {}
+  try { if (typeof updateStudioSectionSummaries === 'function') updateStudioSectionSummaries(); } catch (_) {}
+  try { if (typeof updatePromptPreview === 'function') updatePromptPreview(); } catch (_) {}
+
+  showToast('プロンプトを残して、その他の選択をすべて解除しました');
+}
+
+// Item 2: Translate English prompt to Japanese (Gemini primary, Alibaba Qwen fallback)
+async function translateEnglishPromptToJapaneseRaw(englishPrompt) {
+  const en = String(englishPrompt || '').trim();
+  if (!en) throw new Error('翻訳対象の英語プロンプトが空です');
+  const systemPrompt = [
+    'You are a professional Japanese translator specializing in AI image generation prompts.',
+    'Translate the given English image generation prompt into natural, clear, easy-to-read Japanese.',
+    'Preserve key visual details (subject, pose, lighting, style, composition) concisely without awkward literal phrasing.',
+    'Output ONLY the Japanese translation with no quotes, markdown, or extra commentary.'
+  ].join('\n');
+  const res = await callPromptOptimizationTextLLM({
+    systemPrompt,
+    userPrompt: en,
+    temperature: 0.25,
+    maxOutputTokens: 400,
+    jsonMode: false,
+    timeoutMs: 25000
+  });
+  const text = String(res?.text || '').replace(/^["'`「]+|["'`」]+$/g, '').trim();
+  if (!text) throw new Error('日本語訳の生成結果が空でした');
+  return { text, provider: res?.provider || 'gemini' };
+}
+
+async function translateVaultItemToJapanese(id, btnEl) {
+  const item = (appState.promptVault || []).find(x => x.id === id);
+  if (!item) return;
+  const srcEn = item.promptEn || (item.variants && (item.variants.general || item.variants.flux || item.variants.gemini || item.variants.alibaba)) || '';
+  if (!srcEn) {
+    showToast('翻訳元の英語プロンプトが見つかりません', true);
+    return;
+  }
+  const origText = btnEl ? btnEl.textContent : '';
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = '翻訳中…';
+  }
+  try {
+    const res = await translateEnglishPromptToJapaneseRaw(srcEn);
+    item.memoJa = res.text;
+    item.updatedAt = Date.now();
+    saveMeta();
+    renderPromptVault();
+    const provLbl = res.provider === 'alibaba' ? 'Alibaba' : 'Gemini';
+    showToast(`日本語訳を自動生成しました（${provLbl}）`);
+  } catch (err) {
+    showToast(err?.message || '日本語訳の生成に失敗しました', true);
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.textContent = origText || '🇯🇵 日本語訳を自動生成';
+    }
+  }
+}
+
+async function autoFillVaultItemJapaneseTranslation(id) {
+  const item = (appState.promptVault || []).find(x => x.id === id);
+  if (!item || (item.memoJa && item.memoJa.trim())) return;
+  const srcEn = item.promptEn || (item.variants && (item.variants.general || item.variants.flux || item.variants.gemini || item.variants.alibaba)) || '';
+  if (!srcEn) return;
+  try {
+    const res = await translateEnglishPromptToJapaneseRaw(srcEn);
+    if (res?.text && !item.memoJa) {
+      item.memoJa = res.text;
+      saveMeta();
+      if (appState.view === 'vault') renderPromptVault();
+    }
+  } catch (err) {
+    console.warn('Background Japanese translation for vault item skipped:', err);
+  }
+}
+
+// Item 3: Touch/Pointer vertical resize handler for Vault & Template prompt/translation boxes
+window._promptResizeJustEndedAt = 0;
+
+function handleTemplateCardClick(ev, tplId) {
+  if (Date.now() - (window._promptResizeJustEndedAt || 0) < 220) {
+    if (ev) ev.stopPropagation();
+    return;
+  }
+  openTemplateFillModal(tplId);
+}
+
+function initPromptBoxResizeHandlers() {
+  if (window._promptBoxResizeInitialized) return;
+  window._promptBoxResizeInitialized = true;
+
+  let dragState = null;
+
+  document.addEventListener('pointerdown', (e) => {
+    const grip = e.target && e.target.closest ? e.target.closest('.prompt-resize-grip') : null;
+    if (!grip) return;
+    const wrap = grip.closest('.resizable-prompt-wrap');
+    const box = wrap ? wrap.querySelector('.resizable-prompt-box') : null;
+    if (!box) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    try { grip.setPointerCapture(e.pointerId); } catch (_) {}
+    grip.classList.add('is-dragging');
+
+    dragState = {
+      grip,
+      box,
+      pointerId: e.pointerId,
+      startY: e.clientY,
+      startH: Math.round(box.getBoundingClientRect().height)
+    };
+  }, { passive: false });
+
+  document.addEventListener('pointermove', (e) => {
+    if (!dragState || e.pointerId !== dragState.pointerId) return;
+    e.preventDefault();
+    const delta = e.clientY - dragState.startY;
+    const nextH = Math.max(48, Math.min(480, Math.round(dragState.startH + delta)));
+    dragState.box.style.height = nextH + 'px';
+    dragState.box.style.maxHeight = 'none';
+  }, { passive: false });
+
+  const endDrag = (e) => {
+    if (!dragState) return;
+    if (e && e.pointerId != null && e.pointerId !== dragState.pointerId) return;
+    try { dragState.grip.releasePointerCapture(dragState.pointerId); } catch (_) {}
+    dragState.grip.classList.remove('is-dragging');
+    dragState = null;
+    window._promptResizeJustEndedAt = Date.now();
+  };
+
+  document.addEventListener('pointerup', endDrag);
+  document.addEventListener('pointercancel', endDrag);
+}
+
+// Item 4: Direct Inpaint launch from Image Editor (bakes current non-destructive adjustments)
+async function openEditorInpaint() {
+  if (!appState.editorResult || !appState.adjustSourceImg) {
+    showToast('先に画像編集へ画像を読み込んでください', true);
+    return;
+  }
+  try {
+    const effectiveDataUrl = await getEffectiveEditorImage('png');
+    const img = await loadImage(effectiveDataUrl);
+    const w = img.naturalWidth || img.width || appState.editorResult.width || 0;
+    const h = img.naturalHeight || img.height || appState.editorResult.height || 0;
+    await openInpaintModal({
+      sourceType: 'editor',
+      sourceId: appState.editorResult.sourceSceneId || '',
+      dataUrl: effectiveDataUrl,
+      width: w,
+      height: h,
+      title: appState.editorResult.title || '画像編集中の画像',
+      prompt: appState.editorResult.prompt || '',
+      userPrompt: appState.editorResult.userPrompt || '',
+      translatedUserPrompt: appState.editorResult.translatedUserPrompt || '',
+      negativePrompt: appState.editorResult.negativePrompt || '',
+      aspectId: appState.editorResult.aspectId || `${w}×${h}`,
+      category: appState.editorSaveCategory || appState.editorResult.category || 'pc_wall',
+      provider: appState.editorResult.provider || '',
+      model: appState.editorResult.model || '',
+      seed: appState.editorResult.seed,
+      filenameBase: appState.editorResult.filenameBase || ''
+    });
+  } catch (err) {
+    console.error('openEditorInpaint error:', err);
+    showToast('部分修正モーダルの起動に失敗しました', true);
+  }
+}
+
+// Item 4: In-Modal RunPod FLUX + 3-Stage LoRA + PuLID Controls (bidirectionally synced with Settings)
+const _inpaintLoraSavedStrength = { 1: 1.0, 2: 1.0, 3: 1.0 };
+
+function toggleInpaintRunpodParamsAcc() {
+  const acc = document.getElementById('inpaintRunpodParamsAcc');
+  if (!acc) return;
+  acc.classList.toggle('is-open');
+  if (acc.classList.contains('is-open')) {
+    syncInpaintRunpodParamsUI();
+  }
+}
+
+function syncInpaintRunpodParamsUI() {
+  const steps = appState.runpodSteps || 25;
+  const guidance = appState.runpodGuidance || 3.5;
+  const denoise = appState.inpaintStrength || 0.80;
+
+  const sEl = document.getElementById('inpaintRpStepsInput');
+  const gEl = document.getElementById('inpaintRpGuidanceInput');
+  if (sEl) sEl.value = String(steps);
+  if (gEl) gEl.value = String(guidance);
+
+  const dRng = document.getElementById('inpaintRpDenoiseRange');
+  const dVal = document.getElementById('inpaintRpDenoiseVal');
+  if (dRng) dRng.value = denoise.toFixed(2);
+  if (dVal) dVal.textContent = denoise.toFixed(2);
+
+  let activeLoraCnt = 0;
+  [1, 2, 3].forEach(i => {
+    const v = clampLoraStrength(appState[`runpodLora${i}Strength`], 1.0);
+    if (v > 0) {
+      _inpaintLoraSavedStrength[i] = v;
+      activeLoraCnt++;
+    }
+    const tog = document.getElementById(`inpaintRpLora${i}Toggle`);
+    const rng = document.getElementById(`inpaintRpLora${i}Range`);
+    const num = document.getElementById(`inpaintRpLora${i}Input`);
+    if (tog) tog.checked = v > 0;
+    if (rng) rng.value = String(v);
+    if (num) num.value = v.toFixed(2);
+  });
+
+  const badge = document.getElementById('inpaintRpSummaryBadge');
+  if (badge) {
+    badge.textContent = `${steps}step / CFG ${Number(guidance).toFixed(1)} / LoRA ${activeLoraCnt}/3`;
+  }
+  syncInpaintRunpodPulidUI();
+}
+
+function syncInpaintRunpodPulidUI() {
+  const mode = appState.runpodPulidMode || 'auto';
+  document.querySelectorAll('#inpaintRpPulidModeGroup .myChar_pulidPill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  const w = myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85);
+  const wRng = document.getElementById('inpaintRpPulidWeightRange');
+  const wNum = document.getElementById('inpaintRpPulidWeightInput');
+  if (wRng) wRng.value = String(w);
+  if (wNum) wNum.value = w.toFixed(2);
+  const sEl = document.getElementById('inpaintRpPulidStartInput');
+  const eEl = document.getElementById('inpaintRpPulidEndInput');
+  if (sEl) sEl.value = Number(appState.runpodPulidStartAt ?? 0.0).toFixed(2);
+  if (eEl) eEl.value = Number(appState.runpodPulidEndAt ?? 1.0).toFixed(2);
+}
+
+function onInpaintLoraToggle(idx, checked) {
+  const nextVal = checked ? (_inpaintLoraSavedStrength[idx] > 0 ? _inpaintLoraSavedStrength[idx] : 1.0) : 0;
+  const rng = document.getElementById(`inpaintRpLora${idx}Range`);
+  const num = document.getElementById(`inpaintRpLora${idx}Input`);
+  if (rng) rng.value = String(nextVal);
+  if (num) num.value = nextVal.toFixed(2);
+  saveRunpodGenParamsFromInpaint();
+}
+
+function onInpaintLoraSlider(idx, val) {
+  const v = clampLoraStrength(val, 1.0);
+  const num = document.getElementById(`inpaintRpLora${idx}Input`);
+  const tog = document.getElementById(`inpaintRpLora${idx}Toggle`);
+  if (num) num.value = v.toFixed(2);
+  if (tog) tog.checked = v > 0;
+  if (v > 0) _inpaintLoraSavedStrength[idx] = v;
+}
+
+function onInpaintLoraNumber(idx, val) {
+  const v = clampLoraStrength(val, 1.0);
+  const rng = document.getElementById(`inpaintRpLora${idx}Range`);
+  const tog = document.getElementById(`inpaintRpLora${idx}Toggle`);
+  if (rng) rng.value = String(v);
+  if (tog) tog.checked = v > 0;
+  if (v > 0) _inpaintLoraSavedStrength[idx] = v;
+}
+
+function saveRunpodGenParamsFromInpaint() {
+  const sRaw = Number(document.getElementById('inpaintRpStepsInput')?.value);
+  const gRaw = Number(document.getElementById('inpaintRpGuidanceInput')?.value);
+  appState.runpodSteps = (Number.isFinite(sRaw) && sRaw >= 1) ? Math.min(60, Math.round(sRaw)) : 25;
+  appState.runpodGuidance = (Number.isFinite(gRaw) && gRaw >= 1) ? Math.min(15, Math.round(gRaw * 10) / 10) : 3.5;
+  [1, 2, 3].forEach(i => {
+    const v = clampLoraStrength(document.getElementById(`inpaintRpLora${i}Input`)?.value, 1.0);
+    appState[`runpodLora${i}Strength`] = v;
+    if (v > 0) _inpaintLoraSavedStrength[i] = v;
+  });
+  syncRunpodParamInputsUI();
+  saveMeta();
+}
+
+function onInpaintPulidWeightSlider(val) {
+  const v = myChar_clampPulidWeight(val, 0.85);
+  const num = document.getElementById('inpaintRpPulidWeightInput');
+  if (num) num.value = v.toFixed(2);
+}
+
+function onInpaintPulidWeightNumber(val) {
+  const v = myChar_clampPulidWeight(val, 0.85);
+  const rng = document.getElementById('inpaintRpPulidWeightRange');
+  if (rng) rng.value = String(v);
+}
+
+function saveRunpodPulidParamsFromInpaint() {
+  const wRaw = document.getElementById('inpaintRpPulidWeightInput')?.value;
+  const sRaw = Number(document.getElementById('inpaintRpPulidStartInput')?.value);
+  const eRaw = Number(document.getElementById('inpaintRpPulidEndInput')?.value);
+  appState.runpodPulidWeight = myChar_clampPulidWeight(wRaw, 0.85);
+  const startAt = Number.isFinite(sRaw) ? Math.max(0, Math.min(1, Math.round(sRaw * 100) / 100)) : 0.0;
+  const endAt = Number.isFinite(eRaw) ? Math.max(startAt, Math.min(1, Math.round(eRaw * 100) / 100)) : 1.0;
+  appState.runpodPulidStartAt = startAt;
+  appState.runpodPulidEndAt = endAt;
+  myChar_syncRunpodPulidUI();
+  saveMeta();
+}
+
 </script>
 </body>
 </html>
