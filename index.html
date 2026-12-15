@@ -7228,6 +7228,368 @@ textarea.input-field {
   border-radius: 8px;
 }
 
+/* ==================== MY CHARACTER <-> GALLERY LINK UI ==================== */
+.myChar_sourceBtnRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.myChar_sourceBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  white-space: nowrap;
+}
+@media (max-width: 380px) {
+  .myChar_sourceBtnRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+#myChar_galleryAddModal,
+#myChar_galleryPickerModal {
+  z-index: 247;
+}
+.myChar_galleryAddBox {
+  background: var(--bg-card);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  border-radius: 16px;
+  width: min(460px, 94vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+.myChar_galleryAddPreview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(15, 23, 42, 0.65);
+  border-bottom: 1px solid var(--border);
+}
+.myChar_galleryAddPreviewImg {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  flex-shrink: 0;
+  background: #0f172a;
+}
+.myChar_galleryAddPreviewMeta {
+  min-width: 0;
+  flex: 1;
+}
+.myChar_galleryAddPreviewTitle {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.myChar_galleryAddPreviewSub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.myChar_posToggleWrap {
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+.myChar_posToggleLabel {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-bottom: 6px;
+}
+.myChar_posToggleRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.myChar_posToggleBtn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.6);
+  color: var(--text-muted);
+  border-radius: 9px;
+  padding: 8px 8px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: center;
+}
+.myChar_posToggleBtn:hover {
+  border-color: rgba(129, 140, 248, 0.55);
+  color: #e0e7ff;
+}
+.myChar_posToggleBtn.active {
+  background: rgba(99, 102, 241, 0.22);
+  border-color: #818cf8;
+  color: #e0e7ff;
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.35);
+}
+.myChar_addCharList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 120px;
+  max-height: 44vh;
+}
+.myChar_addCharCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.55);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.myChar_addCharCard:hover:not(.is-full) {
+  border-color: rgba(129, 140, 248, 0.55);
+  background: rgba(30, 41, 59, 0.8);
+}
+.myChar_addCharCard.selected {
+  border-color: #818cf8;
+  background: rgba(99, 102, 241, 0.2);
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.35);
+}
+.myChar_addCharCard.is-full {
+  opacity: 0.68;
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(30, 27, 24, 0.55);
+}
+.myChar_addCharThumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+.myChar_addCharInfo {
+  min-width: 0;
+  flex: 1;
+}
+.myChar_addCharName {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.myChar_addCharMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 3px;
+}
+.myChar_addCharCount {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.2);
+  color: #c7d2fe;
+}
+.myChar_addCharCard.is-full .myChar_addCharCount {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+.myChar_addCharFullNote {
+  font-size: 0.69rem;
+  color: #fbbf24;
+  font-weight: 600;
+}
+.myChar_addCharCheck {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(148, 163, 184, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: transparent;
+  flex-shrink: 0;
+}
+.myChar_addCharCard.selected .myChar_addCharCheck {
+  background: #6366f1;
+  border-color: #818cf8;
+  color: #fff;
+}
+.myChar_modalFooterBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.7);
+}
+
+/* Gallery Multi-Select Picker Modal */
+.myChar_gpBox {
+  background: var(--bg-card);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  border-radius: 16px;
+  width: min(640px, 95vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.7);
+}
+.myChar_gpQuotaBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #c7d2fe;
+  background: rgba(30, 41, 59, 0.75);
+  border-bottom: 1px solid var(--border);
+}
+.myChar_gpQuotaBar.is-limit {
+  color: #fca5a5;
+  background: rgba(127, 29, 29, 0.32);
+}
+.myChar_gpGridWrap {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  min-height: 180px;
+}
+.myChar_gpGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+@media (max-width: 480px) {
+  .myChar_gpGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+}
+.myChar_gpItem {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: #0f172a;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.myChar_gpItem:hover {
+  border-color: rgba(129, 140, 248, 0.6);
+}
+.myChar_gpItem.selected {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.35);
+}
+.myChar_gpItem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.myChar_gpItem.selected img {
+  filter: brightness(0.84);
+}
+.myChar_gpOrderBadge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  color: transparent;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.myChar_gpItem.selected .myChar_gpOrderBadge {
+  background: #6366f1;
+  border-color: #e0e7ff;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+.myChar_gpFooter {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.78);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.myChar_gpFooterActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.myChar_gpPosSegment {
+  display: inline-flex;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 2px;
+  gap: 2px;
+}
+.myChar_gpPosBtn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.myChar_gpPosBtn.active {
+  background: rgba(99, 102, 241, 0.28);
+  color: #e0e7ff;
+}
+
 </style>
 </head>
 <body>
@@ -9153,6 +9515,7 @@ textarea.input-field {
       <button type="button" class="btn btn-accent" onclick="detailAction('inpaint')" style="grid-column: 1 / -1;">🖌 部分修正 (インペイント)</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('use_style_ref')">🎨 画風にセット</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('use_subject_ref')">👤 キャラ固定にセット</button>
+      <button type="button" class="btn btn-secondary" onclick="detailAction('add_mychar')" style="grid-column: 1 / -1;">👤 マイキャラに追加</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('send_stampflow')" style="grid-column: 1 / -1;">StampFlowへ送る</button>
       <button type="button" class="btn btn-outline" onclick="detailAction('copy')">コピー</button>
       <button type="button" class="btn btn-outline" onclick="detailAction('share')">OS共有</button>
@@ -10067,8 +10430,12 @@ textarea.input-field {
             <label class="myChar_fieldLabel" style="margin-bottom:0;">参照写真（1〜10枚・自動896px WebP圧縮）</label>
             <span id="myChar_imgCountBadge" class="myChar_badge">0 / 10 枚</span>
           </div>
+          <div class="myChar_sourceBtnRow">
+            <label for="myChar_fileInput" class="btn btn-secondary btn-sm myChar_sourceBtn">📁 端末から選ぶ</label>
+            <button type="button" id="myChar_openGalleryPickerBtn" class="btn btn-secondary btn-sm myChar_sourceBtn" onclick="myChar_openGalleryPicker()">🖼️ ギャラリーから選ぶ</button>
+          </div>
           <label id="myChar_dropZone" for="myChar_fileInput" class="myChar_dropZone">
-            <div style="font-size:0.8rem; font-weight:600; color:#e0e7ff;">📷 写真を選択 または ここにドラッグ＆ドロップ</div>
+            <div style="font-size:0.78rem; font-weight:600; color:#e0e7ff;">📷 ここに写真をドラッグ＆ドロップ（またはタップで端末から追加）</div>
             <div style="font-size:0.71rem; color:var(--text-muted); margin-top:3px;">三面図・別角度・表情など最大10枚保管可能（生成時は先頭から最大5枚／編集は4枚を自動送信）</div>
           </label>
           <input type="file" id="myChar_fileInput" accept="image/*" multiple style="display:none;" onchange="myChar_handleFileInput(event)">
@@ -10128,6 +10495,64 @@ textarea.input-field {
     <div id="myChar_pickerList" class="myChar_pickerList"></div>
     <div class="myChar_pickerFooter">
       <button type="button" class="btn btn-secondary btn-xs" onclick="myChar_openManagerFromPicker()">⚙ マイキャラ管理・新規登録</button>
+    </div>
+  </div>
+</div>
+
+<!-- Gallery -> Add to My Character Modal -->
+<div class="modal-backdrop" id="myChar_galleryAddModal" onclick="if(event.target===this) myChar_closeGalleryAddModal()">
+  <div class="myChar_galleryAddBox" role="dialog" aria-modal="true" aria-labelledby="myChar_galleryAddTitle">
+    <div class="myChar_pickerHeader">
+      <div class="myChar_pickerTitle" id="myChar_galleryAddTitle">👤 マイキャラに追加</div>
+      <button type="button" class="btn btn-outline btn-xs" onclick="myChar_closeGalleryAddModal()">✕ 閉じる</button>
+    </div>
+    <div class="myChar_galleryAddPreview">
+      <img id="myChar_galleryAddThumb" class="myChar_galleryAddPreviewImg" src="" alt="選択中のギャラリー画像">
+      <div class="myChar_galleryAddPreviewMeta">
+        <div id="myChar_galleryAddSceneTitle" class="myChar_galleryAddPreviewTitle">ギャラリー画像</div>
+        <div class="myChar_galleryAddPreviewSub">自動で 896px WebP 圧縮して登録します</div>
+      </div>
+    </div>
+    <div class="myChar_posToggleWrap" id="myChar_galleryAddPosWrap">
+      <div class="myChar_posToggleLabel">追加位置</div>
+      <div class="myChar_posToggleRow">
+        <button type="button" id="myChar_galleryAddPosAppend" class="myChar_posToggleBtn active" onclick="myChar_setGalleryAddPos('append')">末尾に追加</button>
+        <button type="button" id="myChar_galleryAddPosPrepend" class="myChar_posToggleBtn" onclick="myChar_setGalleryAddPos('prepend')">1枚目（先頭・サムネ／PuLID基準顔）として追加</button>
+      </div>
+    </div>
+    <div id="myChar_galleryAddList" class="myChar_addCharList"></div>
+    <div class="myChar_modalFooterBar">
+      <button type="button" class="btn btn-outline btn-sm" onclick="myChar_closeGalleryAddModal()">キャンセル</button>
+      <button type="button" id="myChar_galleryAddConfirmBtn" class="btn btn-primary btn-sm" onclick="myChar_confirmGalleryAdd()" disabled>➕ 追加する</button>
+    </div>
+  </div>
+</div>
+
+<!-- My Character Edit -> Multi-Select Gallery Picker Modal -->
+<div class="modal-backdrop" id="myChar_galleryPickerModal" onclick="if(event.target===this) myChar_closeGalleryPicker()">
+  <div class="myChar_gpBox" role="dialog" aria-modal="true" aria-labelledby="myChar_gpTitle">
+    <div class="myChar_pickerHeader">
+      <div class="myChar_pickerTitle" id="myChar_gpTitle">🖼️ ギャラリーから写真を選ぶ</div>
+      <button type="button" class="btn btn-outline btn-xs" onclick="myChar_closeGalleryPicker()">✕ 閉じる</button>
+    </div>
+    <div id="myChar_gpQuotaBar" class="myChar_gpQuotaBar">
+      <span id="myChar_gpQuotaText">あと 10 枚選択可能（現在 0/10 枚）</span>
+      <span id="myChar_gpSelectedText" style="font-size:0.72rem; color:#93c5fd;">選択中: 0枚</span>
+    </div>
+    <div class="myChar_gpGridWrap">
+      <div id="myChar_gpGrid" class="myChar_gpGrid"></div>
+    </div>
+    <div class="myChar_gpFooter">
+      <div class="myChar_gpFooterActions">
+        <div class="myChar_gpPosSegment" role="group" aria-label="追加位置">
+          <button type="button" id="myChar_gpPosAppend" class="myChar_gpPosBtn active" onclick="myChar_setGalleryPickerPos('append')">末尾に追加</button>
+          <button type="button" id="myChar_gpPosPrepend" class="myChar_gpPosBtn" onclick="myChar_setGalleryPickerPos('prepend')">先頭に追加</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; margin-left:auto;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="myChar_closeGalleryPicker()">キャンセル</button>
+          <button type="button" id="myChar_gpConfirmBtn" class="btn btn-primary btn-sm" onclick="myChar_confirmGalleryPicker()" disabled>選択した写真を追加</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -20233,6 +20658,8 @@ async function detailAction(act) {
     closeDetailModal();
     switchView('studio');
     showToast('キャラ・被写体固定（--cref）にセットしました');
+  } else if (act === 'add_mychar') {
+    myChar_openGalleryAddModal(scene);
   } else if (act === 'delete') {
     const targetId = scene.id;
     const targetTitle = scene.title || 'この画像';
@@ -25440,7 +25867,9 @@ window.addEventListener('keydown', (e) => {
     hybridUpscaleModal: closeHybridUpscaleModal,
     abCompareModal: closeAbCompareModal,
     myChar_modal: myChar_closeModal,
-    myChar_pickerModal: myChar_closePicker
+    myChar_pickerModal: myChar_closePicker,
+    myChar_galleryAddModal: myChar_closeGalleryAddModal,
+    myChar_galleryPickerModal: myChar_closeGalleryPicker
   }[topModal.id];
   if (closer) closer();
   else topModal.classList.remove('open');
@@ -33876,6 +34305,514 @@ async function myChar_applySyncedCharacters(remoteList) {
   appState.myCharacters = await myChar_dbGetAll();
   myChar_refreshAllUI();
   return { importedCount: appliedRemoteCount, totalCount: appState.myCharacters.length };
+}
+
+/* ==========================================================================
+   MY CHARACTER <-> GALLERY BIDIRECTIONAL LINK
+   ========================================================================== */
+const myChar_galleryAddState = {
+  scene: null,
+  selectedCharId: '',
+  position: 'append', // 'append' | 'prepend'
+  busy: false
+};
+
+const myChar_galleryPickerState = {
+  selectedIds: [], // ordered scene IDs
+  position: 'append', // 'append' | 'prepend'
+  objectUrls: [],
+  busy: false
+};
+
+function myChar_blurActiveElement() {
+  try {
+    const active = document.activeElement;
+    if (active && typeof active.blur === 'function' && active !== document.body) {
+      active.blur();
+    }
+  } catch (e) {}
+}
+
+async function myChar_extractSceneDataUrl(sceneOrSource) {
+  if (!sceneOrSource) throw new Error('画像データが見つかりません');
+  if (typeof sceneOrSource === 'string') {
+    if (sceneOrSource.startsWith('data:')) return sceneOrSource;
+    const resp = await fetch(sceneOrSource);
+    const blob = await resp.blob();
+    return await readBlobAsDataUrl(blob);
+  }
+  if (sceneOrSource instanceof Blob) {
+    return await readBlobAsDataUrl(sceneOrSource);
+  }
+  if (typeof sceneOrSource.dataUrl === 'string' && sceneOrSource.dataUrl) {
+    return sceneOrSource.dataUrl;
+  }
+  if (sceneOrSource.blob instanceof Blob) {
+    return await readBlobAsDataUrl(sceneOrSource.blob);
+  }
+  if (typeof sceneOrSource.url === 'string' && sceneOrSource.url) {
+    const resp = await fetch(sceneOrSource.url);
+    const blob = await resp.blob();
+    return await readBlobAsDataUrl(blob);
+  }
+  throw new Error('画像データの形式を読み取れませんでした');
+}
+
+async function myChar_compressImageSource(sceneOrSource) {
+  if (sceneOrSource instanceof File) {
+    return await myChar_compressImageFile(sceneOrSource);
+  }
+  const rawDataUrl = await myChar_extractSceneDataUrl(sceneOrSource);
+  const resized = await myChar_resizeDataUrlToWebp(rawDataUrl, myChar_IMG_MAX_EDGE, myChar_WEBP_QUALITY);
+  return {
+    id: 'mci_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+    dataUrl: resized.dataUrl,
+    width: resized.width,
+    height: resized.height
+  };
+}
+
+function myChar_getGalleryScenePreviewUrl(scene, trackList) {
+  if (!scene) return '';
+  if (typeof scene.dataUrl === 'string' && scene.dataUrl) return scene.dataUrl;
+  if (scene.blob instanceof Blob) {
+    const objUrl = URL.createObjectURL(scene.blob);
+    if (Array.isArray(trackList)) trackList.push(objUrl);
+    return objUrl;
+  }
+  return '';
+}
+
+/* ---------- 1. Gallery Detail -> Add to My Character ---------- */
+async function myChar_openGalleryAddModal(scene) {
+  if (!scene) return;
+  myChar_blurActiveElement();
+
+  // Ensure latest myCharacters list from IndexedDB
+  if (!Array.isArray(appState.myCharacters) || appState.myCharacters.length === 0) {
+    try {
+      const loaded = await myChar_dbGetAll();
+      if (Array.isArray(loaded) && loaded.length > 0) {
+        appState.myCharacters = loaded;
+      }
+    } catch (e) {}
+  }
+
+  myChar_galleryAddState.scene = scene;
+  myChar_galleryAddState.position = 'append';
+  myChar_galleryAddState.busy = false;
+
+  const list = Array.isArray(appState.myCharacters) ? appState.myCharacters : [];
+  const firstAvailable = list.find(c => (c.images || []).length < myChar_MAX_IMAGES);
+  myChar_galleryAddState.selectedCharId = firstAvailable ? firstAvailable.id : '';
+
+  const thumbEl = document.getElementById('myChar_galleryAddThumb');
+  const titleEl = document.getElementById('myChar_galleryAddSceneTitle');
+  if (thumbEl) thumbEl.src = scene.dataUrl || '';
+  if (titleEl) titleEl.textContent = scene.title || 'ギャラリー画像';
+
+  myChar_setGalleryAddPos('append');
+  myChar_renderGalleryAddList();
+
+  const modal = document.getElementById('myChar_galleryAddModal');
+  if (modal) modal.classList.add('open');
+}
+
+function myChar_closeGalleryAddModal() {
+  myChar_blurActiveElement();
+  myChar_galleryAddState.busy = false;
+  const modal = document.getElementById('myChar_galleryAddModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function myChar_setGalleryAddPos(pos) {
+  myChar_galleryAddState.position = (pos === 'prepend') ? 'prepend' : 'append';
+  const appendBtn = document.getElementById('myChar_galleryAddPosAppend');
+  const prependBtn = document.getElementById('myChar_galleryAddPosPrepend');
+  if (appendBtn) appendBtn.classList.toggle('active', myChar_galleryAddState.position === 'append');
+  if (prependBtn) prependBtn.classList.toggle('active', myChar_galleryAddState.position === 'prepend');
+}
+
+function myChar_selectGalleryAddTarget(charId) {
+  const target = myChar_getById(charId);
+  if (!target) return;
+  const count = (target.images || []).length;
+  if (count >= myChar_MAX_IMAGES) {
+    showToast(`「${target.name}」は上限（${myChar_MAX_IMAGES}枚）に達しています`, true);
+    return;
+  }
+  myChar_galleryAddState.selectedCharId = target.id;
+  myChar_renderGalleryAddList();
+}
+
+function myChar_renderGalleryAddList() {
+  const listEl = document.getElementById('myChar_galleryAddList');
+  const posWrap = document.getElementById('myChar_galleryAddPosWrap');
+  const confirmBtn = document.getElementById('myChar_galleryAddConfirmBtn');
+  if (!listEl) return;
+
+  const list = Array.isArray(appState.myCharacters) ? appState.myCharacters : [];
+  if (!list.length) {
+    if (posWrap) posWrap.style.display = 'none';
+    if (confirmBtn) {
+      confirmBtn.disabled = true;
+      confirmBtn.style.display = 'none';
+    }
+    listEl.innerHTML = `
+      <div class="myChar_emptyState" style="padding:20px 12px;">
+        <div style="font-size:0.84rem; font-weight:600; color:#e2e8f0; margin-bottom:6px;">まだマイキャラがありません</div>
+        <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:12px;">このギャラリー画像を1枚目の写真として、新しいマイキャラを作成できます。</div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="myChar_startNewCharFromGalleryScene()">＋ 新規マイキャラを作成</button>
+      </div>
+    `;
+    return;
+  }
+
+  if (posWrap) posWrap.style.display = '';
+  if (confirmBtn) confirmBtn.style.display = '';
+
+  listEl.innerHTML = list.map(c => {
+    const imgs = Array.isArray(c.images) ? c.images : [];
+    const count = imgs.length;
+    const isFull = count >= myChar_MAX_IMAGES;
+    const isSelected = !isFull && myChar_galleryAddState.selectedCharId === c.id;
+    const thumb = c.thumbnail || imgs[0]?.dataUrl || '';
+    const countLabel = `${count}/${myChar_MAX_IMAGES}枚`;
+    return `
+      <button type="button" class="myChar_addCharCard ${isSelected ? 'selected' : ''} ${isFull ? 'is-full' : ''}" onclick="myChar_selectGalleryAddTarget('${escapeAttr(c.id)}')">
+        <img class="myChar_addCharThumb" src="${thumb}" alt="" loading="lazy">
+        <div class="myChar_addCharInfo">
+          <div class="myChar_addCharName">${escapeHtml(c.name || '名称未設定')}</div>
+          <div class="myChar_addCharMeta">
+            <span class="myChar_addCharCount">${countLabel}</span>
+            ${isFull ? `<span class="myChar_addCharFullNote">上限（${myChar_MAX_IMAGES}枚）に達しています</span>` : ''}
+          </div>
+        </div>
+        <span class="myChar_addCharCheck">${isSelected ? '✓' : ''}</span>
+      </button>
+    `;
+  }).join('');
+
+  const selectedChar = myChar_getById(myChar_galleryAddState.selectedCharId);
+  const canConfirm = !myChar_galleryAddState.busy && !!selectedChar && (selectedChar.images || []).length < myChar_MAX_IMAGES;
+  if (confirmBtn) {
+    confirmBtn.disabled = !canConfirm;
+    confirmBtn.textContent = myChar_galleryAddState.busy ? '処理中...' : '➕ 追加する';
+  }
+}
+
+async function myChar_confirmGalleryAdd() {
+  if (myChar_galleryAddState.busy) return;
+  const scene = myChar_galleryAddState.scene;
+  const target = myChar_getById(myChar_galleryAddState.selectedCharId);
+  if (!scene || !target) {
+    showToast('追加先のマイキャラを選択してください', true);
+    return;
+  }
+  const currentImages = Array.isArray(target.images) ? target.images.map(x => ({ ...x })) : [];
+  if (currentImages.length >= myChar_MAX_IMAGES) {
+    showToast(`「${target.name}」は上限（${myChar_MAX_IMAGES}枚）に達しています`, true);
+    myChar_renderGalleryAddList();
+    return;
+  }
+
+  myChar_galleryAddState.busy = true;
+  const confirmBtn = document.getElementById('myChar_galleryAddConfirmBtn');
+  if (confirmBtn) {
+    confirmBtn.disabled = true;
+    confirmBtn.textContent = 'WebP変換・保存中...';
+  }
+
+  try {
+    const compressed = await myChar_compressImageSource(scene);
+    const isPrepend = myChar_galleryAddState.position === 'prepend';
+    const nextImages = isPrepend ? [compressed, ...currentImages] : [...currentImages, compressed];
+    const cappedImages = nextImages.slice(0, myChar_MAX_IMAGES);
+
+    let nextThumb = target.thumbnail || '';
+    if (isPrepend || cappedImages.length === 1 || !nextThumb) {
+      nextThumb = await myChar_makeThumbnailFromDataUrl(cappedImages[0].dataUrl);
+    }
+
+    const updatedRecord = {
+      ...target,
+      images: cappedImages,
+      thumbnail: nextThumb || cappedImages[0].dataUrl,
+      updatedAt: new Date().toISOString()
+    };
+
+    await myChar_dbPut(updatedRecord);
+    const list = Array.isArray(appState.myCharacters) ? appState.myCharacters : [];
+    const idx = list.findIndex(r => r && r.id === updatedRecord.id);
+    if (idx >= 0) list[idx] = updatedRecord;
+    else list.unshift(updatedRecord);
+    appState.myCharacters = list;
+
+    // 同じマイキャラを編集フォームで開いている場合も即座に同期
+    if (myChar_state.editingId === updatedRecord.id) {
+      myChar_state.draftImages = cappedImages.map(x => ({ ...x }));
+      myChar_renderDraftImages();
+    }
+
+    myChar_refreshAllUI();
+    myChar_closeGalleryAddModal();
+    const posLabel = isPrepend ? '先頭（サムネイル）' : '末尾';
+    showToast(`「${updatedRecord.name}」の${posLabel}に追加しました（${cappedImages.length}/${myChar_MAX_IMAGES}枚）`);
+  } catch (e) {
+    console.error('[MyChar] Gallery add failed:', e);
+    showToast(`マイキャラへの追加に失敗しました: ${e.message || e}`, true);
+    myChar_galleryAddState.busy = false;
+    myChar_renderGalleryAddList();
+  }
+}
+
+async function myChar_startNewCharFromGalleryScene() {
+  const scene = myChar_galleryAddState.scene;
+  myChar_closeGalleryAddModal();
+  if (typeof closeDetailModal === 'function') closeDetailModal();
+  myChar_resetForm();
+  myChar_openModal(myChar_state.modalContext || 'studio');
+  if (scene) {
+    try {
+      const compressed = await myChar_compressImageSource(scene);
+      myChar_state.draftImages = [compressed];
+      myChar_renderDraftImages();
+      showToast('ギャラリー画像を1枚目にセットしました。名前を入力して保存してください');
+    } catch (e) {
+      showToast(`画像の読み込みに失敗しました: ${e.message || e}`, true);
+    }
+  }
+}
+
+/* ---------- 2. My Character Edit -> Multi-Select Gallery Picker ---------- */
+async function myChar_openGalleryPicker() {
+  myChar_blurActiveElement();
+  const remaining = myChar_MAX_IMAGES - (myChar_state.draftImages || []).length;
+  if (remaining <= 0) {
+    showToast(`参照写真は上限（${myChar_MAX_IMAGES}枚）に達しています。不要な写真を削除してから選択してください`, true);
+    return;
+  }
+
+  // Ensure appState.scenes is populated from IndexedDB if needed
+  if (!Array.isArray(appState.scenes) || appState.scenes.length === 0) {
+    try {
+      if (typeof dbGetAll === 'function') {
+        const loadedScenes = await dbGetAll();
+        if (Array.isArray(loadedScenes) && loadedScenes.length > 0) {
+          appState.scenes = loadedScenes;
+        }
+      }
+    } catch (e) {}
+  }
+
+  myChar_revokeGalleryPickerObjectUrls();
+  myChar_galleryPickerState.selectedIds = [];
+  myChar_galleryPickerState.position = 'append';
+  myChar_galleryPickerState.busy = false;
+
+  myChar_setGalleryPickerPos('append');
+  myChar_renderGalleryPicker();
+
+  const modal = document.getElementById('myChar_galleryPickerModal');
+  if (modal) modal.classList.add('open');
+}
+
+function myChar_revokeGalleryPickerObjectUrls() {
+  const urls = myChar_galleryPickerState.objectUrls || [];
+  for (const url of urls) {
+    try { URL.revokeObjectURL(url); } catch (e) {}
+  }
+  myChar_galleryPickerState.objectUrls = [];
+}
+
+function myChar_closeGalleryPicker() {
+  myChar_blurActiveElement();
+  myChar_galleryPickerState.busy = false;
+  myChar_galleryPickerState.selectedIds = [];
+  myChar_revokeGalleryPickerObjectUrls();
+  const grid = document.getElementById('myChar_gpGrid');
+  if (grid) grid.innerHTML = '';
+  const modal = document.getElementById('myChar_galleryPickerModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function myChar_setGalleryPickerPos(pos) {
+  myChar_galleryPickerState.position = (pos === 'prepend') ? 'prepend' : 'append';
+  const appendBtn = document.getElementById('myChar_gpPosAppend');
+  const prependBtn = document.getElementById('myChar_gpPosPrepend');
+  if (appendBtn) appendBtn.classList.toggle('active', myChar_galleryPickerState.position === 'append');
+  if (prependBtn) prependBtn.classList.toggle('active', myChar_galleryPickerState.position === 'prepend');
+}
+
+function myChar_updateGalleryPickerHeaderAndFooter() {
+  const currentCount = (myChar_state.draftImages || []).length;
+  const maxAddable = Math.max(0, myChar_MAX_IMAGES - currentCount);
+  const selectedCount = myChar_galleryPickerState.selectedIds.length;
+  const leftAfterSelect = Math.max(0, maxAddable - selectedCount);
+
+  const quotaBar = document.getElementById('myChar_gpQuotaBar');
+  const quotaText = document.getElementById('myChar_gpQuotaText');
+  const selText = document.getElementById('myChar_gpSelectedText');
+  const confirmBtn = document.getElementById('myChar_gpConfirmBtn');
+
+  if (quotaBar) quotaBar.classList.toggle('is-limit', leftAfterSelect === 0);
+  if (quotaText) {
+    quotaText.textContent = maxAddable === 0
+      ? `上限（${currentCount}/${myChar_MAX_IMAGES}枚）に達しています`
+      : `あと ${leftAfterSelect} 枚選択可能（現在 ${currentCount}/${myChar_MAX_IMAGES} 枚）`;
+  }
+  if (selText) {
+    selText.textContent = `選択中: ${selectedCount}枚`;
+  }
+  if (confirmBtn) {
+    confirmBtn.disabled = myChar_galleryPickerState.busy || selectedCount === 0;
+    if (myChar_galleryPickerState.busy) {
+      confirmBtn.textContent = 'WebP変換・追加中...';
+    } else if (selectedCount > 0) {
+      confirmBtn.textContent = `選択した ${selectedCount} 枚を追加`;
+    } else {
+      confirmBtn.textContent = '選択した写真を追加';
+    }
+  }
+}
+
+function myChar_renderGalleryPicker() {
+  const grid = document.getElementById('myChar_gpGrid');
+  if (!grid) return;
+
+  myChar_revokeGalleryPickerObjectUrls();
+  const scenes = (Array.isArray(appState.scenes) ? appState.scenes : [])
+    .filter(s => s && (s.dataUrl || s.blob))
+    .slice()
+    .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+
+  if (!scenes.length) {
+    grid.style.display = 'block';
+    grid.innerHTML = `<div class="myChar_emptyState" style="padding:28px 14px;">ギャラリーに保存された画像がありません。<br>スタジオで画像を生成・保存するとここから直接選べるようになります。</div>`;
+    myChar_updateGalleryPickerHeaderAndFooter();
+    return;
+  }
+
+  grid.style.display = '';
+  grid.innerHTML = scenes.map(s => {
+    const src = myChar_getGalleryScenePreviewUrl(s, myChar_galleryPickerState.objectUrls);
+    const selIdx = myChar_galleryPickerState.selectedIds.indexOf(s.id);
+    const isSelected = selIdx >= 0;
+    return `
+      <button type="button" class="myChar_gpItem ${isSelected ? 'selected' : ''}" data-scene-id="${escapeAttr(s.id)}" onclick="myChar_toggleGalleryPickerItem('${escapeAttr(s.id)}')" title="${escapeAttr(s.title || 'ギャラリー画像')}">
+        <img src="${src}" alt="${escapeAttr(s.title || '')}" loading="lazy" decoding="async">
+        <span class="myChar_gpOrderBadge">${isSelected ? `✓ ${selIdx + 1}` : ''}</span>
+      </button>
+    `;
+  }).join('');
+
+  myChar_updateGalleryPickerHeaderAndFooter();
+}
+
+function myChar_syncGalleryPickerSelectionBadges() {
+  const grid = document.getElementById('myChar_gpGrid');
+  if (!grid) return;
+  const orderMap = new Map();
+  myChar_galleryPickerState.selectedIds.forEach((id, i) => orderMap.set(id, i + 1));
+
+  grid.querySelectorAll('.myChar_gpItem').forEach(el => {
+    const id = el.getAttribute('data-scene-id');
+    const order = orderMap.get(id);
+    const badge = el.querySelector('.myChar_gpOrderBadge');
+    if (order) {
+      el.classList.add('selected');
+      if (badge) badge.textContent = `✓ ${order}`;
+    } else {
+      el.classList.remove('selected');
+      if (badge) badge.textContent = '';
+    }
+  });
+  myChar_updateGalleryPickerHeaderAndFooter();
+}
+
+function myChar_toggleGalleryPickerItem(sceneId) {
+  if (myChar_galleryPickerState.busy || !sceneId) return;
+  const idx = myChar_galleryPickerState.selectedIds.indexOf(sceneId);
+  if (idx >= 0) {
+    myChar_galleryPickerState.selectedIds.splice(idx, 1);
+    myChar_syncGalleryPickerSelectionBadges();
+    return;
+  }
+
+  const maxAddable = Math.max(0, myChar_MAX_IMAGES - (myChar_state.draftImages || []).length);
+  if (myChar_galleryPickerState.selectedIds.length >= maxAddable) {
+    showToast(`上限${myChar_MAX_IMAGES}枚のため、これ以上選択できません（あと${maxAddable}枚まで）`, true);
+    return;
+  }
+
+  myChar_galleryPickerState.selectedIds.push(sceneId);
+  myChar_syncGalleryPickerSelectionBadges();
+}
+
+async function myChar_confirmGalleryPicker() {
+  if (myChar_galleryPickerState.busy) return;
+  const selectedIds = myChar_galleryPickerState.selectedIds.slice();
+  if (!selectedIds.length) return;
+
+  const maxAddable = Math.max(0, myChar_MAX_IMAGES - (myChar_state.draftImages || []).length);
+  if (maxAddable <= 0) {
+    showToast(`参照写真は上限（${myChar_MAX_IMAGES}枚）に達しています`, true);
+    return;
+  }
+
+  myChar_galleryPickerState.busy = true;
+  myChar_updateGalleryPickerHeaderAndFooter();
+
+  const idsToAdd = selectedIds.slice(0, maxAddable);
+  const scenesById = new Map((appState.scenes || []).map(s => [s.id, s]));
+  const compressedItems = [];
+  let failCount = 0;
+
+  for (const id of idsToAdd) {
+    const scene = scenesById.get(id);
+    if (!scene) {
+      failCount++;
+      continue;
+    }
+    try {
+      const compressed = await myChar_compressImageSource(scene);
+      compressedItems.push(compressed);
+    } catch (e) {
+      console.warn('[MyChar] Failed to compress gallery scene:', id, e);
+      failCount++;
+    }
+  }
+
+  if (!compressedItems.length) {
+    myChar_galleryPickerState.busy = false;
+    myChar_updateGalleryPickerHeaderAndFooter();
+    showToast('選択した画像の読み込みに失敗しました', true);
+    return;
+  }
+
+  const isPrepend = myChar_galleryPickerState.position === 'prepend';
+  if (isPrepend) {
+    myChar_state.draftImages = [...compressedItems, ...(myChar_state.draftImages || [])].slice(0, myChar_MAX_IMAGES);
+  } else {
+    myChar_state.draftImages = [...(myChar_state.draftImages || []), ...compressedItems].slice(0, myChar_MAX_IMAGES);
+  }
+
+  myChar_renderDraftImages();
+  myChar_closeGalleryPicker();
+
+  const addedCount = compressedItems.length;
+  const posText = isPrepend ? '先頭' : '末尾';
+
+  if (myChar_state.editingId) {
+    const saved = await myChar_persistDraftImagesIfEditing(
+      `ギャラリーから${addedCount}枚を${posText}に追加して自動保存しました（計${myChar_state.draftImages.length}枚）`
+    );
+    if (saved) {
+      showToast(`ギャラリーから${addedCount}枚を${posText}に追加して保存しました${failCount ? `（${failCount}枚失敗）` : ''}`);
+    }
+  } else {
+    showToast(`ギャラリーから${addedCount}枚を${posText}に追加しました${failCount ? `（${failCount}枚失敗）` : ''}`);
+  }
 }
 
 window.addEventListener('DOMContentLoaded', () => { initApp(); renderTemplateLibrary(); });
