@@ -24627,24 +24627,41 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
   const srcRef = await uploadImageToRunPodComfy(podBaseUrl, sourceDataUrl, `sceneflow_inp_src_${ts}.png`);
   const maskRef = await uploadImageToRunPodComfy(podBaseUrl, maskDataUrl, `sceneflow_inp_mask_${ts}.png`);
 
-  const unetName = (appState.runpodModelName || (typeof RUNPOD_COMFY_STACK !== 'undefined' && RUNPOD_COMFY_STACK.unet) || 'flux1-dev-fp8.safetensors').trim();
+  const rawModelId = String(appState.runpodModelId || '').trim();
+  const unetName = (rawModelId && /\.(safetensors|gguf)$/i.test(rawModelId))
+    ? rawModelId
+    : ((typeof RUNPOD_COMFY_STACK !== 'undefined' && RUNPOD_COMFY_STACK.unet) || 'flux1-dev-fp8.safetensors');
   const clipL = (typeof RUNPOD_COMFY_STACK !== 'undefined' && (RUNPOD_COMFY_STACK.clip1 || RUNPOD_COMFY_STACK.clipL)) || 'clip_l.safetensors';
   const t5Name = (typeof RUNPOD_COMFY_STACK !== 'undefined' && (RUNPOD_COMFY_STACK.clip2 || RUNPOD_COMFY_STACK.t5)) || 't5xxl_fp8_e4m3fn.safetensors';
   const vaeName = (typeof RUNPOD_COMFY_STACK !== 'undefined' && RUNPOD_COMFY_STACK.vae) || 'ae.safetensors';
-  const steps = Math.max(10, Math.min(40, Number(appState.runpodSteps) || 24));
-  const guidance = Math.max(1.0, Math.min(7.0, Number(appState.runpodGuidance) || 3.5));
+  const steps = Math.max(1, Math.min(60, Math.round(Number(appState.runpodSteps) || 25)));
+  const guidance = Math.max(1.0, Math.min(15.0, Number(appState.runpodGuidance) || 3.5));
   const denoise = Math.max(0.40, Math.min(1.00, Number(strength) || 0.80));
   const seed = Math.floor(Math.random() * 2147483647);
+
+  // Read RunPod 3-stage FLUX LoRA settings from Settings panel
+  const loraNames = (typeof RUNPOD_COMFY_STACK !== 'undefined' && Array.isArray(RUNPOD_COMFY_STACK.loras))
+    ? RUNPOD_COMFY_STACK.loras
+    : [
+        'flux_base_660169.safetensors',
+        'skin_texture_1081450.safetensors',
+        'portrait_engine_2426731.safetensors'
+      ];
+  const loraStrengths = [
+    clampLoraStrength(appState.runpodLora1Strength, 1.0),
+    clampLoraStrength(appState.runpodLora2Strength, 1.0),
+    clampLoraStrength(appState.runpodLora3Strength, 1.0)
+  ];
 
   // Detect optional boundary-blending nodes (DifferentialDiffusion / MaskBlur) with safe fallback
   const blendCaps = await detectRunpodInpaintBlendCapabilities(podBaseUrl);
 
-  // Standard ComfyUI core nodes for FLUX.1 [dev] inpainting:
+  // Standard ComfyUI core nodes for FLUX.1 [dev] + 3-stage LoRA inpainting:
   // VAEEncode (preserves original pixels without #808080 gray fill) + GrowMask + SetLatentNoiseMask
   const workflow = {
     '1': {
       class_type: 'UNETLoader',
-      inputs: { unet_name: unetName, weight_dtype: 'fp8_e4m3fn' }
+      inputs: { unet_name: unetName, weight_dtype: 'default' }
     },
     '2': {
       class_type: 'DualCLIPLoader',
@@ -24680,45 +24697,46 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
         pixels: ['4', 0],
         vae: ['3', 0]
       }
-    },
-    '8': {
-      class_type: 'CLIPTextEncode',
-      inputs: { text: effectivePrompt, clip: ['2', 0] }
-    },
-    '9': {
-      class_type: 'FluxGuidance',
-      inputs: { conditioning: ['8', 0], guidance }
-    },
-    '10': {
-      class_type: 'CLIPTextEncode',
-      inputs: { text: '', clip: ['2', 0] }
-    },
-    '11': {
-      class_type: 'KSampler',
-      inputs: {
-        seed,
-        steps,
-        cfg: 1.0,
-        sampler_name: 'euler',
-        scheduler: 'simple',
-        denoise,
-        model: ['1', 0],
-        positive: ['9', 0],
-        negative: ['10', 0],
-        latent_image: ['15', 0]
-      }
-    },
-    '12': {
-      class_type: 'VAEDecode',
-      inputs: { samples: ['11', 0], vae: ['3', 0] }
-    },
-    '13': {
-      class_type: 'SaveImage',
-      inputs: { images: ['12', 0], filename_prefix: 'sceneflow_inpaint' }
     }
   };
 
+  // Chain active 3-stage FLUX LoRAs (nodes '21', '22', '23') onto model & clip
   let activeModelRef = ['1', 0];
+  let activeClipRef = ['2', 0];
+  let appliedLoraCount = 0;
+  for (let i = 0; i < loraNames.length; i++) {
+    const loraStr = loraStrengths[i] ?? 0;
+    const loraFile = loraNames[i];
+    if (!loraFile || loraStr <= 0) continue;
+    const nodeId = String(21 + i);
+    workflow[nodeId] = {
+      class_type: 'LoraLoader',
+      inputs: {
+        lora_name: loraFile,
+        strength_model: loraStr,
+        strength_clip: loraStr,
+        model: activeModelRef,
+        clip: activeClipRef
+      }
+    };
+    activeModelRef = [nodeId, 0];
+    activeClipRef = [nodeId, 1];
+    appliedLoraCount++;
+  }
+
+  workflow['8'] = {
+    class_type: 'CLIPTextEncode',
+    inputs: { text: effectivePrompt, clip: activeClipRef }
+  };
+  workflow['9'] = {
+    class_type: 'FluxGuidance',
+    inputs: { conditioning: ['8', 0], guidance }
+  };
+  workflow['10'] = {
+    class_type: 'CLIPTextEncode',
+    inputs: { text: '', clip: activeClipRef }
+  };
+
   let activeMaskRef = ['14', 0];
 
   // Optional soft-mask blur (only when MaskBlur is installed on the Pod)
@@ -24739,7 +24757,6 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
       inputs: { model: activeModelRef }
     };
     activeModelRef = ['16', 0];
-    workflow['11'].inputs.model = activeModelRef;
   }
 
   workflow['15'] = {
@@ -24748,6 +24765,29 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
       samples: ['7', 0],
       mask: activeMaskRef
     }
+  };
+  workflow['11'] = {
+    class_type: 'KSampler',
+    inputs: {
+      seed,
+      steps,
+      cfg: 1.0,
+      sampler_name: 'euler',
+      scheduler: 'simple',
+      denoise,
+      model: activeModelRef,
+      positive: ['9', 0],
+      negative: ['10', 0],
+      latent_image: ['15', 0]
+    }
+  };
+  workflow['12'] = {
+    class_type: 'VAEDecode',
+    inputs: { samples: ['11', 0], vae: ['3', 0] }
+  };
+  workflow['13'] = {
+    class_type: 'SaveImage',
+    inputs: { images: ['12', 0], filename_prefix: 'sceneflow_inpaint' }
   };
 
   if (pulidConfig && pulidConfig.faceImageName) {
@@ -24765,10 +24805,11 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
     });
   }
 
+  const loraLabelSuffix = appliedLoraCount > 0 ? ` + LoRA×${appliedLoraCount}` : '';
   const clientId = 'sceneflow_inp_' + ts + '_' + Math.random().toString(36).slice(2, 7);
   if (onStatus) onStatus(pulidConfig
-    ? `RunPod (ComfyUI + PuLID-Flux w=${pulidConfig.weight}) で「${inpaintMyChar.name}」をマスク合成中…`
-    : `RunPod (ComfyUI / ${unetName}) でインペイント実行中…`);
+    ? `RunPod (ComfyUI${loraLabelSuffix} + PuLID-Flux w=${pulidConfig.weight}) で「${inpaintMyChar.name}」をマスク合成中…`
+    : `RunPod (ComfyUI / ${unetName}${loraLabelSuffix}) でインペイント実行中…`);
 
   const promptData = await safeFetchJson(`${podBaseUrl}/prompt`, {
     method: 'POST',
@@ -24833,7 +24874,7 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
       updateStatsUI();
       return {
         dataUrl: resultDataUrl,
-        engineLabel: pulidConfig ? `RunPod ComfyUI (${unetName} + PuLID-Flux)` : `RunPod ComfyUI (${unetName})`,
+        engineLabel: pulidConfig ? `RunPod ComfyUI (${unetName}${loraLabelSuffix} + PuLID-Flux)` : `RunPod ComfyUI (${unetName}${loraLabelSuffix})`,
         providerId: 'runpod',
         modelLabel: unetName,
         costDelta: 0
