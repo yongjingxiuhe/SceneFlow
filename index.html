@@ -6645,6 +6645,61 @@ textarea.input-field {
 .myChar_notice.visible {
   display: block;
 }
+.myChar_notice.is-info {
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(129, 140, 248, 0.34);
+}
+.myChar_notice.is-success {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(52, 211, 153, 0.34);
+}
+.myChar_pulidModeGroup {
+  display: inline-flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.myChar_pulidPill {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.85);
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.myChar_pulidPill:hover {
+  border-color: rgba(129, 140, 248, 0.55);
+  color: #f8fafc;
+}
+.myChar_pulidPill.active {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.42), rgba(99, 102, 241, 0.28));
+  border-color: rgba(129, 140, 248, 0.72);
+  color: #eef2ff;
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.22) inset;
+}
+.myChar_pulidStatusPill {
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+}
+.myChar_pulidStatusPill.is-ok {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.38);
+}
+.myChar_pulidStatusPill.is-warn {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.34);
+}
 .myChar_modeRow {
   display: none;
   align-items: center;
@@ -8722,6 +8777,68 @@ textarea.input-field {
             </div>
           </div>
 
+          <!-- PULID-FLUX MY CHARACTER FACE LOCK -->
+          <div class="settings-sub-box" style="margin-top:8px;">
+            <div class="settings-sub-box-title" style="flex-wrap:wrap; gap:6px;">
+              <span>👤 マイキャラ顔固定（PuLID-Flux 連携）</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span id="myChar_pulidStatusPill" class="myChar_pulidStatusPill">未確認</span>
+                <button type="button" id="myChar_pulidCheckBtn" class="btn btn-outline btn-xs" onclick="myChar_checkRunpodPulidFromUI()">🔍 PuLID検出</button>
+              </div>
+            </div>
+            <p class="settings-sub-desc" style="margin-top:4px;">
+              RunPod Pod に <code>ComfyUI_PuLID_Flux_ll</code> が導入されている場合、マイキャラ1枚目の写真をそのまま参照してスタジオ新規生成・マスク部分修正で顔固定を行います。
+            </p>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:6px;">
+              <span style="font-size:0.72rem; font-weight:700; color:var(--text-muted);">動作モード</span>
+              <div id="myChar_pulidModeGroup" class="myChar_pulidModeGroup">
+                <button type="button" class="myChar_pulidPill active" data-mode="auto" onclick="myChar_setRunpodPulidMode('auto')">✨ 自動（推奨）</button>
+                <button type="button" class="myChar_pulidPill" data-mode="on" onclick="myChar_setRunpodPulidMode('on')">🔒 強制ON</button>
+                <button type="button" class="myChar_pulidPill" data-mode="off" onclick="myChar_setRunpodPulidMode('off')">OFF</button>
+              </div>
+            </div>
+
+            <div class="runpod-lora-row" style="margin-top:8px;">
+              <div class="runpod-lora-head">
+                <span class="runpod-lora-name">顔固定の強さ（Weight）</span>
+                <span class="runpod-lora-file">推奨: 0.75〜1.00</span>
+              </div>
+              <div class="runpod-lora-ctrl">
+                <input type="range" id="myChar_pulidWeightRange" min="0.2" max="1.5" step="0.05" value="0.85" oninput="myChar_syncPulidWeight('range', this.value)" onchange="saveRunpodPulidParams()">
+                <input type="number" id="myChar_pulidWeightInput" class="form-input" min="0.2" max="1.5" step="0.05" value="0.85" oninput="myChar_syncPulidWeight('input', this.value)" onchange="saveRunpodPulidParams()">
+              </div>
+            </div>
+
+            <div class="runpod-param-grid" style="margin-top:6px;">
+              <div class="runpod-param-field">
+                <label for="myChar_pulidStartInput">適用開始 Start At（既定: 0.00）</label>
+                <input type="number" id="myChar_pulidStartInput" class="form-input" min="0" max="0.5" step="0.05" value="0.00" onchange="saveRunpodPulidParams()">
+              </div>
+              <div class="runpod-param-field">
+                <label for="myChar_pulidEndInput">適用終了 End At（既定: 1.00）</label>
+                <input type="number" id="myChar_pulidEndInput" class="form-input" min="0.5" max="1.0" step="0.05" value="1.00" onchange="saveRunpodPulidParams()">
+              </div>
+            </div>
+
+            <div class="runpod-param-grid" style="margin-top:6px;">
+              <div class="runpod-param-field">
+                <label for="myChar_pulidModelInput">PuLID モデルファイル名</label>
+                <input type="text" id="myChar_pulidModelInput" class="form-input" placeholder="pulid_flux_v0.9.1.safetensors" value="pulid_flux_v0.9.1.safetensors" onchange="saveRunpodPulidParams()">
+              </div>
+              <div class="runpod-param-field">
+                <label>InsightFace 実行環境</label>
+                <div id="myChar_pulidProviderGroup" class="myChar_pulidModeGroup" style="margin-top:3px;">
+                  <button type="button" class="myChar_pulidPill active" data-provider="CUDA" onclick="myChar_setRunpodPulidProvider('CUDA')">CUDA (GPU)</button>
+                  <button type="button" class="myChar_pulidPill" data-provider="CPU" onclick="myChar_setRunpodPulidProvider('CPU')">CPU</button>
+                </div>
+              </div>
+            </div>
+            <div class="runpod-stack-note" style="margin-top:7px;">
+              必要ノード: ComfyUI_PuLID_Flux_ll (ApplyPulidFlux / PulidFluxModelLoader / PulidFluxEvaClipLoader / PulidFluxInsightFaceLoader)<br>
+              自動モード時は Pod に PuLID が無い場合でもエラーにならず、外見プロファイル（テキスト）へ自動フォールバックします。
+            </div>
+          </div>
+
           <h3><span>モデル一覧（切替・単価編集）</span></h3>
           <div id="runpodModelList"></div>
           <div class="model-list-actions">
@@ -9427,7 +9544,7 @@ textarea.input-field {
       <div id="myChar_inpaintBar" class="myChar_bar" style="margin-top:0;">
         <div class="myChar_barRow">
           <div class="myChar_barLeft">
-            <span class="myChar_barLabel">👤 マイキャラ（NB3）</span>
+            <span class="myChar_barLabel">👤 マイキャラ</span>
             <button type="button" id="myChar_inpaintTrigger" class="myChar_pickerTrigger" onclick="myChar_openPicker('inpaint')" aria-haspopup="dialog" aria-label="部分修正で使うマイキャラを選択">
               <span class="myChar_pickerTriggerMain">
                 <img id="myChar_inpaintThumb" class="myChar_miniThumb" src="" alt="マイキャラ">
@@ -10655,6 +10772,12 @@ let appState = {
   runpodLora1Strength: 1.0,
   runpodLora2Strength: 1.0,
   runpodLora3Strength: 1.0,
+  runpodPulidMode: 'auto', // 'auto' | 'on' | 'off'
+  runpodPulidWeight: 0.85,
+  runpodPulidStartAt: 0.0,
+  runpodPulidEndAt: 1.0,
+  runpodPulidModel: 'pulid_flux_v0.9.1.safetensors',
+  runpodPulidProvider: 'CUDA',
   runpodModels: [],
   runpodModelId: DEFAULT_RUNPOD_MODELS[0].id,
   modelCostOverrides: {},
@@ -10980,6 +11103,17 @@ function loadSettings() {
   appState.runpodLora1Strength = parseLoraStr('sc_runpodLora1Strength');
   appState.runpodLora2Strength = parseLoraStr('sc_runpodLora2Strength');
   appState.runpodLora3Strength = parseLoraStr('sc_runpodLora3Strength');
+  const savedPulidMode = safeGetLS('sc_runpodPulidMode', 'auto');
+  appState.runpodPulidMode = ['auto', 'on', 'off'].includes(savedPulidMode) ? savedPulidMode : 'auto';
+  const savedPulidW = parseFloat(safeGetLS('sc_runpodPulidWeight', '0.85'));
+  appState.runpodPulidWeight = (Number.isFinite(savedPulidW) && savedPulidW >= 0.2 && savedPulidW <= 1.5) ? Math.round(savedPulidW * 100) / 100 : 0.85;
+  const savedPulidStart = parseFloat(safeGetLS('sc_runpodPulidStartAt', '0.0'));
+  appState.runpodPulidStartAt = (Number.isFinite(savedPulidStart) && savedPulidStart >= 0 && savedPulidStart <= 0.5) ? Math.round(savedPulidStart * 100) / 100 : 0.0;
+  const savedPulidEnd = parseFloat(safeGetLS('sc_runpodPulidEndAt', '1.0'));
+  appState.runpodPulidEndAt = (Number.isFinite(savedPulidEnd) && savedPulidEnd >= 0.5 && savedPulidEnd <= 1.0) ? Math.round(savedPulidEnd * 100) / 100 : 1.0;
+  appState.runpodPulidModel = safeGetLS('sc_runpodPulidModel', 'pulid_flux_v0.9.1.safetensors') || 'pulid_flux_v0.9.1.safetensors';
+  const savedPulidProv = safeGetLS('sc_runpodPulidProvider', 'CUDA');
+  appState.runpodPulidProvider = savedPulidProv === 'CPU' ? 'CPU' : 'CUDA';
   appState.runpodModelId = safeGetLS('sc_runpodModelId', DEFAULT_RUNPOD_MODELS[0].id);
   buildProviderModels('runpod');
 
@@ -11107,6 +11241,12 @@ function saveMeta() {
   safeSetLS('sc_runpodLora1Strength', String(appState.runpodLora1Strength ?? 1.0));
   safeSetLS('sc_runpodLora2Strength', String(appState.runpodLora2Strength ?? 1.0));
   safeSetLS('sc_runpodLora3Strength', String(appState.runpodLora3Strength ?? 1.0));
+  safeSetLS('sc_runpodPulidMode', appState.runpodPulidMode || 'auto');
+  safeSetLS('sc_runpodPulidWeight', String(appState.runpodPulidWeight ?? 0.85));
+  safeSetLS('sc_runpodPulidStartAt', String(appState.runpodPulidStartAt ?? 0.0));
+  safeSetLS('sc_runpodPulidEndAt', String(appState.runpodPulidEndAt ?? 1.0));
+  safeSetLS('sc_runpodPulidModel', appState.runpodPulidModel || 'pulid_flux_v0.9.1.safetensors');
+  safeSetLS('sc_runpodPulidProvider', appState.runpodPulidProvider || 'CUDA');
   safeSetLS('sc_runpodModelId', appState.runpodModelId);
   safeSetLS('sc_modelCostOverrides', JSON.stringify(appState.modelCostOverrides || {}));
   safeSetLS('sc_corsProxyUrl', appState.corsProxyUrl);
@@ -12281,12 +12421,17 @@ async function pollAlibabaTask(baseUrl, apiKey, taskId, onStatus, signal = null)
   throw new Error('Alibaba 画像生成タスクがタイムアウトしました。時間をおいて再度お試しください。');
 }
 
-async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, onStatus, signal }) {
+async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, extraRefImages, seed, aspect, onStatus, signal }) {
   const baseUrl = getAlibabaBaseUrl();
   const endpoint = `${baseUrl}/api/v1/services/aigc/multimodal-generation/generation`;
   const content = [];
   if (refImageDataUrl) content.push({ image: refImageDataUrl });
   if (refImage2DataUrl) content.push({ image: refImage2DataUrl });
+  if (Array.isArray(extraRefImages) && extraRefImages.length > 0) {
+    for (const extraUrl of extraRefImages) {
+      if (extraUrl && typeof extraUrl === 'string') content.push({ image: extraUrl });
+    }
+  }
   content.push({ text: prompt });
   const parameters = {
     prompt_extend: Boolean(appState.alibabaPromptExtend),
@@ -12725,7 +12870,149 @@ function clampLoraStrength(val, fallback = 1.0) {
   return Math.round(Math.min(2.0, Math.max(0.0, n)) * 100) / 100;
 }
 
-function buildRunPodComfyWorkflow({ prompt, width, height, seed, steps, guidance, modelId, loraStrengths }) {
+const myChar_pulidCapsCache = {
+  podBaseUrl: '',
+  checkedAt: 0,
+  supported: false,
+  pulidFiles: [],
+  requiredInputs: {},
+  optionalInputs: {},
+  error: ''
+};
+
+function myChar_clampPulidWeight(val, fallback = 0.85) {
+  const n = parseFloat(val);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.round(Math.min(1.5, Math.max(0.2, n)) * 100) / 100;
+}
+
+async function myChar_detectRunpodPulidCapabilities(podBaseUrl, signal = null, force = false) {
+  const norm = normalizeRunPodPodUrl(podBaseUrl || '');
+  if (!norm) {
+    return { supported: false, pulidFiles: [], requiredInputs: {}, optionalInputs: {}, error: 'Pod URL未設定' };
+  }
+  const now = Date.now();
+  if (!force && myChar_pulidCapsCache.podBaseUrl === norm && (now - myChar_pulidCapsCache.checkedAt) < 120000) {
+    return { ...myChar_pulidCapsCache };
+  }
+  try {
+    const [applyRes, loaderRes] = await Promise.all([
+      safeFetchJson(`${norm}/object_info/ApplyPulidFlux`, { method: 'GET', signal }, 'runpod', 12000).catch(() => null),
+      safeFetchJson(`${norm}/object_info/PulidFluxModelLoader`, { method: 'GET', signal }, 'runpod', 12000).catch(() => null)
+    ]);
+    const applyInfo = applyRes && applyRes.ApplyPulidFlux;
+    const loaderInfo = loaderRes && loaderRes.PulidFluxModelLoader;
+    const supported = !!(applyInfo && applyInfo.input);
+    const reqInputs = (applyInfo && applyInfo.input && applyInfo.input.required) || {};
+    const optInputs = (applyInfo && applyInfo.input && applyInfo.input.optional) || {};
+    let pulidFiles = [];
+    const rawFiles = loaderInfo?.input?.required?.pulid_file?.[0];
+    if (Array.isArray(rawFiles)) {
+      pulidFiles = rawFiles.filter(x => typeof x === 'string' && x.trim());
+    }
+    myChar_pulidCapsCache.podBaseUrl = norm;
+    myChar_pulidCapsCache.checkedAt = now;
+    myChar_pulidCapsCache.supported = supported;
+    myChar_pulidCapsCache.pulidFiles = pulidFiles;
+    myChar_pulidCapsCache.requiredInputs = reqInputs;
+    myChar_pulidCapsCache.optionalInputs = optInputs;
+    myChar_pulidCapsCache.error = supported ? '' : 'ApplyPulidFlux ノードが見つかりません';
+    if (typeof myChar_updatePulidStatusUI === 'function') myChar_updatePulidStatusUI();
+    if (typeof myChar_updateStudioNotice === 'function') myChar_updateStudioNotice();
+    if (typeof myChar_updateInpaintNotice === 'function') myChar_updateInpaintNotice();
+    return { ...myChar_pulidCapsCache };
+  } catch (e) {
+    if (e && e.isUserCancelled) throw e;
+    myChar_pulidCapsCache.podBaseUrl = norm;
+    myChar_pulidCapsCache.checkedAt = now;
+    myChar_pulidCapsCache.supported = false;
+    myChar_pulidCapsCache.pulidFiles = [];
+    myChar_pulidCapsCache.requiredInputs = {};
+    myChar_pulidCapsCache.optionalInputs = {};
+    myChar_pulidCapsCache.error = (e && e.message) || 'PuLID検出エラー';
+    if (typeof myChar_updatePulidStatusUI === 'function') myChar_updatePulidStatusUI();
+    return { ...myChar_pulidCapsCache };
+  }
+}
+
+function myChar_resolvePulidModelFile(caps) {
+  const configured = String(appState.runpodPulidModel || 'pulid_flux_v0.9.1.safetensors').trim();
+  const avail = Array.isArray(caps?.pulidFiles) ? caps.pulidFiles : [];
+  if (avail.length > 0) {
+    if (configured && avail.includes(configured)) return configured;
+    const v091 = avail.find(f => /v0\.9\.1/i.test(f));
+    return v091 || avail[0];
+  }
+  return configured || 'pulid_flux_v0.9.1.safetensors';
+}
+
+function myChar_attachPulidNodesToWorkflow(workflow, { modelSourceRef, samplerNodeId, faceImageName, pulidFile, weight, startAt, endAt, provider, caps, maskSourceRef = null }) {
+  const safeWeight = myChar_clampPulidWeight(weight ?? appState.runpodPulidWeight, 0.85);
+  const safeStart = Math.max(0, Math.min(0.5, Number(startAt ?? appState.runpodPulidStartAt ?? 0)));
+  const safeEnd = Math.max(Math.min(1.0, Math.max(0.5, Number(endAt ?? appState.runpodPulidEndAt ?? 1.0))), safeStart + 0.05);
+  const safeProv = (provider || appState.runpodPulidProvider || 'CUDA') === 'CPU' ? 'CPU' : 'CUDA';
+
+  workflow["50"] = {
+    "class_type": "PulidFluxModelLoader",
+    "inputs": {
+      "pulid_file": pulidFile || 'pulid_flux_v0.9.1.safetensors'
+    }
+  };
+  workflow["51"] = {
+    "class_type": "PulidFluxEvaClipLoader",
+    "inputs": {}
+  };
+  workflow["52"] = {
+    "class_type": "PulidFluxInsightFaceLoader",
+    "inputs": {
+      "provider": safeProv
+    }
+  };
+  workflow["53"] = {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": faceImageName,
+      "upload": "image"
+    }
+  };
+
+  const applyInputs = {
+    "model": modelSourceRef,
+    "pulid_flux": ["50", 0],
+    "eva_clip": ["51", 0],
+    "face_analysis": ["52", 0],
+    "image": ["53", 0],
+    "weight": safeWeight,
+    "start_at": safeStart,
+    "end_at": safeEnd
+  };
+
+  // Compatibility with ComfyUI-PuLID-Flux-Enhanced forks that require fusion params
+  const req = (caps && caps.requiredInputs) || {};
+  const opt = (caps && caps.optionalInputs) || {};
+  if (req.fusion) applyInputs.fusion = 'mean';
+  if (req.fusion_weight_max) applyInputs.fusion_weight_max = 1.0;
+  if (req.fusion_weight_min) applyInputs.fusion_weight_min = 0.0;
+  if (req.train_step) applyInputs.train_step = 10000;
+  if (req.use_gray) applyInputs.use_gray = true;
+
+  // Attach attention mask during inpainting when supported by ApplyPulidFlux (ComfyUI_PuLID_Flux_ll)
+  if (maskSourceRef && (opt.attn_mask || req.attn_mask)) {
+    applyInputs.attn_mask = maskSourceRef;
+  }
+
+  workflow["54"] = {
+    "class_type": "ApplyPulidFlux",
+    "inputs": applyInputs
+  };
+
+  if (workflow[samplerNodeId] && workflow[samplerNodeId].inputs) {
+    workflow[samplerNodeId].inputs.model = ["54", 0];
+  }
+  return workflow;
+}
+
+function buildRunPodComfyWorkflow({ prompt, width, height, seed, steps, guidance, modelId, loraStrengths, pulidConfig = null }) {
   const safeW = Math.max(512, Math.round((Number(width) || 1024) / 64) * 64);
   const safeH = Math.max(512, Math.round((Number(height) || 1024) / 64) * 64);
   const safeSeed = Number.isFinite(Number(seed)) ? Math.abs(Math.floor(Number(seed))) : Math.floor(Math.random() * 2000000000) + 1;
@@ -12739,7 +13026,7 @@ function buildRunPodComfyWorkflow({ prompt, width, height, seed, steps, guidance
   const s2 = clampLoraStrength(loraStrengths?.[1] ?? appState.runpodLora2Strength, 1.0);
   const s3 = clampLoraStrength(loraStrengths?.[2] ?? appState.runpodLora3Strength, 1.0);
 
-  return {
+  const wf = {
     "10": {
       "class_type": "UNETLoader",
       "inputs": {
@@ -12853,6 +13140,20 @@ function buildRunPodComfyWorkflow({ prompt, width, height, seed, steps, guidance
       }
     }
   };
+  if (pulidConfig && pulidConfig.faceImageName) {
+    myChar_attachPulidNodesToWorkflow(wf, {
+      modelSourceRef: ["23", 0],
+      samplerNodeId: "31",
+      faceImageName: pulidConfig.faceImageName,
+      pulidFile: pulidConfig.pulidFile,
+      weight: pulidConfig.weight,
+      startAt: pulidConfig.startAt,
+      endAt: pulidConfig.endAt,
+      provider: pulidConfig.provider,
+      caps: pulidConfig.caps
+    });
+  }
+  return wf;
 }
 
 function normalizeRunPodRawImageSource(raw) {
@@ -12947,13 +13248,43 @@ async function cancelActiveRunpodJobs() {
   showToast('ComfyUI に中断リクエスト（/interrupt）を送信しました');
 }
 
-async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDataUrl = null, strength = null, onStatus, signal = null }) {
+async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDataUrl = null, strength = null, myCharFaceDataUrl = null, onStatus, signal = null }) {
   const podBaseUrl = getRunPodPodBaseUrl();
   if (!podBaseUrl) {
     throw new Error('設定画面で RunPod Pod の ComfyUI URL（または Pod ID）を登録してください。');
   }
   if (signal && signal.aborted) {
     throw createUserCancelledError('runpod', 'ComfyUI 生成をユーザー操作により中断しました。');
+  }
+
+  let pulidConfig = null;
+  const pulidMode = appState.runpodPulidMode || 'auto';
+  if (myCharFaceDataUrl && pulidMode !== 'off') {
+    if (onStatus) onStatus('RunPod Pod の PuLID-Flux 対応を確認中…');
+    const caps = await myChar_detectRunpodPulidCapabilities(podBaseUrl, signal);
+    if (signal && signal.aborted) {
+      throw createUserCancelledError('runpod', 'ComfyUI 生成をユーザー操作により中断しました。');
+    }
+    if (caps.supported) {
+      if (onStatus) onStatus('マイキャラ顔写真を RunPod (PuLID-Flux) へアップロード中…');
+      const faceName = await uploadImageToRunPodComfy(podBaseUrl, myCharFaceDataUrl, `sceneflow_mychar_${Date.now()}.png`);
+      if (signal && signal.aborted) {
+        throw createUserCancelledError('runpod', 'ComfyUI 生成をユーザー操作により中断しました。');
+      }
+      pulidConfig = {
+        faceImageName: faceName,
+        pulidFile: myChar_resolvePulidModelFile(caps),
+        weight: myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85),
+        startAt: appState.runpodPulidStartAt ?? 0.0,
+        endAt: appState.runpodPulidEndAt ?? 1.0,
+        provider: appState.runpodPulidProvider || 'CUDA',
+        caps
+      };
+    } else if (pulidMode === 'on') {
+      throw new Error('RunPod Pod に PuLID-Flux ノード（ApplyPulidFlux / ComfyUI_PuLID_Flux_ll）が見つかりません。Pod に導入するか、設定画面で PuLID-Flux を「自動」または「OFF」に変更してください。');
+    } else {
+      if (onStatus) onStatus('PuLID-Flux 未検出のため外見プロファイルのみで生成します…');
+    }
   }
 
   const dims = getRunPodDimensions(aspect);
@@ -12974,7 +13305,8 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
       modelId,
       loraStrengths: [appState.runpodLora1Strength, appState.runpodLora2Strength, appState.runpodLora3Strength],
       imageName: uploadedName,
-      denoise: strength
+      denoise: strength,
+      pulidConfig
     });
   } else {
     workflow = buildRunPodComfyWorkflow({
@@ -12985,7 +13317,8 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
       steps: appState.runpodSteps || 25,
       guidance: appState.runpodGuidance || 3.5,
       modelId,
-      loraStrengths: [appState.runpodLora1Strength, appState.runpodLora2Strength, appState.runpodLora3Strength]
+      loraStrengths: [appState.runpodLora1Strength, appState.runpodLora2Strength, appState.runpodLora3Strength],
+      pulidConfig
     });
   }
 
@@ -13063,7 +13396,7 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
       const entry = histData && histData[promptId];
 
       if (!entry) {
-        if (onStatus) onStatus(`FLUX.1 [dev] + 3段LoRA で生成中… (${elapsedSec}秒)`);
+        if (onStatus) onStatus(pulidConfig ? `FLUX.1 [dev] + PuLID-Flux (w=${pulidConfig.weight}) で生成中… (${elapsedSec}秒)` : `FLUX.1 [dev] + 3段LoRA で生成中… (${elapsedSec}秒)`);
         continue;
       }
 
@@ -13100,7 +13433,7 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
         throw err;
       }
 
-      if (onStatus) onStatus(`FLUX.1 [dev] + 3段LoRA で生成中… (${elapsedSec}秒)`);
+      if (onStatus) onStatus(pulidConfig ? `FLUX.1 [dev] + PuLID-Flux (w=${pulidConfig.weight}) で生成中… (${elapsedSec}秒)` : `FLUX.1 [dev] + 3段LoRA で生成中… (${elapsedSec}秒)`);
     }
 
     const tErr = new Error('ComfyUI (Pod) の生成がタイムアウトしました（最大300秒）。モデル初回ロード中の場合は再度お試しください。');
@@ -13115,7 +13448,7 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
   }
 }
 
-function buildRunPodComfyImg2ImgWorkflow({ prompt, width, height, seed, steps, guidance, modelId, loraStrengths, imageName, denoise }) {
+function buildRunPodComfyImg2ImgWorkflow({ prompt, width, height, seed, steps, guidance, modelId, loraStrengths, imageName, denoise, pulidConfig = null }) {
   const safeW = Math.max(512, Math.round((Number(width) || 1024) / 64) * 64);
   const safeH = Math.max(512, Math.round((Number(height) || 1024) / 64) * 64);
   const safeSeed = Number.isFinite(Number(seed)) ? Math.abs(Math.floor(Number(seed))) : Math.floor(Math.random() * 2000000000) + 1;
@@ -13130,7 +13463,7 @@ function buildRunPodComfyImg2ImgWorkflow({ prompt, width, height, seed, steps, g
   const s2 = clampLoraStrength(loraStrengths?.[1] ?? appState.runpodLora2Strength, 1.0);
   const s3 = clampLoraStrength(loraStrengths?.[2] ?? appState.runpodLora3Strength, 1.0);
 
-  return {
+  const wf = {
     "10": { "class_type": "UNETLoader", "inputs": { "unet_name": unetName, "weight_dtype": "default" } },
     "11": {
       "class_type": "DualCLIPLoader",
@@ -13176,10 +13509,24 @@ function buildRunPodComfyImg2ImgWorkflow({ prompt, width, height, seed, steps, g
     "8": { "class_type": "VAEDecode", "inputs": { "samples": ["31", 0], "vae": ["12", 0] } },
     "9": { "class_type": "SaveImage", "inputs": { "filename_prefix": "SceneFlow_FLUX_Tweak", "images": ["8", 0] } }
   };
+  if (pulidConfig && pulidConfig.faceImageName) {
+    myChar_attachPulidNodesToWorkflow(wf, {
+      modelSourceRef: ["23", 0],
+      samplerNodeId: "31",
+      faceImageName: pulidConfig.faceImageName,
+      pulidFile: pulidConfig.pulidFile,
+      weight: pulidConfig.weight,
+      startAt: pulidConfig.startAt,
+      endAt: pulidConfig.endAt,
+      provider: pulidConfig.provider,
+      caps: pulidConfig.caps
+    });
+  }
+  return wf;
 }
 
-async function callRunPodApi({ modelId, prompt, seed, aspect, refImageDataUrl = null, strength = null, onStatus, signal = null }) {
-  return await callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDataUrl, strength, onStatus, signal });
+async function callRunPodApi({ modelId, prompt, seed, aspect, refImageDataUrl = null, strength = null, myCharFaceDataUrl = null, onStatus, signal = null }) {
+  return await callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDataUrl, strength, myCharFaceDataUrl, onStatus, signal });
 }
 
 async function callImageToPromptApi(dataUrl, onStatus) {
@@ -15528,6 +15875,7 @@ async function generateScene(seedOverride = null, triggerBtnId = null) {
           modelId: modelObj.id, apiKey, prompt, negativePrompt: effectiveNegativePrompt,
           refImageDataUrl: refBundle.ref1,
           refImage2DataUrl: refBundle.ref2,
+          extraRefImages: myCharExtraRefs,
           seed: iterSeed, aspect, onStatus,
           signal: singleAbortCtrl.signal
         });
@@ -15556,6 +15904,7 @@ async function generateScene(seedOverride = null, triggerBtnId = null) {
           prompt,
           seed: iterSeed,
           aspect,
+          myCharFaceDataUrl: myCharApplied.runpodFaceDataUrl || null,
           onStatus,
           signal: singleAbortCtrl.signal
         });
@@ -20484,7 +20833,9 @@ async function testRunpodPodConnection() {
     const stats = await safeFetchJson(`${podBaseUrl}/system_stats`, { method: 'GET' }, 'runpod', 15000);
     const gpuName = stats?.devices?.[0]?.name || 'GPU検出';
     const ver = stats?.system?.comfyui_version ? ` v${stats.system.comfyui_version}` : '';
-    showToast(`ComfyUI 接続成功！${ver} (${gpuName})`);
+    const pulidCaps = await myChar_detectRunpodPulidCapabilities(podBaseUrl, null, true);
+    const pulidTag = pulidCaps.supported ? ' / PuLID-Flux検出済' : ' / PuLID未導入';
+    showToast(`ComfyUI 接続成功！${ver} (${gpuName}${pulidTag})`);
   } catch (err) {
     showToast('ComfyUI 接続テスト失敗: ' + (err.message || '接続できませんでした'), true);
     showAiErrorModal('RunPod Pod ComfyUI 接続テストエラー', err);
@@ -20519,6 +20870,126 @@ function syncRunpodParamInputsUI() {
     if (rng) rng.value = String(v);
     if (num) num.value = v.toFixed(2);
   });
+  myChar_syncRunpodPulidUI();
+}
+
+function myChar_syncRunpodPulidUI() {
+  const mode = appState.runpodPulidMode || 'auto';
+  document.querySelectorAll('#myChar_pulidModeGroup .myChar_pulidPill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  const prov = appState.runpodPulidProvider || 'CUDA';
+  document.querySelectorAll('#myChar_pulidProviderGroup .myChar_pulidPill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.provider === prov);
+  });
+  const w = myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85);
+  const wRng = document.getElementById('myChar_pulidWeightRange');
+  const wNum = document.getElementById('myChar_pulidWeightInput');
+  if (wRng) wRng.value = String(w);
+  if (wNum) wNum.value = w.toFixed(2);
+  const sEl = document.getElementById('myChar_pulidStartInput');
+  const eEl = document.getElementById('myChar_pulidEndInput');
+  const mEl = document.getElementById('myChar_pulidModelInput');
+  if (sEl) sEl.value = Number(appState.runpodPulidStartAt ?? 0.0).toFixed(2);
+  if (eEl) eEl.value = Number(appState.runpodPulidEndAt ?? 1.0).toFixed(2);
+  if (mEl) mEl.value = appState.runpodPulidModel || 'pulid_flux_v0.9.1.safetensors';
+  myChar_updatePulidStatusUI();
+}
+
+function myChar_updatePulidStatusUI() {
+  const pill = document.getElementById('myChar_pulidStatusPill');
+  if (!pill) return;
+  const podBaseUrl = getRunPodPodBaseUrl();
+  pill.classList.remove('is-ok', 'is-warn');
+  if (!podBaseUrl) {
+    pill.textContent = 'Pod未設定';
+    return;
+  }
+  if (myChar_pulidCapsCache.podBaseUrl === podBaseUrl && myChar_pulidCapsCache.checkedAt > 0) {
+    if (myChar_pulidCapsCache.supported) {
+      const fCount = (myChar_pulidCapsCache.pulidFiles || []).length;
+      pill.textContent = fCount > 0 ? `✅ 検出済み (${fCount}モデル)` : '✅ 検出済み';
+      pill.classList.add('is-ok');
+    } else {
+      pill.textContent = '⚠️ 未導入（プロファイル自動切替）';
+      pill.classList.add('is-warn');
+    }
+  } else {
+    pill.textContent = '未確認';
+  }
+}
+
+function myChar_setRunpodPulidMode(mode) {
+  appState.runpodPulidMode = ['auto', 'on', 'off'].includes(mode) ? mode : 'auto';
+  myChar_syncRunpodPulidUI();
+  saveMeta();
+  if (typeof myChar_updateStudioNotice === 'function') myChar_updateStudioNotice();
+  if (typeof myChar_updateInpaintNotice === 'function') myChar_updateInpaintNotice();
+  const label = appState.runpodPulidMode === 'auto' ? '自動（推奨）' : (appState.runpodPulidMode === 'on' ? '強制ON' : 'OFF');
+  showToast(`RunPod PuLID-Flux モードを「${label}」に設定しました`);
+}
+
+function myChar_setRunpodPulidProvider(provider) {
+  appState.runpodPulidProvider = provider === 'CPU' ? 'CPU' : 'CUDA';
+  myChar_syncRunpodPulidUI();
+  saveMeta();
+  showToast(`InsightFace 実行環境を ${appState.runpodPulidProvider} に設定しました`);
+}
+
+function myChar_syncPulidWeight(from, val) {
+  const w = myChar_clampPulidWeight(val, 0.85);
+  appState.runpodPulidWeight = w;
+  if (from === 'range') {
+    const inp = document.getElementById('myChar_pulidWeightInput');
+    if (inp) inp.value = w.toFixed(2);
+  } else {
+    const rng = document.getElementById('myChar_pulidWeightRange');
+    if (rng) rng.value = String(w);
+  }
+}
+
+function saveRunpodPulidParams() {
+  const wEl = document.getElementById('myChar_pulidWeightInput');
+  const sEl = document.getElementById('myChar_pulidStartInput');
+  const eEl = document.getElementById('myChar_pulidEndInput');
+  const mEl = document.getElementById('myChar_pulidModelInput');
+  appState.runpodPulidWeight = myChar_clampPulidWeight(wEl ? wEl.value : 0.85, 0.85);
+  const s = parseFloat(sEl ? sEl.value : '0');
+  appState.runpodPulidStartAt = (Number.isFinite(s) && s >= 0 && s <= 0.5) ? Math.round(s * 100) / 100 : 0.0;
+  const e = parseFloat(eEl ? eEl.value : '1');
+  appState.runpodPulidEndAt = (Number.isFinite(e) && e >= 0.5 && e <= 1.0) ? Math.round(e * 100) / 100 : 1.0;
+  const m = String(mEl ? mEl.value : '').trim();
+  appState.runpodPulidModel = m || 'pulid_flux_v0.9.1.safetensors';
+  myChar_syncRunpodPulidUI();
+  saveMeta();
+  if (typeof myChar_updateStudioNotice === 'function') myChar_updateStudioNotice();
+  if (typeof myChar_updateInpaintNotice === 'function') myChar_updateInpaintNotice();
+  showToast(`PuLID-Flux 設定を保存しました (Weight:${appState.runpodPulidWeight.toFixed(2)} / ${appState.runpodPulidStartAt.toFixed(2)}-${appState.runpodPulidEndAt.toFixed(2)})`);
+}
+
+async function myChar_checkRunpodPulidFromUI() {
+  const podBaseUrl = getRunPodPodBaseUrl();
+  if (!podBaseUrl) {
+    showToast('先に RunPod Pod URL または Pod ID を登録してください', true);
+    return;
+  }
+  const btn = document.getElementById('myChar_pulidCheckBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '検出中…'; }
+  try {
+    const caps = await myChar_detectRunpodPulidCapabilities(podBaseUrl, null, true);
+    if (caps.supported) {
+      if (caps.pulidFiles.length > 0 && !caps.pulidFiles.includes(appState.runpodPulidModel)) {
+        appState.runpodPulidModel = myChar_resolvePulidModelFile(caps);
+        saveMeta();
+        myChar_syncRunpodPulidUI();
+      }
+      showToast(`PuLID-Flux を検出しました！（モデル: ${myChar_resolvePulidModelFile(caps)}）`);
+    } else {
+      showToast('Pod に PuLID-Flux ノードが見つかりませんでした（自動モード時は外見プロファイルで動作します）', true);
+    }
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '🔍 PuLID検出'; }
+  }
 }
 
 function resetRunpodLoraStrengths() {
@@ -23402,20 +23873,49 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
   }
 
   const ts = Date.now();
+  const inpaintMyChar = typeof myChar_getSelected === 'function' ? myChar_getSelected('inpaint') : null;
+  let effectivePrompt = String(promptText || '').trim();
+  if (inpaintMyChar) {
+    effectivePrompt = myChar_buildTextInpaintPrompt(inpaintMyChar, myChar_state.inpaintMode || 'replace', effectivePrompt);
+  }
+
+  let pulidConfig = null;
+  const pulidMode = appState.runpodPulidMode || 'auto';
+  const faceDataUrl = inpaintMyChar?.images?.[0]?.dataUrl || '';
+  if (inpaintMyChar && faceDataUrl && pulidMode !== 'off') {
+    if (onStatus) onStatus('RunPod Pod の PuLID-Flux 対応を確認中…');
+    const caps = await myChar_detectRunpodPulidCapabilities(podBaseUrl);
+    if (caps.supported) {
+      if (onStatus) onStatus(`マイキャラ「${inpaintMyChar.name}」の顔写真をアップロード中…`);
+      const faceRef = await uploadImageToRunPodComfy(podBaseUrl, faceDataUrl, `sceneflow_inp_face_${ts}.png`);
+      pulidConfig = {
+        faceImageName: faceRef,
+        pulidFile: myChar_resolvePulidModelFile(caps),
+        weight: myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85),
+        startAt: appState.runpodPulidStartAt ?? 0.0,
+        endAt: appState.runpodPulidEndAt ?? 1.0,
+        provider: appState.runpodPulidProvider || 'CUDA',
+        caps
+      };
+    } else if (pulidMode === 'on') {
+      throw new Error('RunPod Pod に PuLID-Flux ノード（ApplyPulidFlux / ComfyUI_PuLID_Flux_ll）が見つかりません。Pod に導入するか、設定画面で PuLID-Flux を「自動」または「OFF」に変更してください。');
+    }
+  }
+
   if (onStatus) onStatus('RunPod (ComfyUI) へ元画像とマスクをアップロード中…');
   const srcRef = await uploadImageToRunPodComfy(podBaseUrl, sourceDataUrl, `sceneflow_inp_src_${ts}.png`);
   const maskRef = await uploadImageToRunPodComfy(podBaseUrl, maskDataUrl, `sceneflow_inp_mask_${ts}.png`);
 
   const unetName = (appState.runpodModelName || (typeof RUNPOD_COMFY_STACK !== 'undefined' && RUNPOD_COMFY_STACK.unet) || 'flux1-dev-fp8.safetensors').trim();
-  const clipL = (typeof RUNPOD_COMFY_STACK !== 'undefined' && RUNPOD_COMFY_STACK.clipL) || 'clip_l.safetensors';
-  const t5Name = (typeof RUNPOD_COMFY_STACK !== 'undefined' && RUNPOD_COMFY_STACK.t5) || 't5xxl_fp8_e4m3fn.safetensors';
+  const clipL = (typeof RUNPOD_COMFY_STACK !== 'undefined' && (RUNPOD_COMFY_STACK.clip1 || RUNPOD_COMFY_STACK.clipL)) || 'clip_l.safetensors';
+  const t5Name = (typeof RUNPOD_COMFY_STACK !== 'undefined' && (RUNPOD_COMFY_STACK.clip2 || RUNPOD_COMFY_STACK.t5)) || 't5xxl_fp8_e4m3fn.safetensors';
   const vaeName = (typeof RUNPOD_COMFY_STACK !== 'undefined' && RUNPOD_COMFY_STACK.vae) || 'ae.safetensors';
   const steps = Math.max(10, Math.min(40, Number(appState.runpodSteps) || 24));
   const guidance = Math.max(1.0, Math.min(7.0, Number(appState.runpodGuidance) || 3.5));
   const denoise = Math.max(0.40, Math.min(1.00, Number(strength) || 0.80));
   const seed = Math.floor(Math.random() * 2147483647);
 
-  // Standard ComfyUI nodes only (zero extra downloads, reuses flux1-dev-fp8.safetensors)
+  // Standard ComfyUI nodes (+ optional ApplyPulidFlux when MyChar is selected)
   const workflow = {
     '1': {
       class_type: 'UNETLoader',
@@ -23452,7 +23952,7 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
     },
     '8': {
       class_type: 'CLIPTextEncode',
-      inputs: { text: promptText, clip: ['2', 0] }
+      inputs: { text: effectivePrompt, clip: ['2', 0] }
     },
     '9': {
       class_type: 'FluxGuidance',
@@ -23487,8 +23987,25 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
     }
   };
 
+  if (pulidConfig && pulidConfig.faceImageName) {
+    myChar_attachPulidNodesToWorkflow(workflow, {
+      modelSourceRef: ['1', 0],
+      samplerNodeId: '11',
+      faceImageName: pulidConfig.faceImageName,
+      pulidFile: pulidConfig.pulidFile,
+      weight: pulidConfig.weight,
+      startAt: pulidConfig.startAt,
+      endAt: pulidConfig.endAt,
+      provider: pulidConfig.provider,
+      caps: pulidConfig.caps,
+      maskSourceRef: ['6', 0]
+    });
+  }
+
   const clientId = 'sceneflow_inp_' + ts + '_' + Math.random().toString(36).slice(2, 7);
-  if (onStatus) onStatus(`RunPod (ComfyUI / ${unetName}) でインペイント実行中…`);
+  if (onStatus) onStatus(pulidConfig
+    ? `RunPod (ComfyUI + PuLID-Flux w=${pulidConfig.weight}) で「${inpaintMyChar.name}」をマスク合成中…`
+    : `RunPod (ComfyUI / ${unetName}) でインペイント実行中…`);
 
   const promptData = await safeFetchJson(`${podBaseUrl}/prompt`, {
     method: 'POST',
@@ -23553,7 +24070,7 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
       updateStatsUI();
       return {
         dataUrl: resultDataUrl,
-        engineLabel: `RunPod ComfyUI (${unetName})`,
+        engineLabel: pulidConfig ? `RunPod ComfyUI (${unetName} + PuLID-Flux)` : `RunPod ComfyUI (${unetName})`,
         providerId: 'runpod',
         modelLabel: unetName,
         costDelta: 0
@@ -23571,8 +24088,12 @@ async function runFalInpaint(sourceDataUrl, maskDataUrl, promptText, strength, o
   if (!apiKey) {
     throw new Error('設定画面で fal.ai APIキーを登録してください。');
   }
+  const inpaintMyChar = typeof myChar_getSelected === 'function' ? myChar_getSelected('inpaint') : null;
+  const effectivePrompt = inpaintMyChar
+    ? myChar_buildTextInpaintPrompt(inpaintMyChar, myChar_state.inpaintMode || 'replace', promptText)
+    : promptText;
   const endpoint = 'https://fal.run/fal-ai/flux-general/inpainting';
-  if (onStatus) onStatus('fal.ai (FLUX Inpainting) で部分修正中…');
+  if (onStatus) onStatus(inpaintMyChar ? `fal.ai (FLUX Inpainting) で「${inpaintMyChar.name}」を部分修正中…` : 'fal.ai (FLUX Inpainting) で部分修正中…');
 
   let data = await safeFetchJson(endpoint, {
     method: 'POST',
@@ -23583,7 +24104,7 @@ async function runFalInpaint(sourceDataUrl, maskDataUrl, promptText, strength, o
     body: JSON.stringify({
       image_url: sourceDataUrl,
       mask_url: maskDataUrl,
-      prompt: promptText,
+      prompt: effectivePrompt,
       strength: Math.max(0.40, Math.min(1.00, Number(strength) || 0.80))
     })
   }, 'fal', 120000);
@@ -23622,9 +24143,13 @@ async function runAlibabaInpaint(sourceDataUrl, maskDataUrl, promptText, onStatu
   if (!apiKey) {
     throw new Error('設定画面で Alibaba Cloud (DashScope) APIキーを登録してください。');
   }
+  const inpaintMyChar = typeof myChar_getSelected === 'function' ? myChar_getSelected('inpaint') : null;
+  const effectivePrompt = inpaintMyChar
+    ? myChar_buildTextInpaintPrompt(inpaintMyChar, myChar_state.inpaintMode || 'replace', promptText)
+    : promptText;
   const baseUrl = getAlibabaBaseUrl();
   const endpoint = `${baseUrl}/api/v1/services/aigc/image2image/image-synthesis`;
-  if (onStatus) onStatus('Alibaba Cloud (Wanx / Qwen) へ部分修正リクエスト送信中…');
+  if (onStatus) onStatus(inpaintMyChar ? `Alibaba Cloud で「${inpaintMyChar.name}」を部分修正中…` : 'Alibaba Cloud (Wanx / Qwen) へ部分修正リクエスト送信中…');
 
   const data = await safeFetchJson(endpoint, {
     method: 'POST',
@@ -23637,7 +24162,7 @@ async function runAlibabaInpaint(sourceDataUrl, maskDataUrl, promptText, onStatu
       model: 'wanx2.1-imageedit',
       input: {
         function: 'description_edit_with_mask',
-        prompt: promptText,
+        prompt: effectivePrompt,
         base_image_url: sourceDataUrl,
         mask_image_url: maskDataUrl
       },
@@ -23694,7 +24219,7 @@ async function executeInpaint() {
   }
 
   const rawPrompt = (document.getElementById('inpaintPromptInput')?.value || '').trim();
-  const hasInpaintMyChar = isNb3GeminiInpaint && !!myChar_getSelected('inpaint');
+  const hasInpaintMyChar = !!myChar_getSelected('inpaint');
   if (!rawPrompt && !hasInpaintMyChar) {
     setInpaintError('修正指示プロンプトを入力してください（例：自然な笑顔に変える）。');
     showToast('修正指示を入力してください', true);
@@ -25133,7 +25658,7 @@ async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativeP
     if (pid === 'alibaba') {
       return await callAlibabaApi({
         modelId, apiKey, prompt: effectivePrompt, negativePrompt,
-        refImageDataUrl, refImage2DataUrl, seed, aspect, onStatus, signal
+        refImageDataUrl, refImage2DataUrl, extraRefImages: myCharExtraRefs, seed, aspect, onStatus, signal
       });
     }
     if (pid === 'gemini') {
@@ -25156,6 +25681,7 @@ async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativeP
         aspect,
         refImageDataUrl,
         strength,
+        myCharFaceDataUrl: myCharApplied.runpodFaceDataUrl || null,
         onStatus,
         signal
       });
@@ -31448,18 +31974,44 @@ function myChar_formatApiError(err, refCount = 0) {
   return raw || 'Nano Banana 3での処理に失敗しました。';
 }
 
+function myChar_buildTextInpaintPrompt(character, mode = 'replace', userInstruction = '') {
+  const cleanName = String(character?.name || 'Character').trim();
+  const profile = String(character?.identityProfile || '').trim();
+  const note = String(character?.defaultNote || '').trim();
+  const extraInst = String(userInstruction || '').trim();
+  const parts = [];
+  if (profile) {
+    parts.push(mode === 'insert'
+      ? `Naturally insert ${profile}`
+      : `Portrait of ${profile}`);
+  } else {
+    parts.push(mode === 'insert'
+      ? `Naturally insert character "${cleanName}"`
+      : `Portrait of character "${cleanName}"`);
+  }
+  if (note) parts.push(note);
+  if (extraInst) parts.push(extraInst);
+  parts.push('matching the lighting, color tone, perspective, and shadows of the surrounding scene seamlessly');
+  return parts.join(', ');
+}
+
 function myChar_applyToStudioRequest({ pid, modelId, prompt, ref1, ref2 }) {
   const char = myChar_getSelected('studio');
   if (!char) {
-    return { prompt, extraRefImages: [] };
+    return { prompt, extraRefImages: [], runpodFaceDataUrl: null };
   }
   const cleanName = String(char.name || 'Character').trim();
   const profile = String(char.identityProfile || '').trim();
   const note = String(char.defaultNote || '').trim();
-  const isNb3 = pid === 'gemini' && typeof isNanoBanana3Model === 'function' && isNanoBanana3Model(modelId);
+  const hasImages = Array.isArray(char.images) && char.images.length > 0;
+  const firstFaceUrl = hasImages ? (char.images[0]?.dataUrl || null) : null;
 
-  if (isNb3 && Array.isArray(char.images) && char.images.length > 0) {
-    const extraRefImages = char.images.slice(0, myChar_STUDIO_MAX_REFS).map(x => x.dataUrl).filter(Boolean);
+  // Gemini (NB3 and other Gemini multimodal image models) & Alibaba multimodal models
+  const isGeminiMulti = pid === 'gemini';
+  const isAlibabaMulti = pid === 'alibaba';
+  if ((isGeminiMulti || isAlibabaMulti) && hasImages) {
+    const maxRefs = isAlibabaMulti ? 3 : myChar_STUDIO_MAX_REFS;
+    const extraRefImages = char.images.slice(0, maxRefs).map(x => x.dataUrl).filter(Boolean);
     if (extraRefImages.length > 0) {
       const existingCount = (ref1 ? 1 : 0) + (ref2 ? 1 : 0);
       const startIdx = existingCount + 1;
@@ -31473,12 +32025,26 @@ function myChar_applyToStudioRequest({ pid, modelId, prompt, ref1, ref2 }) {
       const prefix = `${imgRange} of the character "${cleanName}". Strictly preserve the exact facial identity, facial structure, hairstyle, and likeness from ${refPronoun}.${profileSeg}${noteSeg} Generate the following scene featuring "${cleanName}": `;
       return {
         prompt: `${prefix}${prompt || ''}`,
-        extraRefImages
+        extraRefImages,
+        runpodFaceDataUrl: null
       };
     }
   }
 
-  // Non-NB3 fallback: never inject multi-images, safely inject identityProfile text only
+  // RunPod (FLUX.1 [dev] + PuLID-Flux): pass #1 face photo + concise identity anchor text
+  if (pid === 'runpod') {
+    const rpParts = [];
+    if (profile) rpParts.push(profile);
+    if (note) rpParts.push(note);
+    const rpPrefix = rpParts.length ? `${rpParts.join(', ')}. ` : '';
+    return {
+      prompt: `${rpPrefix}${prompt || ''}`,
+      extraRefImages: [],
+      runpodFaceDataUrl: firstFaceUrl
+    };
+  }
+
+  // Other providers (fal.ai etc.): safely inject identityProfile text only
   const fallbackParts = [];
   if (profile) {
     fallbackParts.push(`Character "${cleanName}" appearance: ${profile}`);
@@ -31488,7 +32054,8 @@ function myChar_applyToStudioRequest({ pid, modelId, prompt, ref1, ref2 }) {
   if (note) fallbackParts.push(`Notes: ${note}`);
   return {
     prompt: `${fallbackParts.join('. ')}. ${prompt || ''}`,
-    extraRefImages: []
+    extraRefImages: [],
+    runpodFaceDataUrl: null
   };
 }
 
@@ -31656,26 +32223,68 @@ function myChar_updateInpaintNotice() {
   const noticeEl = document.getElementById('myChar_inpaintNotice');
   if (!noticeEl) return;
   const char = myChar_getSelected('inpaint');
-  if (!char) {
-    noticeEl.classList.remove('visible');
+  noticeEl.classList.remove('visible', 'is-info', 'is-success');
+  if (!char) return;
+  const engine = appState.inpaintEngine || 'gemini';
+  if (engine === 'gemini') {
+    return; // NB3 default full multi-photo mode
+  }
+  if (engine === 'runpod') {
+    const mode = appState.runpodPulidMode || 'auto';
+    const w = myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85).toFixed(2);
+    if (mode === 'off') {
+      noticeEl.textContent = '※RunPod PuLID-Flux が OFF のため、外見プロファイル（テキスト）のみでマスク合成します。';
+      noticeEl.classList.add('visible');
+    } else if (myChar_pulidCapsCache.supported && myChar_pulidCapsCache.podBaseUrl === getRunPodPodBaseUrl()) {
+      noticeEl.textContent = `✨ RunPod PuLID-Flux 有効（Weight ${w}）：マイキャラ1枚目の写真をマスク領域へ顔固定して合成します`;
+      noticeEl.classList.add('visible', 'is-success');
+    } else {
+      noticeEl.textContent = `✨ RunPod PuLID-Flux 連携（${mode === 'on' ? '強制ON' : '自動'} / Weight ${w}）：マイキャラ1枚目の顔写真をマスク領域へ適用します`;
+      noticeEl.classList.add('visible', 'is-info');
+    }
     return;
   }
-  const isGemini = (appState.inpaintEngine || 'gemini') === 'gemini';
-  noticeEl.classList.toggle('visible', !isGemini);
+  noticeEl.textContent = `※${engine === 'alibaba' ? 'Alibaba' : 'fal.ai'} の部分修正では外見プロファイル（テキスト）を自動注入して合成します`;
+  noticeEl.classList.add('visible');
 }
 
 function myChar_updateStudioNotice() {
   const noticeEl = document.getElementById('myChar_studioNotice');
   if (!noticeEl) return;
   const char = myChar_getSelected('studio');
-  if (!char) {
-    noticeEl.classList.remove('visible');
-    return;
-  }
+  noticeEl.classList.remove('visible', 'is-info', 'is-success');
+  if (!char) return;
   const pid = typeof getActiveProviderId === 'function' ? getActiveProviderId() : 'gemini';
   const m = typeof getActiveModelObj === 'function' ? getActiveModelObj(pid) : null;
   const isNb3 = pid === 'gemini' && typeof isNanoBanana3Model === 'function' && isNanoBanana3Model(m?.id);
-  noticeEl.classList.toggle('visible', !isNb3);
+  if (isNb3) return;
+  if (pid === 'runpod') {
+    const mode = appState.runpodPulidMode || 'auto';
+    const w = myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85).toFixed(2);
+    if (mode === 'off') {
+      noticeEl.textContent = '※RunPod PuLID-Flux が OFF のため、外見プロファイル（テキスト）のみ反映します';
+      noticeEl.classList.add('visible');
+    } else if (myChar_pulidCapsCache.supported && myChar_pulidCapsCache.podBaseUrl === getRunPodPodBaseUrl()) {
+      noticeEl.textContent = `✨ RunPod PuLID-Flux 有効（Weight ${w}）：マイキャラ1枚目の写真で顔固定して生成します`;
+      noticeEl.classList.add('visible', 'is-success');
+    } else {
+      noticeEl.textContent = `✨ RunPod PuLID-Flux 連携（${mode === 'on' ? '強制ON' : '自動'} / Weight ${w}）：生成時にPodのPuLIDを検出し、1枚目の写真で顔固定します`;
+      noticeEl.classList.add('visible', 'is-info');
+    }
+    return;
+  }
+  if (pid === 'alibaba') {
+    noticeEl.textContent = '✨ Alibaba マルチ画像参照：マイキャラ写真（最大3枚）＋外見プロファイルを自動送信します';
+    noticeEl.classList.add('visible', 'is-info');
+    return;
+  }
+  if (pid === 'gemini') {
+    noticeEl.textContent = '✨ Gemini マルチ画像参照：マイキャラ写真（最大5枚）＋外見プロファイルを自動送信します';
+    noticeEl.classList.add('visible', 'is-info');
+    return;
+  }
+  noticeEl.textContent = '※fal.ai では外見プロファイル（テキスト）のみ反映されます（顔固定は Gemini NB3 または RunPod PuLID-Flux をご使用ください）';
+  noticeEl.classList.add('visible');
 }
 
 function myChar_onStudioSelectChange(id) {
