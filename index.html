@@ -10116,9 +10116,12 @@ textarea.input-field {
 
       <button type="button" id="inpaintExecBtn" class="btn btn-primary" onclick="executeInpaint()" style="width:100%; padding:11px; font-weight:700;">🖌 部分修正を実行</button>
 
-      <div id="inpaintStatusBox" style="display:none; align-items:center; gap:8px; padding:10px 12px; border-radius:10px; background:rgba(59,130,246,0.12); border:1px solid rgba(59,130,246,0.35); font-size:0.8rem; color:#bfdbfe;">
-        <span class="spinner" style="width:16px; height:16px; border-width:2px; flex-shrink:0;"></span>
-        <span id="inpaintStatusText">処理中…</span>
+      <div id="inpaintStatusBox" style="display:none; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border-radius:10px; background:rgba(59,130,246,0.12); border:1px solid rgba(59,130,246,0.35); font-size:0.8rem; color:#bfdbfe;">
+        <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1;">
+          <span class="spinner" style="width:16px; height:16px; border-width:2px; flex-shrink:0;"></span>
+          <span id="inpaintStatusText" style="word-break:break-word;">処理中…</span>
+        </div>
+        <button type="button" id="inpaintCancelBtn" class="btn btn-outline btn-xs" onclick="cancelInpaintExecution()" style="display:none; flex-shrink:0; border-color:rgba(248,113,113,0.65); color:#fecaca;">✕ 中断</button>
       </div>
 
       <div id="inpaintErrorBox" style="display:none; padding:10px 12px; border-radius:10px; background:rgba(239,68,68,0.14); border:1px solid rgba(239,68,68,0.45); font-size:0.79rem; color:#fecaca; white-space:pre-wrap; line-height:1.5;"></div>
@@ -13574,9 +13577,11 @@ function buildRunPodComfyWorkflow({ prompt, width, height, seed, steps, guidance
     ? String(modelId).trim()
     : RUNPOD_COMFY_STACK.unet;
 
-  const s1 = clampLoraStrength(loraStrengths?.[0] ?? appState.runpodLora1Strength, 1.0);
-  const s2 = clampLoraStrength(loraStrengths?.[1] ?? appState.runpodLora2Strength, 1.0);
-  const s3 = clampLoraStrength(loraStrengths?.[2] ?? appState.runpodLora3Strength, 1.0);
+  const strengths = [
+    clampLoraStrength(loraStrengths?.[0] ?? appState.runpodLora1Strength, 1.0),
+    clampLoraStrength(loraStrengths?.[1] ?? appState.runpodLora2Strength, 1.0),
+    clampLoraStrength(loraStrengths?.[2] ?? appState.runpodLora3Strength, 1.0)
+  ];
 
   const wf = {
     "10": {
@@ -13599,102 +13604,94 @@ function buildRunPodComfyWorkflow({ prompt, width, height, seed, steps, guidance
       "inputs": {
         "vae_name": RUNPOD_COMFY_STACK.vae
       }
-    },
-    "21": {
+    }
+  };
+
+  let activeModelRef = ["10", 0];
+  let activeClipRef = ["11", 0];
+  for (let i = 0; i < RUNPOD_COMFY_STACK.loras.length; i++) {
+    const loraStr = strengths[i] ?? 0;
+    const loraFile = RUNPOD_COMFY_STACK.loras[i];
+    if (!loraFile || loraStr <= 0) continue;
+    const nodeId = String(21 + i);
+    wf[nodeId] = {
       "class_type": "LoraLoader",
       "inputs": {
-        "lora_name": RUNPOD_COMFY_STACK.loras[0],
-        "strength_model": s1,
-        "strength_clip": s1,
-        "model": ["10", 0],
-        "clip": ["11", 0]
+        "lora_name": loraFile,
+        "strength_model": loraStr,
+        "strength_clip": loraStr,
+        "model": activeModelRef,
+        "clip": activeClipRef
       }
-    },
-    "22": {
-      "class_type": "LoraLoader",
-      "inputs": {
-        "lora_name": RUNPOD_COMFY_STACK.loras[1],
-        "strength_model": s2,
-        "strength_clip": s2,
-        "model": ["21", 0],
-        "clip": ["21", 1]
-      }
-    },
-    "23": {
-      "class_type": "LoraLoader",
-      "inputs": {
-        "lora_name": RUNPOD_COMFY_STACK.loras[2],
-        "strength_model": s3,
-        "strength_clip": s3,
-        "model": ["22", 0],
-        "clip": ["22", 1]
-      }
-    },
-    "6": {
-      "class_type": "CLIPTextEncode",
-      "inputs": {
-        "text": String(prompt || ''),
-        "clip": ["23", 1]
-      }
-    },
-    "35": {
-      "class_type": "FluxGuidance",
-      "inputs": {
-        "guidance": safeGuidance,
-        "conditioning": ["6", 0]
-      }
-    },
-    "33": {
-      "class_type": "CLIPTextEncode",
-      "inputs": {
-        "text": "",
-        "clip": ["23", 1]
-      }
-    },
-    "27": {
-      "class_type": "EmptySD3LatentImage",
-      "inputs": {
-        "width": safeW,
-        "height": safeH,
-        "batch_size": 1
-      }
-    },
-    "31": {
-      "class_type": "KSamplerAdvanced",
-      "inputs": {
-        "add_noise": "enable",
-        "noise_seed": safeSeed,
-        "steps": safeSteps,
-        "cfg": 1.0,
-        "sampler_name": "euler",
-        "scheduler": "simple",
-        "start_at_step": 0,
-        "end_at_step": 10000,
-        "return_with_leftover_noise": "disable",
-        "model": ["23", 0],
-        "positive": ["35", 0],
-        "negative": ["33", 0],
-        "latent_image": ["27", 0]
-      }
-    },
-    "8": {
-      "class_type": "VAEDecode",
-      "inputs": {
-        "samples": ["31", 0],
-        "vae": ["12", 0]
-      }
-    },
-    "9": {
-      "class_type": "SaveImage",
-      "inputs": {
-        "filename_prefix": "SceneFlow_FLUX",
-        "images": ["8", 0]
-      }
+    };
+    activeModelRef = [nodeId, 0];
+    activeClipRef = [nodeId, 1];
+  }
+
+  wf["6"] = {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": String(prompt || ''),
+      "clip": activeClipRef
+    }
+  };
+  wf["35"] = {
+    "class_type": "FluxGuidance",
+    "inputs": {
+      "guidance": safeGuidance,
+      "conditioning": ["6", 0]
+    }
+  };
+  wf["33"] = {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "",
+      "clip": activeClipRef
+    }
+  };
+  wf["27"] = {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": safeW,
+      "height": safeH,
+      "batch_size": 1
+    }
+  };
+  wf["31"] = {
+    "class_type": "KSamplerAdvanced",
+    "inputs": {
+      "add_noise": "enable",
+      "noise_seed": safeSeed,
+      "steps": safeSteps,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "start_at_step": 0,
+      "end_at_step": 10000,
+      "return_with_leftover_noise": "disable",
+      "model": activeModelRef,
+      "positive": ["35", 0],
+      "negative": ["33", 0],
+      "latent_image": ["27", 0]
+    }
+  };
+  wf["8"] = {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["31", 0],
+      "vae": ["12", 0]
+    }
+  };
+  wf["9"] = {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "SceneFlow_FLUX",
+      "images": ["8", 0]
     }
   };
   if (pulidConfig && pulidConfig.faceImageName) {
     myChar_attachPulidNodesToWorkflow(wf, {
-      modelSourceRef: ["23", 0],
+      modelSourceRef: activeModelRef,
       samplerNodeId: "31",
       faceImageName: pulidConfig.faceImageName,
       pulidFile: pulidConfig.pulidFile,
@@ -13839,6 +13836,25 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
     }
   }
 
+  let effectivePrompt = String(prompt || '');
+  if (effectivePrompt && typeof needsEnglishTranslation === 'function' && needsEnglishTranslation(effectivePrompt) && typeof translateUserPromptToEnglish === 'function') {
+    try {
+      if (onStatus) onStatus('マイキャラ注記・プロンプトを英語へ自動翻訳中…');
+      effectivePrompt = await translateUserPromptToEnglish(effectivePrompt, { onStatus });
+    } catch (trErr) {
+      console.warn('RunPod ComfyUI prompt auto-translate skipped:', trErr);
+    }
+    if (signal && signal.aborted) {
+      throw createUserCancelledError('runpod', 'ComfyUI 生成をユーザー操作により中断しました。');
+    }
+  }
+
+  const activeLoraCount = [appState.runpodLora1Strength, appState.runpodLora2Strength, appState.runpodLora3Strength]
+    .filter(v => clampLoraStrength(v, 1.0) > 0).length;
+  const loraStatusSeg = activeLoraCount > 0 ? ` + LoRA×${activeLoraCount}` : '';
+  const pulidStatusSeg = pulidConfig ? ` + PuLID-Flux (w=${pulidConfig.weight})` : '';
+  const runpodGenLabel = `FLUX.1 [dev]${loraStatusSeg}${pulidStatusSeg}`;
+
   const dims = getRunPodDimensions(aspect);
   let workflow;
   if (refImageDataUrl && typeof strength === 'number') {
@@ -13848,7 +13864,7 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
       throw createUserCancelledError('runpod', 'ComfyUI 生成をユーザー操作により中断しました。');
     }
     workflow = buildRunPodComfyImg2ImgWorkflow({
-      prompt,
+      prompt: effectivePrompt,
       width: dims.width,
       height: dims.height,
       seed,
@@ -13862,7 +13878,7 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
     });
   } else {
     workflow = buildRunPodComfyWorkflow({
-      prompt,
+      prompt: effectivePrompt,
       width: dims.width,
       height: dims.height,
       seed,
@@ -13948,7 +13964,7 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
       const entry = histData && histData[promptId];
 
       if (!entry) {
-        if (onStatus) onStatus(pulidConfig ? `FLUX.1 [dev] + PuLID-Flux (w=${pulidConfig.weight}) で生成中… (${elapsedSec}秒)` : `FLUX.1 [dev] + 3段LoRA で生成中… (${elapsedSec}秒)`);
+        if (onStatus) onStatus(`${runpodGenLabel} で生成中… (${elapsedSec}秒)`);
         continue;
       }
 
@@ -13985,7 +14001,7 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
         throw err;
       }
 
-      if (onStatus) onStatus(pulidConfig ? `FLUX.1 [dev] + PuLID-Flux (w=${pulidConfig.weight}) で生成中… (${elapsedSec}秒)` : `FLUX.1 [dev] + 3段LoRA で生成中… (${elapsedSec}秒)`);
+      if (onStatus) onStatus(`${runpodGenLabel} で生成中… (${elapsedSec}秒)`);
     }
 
     const tErr = new Error('ComfyUI (Pod) の生成がタイムアウトしました（最大300秒）。モデル初回ロード中の場合は再度お試しください。');
@@ -14011,9 +14027,11 @@ function buildRunPodComfyImg2ImgWorkflow({ prompt, width, height, seed, steps, g
     ? String(modelId).trim()
     : RUNPOD_COMFY_STACK.unet;
 
-  const s1 = clampLoraStrength(loraStrengths?.[0] ?? appState.runpodLora1Strength, 1.0);
-  const s2 = clampLoraStrength(loraStrengths?.[1] ?? appState.runpodLora2Strength, 1.0);
-  const s3 = clampLoraStrength(loraStrengths?.[2] ?? appState.runpodLora3Strength, 1.0);
+  const strengths = [
+    clampLoraStrength(loraStrengths?.[0] ?? appState.runpodLora1Strength, 1.0),
+    clampLoraStrength(loraStrengths?.[1] ?? appState.runpodLora2Strength, 1.0),
+    clampLoraStrength(loraStrengths?.[2] ?? appState.runpodLora3Strength, 1.0)
+  ];
 
   const wf = {
     "10": { "class_type": "UNETLoader", "inputs": { "unet_name": unetName, "weight_dtype": "default" } },
@@ -14021,49 +14039,59 @@ function buildRunPodComfyImg2ImgWorkflow({ prompt, width, height, seed, steps, g
       "class_type": "DualCLIPLoader",
       "inputs": { "clip_name1": RUNPOD_COMFY_STACK.clip1, "clip_name2": RUNPOD_COMFY_STACK.clip2, "type": RUNPOD_COMFY_STACK.clipType }
     },
-    "12": { "class_type": "VAELoader", "inputs": { "vae_name": RUNPOD_COMFY_STACK.vae } },
-    "21": {
-      "class_type": "LoraLoader",
-      "inputs": { "lora_name": RUNPOD_COMFY_STACK.loras[0], "strength_model": s1, "strength_clip": s1, "model": ["10", 0], "clip": ["11", 0] }
-    },
-    "22": {
-      "class_type": "LoraLoader",
-      "inputs": { "lora_name": RUNPOD_COMFY_STACK.loras[1], "strength_model": s2, "strength_clip": s2, "model": ["21", 0], "clip": ["21", 1] }
-    },
-    "23": {
-      "class_type": "LoraLoader",
-      "inputs": { "lora_name": RUNPOD_COMFY_STACK.loras[2], "strength_model": s3, "strength_clip": s3, "model": ["22", 0], "clip": ["22", 1] }
-    },
-    "6": { "class_type": "CLIPTextEncode", "inputs": { "text": String(prompt || ''), "clip": ["23", 1] } },
-    "35": { "class_type": "FluxGuidance", "inputs": { "guidance": safeGuidance, "conditioning": ["6", 0] } },
-    "33": { "class_type": "CLIPTextEncode", "inputs": { "text": "", "clip": ["23", 1] } },
-    "40": { "class_type": "LoadImage", "inputs": { "image": imageName } },
-    "41": {
-      "class_type": "ImageScale",
-      "inputs": { "image": ["40", 0], "upscale_method": "lanczos", "width": safeW, "height": safeH, "crop": "center" }
-    },
-    "42": { "class_type": "VAEEncode", "inputs": { "pixels": ["41", 0], "vae": ["12", 0] } },
-    "31": {
-      "class_type": "KSampler",
-      "inputs": {
-        "seed": safeSeed,
-        "steps": safeSteps,
-        "cfg": 1.0,
-        "sampler_name": "euler",
-        "scheduler": "simple",
-        "denoise": safeDenoise,
-        "model": ["23", 0],
-        "positive": ["35", 0],
-        "negative": ["33", 0],
-        "latent_image": ["42", 0]
-      }
-    },
-    "8": { "class_type": "VAEDecode", "inputs": { "samples": ["31", 0], "vae": ["12", 0] } },
-    "9": { "class_type": "SaveImage", "inputs": { "filename_prefix": "SceneFlow_FLUX_Tweak", "images": ["8", 0] } }
+    "12": { "class_type": "VAELoader", "inputs": { "vae_name": RUNPOD_COMFY_STACK.vae } }
   };
+
+  let activeModelRef = ["10", 0];
+  let activeClipRef = ["11", 0];
+  for (let i = 0; i < RUNPOD_COMFY_STACK.loras.length; i++) {
+    const loraStr = strengths[i] ?? 0;
+    const loraFile = RUNPOD_COMFY_STACK.loras[i];
+    if (!loraFile || loraStr <= 0) continue;
+    const nodeId = String(21 + i);
+    wf[nodeId] = {
+      "class_type": "LoraLoader",
+      "inputs": {
+        "lora_name": loraFile,
+        "strength_model": loraStr,
+        "strength_clip": loraStr,
+        "model": activeModelRef,
+        "clip": activeClipRef
+      }
+    };
+    activeModelRef = [nodeId, 0];
+    activeClipRef = [nodeId, 1];
+  }
+
+  wf["6"] = { "class_type": "CLIPTextEncode", "inputs": { "text": String(prompt || ''), "clip": activeClipRef } };
+  wf["35"] = { "class_type": "FluxGuidance", "inputs": { "guidance": safeGuidance, "conditioning": ["6", 0] } };
+  wf["33"] = { "class_type": "CLIPTextEncode", "inputs": { "text": "", "clip": activeClipRef } };
+  wf["40"] = { "class_type": "LoadImage", "inputs": { "image": imageName } };
+  wf["41"] = {
+    "class_type": "ImageScale",
+    "inputs": { "image": ["40", 0], "upscale_method": "lanczos", "width": safeW, "height": safeH, "crop": "center" }
+  };
+  wf["42"] = { "class_type": "VAEEncode", "inputs": { "pixels": ["41", 0], "vae": ["12", 0] } };
+  wf["31"] = {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": safeSeed,
+      "steps": safeSteps,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": safeDenoise,
+      "model": activeModelRef,
+      "positive": ["35", 0],
+      "negative": ["33", 0],
+      "latent_image": ["42", 0]
+    }
+  };
+  wf["8"] = { "class_type": "VAEDecode", "inputs": { "samples": ["31", 0], "vae": ["12", 0] } };
+  wf["9"] = { "class_type": "SaveImage", "inputs": { "filename_prefix": "SceneFlow_FLUX_Tweak", "images": ["8", 0] } };
   if (pulidConfig && pulidConfig.faceImageName) {
     myChar_attachPulidNodesToWorkflow(wf, {
-      modelSourceRef: ["23", 0],
+      modelSourceRef: activeModelRef,
       samplerNodeId: "31",
       faceImageName: pulidConfig.faceImageName,
       pulidFile: pulidConfig.pulidFile,
@@ -21611,7 +21639,11 @@ function saveRunpodPulidParams() {
   const s = parseFloat(sEl ? sEl.value : '0');
   appState.runpodPulidStartAt = (Number.isFinite(s) && s >= 0 && s <= 0.5) ? Math.round(s * 100) / 100 : 0.0;
   const e = parseFloat(eEl ? eEl.value : '1');
-  appState.runpodPulidEndAt = (Number.isFinite(e) && e >= 0.5 && e <= 1.0) ? Math.round(e * 100) / 100 : 1.0;
+  let clampedEnd = (Number.isFinite(e) && e >= 0.5 && e <= 1.0) ? Math.round(e * 100) / 100 : 1.0;
+  if (clampedEnd < appState.runpodPulidStartAt + 0.05) {
+    clampedEnd = Math.min(1.0, Math.round((appState.runpodPulidStartAt + 0.05) * 100) / 100);
+  }
+  appState.runpodPulidEndAt = clampedEnd;
   const m = String(mEl ? mEl.value : '').trim();
   appState.runpodPulidModel = m || 'pulid_flux_v0.9.1.safetensors';
   myChar_syncRunpodPulidUI();
@@ -22587,6 +22619,12 @@ function exportBackupJson() {
     runpodLora1Strength: appState.runpodLora1Strength,
     runpodLora2Strength: appState.runpodLora2Strength,
     runpodLora3Strength: appState.runpodLora3Strength,
+    runpodPulidMode: appState.runpodPulidMode || 'auto',
+    runpodPulidWeight: appState.runpodPulidWeight ?? 0.85,
+    runpodPulidStartAt: appState.runpodPulidStartAt ?? 0.0,
+    runpodPulidEndAt: appState.runpodPulidEndAt ?? 1.0,
+    runpodPulidModel: appState.runpodPulidModel || 'pulid_flux_v0.9.1.safetensors',
+    runpodPulidProvider: appState.runpodPulidProvider || 'CUDA',
     runpodModelId: appState.runpodModelId,
     runpodCustomModels: sanitizeCustomModels('sc_runpodCustomModels', DEFAULT_RUNPOD_MODELS),
     runpodHiddenModels: getHiddenDefaultModelIds('sc_runpodHiddenModels', DEFAULT_RUNPOD_MODELS),
@@ -22681,6 +22719,24 @@ async function importBackupJson(event) {
     if (data.runpodLora1Strength !== undefined) appState.runpodLora1Strength = clampLoraStrength(data.runpodLora1Strength, 1.0);
     if (data.runpodLora2Strength !== undefined) appState.runpodLora2Strength = clampLoraStrength(data.runpodLora2Strength, 1.0);
     if (data.runpodLora3Strength !== undefined) appState.runpodLora3Strength = clampLoraStrength(data.runpodLora3Strength, 1.0);
+    if (['auto', 'on', 'off'].includes(data.runpodPulidMode)) {
+      appState.runpodPulidMode = data.runpodPulidMode;
+    }
+    if (data.runpodPulidWeight !== undefined) {
+      appState.runpodPulidWeight = myChar_clampPulidWeight(data.runpodPulidWeight, 0.85);
+    }
+    if (Number.isFinite(Number(data.runpodPulidStartAt)) && Number(data.runpodPulidStartAt) >= 0 && Number(data.runpodPulidStartAt) <= 0.5) {
+      appState.runpodPulidStartAt = Math.round(Number(data.runpodPulidStartAt) * 100) / 100;
+    }
+    if (Number.isFinite(Number(data.runpodPulidEndAt)) && Number(data.runpodPulidEndAt) >= 0.5 && Number(data.runpodPulidEndAt) <= 1.0) {
+      appState.runpodPulidEndAt = Math.max(Math.round(Number(data.runpodPulidEndAt) * 100) / 100, Math.min(1.0, Math.round(((appState.runpodPulidStartAt ?? 0) + 0.05) * 100) / 100));
+    }
+    if (typeof data.runpodPulidModel === 'string' && data.runpodPulidModel.trim()) {
+      appState.runpodPulidModel = data.runpodPulidModel.trim();
+    }
+    if (data.runpodPulidProvider === 'CPU' || data.runpodPulidProvider === 'CUDA') {
+      appState.runpodPulidProvider = data.runpodPulidProvider;
+    }
     if (Array.isArray(data.runpodCustomModels)) {
       safeSetLS('sc_runpodCustomModels', JSON.stringify(data.runpodCustomModels));
     }
@@ -24587,10 +24643,13 @@ async function detectRunpodInpaintBlendCapabilities(podBaseUrl) {
   }
 }
 
-async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, strength, onStatus) {
+async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, strength, onStatus, signal = null) {
   const podBaseUrl = getRunPodPodBaseUrl();
   if (!podBaseUrl) {
     throw new Error('設定画面で RunPod Pod の ComfyUI URL（または Pod ID）を登録してください。');
+  }
+  if (signal && signal.aborted) {
+    throw createUserCancelledError('runpod', '部分修正をユーザー操作により中断しました。');
   }
 
   const ts = Date.now();
@@ -24599,16 +24658,37 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
   if (inpaintMyChar) {
     effectivePrompt = myChar_buildTextInpaintPrompt(inpaintMyChar, myChar_state.inpaintMode || 'replace', effectivePrompt);
   }
+  if (effectivePrompt && typeof needsEnglishTranslation === 'function' && needsEnglishTranslation(effectivePrompt)) {
+    try {
+      if (onStatus) onStatus('マイキャラ注記・修正指示を英語へ自動翻訳中…');
+      if (typeof translateInpaintPromptToEnglishRaw === 'function') {
+        effectivePrompt = await translateInpaintPromptToEnglishRaw(effectivePrompt);
+      } else if (typeof translateUserPromptToEnglish === 'function') {
+        effectivePrompt = await translateUserPromptToEnglish(effectivePrompt, { onStatus });
+      }
+    } catch (trErr) {
+      console.warn('RunPod inpaint prompt auto-translate skipped:', trErr);
+    }
+    if (signal && signal.aborted) {
+      throw createUserCancelledError('runpod', '部分修正をユーザー操作により中断しました。');
+    }
+  }
 
   let pulidConfig = null;
   const pulidMode = appState.runpodPulidMode || 'auto';
   const faceDataUrl = inpaintMyChar?.images?.[0]?.dataUrl || '';
   if (inpaintMyChar && faceDataUrl && pulidMode !== 'off') {
     if (onStatus) onStatus('RunPod Pod の PuLID-Flux 対応を確認中…');
-    const caps = await myChar_detectRunpodPulidCapabilities(podBaseUrl);
+    const caps = await myChar_detectRunpodPulidCapabilities(podBaseUrl, signal);
+    if (signal && signal.aborted) {
+      throw createUserCancelledError('runpod', '部分修正をユーザー操作により中断しました。');
+    }
     if (caps.supported) {
       if (onStatus) onStatus(`マイキャラ「${inpaintMyChar.name}」の顔写真をアップロード中…`);
       const faceRef = await uploadImageToRunPodComfy(podBaseUrl, faceDataUrl, `sceneflow_inp_face_${ts}.png`);
+      if (signal && signal.aborted) {
+        throw createUserCancelledError('runpod', '部分修正をユーザー操作により中断しました。');
+      }
       pulidConfig = {
         faceImageName: faceRef,
         pulidFile: myChar_resolvePulidModelFile(caps),
@@ -24811,10 +24891,14 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
     ? `RunPod (ComfyUI${loraLabelSuffix} + PuLID-Flux w=${pulidConfig.weight}) で「${inpaintMyChar.name}」をマスク合成中…`
     : `RunPod (ComfyUI / ${unetName}${loraLabelSuffix}) でインペイント実行中…`);
 
+  if (signal && signal.aborted) {
+    throw createUserCancelledError('runpod', '部分修正をユーザー操作により中断しました。');
+  }
   const promptData = await safeFetchJson(`${podBaseUrl}/prompt`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ prompt: workflow, client_id: clientId })
+    body: JSON.stringify({ prompt: workflow, client_id: clientId }),
+    signal
   }, 'runpod', 45000);
 
   if (promptData?.node_errors && Object.keys(promptData.node_errors).length > 0) {
@@ -24825,66 +24909,88 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
     throw new Error('ComfyUI /prompt から prompt_id が返されませんでした。');
   }
 
+  const jobTracker = { mode: 'pod', promptId, podBaseUrl, cancelled: false };
+  appState.activeRunpodJobs.push(jobTracker);
+  updateRunpodCancelButtonUI();
+  const onSignalAbort = () => { jobTracker.cancelled = true; };
+  if (signal) {
+    if (signal.aborted) jobTracker.cancelled = true;
+    else signal.addEventListener('abort', onSignalAbort, { once: true });
+  }
+
   const historyUrl = `${podBaseUrl}/history/${encodeURIComponent(promptId)}`;
   const startedAt = Date.now();
   let transientErrors = 0;
 
-  for (let attempt = 0; attempt < 180; attempt++) {
-    if (attempt > 0) await new Promise(r => setTimeout(r, 1500));
-    let histData;
-    try {
-      histData = await safeFetchJson(historyUrl, { method: 'GET' }, 'runpod', 25000);
-      transientErrors = 0;
-    } catch (pollErr) {
-      transientErrors++;
-      if (transientErrors >= 4) throw pollErr;
-      if (onStatus) onStatus(`ComfyUI 履歴ポーリング再試行中… (${transientErrors}/3)`);
-      continue;
+  try {
+    for (let attempt = 0; attempt < 180; attempt++) {
+      if (jobTracker.cancelled || (signal && signal.aborted)) {
+        throw createUserCancelledError('runpod', '部分修正をユーザー操作により中断しました。');
+      }
+      if (attempt > 0) await sleepAbortable(1500, signal);
+      if (jobTracker.cancelled || (signal && signal.aborted)) {
+        throw createUserCancelledError('runpod', '部分修正をユーザー操作により中断しました。');
+      }
+      let histData;
+      try {
+        histData = await safeFetchJson(historyUrl, { method: 'GET', signal }, 'runpod', 25000);
+        transientErrors = 0;
+      } catch (pollErr) {
+        if (pollErr && pollErr.isUserCancelled) throw pollErr;
+        transientErrors++;
+        if (transientErrors >= 4) throw pollErr;
+        if (onStatus) onStatus(`ComfyUI 履歴ポーリング再試行中… (${transientErrors}/3)`);
+        continue;
+      }
+
+      const elapsedSec = Math.round((Date.now() - startedAt) / 1000);
+      const entry = histData && histData[promptId];
+      if (!entry) {
+        if (onStatus) onStatus(`RunPod ComfyUI${loraLabelSuffix}${pulidConfig ? ' + PuLID-Flux' : ''} インペイント生成中… (${elapsedSec}秒)`);
+        continue;
+      }
+
+      const statusStr = String(entry?.status?.status_str || '').toLowerCase();
+      if (statusStr === 'error') {
+        const msgs = Array.isArray(entry?.status?.messages) ? entry.status.messages : [];
+        const errEntry = msgs.find(m => Array.isArray(m) && m[0] === 'execution_error');
+        const detail = errEntry && errEntry[1]
+          ? `${errEntry[1].node_type || ''}: ${errEntry[1].exception_message || JSON.stringify(errEntry[1])}`
+          : 'ComfyUI 実行エラーが発生しました';
+        throw new Error(`ComfyUI インペイントエラー: ${detail}`);
+      }
+
+      const imgMeta = extractComfyHistoryImageMeta(entry);
+      if (imgMeta && imgMeta.filename) {
+        if (onStatus) onStatus('修正画像を取得中…');
+        const params = new URLSearchParams({
+          filename: String(imgMeta.filename),
+          subfolder: String(imgMeta.subfolder || ''),
+          type: String(imgMeta.type || 'output')
+        });
+        const viewUrl = `${podBaseUrl}/view?${params.toString()}`;
+        const resultDataUrl = await fetchImageUrlAsSafeDataUrl(viewUrl, 'runpod', 60000, signal);
+        appState.genCount += 1;
+        saveMeta();
+        updateStatsUI();
+        return {
+          dataUrl: resultDataUrl,
+          engineLabel: pulidConfig ? `RunPod ComfyUI (${unetName}${loraLabelSuffix} + PuLID-Flux)` : `RunPod ComfyUI (${unetName}${loraLabelSuffix})`,
+          providerId: 'runpod',
+          modelLabel: unetName,
+          costDelta: 0
+        };
+      }
+
+      if (onStatus) onStatus(`RunPod ComfyUI 出力待機中… (${elapsedSec}秒)`);
     }
 
-    const elapsedSec = Math.round((Date.now() - startedAt) / 1000);
-    const entry = histData && histData[promptId];
-    if (!entry) {
-      if (onStatus) onStatus(`RunPod ComfyUI インペイント生成中… (${elapsedSec}秒)`);
-      continue;
-    }
-
-    const statusStr = String(entry?.status?.status_str || '').toLowerCase();
-    if (statusStr === 'error') {
-      const msgs = Array.isArray(entry?.status?.messages) ? entry.status.messages : [];
-      const errEntry = msgs.find(m => Array.isArray(m) && m[0] === 'execution_error');
-      const detail = errEntry && errEntry[1]
-        ? `${errEntry[1].node_type || ''}: ${errEntry[1].exception_message || JSON.stringify(errEntry[1])}`
-        : 'ComfyUI 実行エラーが発生しました';
-      throw new Error(`ComfyUI インペイントエラー: ${detail}`);
-    }
-
-    const imgMeta = extractComfyHistoryImageMeta(entry);
-    if (imgMeta && imgMeta.filename) {
-      if (onStatus) onStatus('修正画像を取得中…');
-      const params = new URLSearchParams({
-        filename: String(imgMeta.filename),
-        subfolder: String(imgMeta.subfolder || ''),
-        type: String(imgMeta.type || 'output')
-      });
-      const viewUrl = `${podBaseUrl}/view?${params.toString()}`;
-      const resultDataUrl = await fetchImageUrlAsSafeDataUrl(viewUrl, 'runpod', 60000);
-      appState.genCount += 1;
-      saveMeta();
-      updateStatsUI();
-      return {
-        dataUrl: resultDataUrl,
-        engineLabel: pulidConfig ? `RunPod ComfyUI (${unetName}${loraLabelSuffix} + PuLID-Flux)` : `RunPod ComfyUI (${unetName}${loraLabelSuffix})`,
-        providerId: 'runpod',
-        modelLabel: unetName,
-        costDelta: 0
-      };
-    }
-
-    if (onStatus) onStatus(`RunPod ComfyUI 出力待機中… (${elapsedSec}秒)`);
+    throw new Error('RunPod ComfyUI インペイントがタイムアウトしました。');
+  } finally {
+    if (signal) signal.removeEventListener('abort', onSignalAbort);
+    appState.activeRunpodJobs = appState.activeRunpodJobs.filter(j => j !== jobTracker);
+    updateRunpodCancelButtonUI();
   }
-
-  throw new Error('RunPod ComfyUI インペイントがタイムアウトしました。');
 }
 
 async function runFalInpaint(sourceDataUrl, maskDataUrl, promptText, strength, onStatus) {
@@ -25034,11 +25140,18 @@ async function executeInpaint() {
   const maskDataUrl = hasMask ? painter.exportBinaryMaskDataUrl() : null;
 
   const execBtn = document.getElementById('inpaintExecBtn');
+  const cancelBtn = document.getElementById('inpaintCancelBtn');
   const resultArea = document.getElementById('inpaintResultArea');
+  const inpaintAbortCtrl = new AbortController();
+  appState.inpaintAbortController = inpaintAbortCtrl;
   appState.inpaintBusy = true;
   if (execBtn) {
     execBtn.disabled = true;
     execBtn.textContent = '部分修正を実行中…';
+  }
+  if (cancelBtn) {
+    cancelBtn.style.display = (engine === 'runpod') ? 'inline-flex' : 'none';
+    cancelBtn.disabled = false;
   }
   setInpaintError('');
   setInpaintStatus('準備中…', true);
@@ -25050,12 +25163,15 @@ async function executeInpaint() {
       setInpaintStatus('修正指示を英語へ自動翻訳中…', true);
       promptForEngine = await translateInpaintPromptToEnglishRaw(rawPrompt);
     }
+    if (inpaintAbortCtrl.signal.aborted) {
+      throw createUserCancelledError(engine, '部分修正をユーザー操作により中断しました。');
+    }
 
     let out;
     if (engine === 'gemini') {
       out = await runGeminiInpaint(src.dataUrl, maskDataUrl, promptForEngine, (m) => setInpaintStatus(m, true));
     } else if (engine === 'runpod') {
-      out = await runRunPodComfyInpaint(src.dataUrl, maskDataUrl, promptForEngine, strength, (m) => setInpaintStatus(m, true));
+      out = await runRunPodComfyInpaint(src.dataUrl, maskDataUrl, promptForEngine, strength, (m) => setInpaintStatus(m, true), inpaintAbortCtrl.signal);
     } else if (engine === 'fal') {
       out = await runFalInpaint(src.dataUrl, maskDataUrl, promptForEngine, strength, (m) => setInpaintStatus(m, true));
     } else {
@@ -25139,14 +25255,36 @@ async function executeInpaint() {
     showToast('部分修正が完了しました！スライダーで比較できます');
   } catch (err) {
     setInpaintStatus('', false);
-    setInpaintError(err?.message || String(err));
-    showToast('部分修正に失敗しました', true);
+    if (err && err.isUserCancelled) {
+      setInpaintError('');
+      showToast('部分修正を中断しました');
+    } else {
+      setInpaintError(err?.message || String(err));
+      showToast('部分修正に失敗しました', true);
+    }
   } finally {
     appState.inpaintBusy = false;
+    appState.inpaintAbortController = null;
+    if (cancelBtn) {
+      cancelBtn.style.display = 'none';
+      cancelBtn.disabled = false;
+    }
     if (execBtn) {
       execBtn.disabled = false;
       execBtn.textContent = '🖌 部分修正を実行';
     }
+  }
+}
+
+async function cancelInpaintExecution() {
+  const cancelBtn = document.getElementById('inpaintCancelBtn');
+  if (cancelBtn) cancelBtn.disabled = true;
+  if (appState.inpaintAbortController) {
+    try { appState.inpaintAbortController.abort(); } catch (_) {}
+  }
+  setInpaintStatus('ComfyUI の部分修正を中断中（POST /interrupt）…', true);
+  if (typeof cancelActiveRunpodJobs === 'function' && (appState.activeRunpodJobs || []).some(j => !j.cancelled)) {
+    await cancelActiveRunpodJobs();
   }
 }
 
@@ -32893,6 +33031,13 @@ function myChar_applyToStudioRequest({ pid, modelId, prompt, ref1, ref2 }) {
   const hasImages = Array.isArray(char.images) && char.images.length > 0;
   const firstFaceUrl = hasImages ? (char.images[0]?.dataUrl || null) : null;
 
+  const rawPromptStr = String(prompt || '');
+  const normPromptLower = rawPromptStr.replace(/\s+/g, ' ').toLowerCase();
+  const hasSeg = (seg) => {
+    const normSeg = String(seg || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    return !!normSeg && normPromptLower.includes(normSeg);
+  };
+
   // Gemini (NB3 and other Gemini multimodal image models) & Alibaba multimodal models
   const isGeminiMulti = pid === 'gemini';
   const isAlibabaMulti = pid === 'alibaba';
@@ -32900,6 +33045,10 @@ function myChar_applyToStudioRequest({ pid, modelId, prompt, ref1, ref2 }) {
     const maxRefs = isAlibabaMulti ? 3 : myChar_STUDIO_MAX_REFS;
     const extraRefImages = char.images.slice(0, maxRefs).map(x => x.dataUrl).filter(Boolean);
     if (extraRefImages.length > 0) {
+      const alreadyHasMultiPrefix = normPromptLower.includes(`of the character "${cleanName.toLowerCase()}"`) && normPromptLower.includes('strictly preserve the exact facial identity');
+      if (alreadyHasMultiPrefix) {
+        return { prompt: rawPromptStr, extraRefImages, runpodFaceDataUrl: null };
+      }
       const existingCount = (ref1 ? 1 : 0) + (ref2 ? 1 : 0);
       const startIdx = existingCount + 1;
       const endIdx = existingCount + extraRefImages.length;
@@ -32907,40 +33056,41 @@ function myChar_applyToStudioRequest({ pid, modelId, prompt, ref1, ref2 }) {
         ? `Image ${startIdx} is a reference photo`
         : `Images ${startIdx} to ${endIdx} are reference photos`;
       const refPronoun = startIdx === endIdx ? 'this reference photo' : 'these reference photos';
-      const profileSeg = profile ? ` Character profile: ${profile}.` : '';
-      const noteSeg = note ? ` Additional character notes: ${note}.` : '';
+      const profileSeg = (profile && !hasSeg(profile)) ? ` Character profile: ${profile}.` : '';
+      const noteSeg = (note && !hasSeg(note)) ? ` Additional character notes: ${note}.` : '';
       const prefix = `${imgRange} of the character "${cleanName}". Strictly preserve the exact facial identity, facial structure, hairstyle, and likeness from ${refPronoun}.${profileSeg}${noteSeg} Generate the following scene featuring "${cleanName}": `;
       return {
-        prompt: `${prefix}${prompt || ''}`,
+        prompt: `${prefix}${rawPromptStr}`,
         extraRefImages,
         runpodFaceDataUrl: null
       };
     }
   }
 
-  // RunPod (FLUX.1 [dev] + PuLID-Flux): pass #1 face photo + concise identity anchor text
+  // RunPod (FLUX.1 [dev] + PuLID-Flux): pass #1 face photo + concise identity anchor text (deduplicated)
   if (pid === 'runpod') {
     const rpParts = [];
-    if (profile) rpParts.push(profile);
-    if (note) rpParts.push(note);
+    if (profile && !hasSeg(profile)) rpParts.push(profile);
+    if (note && !hasSeg(note)) rpParts.push(note);
     const rpPrefix = rpParts.length ? `${rpParts.join(', ')}. ` : '';
     return {
-      prompt: `${rpPrefix}${prompt || ''}`,
+      prompt: `${rpPrefix}${rawPromptStr}`,
       extraRefImages: [],
       runpodFaceDataUrl: firstFaceUrl
     };
   }
 
-  // Other providers (fal.ai etc.): safely inject identityProfile text only
+  // Other providers (fal.ai etc.): safely inject identityProfile text only (deduplicated)
   const fallbackParts = [];
   if (profile) {
-    fallbackParts.push(`Character "${cleanName}" appearance: ${profile}`);
-  } else {
+    if (!hasSeg(profile)) fallbackParts.push(`Character "${cleanName}" appearance: ${profile}`);
+  } else if (!hasSeg(`Character "${cleanName}"`)) {
     fallbackParts.push(`Character "${cleanName}"`);
   }
-  if (note) fallbackParts.push(`Notes: ${note}`);
+  if (note && !hasSeg(note)) fallbackParts.push(`Notes: ${note}`);
+  const fbPrefix = fallbackParts.length ? `${fallbackParts.join('. ')}. ` : '';
   return {
-    prompt: `${fallbackParts.join('. ')}. ${prompt || ''}`,
+    prompt: `${fbPrefix}${rawPromptStr}`,
     extraRefImages: [],
     runpodFaceDataUrl: null
   };
