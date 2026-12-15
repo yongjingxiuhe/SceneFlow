@@ -3007,6 +3007,9 @@
   .ref-role-card.has-image .ref-slot-edit-row {
     display: grid;
   }
+  .myChar_refSlotFullBtn {
+    grid-column: 1 / -1;
+  }
   .ref-slot-edit-btn {
     display: inline-flex;
     align-items: center;
@@ -6391,17 +6394,237 @@
 .myChar_miniThumb.visible {
   display: block;
 }
-.myChar_select {
-  flex: 1 1 120px;
-  min-width: 110px;
-  max-width: 260px;
-  background: #0b0f19;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  padding: 5px 8px;
+/* Stylish dark input-field (used across MyChar & Inpaint modals) */
+.input-field {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, rgba(11, 15, 25, 0.94), rgba(15, 23, 42, 0.9));
+  color: var(--text, #f1f5f9);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.input-field::placeholder {
+  color: #64748b;
   font-size: 0.78rem;
+}
+.input-field:hover {
+  border-color: rgba(129, 140, 248, 0.45);
+}
+.input-field:focus {
+  border-color: #818cf8;
+  background: rgba(11, 15, 25, 0.98);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
+}
+textarea.input-field {
+  resize: vertical;
+  min-height: 74px;
+}
+
+/* Custom sleek MyChar picker trigger button (replaces OS-native <select>) */
+.myChar_pickerTrigger {
+  flex: 1 1 140px;
+  min-width: 120px;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(11, 15, 25, 0.96));
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
   line-height: 1.3;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.myChar_pickerTrigger:hover {
+  border-color: rgba(129, 140, 248, 0.55);
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
+}
+.myChar_pickerTrigger.is-selected {
+  border-color: rgba(129, 140, 248, 0.65);
+  background: linear-gradient(180deg, rgba(49, 46, 129, 0.32), rgba(15, 23, 42, 0.96));
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.18) inset;
+}
+.myChar_pickerTriggerMain {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+.myChar_pickerTriggerLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #f1f5f9;
+}
+.myChar_pickerTriggerLabel.is-placeholder {
+  color: #94a3b8;
+  font-weight: 500;
+}
+.myChar_pickerTriggerPill {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.24);
+  color: #c7d2fe;
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.myChar_pickerCaret {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+/* Custom sleek MyChar picker modal (z-index 246: above myChar_modal 244 & inpaintModal 236) */
+#myChar_pickerModal {
+  z-index: 246;
+}
+.myChar_pickerBox {
+  width: min(440px, 94vw);
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0f1626;
+  border: 1px solid rgba(129, 140, 248, 0.38);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+}
+.myChar_pickerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 15, 25, 0.94);
+}
+.myChar_pickerTitle {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.myChar_pickerList {
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.myChar_pickerOption {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+.myChar_pickerOption:hover {
+  border-color: rgba(129, 140, 248, 0.55);
+  background: rgba(30, 41, 59, 0.85);
+}
+.myChar_pickerOption.active {
+  border-color: #818cf8;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.24), rgba(15, 23, 42, 0.92));
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.28) inset;
+}
+.myChar_pickerAvatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #0b0f19;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  color: #94a3b8;
+}
+.myChar_pickerOptBody {
+  min-width: 0;
+  flex: 1;
+}
+.myChar_pickerOptName {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.myChar_pickerOptMeta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 3px;
+  font-size: 0.71rem;
+  color: #94a3b8;
+}
+.myChar_pickerCheck {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(148, 163, 184, 0.35);
+  color: transparent;
+}
+.myChar_pickerOption.active .myChar_pickerCheck {
+  background: #6366f1;
+  border-color: #818cf8;
+  color: #fff;
+}
+.myChar_pickerFooter {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  background: rgba(11, 15, 25, 0.9);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Highlight pulse when clicking + New Character or Edit */
+@keyframes myCharCardPulse {
+  0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.65); border-color: #818cf8; }
+  50% { box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.16); border-color: #a5b4fc; }
+  100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); border-color: var(--border); }
+}
+.myChar_cardPulse {
+  animation: myCharCardPulse 0.85s ease-out;
 }
 .myChar_barActions {
   display: flex;
@@ -6591,15 +6814,33 @@
   border-radius: 5px;
   background: #050810;
 }
+.myChar_editorActionRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: stretch;
+}
+.myChar_editorActionRow .btn {
+  justify-content: center;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .myChar_editorActionRow {
+    grid-template-columns: 1fr;
+  }
+}
 .myChar_resultActions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 }
+.myChar_resultActions .btn {
+  justify-content: center;
+}
 
-/* Modal (z-index 215: above .modal-backdrop 200 & nb3Layer 210, below confirmModal 250 & toast 300) */
+/* Modal (z-index 244: above inpaintModal 236 & nb3Layer 210, below picker 246 / confirmModal 250 / toast 300) */
 #myChar_modal {
-  z-index: 215;
+  z-index: 244;
 }
 .myChar_modalBox {
   width: min(920px, 96vw);
@@ -6713,11 +6954,13 @@
 }
 .myChar_badge {
   font-size: 0.67rem;
-  padding: 2px 6px;
+  padding: 2px 7px;
   border-radius: 999px;
   background: rgba(99, 102, 241, 0.18);
   color: #c7d2fe;
   border: 1px solid rgba(99, 102, 241, 0.3);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .myChar_badge.ok {
   background: rgba(16, 185, 129, 0.15);
@@ -6736,9 +6979,10 @@
   flex-shrink: 0;
 }
 .myChar_dropZone {
+  display: block;
   border: 1.5px dashed rgba(129, 140, 248, 0.45);
-  border-radius: 9px;
-  padding: 12px;
+  border-radius: 10px;
+  padding: 13px 12px;
   text-align: center;
   background: rgba(15, 23, 42, 0.55);
   cursor: pointer;
@@ -7198,6 +7442,7 @@
                 <div id="subjectRefEditRow" class="ref-slot-edit-row">
                   <button type="button" id="subjectRefInpaintBtn" class="btn btn-secondary ref-slot-edit-btn" onclick="openRefSlotInpaint('subject')" title="このキャラ・被写体参照画像を部分修正（インペインティング）">🖌️ 部分修正</button>
                   <button type="button" id="subjectRefEditorBtn" class="btn btn-outline ref-slot-edit-btn" onclick="openRefSlotInEditor('subject')" title="このキャラ・被写体参照画像を画像編集タブで開く">🎛️ 画像編集</button>
+                  <button type="button" id="myChar_subjectRefMaskBtn" class="btn btn-primary ref-slot-edit-btn myChar_refSlotFullBtn" onclick="myChar_openMaskInpaintFromSubjectRef()" title="この対象写真を固定し、マスク箇所にマイキャラを呼び出す（Nano Banana 3）">🎯 マスク＋マイキャラで適用（NB3）</button>
                 </div>
                 <div class="ref-slot-ctrl">
                   <div class="ref-scope-seg">
@@ -7259,10 +7504,14 @@
           <div class="myChar_barRow">
             <div class="myChar_barLeft">
               <span class="myChar_barLabel">👤 マイキャラ</span>
-              <img id="myChar_studioThumb" class="myChar_miniThumb" src="" alt="マイキャラ">
-              <select id="myChar_studioSelect" class="myChar_select" onchange="myChar_onStudioSelectChange(this.value)" aria-label="スタジオで使うマイキャラ">
-                <option value="">なし（使用しない）</option>
-              </select>
+              <button type="button" id="myChar_studioTrigger" class="myChar_pickerTrigger" onclick="myChar_openPicker('studio')" aria-haspopup="dialog" aria-label="スタジオで使うマイキャラを選択">
+                <span class="myChar_pickerTriggerMain">
+                  <img id="myChar_studioThumb" class="myChar_miniThumb" src="" alt="マイキャラ">
+                  <span id="myChar_studioTriggerLabel" class="myChar_pickerTriggerLabel is-placeholder">なし（使用しない）</span>
+                </span>
+                <span id="myChar_studioTriggerCount" class="myChar_pickerTriggerPill" style="display:none;"></span>
+                <span class="myChar_pickerCaret" aria-hidden="true">▾</span>
+              </button>
             </div>
             <div class="myChar_barActions">
               <button type="button" id="myChar_studioClearBtn" class="btn btn-outline btn-xs" style="display:none;" onclick="myChar_clearSelection('studio')">×解除</button>
@@ -8152,10 +8401,14 @@
           <div class="studio-acc-body">
             <div class="myChar_barRow" style="margin-bottom:8px;">
               <div class="myChar_barLeft">
-                <img id="myChar_editorThumb" class="myChar_miniThumb" src="" alt="マイキャラ">
-                <select id="myChar_editorSelect" class="myChar_select" onchange="myChar_onEditorSelectChange(this.value)" aria-label="画像編集で使うマイキャラ">
-                  <option value="">マイキャラを選択…</option>
-                </select>
+                <button type="button" id="myChar_editorTrigger" class="myChar_pickerTrigger" onclick="myChar_openPicker('editor')" aria-haspopup="dialog" aria-label="画像編集で使うマイキャラを選択">
+                  <span class="myChar_pickerTriggerMain">
+                    <img id="myChar_editorThumb" class="myChar_miniThumb" src="" alt="マイキャラ">
+                    <span id="myChar_editorTriggerLabel" class="myChar_pickerTriggerLabel is-placeholder">マイキャラを選択…</span>
+                  </span>
+                  <span id="myChar_editorTriggerCount" class="myChar_pickerTriggerPill" style="display:none;"></span>
+                  <span class="myChar_pickerCaret" aria-hidden="true">▾</span>
+                </button>
               </div>
               <div class="myChar_barActions">
                 <button type="button" id="myChar_editorClearBtn" class="btn btn-outline btn-xs" style="display:none;" onclick="myChar_clearSelection('editor')">×解除</button>
@@ -8170,11 +8423,11 @@
 
             <div style="margin-bottom:8px;">
               <label for="myChar_editorPromptInput" class="myChar_fieldLabel">追加の指示（任意・日本語／英語可）</label>
-              <textarea id="myChar_editorPromptInput" class="input-field" rows="2" placeholder="例：左側の人物を差し替える / カフェのテーブル席に自然に座らせる / 笑顔でカメラ目線"></textarea>
+              <textarea id="myChar_editorPromptInput" class="input-field" rows="2" placeholder="例：窓際の人物を差し替え / カフェのテラス席に自然に馴染ませる / 映画のワンシーン風の柔らかい光"></textarea>
             </div>
 
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-              <button type="button" id="myChar_editorExecBtn" class="btn btn-primary btn-sm" style="flex:1; min-width:180px;" onclick="myChar_runEditorComposite()">👤 マイキャラ合成・差し替えを実行（NB3）</button>
+            <div class="myChar_editorActionRow">
+              <button type="button" id="myChar_editorExecBtn" class="btn btn-primary btn-sm" onclick="myChar_runEditorComposite()">👤 マイキャラ合成を実行（NB3）</button>
               <button type="button" id="myChar_editorMaskBridgeBtn" class="btn btn-secondary btn-sm" onclick="myChar_openMaskInpaintFromEditor()" title="赤いブラシで範囲を塗ってピンポイントで差し替え・追加">🎯 マスク指定で適用</button>
             </div>
             <div style="font-size:0.7rem; color:var(--text-muted); margin-top:5px;">
@@ -9175,10 +9428,14 @@
         <div class="myChar_barRow">
           <div class="myChar_barLeft">
             <span class="myChar_barLabel">👤 マイキャラ（NB3）</span>
-            <img id="myChar_inpaintThumb" class="myChar_miniThumb" src="" alt="マイキャラ">
-            <select id="myChar_inpaintSelect" class="myChar_select" onchange="myChar_onInpaintSelectChange(this.value)" aria-label="部分修正で使うマイキャラ">
-              <option value="">なし（通常修正）</option>
-            </select>
+            <button type="button" id="myChar_inpaintTrigger" class="myChar_pickerTrigger" onclick="myChar_openPicker('inpaint')" aria-haspopup="dialog" aria-label="部分修正で使うマイキャラを選択">
+              <span class="myChar_pickerTriggerMain">
+                <img id="myChar_inpaintThumb" class="myChar_miniThumb" src="" alt="マイキャラ">
+                <span id="myChar_inpaintTriggerLabel" class="myChar_pickerTriggerLabel is-placeholder">なし（通常修正）</span>
+              </span>
+              <span id="myChar_inpaintTriggerCount" class="myChar_pickerTriggerPill" style="display:none;"></span>
+              <span class="myChar_pickerCaret" aria-hidden="true">▾</span>
+            </button>
           </div>
           <div class="myChar_barActions">
             <button type="button" id="myChar_inpaintClearBtn" class="btn btn-outline btn-xs" style="display:none;" onclick="myChar_clearSelection('inpaint')">×解除</button>
@@ -9199,7 +9456,7 @@
           <button type="button" id="inpaintTranslateBtn" class="btn btn-outline btn-sm" onclick="translateInpaintPromptWithGemini()" style="padding:4px 10px; font-size:0.74rem;">✨ 英語化 (Gemini)</button>
         </div>
         <div class="inpaint-prompt-row">
-          <textarea id="inpaintPromptInput" class="input-field" placeholder="例：自然な笑顔に変える / 背景の電柱を消す / 赤いニット帽をかぶせる"></textarea>
+          <textarea id="inpaintPromptInput" class="input-field" placeholder="例：柔らかな自然光で自然な笑顔に / 背景の電柱を自然に消去 / モノトーンのトレンチコートに変更"></textarea>
         </div>
         <div class="dismissible-tip" data-tip-id="tip_inpaint_translate" style="font-size:0.71rem; color:var(--text-muted); margin-top:4px;">
           <span class="dismissible-tip-text">※ RunPod / fal.ai 選択時に日本語のまま実行すると、自動で英語翻訳してから送信します（Gemini / Alibaba は日本語のまま直接理解します）。</span>
@@ -9536,7 +9793,7 @@
     <div class="myChar_modalHeader">
       <div class="myChar_modalTitle" id="myChar_modalTitle">👤 マイキャラ管理（My Characters）</div>
       <div style="display:flex; align-items:center; gap:8px;">
-        <button type="button" class="btn btn-secondary btn-xs" onclick="myChar_resetForm()">＋ 新規作成</button>
+        <button type="button" class="btn btn-secondary btn-xs" onclick="myChar_startNewCharacter()">＋ 新規作成</button>
         <button type="button" class="btn btn-outline btn-xs" onclick="myChar_closeModal()">✕ 閉じる</button>
       </div>
     </div>
@@ -9551,7 +9808,7 @@
       </div>
 
       <!-- Right: Create / Edit Form -->
-      <div class="myChar_sectionCard">
+      <div id="myChar_formCard" class="myChar_sectionCard">
         <div class="myChar_sectionHead">
           <span id="myChar_formTitle">新規マイキャラ登録</span>
           <button type="button" id="myChar_cancelEditBtn" class="btn btn-outline btn-xs" style="display:none;" onclick="myChar_resetForm()">編集キャンセル</button>
@@ -9559,18 +9816,18 @@
 
         <div>
           <label for="myChar_nameInput" class="myChar_fieldLabel">キャラクター名（必須）</label>
-          <input type="text" id="myChar_nameInput" class="input-field" maxlength="40" placeholder="例：太郎 / さくら / 主人公A">
+          <input type="text" id="myChar_nameInput" class="input-field" maxlength="40" placeholder="例：Rei / ミナト / Luna（モデル・キャラ名）">
         </div>
 
         <div>
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
-            <label class="myChar_fieldLabel" style="margin-bottom:0;">参照写真（1〜5枚・自動896px WebP圧縮）</label>
-            <span id="myChar_imgCountBadge" class="myChar_badge">0 / 5 枚</span>
+            <label class="myChar_fieldLabel" style="margin-bottom:0;">参照写真（1〜10枚・自動896px WebP圧縮）</label>
+            <span id="myChar_imgCountBadge" class="myChar_badge">0 / 10 枚</span>
           </div>
-          <div id="myChar_dropZone" class="myChar_dropZone" onclick="document.getElementById('myChar_fileInput').click()">
+          <label id="myChar_dropZone" for="myChar_fileInput" class="myChar_dropZone">
             <div style="font-size:0.8rem; font-weight:600; color:#e0e7ff;">📷 写真を選択 または ここにドラッグ＆ドロップ</div>
-            <div style="font-size:0.71rem; color:var(--text-muted); margin-top:3px;">正面・斜め・笑顔など別角度の写真を2〜5枚登録すると顔の再現精度が上がります</div>
-          </div>
+            <div style="font-size:0.71rem; color:var(--text-muted); margin-top:3px;">三面図・別角度・表情など最大10枚保管可能（生成時は先頭から最大5枚／編集は4枚を自動送信）</div>
+          </label>
           <input type="file" id="myChar_fileInput" accept="image/*" multiple style="display:none;" onchange="myChar_handleFileInput(event)">
           <div id="myChar_imgGrid" class="myChar_imgGrid" style="margin-top:8px;"></div>
           <div class="myChar_turnaroundBar">
@@ -9595,13 +9852,13 @@
             <label for="myChar_identityInput" class="myChar_fieldLabel" style="margin-bottom:0;">外見プロファイル（Identity Anchor / 英語推奨）</label>
             <button type="button" id="myChar_extractBtn" class="btn btn-secondary btn-xs" onclick="myChar_extractIdentityProfile()">✨ 外見プロファイルをAI抽出</button>
           </div>
-          <textarea id="myChar_identityInput" class="input-field" rows="4" placeholder="写真からAI自動抽出するか、英語で顔立ち・髪型・肌色・年齢感などを入力（手動編集可）"></textarea>
+          <textarea id="myChar_identityInput" class="input-field" rows="4" placeholder="写真を登録して「AI抽出」を押すか、外見の特徴を英語で入力（例：Japanese woman in her mid-20s, sleek dark bob hair, soft almond eyes, minimalist natural makeup）"></textarea>
           <div id="myChar_extractStatus" style="font-size:0.71rem; color:#93c5fd; margin-top:4px; display:none;"></div>
         </div>
 
         <div>
           <label for="myChar_noteInput" class="myChar_fieldLabel">補足メモ（任意：よく着る服・雰囲気など）</label>
-          <input type="text" id="myChar_noteInput" class="input-field" maxlength="140" placeholder="例：黒のカジュアルジャケット、落ち着いた雰囲気">
+          <input type="text" id="myChar_noteInput" class="input-field" maxlength="140" placeholder="例：モノトーンのミニマルコーデ、柔らかな自然光が似合う雰囲気">
         </div>
 
         <label style="display:flex; align-items:center; gap:6px; font-size:0.74rem; color:var(--text-muted); cursor:pointer;">
@@ -9613,6 +9870,20 @@
           <button type="button" id="myChar_saveBtn" class="btn btn-primary btn-sm" onclick="myChar_saveForm()">💾 マイキャラを保存</button>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Dark My Character Picker Modal -->
+<div class="modal-backdrop" id="myChar_pickerModal" onclick="if(event.target===this) myChar_closePicker()">
+  <div class="myChar_pickerBox" role="dialog" aria-modal="true" aria-labelledby="myChar_pickerTitle">
+    <div class="myChar_pickerHeader">
+      <div class="myChar_pickerTitle" id="myChar_pickerTitle">👤 マイキャラを選択</div>
+      <button type="button" class="btn btn-outline btn-xs" onclick="myChar_closePicker()">✕ 閉じる</button>
+    </div>
+    <div id="myChar_pickerList" class="myChar_pickerList"></div>
+    <div class="myChar_pickerFooter">
+      <button type="button" class="btn btn-secondary btn-xs" onclick="myChar_openManagerFromPicker()">⚙ マイキャラ管理・新規登録</button>
     </div>
   </div>
 </div>
@@ -10356,6 +10627,7 @@ let appState = {
   inpaintSource: null,
   inpaintResult: null,
   scenes: [],
+  myCharacters: [],
   favorites: {},
 
   aiProvider: 'alibaba',
@@ -22490,6 +22762,9 @@ function selectInpaintEngine(engine) {
   if (strengthBox) {
     strengthBox.classList.toggle('is-dimmed', !isDiffusion);
   }
+  if (typeof myChar_updateInpaintNotice === 'function') {
+    myChar_updateInpaintNotice();
+  }
 }
 
 function onInpaintStrengthInput(val) {
@@ -24385,7 +24660,8 @@ window.addEventListener('keydown', (e) => {
     inpaintModal: closeInpaintModal,
     hybridUpscaleModal: closeHybridUpscaleModal,
     abCompareModal: closeAbCompareModal,
-    myChar_modal: myChar_closeModal
+    myChar_modal: myChar_closeModal,
+    myChar_pickerModal: myChar_closePicker
   }[topModal.id];
   if (closer) closer();
   else topModal.classList.remove('open');
@@ -31020,7 +31296,8 @@ async function nb3Svg_applyPngToPreview() {
 /* ==========================================================================
    MY CHARACTERS (マイキャラ機能 Step 1) - Scoped myChar_ Module
    ========================================================================== */
-const myChar_MAX_IMAGES = 5;
+const myChar_MAX_IMAGES = 10;
+const myChar_STUDIO_MAX_REFS = 5;
 const myChar_EDIT_MAX_REFS = 4;
 const myChar_IMG_MAX_EDGE = 896;
 const myChar_THUMB_MAX_EDGE = 256;
@@ -31182,7 +31459,7 @@ function myChar_applyToStudioRequest({ pid, modelId, prompt, ref1, ref2 }) {
   const isNb3 = pid === 'gemini' && typeof isNanoBanana3Model === 'function' && isNanoBanana3Model(modelId);
 
   if (isNb3 && Array.isArray(char.images) && char.images.length > 0) {
-    const extraRefImages = char.images.slice(0, myChar_MAX_IMAGES).map(x => x.dataUrl).filter(Boolean);
+    const extraRefImages = char.images.slice(0, myChar_STUDIO_MAX_REFS).map(x => x.dataUrl).filter(Boolean);
     if (extraRefImages.length > 0) {
       const existingCount = (ref1 ? 1 : 0) + (ref2 ? 1 : 0);
       const startIdx = existingCount + 1;
@@ -31299,37 +31576,52 @@ function myChar_bindDropZone() {
   });
 }
 
+function myChar_getEmptyLabel(ctx) {
+  if (ctx === 'editor') return 'マイキャラを選択…';
+  if (ctx === 'inpaint') return 'なし（通常修正）';
+  return 'なし（使用しない）';
+}
+
 function myChar_refreshAllUI() {
-  const list = Array.isArray(appState.myCharacters) ? appState.myCharacters : [];
   // Clear stale selections if deleted
   if (myChar_state.studioSelectedId && !myChar_getById(myChar_state.studioSelectedId)) myChar_state.studioSelectedId = '';
   if (myChar_state.editorSelectedId && !myChar_getById(myChar_state.editorSelectedId)) myChar_state.editorSelectedId = '';
   if (myChar_state.inpaintSelectedId && !myChar_getById(myChar_state.inpaintSelectedId)) myChar_state.inpaintSelectedId = '';
 
-  const populateSelect = (elId, selectedId, emptyLabel) => {
-    const sel = document.getElementById(elId);
-    if (!sel) return;
-    sel.innerHTML = `<option value="">${escapeHtml(emptyLabel)}</option>` +
-      list.map(c => `<option value="${escapeAttr(c.id)}">${escapeHtml(c.name)} (${(c.images || []).length}枚)</option>`).join('');
-    sel.value = selectedId || '';
-  };
-
-  populateSelect('myChar_studioSelect', myChar_state.studioSelectedId, 'なし（使用しない）');
-  populateSelect('myChar_editorSelect', myChar_state.editorSelectedId, 'マイキャラを選択…');
-  populateSelect('myChar_inpaintSelect', myChar_state.inpaintSelectedId, 'なし（通常修正）');
-
   myChar_syncBarVisuals('studio', myChar_state.studioSelectedId);
   myChar_syncBarVisuals('editor', myChar_state.editorSelectedId);
   myChar_syncBarVisuals('inpaint', myChar_state.inpaintSelectedId);
   myChar_updateStudioNotice();
+  myChar_updateInpaintNotice();
   myChar_updateBackupMetaBadge();
   myChar_renderList();
+  const pickerModal = document.getElementById('myChar_pickerModal');
+  if (pickerModal && pickerModal.classList.contains('open')) {
+    myChar_renderPickerList(myChar_state.pickerContext || 'studio');
+  }
 }
 
 function myChar_syncBarVisuals(ctx, selectedId) {
   const char = myChar_getById(selectedId);
+  const triggerBtn = document.getElementById(`myChar_${ctx}Trigger`);
+  const labelEl = document.getElementById(`myChar_${ctx}TriggerLabel`);
+  const countEl = document.getElementById(`myChar_${ctx}TriggerCount`);
   const thumbEl = document.getElementById(`myChar_${ctx}Thumb`);
   const clearBtn = document.getElementById(`myChar_${ctx}ClearBtn`);
+  if (triggerBtn) triggerBtn.classList.toggle('is-selected', !!char);
+  if (labelEl) {
+    labelEl.textContent = char ? char.name : myChar_getEmptyLabel(ctx);
+    labelEl.classList.toggle('is-placeholder', !char);
+  }
+  if (countEl) {
+    if (char) {
+      countEl.textContent = `${(char.images || []).length}枚`;
+      countEl.style.display = '';
+    } else {
+      countEl.textContent = '';
+      countEl.style.display = 'none';
+    }
+  }
   if (thumbEl) {
     if (char && (char.thumbnail || char.images?.[0]?.dataUrl)) {
       thumbEl.src = char.thumbnail || char.images[0].dataUrl;
@@ -31355,10 +31647,21 @@ function myChar_syncBarVisuals(ctx, selectedId) {
   if (ctx === 'inpaint') {
     const modeRow = document.getElementById('myChar_inpaintModeRow');
     if (modeRow) modeRow.classList.toggle('visible', !!char);
-    const noticeEl = document.getElementById('myChar_inpaintNotice');
-    if (noticeEl) noticeEl.classList.toggle('visible', !!char);
+    myChar_updateInpaintNotice();
     myChar_updateInpaintMaskBadge();
   }
+}
+
+function myChar_updateInpaintNotice() {
+  const noticeEl = document.getElementById('myChar_inpaintNotice');
+  if (!noticeEl) return;
+  const char = myChar_getSelected('inpaint');
+  if (!char) {
+    noticeEl.classList.remove('visible');
+    return;
+  }
+  const isGemini = (appState.inpaintEngine || 'gemini') === 'gemini';
+  noticeEl.classList.toggle('visible', !isGemini);
 }
 
 function myChar_updateStudioNotice() {
@@ -31395,8 +31698,95 @@ function myChar_clearSelection(ctx) {
   if (ctx === 'studio') myChar_onStudioSelectChange('');
   else if (ctx === 'editor') myChar_onEditorSelectChange('');
   else if (ctx === 'inpaint') myChar_onInpaintSelectChange('');
-  const sel = document.getElementById(`myChar_${ctx}Select`);
-  if (sel) sel.value = '';
+}
+
+function myChar_openPicker(ctx = 'studio') {
+  myChar_state.pickerContext = ctx || 'studio';
+  const titleEl = document.getElementById('myChar_pickerTitle');
+  if (titleEl) {
+    titleEl.textContent = ctx === 'inpaint'
+      ? '👤 部分修正で使うマイキャラを選択'
+      : (ctx === 'editor' ? '👤 画像編集で使うマイキャラを選択' : '👤 マイキャラを選択');
+  }
+  myChar_renderPickerList(myChar_state.pickerContext);
+  const modal = document.getElementById('myChar_pickerModal');
+  if (modal) modal.classList.add('open');
+}
+
+function myChar_closePicker() {
+  const modal = document.getElementById('myChar_pickerModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function myChar_selectFromPicker(id) {
+  const ctx = myChar_state.pickerContext || 'studio';
+  if (ctx === 'editor') myChar_onEditorSelectChange(id || '');
+  else if (ctx === 'inpaint') myChar_onInpaintSelectChange(id || '');
+  else myChar_onStudioSelectChange(id || '');
+  myChar_closePicker();
+  const c = id ? myChar_getById(id) : null;
+  if (c) showToast(`マイキャラ「${c.name}」を選択しました`);
+}
+
+function myChar_openManagerFromPicker(startNew = false) {
+  const ctx = myChar_state.pickerContext || 'studio';
+  myChar_closePicker();
+  myChar_openModal(ctx);
+  if (startNew) {
+    setTimeout(() => myChar_startNewCharacter(), 60);
+  }
+}
+
+function myChar_renderPickerList(ctx = 'studio') {
+  const container = document.getElementById('myChar_pickerList');
+  if (!container) return;
+  const list = Array.isArray(appState.myCharacters) ? appState.myCharacters : [];
+  const currentId = ctx === 'editor'
+    ? myChar_state.editorSelectedId
+    : (ctx === 'inpaint' ? myChar_state.inpaintSelectedId : myChar_state.studioSelectedId);
+  const noneLabel = myChar_getEmptyLabel(ctx);
+  const noneSub = ctx === 'inpaint' ? 'マイキャラを使わず通常通り部分修正する' : 'マイキャラを指定せずに生成する';
+
+  let htmlStr = `
+    <button type="button" class="myChar_pickerOption ${!currentId ? 'active' : ''}" onclick="myChar_selectFromPicker('')">
+      <div class="myChar_pickerAvatar">∅</div>
+      <div class="myChar_pickerOptBody">
+        <div class="myChar_pickerOptName">${escapeHtml(noneLabel)}</div>
+        <div class="myChar_pickerOptMeta">${escapeHtml(noneSub)}</div>
+      </div>
+      <span class="myChar_pickerCheck" aria-hidden="true">✓</span>
+    </button>`;
+
+  if (!list.length) {
+    htmlStr += `
+      <div class="myChar_emptyState" style="margin-top:4px;">
+        まだマイキャラが登録されていません。<br>
+        <button type="button" class="btn btn-primary btn-xs" style="margin-top:10px;" onclick="myChar_openManagerFromPicker(true)">＋ 新規マイキャラを登録する</button>
+      </div>`;
+  } else {
+    htmlStr += list.map(c => {
+      const thumb = c.thumbnail || c.images?.[0]?.dataUrl || '';
+      const imgCount = (c.images || []).length;
+      const hasProfile = !!(c.identityProfile && c.identityProfile.trim());
+      const isSel = currentId === c.id;
+      const avatarHtml = thumb
+        ? `<img class="myChar_pickerAvatar" src="${escapeAttr(thumb)}" alt="${escapeAttr(c.name)}">`
+        : `<div class="myChar_pickerAvatar">👤</div>`;
+      return `
+        <button type="button" class="myChar_pickerOption ${isSel ? 'active' : ''}" onclick="myChar_selectFromPicker('${escapeAttr(c.id)}')">
+          ${avatarHtml}
+          <div class="myChar_pickerOptBody">
+            <div class="myChar_pickerOptName">${escapeHtml(c.name)}</div>
+            <div class="myChar_pickerOptMeta">
+              <span class="myChar_badge">${imgCount}枚</span>
+              <span class="myChar_badge ${hasProfile ? 'ok' : 'warn'}">${hasProfile ? 'プロファイル済' : 'プロファイル未抽出'}</span>
+            </div>
+          </div>
+          <span class="myChar_pickerCheck" aria-hidden="true">✓</span>
+        </button>`;
+    }).join('');
+  }
+  container.innerHTML = htmlStr;
 }
 
 function myChar_setCompositeMode(ctx, mode) {
@@ -31439,7 +31829,7 @@ function myChar_renderList() {
   if (!container) return;
 
   if (!list.length) {
-    container.innerHTML = '<div class="myChar_emptyState">まだマイキャラが登録されていません。<br>右側のフォームから写真1〜5枚を登録してください。</div>';
+    container.innerHTML = '<div class="myChar_emptyState">まだマイキャラが登録されていません。<br>フォームから写真1〜10枚を登録してください。</div>';
     return;
   }
 
@@ -31478,12 +31868,27 @@ function myChar_selectFromModal(id) {
   if (ctx === 'editor') myChar_onEditorSelectChange(id);
   else if (ctx === 'inpaint') myChar_onInpaintSelectChange(id);
   else myChar_onStudioSelectChange(id);
-  const sel = document.getElementById(`myChar_${ctx}Select`);
-  if (sel) sel.value = id;
   myChar_renderList();
   const c = myChar_getById(id);
   if (c) showToast(`マイキャラ「${c.name}」を選択しました`);
   myChar_closeModal();
+}
+
+function myChar_scrollToFormCard() {
+  const card = document.getElementById('myChar_formCard');
+  if (!card) return;
+  try {
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (_) {}
+  card.classList.remove('myChar_cardPulse');
+  void card.offsetWidth;
+  card.classList.add('myChar_cardPulse');
+}
+
+function myChar_startNewCharacter() {
+  myChar_resetForm();
+  myChar_scrollToFormCard();
+  showToast('新規マイキャラ登録フォームを表示しました');
 }
 
 function myChar_resetForm() {
@@ -31524,6 +31929,7 @@ function myChar_loadIntoForm(id) {
   myChar_discardTurnaroundSheet();
   myChar_resetExtractBtnCue();
   myChar_renderDraftImages();
+  myChar_scrollToFormCard();
 }
 
 async function myChar_handleFileInput(event) {
@@ -31609,7 +32015,7 @@ async function myChar_extractIdentityProfile(silent = false) {
 
   try {
     const parts = [];
-    for (const item of myChar_state.draftImages.slice(0, myChar_MAX_IMAGES)) {
+    for (const item of myChar_state.draftImages.slice(0, myChar_STUDIO_MAX_REFS)) {
       const m = item.dataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
       if (m) parts.push({ inlineData: { mimeType: m[1], data: m[2] } });
     }
@@ -31851,6 +32257,11 @@ async function myChar_runEditorComposite() {
     if (beforeEl) beforeEl.src = baseDataUrl;
     if (afterEl) afterEl.src = outDataUrl;
     if (resultArea) resultArea.classList.add('visible');
+    const unitCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost(appState.geminiImageSize || '1K') : 0.034;
+    appState.genCount = (Number(appState.genCount) || 0) + 1;
+    appState.estCost = (Number(appState.estCost) || 0) + unitCost;
+    if (typeof saveMeta === 'function') saveMeta();
+    if (typeof updateStatsUI === 'function') updateStatsUI();
     myChar_setEditorStatus(`完了しました（${outW}×${outH}px）`);
     showToast(`マイキャラ「${char.name}」の${modeLabel}が完了しました！`);
   } catch (e) {
@@ -31860,7 +32271,7 @@ async function myChar_runEditorComposite() {
     showToast('マイキャラ合成・差し替えに失敗しました', true);
   } finally {
     myChar_state.editorBusy = false;
-    if (execBtn) { execBtn.disabled = false; execBtn.textContent = '👤 マイキャラ合成・差し替えを実行（NB3）'; }
+    if (execBtn) { execBtn.disabled = false; execBtn.textContent = '👤 マイキャラ合成を実行（NB3）'; }
   }
 }
 
@@ -31976,6 +32387,7 @@ async function myChar_saveEditorResultToGallery() {
     appState.scenes.unshift(newScene);
     res.saved = true;
     if (typeof renderGallery === 'function') renderGallery();
+    if (typeof updateStatsUI === 'function') updateStatsUI();
     showToast('ギャラリーに保存しました！');
   } catch (e) {
     showToast('ギャラリー保存に失敗しました: ' + (e.message || e), true);
@@ -32032,14 +32444,53 @@ async function myChar_openMaskInpaintFromEditor() {
   if (editorCharId && myChar_getById(editorCharId)) {
     myChar_state.inpaintSelectedId = editorCharId;
     myChar_state.inpaintMode = editorMode;
-    const sel = document.getElementById('myChar_inpaintSelect');
-    if (sel) sel.value = editorCharId;
+
     myChar_setCompositeMode('inpaint', editorMode);
     myChar_syncBarVisuals('inpaint', editorCharId);
   }
   if (editorPrompt) {
     const inp = document.getElementById('inpaintPromptInput');
     if (inp) inp.value = editorPrompt;
+  }
+}
+
+async function myChar_openMaskInpaintFromSubjectRef() {
+  const dataUrl = appState.refImageDataUrl;
+  if (!dataUrl) {
+    showToast('スポット参照（キャラ・被写体固定）の画像がセットされていません', true);
+    return;
+  }
+  const rawLabel = appState.refImageLabel || 'スポット参照画像';
+  const cleanTitle = rawLabel.replace(/^[🎨👤🖼️\s]+/, '').trim() || 'スポット参照画像';
+  const studioCharId = myChar_state.studioSelectedId && myChar_getById(myChar_state.studioSelectedId)
+    ? myChar_state.studioSelectedId
+    : (myChar_state.inpaintSelectedId && myChar_getById(myChar_state.inpaintSelectedId) ? myChar_state.inpaintSelectedId : '');
+
+  await openInpaintModal('reference', {
+    refSlot: 'subject',
+    dataUrl,
+    label: rawLabel,
+    title: cleanTitle,
+    category: appState.saveCategory || 'portrait',
+    filenameBase: 'ref_subject'
+  });
+
+  if (typeof selectInpaintEngine === 'function') {
+    selectInpaintEngine('gemini');
+  }
+
+  const mode = myChar_state.inpaintMode || 'replace';
+  myChar_state.inpaintSelectedId = studioCharId;
+  myChar_setCompositeMode('inpaint', mode);
+  myChar_syncBarVisuals('inpaint', studioCharId);
+
+  if (studioCharId) {
+    const c = myChar_getById(studioCharId);
+    showToast(`対象写真を固定し、マイキャラ「${c ? c.name : ''}」をセットしました。マスクを塗って実行してください`);
+  } else if (Array.isArray(appState.myCharacters) && appState.myCharacters.length > 0) {
+    showToast('対象写真を固定しました。マイキャラを選び、マスクを塗って実行してください');
+  } else {
+    showToast('対象写真を固定しました。「管理」からマイキャラを登録して適用できます');
   }
 }
 
@@ -32060,8 +32511,8 @@ function myChar_updateTurnaroundBtn() {
     btn.title = '先に参照写真を1枚以上追加してください';
   } else if (count >= myChar_MAX_IMAGES) {
     btn.disabled = true;
-    btn.textContent = '✨ 三面図を自動生成（上限5枚のため追加不可）';
-    btn.title = '上限5枚のため追加不可';
+    btn.textContent = `✨ 三面図を自動生成（上限${myChar_MAX_IMAGES}枚のため追加不可）`;
+    btn.title = `上限${myChar_MAX_IMAGES}枚のため追加不可`;
   } else {
     btn.disabled = false;
     btn.textContent = '✨ 三面図を自動生成（Nano Banana 3）';
@@ -32118,7 +32569,7 @@ async function myChar_generateTurnaroundSheet() {
     return;
   }
   if (imgs.length >= myChar_MAX_IMAGES) {
-    showToast('上限5枚のため追加不可です（不要な写真を1枚削除してください）', true);
+    showToast(`上限${myChar_MAX_IMAGES}枚のため追加不可です（不要な写真を1枚削除してください）`, true);
     return;
   }
   const apiKey = (typeof getActiveApiKey === 'function' ? getActiveApiKey('gemini') : appState.geminiApiKey || '').trim();
@@ -32186,9 +32637,11 @@ async function myChar_generateTurnaroundSheet() {
     if (previewImg) previewImg.src = outDataUrl;
     if (box) box.classList.add('visible');
 
-    if (typeof recordGenCost === 'function') {
-      try { recordGenCost('gemini', modelId, 1, '1K'); } catch (_) {}
-    }
+    const turnaroundCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost('1K') : 0.034;
+    appState.genCount = (Number(appState.genCount) || 0) + 1;
+    appState.estCost = (Number(appState.estCost) || 0) + turnaroundCost;
+    if (typeof saveMeta === 'function') saveMeta();
+    if (typeof updateStatsUI === 'function') updateStatsUI();
     myChar_setTurnaroundStatus('✓ 三面図を生成しました。内容を確認し「参照画像に追加」または「再生成」を選んでください。');
     showToast('三面図を生成しました');
   } catch (e) {
@@ -32208,7 +32661,7 @@ async function myChar_acceptTurnaroundSheet() {
   const rawUrl = myChar_state.turnaroundPreviewDataUrl;
   if (!rawUrl) return;
   if ((myChar_state.draftImages || []).length >= myChar_MAX_IMAGES) {
-    showToast('上限5枚のため追加不可です', true);
+    showToast(`上限${myChar_MAX_IMAGES}枚のため追加不可です`, true);
     return;
   }
   try {
