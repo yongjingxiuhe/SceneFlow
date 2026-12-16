@@ -9268,6 +9268,196 @@ textarea.input-field {
     gap: 8px;
     margin-top: 12px;
   }
+
+  /* =========================================================
+     GEMINI MONTHLY USAGE TRACKER (SETTINGS)
+     ========================================================= */
+  .gemini-usage-box {
+    margin-top: 16px;
+    padding: 14px 15px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.014) 100%);
+    border: 1px solid rgba(110, 168, 254, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+  .gemini-usage-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .gemini-usage-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.01em;
+  }
+  .gemini-usage-month-badge {
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(110, 168, 254, 0.14);
+    border: 1px solid rgba(110, 168, 254, 0.28);
+    color: #9ec5fe;
+  }
+  .gemini-usage-amount {
+    font-size: 0.92rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+  }
+  .gemini-usage-amount-limit {
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .gemini-usage-bar-track {
+    position: relative;
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .gemini-usage-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #34d399 0%, #3b82f6 100%);
+    transition: width 0.3s ease, background 0.25s ease;
+  }
+  .gemini-usage-bar-fill.is-warn {
+    background: linear-gradient(90deg, #f59e0b 0%, #f97316 100%);
+  }
+  .gemini-usage-bar-fill.is-danger {
+    background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+  }
+  .gemini-usage-rem {
+    font-size: 0.74rem;
+    line-height: 1.48;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+  }
+  .gemini-usage-rem.is-warn {
+    color: #fbbf24;
+  }
+  .gemini-usage-rem.is-danger {
+    color: #f87171;
+    font-weight: 600;
+  }
+  .gemini-usage-details {
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 6px 10px;
+  }
+  .gemini-usage-details summary {
+    cursor: pointer;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .gemini-usage-details summary::-webkit-details-marker {
+    display: none;
+  }
+  .gemini-usage-details summary::after {
+    content: '▾';
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+  }
+  .gemini-usage-details[open] summary::after {
+    transform: rotate(180deg);
+  }
+  .gemini-usage-grid {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 12px;
+    font-size: 0.71rem;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 520px) {
+    .gemini-usage-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .gemini-usage-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    color: var(--text-secondary);
+  }
+  .gemini-usage-row-val {
+    color: var(--text-primary);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .gemini-usage-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .gemini-usage-actions .btn {
+    flex: 1 1 auto;
+    min-width: 112px;
+    font-size: 0.71rem;
+    padding: 6px 9px;
+    justify-content: center;
+  }
+  .gemini-usage-inline-editor {
+    display: none;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.62);
+    border: 1px solid rgba(110, 168, 254, 0.28);
+  }
+  .gemini-usage-inline-editor.open {
+    display: block;
+  }
+  .gemini-usage-inline-label {
+    display: block;
+    font-size: 0.71rem;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .gemini-usage-inline-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .gemini-usage-inline-row input[type="number"] {
+    flex: 1 1 110px;
+    min-width: 90px;
+    padding: 6px 9px;
+    font-size: 0.78rem;
+  }
+  .gemini-usage-note {
+    font-size: 0.67rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+    margin: 0;
+  }
 </style>
 </head>
 <body>
@@ -11352,6 +11542,68 @@ textarea.input-field {
             <input type="number" id="runpodCustomModelCost" class="form-input form-input-cost" step="0.001" min="0" placeholder="単価 $/枚（任意）">
             <button type="button" class="btn btn-accent btn-sm" onclick="addCustomModel('runpod')">追加</button>
           </div>
+        </div>
+
+        <!-- GEMINI MONTHLY USAGE TRACKER -->
+        <div class="gemini-usage-box" id="geminiUsageTrackerBox">
+          <div class="gemini-usage-title-row">
+            <div class="gemini-usage-title">
+              <span>Gemini 月間利用枠（推定）</span>
+              <span class="gemini-usage-month-badge" id="geminiUsageMonthLabel">----年--月</span>
+            </div>
+            <div class="gemini-usage-amount">
+              <span id="geminiUsageSpentLabel">$0.00</span>
+              <span class="gemini-usage-amount-limit">/ <span id="geminiUsageLimitLabel">$10.00</span></span>
+            </div>
+          </div>
+
+          <div class="gemini-usage-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="geminiUsageProgressTrack">
+            <div class="gemini-usage-bar-fill" id="geminiUsageProgressFill"></div>
+          </div>
+
+          <div class="gemini-usage-rem" id="geminiUsageRemainingLabel">
+            残り約 $10.00（1K生成 あと約285回 / 4Kアップスケール あと約86回）
+          </div>
+
+          <details class="gemini-usage-details" id="geminiUsageBreakdownDetails">
+            <summary>
+              <span>機能別 実行回数・内訳</span>
+              <span id="geminiUsageTotalCountLabel" style="font-weight:500; color:var(--text-muted); margin-right:6px;">計 0回</span>
+            </summary>
+            <div class="gemini-usage-grid" id="geminiUsageBreakdownGrid"></div>
+          </details>
+
+          <div class="gemini-usage-actions">
+            <button type="button" class="btn btn-sm" onclick="geminiUsage_toggleEditor('calibrate')">実測値に合わせる</button>
+            <button type="button" class="btn btn-sm" onclick="geminiUsage_toggleEditor('limit')">上限変更</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="geminiUsage_resetCurrentMonth()">今月をリセット</button>
+          </div>
+
+          <div class="gemini-usage-inline-editor" id="geminiUsageCalibrateEditor">
+            <label class="gemini-usage-inline-label" for="geminiUsageCalibrateInput">
+              Google Cloud コンソール上の今月の実測利用額（USD）を入力してください。差額を手動補正として反映します。
+            </label>
+            <div class="gemini-usage-inline-row">
+              <input type="number" id="geminiUsageCalibrateInput" class="form-input" step="0.01" min="0" placeholder="例: 2.45">
+              <button type="button" class="btn btn-accent btn-sm" onclick="geminiUsage_applyCalibration()">反映</button>
+              <button type="button" class="btn btn-sm" onclick="geminiUsage_closeEditors()">キャンセル</button>
+            </div>
+          </div>
+
+          <div class="gemini-usage-inline-editor" id="geminiUsageLimitEditor">
+            <label class="gemini-usage-inline-label" for="geminiUsageLimitInput">
+              月間上限額（USD・初期値 $10.00）を入力してください。月が替わっても設定は引き継がれます。
+            </label>
+            <div class="gemini-usage-inline-row">
+              <input type="number" id="geminiUsageLimitInput" class="form-input" step="0.5" min="0.01" placeholder="10.00">
+              <button type="button" class="btn btn-accent btn-sm" onclick="geminiUsage_applyBudgetLimit()">保存</button>
+              <button type="button" class="btn btn-sm" onclick="geminiUsage_closeEditors()">キャンセル</button>
+            </div>
+          </div>
+
+          <p class="gemini-usage-note">
+            ※アプリ内実行からの推定値です。正確な残高は Google Cloud コンソール（お支払い ＞ レポート）で確認してください。
+          </p>
         </div>
 
         <!-- SHARED CORS PROXY -->
@@ -18527,6 +18779,7 @@ async function executeTweakGeneration() {
       || await detectImageHasAlpha(dataUrl);
     appState.genCount += 1;
     appState.estCost += getModelUnitCost(modelObj);
+    if (pid === 'gemini' && typeof geminiUsage_record === 'function') geminiUsage_record('generate');
     saveMeta();
     updateStatsUI();
 
@@ -18737,6 +18990,7 @@ async function generateScene(seedOverride = null, triggerBtnId = null) {
         || await detectImageHasAlpha(dataUrl);
       appState.genCount += 1;
       appState.estCost += getModelUnitCost(modelObj);
+      if (pid === 'gemini' && typeof geminiUsage_record === 'function') geminiUsage_record('generate');
       saveMeta();
       updateStatsUI();
 
@@ -25302,6 +25556,7 @@ function switchView(viewName, opts = {}) {
   if (viewName === 'editor') renderEditorPreviewStage();
   if (viewName === 'vault') { renderPromptVault(); renderTemplateLibrary(); }
   if (viewName === 'gallery') renderGallery();
+  if (viewName === 'settings' && typeof geminiUsage_renderUI === 'function') geminiUsage_renderUI();
   updateGlobalBackButtonUI();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -27027,6 +27282,7 @@ async function runGeminiInpaint(sourceDataUrl, maskDataUrl, promptText, onStatus
     : (modelObj && typeof modelObj.estCost === 'number' ? modelObj.estCost : 0.034);
   appState.genCount += 1;
   appState.estCost += unitCost;
+  if (typeof geminiUsage_record === 'function') geminiUsage_record('generate');
   saveMeta();
   updateStatsUI();
 
@@ -28468,6 +28724,7 @@ async function runGeminiNanoBanana3Upscale(dataUrl, targetTier, onStatus) {
     totalCost += getNb3ResolutionCost('2K');
     appState.genCount += 1;
     appState.estCost += getNb3ResolutionCost('2K');
+    if (typeof geminiUsage_record === 'function') geminiUsage_record('upscale_2k');
     saveMeta();
     updateStatsUI();
 
@@ -28476,6 +28733,7 @@ async function runGeminiNanoBanana3Upscale(dataUrl, targetTier, onStatus) {
     totalCost += getNb3ResolutionCost('8K');
     appState.genCount += 1;
     appState.estCost += getNb3ResolutionCost('8K');
+    if (typeof geminiUsage_record === 'function') geminiUsage_record('upscale_8k');
     saveMeta();
     updateStatsUI();
   } else {
@@ -28484,6 +28742,10 @@ async function runGeminiNanoBanana3Upscale(dataUrl, targetTier, onStatus) {
     totalCost = getNb3ResolutionCost(targetTier);
     appState.genCount += 1;
     appState.estCost += totalCost;
+    if (typeof geminiUsage_record === 'function') {
+      const tierKey = 'upscale_' + String(targetTier || '2K').toLowerCase();
+      geminiUsage_record(tierKey);
+    }
     saveMeta();
     updateStatsUI();
   }
@@ -29439,6 +29701,7 @@ async function generateDraftGrid() {
       const img = await loadImage(dataUrl);
       appState.genCount += 1;
       appState.estCost += getModelUnitCost(resolved.model);
+      if (pid === 'gemini' && typeof geminiUsage_record === 'function') geminiUsage_record('generate');
       saveMeta();
       updateStatsUI();
       appState.draftGrid.items[slotIdx] = {
@@ -29677,6 +29940,7 @@ async function retryDraftSlot(slotIdx) {
     const img = await loadImage(dataUrl);
     appState.genCount += 1;
     appState.estCost += unitCost;
+    if (pid === 'gemini' && typeof geminiUsage_record === 'function') geminiUsage_record('generate');
     saveMeta();
     updateStatsUI();
     g.items[slotIdx] = {
@@ -30128,6 +30392,7 @@ async function executeRefine() {
     const img = await loadImage(dataUrl);
     appState.genCount += 1;
     appState.estCost += resolved.unitCost;
+    if (pid === 'gemini' && typeof geminiUsage_record === 'function') geminiUsage_record('generate');
     saveMeta();
     updateStatsUI();
 
@@ -30269,6 +30534,7 @@ async function initApp() {
   renderStudioStyleKitBar();
   if (typeof myChar_initUI === 'function') myChar_initUI();
   if (typeof beauty_initUI === 'function') beauty_initUI();
+  if (typeof geminiUsage_renderUI === 'function') geminiUsage_renderUI();
   renderRealismModes();
   renderStylePresets();
   renderRecipePresets();
@@ -34766,6 +35032,7 @@ async function nb3Layer_runDecompose() {
       const unitCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost('1K') : 0.034;
       appState.genCount = (appState.genCount || 0) + 1;
       appState.estCost = (appState.estCost || 0) + (unitCost * loadedLayers.length);
+      if (typeof geminiUsage_record === 'function') geminiUsage_record('layer_split', { layerCount: loadedLayers.length });
       if (typeof saveMeta === 'function') saveMeta();
       if (typeof updateStatsUI === 'function') updateStatsUI();
     } catch (_) {}
@@ -35274,6 +35541,7 @@ async function nb3Svg_runGenerate() {
       const unitCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost(safeSize) : 0.034;
       appState.genCount = (appState.genCount || 0) + 1;
       appState.estCost = (appState.estCost || 0) + unitCost;
+      if (typeof geminiUsage_record === 'function') geminiUsage_record('generate');
       if (typeof saveMeta === 'function') saveMeta();
       if (typeof updateStatsUI === 'function') updateStatsUI();
     } catch (_) {}
@@ -36821,6 +37089,7 @@ async function myChar_runEditorComposite() {
     const unitCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost(appState.geminiImageSize || '1K') : 0.034;
     appState.genCount = (Number(appState.genCount) || 0) + 1;
     appState.estCost = (Number(appState.estCost) || 0) + unitCost;
+    if (typeof geminiUsage_record === 'function') geminiUsage_record('mychar');
     if (typeof saveMeta === 'function') saveMeta();
     if (typeof updateStatsUI === 'function') updateStatsUI();
     myChar_setEditorStatus(`完了しました（${outW}×${outH}px）`);
@@ -37201,6 +37470,7 @@ async function myChar_generateTurnaroundSheet() {
     const turnaroundCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost('1K') : 0.034;
     appState.genCount = (Number(appState.genCount) || 0) + 1;
     appState.estCost = (Number(appState.estCost) || 0) + turnaroundCost;
+    if (typeof geminiUsage_record === 'function') geminiUsage_record('mychar');
     if (typeof saveMeta === 'function') saveMeta();
     if (typeof updateStatsUI === 'function') updateStatsUI();
     myChar_setTurnaroundStatus('✓ 三面図を生成しました。内容を確認し「参照画像に追加」または「再生成」を選んでください。');
@@ -39896,6 +40166,7 @@ async function beauty_runRetouch() {
 
       const unitCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost(appState.geminiImageSize || '1K') : 0.034;
       appState.estCost = (Number(appState.estCost) || 0) + unitCost;
+      if (typeof geminiUsage_record === 'function') geminiUsage_record('beauty');
     }
 
     const [beforeImg, afterImg] = await Promise.all([loadImage(baseDataUrl), loadImage(outDataUrl)]);
@@ -41202,6 +41473,334 @@ async function liquify_applyResult(proceedToAiFinish) {
     if (onlyBtn) onlyBtn.disabled = false;
     if (aiBtn) aiBtn.disabled = false;
   }
+}
+
+/* =========================================================
+   GEMINI MONTHLY $10 USAGE TRACKER MODULE
+   ========================================================= */
+const GEMINI_USAGE_KEY_PREFIX = 'sceneflow_gemini_usage_';
+const GEMINI_USAGE_LIMIT_KEY = 'sceneflow_gemini_budget_limit';
+const GEMINI_USAGE_DEFAULT_LIMIT = 10.00;
+
+const GEMINI_USAGE_UNIT_PRICES = Object.freeze({
+  generate: 0.035,
+  beauty: 0.036,
+  mychar: 0.040,
+  upscale_2k: 0.052,
+  upscale_4k: 0.115,
+  upscale_8k: 0.340,
+  layer_split_per_layer: 0.035,
+  layer_split_default_layers: 4
+});
+
+const GEMINI_USAGE_BREAKDOWN_META = [
+  { key: 'generate', label: '画像生成（1K）' },
+  { key: 'beauty', label: '美顔・スタイル補正' },
+  { key: 'mychar', label: 'マイキャラ合成・追加' },
+  { key: 'upscale_2k', label: 'アップスケール（2K）' },
+  { key: 'upscale_4k', label: 'アップスケール（4K）' },
+  { key: 'upscale_8k', label: 'アップスケール（8K）' },
+  { key: 'layer_split', label: 'レイヤー分解' }
+];
+
+function geminiUsage_getMonthKey(dateObj) {
+  const d = dateObj instanceof Date ? dateObj : new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  return `${y}-${m}`;
+}
+
+function geminiUsage_getStorageKey(monthKey) {
+  return GEMINI_USAGE_KEY_PREFIX + (monthKey || geminiUsage_getMonthKey());
+}
+
+function geminiUsage_createEmptyData() {
+  return {
+    manualOffset: 0.00,
+    counts: {
+      generate: 0,
+      beauty: 0,
+      mychar: 0,
+      upscale_2k: 0,
+      upscale_4k: 0,
+      upscale_8k: 0,
+      layer_split: 0
+    },
+    layerSplitLayers: 0,
+    totalCost: 0.00
+  };
+}
+
+function geminiUsage_computeBaseCost(data) {
+  const c = (data && data.counts) || {};
+  const gen = (Number(c.generate) || 0) * GEMINI_USAGE_UNIT_PRICES.generate;
+  const beauty = (Number(c.beauty) || 0) * GEMINI_USAGE_UNIT_PRICES.beauty;
+  const mychar = (Number(c.mychar) || 0) * GEMINI_USAGE_UNIT_PRICES.mychar;
+  const u2k = (Number(c.upscale_2k) || 0) * GEMINI_USAGE_UNIT_PRICES.upscale_2k;
+  const u4k = (Number(c.upscale_4k) || 0) * GEMINI_USAGE_UNIT_PRICES.upscale_4k;
+  const u8k = (Number(c.upscale_8k) || 0) * GEMINI_USAGE_UNIT_PRICES.upscale_8k;
+  const splitCount = Number(c.layer_split) || 0;
+  const splitLayers = Number.isFinite(Number(data?.layerSplitLayers)) && Number(data.layerSplitLayers) > 0
+    ? Number(data.layerSplitLayers)
+    : (splitCount * GEMINI_USAGE_UNIT_PRICES.layer_split_default_layers);
+  const split = splitLayers * GEMINI_USAGE_UNIT_PRICES.layer_split_per_layer;
+  return gen + beauty + mychar + u2k + u4k + u8k + split;
+}
+
+function geminiUsage_normalizeData(raw) {
+  const base = geminiUsage_createEmptyData();
+  if (raw && typeof raw === 'object') {
+    const manualOffset = Number(raw.manualOffset);
+    base.manualOffset = Number.isFinite(manualOffset) ? manualOffset : 0;
+    if (raw.counts && typeof raw.counts === 'object') {
+      Object.keys(base.counts).forEach((k) => {
+        const v = Number(raw.counts[k]);
+        base.counts[k] = (Number.isFinite(v) && v >= 0) ? Math.floor(v) : 0;
+      });
+    }
+    const rawLayers = Number(raw.layerSplitLayers);
+    if (Number.isFinite(rawLayers) && rawLayers >= 0) {
+      base.layerSplitLayers = Math.floor(rawLayers);
+    } else {
+      base.layerSplitLayers = base.counts.layer_split * GEMINI_USAGE_UNIT_PRICES.layer_split_default_layers;
+    }
+  }
+  const computed = geminiUsage_computeBaseCost(base) + base.manualOffset;
+  base.totalCost = Math.max(0, Math.round(computed * 10000) / 10000);
+  return base;
+}
+
+function geminiUsage_load(monthKey) {
+  const mk = monthKey || geminiUsage_getMonthKey();
+  const key = geminiUsage_getStorageKey(mk);
+  try {
+    const rawStr = localStorage.getItem(key);
+    if (!rawStr) {
+      const fresh = geminiUsage_createEmptyData();
+      try { localStorage.setItem(key, JSON.stringify(fresh)); } catch (_) {}
+      return fresh;
+    }
+    return geminiUsage_normalizeData(JSON.parse(rawStr));
+  } catch (_) {
+    return geminiUsage_createEmptyData();
+  }
+}
+
+function geminiUsage_save(data, monthKey) {
+  const mk = monthKey || geminiUsage_getMonthKey();
+  const normalized = geminiUsage_normalizeData(data);
+  try {
+    localStorage.setItem(geminiUsage_getStorageKey(mk), JSON.stringify(normalized));
+  } catch (_) {}
+  return normalized;
+}
+
+function geminiUsage_getBudgetLimit() {
+  try {
+    const raw = localStorage.getItem(GEMINI_USAGE_LIMIT_KEY);
+    if (raw !== null && raw !== '') {
+      const v = Number(raw);
+      if (Number.isFinite(v) && v > 0) return Math.round(v * 100) / 100;
+    }
+  } catch (_) {}
+  return GEMINI_USAGE_DEFAULT_LIMIT;
+}
+
+function geminiUsage_setBudgetLimit(limitUsd) {
+  const v = Number(limitUsd);
+  if (!Number.isFinite(v) || v <= 0) return geminiUsage_getBudgetLimit();
+  const clean = Math.round(v * 100) / 100;
+  try {
+    localStorage.setItem(GEMINI_USAGE_LIMIT_KEY, String(clean));
+  } catch (_) {}
+  return clean;
+}
+
+function geminiUsage_record(actionType, opts) {
+  const validTypes = ['generate', 'beauty', 'mychar', 'upscale_2k', 'upscale_4k', 'upscale_8k', 'layer_split'];
+  const type = validTypes.includes(actionType) ? actionType : 'generate';
+  const mk = geminiUsage_getMonthKey(opts && opts.date);
+  const data = geminiUsage_load(mk);
+  data.counts[type] = (Number(data.counts[type]) || 0) + 1;
+  if (type === 'layer_split') {
+    const lc = (opts && Number.isFinite(Number(opts.layerCount)) && Number(opts.layerCount) > 0)
+      ? Math.round(Number(opts.layerCount))
+      : GEMINI_USAGE_UNIT_PRICES.layer_split_default_layers;
+    data.layerSplitLayers = (Number(data.layerSplitLayers) || 0) + lc;
+  }
+  const saved = geminiUsage_save(data, mk);
+  geminiUsage_renderUI(mk);
+  return saved;
+}
+
+function geminiUsage_formatMonthJa(monthKey) {
+  const parts = String(monthKey || geminiUsage_getMonthKey()).split('-');
+  if (parts.length !== 2) return monthKey;
+  return `${parts[0]}年${parseInt(parts[1], 10)}月`;
+}
+
+function geminiUsage_formatUsd(val) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return '$0.00';
+  return `$${Math.max(0, n).toFixed(2)}`;
+}
+
+function geminiUsage_renderUI(monthKey) {
+  const box = document.getElementById('geminiUsageTrackerBox');
+  if (!box) return;
+
+  const mk = monthKey || geminiUsage_getMonthKey();
+  const data = geminiUsage_load(mk);
+  const limit = geminiUsage_getBudgetLimit();
+  const spent = Math.max(0, Number(data.totalCost) || 0);
+  const ratio = limit > 0 ? (spent / limit) : 0;
+  const pct = Math.min(100, Math.max(0, ratio * 100));
+
+  const monthEl = document.getElementById('geminiUsageMonthLabel');
+  const spentEl = document.getElementById('geminiUsageSpentLabel');
+  const limitEl = document.getElementById('geminiUsageLimitLabel');
+  const fillEl = document.getElementById('geminiUsageProgressFill');
+  const trackEl = document.getElementById('geminiUsageProgressTrack');
+  const remEl = document.getElementById('geminiUsageRemainingLabel');
+  const totalCountEl = document.getElementById('geminiUsageTotalCountLabel');
+  const gridEl = document.getElementById('geminiUsageBreakdownGrid');
+
+  if (monthEl) monthEl.textContent = geminiUsage_formatMonthJa(mk);
+  if (spentEl) spentEl.textContent = geminiUsage_formatUsd(spent);
+  if (limitEl) limitEl.textContent = geminiUsage_formatUsd(limit);
+
+  if (fillEl) {
+    fillEl.style.width = `${pct.toFixed(1)}%`;
+    fillEl.classList.remove('is-warn', 'is-danger');
+    if (ratio >= 0.90) fillEl.classList.add('is-danger');
+    else if (ratio >= 0.70) fillEl.classList.add('is-warn');
+  }
+  if (trackEl) {
+    trackEl.setAttribute('aria-valuenow', String(Math.round(pct)));
+  }
+
+  if (remEl) {
+    remEl.classList.remove('is-warn', 'is-danger');
+    const diff = limit - spent;
+    if (diff < 0) {
+      remEl.classList.add('is-danger');
+      remEl.textContent = `月間枠を ${geminiUsage_formatUsd(Math.abs(diff))} 超過しています`;
+    } else {
+      if (ratio >= 0.90) remEl.classList.add('is-danger');
+      else if (ratio >= 0.70) remEl.classList.add('is-warn');
+      const rem1k = Math.floor(diff / GEMINI_USAGE_UNIT_PRICES.generate);
+      const rem4k = Math.floor(diff / GEMINI_USAGE_UNIT_PRICES.upscale_4k);
+      remEl.textContent = `残り約 ${geminiUsage_formatUsd(diff)}（1K生成 あと約${rem1k}回 / 4Kアップスケール あと約${rem4k}回）`;
+    }
+  }
+
+  const totalExecs = Object.values(data.counts || {}).reduce((acc, v) => acc + (Number(v) || 0), 0);
+  if (totalCountEl) totalCountEl.textContent = `計 ${totalExecs}回`;
+
+  if (gridEl) {
+    const rowsHtml = GEMINI_USAGE_BREAKDOWN_META.map((item) => {
+      const cnt = Number(data.counts[item.key]) || 0;
+      let cost = 0;
+      if (item.key === 'layer_split') {
+        cost = (Number(data.layerSplitLayers) || 0) * GEMINI_USAGE_UNIT_PRICES.layer_split_per_layer;
+      } else {
+        cost = cnt * (GEMINI_USAGE_UNIT_PRICES[item.key] || 0);
+      }
+      return `<div class="gemini-usage-row"><span>${item.label}</span><span class="gemini-usage-row-val">${cnt}回 (${geminiUsage_formatUsd(cost)})</span></div>`;
+    });
+    if (Math.abs(Number(data.manualOffset) || 0) >= 0.005) {
+      const sign = data.manualOffset >= 0 ? '+' : '-';
+      rowsHtml.push(
+        `<div class="gemini-usage-row"><span>手動補正（実測調整）</span><span class="gemini-usage-row-val">${sign}${geminiUsage_formatUsd(Math.abs(data.manualOffset))}</span></div>`
+      );
+    }
+    gridEl.innerHTML = rowsHtml.join('');
+  }
+}
+
+function geminiUsage_closeEditors() {
+  const cal = document.getElementById('geminiUsageCalibrateEditor');
+  const lim = document.getElementById('geminiUsageLimitEditor');
+  if (cal) cal.classList.remove('open');
+  if (lim) lim.classList.remove('open');
+}
+
+function geminiUsage_toggleEditor(mode) {
+  const cal = document.getElementById('geminiUsageCalibrateEditor');
+  const lim = document.getElementById('geminiUsageLimitEditor');
+  if (mode === 'calibrate') {
+    const willOpen = cal && !cal.classList.contains('open');
+    geminiUsage_closeEditors();
+    if (willOpen && cal) {
+      const data = geminiUsage_load();
+      const inp = document.getElementById('geminiUsageCalibrateInput');
+      if (inp) inp.value = (Number(data.totalCost) || 0).toFixed(2);
+      cal.classList.add('open');
+      if (inp) { inp.focus(); inp.select(); }
+    }
+  } else if (mode === 'limit') {
+    const willOpen = lim && !lim.classList.contains('open');
+    geminiUsage_closeEditors();
+    if (willOpen && lim) {
+      const inp = document.getElementById('geminiUsageLimitInput');
+      if (inp) inp.value = geminiUsage_getBudgetLimit().toFixed(2);
+      lim.classList.add('open');
+      if (inp) { inp.focus(); inp.select(); }
+    }
+  }
+}
+
+function geminiUsage_applyCalibration() {
+  const inp = document.getElementById('geminiUsageCalibrateInput');
+  if (!inp) return;
+  const actualVal = Number(inp.value);
+  if (!Number.isFinite(actualVal) || actualVal < 0) {
+    if (typeof showToast === 'function') showToast('0以上の実測利用額（USD）を入力してください', true);
+    return;
+  }
+  const mk = geminiUsage_getMonthKey();
+  const data = geminiUsage_load(mk);
+  const baseCost = geminiUsage_computeBaseCost(data);
+  data.manualOffset = Math.round((actualVal - baseCost) * 10000) / 10000;
+  geminiUsage_save(data, mk);
+  geminiUsage_closeEditors();
+  geminiUsage_renderUI(mk);
+  if (typeof showToast === 'function') showToast(`今月の推定利用額を ${geminiUsage_formatUsd(actualVal)} に合わせました`);
+}
+
+function geminiUsage_applyBudgetLimit() {
+  const inp = document.getElementById('geminiUsageLimitInput');
+  if (!inp) return;
+  const newLimit = Number(inp.value);
+  if (!Number.isFinite(newLimit) || newLimit <= 0) {
+    if (typeof showToast === 'function') showToast('0より大きい上限額（USD）を入力してください', true);
+    return;
+  }
+  const savedLimit = geminiUsage_setBudgetLimit(newLimit);
+  geminiUsage_closeEditors();
+  geminiUsage_renderUI();
+  if (typeof showToast === 'function') showToast(`月間上限額を ${geminiUsage_formatUsd(savedLimit)} に変更しました`);
+}
+
+async function geminiUsage_resetCurrentMonth() {
+  const mk = geminiUsage_getMonthKey();
+  const monthLabel = geminiUsage_formatMonthJa(mk);
+  let ok = false;
+  if (typeof confirmAction === 'function') {
+    ok = await confirmAction({
+      title: '今月の利用額カウンターをリセット',
+      message: `${monthLabel} の Gemini 推定利用額・実行回数・手動補正を $0.00 にリセットしますか？`,
+      confirmText: 'リセットする',
+      danger: true
+    });
+  } else {
+    ok = window.confirm(`${monthLabel} の Gemini 推定利用額・実行回数・手動補正を $0.00 にリセットしますか？`);
+  }
+  if (!ok) return;
+  geminiUsage_save(geminiUsage_createEmptyData(), mk);
+  geminiUsage_closeEditors();
+  geminiUsage_renderUI(mk);
+  if (typeof showToast === 'function') showToast(`${monthLabel} の Gemini 推定利用額をリセットしました`);
 }
 
 </script>
