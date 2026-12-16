@@ -8073,6 +8073,23 @@ textarea.input-field {
     pointer-events: none;
     display: block;
   }
+  .vault-card-keywords {
+    font-size: 0.7rem;
+    color: #cbd5e1;
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 7px;
+    padding: 4px 8px;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+  .vault-card-ja-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 3px;
+  }
   .vault-card-ja-label,
   .tpl-card-box-label {
     display: inline-flex;
@@ -8083,6 +8100,29 @@ textarea.input-field {
     color: #93c5fd;
     margin-bottom: 3px;
     letter-spacing: 0.02em;
+  }
+  .vault-card-ja-head .vault-card-ja-label {
+    margin-bottom: 0;
+  }
+  .vault-card-ja-regen-btn {
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    background: rgba(30, 58, 138, 0.35);
+    color: #bfdbfe;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .vault-card-ja-regen-btn:hover:not(:disabled) {
+    background: rgba(59, 130, 246, 0.32);
+    border-color: rgba(147, 197, 253, 0.65);
+  }
+  .vault-card-ja-regen-btn:disabled {
+    opacity: 0.55;
+    cursor: wait;
   }
   .vault-card-ja-missing {
     display: flex;
@@ -8496,6 +8536,10 @@ textarea.input-field {
             <div>
               <label class="vault-gen-label" for="vaultGenResultEn" id="vaultGenResultEnLabel">生成プロンプト [FLUX (RunPod / fal.ai) 用・編集可]</label>
               <textarea id="vaultGenResultEn" class="form-textarea" style="min-height:96px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" oninput="onVaultGenResultInput()"></textarea>
+            </div>
+            <div>
+              <label class="vault-gen-label" for="vaultGenResultJa" id="vaultGenResultJaLabel">🇯🇵 英語プロンプトの日本語訳 [FLUX (RunPod / fal.ai) 用・編集可]</label>
+              <textarea id="vaultGenResultJa" class="form-textarea" style="min-height:72px; font-size:0.78rem;" placeholder="生成された英語プロンプトの忠実な日本語訳が表示されます…" oninput="onVaultGenResultInput()"></textarea>
             </div>
             <div class="vault-gen-meta-grid">
               <div>
@@ -9697,32 +9741,22 @@ textarea.input-field {
           </div>
           </div>
 
-          <!-- TOOL 7.5: HIGH-RES UPSCALE (Pillar 3) -->
+          <!-- TOOL 7.5: HIGH-RES UPSCALE (Unified with Studio Hybrid Upscale) -->
           <div id="toolPanel-upscale" class="adjust-section tool-panel">
             <div class="adjust-section-title">
-              <button type="button" class="sec-toggle-btn" onclick="toggleAdjustSection('toolPanel-upscale')"><span class="sec-caret">▾</span> <span>高解像度アップスケール（段階補間＋ディテール強調）</span></button>
+              <button type="button" class="sec-toggle-btn" onclick="toggleAdjustSection('toolPanel-upscale')"><span class="sec-caret">▾</span> <span>高解像度アップスケール（スタジオ統一）</span></button>
             </div>
             <div class="adjust-section-body">
               <div class="upscale-meta-box">
                 <span>現在: <strong id="upscaleCurDim">未読込</strong></span>
-                <span>変換後: <strong id="upscaleTargetDim" style="color:var(--secondary);">-</strong></span>
-              </div>
-              <div class="upscale-scale-row" id="upscaleScaleRow">
-                <button type="button" class="upscale-scale-btn" data-scale="1.5" onclick="selectEditorUpscaleScale(1.5)">1.5× 高精細</button>
-                <button type="button" class="upscale-scale-btn active" data-scale="2" onclick="selectEditorUpscaleScale(2)">2× 標準拡大</button>
-                <button type="button" class="upscale-scale-btn" data-scale="4" onclick="selectEditorUpscaleScale(4)">4× 超高解像度</button>
-              </div>
-              <div class="adjust-slider-row">
-                <label for="upscaleSharpenRange">輪郭・質感強調</label>
-                <input type="range" id="upscaleSharpenRange" class="adjust-range" min="0" max="100" value="35" oninput="onUpscaleSharpenInput(this.value)">
-                <span id="upscaleSharpenVal" class="adjust-slider-val">35%</span>
+                <span>対応: <strong id="upscaleTargetDim" style="color:var(--secondary);">RunPod / fal.ai / Gemini</strong></span>
               </div>
               <div class="upscale-hint-note dismissible-tip" data-tip-id="tip_upscale_limit">
-                <span class="dismissible-tip-text">※ブラウザのメモリ保護のため最大長辺4096pxに自動制限します。適用後も「元サイズへ戻す」でやり直せます。</span>
+                <span class="dismissible-tip-text">※スタジオ画面と同じ統一アップスケール（RunPod Real-ESRGAN / fal.ai ESRGAN / Gemini Nano Banana 3、2x・4x・8x / 2K・4K・8K）を使用します。現在の非破壊現像を反映した画像を入力し、結果を編集画像へ直接適用できます。</span>
                 <button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_upscale_limit')">×</button>
               </div>
               <div class="btn-grid-2">
-                <button type="button" id="applyUpscaleBtn" class="btn btn-primary btn-sm" onclick="applyEditorUpscale()" disabled>✨ アップスケール実行</button>
+                <button type="button" id="applyUpscaleBtn" class="btn btn-primary btn-sm" onclick="openHybridUpscaleModal('editor')" disabled>⬆ アップスケール設定を開く</button>
                 <button type="button" id="undoUpscaleBtn" class="btn btn-outline btn-sm" onclick="undoEditorUpscale()" disabled>↩ 元サイズへ戻す</button>
               </div>
             </div>
@@ -9981,6 +10015,7 @@ textarea.input-field {
               <button type="button" id="editorImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('editor')" disabled>🔍 プロンプト作成</button>
               <button type="button" id="editorSendStampFlowBtn" class="btn btn-secondary" onclick="sendEditorToStampFlow()" disabled>StampFlowへ送る</button>
               <button type="button" id="editorInpaintExportBtn" class="btn btn-accent" onclick="openEditorInpaint()" disabled title="現在の現像調整を反映した状態で部分修正を開く">🖌 部分修正</button>
+              <button type="button" id="editorUpscaleExportBtn" class="btn btn-secondary" onclick="openHybridUpscaleModal('editor')" disabled title="現在の現像調整を反映した状態で統一アップスケールを開く">⬆ アップスケール</button>
               <button type="button" id="nb3Layer_openFromEditorBtn" class="btn btn-outline nb3Layer_launchBtn" onclick="nb3Layer_openModal('editor')" title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
             </div>
           </div>
@@ -10837,8 +10872,12 @@ textarea.input-field {
       <textarea id="vaultPromptEnInput" class="form-textarea" style="min-height:110px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" placeholder="英語プロンプトを貼り付けまたは入力…" oninput="onVaultModalPromptEnInput()"></textarea>
     </div>
     <div style="margin-bottom:10px;">
-      <label for="vaultMemoJaInput" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">日本語メモ・元の日本語プロンプト（任意）</label>
-      <textarea id="vaultMemoJaInput" class="form-textarea" style="min-height:62px;" placeholder="例：窓際のカフェで微笑む20代の日本人女性、自然光"></textarea>
+      <label for="vaultMemoJaInput" id="vaultMemoJaLabel" style="font-size:0.76rem; font-weight:700; color:#93c5fd; display:block; margin-bottom:4px;">🇯🇵 日本語訳（英語プロンプトの忠実な翻訳・任意）</label>
+      <textarea id="vaultMemoJaInput" class="form-textarea" style="min-height:74px;" placeholder="英語プロンプトに対応する日本語訳を入力…" oninput="onVaultModalMemoJaInput()"></textarea>
+    </div>
+    <div style="margin-bottom:10px;">
+      <label for="vaultSourceMemoInput" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">📝 元のキーワード・メモ（任意）</label>
+      <input type="text" id="vaultSourceMemoInput" class="form-input" placeholder="例：紐ビキニ、グラマラス、夕暮れのビーチ">
     </div>
     <div style="margin-bottom:14px;">
       <label for="vaultTagsInput" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">タグ（カンマ区切り・任意）</label>
@@ -11388,6 +11427,7 @@ textarea.input-field {
       <div id="upscaleResultMeta" style="font-size:0.74rem; color:var(--text-muted); margin-bottom:10px;"></div>
 
       <div class="btn-grid-2">
+        <button type="button" id="upscaleApplyEditorBtn" class="btn btn-accent" style="display:none; grid-column:1/-1;" onclick="applyUpscaledToEditor()">✅ 編集画像に適用（編集画面へ反映）</button>
         <button type="button" id="upscaleSaveGalleryBtn" class="btn btn-primary" onclick="saveUpscaledToGallery()">ギャラリーに保存</button>
         <button type="button" id="upscaleDownloadBtn" class="btn btn-secondary" onclick="downloadUpscaledImage()">PNGダウンロード</button>
       </div>
@@ -18999,7 +19039,7 @@ function updateEditorButtons() {
   const ids = [
     'editorSaveGalleryBtn', 'editorCopyBtn', 'editorSavePngBtn', 'editorSaveJpgBtn',
     'editorShareBtn', 'editorSetRefBtn', 'editorSetStyleRefBtn', 'editorImg2PromptBtn', 'editorSendStampFlowBtn',
-    'editorOpenInpaintBtn', 'editorInpaintExportBtn',
+    'editorOpenInpaintBtn', 'editorInpaintExportBtn', 'editorUpscaleExportBtn',
     'compareBeforeBtn', 'autoEnhanceEditorBtn', 'clearEditorImageBtn'
   ];
   ids.forEach(id => {
@@ -20348,17 +20388,16 @@ function updateUpscalePanelUI() {
   const has = !!(appState.editorResult && appState.adjustSourceImg);
   if (!has) {
     if (curEl) curEl.textContent = '未読込';
-    if (tgtEl) tgtEl.textContent = '-';
+    if (tgtEl) tgtEl.textContent = 'RunPod / fal.ai / Gemini';
     if (applyBtn) applyBtn.disabled = true;
     if (undoBtn) undoBtn.disabled = true;
     return;
   }
   const w = appState.adjustSourceImg.naturalWidth || appState.adjustSourceImg.width;
   const h = appState.adjustSourceImg.naturalHeight || appState.adjustSourceImg.height;
-  const target = computeUpscaleTargetDims(w, h, appState.editorUpscaleScale || 2);
   if (curEl) curEl.textContent = `${w}×${h}px`;
-  if (tgtEl) tgtEl.textContent = `${target.width}×${target.height}px`;
-  if (applyBtn) applyBtn.disabled = (target.width <= w && target.height <= h);
+  if (tgtEl) tgtEl.textContent = 'RunPod / fal.ai / Gemini';
+  if (applyBtn) applyBtn.disabled = false;
   if (undoBtn) undoBtn.disabled = !appState.upscaleBackup;
 }
 
@@ -20390,6 +20429,10 @@ function applyUnsharpDetailPass(canvas, amountPct) {
 }
 
 async function applyEditorUpscale() {
+  return openHybridUpscaleModal('editor');
+}
+
+async function _legacyLocalEditorUpscaleUnused() {
   if (!appState.editorResult || !appState.adjustSourceImg) {
     showToast('先に画像を読み込んでください', true);
     return;
@@ -23238,15 +23281,19 @@ function resolvePromptForActiveProvider(variants, fallbackPromptEn = '') {
 function sanitizePromptVaultItem(raw) {
   if (!raw || typeof raw !== 'object') return null;
   const variants = sanitizeVaultVariants(raw.variants);
+  const jaVariants = sanitizeVaultVariants(raw.jaVariants);
   const promptEn = String(raw.promptEn || (variants && (variants.general || variants.flux || variants.gemini || variants.alibaba)) || '').trim();
   if (!promptEn) return null;
   const now = Date.now();
+  const memoJa = String(raw.memoJa || (jaVariants && (jaVariants.general || jaVariants.flux || jaVariants.gemini || jaVariants.alibaba)) || '').trim();
   return {
     id: String(raw.id || ('pv_' + now + '_' + Math.random().toString(36).slice(2, 6))),
     title: String(raw.title || '').trim().slice(0, 80) || promptEn.slice(0, 28),
     promptEn,
     variants: variants || null,
-    memoJa: String(raw.memoJa || '').trim(),
+    jaVariants: jaVariants || null,
+    memoJa,
+    sourceMemo: String(raw.sourceMemo || '').trim(),
     tags: parseVaultTagsInput(raw.tags || []),
     createdAt: Number(raw.createdAt) || now,
     updatedAt: Number(raw.updatedAt) || Number(raw.createdAt) || now
@@ -23301,7 +23348,8 @@ function renderPromptVault() {
     .filter(item => {
       if (selTag !== 'all' && !(item.tags || []).includes(selTag)) return false;
       if (q) {
-        const hay = `${item.title || ''} ${item.promptEn || ''} ${item.memoJa || ''} ${(item.tags || []).join(' ')}`.toLowerCase();
+        const jaVarsText = item.jaVariants ? Object.values(item.jaVariants).join(' ') : '';
+        const hay = `${item.title || ''} ${item.promptEn || ''} ${item.memoJa || ''} ${item.sourceMemo || ''} ${jaVarsText} ${(item.tags || []).join(' ')}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -23340,19 +23388,30 @@ function renderPromptVault() {
     const tagsHtml = (item.tags && item.tags.length)
       ? `<div class="vault-tag-row">${item.tags.map(t => `<span class="vault-tag-chip" onclick="setVaultTagFilter('${escapeAttr(t)}')">#${escapeHtml(t)}</span>`).join('')}</div>`
       : '';
+    const sourceMemoHtml = (item.sourceMemo && String(item.sourceMemo).trim())
+      ? `<div class="vault-card-keywords">📝 キーワード: ${escapeHtml(item.sourceMemo)}</div>`
+      : '';
     const gripSvg = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="11" x2="11" y2="3"/><line x1="7" y1="11" x2="11" y2="7"/></svg>`;
-    const hasMemoJa = !!(item.memoJa && String(item.memoJa).trim());
+    const shortTabLblMap = { flux: 'FLUX', gemini: 'Gemini', alibaba: 'Alibaba', general: '汎用' };
+    const displayJa = (hasVariants && item.jaVariants && item.jaVariants[activeTab])
+      ? String(item.jaVariants[activeTab]).trim()
+      : String(item.memoJa || '').trim();
+    const jaTabSuffix = (hasVariants && activeTab && shortTabLblMap[activeTab]) ? ` (${shortTabLblMap[activeTab]})` : '';
+    const hasMemoJa = !!displayJa;
     const memoHtml = hasMemoJa
       ? `<div>
-          <div class="vault-card-ja-label">🇯🇵 日本語訳</div>
+          <div class="vault-card-ja-head">
+            <div class="vault-card-ja-label">🇯🇵 日本語訳${escapeHtml(jaTabSuffix)}</div>
+            <button type="button" class="vault-card-ja-regen-btn" title="表示中の英語プロンプトから日本語訳を再生成" onclick="translateVaultItemToJapanese('${escapeAttr(item.id)}', this, '${escapeAttr(activeTab || '')}')">🔄 再生成</button>
+          </div>
           <div class="resizable-prompt-wrap">
-            <div class="vault-card-memo resizable-prompt-box" id="vaultCardMemo_${escapeAttr(item.id)}">${escapeHtml(item.memoJa)}</div>
+            <div class="vault-card-memo resizable-prompt-box" id="vaultCardMemo_${escapeAttr(item.id)}">${escapeHtml(displayJa)}</div>
             <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整">${gripSvg}</span>
           </div>
         </div>`
       : `<div class="vault-card-ja-missing">
           <span>日本語訳が未登録です</span>
-          <button type="button" class="btn btn-outline btn-xs" onclick="translateVaultItemToJapanese('${escapeAttr(item.id)}', this)">🇯🇵 日本語訳を自動生成</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="translateVaultItemToJapanese('${escapeAttr(item.id)}', this, '${escapeAttr(activeTab || '')}')">🇯🇵 日本語訳を自動生成</button>
         </div>`;
     const activeProvHint = hasVariants ? `（${VAULT_VARIANT_LABELS[getActiveProviderVariantKey()]}を自動選択）` : '';
     return `
@@ -23365,6 +23424,7 @@ function renderPromptVault() {
           <span class="vault-card-date">${escapeHtml(dateStr)}</span>
         </div>
         ${tagsHtml}
+        ${sourceMemoHtml}
         ${variantTabsHtml}
         <div class="resizable-prompt-wrap">
           <div class="vault-card-prompt resizable-prompt-box" id="vaultCardPrompt_${escapeAttr(item.id)}">${escapeHtml(displayPrompt)}</div>
@@ -23476,27 +23536,41 @@ function toggleVaultQuickTag(tag) {
 }
 
 let vaultModalVariantDraft = null;
+let vaultModalJaVariantDraft = null;
 let vaultModalActiveTab = 'flux';
 
 function switchVaultModalVariantTab(tabKey) {
   if (!vaultModalVariantDraft) return;
   const enEl = document.getElementById('vaultPromptEnInput');
+  const jaEl = document.getElementById('vaultMemoJaInput');
   if (enEl && vaultModalActiveTab) {
     vaultModalVariantDraft[vaultModalActiveTab] = enEl.value;
   }
+  if (jaEl && vaultModalJaVariantDraft && vaultModalActiveTab) {
+    vaultModalJaVariantDraft[vaultModalActiveTab] = jaEl.value;
+  }
   vaultModalActiveTab = VAULT_VARIANT_KEYS.includes(tabKey) ? tabKey : 'flux';
   if (enEl) enEl.value = vaultModalVariantDraft[vaultModalActiveTab] || '';
+  if (jaEl && vaultModalJaVariantDraft) jaEl.value = vaultModalJaVariantDraft[vaultModalActiveTab] || '';
   document.querySelectorAll('#vaultModalVariantTabs button').forEach(b => {
     b.classList.toggle('active', b.dataset.mtab === vaultModalActiveTab);
   });
   const lbl = document.getElementById('vaultPromptEnLabel');
   if (lbl) lbl.textContent = `英語プロンプト [${VAULT_VARIANT_FULL_LABELS[vaultModalActiveTab]}]`;
+  const jaLbl = document.getElementById('vaultMemoJaLabel');
+  if (jaLbl) jaLbl.textContent = `🇯🇵 日本語訳 [${VAULT_VARIANT_FULL_LABELS[vaultModalActiveTab]}]`;
 }
 
 function onVaultModalPromptEnInput() {
   if (!vaultModalVariantDraft) return;
   const enEl = document.getElementById('vaultPromptEnInput');
   if (enEl) vaultModalVariantDraft[vaultModalActiveTab] = enEl.value;
+}
+
+function onVaultModalMemoJaInput() {
+  if (!vaultModalJaVariantDraft) return;
+  const jaEl = document.getElementById('vaultMemoJaInput');
+  if (jaEl) vaultModalJaVariantDraft[vaultModalActiveTab] = jaEl.value;
 }
 
 function openPromptVaultModal(editId = null, prefill = null) {
@@ -23506,10 +23580,12 @@ function openPromptVaultModal(editId = null, prefill = null) {
   const titleEl = document.getElementById('vaultTitleInput');
   const enEl = document.getElementById('vaultPromptEnInput');
   const jaEl = document.getElementById('vaultMemoJaInput');
+  const srcMemoEl = document.getElementById('vaultSourceMemoInput');
   const tagsEl = document.getElementById('vaultTagsInput');
   const headEl = document.getElementById('promptVaultModalTitle');
   const varWrap = document.getElementById('vaultModalVariantTabsWrap');
   const enLbl = document.getElementById('vaultPromptEnLabel');
+  const jaLbl = document.getElementById('vaultMemoJaLabel');
 
   if (headEl) {
     headEl.textContent = existing ? '✎ プロンプトを編集' : '📚 プロンプトを保管庫へ登録';
@@ -23517,6 +23593,7 @@ function openPromptVaultModal(editId = null, prefill = null) {
   if (existing) {
     if (titleEl) titleEl.value = existing.title || '';
     if (jaEl) jaEl.value = existing.memoJa || '';
+    if (srcMemoEl) srcMemoEl.value = existing.sourceMemo || '';
     if (tagsEl) tagsEl.value = (existing.tags || []).join(', ');
     if (existing.variants && Object.keys(existing.variants).length > 0) {
       vaultModalVariantDraft = {
@@ -23525,23 +23602,36 @@ function openPromptVaultModal(editId = null, prefill = null) {
         alibaba: existing.variants.alibaba || '',
         general: existing.variants.general || ''
       };
+      const jv = existing.jaVariants || {};
+      const fallbackJa = existing.memoJa || '';
+      vaultModalJaVariantDraft = {
+        flux: jv.flux || fallbackJa,
+        gemini: jv.gemini || fallbackJa,
+        alibaba: jv.alibaba || fallbackJa,
+        general: jv.general || fallbackJa
+      };
       vaultModalActiveTab = getActiveProviderVariantKey();
       if (varWrap) varWrap.style.display = 'block';
       switchVaultModalVariantTab(vaultModalActiveTab);
     } else {
       vaultModalVariantDraft = null;
+      vaultModalJaVariantDraft = null;
       if (varWrap) varWrap.style.display = 'none';
       if (enLbl) enLbl.textContent = '英語プロンプト（本体・必須）';
+      if (jaLbl) jaLbl.textContent = '🇯🇵 日本語訳（英語プロンプトの忠実な翻訳・任意）';
       if (enEl) enEl.value = existing.promptEn || '';
     }
   } else {
     const p = prefill || {};
     vaultModalVariantDraft = null;
+    vaultModalJaVariantDraft = null;
     if (varWrap) varWrap.style.display = 'none';
     if (enLbl) enLbl.textContent = '英語プロンプト（本体・必須）';
+    if (jaLbl) jaLbl.textContent = '🇯🇵 日本語訳（英語プロンプトの忠実な翻訳・任意）';
     if (titleEl) titleEl.value = p.title || '';
     if (enEl) enEl.value = p.promptEn || '';
     if (jaEl) jaEl.value = p.memoJa || '';
+    if (srcMemoEl) srcMemoEl.value = p.sourceMemo || '';
     if (tagsEl) tagsEl.value = Array.isArray(p.tags) ? p.tags.join(', ') : (p.tags || '');
   }
   renderVaultQuickTagButtons();
@@ -23553,20 +23643,29 @@ function closePromptVaultModal() {
   document.getElementById('promptVaultModal')?.classList.remove('open');
   appState.editingVaultId = null;
   vaultModalVariantDraft = null;
+  vaultModalJaVariantDraft = null;
 }
 
 function savePromptVaultFromModal() {
   const titleRaw = (document.getElementById('vaultTitleInput')?.value || '').trim();
   const enInputVal = (document.getElementById('vaultPromptEnInput')?.value || '').trim();
-  const memoJa = (document.getElementById('vaultMemoJaInput')?.value || '').trim();
+  const jaInputVal = (document.getElementById('vaultMemoJaInput')?.value || '').trim();
+  const sourceMemo = (document.getElementById('vaultSourceMemoInput')?.value || '').trim();
   const tags = parseVaultTagsInput(document.getElementById('vaultTagsInput')?.value || '');
 
   let cleanVariants = null;
+  let cleanJaVariants = null;
   let promptEn = enInputVal;
+  let memoJa = jaInputVal;
   if (vaultModalVariantDraft) {
     vaultModalVariantDraft[vaultModalActiveTab] = enInputVal;
     cleanVariants = sanitizeVaultVariants(vaultModalVariantDraft);
     promptEn = (cleanVariants && (cleanVariants.general || cleanVariants.flux || cleanVariants.gemini || cleanVariants.alibaba)) || enInputVal;
+  }
+  if (vaultModalJaVariantDraft) {
+    vaultModalJaVariantDraft[vaultModalActiveTab] = jaInputVal;
+    cleanJaVariants = sanitizeVaultVariants(vaultModalJaVariantDraft);
+    memoJa = (cleanJaVariants && (cleanJaVariants.general || cleanJaVariants.flux || cleanJaVariants.gemini || cleanJaVariants.alibaba)) || jaInputVal;
   }
 
   if (!promptEn) {
@@ -23575,7 +23674,7 @@ function savePromptVaultFromModal() {
     return;
   }
 
-  const title = titleRaw.slice(0, 80) || (memoJa ? memoJa.slice(0, 24) : promptEn.slice(0, 28));
+  const title = titleRaw.slice(0, 80) || (sourceMemo ? sourceMemo.slice(0, 24) : (memoJa ? memoJa.slice(0, 24) : promptEn.slice(0, 28)));
   const now = Date.now();
 
   if (appState.editingVaultId) {
@@ -23584,7 +23683,9 @@ function savePromptVaultFromModal() {
       target.title = title;
       target.promptEn = promptEn;
       target.variants = cleanVariants;
+      target.jaVariants = cleanJaVariants;
       target.memoJa = memoJa;
+      target.sourceMemo = sourceMemo;
       target.tags = tags;
       target.updatedAt = now;
     }
@@ -23595,7 +23696,9 @@ function savePromptVaultFromModal() {
       title,
       promptEn,
       variants: cleanVariants,
+      jaVariants: cleanJaVariants,
       memoJa,
+      sourceMemo,
       tags,
       createdAt: now,
       updatedAt: now
@@ -26727,6 +26830,37 @@ async function openHybridUpscaleModal(sourceType, sceneObj) {
       filenameBase: cur.filenameBase || '',
       downloadFilename: cur.downloadFilename || ''
     };
+  } else if (sourceType === 'editor') {
+    const cur = appState.editorResult;
+    if (!cur || !cur.dataUrl || !appState.adjustSourceImg) {
+      showToast('アップスケールする編集画像がありません', 'error');
+      return;
+    }
+    try {
+      const effective = await getEffectiveEditorImage('png');
+      src = {
+        sourceType: 'editor',
+        sourceId: cur.sourceSceneId || '',
+        dataUrl: effective.dataUrl,
+        width: effective.width || cur.width || 0,
+        height: effective.height || cur.height || 0,
+        title: cur.title || (cur.userPrompt ? cur.userPrompt.slice(0, 18) : '') || '画像編集',
+        prompt: cur.prompt || '',
+        userPrompt: cur.userPrompt || '',
+        translatedUserPrompt: cur.translatedUserPrompt || '',
+        negativePrompt: cur.negativePrompt || '',
+        aspectId: effective.aspectId || cur.aspectId || '1:1',
+        category: appState.editorSaveCategory || cur.category || 'portrait',
+        provider: cur.provider || getActiveProviderId(),
+        modelId: cur.modelId || getActiveModelId(),
+        seed: cur.seed,
+        filenameBase: cur.filenameBase || '',
+        downloadFilename: cur.downloadFilename || ''
+      };
+    } catch (e) {
+      showToast('編集画像の準備に失敗しました: ' + (e?.message || e), 'error');
+      return;
+    }
   } else if (sourceType === 'gallery' && sceneObj && sceneObj.dataUrl) {
     src = {
       sourceType: 'gallery',
@@ -26787,8 +26921,67 @@ async function openHybridUpscaleModal(sourceType, sceneObj) {
     saveBtn.disabled = false;
     saveBtn.textContent = 'ギャラリーに保存';
   }
+  const applyEdBtn = document.getElementById('upscaleApplyEditorBtn');
+  if (applyEdBtn) {
+    applyEdBtn.style.display = src.sourceType === 'editor' ? 'inline-flex' : 'none';
+    applyEdBtn.disabled = false;
+    applyEdBtn.textContent = '✅ 編集画像に適用（編集画面へ反映）';
+  }
 
   document.getElementById('hybridUpscaleModal')?.classList.add('open');
+}
+
+async function applyUpscaledToEditor() {
+  const res = appState.upscaleResult;
+  if (!res || !res.dataUrl || !appState.editorResult || !appState.adjustSourceImg) {
+    showToast('適用できるアップスケール結果がありません', 'error');
+    return;
+  }
+  const applyEdBtn = document.getElementById('upscaleApplyEditorBtn');
+  if (applyEdBtn) {
+    applyEdBtn.disabled = true;
+    applyEdBtn.textContent = '適用中…';
+  }
+  try {
+    const origImg = appState.adjustSourceImg;
+    const origW = origImg.naturalWidth || origImg.width || appState.editorResult.width || 0;
+    const origH = origImg.naturalHeight || origImg.height || appState.editorResult.height || 0;
+    appState.upscaleBackup = {
+      dataUrl: appState.editorResult.dataUrl,
+      width: origW,
+      height: origH
+    };
+    const newImg = await loadImage(res.dataUrl);
+    const newW = res.width || newImg.naturalWidth || newImg.width;
+    const newH = res.height || newImg.naturalHeight || newImg.height;
+    appState.editorResult = {
+      ...appState.editorResult,
+      dataUrl: res.dataUrl,
+      width: newW,
+      height: newH,
+      filenameBase: res.filenameBase || appState.editorResult.filenameBase
+    };
+    appState.adjustSourceImg = newImg;
+    // Non-destructive adjustments were baked into the upscale input, so reset sliders to prevent double-apply
+    appState.adjust = createDefaultAdjust();
+    appState.adjustComparing = false;
+    appState.adjustHoldComparing = false;
+    syncAdjustControlsUI();
+    renderEditorPreviewStage();
+    updateEditorButtons();
+    updateUpscalePanelUI();
+    saveStudioDraftNow();
+    closeHybridUpscaleModal();
+    const tag = res.scaleTag || (res.engine === 'gemini' ? 'NB3' : `${res.scale}x`);
+    showToast(`アップスケール結果（${tag} / ${newW}×${newH}px）を編集画像に適用しました！`);
+  } catch (err) {
+    console.error('applyUpscaledToEditor error:', err);
+    showToast('編集画像への適用に失敗しました: ' + (err?.message || err), 'error');
+    if (applyEdBtn) {
+      applyEdBtn.disabled = false;
+      applyEdBtn.textContent = '✅ 編集画像に適用（編集画面へ反映）';
+    }
+  }
 }
 
 function buildUpscaledFilenameBase(src, scale) {
@@ -27218,6 +27411,7 @@ async function executeHybridUpscale() {
       width: outW,
       height: outH,
       scale,
+      scaleTag,
       engine,
       engineLabel: out.engineLabel,
       costDelta: out.costDelta,
@@ -27228,19 +27422,19 @@ async function executeHybridUpscale() {
 
     ensureAbControllers();
     const beforeDim = (src.width && src.height) ? `${src.width}×${src.height}` : '元画像';
-    const afterDim = (outW && outH) ? `${outW}×${outH}` : `${scale}x`;
+    const afterDim = (outW && outH) ? `${outW}×${outH}` : scaleTag;
     upscaleAbController.setImages({
       leftSrc: src.dataUrl,
       rightSrc: out.dataUrl,
       leftLabel: `Before (${beforeDim})`,
-      rightLabel: `After ${scale}x (${afterDim})`
+      rightLabel: `After ${scaleTag} (${afterDim})`
     });
 
     const metaEl = document.getElementById('upscaleResultMeta');
     if (metaEl) {
       const sizeText = formatFileSize(estimateDataUrlBytes(out.dataUrl));
       const costNote = out.costDelta > 0 ? ` / コスト +$${out.costDelta.toFixed(3)}` : ' / 無料';
-      metaEl.textContent = `${out.engineLabel}${engine === 'gemini' ? '' : ` (${scale}x)`}: ${beforeDim} → ${afterDim} (${sizeText}${costNote})`;
+      metaEl.textContent = `${out.engineLabel}${engine === 'gemini' ? '' : ` (${scaleTag})`}: ${beforeDim} → ${afterDim} (${sizeText}${costNote})`;
     }
 
     const saveBtn = document.getElementById('upscaleSaveGalleryBtn');
@@ -27248,10 +27442,16 @@ async function executeHybridUpscale() {
       saveBtn.disabled = false;
       saveBtn.textContent = 'ギャラリーに保存';
     }
+    const applyEdBtn = document.getElementById('upscaleApplyEditorBtn');
+    if (applyEdBtn) {
+      applyEdBtn.style.display = src.sourceType === 'editor' ? 'inline-flex' : 'none';
+      applyEdBtn.disabled = false;
+      applyEdBtn.textContent = '✅ 編集画像に適用（編集画面へ反映）';
+    }
 
     if (resultArea) resultArea.style.display = 'block';
     setUpscaleStatus('', false);
-    showToast(`アップスケール (${scale}x) が完了しました！`);
+    showToast(`アップスケール (${scaleTag}) が完了しました！`);
   } catch (err) {
     setUpscaleStatus('', false);
     setUpscaleError(err?.message || String(err));
@@ -27269,16 +27469,17 @@ function openUpscaleResultInFullCompare() {
   const src = appState.upscaleSource;
   const res = appState.upscaleResult;
   if (!src || !res) return;
+  const tag = res.scaleTag || (res.engine === 'gemini' ? 'NB3' : `${res.scale}x`);
   const beforeDim = (src.width && src.height) ? `${src.width}×${src.height}` : '—';
   const afterDim = (res.width && res.height) ? `${res.width}×${res.height}` : '—';
   openAbCompareModalWithPayload({
-    modalTitle: `⇄ アップスケール前後比較 (${res.scale}x)`,
+    modalTitle: `⇄ アップスケール前後比較 (${tag})`,
     leftSrc: src.dataUrl,
     rightSrc: res.dataUrl,
     leftLabel: `Before (${beforeDim})`,
-    rightLabel: `After ${res.scale}x (${afterDim})`,
+    rightLabel: `After ${tag} (${afterDim})`,
     leftTitle: `Before: ${src.title || '元画像'}`,
-    rightTitle: `After: ${res.engineLabel} (${res.scale}x)`,
+    rightTitle: `After: ${res.engineLabel} (${tag})`,
     leftMeta: `${beforeDim} / ${src.modelId || src.provider || '—'}`,
     rightMeta: `${afterDim} / ${res.engineLabel}`
   });
@@ -27293,23 +27494,31 @@ async function saveUpscaledToGallery() {
     return;
   }
 
-  const suffix = `_up${res.scale}x`;
-  const baseTitle = String(src.title || '無題のシーン').replace(/\s*\(up[24]x\)$/i, '').replace(/_up[24]x$/i, '');
+  const tag = res.scaleTag || (res.engine === 'gemini' ? 'NB3' : `${res.scale}x`);
+  const suffix = `_up${tag}`;
+  const baseTitle = String(src.title || '無題のシーン').replace(/\s*\(up(?:[248]x|[248]K)\)$/i, '').replace(/_up(?:[248]x|[248]K)$/i, '');
   const now = Date.now();
   const dlStem = String(res.downloadFilename || '').replace(/\.png$/i, '');
   const fullFilename = dlStem ? `${dlStem}.png` : '';
+  const savedProvider = res.engine === 'gemini' ? 'gemini' : (res.engine === 'fal' ? 'fal' : 'runpod');
+  const savedModel = res.engine === 'gemini'
+    ? `Nano Banana 3 Upscale (${tag})`
+    : (res.engine === 'fal' ? `fal-ai/esrgan (${tag})` : `RealESRGAN_x4plus (${tag})`);
+  const savedModelId = res.engine === 'gemini'
+    ? 'gemini-3.1-flash-image-preview'
+    : savedModel;
   const newScene = {
     id: 'scene_' + now + '_' + Math.random().toString(36).slice(2, 7),
-    title: fullFilename || `${baseTitle} (up${res.scale}x)`,
+    title: fullFilename || `${baseTitle} (up${tag})`,
     category: src.category || 'portrait',
     aspectId: src.aspectId || '1:1',
     prompt: src.prompt || '',
     userPrompt: src.userPrompt || '',
     translatedUserPrompt: src.translatedUserPrompt || '',
     negativePrompt: src.negativePrompt || '',
-    provider: res.engine === 'fal' ? 'fal' : 'runpod',
-    model: res.engine === 'fal' ? `fal-ai/esrgan (${res.scale}x)` : `RealESRGAN_x4plus (${res.scale}x)`,
-    modelId: res.engine === 'fal' ? `fal-ai/esrgan (${res.scale}x)` : `RealESRGAN_x4plus (${res.scale}x)`,
+    provider: savedProvider,
+    model: savedModel,
+    modelId: savedModelId,
     seed: src.seed,
     width: res.width || 0,
     height: res.height || 0,
@@ -28966,6 +29175,7 @@ let vaultGenState = {
   detail: 'standard',
   activeTab: 'flux',
   variants: { flux: '', gemini: '', alibaba: '', general: '' },
+  jaVariants: { flux: '', gemini: '', alibaba: '', general: '' },
   isBusy: false
 };
 
@@ -28987,22 +29197,33 @@ function selectVaultGenDetail(detail) {
 
 function switchVaultGenResultTab(tabKey) {
   const enEl = document.getElementById('vaultGenResultEn');
+  const jaEl = document.getElementById('vaultGenResultJa');
   if (enEl && vaultGenState.activeTab) {
     vaultGenState.variants[vaultGenState.activeTab] = enEl.value;
   }
+  if (jaEl && vaultGenState.activeTab) {
+    vaultGenState.jaVariants[vaultGenState.activeTab] = jaEl.value;
+  }
   vaultGenState.activeTab = VAULT_VARIANT_KEYS.includes(tabKey) ? tabKey : 'flux';
   if (enEl) enEl.value = vaultGenState.variants[vaultGenState.activeTab] || '';
+  if (jaEl) jaEl.value = vaultGenState.jaVariants[vaultGenState.activeTab] || '';
   document.querySelectorAll('#vaultGenResultTabs button').forEach(b => {
     b.classList.toggle('active', b.dataset.vtab === vaultGenState.activeTab);
   });
   const lbl = document.getElementById('vaultGenResultEnLabel');
   if (lbl) lbl.textContent = `生成プロンプト [${VAULT_VARIANT_FULL_LABELS[vaultGenState.activeTab]}・編集可]`;
+  const jaLbl = document.getElementById('vaultGenResultJaLabel');
+  if (jaLbl) jaLbl.textContent = `🇯🇵 英語プロンプトの日本語訳 [${VAULT_VARIANT_FULL_LABELS[vaultGenState.activeTab]}・編集可]`;
 }
 
 function onVaultGenResultInput() {
   const enEl = document.getElementById('vaultGenResultEn');
+  const jaEl = document.getElementById('vaultGenResultJa');
   if (enEl) {
     vaultGenState.variants[vaultGenState.activeTab] = enEl.value;
+  }
+  if (jaEl) {
+    vaultGenState.jaVariants[vaultGenState.activeTab] = jaEl.value;
   }
 }
 
@@ -29015,14 +29236,15 @@ function buildVaultGenerator4ProviderInstruction(detail) {
 
   return [
     'You are an expert AI image-generation prompt architect.',
-    'Convert the user keywords/notes (Japanese or English) into FOUR tailored English image-generation prompts in a single response:',
+    'Convert the user keywords/notes (Japanese or English) into FOUR tailored English image-generation prompts AND their faithful Japanese translations in a single response:',
     '1. "flux": Optimized for FLUX (RunPod / fal.ai). Fluent, natural descriptive English prose detailing subject, textures, light, composition, and mood. STRICTLY FORBIDDEN: SD buzzword tag lists ("masterpiece", "best quality", "8k", "ultra detailed", "photorealistic") and weighted parentheses like (word:1.2).',
     '2. "gemini": Optimized for Gemini / Imagen. Well-structured, coherent descriptive English sentences clearly stating scene intent, spatial relationships between subject and background, mood, lighting direction, and visual style.',
     '3. "alibaba": Optimized for Alibaba (Wanx / Qwen). Well-organized, concise, crystal-clear English description with unmistakable visual hierarchy, faithfully preserving East Asian / Japanese cultural aesthetics when relevant.',
     '4. "general": Clean, versatile, high-quality standard English prompt suitable for any modern image generation model.',
+    '5. "ja_variants": For each of "flux", "gemini", "alibaba", and "general", provide a faithful, natural, complete Japanese translation of the corresponding English prompt in "variants" (preserving all visual details, lighting, composition, clothing, textures, and mood). NEVER copy or repeat the short user input keywords verbatim.',
     detailRules,
     'Return ONLY valid JSON with this exact schema:',
-    '{"variants":{"flux":"...","gemini":"...","alibaba":"...","general":"..."},"title_ja":"Short Japanese title (8-22 chars)","tags":["JapaneseTag1","JapaneseTag2","JapaneseTag3"]}',
+    '{"variants":{"flux":"...","gemini":"...","alibaba":"...","general":"..."},"ja_variants":{"flux":"...","gemini":"...","alibaba":"...","general":"..."},"title_ja":"Short Japanese title (8-22 chars)","tags":["JapaneseTag1","JapaneseTag2","JapaneseTag3"]}',
     'Do not include markdown code fences or commentary outside the JSON object.'
   ].join('\n');
 }
@@ -29053,15 +29275,18 @@ async function generateVaultPrompt() {
     btn.innerHTML = '<span class="btn-mini-spinner"></span><span>4プロバイダ分を同時生成中…</span>';
   }
 
+  let activeTextProvider = geminiKey ? 'gemini' : 'alibaba';
+
   try {
     const sysInst = buildVaultGenerator4ProviderInstruction(vaultGenState.detail);
     const llmRes = await callPromptOptimizationTextLLM({
       systemPrompt: sysInst,
       userPrompt: `User keywords / notes:\n${keywords}`,
       temperature: 0.55,
-      maxOutputTokens: 1600,
+      maxOutputTokens: 3200,
       jsonMode: true,
-      timeoutMs: 55000
+      timeoutMs: 65000,
+      onProviderStart: (prov) => { activeTextProvider = prov; }
     });
     const rawText = llmRes.text;
 
@@ -29077,12 +29302,23 @@ async function generateVaultPrompt() {
     }
 
     const vObj = (parsed && parsed.variants && typeof parsed.variants === 'object') ? parsed.variants : (parsed || {});
-    const fallbackSingle = String(vObj.general || vObj.flux || vObj.gemini || vObj.alibaba || parsed?.prompt_en || rawText).trim();
+    const vGeneral = vObj.general || vObj.generic || '';
+    const fallbackSingle = String(vGeneral || vObj.flux || vObj.gemini || vObj.alibaba || parsed?.prompt_en || rawText).trim();
     vaultGenState.variants = {
       flux: String(vObj.flux || fallbackSingle).trim(),
       gemini: String(vObj.gemini || fallbackSingle).trim(),
       alibaba: String(vObj.alibaba || fallbackSingle).trim(),
-      general: String(vObj.general || fallbackSingle).trim()
+      general: String(vGeneral || fallbackSingle).trim()
+    };
+
+    const jObj = (parsed && parsed.ja_variants && typeof parsed.ja_variants === 'object') ? parsed.ja_variants : {};
+    const jGeneral = jObj.general || jObj.generic || '';
+    const fallbackJa = String(jGeneral || jObj.flux || jObj.gemini || jObj.alibaba || parsed?.translation_ja || '').trim();
+    vaultGenState.jaVariants = {
+      flux: String(jObj.flux || fallbackJa).trim(),
+      gemini: String(jObj.gemini || fallbackJa).trim(),
+      alibaba: String(jObj.alibaba || fallbackJa).trim(),
+      general: String(jGeneral || fallbackJa).trim()
     };
 
     const titleJa = (parsed?.title_ja || keywords.slice(0, 22)).trim();
@@ -29099,15 +29335,24 @@ async function generateVaultPrompt() {
     // Auto-select tab matching current studio provider
     vaultGenState.activeTab = getActiveProviderVariantKey();
     const enEl = document.getElementById('vaultGenResultEn');
+    const jaEl = document.getElementById('vaultGenResultJa');
     if (enEl) enEl.value = vaultGenState.variants[vaultGenState.activeTab] || '';
+    if (jaEl) jaEl.value = vaultGenState.jaVariants[vaultGenState.activeTab] || '';
     switchVaultGenResultTab(vaultGenState.activeTab);
     if (resBox) resBox.style.display = 'flex';
 
-    appState.estCost += estimateGeminiFlashTextCost(data?.usageMetadata);
+    if (llmRes.provider === 'gemini' && llmRes.usageMetadata) {
+      appState.estCost += estimateGeminiFlashTextCost(llmRes.usageMetadata);
+    }
     saveMeta();
     updateStatsUI();
-    showToast('4プロバイダ分の英語プロンプトを同時に生成しました！');
+    showToast('4プロバイダ分の英語プロンプトと日本語訳を同時に生成しました！');
   } catch (err) {
+    if (err && typeof err === 'object') {
+      if (!err.providerId) err.providerId = activeTextProvider;
+      if (!err.modelId) err.modelId = activeTextProvider === 'alibaba' ? 'qwen-plus' : 'gemini-3.5-flash-lite';
+      if (!err.modelName) err.modelName = activeTextProvider === 'alibaba' ? 'Qwen Plus' : 'Gemini 3.5 Flash Lite';
+    }
     console.error('Vault 4-provider prompt generation error:', err);
     showToast('プロンプト生成エラー: ' + (err.message || '失敗しました'), true);
     showAiErrorModal('プロンプトジェネレーター エラー', err);
@@ -29128,18 +29373,22 @@ function saveVaultGenToVault() {
     showToast('先にプロンプトを生成してください', true);
     return;
   }
+  const cleanJaVariants = sanitizeVaultVariants(vaultGenState.jaVariants);
   const primaryPrompt = cleanVariants.general || cleanVariants.flux || cleanVariants.gemini || cleanVariants.alibaba;
-  const memoJa = (document.getElementById('vaultGenKeywordsInput')?.value || '').trim();
+  const sourceMemo = (document.getElementById('vaultGenKeywordsInput')?.value || '').trim();
+  const memoJa = (cleanJaVariants && (cleanJaVariants.general || cleanJaVariants.flux || cleanJaVariants.gemini || cleanJaVariants.alibaba)) || '';
   const titleRaw = (document.getElementById('vaultGenTitleInput')?.value || '').trim();
   const tags = parseVaultTagsInput(document.getElementById('vaultGenTagsInput')?.value || '');
-  const title = titleRaw.slice(0, 80) || (memoJa ? memoJa.slice(0, 24) : primaryPrompt.slice(0, 28));
+  const title = titleRaw.slice(0, 80) || (sourceMemo ? sourceMemo.slice(0, 24) : primaryPrompt.slice(0, 28));
   const now = Date.now();
   const rec = {
     id: 'pv_' + now + '_' + Math.random().toString(36).slice(2, 6),
     title,
     promptEn: primaryPrompt,
     variants: cleanVariants,
+    jaVariants: cleanJaVariants || null,
     memoJa,
+    sourceMemo,
     tags,
     createdAt: now,
     updatedAt: now
@@ -29147,7 +29396,7 @@ function saveVaultGenToVault() {
   appState.promptVault = [rec, ...(appState.promptVault || [])];
   saveMeta();
   renderPromptVault();
-  showToast(`「${title}」（4プロバイダ対応）を保管庫に保存しました！`);
+  showToast(`「${title}」（4プロバイダ対応・日本語訳付き）を保管庫に保存しました！`);
 }
 
 function applyVaultGenToStudio() {
@@ -29157,7 +29406,8 @@ function applyVaultGenToStudio() {
     showToast('先にプロンプトを生成してください', true);
     return;
   }
-  const memoJa = (document.getElementById('vaultGenKeywordsInput')?.value || '').trim();
+  const activeKey = getActiveProviderVariantKey();
+  const memoJa = (vaultGenState.jaVariants && vaultGenState.jaVariants[activeKey]) || (document.getElementById('vaultGenKeywordsInput')?.value || '').trim();
 
   const enEl = document.getElementById('optimizedEnglishPromptInput');
   if (enEl) enEl.value = resolved.promptEn;
@@ -31186,60 +31436,90 @@ async function callPromptOptimizationTextLLM({ systemPrompt, userPrompt, tempera
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
     const genCfg = { temperature, maxOutputTokens };
     if (jsonMode) genCfg.responseMimeType = 'application/json';
-    const data = await safeFetchJson(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: genCfg
-      })
-    }, 'gemini', timeoutMs);
-    const text = (data?.candidates?.[0]?.content?.parts || [])
-      .map(p => p.text || '')
-      .join('')
-      .trim();
-    if (!text) throw new Error('Geminiからの応答が空でした');
-    return { text, provider: 'gemini', usageMetadata: data?.usageMetadata || null };
+    try {
+      const data = await safeFetchJson(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+          generationConfig: genCfg
+        })
+      }, 'gemini', timeoutMs);
+      const text = (data?.candidates?.[0]?.content?.parts || [])
+        .map(p => p.text || '')
+        .join('')
+        .trim();
+      if (!text) throw new Error('Geminiからの応答が空でした');
+      return {
+        text,
+        provider: 'gemini',
+        modelId: 'gemini-3.5-flash-lite',
+        modelName: 'Gemini 3.5 Flash Lite',
+        usageMetadata: data?.usageMetadata || null
+      };
+    } catch (err) {
+      if (err && typeof err === 'object') {
+        err.providerId = 'gemini';
+        err.modelId = 'gemini-3.5-flash-lite';
+        err.modelName = 'Gemini 3.5 Flash Lite';
+      }
+      throw err;
+    }
   };
 
   const runAlibaba = async () => {
     if (typeof onProviderStart === 'function') onProviderStart('alibaba');
     const baseUrl = getAlibabaBaseUrl();
     const endpoint = `${baseUrl}/api/v1/services/aigc/text-generation/generation`;
-    const data = await safeFetchJson(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${alibabaKey}`
-      },
-      body: JSON.stringify({
-        model: 'qwen-plus',
-        input: {
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: userPrompt }
-          ]
+    try {
+      const data = await safeFetchJson(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${alibabaKey}`
         },
-        parameters: {
-          result_format: 'message',
-          temperature,
-          max_tokens: maxOutputTokens
-        }
-      })
-    }, 'alibaba', timeoutMs);
-    const rawContent = data?.output?.choices?.[0]?.message?.content;
-    let text = '';
-    if (typeof rawContent === 'string') {
-      text = rawContent.trim();
-    } else if (Array.isArray(rawContent)) {
-      text = rawContent.map(c => (typeof c === 'string' ? c : (c?.text || ''))).join('').trim();
-    } else if (data?.output?.text) {
-      text = String(data.output.text).trim();
+        body: JSON.stringify({
+          model: 'qwen-plus',
+          input: {
+            messages: [
+              { role: 'system', content: systemPrompt },
+              { role: 'user', content: userPrompt }
+            ]
+          },
+          parameters: {
+            result_format: 'message',
+            temperature,
+            max_tokens: maxOutputTokens
+          }
+        })
+      }, 'alibaba', timeoutMs);
+      const rawContent = data?.output?.choices?.[0]?.message?.content;
+      let text = '';
+      if (typeof rawContent === 'string') {
+        text = rawContent.trim();
+      } else if (Array.isArray(rawContent)) {
+        text = rawContent.map(c => (typeof c === 'string' ? c : (c?.text || ''))).join('').trim();
+      } else if (data?.output?.text) {
+        text = String(data.output.text).trim();
+      }
+      if (!text) throw new Error('Alibaba (Qwen) からの応答が空でした');
+      return {
+        text,
+        provider: 'alibaba',
+        modelId: 'qwen-plus',
+        modelName: 'Qwen Plus',
+        usageMetadata: null
+      };
+    } catch (err) {
+      if (err && typeof err === 'object') {
+        err.providerId = 'alibaba';
+        err.modelId = 'qwen-plus';
+        err.modelName = 'Qwen Plus';
+      }
+      throw err;
     }
-    if (!text) throw new Error('Alibaba (Qwen) からの応答が空でした');
-    return { text, provider: 'alibaba', usageMetadata: null };
   };
 
   if (geminiKey) {
@@ -36488,10 +36768,20 @@ async function translateEnglishPromptToJapaneseRaw(englishPrompt) {
   return { text, provider: res?.provider || 'gemini' };
 }
 
-async function translateVaultItemToJapanese(id, btnEl) {
+async function translateVaultItemToJapanese(id, btnEl, variantKey = '') {
   const item = (appState.promptVault || []).find(x => x.id === id);
   if (!item) return;
-  const srcEn = item.promptEn || (item.variants && (item.variants.general || item.variants.flux || item.variants.gemini || item.variants.alibaba)) || '';
+  const hasVariants = !!(item.variants && Object.keys(item.variants).length > 0);
+  const targetTab = hasVariants
+    ? (variantKey && item.variants[variantKey]
+        ? variantKey
+        : (appState.vaultCardActiveTabs && appState.vaultCardActiveTabs[id] && item.variants[appState.vaultCardActiveTabs[id]]
+            ? appState.vaultCardActiveTabs[id]
+            : (item.variants.general ? 'general' : Object.keys(item.variants)[0])))
+    : '';
+  const srcEn = (hasVariants && targetTab && item.variants[targetTab])
+    ? item.variants[targetTab]
+    : (item.promptEn || (item.variants && (item.variants.general || item.variants.flux || item.variants.gemini || item.variants.alibaba)) || '');
   if (!srcEn) {
     showToast('翻訳元の英語プロンプトが見つかりません', true);
     return;
@@ -36503,17 +36793,30 @@ async function translateVaultItemToJapanese(id, btnEl) {
   }
   try {
     const res = await translateEnglishPromptToJapaneseRaw(srcEn);
-    item.memoJa = res.text;
+    // Preserve previous short keyword memo into sourceMemo if sourceMemo is empty
+    if (!item.sourceMemo && item.memoJa && String(item.memoJa).trim() && String(item.memoJa).trim().length <= 60 && String(item.memoJa).trim() !== res.text.trim()) {
+      item.sourceMemo = String(item.memoJa).trim();
+    }
+    if (hasVariants && targetTab) {
+      if (!item.jaVariants || typeof item.jaVariants !== 'object') item.jaVariants = {};
+      item.jaVariants[targetTab] = res.text;
+      if (!item.memoJa || targetTab === 'general' || !item.jaVariants.general) {
+        item.memoJa = res.text;
+      }
+    } else {
+      item.memoJa = res.text;
+    }
     item.updatedAt = Date.now();
     saveMeta();
     renderPromptVault();
     const provLbl = res.provider === 'alibaba' ? 'Alibaba' : 'Gemini';
-    showToast(`日本語訳を自動生成しました（${provLbl}）`);
+    const tabHint = targetTab ? ` [${({ flux: 'FLUX', gemini: 'Gemini', alibaba: 'Alibaba', general: '汎用' })[targetTab] || targetTab}]` : '';
+    showToast(`日本語訳を再生成しました${tabHint}（${provLbl}）`);
   } catch (err) {
     showToast(err?.message || '日本語訳の生成に失敗しました', true);
     if (btnEl) {
       btnEl.disabled = false;
-      btnEl.textContent = origText || '🇯🇵 日本語訳を自動生成';
+      btnEl.textContent = origText || '🔄 再生成';
     }
   }
 }
