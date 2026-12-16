@@ -8051,13 +8051,205 @@ textarea.input-field {
     border-top: 1px solid rgba(148, 163, 184, 0.18);
   }
 
+
+  /* === v9 UI/UX Improvements & Layout Fixes (Items 1, 2, 3, 4, 6, 7) === */
+  /* Item 1: Header Logo Unclipped + Right-Side Provider Pill & Back Button */
+  header .header-left {
+    flex-shrink: 0;
+    gap: 8px;
+  }
+  header .brand {
+    flex-shrink: 0;
+  }
+  header .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+  .header-pill-btn {
+    max-width: none;
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+  @media (max-width: 430px) {
+    header {
+      padding: 0 10px;
+      gap: 6px;
+    }
+    .brand {
+      font-size: 0.96rem;
+      gap: 6px;
+    }
+    .header-pill-btn {
+      padding: 4px 8px;
+      font-size: 0.71rem;
+    }
+    .global-back-btn {
+      padding: 4px 8px;
+      font-size: 0.71rem;
+    }
+  }
+
+  /* Item 2: Compact NB3 1K/2K/4K resolution buttons */
+  .nb3-res-seg {
+    gap: 5px;
+  }
+  .nb3-res-btn {
+    flex-direction: row;
+    gap: 4px;
+    padding: 5px 6px;
+    min-height: 28px;
+    border-radius: 7px;
+    font-size: 0.71rem;
+    line-height: 1.15;
+  }
+  .nb3-res-sub {
+    font-size: 0.61rem;
+    opacity: 0.8;
+  }
+
+  /* Item 3: Beauty Glamorous Bust/Hip Individual Sliders (Directly Draggable) */
+  .beauty_curveBox {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .beauty_curveRow {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .beauty_curveHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .beauty_curveVal {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #93c5fd;
+    font-variant-numeric: tabular-nums;
+  }
+  .beauty_curveRange {
+    width: 100%;
+    accent-color: #818cf8;
+    cursor: pointer;
+    touch-action: pan-x;
+    margin: 0;
+  }
+
+  /* Item 4: Unified Develop Tools Accordion Panel */
+  .editor-tools-panel {
+    margin-bottom: 0;
+    padding: 10px 12px;
+  }
+  #editorToolsPanel #editorToolsAcc {
+    margin-bottom: 0;
+  }
+  #editorToolsPanel.editor-panel-collapsed .adjust-controls-wrap {
+    display: flex !important;
+  }
+
+  /* Item 6: Layer Decomposition / SVG Modal Top & Tab Clipping Fixes */
+  .nb3Layer_modalBackdrop {
+    align-items: flex-start !important;
+    justify-content: center;
+    padding: max(14px, env(safe-area-inset-top, 14px)) 10px max(14px, env(safe-area-inset-bottom, 14px)) !important;
+    overflow-y: auto;
+  }
+  .nb3Layer_modalCard {
+    max-height: calc(100vh - 28px);
+    max-height: calc(100dvh - 28px);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .nb3Layer_modalHeader,
+  .nb3Layer_tabBar {
+    flex-shrink: 0;
+  }
+  .nb3Layer_modalBody {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nb3Layer_tabBar {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px 12px 0 !important;
+    overflow-x: visible !important;
+  }
+  .nb3Layer_tabBtn {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 6px !important;
+    font-size: 0.74rem !important;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  @media (max-width: 760px) {
+    .nb3Layer_modalBackdrop {
+      padding: max(10px, env(safe-area-inset-top, 10px)) 6px max(10px, env(safe-area-inset-bottom, 10px)) !important;
+    }
+    .nb3Layer_modalCard {
+      max-height: calc(100vh - 20px);
+      max-height: calc(100dvh - 20px);
+    }
+    .nb3Layer_tabBtn {
+      font-size: 0.71rem !important;
+      padding: 7px 4px !important;
+    }
+  }
+
+  /* Item 7: Editor Action Bar 4-Button Fit Without Clipping */
+  #editorPreviewPanel .editor-compare-bar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+  #editorPreviewPanel .editor-compare-bar > .btn:not(.editor-clear-icon-btn),
+  #editorPreviewPanel .editor-compare-bar > label.btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 4px;
+    font-size: 0.72rem;
+    justify-content: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #editorPreviewPanel .editor-compare-bar > .editor-clear-icon-btn {
+    flex: 0 0 auto;
+    width: 34px;
+    min-width: 34px;
+    padding: 6px 0;
+    font-size: 0.82rem;
+    justify-content: center;
+  }
 </style>
 </head>
 <body>
 
 <header>
   <div class="header-left">
-    <button type="button" id="globalBackBtn" class="global-back-btn" onclick="navigateBackGlobal()" disabled aria-label="前の画面に戻る" title="前の画面に戻る">← 戻る</button>
     <div class="brand">
       <div class="brand-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -8078,6 +8270,7 @@ textarea.input-field {
   </div>
   <div class="header-controls">
     <button type="button" id="headerModelPill" class="header-pill-btn" onclick="switchView('settings')" title="AIプロバイダ・モデルを変更"></button>
+    <button type="button" id="globalBackBtn" class="global-back-btn" onclick="navigateBackGlobal()" disabled aria-label="前の画面に戻る" title="前の画面に戻る">← 戻る</button>
   </div>
 </header>
 
@@ -8712,18 +8905,8 @@ textarea.input-field {
 
             <div id="nb3StudioOptionsCard" class="nb3-options-card" aria-label="Nano Banana 3 専用設定">
               <div class="nb3-options-head">
-                <span>🍌 Nano Banana 3 専用機能 (v1beta)</span>
-                <span class="nb3-options-pill">透過PNG・高解像度対応</span>
-              </div>
-              <div class="toggle-row" style="margin-top:0; padding:4px 0; border-bottom:1px solid rgba(148,163,184,0.16);">
-                <span class="toggle-label-stack">
-                  <span>🏁 背景透過PNGで生成</span>
-                  <span class="toggle-sub-hint">ネイティブRGBA透過PNGで出力（チェッカーボード表示・StampFlow透過連携対応）</span>
-                </span>
-                <label class="switch">
-                  <input type="checkbox" id="nb3TransparentToggle" onchange="onNb3TransparentToggle(this.checked)">
-                  <span class="slider"></span>
-                </label>
+                <span>🍌 Nano Banana 3 専用機能</span>
+                <span class="nb3-options-pill">透過PNG・高解像度</span>
               </div>
               <div class="nb3-res-row">
                 <div class="nb3-res-label">
@@ -8733,18 +8916,39 @@ textarea.input-field {
                 <div id="nb3ResolutionSeg" class="nb3-res-seg" role="radiogroup" aria-label="Nano Banana 3 出力解像度">
                   <button type="button" class="nb3-res-btn active" data-nb3-size="1K" onclick="selectNb3ImageSize('1K')">
                     <span>1K</span>
-                    <span class="nb3-res-sub">標準・約$0.034</span>
+                    <span class="nb3-res-sub">$0.034</span>
                   </button>
                   <button type="button" class="nb3-res-btn" data-nb3-size="2K" onclick="selectNb3ImageSize('2K')">
                     <span>2K</span>
-                    <span class="nb3-res-sub">高精細・約$0.050</span>
+                    <span class="nb3-res-sub">$0.050</span>
                   </button>
                   <button type="button" class="nb3-res-btn" data-nb3-size="4K" onclick="selectNb3ImageSize('4K')">
                     <span>4K</span>
-                    <span class="nb3-res-sub">超高精細・約$0.113</span>
+                    <span class="nb3-res-sub">$0.113</span>
                   </button>
                 </div>
                 <div id="nb3DraftCostWarn" class="nb3-cost-warn"></div>
+              </div>
+              <div id="nb3TransparentAcc" class="studio-acc-sec collapsed" style="margin-bottom:0;">
+                <div class="studio-acc-head" onclick="toggleNb3TransparentAcc()" style="padding:6px 9px;">
+                  <div class="studio-acc-left">
+                    <span class="studio-acc-caret">▾</span>
+                    <span class="studio-acc-title" style="font-size:0.74rem;">🏁 背景透過</span>
+                    <span id="nb3TransparentSummary" class="studio-acc-summary">OFF</span>
+                  </div>
+                </div>
+                <div class="studio-acc-body" style="padding:7px 9px;">
+                  <div class="toggle-row" style="margin-top:0; padding:2px 0; border-bottom:none;">
+                    <span class="toggle-label-stack">
+                      <span>背景透過PNGで生成</span>
+                      <span class="toggle-sub-hint">ネイティブRGBA透過PNGで出力（チェッカーボード表示・StampFlow透過連携対応）</span>
+                    </span>
+                    <label class="switch">
+                      <input type="checkbox" id="nb3TransparentToggle" onchange="onNb3TransparentToggle(this.checked)">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -8952,7 +9156,7 @@ textarea.input-field {
           <button type="button" id="inpaintStudioBtn" class="btn btn-accent" onclick="openInpaintModal('studio')" disabled>🖌 部分修正</button>
           <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
           <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" onclick="sendCurrentToStampFlow()" disabled>StampFlowへ送る</button>
-          <button type="button" id="nb3Layer_openFromStudioBtn" class="btn btn-outline nb3Layer_launchBtn" onclick="nb3Layer_openModal('studio')" title="Nano Banana 3でラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化（NB3）</button>
+          <button type="button" id="nb3Layer_openFromStudioBtn" class="btn btn-outline nb3Layer_launchBtn" onclick="nb3Layer_openModal('studio')" title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
         </div>
       </div>
     </div>
@@ -8989,24 +9193,28 @@ textarea.input-field {
         <div class="editor-compare-bar">
           <button type="button" id="compareBeforeBtn" class="btn btn-outline btn-xs"
             onpointerdown="onCompareHoldStart()" onpointerup="onCompareHoldEnd()" onpointerleave="onCompareHoldEnd()" onpointercancel="onCompareHoldEnd()"
-            onclick="toggleCompareBefore()" disabled>比較（長押し/切替）</button>
-          <label for="adjustQuickFileInput" class="btn btn-outline btn-xs file-picker-btn" style="flex:0 0 auto;" onclick="event.stopPropagation()">
+            onclick="toggleCompareBefore()" disabled title="長押しまたはタップで補正前と比較">比較</button>
+          <label for="adjustQuickFileInput" class="btn btn-outline btn-xs file-picker-btn" onclick="event.stopPropagation()">
             📷 写真変更
             <input type="file" id="adjustQuickFileInput" class="file-input-overlay" accept="image/*" onclick="this.value=''; event.stopPropagation();" onchange="handleAdjustLocalUpload(event)">
           </label>
-          <button type="button" id="editorOpenInpaintBtn" class="btn btn-accent btn-xs" style="flex:0 0 auto;" onclick="openEditorInpaint()" disabled title="現在の編集画像で部分修正（マスク編集）を開く">🖌 部分修正</button>
-          <button type="button" id="clearEditorImageBtn" class="btn btn-danger btn-xs" style="flex:0 0 auto;" onclick="clearEditorImage()" disabled title="編集中の画像と現像パラメータをクリア">🗑 クリア</button>
+          <button type="button" id="editorOpenInpaintBtn" class="btn btn-accent btn-xs" onclick="openEditorInpaint()" disabled title="現在の編集画像で部分修正を開く">🖌 部分修正</button>
+          <button type="button" id="clearEditorImageBtn" class="btn btn-danger btn-xs editor-clear-icon-btn" onclick="clearEditorImage()" disabled aria-label="クリア" title="編集中の画像と現像パラメータをクリア">🗑</button>
         </div>
       </div>
 
       <!-- Right Panel: Snapseed-Style Develop Tools -->
-      <div class="panel" id="editorToolsPanel">
-        <h2>
-          <span>現像ツール <span style="font-size:0.69rem; color:var(--text-muted); font-weight:600;">(非破壊)</span></span>
-          <button type="button" id="editorToolsCollapseBtn" class="panel-collapse-btn" onclick="toggleEditorToolsPanel()">▾ 折りたたむ</button>
-        </h2>
-
-        <div id="adjustControlsWrap" class="adjust-controls-wrap active">
+      <div class="panel editor-tools-panel" id="editorToolsPanel">
+        <div id="editorToolsAcc" class="studio-acc-sec">
+          <div class="studio-acc-head" onclick="toggleEditorToolsPanel()">
+            <div class="studio-acc-left">
+              <span class="studio-acc-caret">▾</span>
+              <span class="studio-acc-title">🎛 現像ツール（非破壊）</span>
+              <span id="editorToolsSummary" class="studio-acc-summary">補正なし</span>
+            </div>
+          </div>
+          <div class="studio-acc-body">
+            <div id="adjustControlsWrap" class="adjust-controls-wrap active">
           <div id="editorMenuWrap" class="editor-menu-wrap">
             <div style="display:flex; align-items:center; justify-content:space-between;">
               <button type="button" id="editorMenuToggleBtn" class="sec-toggle-btn" onclick="toggleEditorMenu()">▾ 操作メニュー</button>
@@ -9379,6 +9587,8 @@ textarea.input-field {
             <div id="editStackList" class="edit-stack-list"></div>
           </div>
           </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -9584,8 +9794,8 @@ textarea.input-field {
               <button type="button" id="editorSetRefBtn" class="btn btn-outline" onclick="useEditorImageAsRef()" disabled>👤 キャラ固定に反映</button>
               <button type="button" id="editorImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('editor')" disabled>🔍 プロンプト作成</button>
               <button type="button" id="editorSendStampFlowBtn" class="btn btn-secondary" onclick="sendEditorToStampFlow()" disabled>StampFlowへ送る</button>
-              <button type="button" id="editorInpaintExportBtn" class="btn btn-accent" onclick="openEditorInpaint()" disabled title="現在の現像調整を反映した状態で部分修正（マスク編集）を開く">🖌 部分修正（マスク編集）</button>
-              <button type="button" id="nb3Layer_openFromEditorBtn" class="btn btn-outline nb3Layer_launchBtn" onclick="nb3Layer_openModal('editor')" title="Nano Banana 3でラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化（NB3）</button>
+              <button type="button" id="editorInpaintExportBtn" class="btn btn-accent" onclick="openEditorInpaint()" disabled title="現在の現像調整を反映した状態で部分修正を開く">🖌 部分修正</button>
+              <button type="button" id="nb3Layer_openFromEditorBtn" class="btn btn-outline nb3Layer_launchBtn" onclick="nb3Layer_openModal('editor')" title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
             </div>
           </div>
         </div>
@@ -11239,14 +11449,13 @@ textarea.input-field {
     <div class="nb3Layer_modalHeader">
       <h3 class="nb3Layer_modalTitle" id="nb3Layer_modalTitleText">
         <span>🧩 レイヤー分解 / SVG化</span>
-        <span class="nb3Layer_badge">Nano Banana 3</span>
       </h3>
       <button type="button" id="nb3Layer_closeBtn" class="nb3Layer_closeBtn" onclick="nb3Layer_closeModal()" aria-label="閉じる">✕</button>
     </div>
 
     <div class="nb3Layer_tabBar" role="tablist">
       <button type="button" id="nb3Layer_tabRaster" class="nb3Layer_tabBtn nb3Layer_tabActive" role="tab" aria-selected="true" onclick="nb3Layer_switchTab('raster')">🗂 ラスターレイヤー分解</button>
-      <button type="button" id="nb3Svg_tabSvg" class="nb3Layer_tabBtn" role="tab" aria-selected="false" onclick="nb3Layer_switchTab('svg')">✒ 編集可能SVG（SVG_LAYERING）</button>
+      <button type="button" id="nb3Svg_tabSvg" class="nb3Layer_tabBtn" role="tab" aria-selected="false" onclick="nb3Layer_switchTab('svg')">✒ 編集可能SVG (SVG)</button>
     </div>
 
     <div class="nb3Layer_modalBody">
@@ -19479,9 +19688,9 @@ function updateEditorExportAccSummary() {
 
 function applyEditorPanelsCollapseUI() {
   const panel = document.getElementById('editorToolsPanel');
-  const btn = document.getElementById('editorToolsCollapseBtn');
+  const acc = document.getElementById('editorToolsAcc');
   if (panel) panel.classList.toggle('editor-panel-collapsed', !!appState.editorToolsCollapsed);
-  if (btn) btn.textContent = appState.editorToolsCollapsed ? '▸ 展開する' : '▾ 折りたたむ';
+  if (acc) acc.classList.toggle('collapsed', !!appState.editorToolsCollapsed);
   const wrap = document.getElementById('editorMenuWrap');
   const mbtn = document.getElementById('editorMenuToggleBtn');
   if (wrap) wrap.classList.toggle('collapsed', !!appState.editorMenuCollapsed);
@@ -20161,6 +20370,11 @@ function renderEditStackUI() {
   const stack = getActiveEditStack(appState.adjust);
   const lbl = document.getElementById('stackToolCountLbl');
   if (lbl) lbl.textContent = `履歴(${stack.length})`;
+  const toolsSum = document.getElementById('editorToolsSummary');
+  if (toolsSum) {
+    const activeCount = stack.filter(s => s.enabled).length;
+    toolsSum.textContent = !appState.editorResult ? '未読込' : (activeCount > 0 ? `適用中 ${activeCount}件` : '補正なし');
+  }
 
   document.querySelectorAll('#snapseedToolGrid .snapseed-tool-btn').forEach(b => {
     const t = b.dataset.tool;
@@ -20459,7 +20673,7 @@ function updateCompareBtnUI() {
   if (!btn) return;
   const on = appState.adjustComparing || appState.adjustHoldComparing;
   btn.classList.toggle('is-comparing', on);
-  btn.textContent = on ? '補正前を表示中' : '比較（長押し/切替）';
+  btn.textContent = on ? '比較中' : '比較';
 }
 
 function renderAdjustPresetsUI() {
@@ -21778,6 +21992,11 @@ function updateProviderSettingsUI() {
   renderAspectPresets();
 }
 
+function toggleNb3TransparentAcc() {
+  const acc = document.getElementById('nb3TransparentAcc');
+  if (acc) acc.classList.toggle('collapsed');
+}
+
 function onNb3TransparentToggle(checked) {
   appState.geminiTransparentBg = !!checked;
   saveMeta();
@@ -21805,6 +22024,8 @@ function updateNb3StudioOptionsUI() {
 
   const trToggle = document.getElementById('nb3TransparentToggle');
   if (trToggle) trToggle.checked = !!appState.geminiTransparentBg;
+  const trSum = document.getElementById('nb3TransparentSummary');
+  if (trSum) trSum.textContent = appState.geminiTransparentBg ? 'ON（透過PNG）' : 'OFF';
 
   const size = ['1K', '2K', '4K'].includes(appState.geminiImageSize) ? appState.geminiImageSize : '1K';
   document.querySelectorAll('#nb3ResolutionSeg .nb3-res-btn').forEach(btn => {
@@ -21894,7 +22115,11 @@ function updateProviderStudioUI() {
     ? `[${meta.name}] ${m.name} ${nb3Size} (${unitStr}/枚)`
     : `[${meta.name}] ${m.name} (${unitStr}/枚)`;
   document.getElementById('activeModelPill').textContent = pillText;
-  document.getElementById('headerModelPill').textContent = pillText;
+  const headerPillEl = document.getElementById('headerModelPill');
+  if (headerPillEl) {
+    headerPillEl.textContent = meta.name;
+    headerPillEl.title = pillText;
+  }
   updateNb3StudioOptionsUI();
   updateGenCostEstimateUI();
 
@@ -36185,15 +36410,18 @@ function initPromptBoxResizeHandlers() {
 
 // Item 4: Direct Inpaint launch from Image Editor (bakes current non-destructive adjustments)
 async function openEditorInpaint() {
-  if (!appState.editorResult || !appState.adjustSourceImg) {
+  if (!appState.editorResult || !appState.editorResult.dataUrl) {
     showToast('先に画像編集へ画像を読み込んでください', true);
     return;
   }
   try {
-    const effectiveDataUrl = await getEffectiveEditorImage('png');
+    const eff = await getEffectiveEditorImage('png');
+    const effectiveDataUrl = (eff && typeof eff === 'object' && eff.dataUrl)
+      ? eff.dataUrl
+      : (typeof eff === 'string' ? eff : appState.editorResult.dataUrl);
     const img = await loadImage(effectiveDataUrl);
-    const w = img.naturalWidth || img.width || appState.editorResult.width || 0;
-    const h = img.naturalHeight || img.height || appState.editorResult.height || 0;
+    const w = (eff && eff.width) || img.naturalWidth || img.width || appState.editorResult.width || 0;
+    const h = (eff && eff.height) || img.naturalHeight || img.height || appState.editorResult.height || 0;
     await openInpaintModal({
       sourceType: 'editor',
       sourceId: appState.editorResult.sourceSceneId || '',
@@ -36386,9 +36614,10 @@ const BEAUTY_OPTION_GROUPS = [
     id: 'style',
     label: 'スタイル・姿勢',
     items: [
-      { id: 'body_slim',    label: '自然なスタイルアップ（細見え）' },
-      { id: 'leg_balance',  label: '脚長バランス' },
-      { id: 'neck_posture', label: '首元・姿勢のスッキリ化' }
+      { id: 'body_slim',       label: '自然なスタイルアップ（細見え）' },
+      { id: 'leg_balance',     label: '脚長バランス' },
+      { id: 'neck_posture',    label: '首元・姿勢のスッキリ化' },
+      { id: 'glamorous_curve', label: 'グラマラス補正（メリハリ）' }
     ]
   }
 ];
@@ -36410,14 +36639,23 @@ const BEAUTY_LEVEL_LABELS = {
   strong: 'しっかり'
 };
 
+const BEAUTY_CURVE_STEP_LABELS = {
+  0: '0（補正なし）',
+  1: '+1（ごく自然）',
+  2: '+2（ナチュラル）',
+  3: '+3（標準）',
+  4: '+4（しっかり）',
+  5: '+5（メリハリ強）'
+};
+
 const beauty_state = {
   selected: new Set(),
   level: 'standard',
+  bustLevel: 0,
+  hipLevel: 0,
   busy: false,
   diagnosing: false,
   composition: null,
-  styleLockedByComposition: false,
-  styleLockOverridden: false,
   strength: 100,
   beforeDataUrl: '',
   afterDataUrl: '',
@@ -36440,14 +36678,17 @@ function beauty_toggleAccordion() {
   if (acc) acc.classList.toggle('collapsed');
 }
 
-function beauty_isStyleLocked() {
-  return !!(beauty_state.styleLockedByComposition && !beauty_state.styleLockOverridden);
+function beauty_getActiveCount() {
+  let count = beauty_state.selected.size;
+  if (beauty_state.bustLevel > 0) count++;
+  if (beauty_state.hipLevel > 0) count++;
+  return count;
 }
 
 function beauty_updateSummary() {
   const el = document.getElementById('beauty_editorSummary');
   if (!el) return;
-  const count = beauty_state.selected.size;
+  const count = beauty_getActiveCount();
   if (count === 0) {
     el.textContent = '未選択';
   } else {
@@ -36459,29 +36700,36 @@ function beauty_updateSummary() {
 function beauty_renderOptions() {
   const container = document.getElementById('beauty_optionsContainer');
   if (!container) return;
-  const styleLocked = beauty_isStyleLocked();
   container.innerHTML = BEAUTY_OPTION_GROUPS.map(group => {
     const isStyleGroup = group.id === 'style';
-    const disabled = isStyleGroup && styleLocked;
-    let lockHtml = '';
-    if (isStyleGroup && beauty_state.styleLockedByComposition) {
-      if (styleLocked) {
-        lockHtml = `<span class="beauty_lockNotice">🔒 全身・上半身写真向け <button type="button" class="beauty_unlockBtn" onclick="beauty_toggleStyleLockOverride()">手動で解除</button></span>`;
-      } else {
-        lockHtml = `<span class="beauty_lockNotice" style="color:#93c5fd;">🔓 手動解除中 <button type="button" class="beauty_unlockBtn" onclick="beauty_toggleStyleLockOverride()">ロックに戻す</button></span>`;
-      }
-    }
     const chipsHtml = group.items.map(item => {
-      const active = beauty_state.selected.has(item.id) && !disabled;
-      return `<button type="button" class="beauty_chip${active ? ' active' : ''}" data-opt="${item.id}"${disabled ? ' disabled' : ''} onclick="beauty_toggleOption('${item.id}')">${item.label}</button>`;
+      const active = beauty_state.selected.has(item.id);
+      return `<button type="button" class="beauty_chip${active ? ' active' : ''}" data-opt="${item.id}" onclick="beauty_toggleOption('${item.id}')">${item.label}</button>`;
     }).join('');
+    const curveSlidersHtml = isStyleGroup ? `
+      <div class="beauty_curveBox">
+        <div class="beauty_curveRow">
+          <div class="beauty_curveHead">
+            <label for="beauty_bustSlider">バスト補正</label>
+            <span id="beauty_bustVal" class="beauty_curveVal">${BEAUTY_CURVE_STEP_LABELS[beauty_state.bustLevel] || '0（補正なし）'}</span>
+          </div>
+          <input type="range" id="beauty_bustSlider" class="beauty_curveRange" min="0" max="5" step="1" value="${beauty_state.bustLevel}" oninput="beauty_onCurveSliderInput('bust', this.value)">
+        </div>
+        <div class="beauty_curveRow">
+          <div class="beauty_curveHead">
+            <label for="beauty_hipSlider">ヒップ補正</label>
+            <span id="beauty_hipVal" class="beauty_curveVal">${BEAUTY_CURVE_STEP_LABELS[beauty_state.hipLevel] || '0（補正なし）'}</span>
+          </div>
+          <input type="range" id="beauty_hipSlider" class="beauty_curveRange" min="0" max="5" step="1" value="${beauty_state.hipLevel}" oninput="beauty_onCurveSliderInput('hip', this.value)">
+        </div>
+      </div>` : '';
     return `
       <div class="beauty_catGroup" data-cat="${group.id}">
         <div class="beauty_catHeader">
           <span class="beauty_catTitle">${group.label}</span>
-          ${lockHtml}
         </div>
         <div class="beauty_chipGrid">${chipsHtml}</div>
+        ${curveSlidersHtml}
       </div>`;
   }).join('');
   beauty_updateSummary();
@@ -36489,7 +36737,6 @@ function beauty_renderOptions() {
 
 function beauty_toggleOption(optId) {
   if (!BEAUTY_ALL_OPTION_IDS.includes(optId)) return;
-  if (BEAUTY_STYLE_OPTION_IDS.includes(optId) && beauty_isStyleLocked()) return;
   if (beauty_state.selected.has(optId)) {
     beauty_state.selected.delete(optId);
   } else {
@@ -36498,12 +36745,18 @@ function beauty_toggleOption(optId) {
   beauty_renderOptions();
 }
 
-function beauty_toggleStyleLockOverride() {
-  beauty_state.styleLockOverridden = !beauty_state.styleLockOverridden;
-  if (beauty_isStyleLocked()) {
-    BEAUTY_STYLE_OPTION_IDS.forEach(id => beauty_state.selected.delete(id));
+function beauty_onCurveSliderInput(part, rawVal) {
+  const v = Math.max(0, Math.min(5, Math.round(Number(rawVal) || 0)));
+  if (part === 'bust') {
+    beauty_state.bustLevel = v;
+    const el = document.getElementById('beauty_bustVal');
+    if (el) el.textContent = BEAUTY_CURVE_STEP_LABELS[v] || String(v);
+  } else if (part === 'hip') {
+    beauty_state.hipLevel = v;
+    const el = document.getElementById('beauty_hipVal');
+    if (el) el.textContent = BEAUTY_CURVE_STEP_LABELS[v] || String(v);
   }
-  beauty_renderOptions();
+  beauty_updateSummary();
 }
 
 function beauty_setLevel(lvl) {
@@ -36599,7 +36852,7 @@ async function beauty_runAutoDiagnose() {
       'Select only truly helpful retouch option IDs from this exact allowed list:',
       JSON.stringify(BEAUTY_ALL_OPTION_IDS),
       'Rules:',
-      '- If composition is "face_closeup", "bust_up", or "no_person", NEVER include "body_slim", "leg_balance", or "neck_posture".',
+      '- If composition is "face_closeup", "bust_up", or "no_person", do not auto-recommend "body_slim", "leg_balance", "neck_posture", or "glamorous_curve".',
       '- If composition is "no_person", return recommended_options: [].',
       '- Only recommend "teeth_white" if teeth are visibly shown.',
       '- Keep recommendations realistic and tasteful (typically 2 to 6 items for a portrait).',
@@ -36642,14 +36895,12 @@ async function beauty_runAutoDiagnose() {
     const rawRecs = Array.isArray(parsed.recommended_options) ? parsed.recommended_options : [];
 
     beauty_state.composition = comp;
-    beauty_state.styleLockOverridden = false;
-    const shouldLockStyle = (comp === 'face_closeup' || comp === 'bust_up' || comp === 'no_person');
-    beauty_state.styleLockedByComposition = shouldLockStyle;
+    const isCloseFraming = (comp === 'face_closeup' || comp === 'bust_up' || comp === 'no_person');
 
     beauty_state.selected.clear();
     rawRecs.forEach(id => {
       if (!BEAUTY_ALL_OPTION_IDS.includes(id)) return;
-      if (shouldLockStyle && BEAUTY_STYLE_OPTION_IDS.includes(id)) return;
+      if (isCloseFraming && BEAUTY_STYLE_OPTION_IDS.includes(id)) return;
       beauty_state.selected.add(id);
     });
 
@@ -36680,11 +36931,22 @@ async function beauty_runAutoDiagnose() {
   }
 }
 
-function beauty_buildPrompt(selectedIds, level) {
+function beauty_buildPrompt(selectedIds, level, curveOpts = {}) {
+  const bustLevel = Math.max(0, Math.min(5, Math.round(Number(curveOpts.bustLevel ?? beauty_state.bustLevel) || 0)));
+  const hipLevel = Math.max(0, Math.min(5, Math.round(Number(curveOpts.hipLevel ?? beauty_state.hipLevel) || 0)));
+
   const intensityMap = {
     natural: 'SUBTLE & ULTRA-NATURAL retouching level (~30-40% strength): make barely noticeable, whisper-light editorial refinements so the photo looks completely unretouched.',
     standard: 'BALANCED COMMERCIAL BEAUTY retouching level (~60-70% strength): deliver clean, polished high-end magazine retouching while remaining 100% photographic and authentic.',
     strong: 'NOTICEABLE HIGH-GLAMOUR EDITORIAL retouching level (~85-95% strength): apply clearly visible yet tasteful studio-grade refinements without ever crossing into artificial, plastic, or uncanny territory.'
+  };
+
+  const curveScaleWords = {
+    1: 'very subtle, whisper-light',
+    2: 'gentle, natural',
+    3: 'balanced, tasteful',
+    4: 'pronounced yet natural fashion-editorial',
+    5: 'bold, sculpted high-fashion editorial'
   };
 
   const optionDirectives = {
@@ -36700,12 +36962,29 @@ function beauty_buildPrompt(selectedIds, level) {
     hair_gloss: 'Hair Gloss & Silkiness: Enhance natural sheen, smooth specular highlights, and healthy luster across the hair while preserving individual hair strands and exact hairstyle.',
     body_slim: 'Natural Figure Refinement: Subtly refine waist, upper-arm, and torso proportions for a naturally sleeker silhouette with zero distortion or bending of clothing patterns or background geometry.',
     leg_balance: 'Balanced Leg Proportion: Subtly refine leg line and lower-body proportion for an elongated, graceful stance while keeping footwear, floor perspective, and background lines completely straight and physically accurate.',
-    neck_posture: 'Neckline & Posture Elegance: Gently refine neck, collarbone, and shoulder line for a poised, clean, relaxed posture without altering clothing fit or surrounding background.'
+    neck_posture: 'Neckline & Posture Elegance: Gently refine neck, collarbone, and shoulder line for a poised, clean, relaxed posture without altering clothing fit or surrounding background.',
+    glamorous_curve: 'Glamorous Hourglass Silhouette: Enhance an elegant, poised hourglass silhouette with graceful waist definition and balanced fashion-portrait proportions while maintaining realistic anatomy, natural clothing drape, and undistorted straight background lines.'
   };
 
-  const activeDirectives = selectedIds
+  const activeDirectives = [];
+  selectedIds
     .filter(id => optionDirectives[id])
-    .map((id, idx) => `${idx + 1}. ${optionDirectives[id]}`);
+    .forEach(id => activeDirectives.push(optionDirectives[id]));
+
+  if (bustLevel > 0) {
+    const word = curveScaleWords[bustLevel] || 'balanced, tasteful';
+    activeDirectives.push(
+      `Bust Contour Refinement (Strength ${bustLevel}/5): Apply a ${word} fuller bust contour and refined upper-torso silhouette tailored to the existing outfit, maintaining realistic anatomy, natural clothing drape and fabric folds, and completely undistorted straight background lines.`
+    );
+  }
+  if (hipLevel > 0) {
+    const word = curveScaleWords[hipLevel] || 'balanced, tasteful';
+    activeDirectives.push(
+      `Hip Silhouette Refinement (Strength ${hipLevel}/5): Apply a ${word} curvier hip silhouette and graceful waist-to-hip hourglass balance tailored to the existing outfit, maintaining realistic anatomy, natural clothing drape and fabric folds, and completely undistorted straight background lines.`
+    );
+  }
+
+  const numberedDirectives = activeDirectives.map((text, idx) => `${idx + 1}. ${text}`);
 
   return [
     'Perform high-end, strictly identity-preserving commercial portrait retouching on the provided photograph.',
@@ -36720,7 +36999,7 @@ function beauty_buildPrompt(selectedIds, level) {
     intensityMap[level] || intensityMap.standard,
     '',
     '=== REQUESTED RETOUCH ADJUSTMENTS ===',
-    ...activeDirectives,
+    ...numberedDirectives,
     '',
     'Return ONLY the retouched photograph matching the exact framing and aspect ratio of the input image.'
   ].join('\n');
@@ -36828,12 +37107,10 @@ async function beauty_runRetouch() {
     showToast('先に画像編集タブへ対象写真を読み込んでください', true);
     return;
   }
-  const selectedIds = Array.from(beauty_state.selected).filter(id => {
-    if (BEAUTY_STYLE_OPTION_IDS.includes(id) && beauty_isStyleLocked()) return false;
-    return true;
-  });
-  if (selectedIds.length === 0) {
-    beauty_setError('補正項目を1つ以上選択するか、「AIで顔・スタイルを自動診断」を実行してください。');
+  const selectedIds = Array.from(beauty_state.selected);
+  const activeCount = beauty_getActiveCount();
+  if (activeCount === 0) {
+    beauty_setError('補正項目を1つ以上選択するか、バスト・ヒップ補正スライダーを調整してください。');
     showToast('補正項目を1つ以上選択してください', true);
     return;
   }
@@ -36863,9 +37140,12 @@ async function beauty_runRetouch() {
     const baseMatch = baseDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
     if (!baseMatch) throw new Error('ベース画像のエンコードに失敗しました');
 
-    const promptText = beauty_buildPrompt(selectedIds, beauty_state.level);
+    const promptText = beauty_buildPrompt(selectedIds, beauty_state.level, {
+      bustLevel: beauty_state.bustLevel,
+      hipLevel: beauty_state.hipLevel
+    });
     const lvlLabel = BEAUTY_LEVEL_LABELS[beauty_state.level] || '標準';
-    beauty_setStatus(`Nano Banana 3 で美顔・スタイル補正を実行中（${selectedIds.length}項目・${lvlLabel}）…`);
+    beauty_setStatus(`Nano Banana 3 で美顔・スタイル補正を実行中（${activeCount}項目・${lvlLabel}）…`);
 
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const reqBody = {
