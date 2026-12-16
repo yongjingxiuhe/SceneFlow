@@ -6262,6 +6262,110 @@
   accent-color: #8b5cf6;
   margin: 0;
 }
+.nb3Layer_batchBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  flex-wrap: wrap;
+}
+.nb3Layer_batchMeta {
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+.nb3Layer_batchSaveBtn {
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(99, 102, 241, 0.34));
+  color: #f0f9ff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.nb3Layer_batchSaveBtn:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+.nb3Layer_batchSaveBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.nb3Layer_cardSaveRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 6px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.nb3Layer_alphaPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  color: #6ee7b7;
+}
+.nb3Layer_alphaPill.is-opaque {
+  background: rgba(148, 163, 184, 0.14);
+  border-color: rgba(148, 163, 184, 0.34);
+  color: #cbd5e1;
+}
+.nb3Layer_gallerySaveBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(14, 165, 233, 0.16);
+  color: #bae6fd;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.nb3Layer_gallerySaveBtn:hover:not(:disabled) {
+  background: rgba(14, 165, 233, 0.28);
+  color: #f0f9ff;
+}
+.nb3Layer_gallerySaveBtn.is-saved {
+  border-color: rgba(52, 211, 153, 0.5);
+  background: rgba(16, 185, 129, 0.18);
+  color: #a7f3d0;
+}
+.nb3Layer_sliderLockBox {
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+.nb3Layer_lockHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nb3Layer_lockSummary {
+  font-size: 0.67rem;
+  color: #cbd5e1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 
 /* --- SVG_LAYERING Tab (nb3Svg_) --- */
 .nb3Svg_modeBar {
@@ -9268,196 +9372,6 @@ textarea.input-field {
     gap: 8px;
     margin-top: 12px;
   }
-
-  /* =========================================================
-     GEMINI MONTHLY USAGE TRACKER (SETTINGS)
-     ========================================================= */
-  .gemini-usage-box {
-    margin-top: 16px;
-    padding: 14px 15px;
-    border-radius: 14px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.014) 100%);
-    border: 1px solid rgba(110, 168, 254, 0.24);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  }
-  .gemini-usage-title-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-  }
-  .gemini-usage-title {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    letter-spacing: 0.01em;
-  }
-  .gemini-usage-month-badge {
-    font-size: 0.68rem;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(110, 168, 254, 0.14);
-    border: 1px solid rgba(110, 168, 254, 0.28);
-    color: #9ec5fe;
-  }
-  .gemini-usage-amount {
-    font-size: 0.92rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--text-primary);
-  }
-  .gemini-usage-amount-limit {
-    font-size: 0.76rem;
-    font-weight: 500;
-    color: var(--text-muted);
-  }
-  .gemini-usage-bar-track {
-    position: relative;
-    width: 100%;
-    height: 10px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    overflow: hidden;
-    margin-bottom: 8px;
-  }
-  .gemini-usage-bar-fill {
-    height: 100%;
-    width: 0%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #34d399 0%, #3b82f6 100%);
-    transition: width 0.3s ease, background 0.25s ease;
-  }
-  .gemini-usage-bar-fill.is-warn {
-    background: linear-gradient(90deg, #f59e0b 0%, #f97316 100%);
-  }
-  .gemini-usage-bar-fill.is-danger {
-    background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
-  }
-  .gemini-usage-rem {
-    font-size: 0.74rem;
-    line-height: 1.48;
-    color: var(--text-secondary);
-    margin-bottom: 10px;
-  }
-  .gemini-usage-rem.is-warn {
-    color: #fbbf24;
-  }
-  .gemini-usage-rem.is-danger {
-    color: #f87171;
-    font-weight: 600;
-  }
-  .gemini-usage-details {
-    margin-bottom: 10px;
-    border-radius: 10px;
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    padding: 6px 10px;
-  }
-  .gemini-usage-details summary {
-    cursor: pointer;
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-    user-select: none;
-    list-style: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .gemini-usage-details summary::-webkit-details-marker {
-    display: none;
-  }
-  .gemini-usage-details summary::after {
-    content: '▾';
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    transition: transform 0.2s ease;
-  }
-  .gemini-usage-details[open] summary::after {
-    transform: rotate(180deg);
-  }
-  .gemini-usage-grid {
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px 12px;
-    font-size: 0.71rem;
-    font-variant-numeric: tabular-nums;
-  }
-  @media (max-width: 520px) {
-    .gemini-usage-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-  .gemini-usage-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    color: var(--text-secondary);
-  }
-  .gemini-usage-row-val {
-    color: var(--text-primary);
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .gemini-usage-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-  .gemini-usage-actions .btn {
-    flex: 1 1 auto;
-    min-width: 112px;
-    font-size: 0.71rem;
-    padding: 6px 9px;
-    justify-content: center;
-  }
-  .gemini-usage-inline-editor {
-    display: none;
-    margin-bottom: 10px;
-    padding: 10px;
-    border-radius: 10px;
-    background: rgba(15, 23, 42, 0.62);
-    border: 1px solid rgba(110, 168, 254, 0.28);
-  }
-  .gemini-usage-inline-editor.open {
-    display: block;
-  }
-  .gemini-usage-inline-label {
-    display: block;
-    font-size: 0.71rem;
-    color: var(--text-secondary);
-    margin-bottom: 6px;
-    line-height: 1.4;
-  }
-  .gemini-usage-inline-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .gemini-usage-inline-row input[type="number"] {
-    flex: 1 1 110px;
-    min-width: 90px;
-    padding: 6px 9px;
-    font-size: 0.78rem;
-  }
-  .gemini-usage-note {
-    font-size: 0.67rem;
-    line-height: 1.45;
-    color: var(--text-muted);
-    margin: 0;
-  }
 </style>
 </head>
 <body>
@@ -11542,68 +11456,6 @@ textarea.input-field {
             <input type="number" id="runpodCustomModelCost" class="form-input form-input-cost" step="0.001" min="0" placeholder="単価 $/枚（任意）">
             <button type="button" class="btn btn-accent btn-sm" onclick="addCustomModel('runpod')">追加</button>
           </div>
-        </div>
-
-        <!-- GEMINI MONTHLY USAGE TRACKER -->
-        <div class="gemini-usage-box" id="geminiUsageTrackerBox">
-          <div class="gemini-usage-title-row">
-            <div class="gemini-usage-title">
-              <span>Gemini 月間利用枠（推定）</span>
-              <span class="gemini-usage-month-badge" id="geminiUsageMonthLabel">----年--月</span>
-            </div>
-            <div class="gemini-usage-amount">
-              <span id="geminiUsageSpentLabel">$0.00</span>
-              <span class="gemini-usage-amount-limit">/ <span id="geminiUsageLimitLabel">$10.00</span></span>
-            </div>
-          </div>
-
-          <div class="gemini-usage-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="geminiUsageProgressTrack">
-            <div class="gemini-usage-bar-fill" id="geminiUsageProgressFill"></div>
-          </div>
-
-          <div class="gemini-usage-rem" id="geminiUsageRemainingLabel">
-            残り約 $10.00（1K生成 あと約285回 / 4Kアップスケール あと約86回）
-          </div>
-
-          <details class="gemini-usage-details" id="geminiUsageBreakdownDetails">
-            <summary>
-              <span>機能別 実行回数・内訳</span>
-              <span id="geminiUsageTotalCountLabel" style="font-weight:500; color:var(--text-muted); margin-right:6px;">計 0回</span>
-            </summary>
-            <div class="gemini-usage-grid" id="geminiUsageBreakdownGrid"></div>
-          </details>
-
-          <div class="gemini-usage-actions">
-            <button type="button" class="btn btn-sm" onclick="geminiUsage_toggleEditor('calibrate')">実測値に合わせる</button>
-            <button type="button" class="btn btn-sm" onclick="geminiUsage_toggleEditor('limit')">上限変更</button>
-            <button type="button" class="btn btn-sm btn-danger" onclick="geminiUsage_resetCurrentMonth()">今月をリセット</button>
-          </div>
-
-          <div class="gemini-usage-inline-editor" id="geminiUsageCalibrateEditor">
-            <label class="gemini-usage-inline-label" for="geminiUsageCalibrateInput">
-              Google Cloud コンソール上の今月の実測利用額（USD）を入力してください。差額を手動補正として反映します。
-            </label>
-            <div class="gemini-usage-inline-row">
-              <input type="number" id="geminiUsageCalibrateInput" class="form-input" step="0.01" min="0" placeholder="例: 2.45">
-              <button type="button" class="btn btn-accent btn-sm" onclick="geminiUsage_applyCalibration()">反映</button>
-              <button type="button" class="btn btn-sm" onclick="geminiUsage_closeEditors()">キャンセル</button>
-            </div>
-          </div>
-
-          <div class="gemini-usage-inline-editor" id="geminiUsageLimitEditor">
-            <label class="gemini-usage-inline-label" for="geminiUsageLimitInput">
-              月間上限額（USD・初期値 $10.00）を入力してください。月が替わっても設定は引き継がれます。
-            </label>
-            <div class="gemini-usage-inline-row">
-              <input type="number" id="geminiUsageLimitInput" class="form-input" step="0.5" min="0.01" placeholder="10.00">
-              <button type="button" class="btn btn-accent btn-sm" onclick="geminiUsage_applyBudgetLimit()">保存</button>
-              <button type="button" class="btn btn-sm" onclick="geminiUsage_closeEditors()">キャンセル</button>
-            </div>
-          </div>
-
-          <p class="gemini-usage-note">
-            ※アプリ内実行からの推定値です。正確な残高は Google Cloud コンソール（お支払い ＞ レポート）で確認してください。
-          </p>
         </div>
 
         <!-- SHARED CORS PROXY -->
@@ -18779,7 +18631,6 @@ async function executeTweakGeneration() {
       || await detectImageHasAlpha(dataUrl);
     appState.genCount += 1;
     appState.estCost += getModelUnitCost(modelObj);
-    if (pid === 'gemini' && typeof geminiUsage_record === 'function') geminiUsage_record('generate');
     saveMeta();
     updateStatsUI();
 
@@ -18990,7 +18841,6 @@ async function generateScene(seedOverride = null, triggerBtnId = null) {
         || await detectImageHasAlpha(dataUrl);
       appState.genCount += 1;
       appState.estCost += getModelUnitCost(modelObj);
-      if (pid === 'gemini' && typeof geminiUsage_record === 'function') geminiUsage_record('generate');
       saveMeta();
       updateStatsUI();
 
@@ -25556,7 +25406,6 @@ function switchView(viewName, opts = {}) {
   if (viewName === 'editor') renderEditorPreviewStage();
   if (viewName === 'vault') { renderPromptVault(); renderTemplateLibrary(); }
   if (viewName === 'gallery') renderGallery();
-  if (viewName === 'settings' && typeof geminiUsage_renderUI === 'function') geminiUsage_renderUI();
   updateGlobalBackButtonUI();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -27282,7 +27131,6 @@ async function runGeminiInpaint(sourceDataUrl, maskDataUrl, promptText, onStatus
     : (modelObj && typeof modelObj.estCost === 'number' ? modelObj.estCost : 0.034);
   appState.genCount += 1;
   appState.estCost += unitCost;
-  if (typeof geminiUsage_record === 'function') geminiUsage_record('generate');
   saveMeta();
   updateStatsUI();
 
@@ -28724,7 +28572,6 @@ async function runGeminiNanoBanana3Upscale(dataUrl, targetTier, onStatus) {
     totalCost += getNb3ResolutionCost('2K');
     appState.genCount += 1;
     appState.estCost += getNb3ResolutionCost('2K');
-    if (typeof geminiUsage_record === 'function') geminiUsage_record('upscale_2k');
     saveMeta();
     updateStatsUI();
 
@@ -28733,7 +28580,6 @@ async function runGeminiNanoBanana3Upscale(dataUrl, targetTier, onStatus) {
     totalCost += getNb3ResolutionCost('8K');
     appState.genCount += 1;
     appState.estCost += getNb3ResolutionCost('8K');
-    if (typeof geminiUsage_record === 'function') geminiUsage_record('upscale_8k');
     saveMeta();
     updateStatsUI();
   } else {
@@ -28742,10 +28588,6 @@ async function runGeminiNanoBanana3Upscale(dataUrl, targetTier, onStatus) {
     totalCost = getNb3ResolutionCost(targetTier);
     appState.genCount += 1;
     appState.estCost += totalCost;
-    if (typeof geminiUsage_record === 'function') {
-      const tierKey = 'upscale_' + String(targetTier || '2K').toLowerCase();
-      geminiUsage_record(tierKey);
-    }
     saveMeta();
     updateStatsUI();
   }
@@ -28914,8 +28756,9 @@ async function saveUpscaledToGallery() {
     ? `Nano Banana 3 Upscale (${tag})`
     : (res.engine === 'fal' ? `fal-ai/esrgan (${tag})` : `RealESRGAN_x4plus (${tag})`);
   const savedModelId = res.engine === 'gemini'
-    ? 'gemini-3.1-flash-image-preview'
+    ? 'gemini-nano-banana-3'
     : savedModel;
+  const hasAlpha = typeof detectImageHasAlpha === 'function' ? await detectImageHasAlpha(res.dataUrl) : false;
   const newScene = {
     id: 'scene_' + now + '_' + Math.random().toString(36).slice(2, 7),
     title: fullFilename || `${baseTitle} (up${tag})`,
@@ -28931,6 +28774,7 @@ async function saveUpscaledToGallery() {
     seed: src.seed,
     width: res.width || 0,
     height: res.height || 0,
+    isTransparent: !!hasAlpha,
     filenameBase: res.filenameBase,
     downloadFilename: dlStem,
     filename: fullFilename,
@@ -29701,7 +29545,6 @@ async function generateDraftGrid() {
       const img = await loadImage(dataUrl);
       appState.genCount += 1;
       appState.estCost += getModelUnitCost(resolved.model);
-      if (pid === 'gemini' && typeof geminiUsage_record === 'function') geminiUsage_record('generate');
       saveMeta();
       updateStatsUI();
       appState.draftGrid.items[slotIdx] = {
@@ -29940,7 +29783,6 @@ async function retryDraftSlot(slotIdx) {
     const img = await loadImage(dataUrl);
     appState.genCount += 1;
     appState.estCost += unitCost;
-    if (pid === 'gemini' && typeof geminiUsage_record === 'function') geminiUsage_record('generate');
     saveMeta();
     updateStatsUI();
     g.items[slotIdx] = {
@@ -30392,7 +30234,6 @@ async function executeRefine() {
     const img = await loadImage(dataUrl);
     appState.genCount += 1;
     appState.estCost += resolved.unitCost;
-    if (pid === 'gemini' && typeof geminiUsage_record === 'function') geminiUsage_record('generate');
     saveMeta();
     updateStatsUI();
 
@@ -30534,7 +30375,6 @@ async function initApp() {
   renderStudioStyleKitBar();
   if (typeof myChar_initUI === 'function') myChar_initUI();
   if (typeof beauty_initUI === 'function') beauty_initUI();
-  if (typeof geminiUsage_renderUI === 'function') geminiUsage_renderUI();
   renderRealismModes();
   renderStylePresets();
   renderRecipePresets();
@@ -34669,18 +34509,19 @@ const nb3Layer_TIMEOUT_MS = 360000; // 360s (>= 300s requirement)
 const nb3Layer_DEFAULT_PROMPT =
   'Decompose this image into separate aligned layers ordered from back to front on the exact same canvas size. ' +
   'Output Layer 0 as an opaque background plate with all foreground objects cleanly removed and inpainted. ' +
-  'Output Layer 1 and subsequent layers (3 to 6 layers total) as individual foreground objects on transparent backgrounds (RGBA PNG). ' +
-  'If direct alpha transparency is not possible for a foreground layer, isolate that foreground object on a completely flat, uniform pure chroma-green (#00FF00) background with no cast shadows on the backdrop.';
+  'Output Layer 1 and subsequent layers (3 to 6 layers total) as individual foreground objects on transparent backgrounds (RGBA PNG).';
 
 const nb3Layer_state = {
   activeTab: 'raster',
+  openedFrom: 'studio',
   sourceDataUrl: '',
   sourceLabel: '',
+  sourceTitle: '',
   sourceWidth: 0,
   sourceHeight: 0,
   busy: false,
   abortController: null,
-  layers: [], // [{ id, name, dataUrl, img, visible, opacity, offsetX, offsetY, scale }]
+  layers: [], // [{ id, name, dataUrl, img, hasAlpha, savedToGallery, visible, opacity, offsetX, offsetY, scale }]
   canvasWidth: 0,
   canvasHeight: 0
 };
@@ -34801,6 +34642,7 @@ async function nb3Layer_loadFromApp(origin) {
       showToast('画像編集に読み込み中の画像がありません', true);
       return;
     }
+    nb3Layer_state.sourceTitle = (appState.editorResult.title || appState.editorResult.filenameBase || '編集画像').trim();
     try {
       const eff = (typeof getEffectiveEditorImage === 'function')
         ? await getEffectiveEditorImage('png')
@@ -34812,6 +34654,7 @@ async function nb3Layer_loadFromApp(origin) {
     return;
   }
   if (appState.currentResult && appState.currentResult.dataUrl) {
+    nb3Layer_state.sourceTitle = (appState.currentResult.title || appState.currentResult.filenameBase || 'スタジオ画像').trim();
     await nb3Layer_setSourceImage(appState.currentResult.dataUrl, '生成スタジオの現在画像');
   } else {
     showToast('生成スタジオにプレビュー画像がありません', true);
@@ -34824,6 +34667,7 @@ async function nb3Layer_handleLocalUpload(event) {
   if (!file) return;
   try {
     const decoded = await decodeUploadedImageFile(file, 2048);
+    nb3Layer_state.sourceTitle = String(file.name || 'ローカル画像').replace(/\.[^.]+$/, '');
     await nb3Layer_setSourceImage(decoded.dataUrl, `ローカル画像: ${file.name}`);
     showToast('ローカル画像を読み込みました');
   } catch (e) {
@@ -34834,6 +34678,7 @@ async function nb3Layer_handleLocalUpload(event) {
 async function nb3Layer_openModal(origin) {
   const modal = document.getElementById('nb3Layer_modal');
   if (!modal) return;
+  nb3Layer_state.openedFrom = origin === 'editor' ? 'editor' : 'studio';
   nb3Svg_syncSizeSelectFromApp();
   modal.classList.add('open');
 
@@ -34937,184 +34782,128 @@ function nb3Layer_getBlockReason(data) {
   return '';
 }
 
-/**
- * Ensures Layer 1+ foreground images are valid transparent RGBA PNGs.
- * - If the API already returned native alpha transparency, preserves it as PNG.
- * - If the API returned an opaque backdrop (chroma green or uniform solid color),
- *   applies border-seeded BFS flood-fill keying with soft edge feathering & spill suppression.
- */
-function nb3Layer_keyOpaqueCanvasData(data, w, h) {
-  const total = w * h;
-  if (!total) return { changed: false, alphaMode: 'opaque_unchanged' };
-
-  // 1. Check for existing native alpha transparency
-  let transparentCount = 0;
-  for (let p = 3; p < data.length; p += 4) {
-    if (data[p] < 245) transparentCount++;
+async function nb3Layer_ensurePngDataUrl(dataUrl, imgEl) {
+  if (typeof dataUrl === 'string' && dataUrl.startsWith('data:image/png;base64,')) {
+    return dataUrl;
   }
-  if (transparentCount > Math.max(16, Math.floor(total * 0.005))) {
-    return { changed: false, alphaMode: 'native' };
-  }
-
-  // 2. Sample outer border pixels to detect uniform backdrop color
-  const samples = [];
-  const pushSample = (x, y) => {
-    const idx = (y * w + x) * 4;
-    samples.push([data[idx], data[idx + 1], data[idx + 2]]);
-  };
-  const stepX = Math.max(1, Math.floor(w / 12));
-  const stepY = Math.max(1, Math.floor(h / 12));
-  for (let x = 0; x < w; x += stepX) {
-    pushSample(x, 0);
-    pushSample(x, h - 1);
-  }
-  for (let y = 0; y < h; y += stepY) {
-    pushSample(0, y);
-    pushSample(w - 1, y);
-  }
-  // Always include exact 4 corners
-  pushSample(0, 0);
-  pushSample(w - 1, 0);
-  pushSample(0, h - 1);
-  pushSample(w - 1, h - 1);
-
-  const rs = samples.map(s => s[0]).sort((a, b) => a - b);
-  const gs = samples.map(s => s[1]).sort((a, b) => a - b);
-  const bs = samples.map(s => s[2]).sort((a, b) => a - b);
-  const mid = Math.floor(samples.length / 2);
-  const bgR = rs[mid], bgG = gs[mid], bgB = bs[mid];
-
-  // Verify border uniformity
-  let matchCount = 0;
-  for (let i = 0; i < samples.length; i++) {
-    const dr = samples[i][0] - bgR;
-    const dg = samples[i][1] - bgG;
-    const db = samples[i][2] - bgB;
-    if (dr * dr + dg * dg + db * db <= 45 * 45) matchCount++;
-  }
-  if (matchCount / samples.length < 0.55) {
-    return { changed: false, alphaMode: 'opaque_unchanged' };
-  }
-
-  const isChromaGreen = bgG >= 150 && (bgG - Math.max(bgR, bgB)) >= 55;
-  const hardThresh = isChromaGreen ? 95 : 42;
-  const softThresh = isChromaGreen ? 145 : 72;
-  const hardSq = hardThresh * hardThresh;
-  const softSq = softThresh * softThresh;
-
-  // 3. Border-seeded BFS flood-fill for background removal
-  const visited = new Uint8Array(total);
-  const bgMask = new Uint8Array(total);
-  const queue = new Int32Array(total);
-  let qHead = 0;
-  let qTail = 0;
-
-  const trySeed = (pos) => {
-    if (visited[pos]) return;
-    const idx = pos * 4;
-    const dr = data[idx] - bgR;
-    const dg = data[idx + 1] - bgG;
-    const db = data[idx + 2] - bgB;
-    if (dr * dr + dg * dg + db * db <= hardSq) {
-      visited[pos] = 1;
-      bgMask[pos] = 1;
-      queue[qTail++] = pos;
-    }
-  };
-
-  for (let x = 0; x < w; x++) {
-    trySeed(x);
-    trySeed((h - 1) * w + x);
-  }
-  for (let y = 1; y < h - 1; y++) {
-    trySeed(y * w);
-    trySeed(y * w + (w - 1));
-  }
-
-  while (qHead < qTail) {
-    const pos = queue[qHead++];
-    const x = pos % w;
-    const y = (pos - x) / w;
-    if (x > 0) trySeed(pos - 1);
-    if (x + 1 < w) trySeed(pos + 1);
-    if (y > 0) trySeed(pos - w);
-    if (y + 1 < h) trySeed(pos + w);
-  }
-
-  if (qTail === 0) {
-    return { changed: false, alphaMode: 'opaque_unchanged' };
-  }
-
-  // 4. Zero alpha on flood-filled background pixels
-  for (let pos = 0; pos < total; pos++) {
-    if (bgMask[pos]) {
-      data[pos * 4 + 3] = 0;
-    }
-  }
-
-  // 5. 1-pass soft edge feathering & green spill suppression on 1px boundary ring
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const pos = y * w + x;
-      if (bgMask[pos]) continue;
-      const hasBgNeighbor =
-        (x > 0 && bgMask[pos - 1]) ||
-        (x + 1 < w && bgMask[pos + 1]) ||
-        (y > 0 && bgMask[pos - w]) ||
-        (y + 1 < h && bgMask[pos + w]);
-      if (!hasBgNeighbor) continue;
-
-      const idx = pos * 4;
-      const r = data[idx], g = data[idx + 1], b = data[idx + 2];
-      const dr = r - bgR, dg = g - bgG, db = b - bgB;
-      const distSq = dr * dr + dg * dg + db * db;
-      if (distSq < softSq) {
-        const dist = Math.sqrt(distSq);
-        const t = Math.max(0, Math.min(1, (dist - hardThresh) / Math.max(1, softThresh - hardThresh)));
-        data[idx + 3] = Math.round(data[idx + 3] * t);
-      }
-      if (isChromaGreen && g > Math.max(r, b)) {
-        data[idx + 1] = Math.min(g, Math.round((r + b) * 0.55));
-      }
-    }
-  }
-
-  return { changed: true, alphaMode: isChromaGreen ? 'canvas_chroma' : 'canvas_keyed' };
+  const img = (imgEl && imgEl.complete && (imgEl.naturalWidth || imgEl.width)) ? imgEl : await loadImage(dataUrl);
+  const w = img.naturalWidth || img.width || 1024;
+  const h = img.naturalHeight || img.height || 1024;
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, w, h);
+  ctx.drawImage(img, 0, 0, w, h);
+  return c.toDataURL('image/png');
 }
 
-async function nb3Layer_ensureTransparentForeground(rawDataUrl, rawImg) {
-  try {
-    const w = rawImg.naturalWidth || rawImg.width || 0;
-    const h = rawImg.naturalHeight || rawImg.height || 0;
-    if (!w || !h) return { dataUrl: rawDataUrl, img: rawImg, alphaMode: 'native' };
-
-    const canvas = document.createElement('canvas');
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    ctx.clearRect(0, 0, w, h);
-    ctx.drawImage(rawImg, 0, 0, w, h);
-
-    const imgData = ctx.getImageData(0, 0, w, h);
-    const res = nb3Layer_keyOpaqueCanvasData(imgData.data, w, h);
-
-    if (res.changed) {
-      ctx.putImageData(imgData, 0, 0);
-      const pngUrl = canvas.toDataURL('image/png');
-      const pngImg = await loadImage(pngUrl);
-      return { dataUrl: pngUrl, img: pngImg, alphaMode: res.alphaMode };
-    }
-
-    // Even if native alpha is present, ensure dataUrl is image/png if source was non-PNG
-    if (!/^data:image\/png;base64,/i.test(rawDataUrl)) {
-      const pngUrl = canvas.toDataURL('image/png');
-      const pngImg = await loadImage(pngUrl);
-      return { dataUrl: pngUrl, img: pngImg, alphaMode: res.alphaMode };
-    }
-    return { dataUrl: rawDataUrl, img: rawImg, alphaMode: res.alphaMode };
-  } catch (_) {
-    return { dataUrl: rawDataUrl, img: rawImg, alphaMode: 'native' };
+async function nb3Layer_ensureTransparentForeground(dataUrl, img) {
+  const pngUrl = await nb3Layer_ensurePngDataUrl(dataUrl, img);
+  const alreadyAlpha = typeof detectImageHasAlpha === 'function' ? await detectImageHasAlpha(pngUrl) : false;
+  if (alreadyAlpha) {
+    const loaded = (img && img.complete && img.naturalWidth > 0 && pngUrl === dataUrl) ? img : await loadImage(pngUrl);
+    return { dataUrl: pngUrl, img: loaded, hasAlpha: true };
   }
+  // Fallback: if API returned an opaque solid-backdrop foreground layer, key out the connected border backdrop cleanly
+  try {
+    const loaded = (img && img.complete && img.naturalWidth > 0) ? img : await loadImage(pngUrl);
+    const w = loaded.naturalWidth || loaded.width || 0;
+    const h = loaded.naturalHeight || loaded.height || 0;
+    if (!w || !h) return { dataUrl: pngUrl, img: loaded, hasAlpha: false };
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(loaded, 0, 0, w, h);
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+
+    // Sample 4 corners to detect uniform solid backdrop (white / black / chroma / neutral)
+    const corners = [
+      0,
+      (w - 1) * 4,
+      ((h - 1) * w) * 4,
+      ((h - 1) * w + (w - 1)) * 4
+    ];
+    let rSum = 0, gSum = 0, bSum = 0;
+    for (const idx of corners) {
+      rSum += d[idx]; gSum += d[idx + 1]; bSum += d[idx + 2];
+    }
+    const bgR = rSum / 4, bgG = gSum / 4, bgB = bSum / 4;
+    let maxCornerSpread = 0;
+    for (const idx of corners) {
+      const dist = Math.hypot(d[idx] - bgR, d[idx + 1] - bgG, d[idx + 2] - bgB);
+      if (dist > maxCornerSpread) maxCornerSpread = dist;
+    }
+    if (maxCornerSpread > 42) {
+      return { dataUrl: pngUrl, img: loaded, hasAlpha: false };
+    }
+
+    const hardTol = 28;
+    const softTol = 54;
+    const visited = new Uint8Array(w * h);
+    const stack = [];
+    const pushSeed = (x, y) => {
+      const p = y * w + x;
+      if (visited[p]) return;
+      const o = p * 4;
+      const dist = Math.hypot(d[o] - bgR, d[o + 1] - bgG, d[o + 2] - bgB);
+      if (dist <= softTol) {
+        visited[p] = 1;
+        stack.push(p);
+      }
+    };
+    for (let x = 0; x < w; x++) { pushSeed(x, 0); pushSeed(x, h - 1); }
+    for (let y = 0; y < h; y++) { pushSeed(0, y); pushSeed(w - 1, y); }
+
+    let cleared = 0;
+    while (stack.length > 0) {
+      const p = stack.pop();
+      const o = p * 4;
+      const dist = Math.hypot(d[o] - bgR, d[o + 1] - bgG, d[o + 2] - bgB);
+      if (dist <= hardTol) {
+        d[o + 3] = 0;
+        cleared++;
+      } else {
+        const t = (dist - hardTol) / Math.max(1, softTol - hardTol);
+        d[o + 3] = Math.min(d[o + 3], Math.round(255 * Math.max(0, Math.min(1, t))));
+        cleared++;
+        continue;
+      }
+      const x = p % w;
+      const y = (p - x) / w;
+      if (x > 0) pushSeed(x - 1, y);
+      if (x + 1 < w) pushSeed(x + 1, y);
+      if (y > 0) pushSeed(x, y - 1);
+      if (y + 1 < h) pushSeed(x, y + 1);
+    }
+
+    if (cleared > w * h * 0.02) {
+      ctx.putImageData(imgData, 0, 0);
+      const keyedUrl = c.toDataURL('image/png');
+      const keyedImg = await loadImage(keyedUrl);
+      return { dataUrl: keyedUrl, img: keyedImg, hasAlpha: true };
+    }
+    return { dataUrl: pngUrl, img: loaded, hasAlpha: false };
+  } catch (_) {
+    return { dataUrl: pngUrl, img, hasAlpha: false };
+  }
+}
+
+function nb3Layer_computeCompositeResolution(layers) {
+  let maxW = Number(nb3Layer_state.sourceWidth) || 0;
+  let maxH = Number(nb3Layer_state.sourceHeight) || 0;
+  for (const l of (layers || [])) {
+    const lw = (l.img && (l.img.naturalWidth || l.img.width)) || 0;
+    const lh = (l.img && (l.img.naturalHeight || l.img.height)) || 0;
+    if (lw > maxW) maxW = lw;
+    if (lh > maxH) maxH = lh;
+  }
+  return {
+    width: maxW || 1024,
+    height: maxH || 1024
+  };
 }
 
 async function nb3Layer_runDecompose() {
@@ -35146,10 +34935,7 @@ async function nb3Layer_runDecompose() {
   nb3Layer_setBusyUI(true, 'Nano Banana 3 で背景プレートと透過前景レイヤーに分解中…（最大6分）');
 
   try {
-    // Normalized Gemini Nano Banana 3 generationConfig:
-    // Use only valid imageConfig fields (imageSize) matching working NB3 calls;
-    // only send verified fields supported by Gemini imageConfig.
-    const safeSize = nb3Svg_resolveSafeImageSize(appState.geminiImageSize || '1K');
+    // Send strictly valid v1beta generationConfig (no unsupported output options, no invalid background field, no temperature/seed).
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${nb3Layer_MODEL_ID}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const payload = {
       contents: [{
@@ -35160,10 +34946,7 @@ async function nb3Layer_runDecompose() {
         ]
       }],
       generationConfig: {
-        responseModalities: ['TEXT', 'IMAGE'],
-        imageConfig: {
-          imageSize: safeSize
-        }
+        responseModalities: ['IMAGE']
       }
     };
 
@@ -35182,27 +34965,31 @@ async function nb3Layer_runDecompose() {
       return;
     }
 
-    // Load all returned images sequentially preserving order.
-    // Layer 0 is kept as opaque background plate; Layer 1+ are normalized to transparent RGBA PNG.
+    // Load all returned images sequentially preserving order & genuine RGBA PNG transparency
     const loadedLayers = [];
     for (let i = 0; i < imgParts.length; i++) {
-      const rawDataUrl = `data:${imgParts[i].mimeType};base64,${imgParts[i].data}`;
-      const rawImg = await loadImage(rawDataUrl);
-      let finalDataUrl = rawDataUrl;
+      const rawUrl = `data:${imgParts[i].mimeType};base64,${imgParts[i].data}`;
+      const rawImg = await loadImage(rawUrl);
+      let finalUrl = rawUrl;
       let finalImg = rawImg;
-      let alphaMode = 'opaque_bg';
-      if (i > 0) {
-        const fg = await nb3Layer_ensureTransparentForeground(rawDataUrl, rawImg);
-        finalDataUrl = fg.dataUrl;
+      let hasAlpha = false;
+      if (i === 0) {
+        finalUrl = await nb3Layer_ensurePngDataUrl(rawUrl, rawImg);
+        finalImg = finalUrl === rawUrl ? rawImg : await loadImage(finalUrl);
+        hasAlpha = typeof detectImageHasAlpha === 'function' ? await detectImageHasAlpha(finalUrl) : false;
+      } else {
+        const fg = await nb3Layer_ensureTransparentForeground(rawUrl, rawImg);
+        finalUrl = fg.dataUrl;
         finalImg = fg.img;
-        alphaMode = fg.alphaMode;
+        hasAlpha = fg.hasAlpha;
       }
       loadedLayers.push({
         id: `nb3Layer_item_${Date.now()}_${i}`,
         name: i === 0 ? 'Layer 0（背景）' : `Layer ${i}`,
-        dataUrl: finalDataUrl,
+        dataUrl: finalUrl,
         img: finalImg,
-        alphaMode,
+        hasAlpha: !!hasAlpha,
+        savedToGallery: false,
         visible: true,
         opacity: 100,
         offsetX: 0,
@@ -35212,8 +34999,9 @@ async function nb3Layer_runDecompose() {
     }
 
     nb3Layer_state.layers = loadedLayers;
-    nb3Layer_state.canvasWidth = loadedLayers[0].img.naturalWidth || loadedLayers[0].img.width || 1024;
-    nb3Layer_state.canvasHeight = loadedLayers[0].img.naturalHeight || loadedLayers[0].img.height || 1024;
+    const compDim = nb3Layer_computeCompositeResolution(loadedLayers);
+    nb3Layer_state.canvasWidth = compDim.width;
+    nb3Layer_state.canvasHeight = compDim.height;
 
     nb3Layer_renderLayerList();
     nb3Layer_renderCanvas();
@@ -35223,7 +35011,6 @@ async function nb3Layer_runDecompose() {
       const unitCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost('1K') : 0.034;
       appState.genCount = (appState.genCount || 0) + 1;
       appState.estCost = (appState.estCost || 0) + (unitCost * loadedLayers.length);
-      if (typeof geminiUsage_record === 'function') geminiUsage_record('layer_split', { layerCount: loadedLayers.length });
       if (typeof saveMeta === 'function') saveMeta();
       if (typeof updateStatsUI === 'function') updateStatsUI();
     } catch (_) {}
@@ -35231,7 +35018,7 @@ async function nb3Layer_runDecompose() {
     if (loadedLayers.length === 1) {
       nb3Layer_showError('画像が1枚しか返されませんでした（背景と前景に分離されませんでした）。追加指示で分離したい被写体を明記して「再試行」をお試しください。');
     } else {
-      showToast(`ラスターレイヤー分解が完了しました（全${loadedLayers.length}レイヤー）`);
+      showToast(`ラスターレイヤー分解が完了しました（全${loadedLayers.length}レイヤー / ${compDim.width}×${compDim.height}px）`);
     }
   } catch (err) {
     const isAborted = (err && (err.isUserCancelled || err.name === 'AbortError')) || abortCtrl.signal.aborted;
@@ -35254,6 +35041,60 @@ function nb3Layer_toggleChecker() {
   if (stage && chk) {
     stage.classList.toggle('nb3Layer_checkerBg', chk.checked);
   }
+}
+
+function nb3Layer_drawLayersToContext(ctx, w, h, layers) {
+  ctx.clearRect(0, 0, w, h);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  // Render strictly in Z-index order from index 0 (back) to highest index (front)
+  for (let i = 0; i < layers.length; i++) {
+    const layer = layers[i];
+    if (!layer || !layer.visible || !layer.img) continue;
+    const iw = layer.img.naturalWidth || layer.img.width || 0;
+    const ih = layer.img.naturalHeight || layer.img.height || 0;
+    if (!iw || !ih) continue;
+    ctx.save();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = Math.max(0, Math.min(1, Number(layer.opacity) / 100));
+    const scale = Math.max(0.05, Number(layer.scale) / 100);
+    const cx = w / 2 + (Number(layer.offsetX) || 0);
+    const cy = h / 2 + (Number(layer.offsetY) || 0);
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+    ctx.drawImage(layer.img, -w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
+}
+
+async function nb3Layer_renderFullCompositeCanvas() {
+  const layers = nb3Layer_state.layers || [];
+  if (!layers.length) return null;
+  // Ensure every visible layer image is fully decoded before compositing
+  for (const layer of layers) {
+    if (!layer || !layer.visible) continue;
+    if (!layer.img || !layer.img.complete || !(layer.img.naturalWidth > 0)) {
+      if (layer.dataUrl) {
+        layer.img = await loadImage(layer.dataUrl);
+      }
+    }
+  }
+  const compDim = nb3Layer_computeCompositeResolution(layers);
+  nb3Layer_state.canvasWidth = compDim.width;
+  nb3Layer_state.canvasHeight = compDim.height;
+
+  const offscreen = document.createElement('canvas');
+  offscreen.width = compDim.width;
+  offscreen.height = compDim.height;
+  const ctx = offscreen.getContext('2d');
+  nb3Layer_drawLayersToContext(ctx, compDim.width, compDim.height, layers);
+  return {
+    canvas: offscreen,
+    width: compDim.width,
+    height: compDim.height,
+    visibleCount: layers.filter(l => l && l.visible).length,
+    totalCount: layers.length
+  };
 }
 
 function nb3Layer_renderCanvas() {
@@ -35282,22 +35123,7 @@ function nb3Layer_renderCanvas() {
     canvas.height = h;
   }
   const ctx = canvas.getContext('2d');
-  ctx.clearRect(0, 0, w, h);
-
-  // Render from index 0 (back) to highest index (front)
-  for (let i = 0; i < nb3Layer_state.layers.length; i++) {
-    const layer = nb3Layer_state.layers[i];
-    if (!layer.visible || !layer.img) continue;
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, Math.min(1, layer.opacity / 100));
-    const scale = Math.max(0.05, layer.scale / 100);
-    const cx = w / 2 + layer.offsetX;
-    const cy = h / 2 + layer.offsetY;
-    ctx.translate(cx, cy);
-    ctx.scale(scale, scale);
-    ctx.drawImage(layer.img, -w / 2, -h / 2, w, h);
-    ctx.restore();
-  }
+  nb3Layer_drawLayersToContext(ctx, w, h, nb3Layer_state.layers);
 
   canvas.style.display = 'block';
   if (emptyHint) emptyHint.style.display = 'none';
@@ -35316,12 +35142,24 @@ function nb3Layer_renderLayerList() {
     return;
   }
 
+  const unsavedCount = layers.filter(l => !l.savedToGallery).length;
+  const batchBarHtml = `
+    <div class="nb3Layer_batchBar">
+      <span class="nb3Layer_batchMeta">全 ${layers.length} レイヤー（PNG透過維持で保存可）</span>
+      <button type="button" id="nb3Layer_saveAllGalleryBtn" class="nb3Layer_batchSaveBtn" onclick="nb3Layer_saveAllLayersToGallery()" ${unsavedCount === 0 ? 'disabled' : ''}>
+        ${unsavedCount === 0 ? '✓ 全レイヤー保存済み' : '💾 全レイヤーをギャラリーに一括保存'}
+      </button>
+    </div>
+  `;
+
   // Display top-most (front) layer at the top of the UI list, down to Layer 0 (back) at the bottom
-  const htmlParts = [];
+  const htmlParts = [batchBarHtml];
   for (let idx = layers.length - 1; idx >= 0; idx--) {
     const l = layers[idx];
     const canMoveUp = idx < layers.length - 1;
     const canMoveDown = idx > 0;
+    const panelKey = `nb3Layer_sliders_${idx}`;
+    const isAlpha = !!l.hasAlpha;
     htmlParts.push(`
       <div class="nb3Layer_card ${l.visible ? '' : 'nb3Layer_cardHidden'}">
         <div class="nb3Layer_cardHead">
@@ -35332,26 +35170,45 @@ function nb3Layer_renderLayerList() {
             <button type="button" class="nb3Layer_iconBtn" onclick="nb3Layer_moveLayer(${idx}, 1)" ${canMoveUp ? '' : 'disabled'} title="前面へ移動">▲</button>
             <button type="button" class="nb3Layer_iconBtn" onclick="nb3Layer_moveLayer(${idx}, -1)" ${canMoveDown ? '' : 'disabled'} title="背面へ移動">▼</button>
             <button type="button" class="nb3Layer_iconBtn" onclick="nb3Layer_resetLayer(${idx})" title="位置・拡大・不透明度をリセット">↺</button>
-            <button type="button" class="nb3Layer_iconBtn" onclick="nb3Layer_downloadSingleLayer(${idx})" title="このレイヤーをPNG保存">⬇</button>
+            <button type="button" class="nb3Layer_iconBtn" onclick="nb3Layer_downloadSingleLayer(${idx})" title="このレイヤーをPNGダウンロード">⬇</button>
           </div>
         </div>
-        <div class="nb3Layer_sliderGrid">
-          <label class="nb3Layer_sliderItem">
-            <span>不透明度: <strong id="nb3Layer_opVal_${idx}">${l.opacity}%</strong></span>
-            <input type="range" min="0" max="100" step="1" value="${l.opacity}" oninput="nb3Layer_updateLayerProp(${idx}, 'opacity', Number(this.value))">
-          </label>
-          <label class="nb3Layer_sliderItem">
-            <span>拡大縮小: <strong id="nb3Layer_scVal_${idx}">${l.scale}%</strong></span>
-            <input type="range" min="10" max="300" step="1" value="${l.scale}" oninput="nb3Layer_updateLayerProp(${idx}, 'scale', Number(this.value))">
-          </label>
-          <label class="nb3Layer_sliderItem">
-            <span>位置 X: <strong id="nb3Layer_xVal_${idx}">${l.offsetX}px</strong></span>
-            <input type="range" min="-500" max="500" step="1" value="${l.offsetX}" oninput="nb3Layer_updateLayerProp(${idx}, 'offsetX', Number(this.value))">
-          </label>
-          <label class="nb3Layer_sliderItem">
-            <span>位置 Y: <strong id="nb3Layer_yVal_${idx}">${l.offsetY}px</strong></span>
-            <input type="range" min="-500" max="500" step="1" value="${l.offsetY}" oninput="nb3Layer_updateLayerProp(${idx}, 'offsetY', Number(this.value))">
-          </label>
+        <div class="nb3Layer_cardSaveRow">
+          <span class="nb3Layer_alphaPill ${isAlpha ? '' : 'is-opaque'}">${isAlpha ? '🏁 透過PNG' : '🖼 背景PNG'}</span>
+          <button type="button" id="nb3Layer_saveGalleryBtn_${idx}" class="nb3Layer_gallerySaveBtn ${l.savedToGallery ? 'is-saved' : ''}" onclick="nb3Layer_saveSingleLayerToGallery(${idx})">
+            ${l.savedToGallery ? '✓ ギャラリー保存済み' : '💾 ギャラリーに保存'}
+          </button>
+        </div>
+        <div class="param-lock-box is-locked nb3Layer_sliderLockBox" data-param-lock-panel="${panelKey}">
+          <div class="nb3Layer_lockHeader">
+            <span class="nb3Layer_lockSummary" id="nb3Layer_lockSum_${idx}">不透明度 ${l.opacity}% / 拡大 ${l.scale}% / X ${l.offsetX} / Y ${l.offsetY}</span>
+            <button type="button" class="param-lock-toggle-btn" aria-pressed="false" onclick="toggleSettingsParamLock('${panelKey}', event)">🔒 タップして編集</button>
+          </div>
+          <div class="param-lock-body-wrap">
+            <div class="param-lock-shield" onclick="unlockSettingsParamPanel('${panelKey}', event)" title="タップしてスライダー編集を解除">
+              <span class="param-lock-shield-badge">🔒 タップして調整</span>
+            </div>
+            <div class="param-lock-body">
+              <div class="nb3Layer_sliderGrid">
+                <label class="nb3Layer_sliderItem">
+                  <span>不透明度: <strong id="nb3Layer_opVal_${idx}">${l.opacity}%</strong></span>
+                  <input type="range" min="0" max="100" step="1" value="${l.opacity}" tabindex="-1" oninput="nb3Layer_updateLayerProp(${idx}, 'opacity', Number(this.value))">
+                </label>
+                <label class="nb3Layer_sliderItem">
+                  <span>拡大縮小: <strong id="nb3Layer_scVal_${idx}">${l.scale}%</strong></span>
+                  <input type="range" min="10" max="300" step="1" value="${l.scale}" tabindex="-1" oninput="nb3Layer_updateLayerProp(${idx}, 'scale', Number(this.value))">
+                </label>
+                <label class="nb3Layer_sliderItem">
+                  <span>位置 X: <strong id="nb3Layer_xVal_${idx}">${l.offsetX}px</strong></span>
+                  <input type="range" min="-500" max="500" step="1" value="${l.offsetX}" tabindex="-1" oninput="nb3Layer_updateLayerProp(${idx}, 'offsetX', Number(this.value))">
+                </label>
+                <label class="nb3Layer_sliderItem">
+                  <span>位置 Y: <strong id="nb3Layer_yVal_${idx}">${l.offsetY}px</strong></span>
+                  <input type="range" min="-500" max="500" step="1" value="${l.offsetY}" tabindex="-1" oninput="nb3Layer_updateLayerProp(${idx}, 'offsetY', Number(this.value))">
+                </label>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     `);
@@ -35406,23 +35263,132 @@ function nb3Layer_updateLayerProp(idx, prop, val) {
     const el = document.getElementById(`nb3Layer_yVal_${idx}`);
     if (el) el.textContent = `${val}px`;
   }
+  const sumEl = document.getElementById(`nb3Layer_lockSum_${idx}`);
+  if (sumEl) {
+    sumEl.textContent = `不透明度 ${l.opacity}% / 拡大 ${l.scale}% / X ${l.offsetX} / Y ${l.offsetY}`;
+  }
   nb3Layer_renderCanvas();
+}
+
+async function nb3Layer_buildGallerySceneRecord(layer, idx, nowTs) {
+  const pngDataUrl = await nb3Layer_ensurePngDataUrl(layer.dataUrl, layer.img);
+  const img = (layer.img && layer.img.complete && layer.img.naturalWidth > 0) ? layer.img : await loadImage(pngDataUrl);
+  const w = img.naturalWidth || img.width || nb3Layer_state.canvasWidth || 1024;
+  const h = img.naturalHeight || img.height || nb3Layer_state.canvasHeight || 1024;
+  const detectedAlpha = typeof detectImageHasAlpha === 'function' ? await detectImageHasAlpha(pngDataUrl) : !!layer.hasAlpha;
+  const isTransparent = !!(detectedAlpha || layer.hasAlpha);
+
+  const rawBase = (nb3Layer_state.sourceTitle || 'レイヤー分解素材')
+    .replace(/\.[^.]+$/, '')
+    .replace(/[\r\n]+/g, ' ')
+    .trim()
+    .slice(0, 32);
+  const layerLabel = layer.name || (idx === 0 ? 'Layer 0（背景）' : `Layer ${idx}`);
+  const safeSlug = `${rawBase}_${layerLabel}`.replace(/[^\w\u3040-\u30ff\u4e00-\u9faf-]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+  const tsStr = typeof formatFilenameTimestamp === 'function' ? formatFilenameTimestamp(nowTs) : String(nowTs);
+  const dlStem = `layer_${safeSlug || `L${idx}`}_${tsStr}`;
+  const fullFilename = `${dlStem}.png`;
+  const aspectId = (appState.currentResult && appState.currentResult.aspectId) || (appState.editorResult && appState.editorResult.aspectId) || appState.aspectId || '1:1';
+  const extraPrompt = (document.getElementById('nb3Layer_extraPrompt')?.value || '').trim();
+
+  return {
+    id: `scene_layer_${nowTs}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+    title: `${rawBase}_${layerLabel}`,
+    category: 'logo',
+    aspectId,
+    prompt: extraPrompt ? `NB3 レイヤー分解 (${layerLabel}): ${extraPrompt}` : `NB3 レイヤー分解素材 (${layerLabel})`,
+    userPrompt: extraPrompt || `レイヤー分解素材 (${layerLabel})`,
+    translatedUserPrompt: '',
+    negativePrompt: '',
+    provider: 'gemini',
+    model: 'Nano Banana 3 Layer',
+    modelId: nb3Layer_MODEL_ID,
+    seed: null,
+    width: w,
+    height: h,
+    isTransparent,
+    layerIndex: idx,
+    layerName: layerLabel,
+    filenameBase: `layer_${safeSlug || `L${idx}`}`,
+    downloadFilename: dlStem,
+    filename: fullFilename,
+    dataUrl: pngDataUrl,
+    createdAt: nowTs
+  };
+}
+
+async function nb3Layer_saveSingleLayerToGallery(idx) {
+  const l = nb3Layer_state.layers[idx];
+  if (!l || !l.dataUrl) return;
+  const btn = document.getElementById(`nb3Layer_saveGalleryBtn_${idx}`);
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '保存中…';
+  }
+  try {
+    const newScene = await nb3Layer_buildGallerySceneRecord(l, idx, Date.now());
+    await dbPut(newScene);
+    appState.scenes.unshift(newScene);
+    l.savedToGallery = true;
+    l.hasAlpha = newScene.isTransparent;
+    if (typeof renderGallery === 'function') renderGallery();
+    if (typeof updateStatsUI === 'function') updateStatsUI();
+    nb3Layer_renderLayerList();
+    showToast(`「${newScene.title}」を${newScene.isTransparent ? '透過PNGのまま' : 'PNG形式で'}ギャラリー（ロゴ・素材）に保存しました`);
+  } catch (err) {
+    console.error('nb3Layer_saveSingleLayerToGallery error:', err);
+    showToast('ギャラリー保存に失敗しました: ' + (err?.message || err), true);
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '💾 ギャラリーに保存';
+    }
+  }
+}
+
+async function nb3Layer_saveAllLayersToGallery() {
+  const layers = nb3Layer_state.layers || [];
+  if (!layers.length) return;
+  const btn = document.getElementById('nb3Layer_saveAllGalleryBtn');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '一括保存中…';
+  }
+  let savedCount = 0;
+  let alphaCount = 0;
+  try {
+    const baseTs = Date.now();
+    for (let i = 0; i < layers.length; i++) {
+      const l = layers[i];
+      if (!l || !l.dataUrl || l.savedToGallery) continue;
+      const newScene = await nb3Layer_buildGallerySceneRecord(l, i, baseTs + i);
+      await dbPut(newScene);
+      appState.scenes.unshift(newScene);
+      l.savedToGallery = true;
+      l.hasAlpha = newScene.isTransparent;
+      savedCount++;
+      if (newScene.isTransparent) alphaCount++;
+    }
+    if (typeof renderGallery === 'function') renderGallery();
+    if (typeof updateStatsUI === 'function') updateStatsUI();
+    nb3Layer_renderLayerList();
+    if (savedCount > 0) {
+      showToast(`全${savedCount}レイヤー（うち透過PNG ${alphaCount}枚）をギャラリー（ロゴ・素材）に保存しました`);
+    } else {
+      showToast('すべてのレイヤーはすでにギャラリーに保存済みです');
+    }
+  } catch (err) {
+    console.error('nb3Layer_saveAllLayersToGallery error:', err);
+    showToast('一括保存中にエラーが発生しました: ' + (err?.message || err), true);
+    nb3Layer_renderLayerList();
+  }
 }
 
 async function nb3Layer_downloadSingleLayer(idx) {
   const l = nb3Layer_state.layers[idx];
   if (!l || !l.dataUrl) return;
   try {
-    let pngDataUrl = l.dataUrl;
-    if (!/^data:image\/png;base64,/i.test(pngDataUrl) && l.img) {
-      const c = document.createElement('canvas');
-      c.width = l.img.naturalWidth || l.img.width || nb3Layer_state.canvasWidth || 1024;
-      c.height = l.img.naturalHeight || l.img.height || nb3Layer_state.canvasHeight || 1024;
-      c.getContext('2d').drawImage(l.img, 0, 0, c.width, c.height);
-      pngDataUrl = c.toDataURL('image/png');
-    }
-    const resp = await fetch(pngDataUrl);
-    const blob = await resp.blob();
+    const pngUrl = await nb3Layer_ensurePngDataUrl(l.dataUrl, l.img);
+    const blob = await dataUrlToFormatBlob(pngUrl, 'png');
     const safeName = l.name.replace(/[^\w\u3040-\u30ff\u4e00-\u9faf-]+/g, '_');
     downloadBlob(blob, `sceneflow_${safeName}_${formatFilenameTimestamp(Date.now())}.png`);
   } catch (e) {
@@ -35430,22 +35396,27 @@ async function nb3Layer_downloadSingleLayer(idx) {
   }
 }
 
-function nb3Layer_downloadCompositePng() {
-  const canvas = document.getElementById('nb3Layer_canvas');
-  if (!canvas || !nb3Layer_state.layers.length) return;
-  canvas.toBlob((blob) => {
-    if (!blob) {
-      showToast('合成PNGの書き出しに失敗しました', true);
-      return;
-    }
-    downloadBlob(blob, `sceneflow_nb3_layers_${formatFilenameTimestamp(Date.now())}.png`);
-  }, 'image/png');
+async function nb3Layer_downloadCompositePng() {
+  if (!nb3Layer_state.layers.length) return;
+  try {
+    const rendered = await nb3Layer_renderFullCompositeCanvas();
+    if (!rendered || !rendered.canvas) return;
+    rendered.canvas.toBlob((blob) => {
+      if (!blob) {
+        showToast('合成PNGの書き出しに失敗しました', true);
+        return;
+      }
+      downloadBlob(blob, `sceneflow_nb3_layers_${formatFilenameTimestamp(Date.now())}.png`);
+    }, 'image/png');
+  } catch (err) {
+    showToast('合成PNGの書き出しに失敗しました: ' + (err?.message || err), true);
+  }
 }
 
 async function nb3Layer_pushPngToMainPreview(dataUrl, width, height, titleText, promptText, filenamePrefix) {
   const nowTs = Date.now();
   const baseName = `${filenamePrefix}_${formatFilenameTimestamp(nowTs)}`;
-  const aspectId = (appState.currentResult && appState.currentResult.aspectId) || appState.aspectId || '1:1';
+  const aspectId = (appState.currentResult && appState.currentResult.aspectId) || (appState.editorResult && appState.editorResult.aspectId) || appState.aspectId || '1:1';
   const hasAlpha = typeof detectImageHasAlpha === 'function' ? await detectImageHasAlpha(dataUrl) : false;
   const genRecord = {
     id: `${filenamePrefix}_${nowTs}`,
@@ -35479,24 +35450,78 @@ async function nb3Layer_pushPngToMainPreview(dataUrl, width, height, titleText, 
   if (typeof updateStudioPreviewTabsUI === 'function') updateStudioPreviewTabsUI();
   if (typeof renderSessionHistory === 'function') renderSessionHistory();
   if (typeof updateStudioButtons === 'function') updateStudioButtons();
+
+  let targetView = 'studio';
+  if (nb3Layer_state.openedFrom === 'editor' && appState.editorResult) {
+    try {
+      const compImg = await loadImage(dataUrl);
+      appState.editorResult = {
+        ...appState.editorResult,
+        dataUrl,
+        isTransparent: !!hasAlpha,
+        width,
+        height,
+        title: titleText,
+        filenameBase: baseName,
+        downloadFilename: `${baseName}.png`,
+        filename: `${baseName}.png`
+      };
+      appState.adjustSourceImg = compImg;
+      if (typeof createDefaultAdjust === 'function') appState.adjust = createDefaultAdjust();
+      appState.adjustComparing = false;
+      appState.adjustHoldComparing = false;
+      if (typeof syncAdjustControlsUI === 'function') syncAdjustControlsUI();
+      if (typeof renderEditorPreviewStage === 'function') renderEditorPreviewStage();
+      if (typeof updateEditorButtons === 'function') updateEditorButtons();
+      targetView = 'editor';
+    } catch (_) {}
+  }
+
   if (typeof saveStudioDraftNow === 'function') saveStudioDraftNow();
-  if (typeof switchView === 'function') switchView('studio');
+  if (typeof switchView === 'function') switchView(targetView);
   nb3Layer_closeModal();
+  return targetView;
 }
 
 async function nb3Layer_applyCompositeToPreview() {
-  const canvas = document.getElementById('nb3Layer_canvas');
-  if (!canvas || !nb3Layer_state.layers.length) return;
-  const dataUrl = canvas.toDataURL('image/png');
-  await nb3Layer_pushPngToMainPreview(
-    dataUrl,
-    canvas.width,
-    canvas.height,
-    'NB3 レイヤー合成結果',
-    (document.getElementById('nb3Layer_extraPrompt')?.value || '').trim() || 'Nano Banana 3 ラスターレイヤー合成',
-    'nb3_layer_composite'
-  );
-  showToast('レイヤー合成結果をメインプレビューに反映しました');
+  if (!nb3Layer_state.layers.length) return;
+  const applyBtn = document.getElementById('nb3Layer_applyPreviewBtn');
+  if (applyBtn) {
+    applyBtn.disabled = true;
+    applyBtn.textContent = '合成・反映中…';
+  }
+  try {
+    const rendered = await nb3Layer_renderFullCompositeCanvas();
+    if (!rendered || !rendered.canvas) {
+      showToast('合成できるレイヤーがありません', true);
+      return;
+    }
+    if (rendered.visibleCount === 0) {
+      showToast('表示中のレイヤーがありません（👁 をオンにしてから反映してください）', true);
+      return;
+    }
+    // Sync preview canvas too
+    nb3Layer_renderCanvas();
+    const dataUrl = rendered.canvas.toDataURL('image/png');
+    const targetView = await nb3Layer_pushPngToMainPreview(
+      dataUrl,
+      rendered.width,
+      rendered.height,
+      'NB3 レイヤー合成結果',
+      (document.getElementById('nb3Layer_extraPrompt')?.value || '').trim() || 'Nano Banana 3 ラスターレイヤー合成',
+      'nb3_layer_composite'
+    );
+    const viewLabel = targetView === 'editor' ? '画像編集プレビュー＆スタジオ' : 'メインプレビュー';
+    showToast(`レイヤー合成結果（表示 ${rendered.visibleCount}/${rendered.totalCount}層・${rendered.width}×${rendered.height}px）を${viewLabel}に反映しました`);
+  } catch (err) {
+    console.error('nb3Layer_applyCompositeToPreview error:', err);
+    showToast('メインプレビューへの反映に失敗しました: ' + (err?.message || err), true);
+  } finally {
+    if (applyBtn) {
+      applyBtn.disabled = !nb3Layer_state.layers.length;
+      applyBtn.textContent = '✨ 合成結果をメインプレビューに反映';
+    }
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -35698,7 +35723,7 @@ async function nb3Svg_runGenerate() {
         parts: reqParts
       }],
       generationConfig: {
-        responseModalities: ['TEXT', 'IMAGE'],
+        responseModalities: ['IMAGE'],
         imageConfig: {
           task: 'SVG_LAYERING',
           imageSize: safeSize
@@ -35740,7 +35765,6 @@ async function nb3Svg_runGenerate() {
       const unitCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost(safeSize) : 0.034;
       appState.genCount = (appState.genCount || 0) + 1;
       appState.estCost = (appState.estCost || 0) + unitCost;
-      if (typeof geminiUsage_record === 'function') geminiUsage_record('generate');
       if (typeof saveMeta === 'function') saveMeta();
       if (typeof updateStatsUI === 'function') updateStatsUI();
     } catch (_) {}
@@ -35894,13 +35918,26 @@ function nb3Svg_renderEditors() {
               <input type="number" class="nb3Svg_input" min="4" max="400" step="1" value="${Math.round(fsNum)}" oninput="nb3Svg_updateTextFontSize(${idx}, this.value)" title="フォントサイズ (px)">
               <input type="color" class="nb3Svg_colorInput" value="${fillHex}" oninput="nb3Svg_updateTextColor(${idx}, this.value)" title="文字色">
             </div>
-            <div class="nb3Svg_offsetRow">
-              <label>X移動: <strong id="nb3Svg_txVal_${idx}">${item.offsetX}</strong>
-                <input type="range" min="-200" max="200" step="1" value="${item.offsetX}" style="width:100%; accent-color:#8b5cf6;" oninput="nb3Svg_updateTextOffset(${idx}, 'x', Number(this.value))">
-              </label>
-              <label>Y移動: <strong id="nb3Svg_tyVal_${idx}">${item.offsetY}</strong>
-                <input type="range" min="-200" max="200" step="1" value="${item.offsetY}" style="width:100%; accent-color:#8b5cf6;" oninput="nb3Svg_updateTextOffset(${idx}, 'y', Number(this.value))">
-              </label>
+            <div class="param-lock-box is-locked nb3Layer_sliderLockBox" data-param-lock-panel="nb3Svg_text_${idx}">
+              <div class="nb3Layer_lockHeader">
+                <span class="nb3Layer_lockSummary" id="nb3Svg_tSum_${idx}">X移動 ${item.offsetX} / Y移動 ${item.offsetY}</span>
+                <button type="button" class="param-lock-toggle-btn" aria-pressed="false" onclick="toggleSettingsParamLock('nb3Svg_text_${idx}', event)">🔒 タップして編集</button>
+              </div>
+              <div class="param-lock-body-wrap">
+                <div class="param-lock-shield" onclick="unlockSettingsParamPanel('nb3Svg_text_${idx}', event)" title="タップして位置調整を解除">
+                  <span class="param-lock-shield-badge">🔒 タップして調整</span>
+                </div>
+                <div class="param-lock-body">
+                  <div class="nb3Svg_offsetRow">
+                    <label>X移動: <strong id="nb3Svg_txVal_${idx}">${item.offsetX}</strong>
+                      <input type="range" min="-200" max="200" step="1" value="${item.offsetX}" tabindex="-1" style="width:100%; accent-color:#8b5cf6;" oninput="nb3Svg_updateTextOffset(${idx}, 'x', Number(this.value))">
+                    </label>
+                    <label>Y移動: <strong id="nb3Svg_tyVal_${idx}">${item.offsetY}</strong>
+                      <input type="range" min="-200" max="200" step="1" value="${item.offsetY}" tabindex="-1" style="width:100%; accent-color:#8b5cf6;" oninput="nb3Svg_updateTextOffset(${idx}, 'y', Number(this.value))">
+                    </label>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         `;
@@ -35961,6 +35998,8 @@ function nb3Svg_updateTextOffset(idx, axis, val) {
     const el = document.getElementById(`nb3Svg_tyVal_${idx}`);
     if (el) el.textContent = String(val);
   }
+  const tSum = document.getElementById(`nb3Svg_tSum_${idx}`);
+  if (tSum) tSum.textContent = `X移動 ${item.offsetX} / Y移動 ${item.offsetY}`;
   if (item.isTspan) {
     const applyCoord = (attr, baseVal, fallbackAttr, baseFallback, delta) => {
       const parsed = baseVal !== null && baseVal !== '' ? parseFloat(baseVal) : NaN;
@@ -37288,7 +37327,6 @@ async function myChar_runEditorComposite() {
     const unitCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost(appState.geminiImageSize || '1K') : 0.034;
     appState.genCount = (Number(appState.genCount) || 0) + 1;
     appState.estCost = (Number(appState.estCost) || 0) + unitCost;
-    if (typeof geminiUsage_record === 'function') geminiUsage_record('mychar');
     if (typeof saveMeta === 'function') saveMeta();
     if (typeof updateStatsUI === 'function') updateStatsUI();
     myChar_setEditorStatus(`完了しました（${outW}×${outH}px）`);
@@ -37669,7 +37707,6 @@ async function myChar_generateTurnaroundSheet() {
     const turnaroundCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost('1K') : 0.034;
     appState.genCount = (Number(appState.genCount) || 0) + 1;
     appState.estCost = (Number(appState.estCost) || 0) + turnaroundCost;
-    if (typeof geminiUsage_record === 'function') geminiUsage_record('mychar');
     if (typeof saveMeta === 'function') saveMeta();
     if (typeof updateStatsUI === 'function') updateStatsUI();
     myChar_setTurnaroundStatus('✓ 三面図を生成しました。内容を確認し「参照画像に追加」または「再生成」を選んでください。');
@@ -40365,7 +40402,6 @@ async function beauty_runRetouch() {
 
       const unitCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost(appState.geminiImageSize || '1K') : 0.034;
       appState.estCost = (Number(appState.estCost) || 0) + unitCost;
-      if (typeof geminiUsage_record === 'function') geminiUsage_record('beauty');
     }
 
     const [beforeImg, afterImg] = await Promise.all([loadImage(baseDataUrl), loadImage(outDataUrl)]);
@@ -41672,334 +41708,6 @@ async function liquify_applyResult(proceedToAiFinish) {
     if (onlyBtn) onlyBtn.disabled = false;
     if (aiBtn) aiBtn.disabled = false;
   }
-}
-
-/* =========================================================
-   GEMINI MONTHLY $10 USAGE TRACKER MODULE
-   ========================================================= */
-const GEMINI_USAGE_KEY_PREFIX = 'sceneflow_gemini_usage_';
-const GEMINI_USAGE_LIMIT_KEY = 'sceneflow_gemini_budget_limit';
-const GEMINI_USAGE_DEFAULT_LIMIT = 10.00;
-
-const GEMINI_USAGE_UNIT_PRICES = Object.freeze({
-  generate: 0.035,
-  beauty: 0.036,
-  mychar: 0.040,
-  upscale_2k: 0.052,
-  upscale_4k: 0.115,
-  upscale_8k: 0.340,
-  layer_split_per_layer: 0.035,
-  layer_split_default_layers: 4
-});
-
-const GEMINI_USAGE_BREAKDOWN_META = [
-  { key: 'generate', label: '画像生成（1K）' },
-  { key: 'beauty', label: '美顔・スタイル補正' },
-  { key: 'mychar', label: 'マイキャラ合成・追加' },
-  { key: 'upscale_2k', label: 'アップスケール（2K）' },
-  { key: 'upscale_4k', label: 'アップスケール（4K）' },
-  { key: 'upscale_8k', label: 'アップスケール（8K）' },
-  { key: 'layer_split', label: 'レイヤー分解' }
-];
-
-function geminiUsage_getMonthKey(dateObj) {
-  const d = dateObj instanceof Date ? dateObj : new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  return `${y}-${m}`;
-}
-
-function geminiUsage_getStorageKey(monthKey) {
-  return GEMINI_USAGE_KEY_PREFIX + (monthKey || geminiUsage_getMonthKey());
-}
-
-function geminiUsage_createEmptyData() {
-  return {
-    manualOffset: 0.00,
-    counts: {
-      generate: 0,
-      beauty: 0,
-      mychar: 0,
-      upscale_2k: 0,
-      upscale_4k: 0,
-      upscale_8k: 0,
-      layer_split: 0
-    },
-    layerSplitLayers: 0,
-    totalCost: 0.00
-  };
-}
-
-function geminiUsage_computeBaseCost(data) {
-  const c = (data && data.counts) || {};
-  const gen = (Number(c.generate) || 0) * GEMINI_USAGE_UNIT_PRICES.generate;
-  const beauty = (Number(c.beauty) || 0) * GEMINI_USAGE_UNIT_PRICES.beauty;
-  const mychar = (Number(c.mychar) || 0) * GEMINI_USAGE_UNIT_PRICES.mychar;
-  const u2k = (Number(c.upscale_2k) || 0) * GEMINI_USAGE_UNIT_PRICES.upscale_2k;
-  const u4k = (Number(c.upscale_4k) || 0) * GEMINI_USAGE_UNIT_PRICES.upscale_4k;
-  const u8k = (Number(c.upscale_8k) || 0) * GEMINI_USAGE_UNIT_PRICES.upscale_8k;
-  const splitCount = Number(c.layer_split) || 0;
-  const splitLayers = Number.isFinite(Number(data?.layerSplitLayers)) && Number(data.layerSplitLayers) > 0
-    ? Number(data.layerSplitLayers)
-    : (splitCount * GEMINI_USAGE_UNIT_PRICES.layer_split_default_layers);
-  const split = splitLayers * GEMINI_USAGE_UNIT_PRICES.layer_split_per_layer;
-  return gen + beauty + mychar + u2k + u4k + u8k + split;
-}
-
-function geminiUsage_normalizeData(raw) {
-  const base = geminiUsage_createEmptyData();
-  if (raw && typeof raw === 'object') {
-    const manualOffset = Number(raw.manualOffset);
-    base.manualOffset = Number.isFinite(manualOffset) ? manualOffset : 0;
-    if (raw.counts && typeof raw.counts === 'object') {
-      Object.keys(base.counts).forEach((k) => {
-        const v = Number(raw.counts[k]);
-        base.counts[k] = (Number.isFinite(v) && v >= 0) ? Math.floor(v) : 0;
-      });
-    }
-    const rawLayers = Number(raw.layerSplitLayers);
-    if (Number.isFinite(rawLayers) && rawLayers >= 0) {
-      base.layerSplitLayers = Math.floor(rawLayers);
-    } else {
-      base.layerSplitLayers = base.counts.layer_split * GEMINI_USAGE_UNIT_PRICES.layer_split_default_layers;
-    }
-  }
-  const computed = geminiUsage_computeBaseCost(base) + base.manualOffset;
-  base.totalCost = Math.max(0, Math.round(computed * 10000) / 10000);
-  return base;
-}
-
-function geminiUsage_load(monthKey) {
-  const mk = monthKey || geminiUsage_getMonthKey();
-  const key = geminiUsage_getStorageKey(mk);
-  try {
-    const rawStr = localStorage.getItem(key);
-    if (!rawStr) {
-      const fresh = geminiUsage_createEmptyData();
-      try { localStorage.setItem(key, JSON.stringify(fresh)); } catch (_) {}
-      return fresh;
-    }
-    return geminiUsage_normalizeData(JSON.parse(rawStr));
-  } catch (_) {
-    return geminiUsage_createEmptyData();
-  }
-}
-
-function geminiUsage_save(data, monthKey) {
-  const mk = monthKey || geminiUsage_getMonthKey();
-  const normalized = geminiUsage_normalizeData(data);
-  try {
-    localStorage.setItem(geminiUsage_getStorageKey(mk), JSON.stringify(normalized));
-  } catch (_) {}
-  return normalized;
-}
-
-function geminiUsage_getBudgetLimit() {
-  try {
-    const raw = localStorage.getItem(GEMINI_USAGE_LIMIT_KEY);
-    if (raw !== null && raw !== '') {
-      const v = Number(raw);
-      if (Number.isFinite(v) && v > 0) return Math.round(v * 100) / 100;
-    }
-  } catch (_) {}
-  return GEMINI_USAGE_DEFAULT_LIMIT;
-}
-
-function geminiUsage_setBudgetLimit(limitUsd) {
-  const v = Number(limitUsd);
-  if (!Number.isFinite(v) || v <= 0) return geminiUsage_getBudgetLimit();
-  const clean = Math.round(v * 100) / 100;
-  try {
-    localStorage.setItem(GEMINI_USAGE_LIMIT_KEY, String(clean));
-  } catch (_) {}
-  return clean;
-}
-
-function geminiUsage_record(actionType, opts) {
-  const validTypes = ['generate', 'beauty', 'mychar', 'upscale_2k', 'upscale_4k', 'upscale_8k', 'layer_split'];
-  const type = validTypes.includes(actionType) ? actionType : 'generate';
-  const mk = geminiUsage_getMonthKey(opts && opts.date);
-  const data = geminiUsage_load(mk);
-  data.counts[type] = (Number(data.counts[type]) || 0) + 1;
-  if (type === 'layer_split') {
-    const lc = (opts && Number.isFinite(Number(opts.layerCount)) && Number(opts.layerCount) > 0)
-      ? Math.round(Number(opts.layerCount))
-      : GEMINI_USAGE_UNIT_PRICES.layer_split_default_layers;
-    data.layerSplitLayers = (Number(data.layerSplitLayers) || 0) + lc;
-  }
-  const saved = geminiUsage_save(data, mk);
-  geminiUsage_renderUI(mk);
-  return saved;
-}
-
-function geminiUsage_formatMonthJa(monthKey) {
-  const parts = String(monthKey || geminiUsage_getMonthKey()).split('-');
-  if (parts.length !== 2) return monthKey;
-  return `${parts[0]}年${parseInt(parts[1], 10)}月`;
-}
-
-function geminiUsage_formatUsd(val) {
-  const n = Number(val);
-  if (!Number.isFinite(n)) return '$0.00';
-  return `$${Math.max(0, n).toFixed(2)}`;
-}
-
-function geminiUsage_renderUI(monthKey) {
-  const box = document.getElementById('geminiUsageTrackerBox');
-  if (!box) return;
-
-  const mk = monthKey || geminiUsage_getMonthKey();
-  const data = geminiUsage_load(mk);
-  const limit = geminiUsage_getBudgetLimit();
-  const spent = Math.max(0, Number(data.totalCost) || 0);
-  const ratio = limit > 0 ? (spent / limit) : 0;
-  const pct = Math.min(100, Math.max(0, ratio * 100));
-
-  const monthEl = document.getElementById('geminiUsageMonthLabel');
-  const spentEl = document.getElementById('geminiUsageSpentLabel');
-  const limitEl = document.getElementById('geminiUsageLimitLabel');
-  const fillEl = document.getElementById('geminiUsageProgressFill');
-  const trackEl = document.getElementById('geminiUsageProgressTrack');
-  const remEl = document.getElementById('geminiUsageRemainingLabel');
-  const totalCountEl = document.getElementById('geminiUsageTotalCountLabel');
-  const gridEl = document.getElementById('geminiUsageBreakdownGrid');
-
-  if (monthEl) monthEl.textContent = geminiUsage_formatMonthJa(mk);
-  if (spentEl) spentEl.textContent = geminiUsage_formatUsd(spent);
-  if (limitEl) limitEl.textContent = geminiUsage_formatUsd(limit);
-
-  if (fillEl) {
-    fillEl.style.width = `${pct.toFixed(1)}%`;
-    fillEl.classList.remove('is-warn', 'is-danger');
-    if (ratio >= 0.90) fillEl.classList.add('is-danger');
-    else if (ratio >= 0.70) fillEl.classList.add('is-warn');
-  }
-  if (trackEl) {
-    trackEl.setAttribute('aria-valuenow', String(Math.round(pct)));
-  }
-
-  if (remEl) {
-    remEl.classList.remove('is-warn', 'is-danger');
-    const diff = limit - spent;
-    if (diff < 0) {
-      remEl.classList.add('is-danger');
-      remEl.textContent = `月間枠を ${geminiUsage_formatUsd(Math.abs(diff))} 超過しています`;
-    } else {
-      if (ratio >= 0.90) remEl.classList.add('is-danger');
-      else if (ratio >= 0.70) remEl.classList.add('is-warn');
-      const rem1k = Math.floor(diff / GEMINI_USAGE_UNIT_PRICES.generate);
-      const rem4k = Math.floor(diff / GEMINI_USAGE_UNIT_PRICES.upscale_4k);
-      remEl.textContent = `残り約 ${geminiUsage_formatUsd(diff)}（1K生成 あと約${rem1k}回 / 4Kアップスケール あと約${rem4k}回）`;
-    }
-  }
-
-  const totalExecs = Object.values(data.counts || {}).reduce((acc, v) => acc + (Number(v) || 0), 0);
-  if (totalCountEl) totalCountEl.textContent = `計 ${totalExecs}回`;
-
-  if (gridEl) {
-    const rowsHtml = GEMINI_USAGE_BREAKDOWN_META.map((item) => {
-      const cnt = Number(data.counts[item.key]) || 0;
-      let cost = 0;
-      if (item.key === 'layer_split') {
-        cost = (Number(data.layerSplitLayers) || 0) * GEMINI_USAGE_UNIT_PRICES.layer_split_per_layer;
-      } else {
-        cost = cnt * (GEMINI_USAGE_UNIT_PRICES[item.key] || 0);
-      }
-      return `<div class="gemini-usage-row"><span>${item.label}</span><span class="gemini-usage-row-val">${cnt}回 (${geminiUsage_formatUsd(cost)})</span></div>`;
-    });
-    if (Math.abs(Number(data.manualOffset) || 0) >= 0.005) {
-      const sign = data.manualOffset >= 0 ? '+' : '-';
-      rowsHtml.push(
-        `<div class="gemini-usage-row"><span>手動補正（実測調整）</span><span class="gemini-usage-row-val">${sign}${geminiUsage_formatUsd(Math.abs(data.manualOffset))}</span></div>`
-      );
-    }
-    gridEl.innerHTML = rowsHtml.join('');
-  }
-}
-
-function geminiUsage_closeEditors() {
-  const cal = document.getElementById('geminiUsageCalibrateEditor');
-  const lim = document.getElementById('geminiUsageLimitEditor');
-  if (cal) cal.classList.remove('open');
-  if (lim) lim.classList.remove('open');
-}
-
-function geminiUsage_toggleEditor(mode) {
-  const cal = document.getElementById('geminiUsageCalibrateEditor');
-  const lim = document.getElementById('geminiUsageLimitEditor');
-  if (mode === 'calibrate') {
-    const willOpen = cal && !cal.classList.contains('open');
-    geminiUsage_closeEditors();
-    if (willOpen && cal) {
-      const data = geminiUsage_load();
-      const inp = document.getElementById('geminiUsageCalibrateInput');
-      if (inp) inp.value = (Number(data.totalCost) || 0).toFixed(2);
-      cal.classList.add('open');
-      if (inp) { inp.focus(); inp.select(); }
-    }
-  } else if (mode === 'limit') {
-    const willOpen = lim && !lim.classList.contains('open');
-    geminiUsage_closeEditors();
-    if (willOpen && lim) {
-      const inp = document.getElementById('geminiUsageLimitInput');
-      if (inp) inp.value = geminiUsage_getBudgetLimit().toFixed(2);
-      lim.classList.add('open');
-      if (inp) { inp.focus(); inp.select(); }
-    }
-  }
-}
-
-function geminiUsage_applyCalibration() {
-  const inp = document.getElementById('geminiUsageCalibrateInput');
-  if (!inp) return;
-  const actualVal = Number(inp.value);
-  if (!Number.isFinite(actualVal) || actualVal < 0) {
-    if (typeof showToast === 'function') showToast('0以上の実測利用額（USD）を入力してください', true);
-    return;
-  }
-  const mk = geminiUsage_getMonthKey();
-  const data = geminiUsage_load(mk);
-  const baseCost = geminiUsage_computeBaseCost(data);
-  data.manualOffset = Math.round((actualVal - baseCost) * 10000) / 10000;
-  geminiUsage_save(data, mk);
-  geminiUsage_closeEditors();
-  geminiUsage_renderUI(mk);
-  if (typeof showToast === 'function') showToast(`今月の推定利用額を ${geminiUsage_formatUsd(actualVal)} に合わせました`);
-}
-
-function geminiUsage_applyBudgetLimit() {
-  const inp = document.getElementById('geminiUsageLimitInput');
-  if (!inp) return;
-  const newLimit = Number(inp.value);
-  if (!Number.isFinite(newLimit) || newLimit <= 0) {
-    if (typeof showToast === 'function') showToast('0より大きい上限額（USD）を入力してください', true);
-    return;
-  }
-  const savedLimit = geminiUsage_setBudgetLimit(newLimit);
-  geminiUsage_closeEditors();
-  geminiUsage_renderUI();
-  if (typeof showToast === 'function') showToast(`月間上限額を ${geminiUsage_formatUsd(savedLimit)} に変更しました`);
-}
-
-async function geminiUsage_resetCurrentMonth() {
-  const mk = geminiUsage_getMonthKey();
-  const monthLabel = geminiUsage_formatMonthJa(mk);
-  let ok = false;
-  if (typeof confirmAction === 'function') {
-    ok = await confirmAction({
-      title: '今月の利用額カウンターをリセット',
-      message: `${monthLabel} の Gemini 推定利用額・実行回数・手動補正を $0.00 にリセットしますか？`,
-      confirmText: 'リセットする',
-      danger: true
-    });
-  } else {
-    ok = window.confirm(`${monthLabel} の Gemini 推定利用額・実行回数・手動補正を $0.00 にリセットしますか？`);
-  }
-  if (!ok) return;
-  geminiUsage_save(geminiUsage_createEmptyData(), mk);
-  geminiUsage_closeEditors();
-  geminiUsage_renderUI(mk);
-  if (typeof showToast === 'function') showToast(`${monthLabel} の Gemini 推定利用額をリセットしました`);
 }
 
 </script>
