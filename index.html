@@ -7100,6 +7100,102 @@ textarea.input-field {
   max-height: 220px;
   overflow-y: auto;
 }
+.beauty_engineWrap {
+  margin-bottom: 10px;
+}
+.beauty_engineRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.beauty_engineBtn {
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.55);
+  color: var(--text-muted);
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: all 0.15s ease;
+}
+.beauty_engineBtn:hover {
+  border-color: rgba(148, 163, 184, 0.45);
+  color: var(--text);
+}
+.beauty_engineBtn.active {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #e0f2fe;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2);
+}
+.beauty_engineTitle {
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.beauty_engineSub {
+  font-size: 0.65rem;
+  opacity: 0.82;
+  line-height: 1.25;
+}
+.beauty_runpodBox {
+  display: none;
+  margin-bottom: 10px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: rgba(30, 41, 59, 0.52);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+.beauty_runpodBox.visible {
+  display: block;
+}
+.beauty_rpSliderRow {
+  margin-bottom: 8px;
+}
+.beauty_rpSliderHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.73rem;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.beauty_rpSliderVal {
+  font-weight: 700;
+  color: #7dd3fc;
+  font-variant-numeric: tabular-nums;
+}
+.beauty_rpRange {
+  width: 100%;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+.beauty_rpToggleRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.beauty_rpToggleChip {
+  flex: 1 1 130px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.55);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+.beauty_rpToggleChip.active {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #a7f3d0;
+}
 .myChar_editorPanel {
   margin-bottom: 0;
   padding: 10px 12px;
@@ -9658,6 +9754,36 @@ textarea.input-field {
             </div>
           </div>
           <div class="studio-acc-body">
+            <div class="beauty_engineWrap">
+              <div class="beauty_catHeader" style="margin-bottom:5px;">
+                <span class="beauty_catTitle">使用エンジン</span>
+              </div>
+              <div class="beauty_engineRow" id="beauty_engineRow">
+                <button type="button" class="beauty_engineBtn active" data-engine="nb3" onclick="beauty_setEngine('nb3')">
+                  <span class="beauty_engineTitle">🍌 Nano Banana 3</span>
+                  <span class="beauty_engineSub">顔・肌・アホ毛・本人維持</span>
+                </button>
+                <button type="button" class="beauty_engineBtn" data-engine="runpod" onclick="beauty_setEngine('runpod')">
+                  <span class="beauty_engineTitle">⚡ RunPod FLUX</span>
+                  <span class="beauty_engineSub">体型・グラマラス・大胆補正</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="beauty_runpodBox" class="beauty_runpodBox">
+              <div class="beauty_rpSliderRow">
+                <div class="beauty_rpSliderHead">
+                  <label for="beauty_rpDenoiseSlider">変化の強さ（Denoise）</label>
+                  <span id="beauty_rpDenoiseVal" class="beauty_rpSliderVal">0.42</span>
+                </div>
+                <input type="range" id="beauty_rpDenoiseSlider" class="beauty_rpRange" min="0.15" max="0.70" step="0.01" value="0.42" oninput="beauty_onRpDenoiseInput(this.value)">
+              </div>
+              <div class="beauty_rpToggleRow">
+                <button type="button" id="beauty_rpLoraToggle" class="beauty_rpToggleChip active" onclick="beauty_toggleRpOpt('lora')">3段LoRA: ON</button>
+                <button type="button" id="beauty_rpPulidToggle" class="beauty_rpToggleChip active" onclick="beauty_toggleRpOpt('pulid')">PuLID-Flux (顔ID維持): ON</button>
+              </div>
+            </div>
+
             <div class="beauty_diagRow">
               <button type="button" id="beauty_diagBtn" class="btn btn-secondary btn-sm beauty_diagBtn" onclick="beauty_runAutoDiagnose()">🔍 AIで顔・スタイルを自動診断</button>
             </div>
@@ -9686,8 +9812,8 @@ textarea.input-field {
             <div class="beauty_execRow">
               <button type="button" id="beauty_execBtn" class="btn btn-primary btn-sm" onclick="beauty_runRetouch()">✨ 美顔・スタイル補正を実行</button>
             </div>
-            <div style="font-size:0.7rem; color:var(--text-muted); margin-top:5px;">
-              ※ Nano Banana 3（Gemini API）で処理します。元の顔立ち・背景・構図を保ったまま補正します。
+            <div id="beauty_engineNote" style="font-size:0.7rem; color:var(--text-muted); margin-top:5px;">
+              ※ Nano Banana 3（Gemini API）で処理します。顔立ち・背景・構図を保ったまま補正します。
             </div>
 
             <div id="beauty_status" class="beauty_status"></div>
@@ -36702,11 +36828,17 @@ const BEAUTY_LEVEL_LABELS = {
 
 const BEAUTY_CURVE_STEP_LABELS = {
   0: '0（補正なし）',
-  1: '+1（ごく自然）',
-  2: '+2（ナチュラル）',
+  1: '+1（控えめ）',
+  2: '+2（やや強調）',
   3: '+3（標準）',
-  4: '+4（しっかり）',
-  5: '+5（メリハリ強）'
+  4: '+4（強め）',
+  5: '+5（最大）'
+};
+
+const BEAUTY_RP_DENOISE_BY_LEVEL = {
+  natural: 0.28,
+  standard: 0.42,
+  strong: 0.55
 };
 
 const beauty_state = {
@@ -36714,6 +36846,13 @@ const beauty_state = {
   level: 'standard',
   bustLevel: 0,
   hipLevel: 0,
+  engine: 'nb3',
+  rpDenoise: 0.42,
+  rpUseLora: true,
+  rpUsePulid: true,
+  lastRunEngine: 'nb3',
+  lastRunDenoise: 0.42,
+  sceneDescCache: { key: '', desc: '' },
   busy: false,
   diagnosing: false,
   composition: null,
@@ -36729,9 +36868,70 @@ const beauty_state = {
 };
 
 function beauty_initUI() {
+  beauty_updateEngineUI();
   beauty_renderOptions();
   beauty_updateLevelUI();
   beauty_updateSummary();
+}
+
+function beauty_setEngine(eng) {
+  if (eng !== 'nb3' && eng !== 'runpod') return;
+  beauty_state.engine = eng;
+  beauty_updateEngineUI();
+  beauty_updateSummary();
+}
+
+function beauty_onRpDenoiseInput(val) {
+  const num = Math.max(0.15, Math.min(0.70, Math.round((Number(val) || 0.42) * 100) / 100));
+  beauty_state.rpDenoise = num;
+  const valEl = document.getElementById('beauty_rpDenoiseVal');
+  if (valEl) valEl.textContent = num.toFixed(2);
+}
+
+function beauty_toggleRpOpt(key) {
+  if (key === 'lora') {
+    beauty_state.rpUseLora = !beauty_state.rpUseLora;
+  } else if (key === 'pulid') {
+    beauty_state.rpUsePulid = !beauty_state.rpUsePulid;
+  }
+  beauty_updateEngineUI();
+}
+
+function beauty_updateEngineUI() {
+  const row = document.getElementById('beauty_engineRow');
+  if (row) {
+    row.querySelectorAll('.beauty_engineBtn[data-engine]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-engine') === beauty_state.engine);
+    });
+  }
+  const rpBox = document.getElementById('beauty_runpodBox');
+  if (rpBox) {
+    rpBox.classList.toggle('visible', beauty_state.engine === 'runpod');
+  }
+  const denoiseSlider = document.getElementById('beauty_rpDenoiseSlider');
+  const denoiseVal = document.getElementById('beauty_rpDenoiseVal');
+  if (denoiseSlider) denoiseSlider.value = beauty_state.rpDenoise.toFixed(2);
+  if (denoiseVal) denoiseVal.textContent = beauty_state.rpDenoise.toFixed(2);
+
+  const loraBtn = document.getElementById('beauty_rpLoraToggle');
+  if (loraBtn) {
+    loraBtn.classList.toggle('active', !!beauty_state.rpUseLora);
+    loraBtn.textContent = `3段LoRA: ${beauty_state.rpUseLora ? 'ON' : 'OFF'}`;
+  }
+  const pulidBtn = document.getElementById('beauty_rpPulidToggle');
+  if (pulidBtn) {
+    pulidBtn.classList.toggle('active', !!beauty_state.rpUsePulid);
+    pulidBtn.textContent = `PuLID-Flux (顔ID維持): ${beauty_state.rpUsePulid ? 'ON' : 'OFF'}`;
+  }
+
+  const noteEl = document.getElementById('beauty_engineNote');
+  if (noteEl) {
+    if (beauty_state.engine === 'runpod') {
+      noteEl.textContent = '※ RunPod ComfyUI（FLUX.1 [dev] Img2Img）で処理します。体型・グラマラス補正などの大胆なシルエット変化に最適です。';
+    } else {
+      noteEl.textContent = '※ Nano Banana 3（Gemini API）で処理します。顔立ち・背景・構図を保ったまま補正します。';
+    }
+  }
 }
 
 function beauty_setCompareFocusMode(active) {
@@ -36781,11 +36981,12 @@ function beauty_updateSummary() {
   const el = document.getElementById('beauty_editorSummary');
   if (!el) return;
   const count = beauty_getActiveCount();
+  const engTag = beauty_state.engine === 'runpod' ? ' / FLUX' : '';
   if (count === 0) {
-    el.textContent = '未選択';
+    el.textContent = beauty_state.engine === 'runpod' ? '未選択 (FLUX)' : '未選択';
   } else {
     const lvlLabel = BEAUTY_LEVEL_LABELS[beauty_state.level] || '標準';
-    el.textContent = `${count}項目・${lvlLabel}`;
+    el.textContent = `${count}項目・${lvlLabel}${engTag}`;
   }
 }
 
@@ -36854,7 +37055,11 @@ function beauty_onCurveSliderInput(part, rawVal) {
 function beauty_setLevel(lvl) {
   if (!BEAUTY_LEVEL_LABELS[lvl]) return;
   beauty_state.level = lvl;
+  if (BEAUTY_RP_DENOISE_BY_LEVEL[lvl] != null) {
+    beauty_state.rpDenoise = BEAUTY_RP_DENOISE_BY_LEVEL[lvl];
+  }
   beauty_updateLevelUI();
+  beauty_updateEngineUI();
   beauty_updateSummary();
 }
 
@@ -36907,6 +37112,21 @@ async function beauty_downscaleDataUrlToJpeg(dataUrl, maxSide = 1024, quality = 
   return c.toDataURL('image/jpeg', quality);
 }
 
+function beauty_filterDiagnosedOptions(rawRecs, comp) {
+  if (!Array.isArray(rawRecs) || comp === 'no_person') return [];
+  const isCloseFraming = (comp === 'face_closeup' || comp === 'bust_up');
+  const isUpperBody = (comp === 'upper_body');
+  const filtered = [];
+  for (const id of rawRecs) {
+    if (!BEAUTY_ALL_OPTION_IDS.includes(id)) continue;
+    if (isCloseFraming && BEAUTY_STYLE_OPTION_IDS.includes(id)) continue;
+    if (isUpperBody && id === 'leg_balance') continue;
+    if (!filtered.includes(id)) filtered.push(id);
+    if (filtered.length >= 3) break;
+  }
+  return filtered;
+}
+
 async function beauty_runAutoDiagnose() {
   if (beauty_state.diagnosing || beauty_state.busy) return;
   if (!appState.editorResult || !appState.editorResult.dataUrl) {
@@ -36924,7 +37144,7 @@ async function beauty_runAutoDiagnose() {
   beauty_state.diagnosing = true;
   if (diagBtn) { diagBtn.disabled = true; diagBtn.textContent = '🔍 AIが顔・構図を診断中…'; }
   beauty_setError('');
-  beauty_setStatus('現在の編集画像を解析して構図とおすすめ補正項目を診断しています…');
+  beauty_setStatus('現在の編集画像を解析して構図と最重要の補正項目を診断しています…');
 
   try {
     const eff = await getEffectiveEditorImage('jpg');
@@ -36934,21 +37154,23 @@ async function beauty_runAutoDiagnose() {
     if (!m) throw new Error('画像のエンコードに失敗しました');
 
     const promptText = [
-      'You are an expert commercial portrait retoucher. Analyze this photograph carefully and return ONLY valid JSON.',
-      'Determine the framing composition strictly as one of:',
+      'You are a selective commercial portrait retoucher. Analyze this photograph carefully and return ONLY valid JSON.',
+      'Step 1: Determine framing composition strictly as one of:',
       '- "face_closeup": tightly cropped face or head only',
       '- "bust_up": head and shoulders / chest up',
-      '- "upper_body": waist up or knees up showing torso/arms/posture',
+      '- "upper_body": waist up or mid-thigh up showing torso/arms/posture (legs not fully visible)',
       '- "full_body": full body from head to feet or legs clearly visible',
       '- "no_person": no human subject is present',
-      'Select only truly helpful retouch option IDs from this exact allowed list:',
+      'Step 2: Pick STRICTLY the top 2 to 3 highest-impact retouch option IDs (MAXIMUM 3 items, ordered by priority) from this exact allowed list:',
       JSON.stringify(BEAUTY_ALL_OPTION_IDS),
-      'Rules:',
-      '- If composition is "face_closeup", "bust_up", or "no_person", do not auto-recommend "body_slim", "leg_balance", "neck_posture", or "glamorous_curve".',
+      'Strict Rules:',
+      '- NEVER return more than 3 items in recommended_options. Choosing too many items dilutes retouch effectiveness.',
+      '- Do NOT include skin options ("skin_smooth", "under_eye", "oil_control", "tone_up") if the skin is already clean, even, and well-lit.',
+      '- STRICT framing exclusions: if composition is "face_closeup", "bust_up", or "no_person", NEVER include "body_slim", "leg_balance", "neck_posture", or "glamorous_curve".',
+      '- If composition is "upper_body", NEVER include "leg_balance".',
       '- If composition is "no_person", return recommended_options: [].',
-      '- Only recommend "teeth_white" if teeth are visibly shown.',
-      '- Keep recommendations realistic and tasteful (typically 2 to 6 items for a portrait).',
-      '- Write "summary_ja" in concise natural Japanese (1 to 2 short sentences, max 90 Japanese characters) summarizing the composition and detected retouch points.',
+      '- Only include "teeth_white" if teeth are visibly shown and noticeably yellow.',
+      '- Write "summary_ja" in concise natural Japanese (1 to 2 short sentences, max 90 Japanese characters) explaining the composition and the 2-3 highest-priority retouch points.',
       'Output JSON schema:',
       '{"composition":"face_closeup|bust_up|upper_body|full_body|no_person","summary_ja":"...","recommended_options":["..."]}'
     ].join('\n');
@@ -36963,7 +37185,7 @@ async function beauty_runAutoDiagnose() {
       }],
       safetySettings: typeof GEMINI_RELAXED_SAFETY_SETTINGS !== 'undefined' ? GEMINI_RELAXED_SAFETY_SETTINGS : undefined,
       generationConfig: {
-        temperature: 0.2,
+        temperature: 0.15,
         responseMimeType: 'application/json'
       }
     };
@@ -36983,18 +37205,12 @@ async function beauty_runAutoDiagnose() {
     const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
     const parsed = JSON.parse(cleaned);
     const comp = BEAUTY_COMPOSITION_LABELS[parsed.composition] ? parsed.composition : 'bust_up';
-    const summaryJa = String(parsed.summary_ja || '写真を確認し、自然な仕上がりになる補正項目を提案しました。').trim();
-    const rawRecs = Array.isArray(parsed.recommended_options) ? parsed.recommended_options : [];
+    const summaryJa = String(parsed.summary_ja || '写真を確認し、効果の高い最重要ポイントを厳選して提案しました。').trim();
+    const filteredRecs = beauty_filterDiagnosedOptions(parsed.recommended_options, comp);
 
     beauty_state.composition = comp;
-    const isCloseFraming = (comp === 'face_closeup' || comp === 'bust_up' || comp === 'no_person');
-
     beauty_state.selected.clear();
-    rawRecs.forEach(id => {
-      if (!BEAUTY_ALL_OPTION_IDS.includes(id)) return;
-      if (isCloseFraming && BEAUTY_STYLE_OPTION_IDS.includes(id)) return;
-      beauty_state.selected.add(id);
-    });
+    filteredRecs.forEach(id => beauty_state.selected.add(id));
 
     const diagBox = document.getElementById('beauty_diagBox');
     const compBadge = document.getElementById('beauty_compBadge');
@@ -37012,7 +37228,7 @@ async function beauty_runAutoDiagnose() {
     beauty_setStatus('');
     showToast(comp === 'no_person'
       ? '人物が検出されませんでした（手動選択は可能です）'
-      : `AI診断完了：${beauty_state.selected.size}項目を自動選択しました`);
+      : `AI診断完了：効果の高い上位${beauty_state.selected.size}項目に絞って自動選択しました`);
   } catch (e) {
     beauty_setStatus('');
     beauty_setError(`AI診断に失敗しました: ${e.message || e}`);
@@ -37024,70 +37240,406 @@ async function beauty_runAutoDiagnose() {
 }
 
 function beauty_buildPrompt(selectedIds, level, curveOpts = {}) {
+  const ids = Array.isArray(selectedIds) ? selectedIds : [];
   const bustLevel = Math.max(0, Math.min(5, Math.round(Number(curveOpts.bustLevel ?? beauty_state.bustLevel) || 0)));
   const hipLevel = Math.max(0, Math.min(5, Math.round(Number(curveOpts.hipLevel ?? beauty_state.hipLevel) || 0)));
 
+  const hasBodyEdit = ids.some(id => ['body_slim', 'leg_balance', 'neck_posture', 'glamorous_curve'].includes(id)) || bustLevel > 0 || hipLevel > 0;
+  const hasHairEdit = ids.includes('flyaway_hair');
+  const hasFaceSlim = ids.includes('face_slim');
+
   const intensityMap = {
-    natural: 'Retouching intensity: NATURAL — apply clean, realistic, clearly visible refinements that noticeably improve the photo while staying natural and photographic.',
-    standard: 'Retouching intensity: STANDARD — apply clearly noticeable, polished commercial magazine retouching so the before-and-after improvement is immediately obvious at a glance.',
-    strong: 'Retouching intensity: STRONG — apply pronounced, high-impact studio-grade beauty retouching so every requested change is unmistakably visible and thoroughly perfected.'
+    natural: 'Retouching intensity: NATURAL — produce a clean, clearly visible photographic improvement over the original image while staying natural and believable.',
+    standard: 'Retouching intensity: STANDARD — produce a strong, immediately obvious commercial magazine transformation so the before-and-after difference is unmistakable at a glance.',
+    strong: 'Retouching intensity: STRONG — produce a bold, high-impact, unmistakable studio-grade transformation where every requested structural and beauty change is pushed to a clearly dramatic yet photorealistic result.'
   };
 
-  const curveScaleWords = {
-    1: 'slightly fuller, subtly enhanced',
-    2: 'noticeably fuller, naturally enhanced',
-    3: 'clearly fuller, well-defined',
-    4: 'prominently fuller, sculpted fashion-editorial',
-    5: 'boldly enhanced, dramatic high-fashion editorial'
+  const bustStageMap = {
+    1: 'Subtly lift and add slight dimensional fullness to the bust contour with soft, realistic under-bust shading and gentle fabric shaping.',
+    2: 'Noticeably increase bust volume and roundness so the chest contour is visibly fuller, with closer body-hugging fabric fit and clear dimensional shadows.',
+    3: 'Unmistakably enhance the bust into a glamorous, visibly fuller and curvier silhouette; actively reshape fabric tension, chest folds, shading, and the outer torso outline to clearly show the increased volume.',
+    4: 'Dramatically enhance the bust to a magazine/gravure-editorial fuller volume with bold forward projection and curved silhouette; actively redraw the top fabric contour, seams, tension folds, and shadows around the larger bust.',
+    5: 'Create a maximum glamorous, voluptuous bust volume with striking fullness, projection, and hourglass contrast; fully re-drape and redraw the outfit contour, stretch, folds, and shading around the dramatically fuller chest while keeping background lines completely straight.'
   };
 
-  const optionDirectives = {
-    skin_smooth: 'Smooth and clear the skin across the face and neck: visibly remove blemishes, acne spots, redness, blotchiness, and rough uneven patches, leaving a clean, even, healthy photographic complexion.',
-    under_eye: 'Remove dark circles, tired shadows, and under-eye hollows: noticeably brighten and smooth the skin beneath both eyes so the subject looks well-rested and refreshed.',
-    oil_control: 'Eliminate greasy specular oil shine and harsh glossy hotspots on the forehead, nose bridge, and cheeks, replacing them with a clean, soft satin-matte skin finish.',
-    tone_up: 'Visibly brighten and clarify the skin tone by half to one stop for a luminous, translucent, radiant complexion while keeping natural lighting consistency.',
-    eye_clarity: 'Sharpen and brighten both eyes: make the irises clearer and more vivid, clean up redness in the sclera, and add crisp, bright catchlights matching the scene lighting.',
-    teeth_white: 'Whiten the visible teeth clearly by removing yellow discoloration and stains, making the smile bright, clean, and natural ivory-white.',
-    healthy_tint: 'Enhance lip and cheek color with a fresh, healthy rosy-peach flush that gives the face vibrant, natural vitality.',
-    face_slim: 'Visibly slim and tighten the lower cheeks, jawline, and chin contour to create a cleaner, sharper, slightly more slender V-line facial silhouette.',
-    flyaway_hair: 'Remove all stray flyaway hairs, frizz, and messy loose strands around the top of the head, crown, temples, and outer silhouette of the hair; make the hair outline completely smooth, neat, and sleek against the background.',
-    hair_gloss: 'Boost hair gloss, silkiness, and healthy sheen: smooth frizzy surface texture and add clean, luminous salon-quality highlights along the hair strands.',
-    body_slim: 'Visibly slim the waist, upper arms, and torso silhouette for a sleeker, trimmer figure while adjusting clothing naturally and keeping all background lines straight.',
-    leg_balance: 'Visibly elongate and slim the legs for a sleeker, more balanced lower-body proportion while keeping footwear, ground perspective, and background geometry straight.',
-    neck_posture: 'Refine and lengthen the neckline, define the collarbones, and straighten the shoulder line for a more elegant, poised posture.',
-    glamorous_curve: 'Sculpt a more defined, glamorous hourglass figure by tapering the waist and enhancing balanced upper and lower body curves naturally within the existing outfit while keeping background lines straight.'
+  const hipStageMap = {
+    1: 'Subtly round and lift the hip contour for a slightly smoother waist-to-hip curve with natural fabric drape.',
+    2: 'Noticeably widen and round the hips and lower silhouette for a visibly curvier waist-to-hip line, with body-hugging fabric contour and dimensional shading.',
+    3: 'Unmistakably sculpt fuller, curvier hips and a more defined waist-to-hip ratio; actively reshape the clothing fit, outer hip contour, folds, and shading to match the enhanced curves.',
+    4: 'Dramatically enhance the hips into a dynamic magazine/gravure-editorial curvier silhouette with a cinched waist and prominent rounded hip curves, redrawing the lower outfit contour and fabric tension.',
+    5: 'Create maximum glamorous, voluptuous hip curves and a striking hourglass lower-body silhouette with a tapered waist; fully re-drape and redraw the lower garment contour and folds around the fuller hips while keeping background geometry straight.'
   };
 
-  const activeDirectives = [];
-  selectedIds
-    .filter(id => optionDirectives[id])
-    .forEach(id => activeDirectives.push(optionDirectives[id]));
+  const structuralDirectives = {
+    glamorous_curve: 'Actively sculpt a bold, glamorous hourglass figure: cinch and taper the waist inward while visibly expanding and rounding the bust and hip curves, redrawing the outer body and clothing silhouette so the curve enhancement is immediately unmistakable.',
+    body_slim: 'Visibly slim the waist, upper arms, and torso silhouette for a trimmer, sleeker figure, reshaping the garment contour to fit the slimmer body while keeping background lines straight.',
+    leg_balance: 'Visibly elongate and slim the legs for sleeker, longer lower-body proportions while preserving natural ground perspective and straight background lines.',
+    neck_posture: 'Refine and elongate the neckline, gently define the collarbones, and straighten the shoulder posture for a poised, elegant silhouette.',
+    face_slim: 'Visibly slim and tighten the lower cheeks, jawline, and chin contour into a cleaner, sharper, slightly more slender V-line silhouette.',
+    flyaway_hair: 'Completely remove stray flyaway hairs, frizz, and messy loose strands around the crown, temples, and outer hair outline, leaving a sleek, clean hair silhouette.'
+  };
 
-  if (bustLevel > 0) {
-    const word = curveScaleWords[bustLevel] || 'clearly fuller, well-defined';
-    activeDirectives.push(
-      `Enhance the bust contour (level ${bustLevel}/5): make the bust and upper-torso silhouette ${word} within the existing outfit, with realistic anatomy, natural fabric drape and folds, and undistorted background lines.`
-    );
+  const surfaceDirectives = {
+    skin_smooth: 'Clear blemishes, acne spots, redness, and uneven skin texture across the face and neck for a clean, even photographic complexion.',
+    under_eye: 'Visibly brighten and smooth dark circles and tired shadows beneath both eyes.',
+    oil_control: 'Remove greasy specular shine and harsh glossy hotspots on the forehead, nose, and cheeks for a soft satin-matte finish.',
+    tone_up: 'Brighten and clarify the skin tone by half to one stop for a luminous, translucent complexion.',
+    eye_clarity: 'Sharpen and brighten both eyes with clearer irises, clean sclera, and crisp catchlights.',
+    teeth_white: 'Whiten visible teeth clearly to a clean, bright natural ivory-white.',
+    healthy_tint: 'Add a fresh, healthy rosy-peach flush to the lips and cheeks.',
+    hair_gloss: 'Boost hair silkiness and salon-quality glossy sheen with clean luminous highlights.'
+  };
+
+  const orderedDirectives = [];
+
+  // Priority 1: Structural & Silhouette edits FIRST
+  if (bustLevel > 0 && bustStageMap[bustLevel]) {
+    orderedDirectives.push(`BUST ENHANCEMENT: ${bustStageMap[bustLevel]}`);
   }
-  if (hipLevel > 0) {
-    const word = curveScaleWords[hipLevel] || 'clearly fuller, well-defined';
-    activeDirectives.push(
-      `Enhance the hip silhouette (level ${hipLevel}/5): make the hips ${word} with a smoother waist-to-hip curve within the existing outfit, with realistic anatomy, natural fabric drape and folds, and undistorted background lines.`
-    );
+  if (hipLevel > 0 && hipStageMap[hipLevel]) {
+    orderedDirectives.push(`HIP ENHANCEMENT: ${hipStageMap[hipLevel]}`);
   }
+  ['glamorous_curve', 'body_slim', 'leg_balance', 'neck_posture', 'face_slim', 'flyaway_hair'].forEach(id => {
+    if (ids.includes(id) && structuralDirectives[id]) {
+      orderedDirectives.push(structuralDirectives[id]);
+    }
+  });
 
-  const numberedDirectives = activeDirectives.map((text, idx) => `${idx + 1}. ${text}`);
+  // Priority 2: Surface / texture / tone edits SECOND
+  ['skin_smooth', 'under_eye', 'oil_control', 'tone_up', 'eye_clarity', 'teeth_white', 'healthy_tint', 'hair_gloss'].forEach(id => {
+    if (ids.includes(id) && surfaceDirectives[id]) {
+      orderedDirectives.push(surfaceDirectives[id]);
+    }
+  });
+
+  const numberedDirectives = orderedDirectives.map((text, idx) => `${idx + 1}. ${text}`);
+
+  const preserveClauses = [];
+  if (hasFaceSlim) {
+    preserveClauses.push('Preserve the person\'s core facial identity and expression while actively applying the requested jawline/lower-cheek slimming.');
+  } else {
+    preserveClauses.push('Preserve the person\'s exact facial identity, features, and expression.');
+  }
+  if (hasBodyEdit) {
+    preserveClauses.push('Keep the same clothing color, pattern, material, and design, while actively re-draping and reshaping the fabric fit, tension, folds, shading, and outer contour so it clearly conforms to the enhanced body silhouette (do NOT lock the original body or garment outline).');
+  } else {
+    preserveClauses.push('Keep the clothing unchanged.');
+  }
+  if (hasHairEdit) {
+    preserveClauses.push('Keep the overall hairstyle and hair color while cleaning up the outer hair outline and removing stray flyaway strands.');
+  }
+  preserveClauses.push('Keep the background, pose, lighting direction, and straight architectural/horizon lines undistorted.');
 
   return [
-    'Edit this photograph by actively applying all of the following specific, clearly visible portrait retouching changes:',
+    'Edit this photograph by decisively applying the following prioritized retouching changes (execute structural silhouette changes first and unmistakably):',
     '',
     ...numberedDirectives,
     '',
     intensityMap[level] || intensityMap.standard,
     '',
-    'Keep the person\'s identity, facial structure, expression, clothing, and background consistent while clearly applying all requested retouching edits above.',
-    'Output ONLY the edited photograph with the exact same framing and aspect ratio as the input image.'
+    preserveClauses.join(' '),
+    'Output ONLY the edited photorealistic photograph with the exact same framing and aspect ratio as the input image.'
   ].join('\n');
+}
+
+function beauty_makeImageCacheKey(dataUrl) {
+  const s = String(dataUrl || '');
+  return `${s.length}:${s.slice(0, 48)}:${s.slice(-48)}`;
+}
+
+async function beauty_getSceneDescriptionForFlux(baseDataUrl) {
+  const cacheKey = beauty_makeImageCacheKey(baseDataUrl);
+  if (beauty_state.sceneDescCache.key === cacheKey && beauty_state.sceneDescCache.desc) {
+    return beauty_state.sceneDescCache.desc;
+  }
+
+  const fallbackDesc = 'A candid, natural photorealistic portrait photograph of the same person in the same pose, outfit, lighting, and background setting';
+  const apiKey = (typeof getActiveApiKey === 'function' ? getActiveApiKey('gemini') : appState.geminiApiKey || '').trim();
+  if (!apiKey) return fallbackDesc;
+
+  try {
+    const resizedUrl = await beauty_downscaleDataUrlToJpeg(baseDataUrl, 768, 0.84);
+    const m = resizedUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+    if (!m) return fallbackDesc;
+
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const reqBody = {
+      contents: [{
+        parts: [
+          { inlineData: { mimeType: m[1], data: m[2] } },
+          {
+            text: 'Describe this portrait photograph in 1 to 2 concise English sentences for an image-to-image diffusion prompt: include subject appearance, hair, pose, outfit (color/type), framing, lighting, and background. Do NOT mention flaws or give edit commands. Output ONLY the plain English description.'
+          }
+        ]
+      }],
+      safetySettings: typeof GEMINI_RELAXED_SAFETY_SETTINGS !== 'undefined' ? GEMINI_RELAXED_SAFETY_SETTINGS : undefined,
+      generationConfig: { temperature: 0.2 }
+    };
+
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(reqBody)
+    }, 'gemini', 35000);
+
+    const desc = (data?.candidates?.[0]?.content?.parts || [])
+      .map(p => p?.text || '')
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (desc) {
+      beauty_state.sceneDescCache = { key: cacheKey, desc };
+      if (typeof estimateGeminiFlashTextCost === 'function' && data?.usageMetadata) {
+        appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data.usageMetadata);
+      }
+      return desc;
+    }
+  } catch (e) {
+    console.warn('beauty_getSceneDescriptionForFlux fallback:', e);
+  }
+  return fallbackDesc;
+}
+
+function beauty_buildFluxPrompt(sceneDesc, selectedIds, level, curveOpts = {}) {
+  const ids = Array.isArray(selectedIds) ? selectedIds : [];
+  const bustLevel = Math.max(0, Math.min(5, Math.round(Number(curveOpts.bustLevel ?? beauty_state.bustLevel) || 0)));
+  const hipLevel = Math.max(0, Math.min(5, Math.round(Number(curveOpts.hipLevel ?? beauty_state.hipLevel) || 0)));
+
+  const bustFluxMap = {
+    1: 'with a subtly lifted, softly fuller bust silhouette and natural fabric contour',
+    2: 'with a noticeably fuller, rounder bust silhouette and form-fitting fabric drape with dimensional shading',
+    3: 'with a glamorous, visibly fuller and curvier bust silhouette, body-hugging fabric tension, natural folds, and sculpted shading',
+    4: 'with a bold, magazine-editorial fuller bust and pronounced upper-body curves, form-fitting draped fabric and sculpted shadows',
+    5: 'with a maximum glamorous, voluptuous fuller bust and striking hourglass projection, form-fitting re-draped fabric and rich natural shading'
+  };
+
+  const hipFluxMap = {
+    1: 'with subtly rounded, smooth hip curves',
+    2: 'with noticeably fuller, curvier hips and a smooth waist-to-hip contour',
+    3: 'with glamorous, clearly fuller rounded hips and a defined hourglass waist-to-hip curve',
+    4: 'with dramatic magazine-editorial fuller hips, cinched waist, and prominent curved lower silhouette',
+    5: 'with maximum voluptuous, glamorous hip curves and a striking hourglass lower-body silhouette'
+  };
+
+  const bodyTraits = [];
+  if (bustLevel > 0 && bustFluxMap[bustLevel]) bodyTraits.push(bustFluxMap[bustLevel]);
+  if (hipLevel > 0 && hipFluxMap[hipLevel]) bodyTraits.push(hipFluxMap[hipLevel]);
+  if (ids.includes('glamorous_curve')) bodyTraits.push('a sculpted, glamorous hourglass figure with a tapered slim waist and balanced voluptuous curves');
+  if (ids.includes('body_slim')) bodyTraits.push('a slender, toned waist, slim upper arms, and sleek graceful torso');
+  if (ids.includes('leg_balance')) bodyTraits.push('long, slender, well-proportioned legs');
+  if (ids.includes('neck_posture')) bodyTraits.push('a graceful elongated neckline, defined collarbones, and poised straight shoulders');
+
+  const faceHairTraits = [];
+  if (ids.includes('face_slim')) faceHairTraits.push('a refined, sleek V-line jawline and slender lower cheeks');
+  if (ids.includes('flyaway_hair')) faceHairTraits.push('neatly groomed, sleek hair with zero stray flyaway strands');
+  if (ids.includes('hair_gloss')) faceHairTraits.push('silky, glossy salon-finished hair with luminous highlights');
+  if (ids.includes('skin_smooth')) faceHairTraits.push('clear, smooth, blemish-free photorealistic skin with fine natural pores');
+  if (ids.includes('under_eye')) faceHairTraits.push('bright, refreshed, rested under-eye skin with no dark circles');
+  if (ids.includes('oil_control')) faceHairTraits.push('a clean soft satin-matte complexion free of oily shine');
+  if (ids.includes('tone_up')) faceHairTraits.push('a luminous, radiant, bright translucent complexion');
+  if (ids.includes('eye_clarity')) faceHairTraits.push('vivid, sharp, expressive eyes with crisp catchlights');
+  if (ids.includes('teeth_white')) faceHairTraits.push('bright, clean natural ivory-white teeth');
+  if (ids.includes('healthy_tint')) faceHairTraits.push('fresh rosy-peach healthy lip and cheek color');
+
+  const styleToneMap = {
+    natural: 'Natural high-resolution candid photography, authentic skin texture, soft realistic lighting, straight undistorted background lines.',
+    standard: 'Polished commercial fashion magazine photography, crisp focus, flattering studio-balanced natural lighting, realistic fabric drape, straight undistorted background lines.',
+    strong: 'High-impact gravure and luxury editorial photography, sculpted form-fitting silhouette, impeccable lighting, ultra-detailed photorealistic textures, straight undistorted background lines.'
+  };
+
+  const parts = [];
+  const base = String(sceneDesc || '').trim().replace(/\.+$/, '');
+  if (base) parts.push(`${base}.`);
+  if (bodyTraits.length > 0) {
+    parts.push(`The subject features ${bodyTraits.join(', ')}, wearing the same outfit naturally fitted and draped around the enhanced curves.`);
+  }
+  if (faceHairTraits.length > 0) {
+    parts.push(`Portrait details: ${faceHairTraits.join(', ')}.`);
+  }
+  parts.push(styleToneMap[level] || styleToneMap.standard);
+
+  return parts.join(' ');
+}
+
+function beauty_computeRunpodDimensions(w, h) {
+  const srcW = Math.max(1, Number(w) || 1024);
+  const srcH = Math.max(1, Number(h) || 1024);
+  const maxSide = 1344;
+  const scale = Math.min(1, maxSide / Math.max(srcW, srcH));
+  const targetW = Math.max(512, Math.round((srcW * scale) / 64) * 64);
+  const targetH = Math.max(512, Math.round((srcH * scale) / 64) * 64);
+  return { width: targetW, height: targetH };
+}
+
+async function beauty_runRetouchRunPod(baseDataUrl, selectedIds, activeCount) {
+  const podBaseUrl = typeof getRunPodPodBaseUrl === 'function' ? getRunPodPodBaseUrl() : '';
+  if (!podBaseUrl) {
+    throw new Error('RunPod Pod URL が未設定です。設定画面で RunPod ComfyUI の URL を登録してください。');
+  }
+
+  const baseImgObj = await loadImage(baseDataUrl);
+  const dims = beauty_computeRunpodDimensions(baseImgObj.naturalWidth || baseImgObj.width, baseImgObj.naturalHeight || baseImgObj.height);
+
+  beauty_setStatus('RunPod FLUX 用の自然言語プロンプトを構築中（シーン解析）…');
+  const sceneDesc = await beauty_getSceneDescriptionForFlux(baseDataUrl);
+  const promptText = beauty_buildFluxPrompt(sceneDesc, selectedIds, beauty_state.level, {
+    bustLevel: beauty_state.bustLevel,
+    hipLevel: beauty_state.hipLevel
+  });
+
+  const debugText = document.getElementById('beauty_debugPromptText');
+  const debugDetails = document.getElementById('beauty_debugPromptDetails');
+  if (debugText) debugText.textContent = promptText;
+  if (debugDetails) debugDetails.open = false;
+
+  beauty_setStatus('RunPod ComfyUI へ元画像をアップロード中…');
+  const uploadedName = await uploadImageToRunPodComfy(podBaseUrl, baseDataUrl, `sceneflow_beauty_${Date.now()}.png`);
+
+  let pulidConfig = null;
+  if (beauty_state.rpUsePulid && typeof myChar_detectRunpodPulidCapabilities === 'function') {
+    beauty_setStatus('RunPod Pod の PuLID-Flux（顔ID維持）対応を確認中…');
+    try {
+      const caps = await myChar_detectRunpodPulidCapabilities(podBaseUrl, null);
+      if (caps && caps.supported) {
+        pulidConfig = {
+          faceImageName: uploadedName,
+          pulidFile: typeof myChar_resolvePulidModelFile === 'function' ? myChar_resolvePulidModelFile(caps) : 'pulid_flux_v0.9.1.safetensors',
+          weight: typeof myChar_clampPulidWeight === 'function' ? myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85) : 0.85,
+          startAt: appState.runpodPulidStartAt ?? 0.0,
+          endAt: appState.runpodPulidEndAt ?? 1.0,
+          provider: appState.runpodPulidProvider || 'CUDA',
+          caps
+        };
+      } else {
+        beauty_setStatus('PuLID-Flux 未検出のため Img2Img のみで継続します…');
+      }
+    } catch (pErr) {
+      console.warn('Beauty RunPod PuLID check skipped:', pErr);
+    }
+  }
+
+  const loraStrengths = beauty_state.rpUseLora
+    ? [appState.runpodLora1Strength, appState.runpodLora2Strength, appState.runpodLora3Strength]
+    : [0, 0, 0];
+  const activeLoraCount = loraStrengths.filter(v => (typeof clampLoraStrength === 'function' ? clampLoraStrength(v, 0) : Number(v) || 0) > 0).length;
+
+  const denoise = Math.max(0.15, Math.min(0.70, Number(beauty_state.rpDenoise) || 0.42));
+  const seed = Math.floor(Math.random() * 2000000000) + 1;
+  const workflow = buildRunPodComfyImg2ImgWorkflow({
+    prompt: promptText,
+    width: dims.width,
+    height: dims.height,
+    seed,
+    steps: appState.runpodSteps || 25,
+    guidance: appState.runpodGuidance || 3.5,
+    modelId: appState.runpodModelId || (typeof RUNPOD_COMFY_STACK !== 'undefined' ? RUNPOD_COMFY_STACK.unet : 'flux1-dev-fp8.safetensors'),
+    loraStrengths,
+    imageName: uploadedName,
+    denoise,
+    pulidConfig
+  });
+
+  const loraSeg = activeLoraCount > 0 ? ` + LoRA×${activeLoraCount}` : '';
+  const pulidSeg = pulidConfig ? ' + PuLID-Flux' : '';
+  const runLabel = `RunPod FLUX (Denoise ${denoise.toFixed(2)}${loraSeg}${pulidSeg})`;
+  beauty_setStatus(`${runLabel} へワークフローを投入中…`);
+
+  const clientId = 'sceneflow_beauty_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+  const promptData = await safeFetchJson(`${podBaseUrl}/prompt`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt: workflow, client_id: clientId })
+  }, 'runpod', 45000);
+
+  if (promptData?.node_errors && Object.keys(promptData.node_errors).length > 0) {
+    throw new Error('ComfyUI ワークフロー検証エラー: ' + JSON.stringify(promptData.node_errors).slice(0, 320));
+  }
+  const promptId = promptData && promptData.prompt_id;
+  if (!promptId) throw new Error('ComfyUI /prompt から prompt_id が返されませんでした');
+
+  const jobTracker = { mode: 'pod', promptId, podBaseUrl, cancelled: false };
+  if (Array.isArray(appState.activeRunpodJobs)) {
+    appState.activeRunpodJobs.push(jobTracker);
+    if (typeof updateRunpodCancelButtonUI === 'function') updateRunpodCancelButtonUI();
+  }
+
+  const historyUrl = `${podBaseUrl}/history/${encodeURIComponent(promptId)}`;
+  const pollIntervalMs = 2000;
+  const maxPolls = 150;
+  const startedAt = Date.now();
+  let transientErrors = 0;
+
+  try {
+    for (let attempt = 0; attempt < maxPolls; attempt++) {
+      if (jobTracker.cancelled) {
+        throw createUserCancelledError('runpod', 'ComfyUI 美顔・スタイル補正を中断しました。');
+      }
+      if (attempt > 0) await new Promise(r => setTimeout(r, pollIntervalMs));
+      if (jobTracker.cancelled) {
+        throw createUserCancelledError('runpod', 'ComfyUI 美顔・スタイル補正を中断しました。');
+      }
+
+      let histData;
+      try {
+        histData = await safeFetchJson(historyUrl, { method: 'GET' }, 'runpod', 25000);
+        transientErrors = 0;
+      } catch (pollErr) {
+        transientErrors++;
+        if (transientErrors >= 4) throw pollErr;
+        beauty_setStatus(`ComfyUI 履歴ポーリング再試行中… (${transientErrors}/3)`);
+        continue;
+      }
+
+      const elapsedSec = Math.round((Date.now() - startedAt) / 1000);
+      const entry = histData && histData[promptId];
+      if (!entry) {
+        beauty_setStatus(`${runLabel} で処理中（${activeCount}項目）… (${elapsedSec}秒)`);
+        continue;
+      }
+
+      const statusStr = String(entry?.status?.status_str || '').toLowerCase();
+      if (statusStr === 'error') {
+        const msgs = Array.isArray(entry?.status?.messages) ? entry.status.messages : [];
+        const errEntry = msgs.find(m => Array.isArray(m) && m[0] === 'execution_error');
+        const detail = errEntry && errEntry[1]
+          ? `${errEntry[1].node_type || ''}: ${errEntry[1].exception_message || JSON.stringify(errEntry[1])}`
+          : 'ComfyUI 実行エラーが発生しました';
+        throw new Error(`ComfyUI 生成エラー: ${detail}`);
+      }
+
+      const imgMeta = extractComfyHistoryImageMeta(entry);
+      if (imgMeta && imgMeta.filename) {
+        beauty_setStatus('ComfyUI から補正画像を取得中…');
+        const params = new URLSearchParams({
+          filename: String(imgMeta.filename),
+          subfolder: String(imgMeta.subfolder || ''),
+          type: String(imgMeta.type || 'output')
+        });
+        const viewUrl = `${podBaseUrl}/view?${params.toString()}`;
+        const outDataUrl = await fetchImageUrlAsSafeDataUrl(viewUrl, 'runpod', 60000);
+        return {
+          outDataUrl,
+          promptText,
+          denoise,
+          usedLoraCount: activeLoraCount,
+          usedPulid: !!pulidConfig
+        };
+      }
+
+      if (entry?.status?.completed) {
+        throw new Error('ComfyUI の処理は完了しましたが、出力画像が見つかりませんでした');
+      }
+
+      beauty_setStatus(`${runLabel} で処理中（${activeCount}項目）… (${elapsedSec}秒)`);
+    }
+    throw new Error('RunPod ComfyUI の処理がタイムアウトしました（最大300秒）');
+  } finally {
+    if (Array.isArray(appState.activeRunpodJobs)) {
+      appState.activeRunpodJobs = appState.activeRunpodJobs.filter(j => j !== jobTracker);
+      if (typeof updateRunpodCancelButtonUI === 'function') updateRunpodCancelButtonUI();
+    }
+  }
 }
 
 function beauty_ensureAbController() {
@@ -37222,16 +37774,23 @@ async function beauty_runRetouch() {
     return;
   }
 
-  const apiKey = (typeof getActiveApiKey === 'function' ? getActiveApiKey('gemini') : appState.geminiApiKey || '').trim();
-  if (!apiKey) {
-    beauty_setError('Gemini APIキーが未設定です。設定画面で Gemini APIキーを登録してください。');
-    showToast('Gemini APIキーが未設定です', true);
-    return;
+  const useRunPod = (beauty_state.engine === 'runpod');
+  if (!useRunPod) {
+    const apiKey = (typeof getActiveApiKey === 'function' ? getActiveApiKey('gemini') : appState.geminiApiKey || '').trim();
+    if (!apiKey) {
+      beauty_setError('Gemini APIキーが未設定です。設定画面で Gemini APIキーを登録してください。');
+      showToast('Gemini APIキーが未設定です', true);
+      return;
+    }
+  } else {
+    const podBaseUrl = typeof getRunPodPodBaseUrl === 'function' ? getRunPodPodBaseUrl() : '';
+    if (!podBaseUrl) {
+      beauty_setError('RunPod Pod URL が未設定です。設定画面で RunPod ComfyUI の URL を登録してください。');
+      showToast('RunPod Pod URL が未設定です', true);
+      return;
+    }
   }
 
-  const modelId = (typeof isNanoBanana3Model === 'function' && isNanoBanana3Model(appState.geminiModelId))
-    ? appState.geminiModelId
-    : 'gemini-nano-banana-3';
   const execBtn = document.getElementById('beauty_execBtn');
   const resultArea = document.getElementById('beauty_resultArea');
 
@@ -37247,51 +37806,74 @@ async function beauty_runRetouch() {
   try {
     const eff = await getEffectiveEditorImage('png');
     const baseDataUrl = (eff && eff.dataUrl) ? eff.dataUrl : appState.editorResult.dataUrl;
-    const apiInput = await beauty_prepareApiInputImage(baseDataUrl, 2048);
 
-    const promptText = beauty_buildPrompt(selectedIds, beauty_state.level, {
-      bustLevel: beauty_state.bustLevel,
-      hipLevel: beauty_state.hipLevel
-    });
-    const debugText = document.getElementById('beauty_debugPromptText');
-    const debugDetails = document.getElementById('beauty_debugPromptDetails');
-    if (debugText) debugText.textContent = promptText;
-    if (debugDetails) debugDetails.open = false;
+    let outDataUrl = '';
+    let isUnchangedBytes = false;
+    let runMetaLabel = 'Nano Banana 3';
 
-    const lvlLabel = BEAUTY_LEVEL_LABELS[beauty_state.level] || '標準';
-    beauty_setStatus(`Nano Banana 3 で美顔・スタイル補正を実行中（${activeCount}項目・${lvlLabel}）…`);
+    if (useRunPod) {
+      const rpRes = await beauty_runRetouchRunPod(baseDataUrl, selectedIds, activeCount);
+      outDataUrl = rpRes.outDataUrl;
+      isUnchangedBytes = (outDataUrl === baseDataUrl);
+      beauty_state.lastRunEngine = 'runpod';
+      beauty_state.lastRunDenoise = rpRes.denoise;
+      runMetaLabel = `RunPod FLUX • Denoise ${rpRes.denoise.toFixed(2)}`;
+    } else {
+      const apiKey = (typeof getActiveApiKey === 'function' ? getActiveApiKey('gemini') : appState.geminiApiKey || '').trim();
+      const modelId = (typeof isNanoBanana3Model === 'function' && isNanoBanana3Model(appState.geminiModelId))
+        ? appState.geminiModelId
+        : 'gemini-nano-banana-3';
+      const apiInput = await beauty_prepareApiInputImage(baseDataUrl, 2048);
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const reqBody = {
-      contents: [{
-        parts: [
-          { inlineData: { mimeType: apiInput.mimeType, data: apiInput.data } },
-          { text: promptText }
-        ]
-      }],
-      safetySettings: typeof GEMINI_RELAXED_SAFETY_SETTINGS !== 'undefined' ? GEMINI_RELAXED_SAFETY_SETTINGS : undefined,
-      generationConfig: {
-        responseModalities: ['TEXT', 'IMAGE'],
-        imageConfig: { imageSize: appState.geminiImageSize || '1K' }
+      const promptText = beauty_buildPrompt(selectedIds, beauty_state.level, {
+        bustLevel: beauty_state.bustLevel,
+        hipLevel: beauty_state.hipLevel
+      });
+      const debugText = document.getElementById('beauty_debugPromptText');
+      const debugDetails = document.getElementById('beauty_debugPromptDetails');
+      if (debugText) debugText.textContent = promptText;
+      if (debugDetails) debugDetails.open = false;
+
+      const lvlLabel = BEAUTY_LEVEL_LABELS[beauty_state.level] || '標準';
+      beauty_setStatus(`Nano Banana 3 で美顔・スタイル補正を実行中（${activeCount}項目・${lvlLabel}）…`);
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const reqBody = {
+        contents: [{
+          parts: [
+            { inlineData: { mimeType: apiInput.mimeType, data: apiInput.data } },
+            { text: promptText }
+          ]
+        }],
+        safetySettings: typeof GEMINI_RELAXED_SAFETY_SETTINGS !== 'undefined' ? GEMINI_RELAXED_SAFETY_SETTINGS : undefined,
+        generationConfig: {
+          responseModalities: ['TEXT', 'IMAGE'],
+          imageConfig: { imageSize: appState.geminiImageSize || '1K' }
+        }
+      };
+
+      const data = await safeFetchJson(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(reqBody)
+      }, 'gemini', 150000);
+
+      const imgPart = extractGeminiImagePart(data);
+      if (!imgPart || !imgPart.data) {
+        const blockReason = data?.promptFeedback?.blockReason || '';
+        const finishReason = data?.candidates?.[0]?.finishReason || '';
+        throw new Error(blockReason ? `セーフティブロック (${blockReason})` : (finishReason || '補正画像が返されませんでした'));
       }
-    };
 
-    const data = await safeFetchJson(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(reqBody)
-    }, 'gemini', 150000);
+      const mime = imgPart.mimeType || imgPart.mime_type || 'image/png';
+      outDataUrl = `data:${mime};base64,${imgPart.data}`;
+      isUnchangedBytes = (outDataUrl === baseDataUrl || imgPart.data === apiInput.data);
+      beauty_state.lastRunEngine = 'nb3';
+      runMetaLabel = 'Nano Banana 3';
 
-    const imgPart = extractGeminiImagePart(data);
-    if (!imgPart || !imgPart.data) {
-      const blockReason = data?.promptFeedback?.blockReason || '';
-      const finishReason = data?.candidates?.[0]?.finishReason || '';
-      throw new Error(blockReason ? `セーフティブロック (${blockReason})` : (finishReason || '補正画像が返されませんでした'));
+      const unitCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost(appState.geminiImageSize || '1K') : 0.034;
+      appState.estCost = (Number(appState.estCost) || 0) + unitCost;
     }
-
-    const mime = imgPart.mimeType || imgPart.mime_type || 'image/png';
-    const outDataUrl = `data:${mime};base64,${imgPart.data}`;
-    const isUnchangedBytes = (outDataUrl === baseDataUrl || imgPart.data === apiInput.data);
 
     const [beforeImg, afterImg] = await Promise.all([loadImage(baseDataUrl), loadImage(outDataUrl)]);
     if (typeof beforeImg.decode === 'function') await beforeImg.decode().catch(() => {});
@@ -37312,7 +37894,7 @@ async function beauty_runRetouch() {
     const metaEl = document.getElementById('beauty_resultMeta');
     const outW = afterImg.naturalWidth || afterImg.width || 0;
     const outH = afterImg.naturalHeight || afterImg.height || 0;
-    if (metaEl) metaEl.textContent = `Nano Banana 3 • ${outW}×${outH}px`;
+    if (metaEl) metaEl.textContent = `${runMetaLabel} • ${outW}×${outH}px`;
 
     // Show comparison panel & hide top sticky preview BEFORE setting images so layout/sizing is clean
     const acc = document.getElementById('beauty_editorAcc');
@@ -37332,16 +37914,14 @@ async function beauty_runRetouch() {
     }
     beauty_renderBlendedPreview();
 
-    const unitCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost(appState.geminiImageSize || '1K') : 0.034;
     appState.genCount = (Number(appState.genCount) || 0) + 1;
-    appState.estCost = (Number(appState.estCost) || 0) + unitCost;
     if (typeof saveMeta === 'function') saveMeta();
     if (typeof updateStatsUI === 'function') updateStatsUI();
 
     beauty_setStatus('');
     beauty_scrollResultIntoView();
     if (isUnchangedBytes) {
-      showToast('補正は完了しましたが、元画像と同一のデータが返されました。強度を「しっかり」にして再生成をお試しください', true);
+      showToast('補正は完了しましたが、元画像と同一のデータが返されました。強度を上げるか RunPod FLUX をお試しください', true);
     } else {
       showToast('美顔・スタイル補正が完了しました！');
     }
@@ -37379,13 +37959,16 @@ async function beauty_applyToEditor() {
     }
 
     const img = await loadImage(finalDataUrl);
+    const isRunPod = (beauty_state.lastRunEngine === 'runpod');
     appState.editorResult = {
       ...(appState.editorResult || {}),
       dataUrl: finalDataUrl,
       width: img.naturalWidth || img.width || 0,
       height: img.naturalHeight || img.height || 0,
-      provider: 'Gemini (NB3)',
-      model: 'gemini-nano-banana-3 (Beauty Retouch)',
+      provider: isRunPod ? 'RunPod (FLUX)' : 'Gemini (NB3)',
+      model: isRunPod
+        ? `flux1-dev (Beauty Retouch / Denoise ${Number(beauty_state.lastRunDenoise || 0.42).toFixed(2)})`
+        : 'gemini-nano-banana-3 (Beauty Retouch)',
       createdAt: Date.now()
     };
     appState.adjustSourceImg = img;
