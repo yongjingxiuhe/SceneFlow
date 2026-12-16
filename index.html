@@ -34669,7 +34669,8 @@ const nb3Layer_TIMEOUT_MS = 360000; // 360s (>= 300s requirement)
 const nb3Layer_DEFAULT_PROMPT =
   'Decompose this image into separate aligned layers ordered from back to front on the exact same canvas size. ' +
   'Output Layer 0 as an opaque background plate with all foreground objects cleanly removed and inpainted. ' +
-  'Output Layer 1 and subsequent layers (3 to 6 layers total) as individual foreground objects on transparent backgrounds (RGBA PNG).';
+  'Output Layer 1 and subsequent layers (3 to 6 layers total) as individual foreground objects on transparent backgrounds (RGBA PNG). ' +
+  'If direct alpha transparency is not possible for a foreground layer, isolate that foreground object on a completely flat, uniform pure chroma-green (#00FF00) background with no cast shadows on the backdrop.';
 
 const nb3Layer_state = {
   activeTab: 'raster',
@@ -34936,6 +34937,186 @@ function nb3Layer_getBlockReason(data) {
   return '';
 }
 
+/**
+ * Ensures Layer 1+ foreground images are valid transparent RGBA PNGs.
+ * - If the API already returned native alpha transparency, preserves it as PNG.
+ * - If the API returned an opaque backdrop (chroma green or uniform solid color),
+ *   applies border-seeded BFS flood-fill keying with soft edge feathering & spill suppression.
+ */
+function nb3Layer_keyOpaqueCanvasData(data, w, h) {
+  const total = w * h;
+  if (!total) return { changed: false, alphaMode: 'opaque_unchanged' };
+
+  // 1. Check for existing native alpha transparency
+  let transparentCount = 0;
+  for (let p = 3; p < data.length; p += 4) {
+    if (data[p] < 245) transparentCount++;
+  }
+  if (transparentCount > Math.max(16, Math.floor(total * 0.005))) {
+    return { changed: false, alphaMode: 'native' };
+  }
+
+  // 2. Sample outer border pixels to detect uniform backdrop color
+  const samples = [];
+  const pushSample = (x, y) => {
+    const idx = (y * w + x) * 4;
+    samples.push([data[idx], data[idx + 1], data[idx + 2]]);
+  };
+  const stepX = Math.max(1, Math.floor(w / 12));
+  const stepY = Math.max(1, Math.floor(h / 12));
+  for (let x = 0; x < w; x += stepX) {
+    pushSample(x, 0);
+    pushSample(x, h - 1);
+  }
+  for (let y = 0; y < h; y += stepY) {
+    pushSample(0, y);
+    pushSample(w - 1, y);
+  }
+  // Always include exact 4 corners
+  pushSample(0, 0);
+  pushSample(w - 1, 0);
+  pushSample(0, h - 1);
+  pushSample(w - 1, h - 1);
+
+  const rs = samples.map(s => s[0]).sort((a, b) => a - b);
+  const gs = samples.map(s => s[1]).sort((a, b) => a - b);
+  const bs = samples.map(s => s[2]).sort((a, b) => a - b);
+  const mid = Math.floor(samples.length / 2);
+  const bgR = rs[mid], bgG = gs[mid], bgB = bs[mid];
+
+  // Verify border uniformity
+  let matchCount = 0;
+  for (let i = 0; i < samples.length; i++) {
+    const dr = samples[i][0] - bgR;
+    const dg = samples[i][1] - bgG;
+    const db = samples[i][2] - bgB;
+    if (dr * dr + dg * dg + db * db <= 45 * 45) matchCount++;
+  }
+  if (matchCount / samples.length < 0.55) {
+    return { changed: false, alphaMode: 'opaque_unchanged' };
+  }
+
+  const isChromaGreen = bgG >= 150 && (bgG - Math.max(bgR, bgB)) >= 55;
+  const hardThresh = isChromaGreen ? 95 : 42;
+  const softThresh = isChromaGreen ? 145 : 72;
+  const hardSq = hardThresh * hardThresh;
+  const softSq = softThresh * softThresh;
+
+  // 3. Border-seeded BFS flood-fill for background removal
+  const visited = new Uint8Array(total);
+  const bgMask = new Uint8Array(total);
+  const queue = new Int32Array(total);
+  let qHead = 0;
+  let qTail = 0;
+
+  const trySeed = (pos) => {
+    if (visited[pos]) return;
+    const idx = pos * 4;
+    const dr = data[idx] - bgR;
+    const dg = data[idx + 1] - bgG;
+    const db = data[idx + 2] - bgB;
+    if (dr * dr + dg * dg + db * db <= hardSq) {
+      visited[pos] = 1;
+      bgMask[pos] = 1;
+      queue[qTail++] = pos;
+    }
+  };
+
+  for (let x = 0; x < w; x++) {
+    trySeed(x);
+    trySeed((h - 1) * w + x);
+  }
+  for (let y = 1; y < h - 1; y++) {
+    trySeed(y * w);
+    trySeed(y * w + (w - 1));
+  }
+
+  while (qHead < qTail) {
+    const pos = queue[qHead++];
+    const x = pos % w;
+    const y = (pos - x) / w;
+    if (x > 0) trySeed(pos - 1);
+    if (x + 1 < w) trySeed(pos + 1);
+    if (y > 0) trySeed(pos - w);
+    if (y + 1 < h) trySeed(pos + w);
+  }
+
+  if (qTail === 0) {
+    return { changed: false, alphaMode: 'opaque_unchanged' };
+  }
+
+  // 4. Zero alpha on flood-filled background pixels
+  for (let pos = 0; pos < total; pos++) {
+    if (bgMask[pos]) {
+      data[pos * 4 + 3] = 0;
+    }
+  }
+
+  // 5. 1-pass soft edge feathering & green spill suppression on 1px boundary ring
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const pos = y * w + x;
+      if (bgMask[pos]) continue;
+      const hasBgNeighbor =
+        (x > 0 && bgMask[pos - 1]) ||
+        (x + 1 < w && bgMask[pos + 1]) ||
+        (y > 0 && bgMask[pos - w]) ||
+        (y + 1 < h && bgMask[pos + w]);
+      if (!hasBgNeighbor) continue;
+
+      const idx = pos * 4;
+      const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+      const dr = r - bgR, dg = g - bgG, db = b - bgB;
+      const distSq = dr * dr + dg * dg + db * db;
+      if (distSq < softSq) {
+        const dist = Math.sqrt(distSq);
+        const t = Math.max(0, Math.min(1, (dist - hardThresh) / Math.max(1, softThresh - hardThresh)));
+        data[idx + 3] = Math.round(data[idx + 3] * t);
+      }
+      if (isChromaGreen && g > Math.max(r, b)) {
+        data[idx + 1] = Math.min(g, Math.round((r + b) * 0.55));
+      }
+    }
+  }
+
+  return { changed: true, alphaMode: isChromaGreen ? 'canvas_chroma' : 'canvas_keyed' };
+}
+
+async function nb3Layer_ensureTransparentForeground(rawDataUrl, rawImg) {
+  try {
+    const w = rawImg.naturalWidth || rawImg.width || 0;
+    const h = rawImg.naturalHeight || rawImg.height || 0;
+    if (!w || !h) return { dataUrl: rawDataUrl, img: rawImg, alphaMode: 'native' };
+
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(rawImg, 0, 0, w, h);
+
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const res = nb3Layer_keyOpaqueCanvasData(imgData.data, w, h);
+
+    if (res.changed) {
+      ctx.putImageData(imgData, 0, 0);
+      const pngUrl = canvas.toDataURL('image/png');
+      const pngImg = await loadImage(pngUrl);
+      return { dataUrl: pngUrl, img: pngImg, alphaMode: res.alphaMode };
+    }
+
+    // Even if native alpha is present, ensure dataUrl is image/png if source was non-PNG
+    if (!/^data:image\/png;base64,/i.test(rawDataUrl)) {
+      const pngUrl = canvas.toDataURL('image/png');
+      const pngImg = await loadImage(pngUrl);
+      return { dataUrl: pngUrl, img: pngImg, alphaMode: res.alphaMode };
+    }
+    return { dataUrl: rawDataUrl, img: rawImg, alphaMode: res.alphaMode };
+  } catch (_) {
+    return { dataUrl: rawDataUrl, img: rawImg, alphaMode: 'native' };
+  }
+}
+
 async function nb3Layer_runDecompose() {
   if (nb3Layer_state.busy) return;
   nb3Layer_showError('');
@@ -34965,8 +35146,10 @@ async function nb3Layer_runDecompose() {
   nb3Layer_setBusyUI(true, 'Nano Banana 3 で背景プレートと透過前景レイヤーに分解中…（最大6分）');
 
   try {
-    // IMPORTANT: Never send background: "TRANSPARENT" even if appState.geminiTransparentBg is ON.
-    // Never send temperature, top_p, top_k, seed, or logprobs.
+    // Normalized Gemini Nano Banana 3 generationConfig:
+    // Use only valid imageConfig fields (imageSize) matching working NB3 calls;
+    // only send verified fields supported by Gemini imageConfig.
+    const safeSize = nb3Svg_resolveSafeImageSize(appState.geminiImageSize || '1K');
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${nb3Layer_MODEL_ID}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const payload = {
       contents: [{
@@ -34977,12 +35160,9 @@ async function nb3Layer_runDecompose() {
         ]
       }],
       generationConfig: {
-        responseModalities: ['IMAGE'],
+        responseModalities: ['TEXT', 'IMAGE'],
         imageConfig: {
-          background: 'AUTO',
-          imageOutputOptions: {
-            mimeType: 'image/png'
-          }
+          imageSize: safeSize
         }
       }
     };
@@ -35002,16 +35182,27 @@ async function nb3Layer_runDecompose() {
       return;
     }
 
-    // Load all returned images sequentially preserving order
+    // Load all returned images sequentially preserving order.
+    // Layer 0 is kept as opaque background plate; Layer 1+ are normalized to transparent RGBA PNG.
     const loadedLayers = [];
     for (let i = 0; i < imgParts.length; i++) {
-      const dataUrl = `data:${imgParts[i].mimeType};base64,${imgParts[i].data}`;
-      const img = await loadImage(dataUrl);
+      const rawDataUrl = `data:${imgParts[i].mimeType};base64,${imgParts[i].data}`;
+      const rawImg = await loadImage(rawDataUrl);
+      let finalDataUrl = rawDataUrl;
+      let finalImg = rawImg;
+      let alphaMode = 'opaque_bg';
+      if (i > 0) {
+        const fg = await nb3Layer_ensureTransparentForeground(rawDataUrl, rawImg);
+        finalDataUrl = fg.dataUrl;
+        finalImg = fg.img;
+        alphaMode = fg.alphaMode;
+      }
       loadedLayers.push({
         id: `nb3Layer_item_${Date.now()}_${i}`,
         name: i === 0 ? 'Layer 0（背景）' : `Layer ${i}`,
-        dataUrl,
-        img,
+        dataUrl: finalDataUrl,
+        img: finalImg,
+        alphaMode,
         visible: true,
         opacity: 100,
         offsetX: 0,
@@ -35222,7 +35413,15 @@ async function nb3Layer_downloadSingleLayer(idx) {
   const l = nb3Layer_state.layers[idx];
   if (!l || !l.dataUrl) return;
   try {
-    const resp = await fetch(l.dataUrl);
+    let pngDataUrl = l.dataUrl;
+    if (!/^data:image\/png;base64,/i.test(pngDataUrl) && l.img) {
+      const c = document.createElement('canvas');
+      c.width = l.img.naturalWidth || l.img.width || nb3Layer_state.canvasWidth || 1024;
+      c.height = l.img.naturalHeight || l.img.height || nb3Layer_state.canvasHeight || 1024;
+      c.getContext('2d').drawImage(l.img, 0, 0, c.width, c.height);
+      pngDataUrl = c.toDataURL('image/png');
+    }
+    const resp = await fetch(pngDataUrl);
     const blob = await resp.blob();
     const safeName = l.name.replace(/[^\w\u3040-\u30ff\u4e00-\u9faf-]+/g, '_');
     downloadBlob(blob, `sceneflow_${safeName}_${formatFilenameTimestamp(Date.now())}.png`);
@@ -35499,7 +35698,7 @@ async function nb3Svg_runGenerate() {
         parts: reqParts
       }],
       generationConfig: {
-        responseModalities: ['IMAGE'],
+        responseModalities: ['TEXT', 'IMAGE'],
         imageConfig: {
           task: 'SVG_LAYERING',
           imageSize: safeSize
