@@ -4673,7 +4673,7 @@
     }
     #editorPreviewPanel {
       grid-column: 1;
-      grid-row: 1 / span 3;
+      grid-row: 1 / span 4;
       position: sticky;
       top: calc(var(--header-h) + 12px);
       z-index: 20;
@@ -4709,13 +4709,17 @@
       grid-column: 2;
       grid-row: 1;
     }
-    #myChar_editorPanel {
+    #beauty_editorPanel {
       grid-column: 2;
       grid-row: 2;
     }
-    #editorExportPanel {
+    #myChar_editorPanel {
       grid-column: 2;
       grid-row: 3;
+    }
+    #editorExportPanel {
+      grid-column: 2;
+      grid-row: 4;
     }
   }
 
@@ -6804,6 +6808,242 @@ textarea.input-field {
   border-color: #818cf8;
   background: rgba(99, 102, 241, 0.22);
   color: #e0e7ff;
+}
+/* === Beauty & Style Retouch Panel (Nano Banana 3) === */
+.beauty_editorPanel {
+  margin-bottom: 0;
+  padding: 10px 12px;
+}
+#beauty_editorPanel #beauty_editorAcc {
+  margin-bottom: 0;
+}
+.beauty_diagRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.beauty_diagBtn {
+  width: 100%;
+  justify-content: center;
+}
+.beauty_diagBox {
+  display: none;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: 9px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  font-size: 0.75rem;
+  line-height: 1.48;
+  color: #dbeafe;
+}
+.beauty_diagBox.visible {
+  display: block;
+}
+.beauty_diagHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.beauty_compBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  background: rgba(99, 102, 241, 0.22);
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  color: #e0e7ff;
+}
+.beauty_catGroup {
+  margin-bottom: 9px;
+}
+.beauty_catHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+.beauty_catTitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+.beauty_lockNotice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  color: #fcd34d;
+}
+.beauty_unlockBtn {
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: #fde68a;
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.67rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.beauty_unlockBtn:hover {
+  background: rgba(251, 191, 36, 0.24);
+}
+.beauty_chipGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.beauty_chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+}
+.beauty_chip:hover:not(:disabled) {
+  border-color: rgba(129, 140, 248, 0.6);
+  background: rgba(99, 102, 241, 0.12);
+}
+.beauty_chip.active {
+  background: rgba(99, 102, 241, 0.26);
+  border-color: #818cf8;
+  color: #eef2ff;
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.35);
+}
+.beauty_chip:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.beauty_levelWrap {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.beauty_levelRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.beauty_levelBtn {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-main);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.beauty_levelBtn.active {
+  background: rgba(59, 130, 246, 0.24);
+  border-color: #60a5fa;
+  color: #eff6ff;
+}
+.beauty_execRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.beauty_execRow .btn {
+  flex: 1;
+  justify-content: center;
+}
+.beauty_status {
+  display: none;
+  font-size: 0.76rem;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 8px;
+  padding: 7px 10px;
+  margin-top: 8px;
+}
+.beauty_status.visible {
+  display: block;
+}
+.beauty_error {
+  display: none;
+  font-size: 0.76rem;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.32);
+  border-radius: 8px;
+  padding: 7px 10px;
+  margin-top: 8px;
+  line-height: 1.45;
+}
+.beauty_error.visible {
+  display: block;
+}
+.beauty_resultArea {
+  display: none;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.beauty_resultArea.visible {
+  display: block;
+}
+.beauty_resultHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.beauty_strengthBox {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+}
+.beauty_strengthHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.beauty_strengthVal {
+  color: #93c5fd;
+  font-variant-numeric: tabular-nums;
+}
+.beauty_strengthRange {
+  width: 100%;
+  accent-color: #60a5fa;
+  cursor: pointer;
+}
+.beauty_resultActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.beauty_resultActions .btn-primary {
+  flex: 1 1 180px;
+  justify-content: center;
 }
 .myChar_editorPanel {
   margin-bottom: 0;
@@ -9142,13 +9382,109 @@ textarea.input-field {
         </div>
       </div>
 
-      <!-- My Character Composite / Replace Panel (NB3) -->
+      <!-- Beauty & Style Retouch Panel (Nano Banana 3 Exclusive) -->
+      <div class="panel beauty_editorPanel" id="beauty_editorPanel">
+        <div id="beauty_editorAcc" class="studio-acc-sec collapsed">
+          <div class="studio-acc-head" onclick="beauty_toggleAccordion()">
+            <div class="studio-acc-left">
+              <span class="studio-acc-caret">▾</span>
+              <span class="studio-acc-title">✨ 美顔・スタイル補正</span>
+              <span id="beauty_editorSummary" class="studio-acc-summary">未選択</span>
+            </div>
+          </div>
+          <div class="studio-acc-body">
+            <div class="beauty_diagRow">
+              <button type="button" id="beauty_diagBtn" class="btn btn-secondary btn-sm beauty_diagBtn" onclick="beauty_runAutoDiagnose()">🔍 AIで顔・スタイルを自動診断</button>
+            </div>
+
+            <div id="beauty_diagBox" class="beauty_diagBox">
+              <div class="beauty_diagHead">
+                <span style="font-weight:700; color:#93c5fd;">AI診断結果</span>
+                <span id="beauty_compBadge" class="beauty_compBadge">構図判定</span>
+              </div>
+              <div id="beauty_diagSummaryText"></div>
+            </div>
+
+            <div id="beauty_optionsContainer"></div>
+
+            <div class="beauty_levelWrap">
+              <div class="beauty_catHeader">
+                <span class="beauty_catTitle">補正レベル</span>
+              </div>
+              <div class="beauty_levelRow" id="beauty_levelRow">
+                <button type="button" class="beauty_levelBtn" data-level="natural" onclick="beauty_setLevel('natural')">ナチュラル</button>
+                <button type="button" class="beauty_levelBtn active" data-level="standard" onclick="beauty_setLevel('standard')">標準</button>
+                <button type="button" class="beauty_levelBtn" data-level="strong" onclick="beauty_setLevel('strong')">しっかり</button>
+              </div>
+            </div>
+
+            <div class="beauty_execRow">
+              <button type="button" id="beauty_execBtn" class="btn btn-primary btn-sm" onclick="beauty_runRetouch()">✨ 美顔・スタイル補正を実行</button>
+            </div>
+            <div style="font-size:0.7rem; color:var(--text-muted); margin-top:5px;">
+              ※ Nano Banana 3（Gemini API）で処理します。元の顔立ち・背景・構図を保ったまま補正します。
+            </div>
+
+            <div id="beauty_status" class="beauty_status"></div>
+            <div id="beauty_error" class="beauty_error"></div>
+
+            <div id="beauty_resultArea" class="beauty_resultArea">
+              <div class="beauty_resultHead">
+                <span style="font-size:0.8rem; font-weight:700; color:#86efac;">✅ 補正完了 — Before / After 比較</span>
+                <span id="beauty_resultMeta" style="font-size:0.71rem; color:var(--text-muted);"></span>
+              </div>
+
+              <div class="ab-compare-stage" id="beauty_abStage">
+                <div class="ab-compare-layer ab-compare-layer-right">
+                  <img id="beauty_abRightImg" class="ab-compare-img" src="" alt="After">
+                </div>
+                <div class="ab-compare-layer ab-compare-layer-left">
+                  <img id="beauty_abLeftImg" class="ab-compare-img" src="" alt="Before">
+                </div>
+                <div id="beauty_abDivider" class="ab-compare-divider"></div>
+                <div id="beauty_abHandle" class="ab-compare-handle" title="左右にドラッグして比較">⇄</div>
+                <div id="beauty_abLeftBadge" class="ab-badge ab-badge-left">Before</div>
+                <div id="beauty_abRightBadge" class="ab-badge ab-badge-right">After (100%)</div>
+                <div id="beauty_abZoomHint" class="ab-zoom-hint">左右ドラッグで比較（200% / 300% 拡大可）</div>
+              </div>
+
+              <div class="ab-controls-bar" style="margin-top:8px;">
+                <div class="ab-zoom-group">
+                  <span style="font-size:0.72rem; color:var(--text-muted); margin-right:2px;">拡大:</span>
+                  <button type="button" class="ab-zoom-btn active" data-ab-zoom="1" onclick="beauty_setAbZoom(1)">100%</button>
+                  <button type="button" class="ab-zoom-btn" data-ab-zoom="2" onclick="beauty_setAbZoom(2)">200%</button>
+                  <button type="button" class="ab-zoom-btn" data-ab-zoom="3" onclick="beauty_setAbZoom(3)">300%</button>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn btn-outline btn-xs" onclick="beauty_resetAbView()">中央リセット</button>
+                </div>
+              </div>
+
+              <div class="beauty_strengthBox">
+                <div class="beauty_strengthHead">
+                  <label for="beauty_strengthSlider">適用強度（Before / After ブレンド）</label>
+                  <span id="beauty_strengthVal" class="beauty_strengthVal">100%</span>
+                </div>
+                <input type="range" id="beauty_strengthSlider" class="beauty_strengthRange" min="0" max="100" step="1" value="100" oninput="beauty_onStrengthInput(this.value)">
+              </div>
+
+              <div class="beauty_resultActions">
+                <button type="button" class="btn btn-primary btn-xs" onclick="beauty_applyToEditor()">✅ この補正を編集画像に適用</button>
+                <button type="button" class="btn btn-secondary btn-xs" onclick="beauty_runRetouch()">🔄 再生成</button>
+                <button type="button" class="btn btn-outline btn-xs" onclick="beauty_confirmDiscard()">🗑 破棄</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Character Composite / Replace Panel -->
       <div class="panel myChar_editorPanel" id="myChar_editorPanel">
         <div id="myChar_editorAcc" class="studio-acc-sec">
           <div class="studio-acc-head" onclick="myChar_toggleEditorAccordion()">
             <div class="studio-acc-left">
               <span class="studio-acc-caret">▾</span>
-              <span class="studio-acc-title">👤 マイキャラ合成・差し替え（NB3）</span>
+              <span class="studio-acc-title">👤 マイキャラ合成・差し替え</span>
               <span id="myChar_editorSummary" class="studio-acc-summary">未選択</span>
             </div>
           </div>
@@ -9181,7 +9517,7 @@ textarea.input-field {
             </div>
 
             <div class="myChar_editorActionRow">
-              <button type="button" id="myChar_editorExecBtn" class="btn btn-primary btn-sm" onclick="myChar_runEditorComposite()">👤 マイキャラ合成を実行（NB3）</button>
+              <button type="button" id="myChar_editorExecBtn" class="btn btn-primary btn-sm" onclick="myChar_runEditorComposite()">👤 マイキャラ合成を実行</button>
               <button type="button" id="myChar_editorMaskBridgeBtn" class="btn btn-secondary btn-sm" onclick="myChar_openMaskInpaintFromEditor()" title="赤いブラシで範囲を塗ってピンポイントで差し替え・追加">🎯 マスク指定で適用</button>
             </div>
             <div style="font-size:0.7rem; color:var(--text-muted); margin-top:5px;">
@@ -28164,6 +28500,7 @@ async function initApp() {
   renderNegativePresetChips();
   renderStudioStyleKitBar();
   if (typeof myChar_initUI === 'function') myChar_initUI();
+  if (typeof beauty_initUI === 'function') beauty_initUI();
   renderRealismModes();
   renderStylePresets();
   renderRecipePresets();
@@ -34656,7 +34993,7 @@ async function myChar_runEditorComposite() {
     showToast('マイキャラ合成・差し替えに失敗しました', true);
   } finally {
     myChar_state.editorBusy = false;
-    if (execBtn) { execBtn.disabled = false; execBtn.textContent = '👤 マイキャラ合成を実行（NB3）'; }
+    if (execBtn) { execBtn.disabled = false; execBtn.textContent = '👤 マイキャラ合成を実行'; }
   }
 }
 
@@ -36010,6 +36347,680 @@ function saveRunpodPulidParamsFromInpaint() {
   appState.runpodPulidEndAt = endAt;
   myChar_syncRunpodPulidUI();
   saveMeta();
+}
+
+
+// =========================================================================
+// Beauty & Style Retouch Module (Nano Banana 3 Exclusive)
+// =========================================================================
+const BEAUTY_OPTION_GROUPS = [
+  {
+    id: 'skin',
+    label: '肌・ベース',
+    items: [
+      { id: 'skin_smooth', label: '自然な美肌（質感維持）' },
+      { id: 'under_eye',   label: 'クマ・影の軽減' },
+      { id: 'oil_control', label: 'テカリ抑え' },
+      { id: 'tone_up',     label: 'トーンアップ' }
+    ]
+  },
+  {
+    id: 'eyes_mouth',
+    label: '目元・口元',
+    items: [
+      { id: 'eye_clarity',  label: '瞳のキャッチライト＆クリア化' },
+      { id: 'teeth_white',  label: '歯のホワイトニング' },
+      { id: 'healthy_tint', label: '自然な血色感（リップ・チーク）' }
+    ]
+  },
+  {
+    id: 'contour_hair',
+    label: '輪郭・ヘア',
+    items: [
+      { id: 'face_slim',    label: 'フェイスライン引き締め（小顔）' },
+      { id: 'flyaway_hair', label: 'アホ毛・乱れ髪補正' },
+      { id: 'hair_gloss',   label: '髪のツヤアップ' }
+    ]
+  },
+  {
+    id: 'style',
+    label: 'スタイル・姿勢',
+    items: [
+      { id: 'body_slim',    label: '自然なスタイルアップ（細見え）' },
+      { id: 'leg_balance',  label: '脚長バランス' },
+      { id: 'neck_posture', label: '首元・姿勢のスッキリ化' }
+    ]
+  }
+];
+
+const BEAUTY_ALL_OPTION_IDS = BEAUTY_OPTION_GROUPS.flatMap(g => g.items.map(it => it.id));
+const BEAUTY_STYLE_OPTION_IDS = BEAUTY_OPTION_GROUPS.find(g => g.id === 'style').items.map(it => it.id);
+
+const BEAUTY_COMPOSITION_LABELS = {
+  face_closeup: '顔アップ',
+  bust_up: 'バストアップ',
+  upper_body: '上半身',
+  full_body: '全身',
+  no_person: '人物なし'
+};
+
+const BEAUTY_LEVEL_LABELS = {
+  natural: 'ナチュラル',
+  standard: '標準',
+  strong: 'しっかり'
+};
+
+const beauty_state = {
+  selected: new Set(),
+  level: 'standard',
+  busy: false,
+  diagnosing: false,
+  composition: null,
+  styleLockedByComposition: false,
+  styleLockOverridden: false,
+  strength: 100,
+  beforeDataUrl: '',
+  afterDataUrl: '',
+  beforeImg: null,
+  afterImg: null,
+  previewCanvas: null,
+  previewCtx: null,
+  blendRafId: 0,
+  abController: null
+};
+
+function beauty_initUI() {
+  beauty_renderOptions();
+  beauty_updateLevelUI();
+  beauty_updateSummary();
+}
+
+function beauty_toggleAccordion() {
+  const acc = document.getElementById('beauty_editorAcc');
+  if (acc) acc.classList.toggle('collapsed');
+}
+
+function beauty_isStyleLocked() {
+  return !!(beauty_state.styleLockedByComposition && !beauty_state.styleLockOverridden);
+}
+
+function beauty_updateSummary() {
+  const el = document.getElementById('beauty_editorSummary');
+  if (!el) return;
+  const count = beauty_state.selected.size;
+  if (count === 0) {
+    el.textContent = '未選択';
+  } else {
+    const lvlLabel = BEAUTY_LEVEL_LABELS[beauty_state.level] || '標準';
+    el.textContent = `${count}項目・${lvlLabel}`;
+  }
+}
+
+function beauty_renderOptions() {
+  const container = document.getElementById('beauty_optionsContainer');
+  if (!container) return;
+  const styleLocked = beauty_isStyleLocked();
+  container.innerHTML = BEAUTY_OPTION_GROUPS.map(group => {
+    const isStyleGroup = group.id === 'style';
+    const disabled = isStyleGroup && styleLocked;
+    let lockHtml = '';
+    if (isStyleGroup && beauty_state.styleLockedByComposition) {
+      if (styleLocked) {
+        lockHtml = `<span class="beauty_lockNotice">🔒 全身・上半身写真向け <button type="button" class="beauty_unlockBtn" onclick="beauty_toggleStyleLockOverride()">手動で解除</button></span>`;
+      } else {
+        lockHtml = `<span class="beauty_lockNotice" style="color:#93c5fd;">🔓 手動解除中 <button type="button" class="beauty_unlockBtn" onclick="beauty_toggleStyleLockOverride()">ロックに戻す</button></span>`;
+      }
+    }
+    const chipsHtml = group.items.map(item => {
+      const active = beauty_state.selected.has(item.id) && !disabled;
+      return `<button type="button" class="beauty_chip${active ? ' active' : ''}" data-opt="${item.id}"${disabled ? ' disabled' : ''} onclick="beauty_toggleOption('${item.id}')">${item.label}</button>`;
+    }).join('');
+    return `
+      <div class="beauty_catGroup" data-cat="${group.id}">
+        <div class="beauty_catHeader">
+          <span class="beauty_catTitle">${group.label}</span>
+          ${lockHtml}
+        </div>
+        <div class="beauty_chipGrid">${chipsHtml}</div>
+      </div>`;
+  }).join('');
+  beauty_updateSummary();
+}
+
+function beauty_toggleOption(optId) {
+  if (!BEAUTY_ALL_OPTION_IDS.includes(optId)) return;
+  if (BEAUTY_STYLE_OPTION_IDS.includes(optId) && beauty_isStyleLocked()) return;
+  if (beauty_state.selected.has(optId)) {
+    beauty_state.selected.delete(optId);
+  } else {
+    beauty_state.selected.add(optId);
+  }
+  beauty_renderOptions();
+}
+
+function beauty_toggleStyleLockOverride() {
+  beauty_state.styleLockOverridden = !beauty_state.styleLockOverridden;
+  if (beauty_isStyleLocked()) {
+    BEAUTY_STYLE_OPTION_IDS.forEach(id => beauty_state.selected.delete(id));
+  }
+  beauty_renderOptions();
+}
+
+function beauty_setLevel(lvl) {
+  if (!BEAUTY_LEVEL_LABELS[lvl]) return;
+  beauty_state.level = lvl;
+  beauty_updateLevelUI();
+  beauty_updateSummary();
+}
+
+function beauty_updateLevelUI() {
+  const row = document.getElementById('beauty_levelRow');
+  if (!row) return;
+  row.querySelectorAll('.beauty_levelBtn[data-level]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-level') === beauty_state.level);
+  });
+}
+
+function beauty_setStatus(msg) {
+  const el = document.getElementById('beauty_status');
+  if (!el) return;
+  if (msg) {
+    el.textContent = msg;
+    el.classList.add('visible');
+  } else {
+    el.textContent = '';
+    el.classList.remove('visible');
+  }
+}
+
+function beauty_setError(msg) {
+  const el = document.getElementById('beauty_error');
+  if (!el) return;
+  if (msg) {
+    el.textContent = msg;
+    el.classList.add('visible');
+  } else {
+    el.textContent = '';
+    el.classList.remove('visible');
+  }
+}
+
+async function beauty_downscaleDataUrlToJpeg(dataUrl, maxSide = 1024, quality = 0.88) {
+  const img = await loadImage(dataUrl);
+  const w = img.naturalWidth || img.width || 1;
+  const h = img.naturalHeight || img.height || 1;
+  const scale = Math.min(1, maxSide / Math.max(w, h));
+  const tw = Math.max(1, Math.round(w * scale));
+  const th = Math.max(1, Math.round(h * scale));
+  const c = document.createElement('canvas');
+  c.width = tw;
+  c.height = th;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, 0, tw, th);
+  ctx.drawImage(img, 0, 0, tw, th);
+  return c.toDataURL('image/jpeg', quality);
+}
+
+async function beauty_runAutoDiagnose() {
+  if (beauty_state.diagnosing || beauty_state.busy) return;
+  if (!appState.editorResult || !appState.editorResult.dataUrl) {
+    showToast('先に画像編集タブへ対象写真を読み込んでください', true);
+    return;
+  }
+  const apiKey = (typeof getActiveApiKey === 'function' ? getActiveApiKey('gemini') : appState.geminiApiKey || '').trim();
+  if (!apiKey) {
+    beauty_setError('Gemini APIキーが未設定です。設定画面で Gemini APIキーを登録してください。');
+    showToast('Gemini APIキーが未設定です', true);
+    return;
+  }
+
+  const diagBtn = document.getElementById('beauty_diagBtn');
+  beauty_state.diagnosing = true;
+  if (diagBtn) { diagBtn.disabled = true; diagBtn.textContent = '🔍 AIが顔・構図を診断中…'; }
+  beauty_setError('');
+  beauty_setStatus('現在の編集画像を解析して構図とおすすめ補正項目を診断しています…');
+
+  try {
+    const eff = await getEffectiveEditorImage('jpg');
+    const srcUrl = (eff && eff.dataUrl) ? eff.dataUrl : appState.editorResult.dataUrl;
+    const resizedUrl = await beauty_downscaleDataUrlToJpeg(srcUrl, 1024, 0.88);
+    const m = resizedUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+    if (!m) throw new Error('画像のエンコードに失敗しました');
+
+    const promptText = [
+      'You are an expert commercial portrait retoucher. Analyze this photograph carefully and return ONLY valid JSON.',
+      'Determine the framing composition strictly as one of:',
+      '- "face_closeup": tightly cropped face or head only',
+      '- "bust_up": head and shoulders / chest up',
+      '- "upper_body": waist up or knees up showing torso/arms/posture',
+      '- "full_body": full body from head to feet or legs clearly visible',
+      '- "no_person": no human subject is present',
+      'Select only truly helpful retouch option IDs from this exact allowed list:',
+      JSON.stringify(BEAUTY_ALL_OPTION_IDS),
+      'Rules:',
+      '- If composition is "face_closeup", "bust_up", or "no_person", NEVER include "body_slim", "leg_balance", or "neck_posture".',
+      '- If composition is "no_person", return recommended_options: [].',
+      '- Only recommend "teeth_white" if teeth are visibly shown.',
+      '- Keep recommendations realistic and tasteful (typically 2 to 6 items for a portrait).',
+      '- Write "summary_ja" in concise natural Japanese (1 to 2 short sentences, max 90 Japanese characters) summarizing the composition and detected retouch points.',
+      'Output JSON schema:',
+      '{"composition":"face_closeup|bust_up|upper_body|full_body|no_person","summary_ja":"...","recommended_options":["..."]}'
+    ].join('\n');
+
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const reqBody = {
+      contents: [{
+        parts: [
+          { inlineData: { mimeType: m[1], data: m[2] } },
+          { text: promptText }
+        ]
+      }],
+      safetySettings: typeof GEMINI_RELAXED_SAFETY_SETTINGS !== 'undefined' ? GEMINI_RELAXED_SAFETY_SETTINGS : undefined,
+      generationConfig: {
+        temperature: 0.2,
+        responseMimeType: 'application/json'
+      }
+    };
+
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(reqBody)
+    }, 'gemini', 60000);
+
+    const rawText = (data?.candidates?.[0]?.content?.parts || [])
+      .map(p => p?.text || '')
+      .join('')
+      .trim();
+    if (!rawText) throw new Error('診断結果が返されませんでした');
+
+    const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+    const parsed = JSON.parse(cleaned);
+    const comp = BEAUTY_COMPOSITION_LABELS[parsed.composition] ? parsed.composition : 'bust_up';
+    const summaryJa = String(parsed.summary_ja || '写真を確認し、自然な仕上がりになる補正項目を提案しました。').trim();
+    const rawRecs = Array.isArray(parsed.recommended_options) ? parsed.recommended_options : [];
+
+    beauty_state.composition = comp;
+    beauty_state.styleLockOverridden = false;
+    const shouldLockStyle = (comp === 'face_closeup' || comp === 'bust_up' || comp === 'no_person');
+    beauty_state.styleLockedByComposition = shouldLockStyle;
+
+    beauty_state.selected.clear();
+    rawRecs.forEach(id => {
+      if (!BEAUTY_ALL_OPTION_IDS.includes(id)) return;
+      if (shouldLockStyle && BEAUTY_STYLE_OPTION_IDS.includes(id)) return;
+      beauty_state.selected.add(id);
+    });
+
+    const diagBox = document.getElementById('beauty_diagBox');
+    const compBadge = document.getElementById('beauty_compBadge');
+    const sumEl = document.getElementById('beauty_diagSummaryText');
+    if (compBadge) compBadge.textContent = `構図: ${BEAUTY_COMPOSITION_LABELS[comp] || comp}`;
+    if (sumEl) sumEl.textContent = summaryJa;
+    if (diagBox) diagBox.classList.add('visible');
+
+    beauty_renderOptions();
+    if (typeof estimateGeminiFlashTextCost === 'function' && data?.usageMetadata) {
+      appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data.usageMetadata);
+      if (typeof saveMeta === 'function') saveMeta();
+      if (typeof updateStatsUI === 'function') updateStatsUI();
+    }
+    beauty_setStatus('');
+    showToast(comp === 'no_person'
+      ? '人物が検出されませんでした（手動選択は可能です）'
+      : `AI診断完了：${beauty_state.selected.size}項目を自動選択しました`);
+  } catch (e) {
+    beauty_setStatus('');
+    beauty_setError(`AI診断に失敗しました: ${e.message || e}`);
+    showToast('AI自動診断に失敗しました', true);
+  } finally {
+    beauty_state.diagnosing = false;
+    if (diagBtn) { diagBtn.disabled = false; diagBtn.textContent = '🔍 AIで顔・スタイルを自動診断'; }
+  }
+}
+
+function beauty_buildPrompt(selectedIds, level) {
+  const intensityMap = {
+    natural: 'SUBTLE & ULTRA-NATURAL retouching level (~30-40% strength): make barely noticeable, whisper-light editorial refinements so the photo looks completely unretouched.',
+    standard: 'BALANCED COMMERCIAL BEAUTY retouching level (~60-70% strength): deliver clean, polished high-end magazine retouching while remaining 100% photographic and authentic.',
+    strong: 'NOTICEABLE HIGH-GLAMOUR EDITORIAL retouching level (~85-95% strength): apply clearly visible yet tasteful studio-grade refinements without ever crossing into artificial, plastic, or uncanny territory.'
+  };
+
+  const optionDirectives = {
+    skin_smooth: 'Skin & Texture Refinement: Gently even out blemishes, minor redness, and uneven skin patches while strictly preserving natural skin pores, fine vellus hair, micro-texture, and realistic photographic film grain.',
+    under_eye: 'Under-Eye Revitalization: Soften dark circles, under-eye hollowness, and fatigue shadows naturally while preserving natural lower eyelid creases and expression lines.',
+    oil_control: 'Shine & Oil Control: Reduce harsh specular oil shine on the forehead, nose bridge, and cheeks into a soft, healthy satin-matte skin finish without flattening natural facial highlights.',
+    tone_up: 'Subtle Skin Tone-Up: Gently brighten and clarify skin luminosity for a fresh, translucent complexion while keeping white balance, shadows, and ambient lighting completely consistent.',
+    eye_clarity: 'Eye Clarity & Catchlights: Enhance crispness and clarity of the irises and sclera subtly, and add soft, realistic catchlights matching the existing light direction without enlarging or reshaping the eyes.',
+    teeth_white: 'Natural Teeth Whitening: Gently remove yellow cast and brighten visible teeth to a realistic, healthy natural ivory-white (never neon or blinding artificial white).',
+    healthy_tint: 'Healthy Natural Flush: Add a subtle, natural healthy rosy tint to the lips and cheeks that harmonizes with the subject skin tone and lighting.',
+    face_slim: 'Subtle Jawline & Contour Refinement: Gently refine and tighten the jawline and lower facial contour for a slightly sharper, balanced silhouette while strictly keeping the exact facial bone structure, chin identity, and recognizable likeness.',
+    flyaway_hair: 'Flyaway & Stray Hair Cleanup: Neatly clean up distracting stray flyaway hairs and frizz around the head outline and face while keeping natural hair volume, strands, and hairline intact.',
+    hair_gloss: 'Hair Gloss & Silkiness: Enhance natural sheen, smooth specular highlights, and healthy luster across the hair while preserving individual hair strands and exact hairstyle.',
+    body_slim: 'Natural Figure Refinement: Subtly refine waist, upper-arm, and torso proportions for a naturally sleeker silhouette with zero distortion or bending of clothing patterns or background geometry.',
+    leg_balance: 'Balanced Leg Proportion: Subtly refine leg line and lower-body proportion for an elongated, graceful stance while keeping footwear, floor perspective, and background lines completely straight and physically accurate.',
+    neck_posture: 'Neckline & Posture Elegance: Gently refine neck, collarbone, and shoulder line for a poised, clean, relaxed posture without altering clothing fit or surrounding background.'
+  };
+
+  const activeDirectives = selectedIds
+    .filter(id => optionDirectives[id])
+    .map((id, idx) => `${idx + 1}. ${optionDirectives[id]}`);
+
+  return [
+    'Perform high-end, strictly identity-preserving commercial portrait retouching on the provided photograph.',
+    '',
+    '=== STRICT IDENTITY & SCENE PRESERVATION RULES (MANDATORY) ===',
+    '- Maintain 100% of the subject\'s true identity, facial bone structure, eye/nose/mouth geometry, age, ethnicity, expression, and gaze direction.',
+    '- Keep the exact same hairstyle, clothing, accessories, pose, camera framing, composition, lighting direction, color atmosphere, and background.',
+    '- Keep ALL straight lines, architectural edges, furniture, horizons, and background textures 100% straight and undistorted—ZERO warping or liquify artifacts.',
+    '- STRICTLY FORBID plastic, waxy, airbrushed, CGI, or AI-smoothed skin. Preserve authentic micro-pores, natural skin grain, and genuine photographic realism.',
+    '',
+    '=== INTENSITY CALIBRATION ===',
+    intensityMap[level] || intensityMap.standard,
+    '',
+    '=== REQUESTED RETOUCH ADJUSTMENTS ===',
+    ...activeDirectives,
+    '',
+    'Return ONLY the retouched photograph matching the exact framing and aspect ratio of the input image.'
+  ].join('\n');
+}
+
+function beauty_ensureAbController() {
+  if (!beauty_state.abController && document.getElementById('beauty_abStage')) {
+    beauty_state.abController = new ABCompareController({
+      stageId: 'beauty_abStage',
+      leftImgId: 'beauty_abLeftImg',
+      rightImgId: 'beauty_abRightImg',
+      leftBadgeId: 'beauty_abLeftBadge',
+      rightBadgeId: 'beauty_abRightBadge',
+      hintId: 'beauty_abZoomHint',
+      modalId: 'beauty_resultArea'
+    });
+  }
+  return beauty_state.abController;
+}
+
+function beauty_setAbZoom(z) {
+  const ctrl = beauty_ensureAbController();
+  if (ctrl) ctrl.setZoom(z);
+}
+
+function beauty_resetAbView() {
+  const ctrl = beauty_ensureAbController();
+  if (ctrl) ctrl.resetView();
+}
+
+function beauty_preparePreviewCanvas() {
+  if (!beauty_state.beforeImg || !beauty_state.afterImg) return;
+  const bw = beauty_state.beforeImg.naturalWidth || beauty_state.beforeImg.width || 1;
+  const bh = beauty_state.beforeImg.naturalHeight || beauty_state.beforeImg.height || 1;
+  const maxPreviewSide = 1280;
+  const scale = Math.min(1, maxPreviewSide / Math.max(bw, bh));
+  const pw = Math.max(1, Math.round(bw * scale));
+  const ph = Math.max(1, Math.round(bh * scale));
+  if (!beauty_state.previewCanvas) {
+    beauty_state.previewCanvas = document.createElement('canvas');
+    beauty_state.previewCtx = beauty_state.previewCanvas.getContext('2d');
+  }
+  beauty_state.previewCanvas.width = pw;
+  beauty_state.previewCanvas.height = ph;
+}
+
+function beauty_renderBlendedPreview() {
+  if (!beauty_state.beforeImg || !beauty_state.afterImg) return;
+  const strength = Math.max(0, Math.min(100, Number(beauty_state.strength) || 0));
+  const rightImg = document.getElementById('beauty_abRightImg');
+  const rightBadge = document.getElementById('beauty_abRightBadge');
+  if (rightBadge) rightBadge.textContent = `After (${strength}%)`;
+
+  if (strength >= 100) {
+    if (rightImg) rightImg.src = beauty_state.afterDataUrl;
+    return;
+  }
+  if (strength <= 0) {
+    if (rightImg) rightImg.src = beauty_state.beforeDataUrl;
+    return;
+  }
+  if (!beauty_state.previewCanvas || !beauty_state.previewCtx) {
+    beauty_preparePreviewCanvas();
+  }
+  const c = beauty_state.previewCanvas;
+  const ctx = beauty_state.previewCtx;
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.globalAlpha = 1;
+  ctx.drawImage(beauty_state.beforeImg, 0, 0, c.width, c.height);
+  ctx.globalAlpha = strength / 100;
+  ctx.drawImage(beauty_state.afterImg, 0, 0, c.width, c.height);
+  ctx.globalAlpha = 1;
+  if (rightImg) rightImg.src = c.toDataURL('image/jpeg', 0.92);
+}
+
+function beauty_onStrengthInput(val) {
+  const num = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
+  beauty_state.strength = num;
+  const valEl = document.getElementById('beauty_strengthVal');
+  if (valEl) valEl.textContent = `${num}%`;
+  if (beauty_state.blendRafId) cancelAnimationFrame(beauty_state.blendRafId);
+  beauty_state.blendRafId = requestAnimationFrame(() => {
+    beauty_state.blendRafId = 0;
+    beauty_renderBlendedPreview();
+  });
+}
+
+function beauty_scrollResultIntoView() {
+  const resultArea = document.getElementById('beauty_resultArea');
+  if (!resultArea) return;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const rect = resultArea.getBoundingClientRect();
+      const header = document.querySelector('header, .app-header');
+      const headerH = header ? header.getBoundingClientRect().height : 56;
+      const targetY = window.scrollY + rect.top - headerH - 12;
+      window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+    });
+  });
+}
+
+async function beauty_runRetouch() {
+  if (beauty_state.busy || beauty_state.diagnosing) return;
+  if (!appState.editorResult || !appState.editorResult.dataUrl) {
+    showToast('先に画像編集タブへ対象写真を読み込んでください', true);
+    return;
+  }
+  const selectedIds = Array.from(beauty_state.selected).filter(id => {
+    if (BEAUTY_STYLE_OPTION_IDS.includes(id) && beauty_isStyleLocked()) return false;
+    return true;
+  });
+  if (selectedIds.length === 0) {
+    beauty_setError('補正項目を1つ以上選択するか、「AIで顔・スタイルを自動診断」を実行してください。');
+    showToast('補正項目を1つ以上選択してください', true);
+    return;
+  }
+
+  const apiKey = (typeof getActiveApiKey === 'function' ? getActiveApiKey('gemini') : appState.geminiApiKey || '').trim();
+  if (!apiKey) {
+    beauty_setError('Gemini APIキーが未設定です。設定画面で Gemini APIキーを登録してください。');
+    showToast('Gemini APIキーが未設定です', true);
+    return;
+  }
+
+  const modelId = (typeof isNanoBanana3Model === 'function' && isNanoBanana3Model(appState.geminiModelId))
+    ? appState.geminiModelId
+    : 'gemini-nano-banana-3';
+  const execBtn = document.getElementById('beauty_execBtn');
+  const resultArea = document.getElementById('beauty_resultArea');
+
+  beauty_state.busy = true;
+  if (execBtn) { execBtn.disabled = true; execBtn.textContent = '✨ 美顔・スタイル補正を実行中…'; }
+  beauty_setError('');
+  beauty_setStatus('編集画像を準備中…');
+  if (resultArea) resultArea.classList.remove('visible');
+
+  try {
+    const eff = await getEffectiveEditorImage('png');
+    const baseDataUrl = (eff && eff.dataUrl) ? eff.dataUrl : appState.editorResult.dataUrl;
+    const baseMatch = baseDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+    if (!baseMatch) throw new Error('ベース画像のエンコードに失敗しました');
+
+    const promptText = beauty_buildPrompt(selectedIds, beauty_state.level);
+    const lvlLabel = BEAUTY_LEVEL_LABELS[beauty_state.level] || '標準';
+    beauty_setStatus(`Nano Banana 3 で美顔・スタイル補正を実行中（${selectedIds.length}項目・${lvlLabel}）…`);
+
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const reqBody = {
+      contents: [{
+        parts: [
+          { inlineData: { mimeType: baseMatch[1], data: baseMatch[2] } },
+          { text: promptText }
+        ]
+      }],
+      safetySettings: typeof GEMINI_RELAXED_SAFETY_SETTINGS !== 'undefined' ? GEMINI_RELAXED_SAFETY_SETTINGS : undefined,
+      generationConfig: {
+        responseModalities: ['TEXT', 'IMAGE'],
+        imageConfig: { imageSize: appState.geminiImageSize || '1K' }
+      }
+    };
+
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(reqBody)
+    }, 'gemini', 150000);
+
+    const imgPart = extractGeminiImagePart(data);
+    if (!imgPart) {
+      const blockReason = data?.promptFeedback?.blockReason || '';
+      const finishReason = data?.candidates?.[0]?.finishReason || '';
+      throw new Error(blockReason ? `セーフティブロック (${blockReason})` : (finishReason || '補正画像が返されませんでした'));
+    }
+
+    const mime = imgPart.mimeType || imgPart.mime_type || 'image/png';
+    const outDataUrl = `data:${mime};base64,${imgPart.data}`;
+
+    const [beforeImg, afterImg] = await Promise.all([loadImage(baseDataUrl), loadImage(outDataUrl)]);
+    if (typeof beforeImg.decode === 'function') await beforeImg.decode().catch(() => {});
+    if (typeof afterImg.decode === 'function') await afterImg.decode().catch(() => {});
+
+    beauty_state.beforeDataUrl = baseDataUrl;
+    beauty_state.afterDataUrl = outDataUrl;
+    beauty_state.beforeImg = beforeImg;
+    beauty_state.afterImg = afterImg;
+    beauty_state.strength = 100;
+    beauty_preparePreviewCanvas();
+
+    const slider = document.getElementById('beauty_strengthSlider');
+    const valEl = document.getElementById('beauty_strengthVal');
+    if (slider) slider.value = '100';
+    if (valEl) valEl.textContent = '100%';
+
+    const metaEl = document.getElementById('beauty_resultMeta');
+    const outW = afterImg.naturalWidth || afterImg.width || 0;
+    const outH = afterImg.naturalHeight || afterImg.height || 0;
+    if (metaEl) metaEl.textContent = `Nano Banana 3 • ${outW}×${outH}px`;
+
+    const ctrl = beauty_ensureAbController();
+    if (ctrl) {
+      ctrl.setImages({
+        leftSrc: baseDataUrl,
+        rightSrc: outDataUrl,
+        leftLabel: 'Before',
+        rightLabel: 'After (100%)'
+      });
+    }
+
+    const unitCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost(appState.geminiImageSize || '1K') : 0.034;
+    appState.genCount = (Number(appState.genCount) || 0) + 1;
+    appState.estCost = (Number(appState.estCost) || 0) + unitCost;
+    if (typeof saveMeta === 'function') saveMeta();
+    if (typeof updateStatsUI === 'function') updateStatsUI();
+
+    beauty_setStatus('');
+    if (resultArea) resultArea.classList.add('visible');
+    beauty_scrollResultIntoView();
+    showToast('美顔・スタイル補正が完了しました！');
+  } catch (e) {
+    beauty_setStatus('');
+    beauty_setError(`美顔・スタイル補正に失敗しました: ${e.message || e}`);
+    showToast('美顔・スタイル補正に失敗しました', true);
+  } finally {
+    beauty_state.busy = false;
+    if (execBtn) { execBtn.disabled = false; execBtn.textContent = '✨ 美顔・スタイル補正を実行'; }
+  }
+}
+
+async function beauty_applyToEditor() {
+  if (!beauty_state.beforeImg || !beauty_state.afterImg) return;
+  try {
+    const strength = Math.max(0, Math.min(100, Number(beauty_state.strength) || 0));
+    let finalDataUrl = beauty_state.afterDataUrl;
+    if (strength <= 0) {
+      finalDataUrl = beauty_state.beforeDataUrl;
+    } else if (strength < 100) {
+      const w = beauty_state.afterImg.naturalWidth || beauty_state.afterImg.width || beauty_state.beforeImg.naturalWidth;
+      const h = beauty_state.afterImg.naturalHeight || beauty_state.afterImg.height || beauty_state.beforeImg.naturalHeight;
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.globalAlpha = 1;
+      ctx.drawImage(beauty_state.beforeImg, 0, 0, w, h);
+      ctx.globalAlpha = strength / 100;
+      ctx.drawImage(beauty_state.afterImg, 0, 0, w, h);
+      ctx.globalAlpha = 1;
+      finalDataUrl = c.toDataURL('image/png');
+    }
+
+    const img = await loadImage(finalDataUrl);
+    appState.editorResult = {
+      ...(appState.editorResult || {}),
+      dataUrl: finalDataUrl,
+      width: img.naturalWidth || img.width || 0,
+      height: img.naturalHeight || img.height || 0,
+      provider: 'Gemini (NB3)',
+      model: 'gemini-nano-banana-3 (Beauty Retouch)',
+      createdAt: Date.now()
+    };
+    appState.adjustSourceImg = img;
+    appState.adjust = createDefaultAdjust();
+    appState.adjustUndoStack = [];
+    appState.upscaleBackup = null;
+    appState.adjustComparing = false;
+    appState.adjustHoldComparing = false;
+    syncAdjustControlsUI();
+    renderEditorPreviewStage();
+    updateEditorButtons();
+    if (typeof saveStudioDraftNow === 'function') saveStudioDraftNow();
+
+    const resultArea = document.getElementById('beauty_resultArea');
+    if (resultArea) resultArea.classList.remove('visible');
+    beauty_state.beforeDataUrl = '';
+    beauty_state.afterDataUrl = '';
+    beauty_state.beforeImg = null;
+    beauty_state.afterImg = null;
+    showToast(`美顔・スタイル補正（強度${strength}%）を編集画像に適用しました`);
+  } catch (e) {
+    showToast('編集画像への適用に失敗しました: ' + (e.message || e), true);
+  }
+}
+
+function beauty_confirmDiscard() {
+  const doDiscard = () => {
+    const resultArea = document.getElementById('beauty_resultArea');
+    if (resultArea) resultArea.classList.remove('visible');
+    beauty_state.beforeDataUrl = '';
+    beauty_state.afterDataUrl = '';
+    beauty_state.beforeImg = null;
+    beauty_state.afterImg = null;
+    beauty_setStatus('');
+    beauty_setError('');
+    showToast('補正結果を破棄しました');
+  };
+  if (typeof confirmAction === 'function') {
+    confirmAction('生成された美顔・スタイル補正の結果を破棄してもよろしいですか？', doDiscard);
+  } else {
+    doDiscard();
+  }
 }
 
 </script>
