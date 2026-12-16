@@ -8613,6 +8613,661 @@ textarea.input-field {
     font-size: 0.82rem;
     justify-content: center;
   }
+
+  /* --- Beauty & Style Retouch v14: Liquify Launch, One-Tap Presets, Locked Sliders, 3-Stage LoRA Params --- */
+  .beauty_liquifyLaunchWrap {
+    margin-bottom: 10px;
+  }
+  .beauty_liquifyLaunchBtn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 13px;
+    border-radius: 11px;
+    border: 1px solid rgba(168, 85, 247, 0.48);
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(236, 72, 153, 0.16));
+    color: #f8fafc;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .beauty_liquifyLaunchBtn:hover {
+    border-color: rgba(192, 132, 252, 0.85);
+    box-shadow: 0 4px 16px rgba(139, 92, 246, 0.22);
+  }
+  .beauty_liquifyLaunchBtn:active {
+    transform: scale(0.99);
+  }
+  .beauty_liquifyLaunchMain {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .beauty_liquifyLaunchTitle {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #f5d0fe;
+    letter-spacing: 0.01em;
+  }
+  .beauty_liquifyLaunchSub {
+    font-size: 0.69rem;
+    color: #cbd5e1;
+    line-height: 1.3;
+  }
+  .beauty_liquifyLaunchArrow {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #e9d5ff;
+    background: rgba(139, 92, 246, 0.3);
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .beauty_presetWrap {
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  .beauty_presetHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+    flex-wrap: wrap;
+  }
+  .beauty_presetSaveBtn {
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: rgba(14, 165, 233, 0.14);
+    color: #7dd3fc;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .beauty_presetSaveBtn:hover {
+    background: rgba(14, 165, 233, 0.26);
+    border-color: rgba(56, 189, 248, 0.8);
+    color: #e0f2fe;
+  }
+  .beauty_presetBar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 3px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .beauty_presetChip {
+    position: relative;
+    flex: 0 0 auto;
+    min-width: 152px;
+    max-width: 215px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    background: rgba(30, 41, 59, 0.72);
+    color: #e2e8f0;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  }
+  .beauty_presetChip.is-custom {
+    padding-right: 26px;
+    border-color: rgba(56, 189, 248, 0.3);
+  }
+  .beauty_presetChip:hover {
+    border-color: rgba(192, 132, 252, 0.6);
+    background: rgba(51, 65, 85, 0.8);
+  }
+  .beauty_presetChip.active {
+    border-color: rgba(168, 85, 247, 0.88);
+    background: rgba(139, 92, 246, 0.24);
+    box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.25);
+  }
+  .beauty_presetChipTitle {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #f8fafc;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .beauty_presetChipSub {
+    font-size: 0.64rem;
+    color: #94a3b8;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .beauty_presetDelBtn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 19px;
+    height: 19px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .beauty_presetDelBtn:hover {
+    background: rgba(239, 68, 68, 0.42);
+    color: #fff;
+  }
+
+  .beauty_warpModeBanner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    border-radius: 9px;
+    background: rgba(139, 92, 246, 0.16);
+    border: 1px solid rgba(168, 85, 247, 0.5);
+    font-size: 0.72rem;
+    color: #e9d5ff;
+    line-height: 1.35;
+  }
+  .beauty_warpModeBanner.visible {
+    display: flex;
+  }
+  .beauty_warpModeCancelBtn {
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    background: rgba(15, 23, 42, 0.65);
+    color: #e9d5ff;
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Compact locked Denoise box inside beauty_runpodBox */
+  .beauty_denoiseLockBox {
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    background: rgba(15, 23, 42, 0.55);
+    margin-bottom: 8px;
+  }
+  .beauty_denoiseLockHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .beauty_denoiseLockLeft {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+  .beauty_denoiseLockBox .param-lock-body-wrap {
+    margin-top: 6px;
+    padding: 4px 2px;
+  }
+  .beauty_denoiseLockBox .param-lock-shield-badge {
+    font-size: 0.64rem;
+    padding: 2px 8px;
+  }
+
+  /* Collapsible FLUX + 3-Stage LoRA params accordion inside beauty_runpodBox */
+  .beauty_rpParamsAcc {
+    margin-top: 8px;
+    border: 1px solid rgba(139, 92, 246, 0.34);
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.55);
+    overflow: hidden;
+  }
+  .beauty_rpParamsAccHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 11px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    background: rgba(139, 92, 246, 0.12);
+  }
+  .beauty_rpParamsAccHead:hover {
+    background: rgba(139, 92, 246, 0.2);
+  }
+  .beauty_rpParamsCaret {
+    font-size: 0.76rem;
+    color: #c4b5fd;
+    transition: transform 0.18s ease;
+  }
+  .beauty_rpParamsAcc.open .beauty_rpParamsCaret {
+    transform: rotate(180deg);
+  }
+  .beauty_rpParamsAccBody {
+    display: none;
+    padding: 9px 10px 10px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .beauty_rpParamsAcc.open .beauty_rpParamsAccBody {
+    display: block;
+  }
+  .beauty_rpParamsLockBox {
+    padding: 8px 9px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(15, 23, 42, 0.45);
+  }
+  .beauty_rpParamsLockHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.7rem;
+    color: #94a3b8;
+  }
+  .beauty_rpQuickPresetBtn {
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    background: rgba(139, 92, 246, 0.16);
+    color: #e9d5ff;
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 0.67rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .beauty_rpQuickPresetBtn:hover {
+    background: rgba(139, 92, 246, 0.3);
+  }
+
+  /* --- Fullscreen Liquify (Real-Time Body Warp) Modal --- */
+  .liquify_modal {
+    position: fixed;
+    inset: 0;
+    z-index: 265;
+    display: none;
+    flex-direction: column;
+    background: #070b14;
+    color: #f8fafc;
+    overflow: hidden;
+  }
+  .liquify_modal.open {
+    display: flex;
+  }
+  .liquify_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(15, 23, 42, 0.96);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .liquify_titleGroup {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .liquify_title {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #f5d0fe;
+    white-space: nowrap;
+  }
+  .liquify_topActions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .liquify_topBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(30, 41, 59, 0.9);
+    color: #e2e8f0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  .liquify_topBtn:hover:not(:disabled) {
+    border-color: rgba(192, 132, 252, 0.7);
+    color: #fff;
+  }
+  .liquify_topBtn:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
+  .liquify_topBtn.active {
+    background: rgba(139, 92, 246, 0.32);
+    border-color: rgba(192, 132, 252, 0.85);
+    color: #f5d0fe;
+  }
+  .liquify_topBtn.danger {
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.35);
+  }
+
+  .liquify_viewport {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(30, 41, 59, 0.5), rgba(7, 11, 20, 0.98)),
+      repeating-conic-gradient(#111827 0% 25%, #0b1120 0% 50%) 50% / 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .liquify_stageWrap {
+    position: relative;
+    transform-origin: center center;
+    will-change: transform;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    border-radius: 4px;
+    overflow: hidden;
+    touch-action: none;
+  }
+  .liquify_canvas {
+    display: block;
+    touch-action: none;
+  }
+  .liquify_maskCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+  .liquify_cursorRing {
+    position: fixed;
+    pointer-events: none;
+    z-index: 270;
+    border-radius: 999px;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.85), inset 0 0 0 1px rgba(15, 23, 42, 0.6);
+    transform: translate(-50%, -50%);
+    display: none;
+  }
+  .liquify_compareBadge {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.65);
+    color: #7dd3fc;
+    font-size: 0.72rem;
+    font-weight: 800;
+    pointer-events: none;
+    display: none;
+  }
+  .liquify_compareBadge.visible {
+    display: block;
+  }
+  .liquify_zoomBar {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 6px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    backdrop-filter: blur(8px);
+  }
+  .liquify_zoomBtn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .liquify_zoomBtn.active {
+    background: rgba(139, 92, 246, 0.35);
+    border-color: rgba(192, 132, 252, 0.7);
+    color: #f5d0fe;
+  }
+
+  .liquify_controls {
+    flex-shrink: 0;
+    background: rgba(15, 23, 42, 0.97);
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
+    padding: 9px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .liquify_toolRow {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .liquify_toolBtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 7px 4px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(30, 41, 59, 0.75);
+    color: #cbd5e1;
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .liquify_toolBtn .liquify_toolIcon {
+    font-size: 1rem;
+    line-height: 1.1;
+  }
+  .liquify_toolBtn.active {
+    background: rgba(139, 92, 246, 0.3);
+    border-color: rgba(192, 132, 252, 0.85);
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.25);
+  }
+  .liquify_toolBtn[data-tool="freeze"].active {
+    background: rgba(244, 63, 94, 0.26);
+    border-color: rgba(251, 113, 133, 0.85);
+    color: #ffe4e6;
+  }
+  .liquify_subModeRow {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: rgba(244, 63, 94, 0.12);
+    border: 1px solid rgba(251, 113, 133, 0.35);
+    font-size: 0.7rem;
+    color: #fecdd3;
+  }
+  .liquify_subModeRow.visible {
+    display: flex;
+  }
+  .liquify_subModeBtns {
+    display: flex;
+    gap: 5px;
+  }
+  .liquify_slidersRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .liquify_sliderBox {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .liquify_sliderHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #cbd5e1;
+  }
+  .liquify_sliderVal {
+    color: #c4b5fd;
+    font-variant-numeric: tabular-nums;
+  }
+  .liquify_range {
+    width: 100%;
+    accent-color: #a855f7;
+    cursor: pointer;
+  }
+  .liquify_footer {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 8px;
+  }
+  .liquify_applyBtn {
+    padding: 10px 10px;
+    border-radius: 10px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    background: rgba(30, 41, 59, 0.92);
+    color: #f8fafc;
+    transition: all 0.15s ease;
+  }
+  .liquify_applyBtn:hover {
+    border-color: rgba(56, 189, 248, 0.7);
+  }
+  .liquify_applyBtn.primary {
+    border-color: rgba(192, 132, 252, 0.8);
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+  }
+  .liquify_applyBtn.primary:hover {
+    filter: brightness(1.06);
+  }
+  @media (max-width: 600px) {
+    .liquify_footer {
+      grid-template-columns: 1fr;
+    }
+    .liquify_header {
+      padding: 6px 8px;
+    }
+    .liquify_title {
+      font-size: 0.8rem;
+    }
+    .liquify_topBtn {
+      padding: 5px 7px;
+      font-size: 0.68rem;
+    }
+  }
+
+  /* Save Custom Beauty Preset Modal */
+  .beauty_presetModal {
+    position: fixed;
+    inset: 0;
+    z-index: 255;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(2, 6, 23, 0.75);
+    backdrop-filter: blur(6px);
+  }
+  .beauty_presetModal.open {
+    display: flex;
+  }
+  .beauty_presetModalCard {
+    width: 100%;
+    max-width: 400px;
+    background: #0f172a;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+  .beauty_presetModalTitle {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 6px;
+  }
+  .beauty_presetModalSummary {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    line-height: 1.45;
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(30, 41, 59, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .beauty_presetModalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+  }
 </style>
 </head>
 <body>
@@ -9966,6 +10621,32 @@ textarea.input-field {
             </div>
           </div>
           <div class="studio-acc-body">
+            <!-- Real-Time Body Warp (Liquify) Launcher -->
+            <div class="beauty_liquifyLaunchWrap">
+              <button type="button" id="beauty_liquifyLaunchBtn" class="beauty_liquifyLaunchBtn" onclick="liquify_openModal()">
+                <span class="beauty_liquifyLaunchMain">
+                  <span class="beauty_liquifyLaunchTitle">🪄 リアルタイム体型ワープ（Liquify）</span>
+                  <span class="beauty_liquifyLaunchSub">API課金ゼロ・表情100%維持で指先ワープ → 低Denoise AI自然仕上げ</span>
+                </span>
+                <span class="beauty_liquifyLaunchArrow">開く →</span>
+              </button>
+            </div>
+
+            <!-- One-Tap Presets -->
+            <div id="beauty_presetWrap" class="beauty_presetWrap">
+              <div class="beauty_presetHeader">
+                <span class="beauty_catTitle">⚡ ワンタップ・プリセット</span>
+                <button type="button" class="beauty_presetSaveBtn" onclick="beauty_openSavePresetModal()">＋ 現在の設定をプリセット保存</button>
+              </div>
+              <div id="beauty_presetBar" class="beauty_presetBar"></div>
+            </div>
+
+            <!-- Warp Naturalization Mode Banner -->
+            <div id="beauty_warpModeBanner" class="beauty_warpModeBanner">
+              <span>🪄 <strong>ワープ後の自然馴染ませモード</strong>：シルエットは変えず、布のシワ・陰影・背景の直線のみ低Denoiseで自然に仕上げます。</span>
+              <button type="button" class="beauty_warpModeCancelBtn" onclick="beauty_setWarpFinishMode(false)">× 解除</button>
+            </div>
+
             <div class="beauty_engineWrap">
               <div class="beauty_catHeader" style="margin-bottom:5px;">
                 <span class="beauty_catTitle">使用エンジン</span>
@@ -9983,31 +10664,128 @@ textarea.input-field {
             </div>
 
             <div id="beauty_runpodBox" class="beauty_runpodBox">
-              <div class="beauty_rpSliderRow">
-                <div class="beauty_rpSliderHead">
-                  <label for="beauty_rpDenoiseSlider">変化の強さ（Denoise）</label>
-                  <span id="beauty_rpDenoiseVal" class="beauty_rpSliderVal">0.42</span>
+              <!-- Tap-to-Unlock Locked Denoise Slider -->
+              <div class="param-lock-box is-locked beauty_denoiseLockBox" data-param-lock-panel="beauty-denoise">
+                <div class="beauty_denoiseLockHead">
+                  <div class="beauty_denoiseLockLeft">
+                    <label for="beauty_rpDenoiseSlider">変化の強さ（Denoise）</label>
+                    <span id="beauty_rpDenoiseVal" class="beauty_rpSliderVal">0.42</span>
+                  </div>
+                  <button type="button" class="param-lock-toggle-btn" onclick="toggleSettingsParamLock('beauty-denoise', event)" aria-pressed="false">🔒 タップして編集</button>
                 </div>
-                <input type="range" id="beauty_rpDenoiseSlider" class="beauty_rpRange" min="0.15" max="0.70" step="0.01" value="0.42" oninput="beauty_onRpDenoiseInput(this.value)">
+                <div class="param-lock-body-wrap">
+                  <div class="param-lock-body">
+                    <input type="range" id="beauty_rpDenoiseSlider" class="beauty_rpRange" min="0.15" max="0.70" step="0.01" value="0.42" oninput="beauty_onRpDenoiseInput(this.value)">
+                  </div>
+                  <div class="param-lock-shield" onclick="unlockSettingsParamPanel('beauty-denoise', event)" title="タップしてDenoiseスライダーを編集">
+                    <span class="param-lock-shield-badge">🔒 タップして編集</span>
+                  </div>
+                </div>
               </div>
+
               <div class="beauty_rpToggleRow">
                 <button type="button" id="beauty_rpLoraToggle" class="beauty_rpToggleChip active" onclick="beauty_toggleRpOpt('lora')">3段LoRA: ON</button>
                 <button type="button" id="beauty_rpPulidToggle" class="beauty_rpToggleChip active" onclick="beauty_toggleRpOpt('pulid')">PuLID-Flux (顔ID維持): ON</button>
               </div>
               <div id="beauty_rpPulidHint" class="beauty_rpPulidHint">
-                ※ 美顔補正ではPuLID強度を自動抑制（0.65〜0.75 / end_at 0.68）して表情の硬直を防ぎます。顔保護ON時はOFFでも可。
+                ※ 下の「生成パラメータ」で3段LoRA個別強度・Steps・CFG・PuLID強度を直接編集できます（設定画面・部分修正と双方向同期）。顔保護ON時はPuLID OFFでも可。
               </div>
-              <div id="beauty_rpLoraScaleBox" class="beauty_rpLoraScaleBox visible">
-                <div class="beauty_rpSliderHead">
-                  <label for="beauty_rpLoraScaleSlider">LoRA適用倍率（美顔補正専用・設定値は維持）</label>
-                  <span id="beauty_rpLoraScaleVal" class="beauty_rpSliderVal">65%</span>
+
+              <!-- Collapsible Shared FLUX + 3-Stage LoRA Parameters Accordion (Tap-to-Unlock) -->
+              <div id="beauty_rpParamsAcc" class="beauty_rpParamsAcc">
+                <div class="beauty_rpParamsAccHead" onclick="beauty_toggleRpParamsAcc()">
+                  <span>🎛️ 生成パラメータ（Flux + 3段LoRA）</span>
+                  <span style="display:inline-flex; align-items:center; gap:6px;">
+                    <span id="beauty_rpParamsSummary" style="font-size:0.68rem; font-weight:600; color:#c4b5fd;">25step / CFG 3.5</span>
+                    <span class="beauty_rpParamsCaret">▾</span>
+                  </span>
                 </div>
-                <input type="range" id="beauty_rpLoraScaleSlider" class="beauty_rpRange" min="30" max="100" step="5" value="65" oninput="beauty_onRpLoraScaleInput(this.value)">
-                <div class="beauty_rpLoraScalePresets" id="beauty_rpLoraScalePresets">
-                  <button type="button" class="beauty_rpScalePresetBtn" data-scale="50" onclick="beauty_onRpLoraScaleInput(50)">50%</button>
-                  <button type="button" class="beauty_rpScalePresetBtn active" data-scale="65" onclick="beauty_onRpLoraScaleInput(65)">65% (推奨)</button>
-                  <button type="button" class="beauty_rpScalePresetBtn" data-scale="75" onclick="beauty_onRpLoraScaleInput(75)">75%</button>
-                  <button type="button" class="beauty_rpScalePresetBtn" data-scale="100" onclick="beauty_onRpLoraScaleInput(100)">100%</button>
+                <div class="beauty_rpParamsAccBody">
+                  <div class="param-lock-box is-locked beauty_rpParamsLockBox" data-param-lock-panel="beauty-runpod-params">
+                    <div class="beauty_rpParamsLockHead">
+                      <span>誤操作防止ロック（スクロール保護）</span>
+                      <button type="button" class="param-lock-toggle-btn" onclick="toggleSettingsParamLock('beauty-runpod-params', event)" aria-pressed="false">🔒 タップして編集</button>
+                    </div>
+                    <div class="param-lock-body-wrap">
+                      <div class="param-lock-body">
+                        <div class="runpod-param-grid" style="margin-top:4px;">
+                          <div class="runpod-param-field">
+                            <label for="beauty_rpStepsInput">Steps（既定: 25）</label>
+                            <input type="number" id="beauty_rpStepsInput" class="form-input" min="1" max="60" step="1" value="25" onchange="beauty_saveRunpodGenParams()">
+                          </div>
+                          <div class="runpod-param-field">
+                            <label for="beauty_rpGuidanceInput">Guidance / CFG（既定: 3.5）</label>
+                            <input type="number" id="beauty_rpGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="3.5" onchange="beauty_saveRunpodGenParams()">
+                          </div>
+                        </div>
+
+                        <div class="inpaint-rp-subhead" style="margin-top:9px;">🧩 3段LoRA（ON/OFF・強度／設定画面・部分修正と双方向同期）</div>
+                        <div class="runpod-lora-list">
+                          <div class="runpod-lora-row">
+                            <div class="inpaint-rp-lora-head">
+                              <label class="inpaint-rp-lora-toggle">
+                                <input type="checkbox" id="beauty_rpLora1Toggle" checked onchange="beauty_onRpLoraToggle(1, this.checked)">
+                                <span>1段目 LoRA</span>
+                              </label>
+                              <span class="runpod-lora-file">flux_base_660169.safetensors</span>
+                            </div>
+                            <div class="runpod-lora-ctrl">
+                              <input type="range" id="beauty_rpLora1Range" min="0" max="2" step="0.05" value="1.0" oninput="beauty_onRpLoraSlider(1, this.value)" onchange="beauty_saveRunpodGenParams()">
+                              <input type="number" id="beauty_rpLora1Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="beauty_onRpLoraNumber(1, this.value)" onchange="beauty_saveRunpodGenParams()">
+                            </div>
+                          </div>
+                          <div class="runpod-lora-row">
+                            <div class="inpaint-rp-lora-head">
+                              <label class="inpaint-rp-lora-toggle">
+                                <input type="checkbox" id="beauty_rpLora2Toggle" checked onchange="beauty_onRpLoraToggle(2, this.checked)">
+                                <span>2段目 LoRA</span>
+                              </label>
+                              <span class="runpod-lora-file">skin_texture_1081450.safetensors</span>
+                            </div>
+                            <div class="runpod-lora-ctrl">
+                              <input type="range" id="beauty_rpLora2Range" min="0" max="2" step="0.05" value="1.0" oninput="beauty_onRpLoraSlider(2, this.value)" onchange="beauty_saveRunpodGenParams()">
+                              <input type="number" id="beauty_rpLora2Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="beauty_onRpLoraNumber(2, this.value)" onchange="beauty_saveRunpodGenParams()">
+                            </div>
+                          </div>
+                          <div class="runpod-lora-row">
+                            <div class="inpaint-rp-lora-head">
+                              <label class="inpaint-rp-lora-toggle">
+                                <input type="checkbox" id="beauty_rpLora3Toggle" checked onchange="beauty_onRpLoraToggle(3, this.checked)">
+                                <span>3段目 LoRA</span>
+                              </label>
+                              <span class="runpod-lora-file">portrait_engine_2426731.safetensors</span>
+                            </div>
+                            <div class="runpod-lora-ctrl">
+                              <input type="range" id="beauty_rpLora3Range" min="0" max="2" step="0.05" value="1.0" oninput="beauty_onRpLoraSlider(3, this.value)" onchange="beauty_saveRunpodGenParams()">
+                              <input type="number" id="beauty_rpLora3Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="beauty_onRpLoraNumber(3, this.value)" onchange="beauty_saveRunpodGenParams()">
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="inpaint-rp-subhead" style="margin-top:9px; display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                          <span>🪪 PuLID-Flux 強度（設定画面と双方向同期）</span>
+                          <button type="button" class="beauty_rpQuickPresetBtn" onclick="beauty_applyPulidBeautyRecommended()">美顔推奨 (0.72 / 0.68)</button>
+                        </div>
+                        <div class="runpod-lora-ctrl" style="margin-top:4px;">
+                          <span style="font-size:0.71rem; color:#cbd5e1; white-space:nowrap;">Weight</span>
+                          <input type="range" id="beauty_rpPulidWeightRange" min="0.20" max="1.50" step="0.05" value="0.85" oninput="beauty_onRpPulidWeightSlider(this.value)" onchange="beauty_saveRunpodPulidParams()">
+                          <input type="number" id="beauty_rpPulidWeightInput" class="form-input" min="0.20" max="1.50" step="0.05" value="0.85" oninput="beauty_onRpPulidWeightNumber(this.value)" onchange="beauty_saveRunpodPulidParams()">
+                        </div>
+                        <div class="runpod-param-grid" style="margin-top:6px;">
+                          <div class="runpod-param-field">
+                            <label for="beauty_rpPulidEndInput">end_at（既定: 0.68〜1.00）</label>
+                            <input type="number" id="beauty_rpPulidEndInput" class="form-input" min="0.50" max="1.00" step="0.02" value="1.00" onchange="beauty_saveRunpodPulidParams()">
+                          </div>
+                          <div class="runpod-param-field" style="display:flex; align-items:flex-end;">
+                            <div style="font-size:0.66rem; color:#94a3b8; line-height:1.3;">※ 表情の硬直を防ぐには Weight 0.65〜0.75 / end_at 0.68 推奨</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="param-lock-shield" onclick="unlockSettingsParamPanel('beauty-runpod-params', event)" title="タップして生成パラメータを編集">
+                        <span class="param-lock-shield-badge">🔒 タップして編集</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -12077,6 +12855,108 @@ textarea.input-field {
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Save Custom Beauty Preset Modal -->
+<div id="beauty_savePresetModal" class="beauty_presetModal" role="dialog" aria-modal="true" aria-labelledby="beauty_savePresetTitle" onclick="if(event.target===this) beauty_closeSavePresetModal()">
+  <div class="beauty_presetModalCard">
+    <div id="beauty_savePresetTitle" class="beauty_presetModalTitle">⚡ マイプリセットを保存</div>
+    <div id="beauty_savePresetSummary" class="beauty_presetModalSummary"></div>
+    <label for="beauty_savePresetNameInput" style="display:block; font-size:0.74rem; font-weight:700; color:#cbd5e1; margin-bottom:4px;">プリセット名</label>
+    <input type="text" id="beauty_savePresetNameInput" class="form-input" maxlength="40" placeholder="例: お気に入りスタイル（FLUX顔保護）" onkeydown="if(event.key==='Enter'){event.preventDefault(); beauty_savePresetFromModal();}">
+    <div class="beauty_presetModalActions">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="beauty_closeSavePresetModal()">キャンセル</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="beauty_savePresetFromModal()">保存する</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fullscreen Real-Time Body Warp (Liquify) Modal -->
+<div id="liquifyModal" class="liquify_modal" role="dialog" aria-modal="true" aria-label="リアルタイム体型ワープ（Liquify）">
+  <div class="liquify_header">
+    <div class="liquify_titleGroup">
+      <span class="liquify_title">🪄 リアルタイム体型ワープ</span>
+    </div>
+    <div class="liquify_topActions">
+      <button type="button" id="liquify_undoBtn" class="liquify_topBtn" onclick="liquify_undo()" disabled title="元に戻す">↩ 戻す</button>
+      <button type="button" id="liquify_redoBtn" class="liquify_topBtn" onclick="liquify_redo()" disabled title="やり直す">↪ 進む</button>
+      <button type="button" id="liquify_compareBtn" class="liquify_topBtn" onpointerdown="liquify_setCompareHold(true)" onpointerup="liquify_setCompareHold(false)" onpointerleave="liquify_setCompareHold(false)" onpointercancel="liquify_setCompareHold(false)" title="長押しで元画像と比較">👁 長押し比較</button>
+      <button type="button" id="liquify_resetBtn" class="liquify_topBtn danger" onclick="liquify_confirmReset()" title="すべてのワープをリセット">リセット</button>
+      <button type="button" class="liquify_topBtn" onclick="liquify_closeModal()" title="閉じる">✕</button>
+    </div>
+  </div>
+
+  <div id="liquify_viewport" class="liquify_viewport">
+    <div id="liquify_compareBadge" class="liquify_compareBadge">Before（元画像）表示中</div>
+    <div id="liquify_stageWrap" class="liquify_stageWrap">
+      <canvas id="liquify_canvas" class="liquify_canvas"></canvas>
+      <canvas id="liquify_maskCanvas" class="liquify_maskCanvas"></canvas>
+    </div>
+    <div class="liquify_zoomBar">
+      <button type="button" class="liquify_zoomBtn active" data-zoom="1" onclick="liquify_setZoom(1)">100%</button>
+      <button type="button" class="liquify_zoomBtn" data-zoom="2" onclick="liquify_setZoom(2)">200%</button>
+      <button type="button" class="liquify_zoomBtn" data-zoom="3" onclick="liquify_setZoom(3)">300%</button>
+      <button type="button" id="liquify_panModeBtn" class="liquify_zoomBtn" onclick="liquify_togglePanMode()">✋ 移動</button>
+    </div>
+  </div>
+  <div id="liquify_cursorRing" class="liquify_cursorRing"></div>
+
+  <div class="liquify_controls">
+    <div id="liquify_freezeSubRow" class="liquify_subModeRow">
+      <span>🛡️ 保護マスク（赤く塗った顔・背景の直線は絶対に歪みません）</span>
+      <div class="liquify_subModeBtns">
+        <button type="button" id="liquify_freezePaintBtn" class="liquify_topBtn active" onclick="liquify_setFreezeMode('paint')">塗る</button>
+        <button type="button" id="liquify_freezeEraseBtn" class="liquify_topBtn" onclick="liquify_setFreezeMode('erase')">消す</button>
+        <button type="button" class="liquify_topBtn danger" onclick="liquify_clearFreezeMask()">全解除</button>
+      </div>
+    </div>
+
+    <div class="liquify_toolRow" id="liquify_toolRow">
+      <button type="button" class="liquify_toolBtn active" data-tool="push" onclick="liquify_setTool('push')">
+        <span class="liquify_toolIcon">👆</span>
+        <span>押し出し</span>
+      </button>
+      <button type="button" class="liquify_toolBtn" data-tool="bloat" onclick="liquify_setTool('bloat')">
+        <span class="liquify_toolIcon">🫧</span>
+        <span>膨張</span>
+      </button>
+      <button type="button" class="liquify_toolBtn" data-tool="pucker" onclick="liquify_setTool('pucker')">
+        <span class="liquify_toolIcon">🤏</span>
+        <span>縮小</span>
+      </button>
+      <button type="button" class="liquify_toolBtn" data-tool="freeze" onclick="liquify_setTool('freeze')">
+        <span class="liquify_toolIcon">🛡️</span>
+        <span>保護マスク</span>
+      </button>
+      <button type="button" class="liquify_toolBtn" data-tool="restore" onclick="liquify_setTool('restore')">
+        <span class="liquify_toolIcon">🧼</span>
+        <span>復元</span>
+      </button>
+    </div>
+
+    <div class="liquify_slidersRow">
+      <div class="liquify_sliderBox">
+        <div class="liquify_sliderHead">
+          <label for="liquify_sizeSlider">ブラシサイズ</label>
+          <span id="liquify_sizeVal" class="liquify_sliderVal">90px</span>
+        </div>
+        <input type="range" id="liquify_sizeSlider" class="liquify_range" min="20" max="240" step="2" value="90" oninput="liquify_onBrushSizeInput(this.value)">
+      </div>
+      <div class="liquify_sliderBox">
+        <div class="liquify_sliderHead">
+          <label for="liquify_strengthSlider">強度</label>
+          <span id="liquify_strengthVal" class="liquify_sliderVal">45%</span>
+        </div>
+        <input type="range" id="liquify_strengthSlider" class="liquify_range" min="5" max="100" step="1" value="45" oninput="liquify_onBrushStrengthInput(this.value)">
+      </div>
+    </div>
+
+    <div class="liquify_footer">
+      <button type="button" id="liquify_applyOnlyBtn" class="liquify_applyBtn" onclick="liquify_applyResult(false)">✅ ワープのみ編集画像に適用</button>
+      <button type="button" id="liquify_applyAiBtn" class="liquify_applyBtn primary" onclick="liquify_applyResult(true)">✨ ワープを適用してAI自然仕上げへ進む</button>
     </div>
   </div>
 </div>
@@ -22839,7 +23719,21 @@ function syncRunpodLoraRange(idx, val) {
 }
 
 /* --- Settings Parameter Lock Controller (Prevent mobile scroll accidental edits) --- */
-function setSettingsParamPanelLocked(panelKey, locked) {
+function resolveSettingsParamPanelKey(panelKeyOrEl) {
+  if (!panelKeyOrEl) return '';
+  if (typeof panelKeyOrEl === 'string') return panelKeyOrEl;
+  if (typeof panelKeyOrEl === 'object') {
+    const box = panelKeyOrEl.classList && panelKeyOrEl.classList.contains('param-lock-box')
+      ? panelKeyOrEl
+      : (panelKeyOrEl.closest ? panelKeyOrEl.closest('.param-lock-box[data-param-lock-panel]') : null);
+    return box ? (box.getAttribute('data-param-lock-panel') || '') : '';
+  }
+  return '';
+}
+
+function setSettingsParamPanelLocked(panelKeyOrEl, locked) {
+  const panelKey = resolveSettingsParamPanelKey(panelKeyOrEl);
+  if (!panelKey) return;
   const box = document.querySelector(`.param-lock-box[data-param-lock-panel="${panelKey}"]`);
   if (!box) return;
   const isLocked = !!locked;
@@ -22849,6 +23743,14 @@ function setSettingsParamPanelLocked(panelKey, locked) {
   if (btn) {
     btn.textContent = isLocked ? '🔒 タップして編集' : '✓ 編集完了';
     btn.setAttribute('aria-pressed', isLocked ? 'false' : 'true');
+  }
+  const legacyBtn = box.querySelector('.param-lock-toggle');
+  if (legacyBtn) {
+    legacyBtn.textContent = isLocked ? '編集する' : '編集完了';
+  }
+  const legacyBadge = box.querySelector('.param-lock-badge');
+  if (legacyBadge) {
+    legacyBadge.textContent = isLocked ? '🔒 ロック中（タップして編集）' : '🔓 編集中（完了で再ロック）';
   }
   const body = box.querySelector('.param-lock-body');
   if (body) {
@@ -22863,8 +23765,10 @@ function setSettingsParamPanelLocked(panelKey, locked) {
   }
 }
 
-function unlockSettingsParamPanel(panelKey, event) {
+function unlockSettingsParamPanel(panelKeyOrEl, event) {
   if (event) event.stopPropagation();
+  const panelKey = resolveSettingsParamPanelKey(panelKeyOrEl);
+  if (!panelKey) return;
   // Re-lock other panels so only one is active at a time
   document.querySelectorAll('.param-lock-box[data-param-lock-panel]').forEach(el => {
     const k = el.getAttribute('data-param-lock-panel');
@@ -22873,8 +23777,10 @@ function unlockSettingsParamPanel(panelKey, event) {
   setSettingsParamPanelLocked(panelKey, false);
 }
 
-function toggleSettingsParamLock(panelKey, event) {
+function toggleSettingsParamLock(panelKeyOrEl, event) {
   if (event) event.stopPropagation();
+  const panelKey = resolveSettingsParamPanelKey(panelKeyOrEl);
+  if (!panelKey) return;
   const box = document.querySelector(`.param-lock-box[data-param-lock-panel="${panelKey}"]`);
   if (!box) return;
   const currentlyLocked = box.classList.contains('is-locked');
@@ -22923,6 +23829,7 @@ function syncRunpodParamInputsUI() {
   });
   myChar_syncRunpodPulidUI();
   if (typeof syncInpaintRunpodParamsUI === 'function') syncInpaintRunpodParamsUI();
+  if (typeof beauty_syncRunpodParamsUI === 'function') beauty_syncRunpodParamsUI();
 }
 
 function myChar_syncRunpodPulidUI() {
@@ -22947,6 +23854,7 @@ function myChar_syncRunpodPulidUI() {
   if (mEl) mEl.value = appState.runpodPulidModel || 'pulid_flux_v0.9.1.safetensors';
   myChar_updatePulidStatusUI();
   if (typeof syncInpaintRunpodPulidUI === 'function') syncInpaintRunpodPulidUI();
+  if (typeof beauty_syncRunpodParamsUI === 'function') beauty_syncRunpodParamsUI();
 }
 
 function myChar_updatePulidStatusUI() {
@@ -37391,9 +38299,13 @@ const beauty_state = {
   bustLevel: 0,
   hipLevel: 0,
   engine: 'nb3',
+  warpFinishMode: false,
+  activePresetId: '',
+  faceProtectPresetLocked: false,
   rpDenoise: 0.42,
   rpUseLora: true,
-  rpLoraScale: 65,
+  rpLoraScale: 100,
+  rpLoraPrevStrengths: { 1: 1.0, 2: 1.0, 3: 1.0 },
   rpUsePulid: true,
   lastRunEngine: 'nb3',
   lastRunDenoise: 0.42,
@@ -37427,14 +38339,45 @@ function beauty_initUI() {
   beauty_updateEngineUI();
   beauty_renderOptions();
   beauty_updateLevelUI();
+  beauty_renderPresets();
+  beauty_updateWarpModeUI();
+  beauty_syncRunpodParamsUI();
   beauty_updateSummary();
 }
 
 function beauty_setEngine(eng) {
   if (eng !== 'nb3' && eng !== 'runpod') return;
   beauty_state.engine = eng;
+  if (eng !== 'runpod' && beauty_state.warpFinishMode) {
+    beauty_state.warpFinishMode = false;
+  }
+  beauty_state.activePresetId = '';
+  beauty_state.faceProtectPresetLocked = false;
   beauty_updateEngineUI();
+  beauty_updateWarpModeUI();
+  beauty_renderPresets();
   beauty_updateSummary();
+}
+
+function beauty_setWarpFinishMode(enabled) {
+  beauty_state.warpFinishMode = !!enabled;
+  if (beauty_state.warpFinishMode) {
+    beauty_state.engine = 'runpod';
+  }
+  beauty_updateEngineUI();
+  beauty_updateWarpModeUI();
+  beauty_updateSummary();
+}
+
+function beauty_updateWarpModeUI() {
+  const banner = document.getElementById('beauty_warpModeBanner');
+  if (banner) banner.classList.toggle('visible', !!beauty_state.warpFinishMode);
+  const execBtn = document.getElementById('beauty_execBtn');
+  if (execBtn && !beauty_state.busy) {
+    execBtn.textContent = beauty_state.warpFinishMode
+      ? '🪄 ワープ後のAI自然仕上げを実行'
+      : '✨ 美顔・スタイル補正を実行';
+  }
 }
 
 function beauty_onRpDenoiseInput(val) {
@@ -37451,21 +38394,149 @@ function beauty_toggleRpOpt(key) {
     beauty_state.rpUsePulid = !beauty_state.rpUsePulid;
   }
   beauty_updateEngineUI();
+  beauty_syncRunpodParamsUI();
 }
 
-function beauty_onRpLoraScaleInput(val) {
-  const num = Math.max(30, Math.min(100, Math.round(Number(val) || 65)));
-  beauty_state.rpLoraScale = num;
-  const slider = document.getElementById('beauty_rpLoraScaleSlider');
-  const valEl = document.getElementById('beauty_rpLoraScaleVal');
-  if (slider) slider.value = String(num);
-  if (valEl) valEl.textContent = `${num}%`;
-  const presets = document.getElementById('beauty_rpLoraScalePresets');
-  if (presets) {
-    presets.querySelectorAll('.beauty_rpScalePresetBtn[data-scale]').forEach(btn => {
-      btn.classList.toggle('active', Number(btn.getAttribute('data-scale')) === num);
-    });
+function beauty_toggleRpParamsAcc() {
+  const acc = document.getElementById('beauty_rpParamsAcc');
+  if (!acc) return;
+  acc.classList.toggle('open');
+  if (acc.classList.contains('open')) {
+    beauty_syncRunpodParamsUI();
   }
+}
+
+function beauty_syncRunpodParamsUI() {
+  const steps = Math.max(1, Math.min(60, Math.round(Number(appState.runpodSteps) || 25)));
+  const guidance = Math.max(1.0, Math.min(15.0, Math.round((Number(appState.runpodGuidance) || 3.5) * 10) / 10));
+  const sEl = document.getElementById('beauty_rpStepsInput');
+  const gEl = document.getElementById('beauty_rpGuidanceInput');
+  if (sEl) sEl.value = String(steps);
+  if (gEl) gEl.value = guidance.toFixed(1);
+
+  let activeLoraCount = 0;
+  [1, 2, 3].forEach(i => {
+    const v = typeof clampLoraStrength === 'function'
+      ? clampLoraStrength(appState[`runpodLora${i}Strength`], 1.0)
+      : Math.max(0, Math.min(2, Number(appState[`runpodLora${i}Strength`]) || 0));
+    if (v > 0) {
+      beauty_state.rpLoraPrevStrengths[i] = v;
+      activeLoraCount++;
+    }
+    const chk = document.getElementById(`beauty_rpLora${i}Toggle`);
+    const rng = document.getElementById(`beauty_rpLora${i}Range`);
+    const num = document.getElementById(`beauty_rpLora${i}Input`);
+    if (chk) chk.checked = v > 0;
+    if (rng) rng.value = String(v);
+    if (num) num.value = v.toFixed(2);
+  });
+
+  const w = typeof myChar_clampPulidWeight === 'function'
+    ? myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85)
+    : Math.max(0.2, Math.min(1.5, Number(appState.runpodPulidWeight) || 0.85));
+  const endAt = Math.max(0.50, Math.min(1.00, Number(appState.runpodPulidEndAt ?? 1.0)));
+  const wRng = document.getElementById('beauty_rpPulidWeightRange');
+  const wNum = document.getElementById('beauty_rpPulidWeightInput');
+  const eEl = document.getElementById('beauty_rpPulidEndInput');
+  if (wRng) wRng.value = String(w);
+  if (wNum) wNum.value = w.toFixed(2);
+  if (eEl) eEl.value = endAt.toFixed(2);
+
+  const sumEl = document.getElementById('beauty_rpParamsSummary');
+  if (sumEl) {
+    const loraTag = beauty_state.rpUseLora ? `LoRA ${activeLoraCount}段` : 'LoRA OFF';
+    sumEl.textContent = `${steps}step / CFG ${guidance.toFixed(1)} / ${loraTag}`;
+  }
+}
+
+function beauty_saveRunpodGenParams() {
+  const sEl = document.getElementById('beauty_rpStepsInput');
+  const gEl = document.getElementById('beauty_rpGuidanceInput');
+  if (sEl) appState.runpodSteps = Math.max(1, Math.min(60, Math.round(Number(sEl.value) || 25)));
+  if (gEl) appState.runpodGuidance = Math.max(1.0, Math.min(15.0, Math.round((Number(gEl.value) || 3.5) * 10) / 10));
+  [1, 2, 3].forEach(i => {
+    const num = document.getElementById(`beauty_rpLora${i}Input`);
+    if (num) {
+      const v = typeof clampLoraStrength === 'function' ? clampLoraStrength(num.value, 0) : Math.max(0, Math.min(2, Number(num.value) || 0));
+      appState[`runpodLora${i}Strength`] = v;
+      if (v > 0) beauty_state.rpLoraPrevStrengths[i] = v;
+    }
+  });
+  if (typeof saveMeta === 'function') saveMeta();
+  if (typeof syncRunpodParamInputsUI === 'function') syncRunpodParamInputsUI();
+}
+
+function beauty_onRpLoraToggle(idx, checked) {
+  const prev = beauty_state.rpLoraPrevStrengths[idx] > 0 ? beauty_state.rpLoraPrevStrengths[idx] : 1.0;
+  const v = checked ? prev : 0;
+  appState[`runpodLora${idx}Strength`] = v;
+  const rng = document.getElementById(`beauty_rpLora${idx}Range`);
+  const num = document.getElementById(`beauty_rpLora${idx}Input`);
+  if (rng) rng.value = String(v);
+  if (num) num.value = v.toFixed(2);
+  if (typeof saveMeta === 'function') saveMeta();
+  if (typeof syncRunpodParamInputsUI === 'function') syncRunpodParamInputsUI();
+}
+
+function beauty_onRpLoraSlider(idx, val) {
+  const v = typeof clampLoraStrength === 'function' ? clampLoraStrength(val, 0) : Math.max(0, Math.min(2, Number(val) || 0));
+  appState[`runpodLora${idx}Strength`] = v;
+  if (v > 0) beauty_state.rpLoraPrevStrengths[idx] = v;
+  const num = document.getElementById(`beauty_rpLora${idx}Input`);
+  const chk = document.getElementById(`beauty_rpLora${idx}Toggle`);
+  if (num) num.value = v.toFixed(2);
+  if (chk) chk.checked = v > 0;
+  if (typeof syncRunpodParamInputsUI === 'function') syncRunpodParamInputsUI();
+}
+
+function beauty_onRpLoraNumber(idx, val) {
+  const v = typeof clampLoraStrength === 'function' ? clampLoraStrength(val, 0) : Math.max(0, Math.min(2, Number(val) || 0));
+  appState[`runpodLora${idx}Strength`] = v;
+  if (v > 0) beauty_state.rpLoraPrevStrengths[idx] = v;
+  const rng = document.getElementById(`beauty_rpLora${idx}Range`);
+  const chk = document.getElementById(`beauty_rpLora${idx}Toggle`);
+  if (rng) rng.value = String(v);
+  if (chk) chk.checked = v > 0;
+  if (typeof syncRunpodParamInputsUI === 'function') syncRunpodParamInputsUI();
+}
+
+function beauty_onRpPulidWeightSlider(val) {
+  const w = typeof myChar_clampPulidWeight === 'function' ? myChar_clampPulidWeight(val, 0.85) : Math.max(0.2, Math.min(1.5, Number(val) || 0.85));
+  appState.runpodPulidWeight = w;
+  const num = document.getElementById('beauty_rpPulidWeightInput');
+  if (num) num.value = w.toFixed(2);
+  if (typeof myChar_syncRunpodPulidUI === 'function') myChar_syncRunpodPulidUI();
+}
+
+function beauty_onRpPulidWeightNumber(val) {
+  const w = typeof myChar_clampPulidWeight === 'function' ? myChar_clampPulidWeight(val, 0.85) : Math.max(0.2, Math.min(1.5, Number(val) || 0.85));
+  appState.runpodPulidWeight = w;
+  const rng = document.getElementById('beauty_rpPulidWeightRange');
+  if (rng) rng.value = String(w);
+  if (typeof myChar_syncRunpodPulidUI === 'function') myChar_syncRunpodPulidUI();
+}
+
+function beauty_saveRunpodPulidParams() {
+  const wNum = document.getElementById('beauty_rpPulidWeightInput');
+  const eEl = document.getElementById('beauty_rpPulidEndInput');
+  if (wNum) {
+    appState.runpodPulidWeight = typeof myChar_clampPulidWeight === 'function'
+      ? myChar_clampPulidWeight(wNum.value, 0.85)
+      : Math.max(0.2, Math.min(1.5, Number(wNum.value) || 0.85));
+  }
+  if (eEl) {
+    appState.runpodPulidEndAt = Math.max(0.50, Math.min(1.00, Math.round((Number(eEl.value) || 1.0) * 100) / 100));
+  }
+  if (typeof saveMeta === 'function') saveMeta();
+  if (typeof myChar_syncRunpodPulidUI === 'function') myChar_syncRunpodPulidUI();
+}
+
+function beauty_applyPulidBeautyRecommended() {
+  appState.runpodPulidWeight = 0.72;
+  appState.runpodPulidEndAt = 0.68;
+  if (typeof saveMeta === 'function') saveMeta();
+  if (typeof myChar_syncRunpodPulidUI === 'function') myChar_syncRunpodPulidUI();
+  showToast('PuLID-Flux を美顔推奨（Weight 0.72 / end_at 0.68）に設定しました');
 }
 
 function beauty_updateEngineUI() {
@@ -37494,24 +38565,14 @@ function beauty_updateEngineUI() {
     pulidBtn.classList.toggle('active', !!beauty_state.rpUsePulid);
     pulidBtn.textContent = `PuLID-Flux (顔ID維持): ${beauty_state.rpUsePulid ? 'ON' : 'OFF'}`;
   }
-  const loraScaleBox = document.getElementById('beauty_rpLoraScaleBox');
-  if (loraScaleBox) {
-    loraScaleBox.classList.toggle('visible', !!beauty_state.rpUseLora);
-  }
-  const loraScaleSlider = document.getElementById('beauty_rpLoraScaleSlider');
-  const loraScaleVal = document.getElementById('beauty_rpLoraScaleVal');
-  if (loraScaleSlider) loraScaleSlider.value = String(beauty_state.rpLoraScale);
-  if (loraScaleVal) loraScaleVal.textContent = `${beauty_state.rpLoraScale}%`;
-  const loraPresets = document.getElementById('beauty_rpLoraScalePresets');
-  if (loraPresets) {
-    loraPresets.querySelectorAll('.beauty_rpScalePresetBtn[data-scale]').forEach(btn => {
-      btn.classList.toggle('active', Number(btn.getAttribute('data-scale')) === Number(beauty_state.rpLoraScale));
-    });
-  }
+
+  beauty_syncRunpodParamsUI();
 
   const noteEl = document.getElementById('beauty_engineNote');
   if (noteEl) {
-    if (beauty_state.engine === 'runpod') {
+    if (beauty_state.warpFinishMode) {
+      noteEl.textContent = '※ ワープ後の自然馴染ませモード（RunPod FLUX 低Denoise）：体型を変えず布のシワ・陰影・背景の直線のみ自然化します。';
+    } else if (beauty_state.engine === 'runpod') {
       noteEl.textContent = '※ RunPod ComfyUI（FLUX.1 [dev] Img2Img）で処理します。体型・グラマラス補正などの大胆なシルエット変化に最適です。';
     } else {
       noteEl.textContent = '※ Nano Banana 3（Gemini API）で処理します。顔立ち・背景・構図を保ったまま補正します。';
@@ -37569,6 +38630,10 @@ function beauty_getActiveCount() {
 function beauty_updateSummary() {
   const el = document.getElementById('beauty_editorSummary');
   if (!el) return;
+  if (beauty_state.warpFinishMode) {
+    el.textContent = `🪄 ワープ自然仕上げ (Denoise ${beauty_state.rpDenoise.toFixed(2)})`;
+    return;
+  }
   const count = beauty_getActiveCount();
   const engTag = beauty_state.engine === 'runpod' ? ' / FLUX' : '';
   if (count === 0) {
@@ -38054,6 +39119,17 @@ async function beauty_getSceneDescriptionForFlux(baseDataUrl) {
 
 function beauty_buildFluxPrompt(sceneDesc, selectedIds, level, curveOpts = {}) {
   const ids = Array.isArray(selectedIds) ? selectedIds : [];
+  const warpFinishMode = Boolean(curveOpts.warpFinishMode ?? beauty_state.warpFinishMode);
+  if (warpFinishMode) {
+    const base = String(sceneDesc || '').trim().replace(/\.+$/, '');
+    const parts = [];
+    if (base) parts.push(`${base}.`);
+    parts.push(
+      'Preserve the exact current body silhouette, proportions, pose, clothing design, and facial expression without altering the body shape further. Naturally refine realistic fabric folds, natural cloth tension and drape, soft dimensional lighting and shadows, smooth authentic skin texture, and perfectly straight undistorted background architectural lines (walls, floors, door frames, railings).'
+    );
+    parts.push('Candid high-resolution natural portrait photography, crisp fine details, authentic color tones.');
+    return parts.join(' ');
+  }
   const bustLevel = Math.max(0, Math.min(5, Math.round(Number(curveOpts.bustLevel ?? beauty_state.bustLevel) || 0)));
   const hipLevel = Math.max(0, Math.min(5, Math.round(Number(curveOpts.hipLevel ?? beauty_state.hipLevel) || 0)));
 
@@ -38138,7 +39214,8 @@ async function beauty_runRetouchRunPod(baseDataUrl, selectedIds, activeCount) {
   const sceneDesc = await beauty_getSceneDescriptionForFlux(baseDataUrl);
   const promptText = beauty_buildFluxPrompt(sceneDesc, selectedIds, beauty_state.level, {
     bustLevel: beauty_state.bustLevel,
-    hipLevel: beauty_state.hipLevel
+    hipLevel: beauty_state.hipLevel,
+    warpFinishMode: beauty_state.warpFinishMode
   });
 
   const debugText = document.getElementById('beauty_debugPromptText');
@@ -38155,12 +39232,11 @@ async function beauty_runRetouchRunPod(baseDataUrl, selectedIds, activeCount) {
     try {
       const caps = await myChar_detectRunpodPulidCapabilities(podBaseUrl, null);
       if (caps && caps.supported) {
-        const basePulidW = typeof myChar_clampPulidWeight === 'function'
-          ? myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85)
-          : (Number(appState.runpodPulidWeight) || 0.85);
-        const tunedPulidWeight = Math.round(Math.min(0.75, Math.max(0.65, basePulidW * 0.85)) * 100) / 100;
-        const baseEndAt = Number(appState.runpodPulidEndAt ?? 1.0);
-        const tunedPulidEndAt = Math.round(Math.min(0.68, Math.max(0.1, Number.isFinite(baseEndAt) ? baseEndAt : 1.0)) * 100) / 100;
+        const tunedPulidWeight = typeof myChar_clampPulidWeight === 'function'
+          ? myChar_clampPulidWeight(appState.runpodPulidWeight, 0.72)
+          : Math.max(0.2, Math.min(1.5, Number(appState.runpodPulidWeight) || 0.72));
+        const baseEndAt = Number(appState.runpodPulidEndAt ?? 0.68);
+        const tunedPulidEndAt = Math.round(Math.min(1.0, Math.max(0.5, Number.isFinite(baseEndAt) ? baseEndAt : 0.68)) * 100) / 100;
         pulidConfig = {
           faceImageName: uploadedName,
           pulidFile: typeof myChar_resolvePulidModelFile === 'function' ? myChar_resolvePulidModelFile(caps) : 'pulid_flux_v0.9.1.safetensors',
@@ -38178,13 +39254,11 @@ async function beauty_runRetouchRunPod(baseDataUrl, selectedIds, activeCount) {
     }
   }
 
-  const loraScalePct = Math.max(30, Math.min(100, Math.round(Number(beauty_state.rpLoraScale) || 65)));
-  const loraScaleFactor = loraScalePct / 100;
   const rawLoraStrengths = [appState.runpodLora1Strength, appState.runpodLora2Strength, appState.runpodLora3Strength];
   const loraStrengths = beauty_state.rpUseLora
     ? rawLoraStrengths.map(v => {
         const clamped = typeof clampLoraStrength === 'function' ? clampLoraStrength(v, 0) : (Number(v) || 0);
-        return clamped > 0 ? Math.round(clamped * loraScaleFactor * 1000) / 1000 : 0;
+        return clamped > 0 ? Math.round(clamped * 1000) / 1000 : 0;
       })
     : [0, 0, 0];
   const activeLoraCount = loraStrengths.filter(v => v > 0).length;
@@ -38205,7 +39279,7 @@ async function beauty_runRetouchRunPod(baseDataUrl, selectedIds, activeCount) {
     pulidConfig
   });
 
-  const loraSeg = activeLoraCount > 0 ? ` + LoRA×${activeLoraCount}@${loraScalePct}%` : '';
+  const loraSeg = activeLoraCount > 0 ? ` + LoRA×${activeLoraCount}` : '';
   const pulidSeg = pulidConfig ? ` + PuLID(${pulidConfig.weight.toFixed(2)}/${pulidConfig.endAt.toFixed(2)})` : '';
   const runLabel = `RunPod FLUX (Denoise ${denoise.toFixed(2)}${loraSeg}${pulidSeg})`;
   beauty_setStatus(`${runLabel} へワークフローを投入中…`);
@@ -38717,7 +39791,7 @@ async function beauty_runRetouch() {
   }
   const selectedIds = Array.from(beauty_state.selected);
   const activeCount = beauty_getActiveCount();
-  if (activeCount === 0) {
+  if (activeCount === 0 && !beauty_state.warpFinishMode) {
     beauty_setError('補正項目を1つ以上選択するか、バスト・ヒップ補正スライダーを調整してください。');
     showToast('補正項目を1つ以上選択してください', true);
     return;
@@ -38833,7 +39907,9 @@ async function beauty_runRetouch() {
     beauty_state.beforeImg = beforeImg;
     beauty_state.afterImg = afterImg;
     beauty_state.strength = 100;
-    beauty_state.faceProtectEnabled = !!useRunPod;
+    if (!beauty_state.faceProtectPresetLocked) {
+      beauty_state.faceProtectEnabled = !!useRunPod;
+    }
     beauty_state.faceAdjustMode = false;
     const cachedFaceBox = beauty_getCachedFaceBox(baseDataUrl);
     if (cachedFaceBox) {
@@ -38893,7 +39969,12 @@ async function beauty_runRetouch() {
     showToast('美顔・スタイル補正に失敗しました', true);
   } finally {
     beauty_state.busy = false;
-    if (execBtn) { execBtn.disabled = false; execBtn.textContent = '✨ 美顔・スタイル補正を実行'; }
+    if (execBtn) {
+      execBtn.disabled = false;
+      execBtn.textContent = beauty_state.warpFinishMode
+        ? '🪄 ワープ後のAI自然仕上げを実行'
+        : '✨ 美顔・スタイル補正を実行';
+    }
   }
 }
 
@@ -38966,6 +40047,1160 @@ function beauty_confirmDiscard() {
     confirmAction('生成された美顔・スタイル補正の結果を破棄してもよろしいですか？', doDiscard);
   } else {
     doDiscard();
+  }
+}
+
+/* ============================================================================
+ * Beauty & Style Retouch: One-Tap Presets (4 Built-in + Custom My Presets)
+ * ========================================================================== */
+const BEAUTY_PRESETS_STORAGE_KEY = 'sc_beautyPresets';
+
+const BEAUTY_BUILTIN_PRESETS = [
+  {
+    id: 'builtin_natural_skin',
+    name: '✨ 自然美肌・アホ毛（NB3）',
+    sub: 'NB3 / 標準 / 顔保護OFF',
+    builtin: true,
+    config: {
+      engine: 'nb3',
+      selected: ['skin_smooth', 'flyaway_hair', 'hair_gloss'],
+      bustLevel: 0,
+      hipLevel: 0,
+      level: 'standard',
+      warpFinishMode: false,
+      faceProtectEnabled: false,
+      faceProtectStrength: 95
+    }
+  },
+  {
+    id: 'builtin_style_flux',
+    name: '👙 スタイル重視（FLUX＋顔保護）',
+    sub: 'FLUX / D:0.48 / バスト+3 / 顔保護95%',
+    builtin: true,
+    config: {
+      engine: 'runpod',
+      selected: ['glamorous_curve'],
+      bustLevel: 3,
+      hipLevel: 0,
+      level: 'standard',
+      warpFinishMode: false,
+      rpDenoise: 0.48,
+      rpUseLora: true,
+      rpUsePulid: false,
+      faceProtectEnabled: true,
+      faceProtectStrength: 95
+    }
+  },
+  {
+    id: 'builtin_warp_finish',
+    name: '🪄 ワープ後の自然馴染ませ（FLUX低強度）',
+    sub: 'FLUX / D:0.28 / シワ・背景自然化 / 顔保護100%',
+    builtin: true,
+    config: {
+      engine: 'runpod',
+      selected: [],
+      bustLevel: 0,
+      hipLevel: 0,
+      level: 'natural',
+      warpFinishMode: true,
+      rpDenoise: 0.28,
+      rpUseLora: true,
+      rpUsePulid: false,
+      faceProtectEnabled: true,
+      faceProtectStrength: 100
+    }
+  },
+  {
+    id: 'builtin_magazine_nb3',
+    name: '📸 雑誌仕上げ（NB3 しっかり）',
+    sub: 'NB3 / しっかり / 肌・テカリ・瞳・髪ツヤ',
+    builtin: true,
+    config: {
+      engine: 'nb3',
+      selected: ['skin_smooth', 'oil_control', 'eye_clarity', 'hair_gloss'],
+      bustLevel: 0,
+      hipLevel: 0,
+      level: 'strong',
+      warpFinishMode: false,
+      faceProtectEnabled: false,
+      faceProtectStrength: 95
+    }
+  }
+];
+
+function beauty_loadCustomPresets() {
+  try {
+    const raw = localStorage.getItem(BEAUTY_PRESETS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter(p => p && p.id && p.name && p.config) : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function beauty_saveCustomPresets(list) {
+  try {
+    localStorage.setItem(BEAUTY_PRESETS_STORAGE_KEY, JSON.stringify(list || []));
+  } catch (e) {
+    console.warn('Failed to save custom beauty presets:', e);
+  }
+}
+
+function beauty_escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+function beauty_renderPresets() {
+  const bar = document.getElementById('beauty_presetBar');
+  if (!bar) return;
+  const custom = beauty_loadCustomPresets();
+  const all = [...BEAUTY_BUILTIN_PRESETS, ...custom];
+  bar.innerHTML = all.map(p => {
+    const isActive = beauty_state.activePresetId === p.id;
+    const isCustom = !p.builtin;
+    const delBtn = isCustom
+      ? `<button type="button" class="beauty_presetDelBtn" title="削除" onclick="event.stopPropagation(); beauty_deleteCustomPreset('${beauty_escapeHtml(p.id)}')">×</button>`
+      : '';
+    return `<div role="button" tabindex="0" class="beauty_presetChip${isCustom ? ' is-custom' : ''}${isActive ? ' active' : ''}" onclick="beauty_applyPreset('${beauty_escapeHtml(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); beauty_applyPreset('${beauty_escapeHtml(p.id)}');}">
+      <span class="beauty_presetChipTitle">${beauty_escapeHtml(p.name)}</span>
+      <span class="beauty_presetChipSub">${beauty_escapeHtml(p.sub || '')}</span>
+      ${delBtn}
+    </div>`;
+  }).join('');
+}
+
+function beauty_applyPreset(presetId, silent = false) {
+  const all = [...BEAUTY_BUILTIN_PRESETS, ...beauty_loadCustomPresets()];
+  const preset = all.find(p => p.id === presetId);
+  if (!preset || !preset.config) return;
+  const c = preset.config;
+
+  beauty_state.engine = (c.engine === 'runpod') ? 'runpod' : 'nb3';
+  beauty_state.selected = new Set(Array.isArray(c.selected) ? c.selected : []);
+  beauty_state.bustLevel = Math.max(0, Math.min(5, Math.round(Number(c.bustLevel) || 0)));
+  beauty_state.hipLevel = Math.max(0, Math.min(5, Math.round(Number(c.hipLevel) || 0)));
+  beauty_state.level = (c.level === 'natural' || c.level === 'strong') ? c.level : 'standard';
+  beauty_state.warpFinishMode = !!c.warpFinishMode;
+  beauty_state.activePresetId = preset.id;
+
+  if (typeof c.rpDenoise === 'number' && Number.isFinite(c.rpDenoise)) {
+    beauty_state.rpDenoise = Math.max(0.15, Math.min(0.70, Math.round(c.rpDenoise * 100) / 100));
+  }
+  if (typeof c.rpUseLora === 'boolean') beauty_state.rpUseLora = c.rpUseLora;
+  if (typeof c.rpUsePulid === 'boolean') beauty_state.rpUsePulid = c.rpUsePulid;
+
+  let touchedRunpodMeta = false;
+  if (typeof c.rpSteps === 'number' && Number.isFinite(c.rpSteps)) {
+    appState.runpodSteps = Math.max(1, Math.min(60, Math.round(c.rpSteps)));
+    touchedRunpodMeta = true;
+  }
+  if (typeof c.rpGuidance === 'number' && Number.isFinite(c.rpGuidance)) {
+    appState.runpodGuidance = Math.max(1.0, Math.min(15.0, Math.round(c.rpGuidance * 10) / 10));
+    touchedRunpodMeta = true;
+  }
+  [1, 2, 3].forEach(i => {
+    const key = `rpLora${i}Strength`;
+    if (typeof c[key] === 'number' && Number.isFinite(c[key])) {
+      const v = typeof clampLoraStrength === 'function' ? clampLoraStrength(c[key], 0) : Math.max(0, Math.min(2, c[key]));
+      appState[`runpodLora${i}Strength`] = v;
+      if (v > 0) beauty_state.rpLoraPrevStrengths[i] = v;
+      touchedRunpodMeta = true;
+    }
+  });
+  if (typeof c.rpPulidWeight === 'number' && Number.isFinite(c.rpPulidWeight)) {
+    appState.runpodPulidWeight = typeof myChar_clampPulidWeight === 'function' ? myChar_clampPulidWeight(c.rpPulidWeight, 0.72) : c.rpPulidWeight;
+    touchedRunpodMeta = true;
+  }
+  if (typeof c.rpPulidEndAt === 'number' && Number.isFinite(c.rpPulidEndAt)) {
+    appState.runpodPulidEndAt = Math.max(0.50, Math.min(1.00, Math.round(c.rpPulidEndAt * 100) / 100));
+    touchedRunpodMeta = true;
+  }
+  if (touchedRunpodMeta) {
+    if (typeof saveMeta === 'function') saveMeta();
+    if (typeof syncRunpodParamInputsUI === 'function') syncRunpodParamInputsUI();
+  }
+
+  if (typeof c.faceProtectEnabled === 'boolean') {
+    beauty_state.faceProtectEnabled = c.faceProtectEnabled;
+    beauty_state.faceProtectPresetLocked = true;
+  }
+  if (typeof c.faceProtectStrength === 'number' && Number.isFinite(c.faceProtectStrength)) {
+    beauty_state.faceProtectStrength = Math.max(0, Math.min(100, Math.round(c.faceProtectStrength)));
+  }
+  if (typeof c.faceProtectSize === 'number' && Number.isFinite(c.faceProtectSize)) {
+    beauty_state.faceProtectSize = Math.max(60, Math.min(180, Math.round(c.faceProtectSize)));
+  }
+  if (typeof c.faceProtectFeather === 'number' && Number.isFinite(c.faceProtectFeather)) {
+    beauty_state.faceProtectFeather = Math.max(5, Math.min(80, Math.round(c.faceProtectFeather)));
+  }
+
+  beauty_updateEngineUI();
+  beauty_renderOptions();
+  beauty_updateLevelUI();
+  beauty_updateWarpModeUI();
+  beauty_renderPresets();
+  beauty_updateSummary();
+  if (typeof beauty_syncFaceProtectUI === 'function') beauty_syncFaceProtectUI();
+  if (beauty_state.beforeImg && beauty_state.afterImg && typeof beauty_renderBlendedPreview === 'function') {
+    beauty_renderBlendedPreview();
+  }
+  if (!silent) {
+    showToast(`プリセット「${preset.name}」を適用しました`);
+  }
+}
+
+function beauty_buildCurrentPresetSummary() {
+  const eng = beauty_state.engine === 'runpod' ? 'FLUX' : 'NB3';
+  const parts = [eng];
+  if (beauty_state.warpFinishMode) {
+    parts.push(`ワープ自然仕上げ D:${beauty_state.rpDenoise.toFixed(2)}`);
+  } else {
+    const cnt = beauty_getActiveCount();
+    parts.push(`${cnt}項目`);
+    if (beauty_state.engine === 'runpod') parts.push(`D:${beauty_state.rpDenoise.toFixed(2)}`);
+  }
+  if (beauty_state.faceProtectEnabled) {
+    parts.push(`顔保護${beauty_state.faceProtectStrength}%`);
+  }
+  return parts.join(' / ');
+}
+
+function beauty_openSavePresetModal() {
+  const modal = document.getElementById('beauty_savePresetModal');
+  const sumEl = document.getElementById('beauty_savePresetSummary');
+  const inp = document.getElementById('beauty_savePresetNameInput');
+  if (!modal) return;
+  if (sumEl) {
+    const loraSummary = beauty_state.engine === 'runpod'
+      ? ` / 3段LoRA:${beauty_state.rpUseLora ? `[${Number(appState.runpodLora1Strength || 0).toFixed(2)}, ${Number(appState.runpodLora2Strength || 0).toFixed(2)}, ${Number(appState.runpodLora3Strength || 0).toFixed(2)}]` : 'OFF'} / PuLID:${beauty_state.rpUsePulid ? 'ON' : 'OFF'}`
+      : '';
+    sumEl.textContent = `保存内容: ${beauty_buildCurrentPresetSummary()}${loraSummary}`;
+  }
+  if (inp) {
+    inp.value = '';
+    setTimeout(() => { try { inp.focus(); } catch (_) {} }, 40);
+  }
+  modal.classList.add('open');
+}
+
+function beauty_closeSavePresetModal() {
+  const modal = document.getElementById('beauty_savePresetModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function beauty_savePresetFromModal() {
+  const inp = document.getElementById('beauty_savePresetNameInput');
+  const name = (inp ? inp.value : '').trim();
+  if (!name) {
+    showToast('プリセット名を入力してください', true);
+    return;
+  }
+  const custom = beauty_loadCustomPresets();
+  const id = 'custom_' + Date.now();
+  const entry = {
+    id,
+    name,
+    sub: beauty_buildCurrentPresetSummary(),
+    builtin: false,
+    config: {
+      engine: beauty_state.engine,
+      selected: Array.from(beauty_state.selected),
+      bustLevel: beauty_state.bustLevel,
+      hipLevel: beauty_state.hipLevel,
+      level: beauty_state.level,
+      warpFinishMode: !!beauty_state.warpFinishMode,
+      rpDenoise: beauty_state.rpDenoise,
+      rpUseLora: !!beauty_state.rpUseLora,
+      rpSteps: Number(appState.runpodSteps) || 25,
+      rpGuidance: Number(appState.runpodGuidance) || 3.5,
+      rpLora1Strength: Number(appState.runpodLora1Strength ?? 1.0),
+      rpLora2Strength: Number(appState.runpodLora2Strength ?? 1.0),
+      rpLora3Strength: Number(appState.runpodLora3Strength ?? 1.0),
+      rpUsePulid: !!beauty_state.rpUsePulid,
+      rpPulidWeight: Number(appState.runpodPulidWeight ?? 0.85),
+      rpPulidEndAt: Number(appState.runpodPulidEndAt ?? 1.0),
+      faceProtectEnabled: !!beauty_state.faceProtectEnabled,
+      faceProtectStrength: Number(beauty_state.faceProtectStrength ?? 95),
+      faceProtectSize: Number(beauty_state.faceProtectSize ?? 100),
+      faceProtectFeather: Number(beauty_state.faceProtectFeather ?? 35)
+    }
+  };
+  custom.push(entry);
+  beauty_saveCustomPresets(custom);
+  beauty_state.activePresetId = id;
+  beauty_renderPresets();
+  beauty_closeSavePresetModal();
+  showToast(`マイプリセット「${name}」を保存しました`);
+}
+
+function beauty_deleteCustomPreset(presetId) {
+  const custom = beauty_loadCustomPresets();
+  const target = custom.find(p => p.id === presetId);
+  if (!target) return;
+  const doDel = () => {
+    const next = beauty_loadCustomPresets().filter(p => p.id !== presetId);
+    beauty_saveCustomPresets(next);
+    if (beauty_state.activePresetId === presetId) beauty_state.activePresetId = '';
+    beauty_renderPresets();
+    showToast(`プリセット「${target.name}」を削除しました`);
+  };
+  if (typeof confirmAction === 'function') {
+    confirmAction(`マイプリセット「${target.name}」を削除してもよろしいですか？`, doDel);
+  } else {
+    doDel();
+  }
+}
+
+/* ============================================================================
+ * Real-Time Body Warp (Liquify) Engine — Pure HTML5 Canvas (Zero Dependencies)
+ * Displacement Field (dispX, dispY) + Inverse Mapping + Bilinear Interpolation
+ * ========================================================================== */
+const LIQUIFY_MAX_UNDO = 15;
+const LIQUIFY_PREVIEW_MAX_SIDE = 1024;
+const LIQUIFY_SNAP_SCALE = 16;
+
+const liquify_state = {
+  open: false,
+  origImg: null,
+  origDataUrl: '',
+  fullW: 0,
+  fullH: 0,
+  workW: 0,
+  workH: 0,
+  baseDispScale: 1,
+  srcData: null,
+  outImageData: null,
+  dispX: null,
+  dispY: null,
+  freezeMask: null,
+  tool: 'push',
+  freezeMode: 'paint',
+  brushSize: 90,
+  brushStrength: 45,
+  zoom: 1,
+  panX: 0,
+  panY: 0,
+  panMode: false,
+  comparing: false,
+  undoStack: [],
+  redoStack: [],
+  pointers: new Map(),
+  pinchInitDist: 0,
+  pinchInitZoom: 1,
+  pinchInitPanX: 0,
+  pinchInitPanY: 0,
+  pinchInitMidX: 0,
+  pinchInitMidY: 0,
+  drawing: false,
+  strokeDirty: false,
+  lastCanvasPt: null,
+  panDragStart: null,
+  holdTimer: 0,
+  bound: false,
+  busy: false
+};
+
+async function liquify_openModal() {
+  if (!appState.editorResult || !appState.editorResult.dataUrl) {
+    showToast('先に画像編集タブへ対象写真を読み込んでください', true);
+    return;
+  }
+  const modal = document.getElementById('liquifyModal');
+  if (!modal) return;
+  try {
+    const eff = await getEffectiveEditorImage('png');
+    const dataUrl = (eff && eff.dataUrl) ? eff.dataUrl : appState.editorResult.dataUrl;
+    const img = await loadImage(dataUrl);
+    if (typeof img.decode === 'function') await img.decode().catch(() => {});
+
+    const fullW = img.naturalWidth || img.width || 1;
+    const fullH = img.naturalHeight || img.height || 1;
+    const scale = Math.min(1, LIQUIFY_PREVIEW_MAX_SIDE / Math.max(fullW, fullH));
+    const workW = Math.max(64, Math.round(fullW * scale));
+    const workH = Math.max(64, Math.round(fullH * scale));
+
+    const canvas = document.getElementById('liquify_canvas');
+    const maskCanvas = document.getElementById('liquify_maskCanvas');
+    canvas.width = workW;
+    canvas.height = workH;
+    maskCanvas.width = workW;
+    maskCanvas.height = workH;
+
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.clearRect(0, 0, workW, workH);
+    ctx.drawImage(img, 0, 0, workW, workH);
+    const initialImgData = ctx.getImageData(0, 0, workW, workH);
+
+    liquify_state.origImg = img;
+    liquify_state.origDataUrl = dataUrl;
+    liquify_state.fullW = fullW;
+    liquify_state.fullH = fullH;
+    liquify_state.workW = workW;
+    liquify_state.workH = workH;
+    liquify_state.srcData = new Uint8ClampedArray(initialImgData.data);
+    liquify_state.outImageData = ctx.createImageData(workW, workH);
+    liquify_state.outImageData.data.set(liquify_state.srcData);
+
+    const n = workW * workH;
+    liquify_state.dispX = new Float32Array(n);
+    liquify_state.dispY = new Float32Array(n);
+    liquify_state.freezeMask = new Float32Array(n);
+    liquify_state.undoStack = [];
+    liquify_state.redoStack = [];
+    liquify_state.zoom = 1;
+    liquify_state.panX = 0;
+    liquify_state.panY = 0;
+    liquify_state.panMode = false;
+    liquify_state.comparing = false;
+    liquify_state.open = true;
+
+    const mCtx = maskCanvas.getContext('2d');
+    mCtx.clearRect(0, 0, workW, workH);
+
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+
+    liquify_bindEvents();
+    liquify_setTool('push');
+    liquify_setFreezeMode('paint');
+    liquify_fitStage();
+    liquify_pushSnapshot();
+    liquify_updateUndoRedoUI();
+    liquify_updateZoomUI();
+  } catch (e) {
+    showToast('体型ワープ画面の起動に失敗しました: ' + (e.message || e), true);
+  }
+}
+
+function liquify_closeModal() {
+  liquify_stopHoldTimer();
+  const modal = document.getElementById('liquifyModal');
+  if (modal) modal.classList.remove('open');
+  const ring = document.getElementById('liquify_cursorRing');
+  if (ring) ring.style.display = 'none';
+  document.body.style.overflow = '';
+  liquify_state.open = false;
+  liquify_state.pointers.clear();
+  liquify_state.drawing = false;
+}
+
+function liquify_fitStage() {
+  const vp = document.getElementById('liquify_viewport');
+  const stage = document.getElementById('liquify_stageWrap');
+  const canvas = document.getElementById('liquify_canvas');
+  if (!vp || !stage || !canvas || !liquify_state.workW || !liquify_state.workH) return;
+  const pad = 16;
+  const availW = Math.max(120, vp.clientWidth - pad * 2);
+  const availH = Math.max(120, vp.clientHeight - pad * 2 - 34);
+  const fitScale = Math.min(availW / liquify_state.workW, availH / liquify_state.workH);
+  const cssW = Math.max(60, Math.round(liquify_state.workW * fitScale));
+  const cssH = Math.max(60, Math.round(liquify_state.workH * fitScale));
+  liquify_state.baseDispScale = cssW / liquify_state.workW;
+  canvas.style.width = cssW + 'px';
+  canvas.style.height = cssH + 'px';
+  stage.style.width = cssW + 'px';
+  stage.style.height = cssH + 'px';
+  liquify_applyTransform();
+}
+
+function liquify_applyTransform() {
+  const stage = document.getElementById('liquify_stageWrap');
+  if (!stage) return;
+  stage.style.transform = `translate3d(${liquify_state.panX.toFixed(1)}px, ${liquify_state.panY.toFixed(1)}px, 0) scale(${liquify_state.zoom.toFixed(3)})`;
+}
+
+function liquify_setZoom(z) {
+  liquify_state.zoom = Math.max(1, Math.min(4, Number(z) || 1));
+  if (liquify_state.zoom <= 1.01) {
+    liquify_state.panX = 0;
+    liquify_state.panY = 0;
+  }
+  liquify_applyTransform();
+  liquify_updateZoomUI();
+}
+
+function liquify_togglePanMode() {
+  liquify_state.panMode = !liquify_state.panMode;
+  liquify_updateZoomUI();
+}
+
+function liquify_updateZoomUI() {
+  document.querySelectorAll('#liquifyModal .liquify_zoomBtn[data-zoom]').forEach(btn => {
+    const z = Number(btn.getAttribute('data-zoom'));
+    btn.classList.toggle('active', Math.abs(liquify_state.zoom - z) < 0.25);
+  });
+  const panBtn = document.getElementById('liquify_panModeBtn');
+  if (panBtn) panBtn.classList.toggle('active', !!liquify_state.panMode);
+}
+
+function liquify_setTool(tool) {
+  liquify_state.tool = tool;
+  liquify_state.panMode = false;
+  document.querySelectorAll('#liquify_toolRow .liquify_toolBtn[data-tool]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-tool') === tool);
+  });
+  const subRow = document.getElementById('liquify_freezeSubRow');
+  if (subRow) subRow.classList.toggle('visible', tool === 'freeze');
+  liquify_updateZoomUI();
+}
+
+function liquify_setFreezeMode(mode) {
+  liquify_state.freezeMode = (mode === 'erase') ? 'erase' : 'paint';
+  const pBtn = document.getElementById('liquify_freezePaintBtn');
+  const eBtn = document.getElementById('liquify_freezeEraseBtn');
+  if (pBtn) pBtn.classList.toggle('active', liquify_state.freezeMode === 'paint');
+  if (eBtn) eBtn.classList.toggle('active', liquify_state.freezeMode === 'erase');
+}
+
+function liquify_clearFreezeMask() {
+  if (!liquify_state.freezeMask) return;
+  liquify_state.freezeMask.fill(0);
+  liquify_renderMaskRegion(0, 0, liquify_state.workW - 1, liquify_state.workH - 1);
+  liquify_pushSnapshot();
+  showToast('保護マスクを全解除しました');
+}
+
+function liquify_onBrushSizeInput(val) {
+  const num = Math.max(20, Math.min(240, Math.round(Number(val) || 90)));
+  liquify_state.brushSize = num;
+  const el = document.getElementById('liquify_sizeVal');
+  if (el) el.textContent = num + 'px';
+}
+
+function liquify_onBrushStrengthInput(val) {
+  const num = Math.max(5, Math.min(100, Math.round(Number(val) || 45)));
+  liquify_state.brushStrength = num;
+  const el = document.getElementById('liquify_strengthVal');
+  if (el) el.textContent = num + '%';
+}
+
+function liquify_makeSnapshot() {
+  const n = liquify_state.workW * liquify_state.workH;
+  const dx = new Int16Array(n);
+  const dy = new Int16Array(n);
+  const fm = new Uint8Array(n);
+  const srcDx = liquify_state.dispX;
+  const srcDy = liquify_state.dispY;
+  const srcFm = liquify_state.freezeMask;
+  for (let i = 0; i < n; i++) {
+    let vx = Math.round(srcDx[i] * LIQUIFY_SNAP_SCALE);
+    let vy = Math.round(srcDy[i] * LIQUIFY_SNAP_SCALE);
+    if (vx > 32767) vx = 32767; else if (vx < -32768) vx = -32768;
+    if (vy > 32767) vy = 32767; else if (vy < -32768) vy = -32768;
+    dx[i] = vx;
+    dy[i] = vy;
+    fm[i] = Math.max(0, Math.min(255, Math.round(srcFm[i] * 255)));
+  }
+  return { dx, dy, fm };
+}
+
+function liquify_restoreSnapshot(snap) {
+  if (!snap) return;
+  const n = liquify_state.workW * liquify_state.workH;
+  const inv = 1 / LIQUIFY_SNAP_SCALE;
+  for (let i = 0; i < n; i++) {
+    liquify_state.dispX[i] = snap.dx[i] * inv;
+    liquify_state.dispY[i] = snap.dy[i] * inv;
+    liquify_state.freezeMask[i] = snap.fm[i] / 255;
+  }
+  liquify_renderRegion(0, 0, liquify_state.workW - 1, liquify_state.workH - 1);
+  liquify_renderMaskRegion(0, 0, liquify_state.workW - 1, liquify_state.workH - 1);
+}
+
+function liquify_pushSnapshot() {
+  liquify_state.undoStack.push(liquify_makeSnapshot());
+  if (liquify_state.undoStack.length > LIQUIFY_MAX_UNDO + 1) {
+    liquify_state.undoStack.shift();
+  }
+  liquify_state.redoStack = [];
+  liquify_updateUndoRedoUI();
+}
+
+function liquify_undo() {
+  if (liquify_state.undoStack.length <= 1) return;
+  const curr = liquify_state.undoStack.pop();
+  liquify_state.redoStack.push(curr);
+  liquify_restoreSnapshot(liquify_state.undoStack[liquify_state.undoStack.length - 1]);
+  liquify_updateUndoRedoUI();
+}
+
+function liquify_redo() {
+  if (liquify_state.redoStack.length === 0) return;
+  const next = liquify_state.redoStack.pop();
+  liquify_state.undoStack.push(next);
+  liquify_restoreSnapshot(next);
+  liquify_updateUndoRedoUI();
+}
+
+function liquify_updateUndoRedoUI() {
+  const uBtn = document.getElementById('liquify_undoBtn');
+  const rBtn = document.getElementById('liquify_redoBtn');
+  if (uBtn) uBtn.disabled = liquify_state.undoStack.length <= 1;
+  if (rBtn) rBtn.disabled = liquify_state.redoStack.length === 0;
+}
+
+function liquify_confirmReset() {
+  const doReset = () => {
+    liquify_state.dispX.fill(0);
+    liquify_state.dispY.fill(0);
+    liquify_state.freezeMask.fill(0);
+    liquify_renderRegion(0, 0, liquify_state.workW - 1, liquify_state.workH - 1);
+    liquify_renderMaskRegion(0, 0, liquify_state.workW - 1, liquify_state.workH - 1);
+    liquify_pushSnapshot();
+    showToast('ワープをすべてリセットしました');
+  };
+  if (typeof confirmAction === 'function') {
+    confirmAction('すべての体型ワープと保護マスクを初期状態にリセットしますか？', doReset);
+  } else {
+    doReset();
+  }
+}
+
+function liquify_setCompareHold(active) {
+  if (!liquify_state.open || !liquify_state.srcData) return;
+  liquify_state.comparing = !!active;
+  const badge = document.getElementById('liquify_compareBadge');
+  const maskCanvas = document.getElementById('liquify_maskCanvas');
+  const canvas = document.getElementById('liquify_canvas');
+  if (badge) badge.classList.toggle('visible', liquify_state.comparing);
+  if (maskCanvas) maskCanvas.style.opacity = liquify_state.comparing ? '0' : '0.85';
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  if (liquify_state.comparing) {
+    const tmp = ctx.createImageData(liquify_state.workW, liquify_state.workH);
+    tmp.data.set(liquify_state.srcData);
+    ctx.putImageData(tmp, 0, 0);
+  } else {
+    ctx.putImageData(liquify_state.outImageData, 0, 0);
+  }
+}
+
+function liquify_applyBrushStamp(cx, cy, vx, vy) {
+  const W = liquify_state.workW;
+  const H = liquify_state.workH;
+  const r = Math.max(8, liquify_state.brushSize * 0.5);
+  const r2 = r * r;
+  const strength = Math.max(0.05, Math.min(1.0, liquify_state.brushStrength / 100));
+  const tool = liquify_state.tool;
+
+  const x0 = Math.max(0, Math.floor(cx - r));
+  const x1 = Math.min(W - 1, Math.ceil(cx + r));
+  const y0 = Math.max(0, Math.floor(cy - r));
+  const y1 = Math.min(H - 1, Math.ceil(cy + r));
+  if (x0 > x1 || y0 > y1) return;
+
+  const dispX = liquify_state.dispX;
+  const dispY = liquify_state.dispY;
+  const mask = liquify_state.freezeMask;
+  const maxDisp = Math.max(W, H) * 0.35;
+
+  if (tool === 'freeze') {
+    const isErase = liquify_state.freezeMode === 'erase';
+    for (let y = y0; y <= y1; y++) {
+      const dy = y - cy;
+      const rowOff = y * W;
+      for (let x = x0; x <= x1; x++) {
+        const dx = x - cx;
+        const d2 = dx * dx + dy * dy;
+        if (d2 >= r2) continue;
+        const t = 1 - Math.sqrt(d2) / r;
+        const falloff = t * t * (3 - 2 * t);
+        const idx = rowOff + x;
+        if (isErase) {
+          mask[idx] = Math.max(0, mask[idx] - falloff * Math.max(0.35, strength));
+        } else {
+          mask[idx] = Math.min(1, mask[idx] + falloff * Math.max(0.45, strength));
+        }
+      }
+    }
+    liquify_renderMaskRegion(x0, y0, x1, y1);
+    liquify_state.strokeDirty = true;
+    return;
+  }
+
+  for (let y = y0; y <= y1; y++) {
+    const dy = y - cy;
+    const rowOff = y * W;
+    for (let x = x0; x <= x1; x++) {
+      const dx = x - cx;
+      const d2 = dx * dx + dy * dy;
+      if (d2 >= r2) continue;
+      const idx = rowOff + x;
+      const allow = 1 - mask[idx];
+      if (allow <= 0.001) continue;
+      const dist = Math.sqrt(d2);
+      const t = 1 - dist / r;
+      const w = t * t * allow;
+
+      if (tool === 'push') {
+        const k = w * (0.25 + strength * 0.65);
+        let nx = dispX[idx] - vx * k;
+        let ny = dispY[idx] - vy * k;
+        if (nx > maxDisp) nx = maxDisp; else if (nx < -maxDisp) nx = -maxDisp;
+        if (ny > maxDisp) ny = maxDisp; else if (ny < -maxDisp) ny = -maxDisp;
+        dispX[idx] = nx;
+        dispY[idx] = ny;
+      } else if (tool === 'bloat') {
+        const k = w * strength * 0.085;
+        let nx = dispX[idx] - dx * k;
+        let ny = dispY[idx] - dy * k;
+        if (nx > maxDisp) nx = maxDisp; else if (nx < -maxDisp) nx = -maxDisp;
+        if (ny > maxDisp) ny = maxDisp; else if (ny < -maxDisp) ny = -maxDisp;
+        dispX[idx] = nx;
+        dispY[idx] = ny;
+      } else if (tool === 'pucker') {
+        const k = w * strength * 0.085;
+        let nx = dispX[idx] + dx * k;
+        let ny = dispY[idx] + dy * k;
+        if (nx > maxDisp) nx = maxDisp; else if (nx < -maxDisp) nx = -maxDisp;
+        if (ny > maxDisp) ny = maxDisp; else if (ny < -maxDisp) ny = -maxDisp;
+        dispX[idx] = nx;
+        dispY[idx] = ny;
+      } else if (tool === 'restore') {
+        const k = Math.min(1, w * (0.2 + strength * 0.55));
+        dispX[idx] *= (1 - k);
+        dispY[idx] *= (1 - k);
+      }
+    }
+  }
+
+  liquify_renderRegion(x0, y0, x1, y1);
+  liquify_state.strokeDirty = true;
+}
+
+function liquify_renderRegion(x0, y0, x1, y1) {
+  const W = liquify_state.workW;
+  const H = liquify_state.workH;
+  const src = liquify_state.srcData;
+  const dst = liquify_state.outImageData.data;
+  const dispX = liquify_state.dispX;
+  const dispY = liquify_state.dispY;
+  const maxX = W - 1;
+  const maxY = H - 1;
+
+  const rx0 = Math.max(0, x0);
+  const ry0 = Math.max(0, y0);
+  const rx1 = Math.min(maxX, x1);
+  const ry1 = Math.min(maxY, y1);
+
+  for (let y = ry0; y <= ry1; y++) {
+    const rowOff = y * W;
+    for (let x = rx0; x <= rx1; x++) {
+      const idx = rowOff + x;
+      let sx = x + dispX[idx];
+      let sy = y + dispY[idx];
+      if (sx < 0) sx = 0; else if (sx > maxX) sx = maxX;
+      if (sy < 0) sy = 0; else if (sy > maxY) sy = maxY;
+
+      const ix = sx | 0;
+      const iy = sy | 0;
+      const fx = sx - ix;
+      const fy = sy - iy;
+      const ix1 = ix < maxX ? ix + 1 : maxX;
+      const iy1 = iy < maxY ? iy + 1 : maxY;
+
+      const i00 = (iy * W + ix) << 2;
+      const i10 = (iy * W + ix1) << 2;
+      const i01 = (iy1 * W + ix) << 2;
+      const i11 = (iy1 * W + ix1) << 2;
+
+      const w00 = (1 - fx) * (1 - fy);
+      const w10 = fx * (1 - fy);
+      const w01 = (1 - fx) * fy;
+      const w11 = fx * fy;
+
+      const o = idx << 2;
+      dst[o]     = (src[i00]     * w00 + src[i10]     * w10 + src[i01]     * w01 + src[i11]     * w11 + 0.5) | 0;
+      dst[o + 1] = (src[i00 + 1] * w00 + src[i10 + 1] * w10 + src[i01 + 1] * w01 + src[i11 + 1] * w11 + 0.5) | 0;
+      dst[o + 2] = (src[i00 + 2] * w00 + src[i10 + 2] * w10 + src[i01 + 2] * w01 + src[i11 + 2] * w11 + 0.5) | 0;
+      dst[o + 3] = (src[i00 + 3] * w00 + src[i10 + 3] * w10 + src[i01 + 3] * w01 + src[i11 + 3] * w11 + 0.5) | 0;
+    }
+  }
+
+  if (!liquify_state.comparing) {
+    const canvas = document.getElementById('liquify_canvas');
+    if (canvas) {
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.putImageData(liquify_state.outImageData, 0, 0, rx0, ry0, rx1 - rx0 + 1, ry1 - ry0 + 1);
+    }
+  }
+}
+
+function liquify_renderMaskRegion(x0, y0, x1, y1) {
+  const maskCanvas = document.getElementById('liquify_maskCanvas');
+  if (!maskCanvas) return;
+  const W = liquify_state.workW;
+  const H = liquify_state.workH;
+  const rx0 = Math.max(0, x0);
+  const ry0 = Math.max(0, y0);
+  const rx1 = Math.min(W - 1, x1);
+  const ry1 = Math.min(H - 1, y1);
+  const rw = rx1 - rx0 + 1;
+  const rh = ry1 - ry0 + 1;
+  if (rw <= 0 || rh <= 0) return;
+
+  const ctx = maskCanvas.getContext('2d');
+  const imgData = ctx.createImageData(rw, rh);
+  const d = imgData.data;
+  const mask = liquify_state.freezeMask;
+  for (let y = 0; y < rh; y++) {
+    const srcRow = (ry0 + y) * W + rx0;
+    const dstRow = y * rw;
+    for (let x = 0; x < rw; x++) {
+      const m = mask[srcRow + x];
+      if (m > 0.01) {
+        const o = (dstRow + x) << 2;
+        d[o] = 244;
+        d[o + 1] = 63;
+        d[o + 2] = 94;
+        d[o + 3] = Math.round(m * 135);
+      }
+    }
+  }
+  ctx.putImageData(imgData, rx0, ry0);
+}
+
+function liquify_clientToCanvas(clientX, clientY) {
+  const canvas = document.getElementById('liquify_canvas');
+  if (!canvas) return null;
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return null;
+  return {
+    x: ((clientX - rect.left) / rect.width) * liquify_state.workW,
+    y: ((clientY - rect.top) / rect.height) * liquify_state.workH
+  };
+}
+
+function liquify_updateCursorRing(clientX, clientY, visible) {
+  const ring = document.getElementById('liquify_cursorRing');
+  const canvas = document.getElementById('liquify_canvas');
+  if (!ring || !canvas) return;
+  if (!visible || liquify_state.panMode || liquify_state.pointers.size >= 2) {
+    ring.style.display = 'none';
+    return;
+  }
+  const rect = canvas.getBoundingClientRect();
+  const scale = rect.width / Math.max(1, liquify_state.workW);
+  const dia = Math.max(14, liquify_state.brushSize * scale);
+  ring.style.width = dia + 'px';
+  ring.style.height = dia + 'px';
+  ring.style.left = clientX + 'px';
+  ring.style.top = clientY + 'px';
+  ring.style.borderColor = liquify_state.tool === 'freeze'
+    ? (liquify_state.freezeMode === 'erase' ? '#7dd3fc' : '#fb7185')
+    : 'rgba(255,255,255,0.9)';
+  ring.style.display = 'block';
+}
+
+function liquify_stopHoldTimer() {
+  if (liquify_state.holdTimer) {
+    clearInterval(liquify_state.holdTimer);
+    liquify_state.holdTimer = 0;
+  }
+}
+
+function liquify_bindEvents() {
+  if (liquify_state.bound) return;
+  liquify_state.bound = true;
+  const vp = document.getElementById('liquify_viewport');
+  if (!vp) return;
+
+  vp.addEventListener('pointerdown', (e) => {
+    if (!liquify_state.open || e.target.closest('.liquify_zoomBar')) return;
+    e.preventDefault();
+    try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+    liquify_state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (liquify_state.pointers.size === 2) {
+      liquify_stopHoldTimer();
+      if (liquify_state.drawing && liquify_state.strokeDirty) {
+        liquify_pushSnapshot();
+      }
+      liquify_state.drawing = false;
+      liquify_state.strokeDirty = false;
+      const pts = Array.from(liquify_state.pointers.values());
+      liquify_state.pinchInitDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+      liquify_state.pinchInitZoom = liquify_state.zoom;
+      liquify_state.pinchInitPanX = liquify_state.panX;
+      liquify_state.pinchInitPanY = liquify_state.panY;
+      liquify_state.pinchInitMidX = (pts[0].x + pts[1].x) * 0.5;
+      liquify_state.pinchInitMidY = (pts[0].y + pts[1].y) * 0.5;
+      liquify_updateCursorRing(0, 0, false);
+      return;
+    }
+
+    if (liquify_state.panMode) {
+      liquify_state.panDragStart = { x: e.clientX, y: e.clientY, panX: liquify_state.panX, panY: liquify_state.panY };
+      return;
+    }
+
+    const pt = liquify_clientToCanvas(e.clientX, e.clientY);
+    if (!pt) return;
+    liquify_state.drawing = true;
+    liquify_state.strokeDirty = false;
+    liquify_state.lastCanvasPt = pt;
+    liquify_updateCursorRing(e.clientX, e.clientY, true);
+
+    if (liquify_state.tool === 'bloat' || liquify_state.tool === 'pucker' || liquify_state.tool === 'freeze' || liquify_state.tool === 'restore') {
+      liquify_applyBrushStamp(pt.x, pt.y, 0, 0);
+    }
+    if (liquify_state.tool === 'bloat' || liquify_state.tool === 'pucker') {
+      liquify_stopHoldTimer();
+      liquify_state.holdTimer = setInterval(() => {
+        if (liquify_state.drawing && liquify_state.lastCanvasPt) {
+          liquify_applyBrushStamp(liquify_state.lastCanvasPt.x, liquify_state.lastCanvasPt.y, 0, 0);
+        }
+      }, 45);
+    }
+  });
+
+  vp.addEventListener('pointermove', (e) => {
+    if (!liquify_state.open) return;
+    if (liquify_state.pointers.has(e.pointerId)) {
+      liquify_state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+    if (liquify_state.pointers.size >= 2) {
+      const pts = Array.from(liquify_state.pointers.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+      const midX = (pts[0].x + pts[1].x) * 0.5;
+      const midY = (pts[0].y + pts[1].y) * 0.5;
+      liquify_state.zoom = Math.max(1, Math.min(4, liquify_state.pinchInitZoom * (dist / liquify_state.pinchInitDist)));
+      liquify_state.panX = liquify_state.pinchInitPanX + (midX - liquify_state.pinchInitMidX);
+      liquify_state.panY = liquify_state.pinchInitPanY + (midY - liquify_state.pinchInitMidY);
+      liquify_applyTransform();
+      liquify_updateZoomUI();
+      return;
+    }
+
+    if (liquify_state.panMode && liquify_state.panDragStart) {
+      liquify_state.panX = liquify_state.panDragStart.panX + (e.clientX - liquify_state.panDragStart.x);
+      liquify_state.panY = liquify_state.panDragStart.panY + (e.clientY - liquify_state.panDragStart.y);
+      liquify_applyTransform();
+      return;
+    }
+
+    if (e.pointerType === 'mouse' || liquify_state.drawing) {
+      liquify_updateCursorRing(e.clientX, e.clientY, true);
+    }
+    if (!liquify_state.drawing) return;
+
+    const pt = liquify_clientToCanvas(e.clientX, e.clientY);
+    if (!pt || !liquify_state.lastCanvasPt) return;
+    const dx = pt.x - liquify_state.lastCanvasPt.x;
+    const dy = pt.y - liquify_state.lastCanvasPt.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 0.75) return;
+
+    const stepSize = Math.max(3, liquify_state.brushSize * 0.14);
+    const steps = Math.max(1, Math.ceil(dist / stepSize));
+    const svx = dx / steps;
+    const svy = dy / steps;
+    for (let s = 1; s <= steps; s++) {
+      const ix = liquify_state.lastCanvasPt.x + svx * s;
+      const iy = liquify_state.lastCanvasPt.y + svy * s;
+      liquify_applyBrushStamp(ix, iy, svx, svy);
+    }
+    liquify_state.lastCanvasPt = pt;
+  });
+
+  const endPointer = (e) => {
+    liquify_state.pointers.delete(e.pointerId);
+    if (liquify_state.pointers.size === 0) {
+      liquify_stopHoldTimer();
+      liquify_state.panDragStart = null;
+      if (liquify_state.drawing) {
+        liquify_state.drawing = false;
+        liquify_state.lastCanvasPt = null;
+        if (liquify_state.strokeDirty) {
+          liquify_pushSnapshot();
+          liquify_state.strokeDirty = false;
+        }
+      }
+      if (e.pointerType !== 'mouse') liquify_updateCursorRing(0, 0, false);
+    }
+  };
+  vp.addEventListener('pointerup', endPointer);
+  vp.addEventListener('pointercancel', endPointer);
+  vp.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse' && !liquify_state.drawing) {
+      liquify_updateCursorRing(0, 0, false);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (liquify_state.open) liquify_fitStage();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const pm = document.getElementById('beauty_savePresetModal');
+      if (pm && pm.classList.contains('open')) {
+        beauty_closeSavePresetModal();
+        return;
+      }
+      if (liquify_state.open) {
+        liquify_closeModal();
+      }
+    }
+  });
+}
+
+function liquify_renderFullResolutionDataUrl() {
+  const fullW = liquify_state.fullW;
+  const fullH = liquify_state.fullH;
+  const workW = liquify_state.workW;
+  const workH = liquify_state.workH;
+
+  // Fast path if working size == full size
+  if (fullW === workW && fullH === workH) {
+    const c = document.createElement('canvas');
+    c.width = fullW;
+    c.height = fullH;
+    const ctx = c.getContext('2d');
+    ctx.putImageData(liquify_state.outImageData, 0, 0);
+    return c.toDataURL('image/png');
+  }
+
+  const srcCanvas = document.createElement('canvas');
+  srcCanvas.width = fullW;
+  srcCanvas.height = fullH;
+  const sCtx = srcCanvas.getContext('2d', { willReadFrequently: true });
+  sCtx.drawImage(liquify_state.origImg, 0, 0, fullW, fullH);
+  const src = sCtx.getImageData(0, 0, fullW, fullH).data;
+
+  const outCanvas = document.createElement('canvas');
+  outCanvas.width = fullW;
+  outCanvas.height = fullH;
+  const oCtx = outCanvas.getContext('2d');
+  const outImgData = oCtx.createImageData(fullW, fullH);
+  const dst = outImgData.data;
+
+  const dispX = liquify_state.dispX;
+  const dispY = liquify_state.dispY;
+  const scaleX = fullW / workW;
+  const scaleY = fullH / workH;
+  const invScaleX = workW / fullW;
+  const invScaleY = workH / fullH;
+  const wMaxX = workW - 1;
+  const wMaxY = workH - 1;
+  const fMaxX = fullW - 1;
+  const fMaxY = fullH - 1;
+
+  for (let y = 0; y < fullH; y++) {
+    const wy = y * invScaleY;
+    const wy0 = wy | 0;
+    const wy1 = wy0 < wMaxY ? wy0 + 1 : wMaxY;
+    const wfy = wy - wy0;
+    const wRow0 = wy0 * workW;
+    const wRow1 = wy1 * workW;
+    const dstRow = y * fullW;
+
+    for (let x = 0; x < fullW; x++) {
+      const wx = x * invScaleX;
+      const wx0 = wx | 0;
+      const wx1 = wx0 < wMaxX ? wx0 + 1 : wMaxX;
+      const wfx = wx - wx0;
+
+      const dw00 = (1 - wfx) * (1 - wfy);
+      const dw10 = wfx * (1 - wfy);
+      const dw01 = (1 - wfx) * wfy;
+      const dw11 = wfx * wfy;
+
+      const dxVal = (dispX[wRow0 + wx0] * dw00 + dispX[wRow0 + wx1] * dw10 + dispX[wRow1 + wx0] * dw01 + dispX[wRow1 + wx1] * dw11) * scaleX;
+      const dyVal = (dispY[wRow0 + wx0] * dw00 + dispY[wRow0 + wx1] * dw10 + dispY[wRow1 + wx0] * dw01 + dispY[wRow1 + wx1] * dw11) * scaleY;
+
+      let sx = x + dxVal;
+      let sy = y + dyVal;
+      if (sx < 0) sx = 0; else if (sx > fMaxX) sx = fMaxX;
+      if (sy < 0) sy = 0; else if (sy > fMaxY) sy = fMaxY;
+
+      const ix = sx | 0;
+      const iy = sy | 0;
+      const fx = sx - ix;
+      const fy = sy - iy;
+      const ix1 = ix < fMaxX ? ix + 1 : fMaxX;
+      const iy1 = iy < fMaxY ? iy + 1 : fMaxY;
+
+      const i00 = (iy * fullW + ix) << 2;
+      const i10 = (iy * fullW + ix1) << 2;
+      const i01 = (iy1 * fullW + ix) << 2;
+      const i11 = (iy1 * fullW + ix1) << 2;
+
+      const w00 = (1 - fx) * (1 - fy);
+      const w10 = fx * (1 - fy);
+      const w01 = (1 - fx) * fy;
+      const w11 = fx * fy;
+
+      const o = (dstRow + x) << 2;
+      dst[o]     = (src[i00]     * w00 + src[i10]     * w10 + src[i01]     * w01 + src[i11]     * w11 + 0.5) | 0;
+      dst[o + 1] = (src[i00 + 1] * w00 + src[i10 + 1] * w10 + src[i01 + 1] * w01 + src[i11 + 1] * w11 + 0.5) | 0;
+      dst[o + 2] = (src[i00 + 2] * w00 + src[i10 + 2] * w10 + src[i01 + 2] * w01 + src[i11 + 2] * w11 + 0.5) | 0;
+      dst[o + 3] = (src[i00 + 3] * w00 + src[i10 + 3] * w10 + src[i01 + 3] * w01 + src[i11 + 3] * w11 + 0.5) | 0;
+    }
+  }
+  oCtx.putImageData(outImgData, 0, 0);
+  return outCanvas.toDataURL('image/png');
+}
+
+async function liquify_applyResult(proceedToAiFinish) {
+  if (liquify_state.busy || !liquify_state.origImg) return;
+  liquify_state.busy = true;
+  const onlyBtn = document.getElementById('liquify_applyOnlyBtn');
+  const aiBtn = document.getElementById('liquify_applyAiBtn');
+  if (onlyBtn) onlyBtn.disabled = true;
+  if (aiBtn) aiBtn.disabled = true;
+
+  try {
+    await new Promise(r => setTimeout(r, 16));
+    const finalDataUrl = liquify_renderFullResolutionDataUrl();
+    const img = await loadImage(finalDataUrl);
+    if (typeof img.decode === 'function') await img.decode().catch(() => {});
+
+    appState.editorResult = {
+      ...(appState.editorResult || {}),
+      dataUrl: finalDataUrl,
+      width: img.naturalWidth || img.width || 0,
+      height: img.naturalHeight || img.height || 0,
+      provider: 'Local (Liquify Warp)',
+      model: 'Real-Time Body Warp (Bilinear)',
+      createdAt: Date.now()
+    };
+    appState.adjustSourceImg = img;
+    appState.adjust = createDefaultAdjust();
+    appState.adjustUndoStack = [];
+    appState.upscaleBackup = null;
+    appState.adjustComparing = false;
+    appState.adjustHoldComparing = false;
+    syncAdjustControlsUI();
+    renderEditorPreviewStage();
+    updateEditorButtons();
+    if (typeof saveStudioDraftNow === 'function') saveStudioDraftNow();
+
+    liquify_closeModal();
+
+    if (proceedToAiFinish) {
+      const acc = document.getElementById('beauty_editorAcc');
+      if (acc) acc.classList.remove('collapsed');
+      beauty_applyPreset('builtin_warp_finish', true);
+      showToast('ワープを適用しました。下の「AI自然仕上げを実行」で布のシワ・陰影を馴染ませてください！');
+      setTimeout(() => {
+        const execBtn = document.getElementById('beauty_execBtn');
+        if (execBtn && typeof execBtn.scrollIntoView === 'function') {
+          execBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 120);
+    } else {
+      showToast('体型ワープをフル解像度で編集画像に適用しました');
+    }
+  } catch (e) {
+    showToast('ワープの適用に失敗しました: ' + (e.message || e), true);
+  } finally {
+    liquify_state.busy = false;
+    if (onlyBtn) onlyBtn.disabled = false;
+    if (aiBtn) aiBtn.disabled = false;
   }
 }
 
