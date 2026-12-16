@@ -7045,6 +7045,61 @@ textarea.input-field {
   flex: 1 1 180px;
   justify-content: center;
 }
+/* Compare Focus Mode: hide sticky top editor preview while Before/After comparison is open */
+#view-editor.beauty-compare-focus #editorPreviewPanel {
+  display: none !important;
+}
+#view-editor.beauty-compare-focus .editor-layout-grid {
+  display: flex !important;
+  flex-direction: column !important;
+}
+#view-editor.beauty-compare-focus #beauty_abStage {
+  height: min(62vh, 540px);
+  min-height: 280px;
+}
+.beauty_debugPromptDetails {
+  margin-top: 10px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.beauty_debugPromptDetails > summary {
+  padding: 7px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.beauty_debugPromptDetails > summary::-webkit-details-marker {
+  display: none;
+}
+.beauty_debugPromptDetails > summary::before {
+  content: '▸';
+  display: inline-block;
+  transition: transform 0.16s ease;
+}
+.beauty_debugPromptDetails[open] > summary::before {
+  transform: rotate(90deg);
+}
+.beauty_debugPromptText {
+  margin: 0;
+  padding: 8px 10px 10px;
+  border-top: 1px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.69rem;
+  line-height: 1.48;
+  color: #cbd5e1;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 220px;
+  overflow-y: auto;
+}
 .myChar_editorPanel {
   margin-bottom: 0;
   padding: 10px 12px;
@@ -9683,6 +9738,11 @@ textarea.input-field {
                 <button type="button" class="btn btn-secondary btn-xs" onclick="beauty_runRetouch()">🔄 再生成</button>
                 <button type="button" class="btn btn-outline btn-xs" onclick="beauty_confirmDiscard()">🗑 破棄</button>
               </div>
+
+              <details id="beauty_debugPromptDetails" class="beauty_debugPromptDetails">
+                <summary>送信プロンプトを確認</summary>
+                <pre id="beauty_debugPromptText" class="beauty_debugPromptText"></pre>
+              </details>
             </div>
           </div>
         </div>
@@ -18784,6 +18844,7 @@ async function clearEditorImage() {
   appState.upscaleBackup = null;
   appState.adjustComparing = false;
   appState.adjustHoldComparing = false;
+  if (typeof beauty_resetComparisonState === 'function') beauty_resetComparisonState();
   syncAdjustControlsUI();
   renderEditorPreviewStage();
   updateUpscalePanelUI();
@@ -36673,9 +36734,40 @@ function beauty_initUI() {
   beauty_updateSummary();
 }
 
+function beauty_setCompareFocusMode(active) {
+  const view = document.getElementById('view-editor');
+  if (!view) return;
+  view.classList.toggle('beauty-compare-focus', !!active);
+}
+
+function beauty_resetComparisonState() {
+  const resultArea = document.getElementById('beauty_resultArea');
+  if (resultArea) resultArea.classList.remove('visible');
+  beauty_setCompareFocusMode(false);
+  beauty_state.beforeDataUrl = '';
+  beauty_state.afterDataUrl = '';
+  beauty_state.beforeImg = null;
+  beauty_state.afterImg = null;
+  beauty_state.previewCanvas = null;
+  beauty_state.previewCtx = null;
+  beauty_state.strength = 100;
+  const debugDetails = document.getElementById('beauty_debugPromptDetails');
+  if (debugDetails) debugDetails.open = false;
+  const debugText = document.getElementById('beauty_debugPromptText');
+  if (debugText) debugText.textContent = '';
+}
+
 function beauty_toggleAccordion() {
   const acc = document.getElementById('beauty_editorAcc');
-  if (acc) acc.classList.toggle('collapsed');
+  if (!acc) return;
+  acc.classList.toggle('collapsed');
+  const resultArea = document.getElementById('beauty_resultArea');
+  const hasVisibleResult = !!(resultArea && resultArea.classList.contains('visible'));
+  if (acc.classList.contains('collapsed')) {
+    beauty_setCompareFocusMode(false);
+  } else if (hasVisibleResult) {
+    beauty_setCompareFocusMode(true);
+  }
 }
 
 function beauty_getActiveCount() {
@@ -36936,34 +37028,34 @@ function beauty_buildPrompt(selectedIds, level, curveOpts = {}) {
   const hipLevel = Math.max(0, Math.min(5, Math.round(Number(curveOpts.hipLevel ?? beauty_state.hipLevel) || 0)));
 
   const intensityMap = {
-    natural: 'SUBTLE & ULTRA-NATURAL retouching level (~30-40% strength): make barely noticeable, whisper-light editorial refinements so the photo looks completely unretouched.',
-    standard: 'BALANCED COMMERCIAL BEAUTY retouching level (~60-70% strength): deliver clean, polished high-end magazine retouching while remaining 100% photographic and authentic.',
-    strong: 'NOTICEABLE HIGH-GLAMOUR EDITORIAL retouching level (~85-95% strength): apply clearly visible yet tasteful studio-grade refinements without ever crossing into artificial, plastic, or uncanny territory.'
+    natural: 'Retouching intensity: NATURAL — apply clean, realistic, clearly visible refinements that noticeably improve the photo while staying natural and photographic.',
+    standard: 'Retouching intensity: STANDARD — apply clearly noticeable, polished commercial magazine retouching so the before-and-after improvement is immediately obvious at a glance.',
+    strong: 'Retouching intensity: STRONG — apply pronounced, high-impact studio-grade beauty retouching so every requested change is unmistakably visible and thoroughly perfected.'
   };
 
   const curveScaleWords = {
-    1: 'very subtle, whisper-light',
-    2: 'gentle, natural',
-    3: 'balanced, tasteful',
-    4: 'pronounced yet natural fashion-editorial',
-    5: 'bold, sculpted high-fashion editorial'
+    1: 'slightly fuller, subtly enhanced',
+    2: 'noticeably fuller, naturally enhanced',
+    3: 'clearly fuller, well-defined',
+    4: 'prominently fuller, sculpted fashion-editorial',
+    5: 'boldly enhanced, dramatic high-fashion editorial'
   };
 
   const optionDirectives = {
-    skin_smooth: 'Skin & Texture Refinement: Gently even out blemishes, minor redness, and uneven skin patches while strictly preserving natural skin pores, fine vellus hair, micro-texture, and realistic photographic film grain.',
-    under_eye: 'Under-Eye Revitalization: Soften dark circles, under-eye hollowness, and fatigue shadows naturally while preserving natural lower eyelid creases and expression lines.',
-    oil_control: 'Shine & Oil Control: Reduce harsh specular oil shine on the forehead, nose bridge, and cheeks into a soft, healthy satin-matte skin finish without flattening natural facial highlights.',
-    tone_up: 'Subtle Skin Tone-Up: Gently brighten and clarify skin luminosity for a fresh, translucent complexion while keeping white balance, shadows, and ambient lighting completely consistent.',
-    eye_clarity: 'Eye Clarity & Catchlights: Enhance crispness and clarity of the irises and sclera subtly, and add soft, realistic catchlights matching the existing light direction without enlarging or reshaping the eyes.',
-    teeth_white: 'Natural Teeth Whitening: Gently remove yellow cast and brighten visible teeth to a realistic, healthy natural ivory-white (never neon or blinding artificial white).',
-    healthy_tint: 'Healthy Natural Flush: Add a subtle, natural healthy rosy tint to the lips and cheeks that harmonizes with the subject skin tone and lighting.',
-    face_slim: 'Subtle Jawline & Contour Refinement: Gently refine and tighten the jawline and lower facial contour for a slightly sharper, balanced silhouette while strictly keeping the exact facial bone structure, chin identity, and recognizable likeness.',
-    flyaway_hair: 'Flyaway & Stray Hair Cleanup: Neatly clean up distracting stray flyaway hairs and frizz around the head outline and face while keeping natural hair volume, strands, and hairline intact.',
-    hair_gloss: 'Hair Gloss & Silkiness: Enhance natural sheen, smooth specular highlights, and healthy luster across the hair while preserving individual hair strands and exact hairstyle.',
-    body_slim: 'Natural Figure Refinement: Subtly refine waist, upper-arm, and torso proportions for a naturally sleeker silhouette with zero distortion or bending of clothing patterns or background geometry.',
-    leg_balance: 'Balanced Leg Proportion: Subtly refine leg line and lower-body proportion for an elongated, graceful stance while keeping footwear, floor perspective, and background lines completely straight and physically accurate.',
-    neck_posture: 'Neckline & Posture Elegance: Gently refine neck, collarbone, and shoulder line for a poised, clean, relaxed posture without altering clothing fit or surrounding background.',
-    glamorous_curve: 'Glamorous Hourglass Silhouette: Enhance an elegant, poised hourglass silhouette with graceful waist definition and balanced fashion-portrait proportions while maintaining realistic anatomy, natural clothing drape, and undistorted straight background lines.'
+    skin_smooth: 'Smooth and clear the skin across the face and neck: visibly remove blemishes, acne spots, redness, blotchiness, and rough uneven patches, leaving a clean, even, healthy photographic complexion.',
+    under_eye: 'Remove dark circles, tired shadows, and under-eye hollows: noticeably brighten and smooth the skin beneath both eyes so the subject looks well-rested and refreshed.',
+    oil_control: 'Eliminate greasy specular oil shine and harsh glossy hotspots on the forehead, nose bridge, and cheeks, replacing them with a clean, soft satin-matte skin finish.',
+    tone_up: 'Visibly brighten and clarify the skin tone by half to one stop for a luminous, translucent, radiant complexion while keeping natural lighting consistency.',
+    eye_clarity: 'Sharpen and brighten both eyes: make the irises clearer and more vivid, clean up redness in the sclera, and add crisp, bright catchlights matching the scene lighting.',
+    teeth_white: 'Whiten the visible teeth clearly by removing yellow discoloration and stains, making the smile bright, clean, and natural ivory-white.',
+    healthy_tint: 'Enhance lip and cheek color with a fresh, healthy rosy-peach flush that gives the face vibrant, natural vitality.',
+    face_slim: 'Visibly slim and tighten the lower cheeks, jawline, and chin contour to create a cleaner, sharper, slightly more slender V-line facial silhouette.',
+    flyaway_hair: 'Remove all stray flyaway hairs, frizz, and messy loose strands around the top of the head, crown, temples, and outer silhouette of the hair; make the hair outline completely smooth, neat, and sleek against the background.',
+    hair_gloss: 'Boost hair gloss, silkiness, and healthy sheen: smooth frizzy surface texture and add clean, luminous salon-quality highlights along the hair strands.',
+    body_slim: 'Visibly slim the waist, upper arms, and torso silhouette for a sleeker, trimmer figure while adjusting clothing naturally and keeping all background lines straight.',
+    leg_balance: 'Visibly elongate and slim the legs for a sleeker, more balanced lower-body proportion while keeping footwear, ground perspective, and background geometry straight.',
+    neck_posture: 'Refine and lengthen the neckline, define the collarbones, and straighten the shoulder line for a more elegant, poised posture.',
+    glamorous_curve: 'Sculpt a more defined, glamorous hourglass figure by tapering the waist and enhancing balanced upper and lower body curves naturally within the existing outfit while keeping background lines straight.'
   };
 
   const activeDirectives = [];
@@ -36972,36 +37064,29 @@ function beauty_buildPrompt(selectedIds, level, curveOpts = {}) {
     .forEach(id => activeDirectives.push(optionDirectives[id]));
 
   if (bustLevel > 0) {
-    const word = curveScaleWords[bustLevel] || 'balanced, tasteful';
+    const word = curveScaleWords[bustLevel] || 'clearly fuller, well-defined';
     activeDirectives.push(
-      `Bust Contour Refinement (Strength ${bustLevel}/5): Apply a ${word} fuller bust contour and refined upper-torso silhouette tailored to the existing outfit, maintaining realistic anatomy, natural clothing drape and fabric folds, and completely undistorted straight background lines.`
+      `Enhance the bust contour (level ${bustLevel}/5): make the bust and upper-torso silhouette ${word} within the existing outfit, with realistic anatomy, natural fabric drape and folds, and undistorted background lines.`
     );
   }
   if (hipLevel > 0) {
-    const word = curveScaleWords[hipLevel] || 'balanced, tasteful';
+    const word = curveScaleWords[hipLevel] || 'clearly fuller, well-defined';
     activeDirectives.push(
-      `Hip Silhouette Refinement (Strength ${hipLevel}/5): Apply a ${word} curvier hip silhouette and graceful waist-to-hip hourglass balance tailored to the existing outfit, maintaining realistic anatomy, natural clothing drape and fabric folds, and completely undistorted straight background lines.`
+      `Enhance the hip silhouette (level ${hipLevel}/5): make the hips ${word} with a smoother waist-to-hip curve within the existing outfit, with realistic anatomy, natural fabric drape and folds, and undistorted background lines.`
     );
   }
 
   const numberedDirectives = activeDirectives.map((text, idx) => `${idx + 1}. ${text}`);
 
   return [
-    'Perform high-end, strictly identity-preserving commercial portrait retouching on the provided photograph.',
+    'Edit this photograph by actively applying all of the following specific, clearly visible portrait retouching changes:',
     '',
-    '=== STRICT IDENTITY & SCENE PRESERVATION RULES (MANDATORY) ===',
-    '- Maintain 100% of the subject\'s true identity, facial bone structure, eye/nose/mouth geometry, age, ethnicity, expression, and gaze direction.',
-    '- Keep the exact same hairstyle, clothing, accessories, pose, camera framing, composition, lighting direction, color atmosphere, and background.',
-    '- Keep ALL straight lines, architectural edges, furniture, horizons, and background textures 100% straight and undistorted—ZERO warping or liquify artifacts.',
-    '- STRICTLY FORBID plastic, waxy, airbrushed, CGI, or AI-smoothed skin. Preserve authentic micro-pores, natural skin grain, and genuine photographic realism.',
-    '',
-    '=== INTENSITY CALIBRATION ===',
-    intensityMap[level] || intensityMap.standard,
-    '',
-    '=== REQUESTED RETOUCH ADJUSTMENTS ===',
     ...numberedDirectives,
     '',
-    'Return ONLY the retouched photograph matching the exact framing and aspect ratio of the input image.'
+    intensityMap[level] || intensityMap.standard,
+    '',
+    'Keep the person\'s identity, facial structure, expression, clothing, and background consistent while clearly applying all requested retouching edits above.',
+    'Output ONLY the edited photograph with the exact same framing and aspect ratio as the input image.'
   ].join('\n');
 }
 
@@ -37101,6 +37186,28 @@ function beauty_scrollResultIntoView() {
   });
 }
 
+async function beauty_prepareApiInputImage(baseDataUrl, maxSide = 2048) {
+  const img = await loadImage(baseDataUrl);
+  const w = img.naturalWidth || img.width || 0;
+  const h = img.naturalHeight || img.height || 0;
+  if (w > 0 && h > 0 && Math.max(w, h) > maxSide) {
+    const scale = maxSide / Math.max(w, h);
+    const nw = Math.max(1, Math.round(w * scale));
+    const nh = Math.max(1, Math.round(h * scale));
+    const c = document.createElement('canvas');
+    c.width = nw;
+    c.height = nh;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0, nw, nh);
+    const resizedUrl = c.toDataURL('image/png');
+    const m = resizedUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+    if (m) return { mimeType: m[1], data: m[2] };
+  }
+  const baseMatch = baseDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+  if (!baseMatch) throw new Error('ベース画像のエンコードに失敗しました');
+  return { mimeType: baseMatch[1], data: baseMatch[2] };
+}
+
 async function beauty_runRetouch() {
   if (beauty_state.busy || beauty_state.diagnosing) return;
   if (!appState.editorResult || !appState.editorResult.dataUrl) {
@@ -37133,17 +37240,24 @@ async function beauty_runRetouch() {
   beauty_setError('');
   beauty_setStatus('編集画像を準備中…');
   if (resultArea) resultArea.classList.remove('visible');
+  beauty_setCompareFocusMode(false);
+  beauty_state.previewCanvas = null;
+  beauty_state.previewCtx = null;
 
   try {
     const eff = await getEffectiveEditorImage('png');
     const baseDataUrl = (eff && eff.dataUrl) ? eff.dataUrl : appState.editorResult.dataUrl;
-    const baseMatch = baseDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
-    if (!baseMatch) throw new Error('ベース画像のエンコードに失敗しました');
+    const apiInput = await beauty_prepareApiInputImage(baseDataUrl, 2048);
 
     const promptText = beauty_buildPrompt(selectedIds, beauty_state.level, {
       bustLevel: beauty_state.bustLevel,
       hipLevel: beauty_state.hipLevel
     });
+    const debugText = document.getElementById('beauty_debugPromptText');
+    const debugDetails = document.getElementById('beauty_debugPromptDetails');
+    if (debugText) debugText.textContent = promptText;
+    if (debugDetails) debugDetails.open = false;
+
     const lvlLabel = BEAUTY_LEVEL_LABELS[beauty_state.level] || '標準';
     beauty_setStatus(`Nano Banana 3 で美顔・スタイル補正を実行中（${activeCount}項目・${lvlLabel}）…`);
 
@@ -37151,7 +37265,7 @@ async function beauty_runRetouch() {
     const reqBody = {
       contents: [{
         parts: [
-          { inlineData: { mimeType: baseMatch[1], data: baseMatch[2] } },
+          { inlineData: { mimeType: apiInput.mimeType, data: apiInput.data } },
           { text: promptText }
         ]
       }],
@@ -37169,7 +37283,7 @@ async function beauty_runRetouch() {
     }, 'gemini', 150000);
 
     const imgPart = extractGeminiImagePart(data);
-    if (!imgPart) {
+    if (!imgPart || !imgPart.data) {
       const blockReason = data?.promptFeedback?.blockReason || '';
       const finishReason = data?.candidates?.[0]?.finishReason || '';
       throw new Error(blockReason ? `セーフティブロック (${blockReason})` : (finishReason || '補正画像が返されませんでした'));
@@ -37177,6 +37291,7 @@ async function beauty_runRetouch() {
 
     const mime = imgPart.mimeType || imgPart.mime_type || 'image/png';
     const outDataUrl = `data:${mime};base64,${imgPart.data}`;
+    const isUnchangedBytes = (outDataUrl === baseDataUrl || imgPart.data === apiInput.data);
 
     const [beforeImg, afterImg] = await Promise.all([loadImage(baseDataUrl), loadImage(outDataUrl)]);
     if (typeof beforeImg.decode === 'function') await beforeImg.decode().catch(() => {});
@@ -37199,6 +37314,12 @@ async function beauty_runRetouch() {
     const outH = afterImg.naturalHeight || afterImg.height || 0;
     if (metaEl) metaEl.textContent = `Nano Banana 3 • ${outW}×${outH}px`;
 
+    // Show comparison panel & hide top sticky preview BEFORE setting images so layout/sizing is clean
+    const acc = document.getElementById('beauty_editorAcc');
+    if (acc) acc.classList.remove('collapsed');
+    if (resultArea) resultArea.classList.add('visible');
+    beauty_setCompareFocusMode(true);
+
     const ctrl = beauty_ensureAbController();
     if (ctrl) {
       ctrl.setImages({
@@ -37207,7 +37328,9 @@ async function beauty_runRetouch() {
         leftLabel: 'Before',
         rightLabel: 'After (100%)'
       });
+      ctrl.resetView();
     }
+    beauty_renderBlendedPreview();
 
     const unitCost = typeof getNb3ResolutionCost === 'function' ? getNb3ResolutionCost(appState.geminiImageSize || '1K') : 0.034;
     appState.genCount = (Number(appState.genCount) || 0) + 1;
@@ -37216,11 +37339,15 @@ async function beauty_runRetouch() {
     if (typeof updateStatsUI === 'function') updateStatsUI();
 
     beauty_setStatus('');
-    if (resultArea) resultArea.classList.add('visible');
     beauty_scrollResultIntoView();
-    showToast('美顔・スタイル補正が完了しました！');
+    if (isUnchangedBytes) {
+      showToast('補正は完了しましたが、元画像と同一のデータが返されました。強度を「しっかり」にして再生成をお試しください', true);
+    } else {
+      showToast('美顔・スタイル補正が完了しました！');
+    }
   } catch (e) {
     beauty_setStatus('');
+    beauty_setCompareFocusMode(false);
     beauty_setError(`美顔・スタイル補正に失敗しました: ${e.message || e}`);
     showToast('美顔・スタイル補正に失敗しました', true);
   } finally {
@@ -37272,12 +37399,7 @@ async function beauty_applyToEditor() {
     updateEditorButtons();
     if (typeof saveStudioDraftNow === 'function') saveStudioDraftNow();
 
-    const resultArea = document.getElementById('beauty_resultArea');
-    if (resultArea) resultArea.classList.remove('visible');
-    beauty_state.beforeDataUrl = '';
-    beauty_state.afterDataUrl = '';
-    beauty_state.beforeImg = null;
-    beauty_state.afterImg = null;
+    beauty_resetComparisonState();
     showToast(`美顔・スタイル補正（強度${strength}%）を編集画像に適用しました`);
   } catch (e) {
     showToast('編集画像への適用に失敗しました: ' + (e.message || e), true);
@@ -37286,12 +37408,7 @@ async function beauty_applyToEditor() {
 
 function beauty_confirmDiscard() {
   const doDiscard = () => {
-    const resultArea = document.getElementById('beauty_resultArea');
-    if (resultArea) resultArea.classList.remove('visible');
-    beauty_state.beforeDataUrl = '';
-    beauty_state.afterDataUrl = '';
-    beauty_state.beforeImg = null;
-    beauty_state.afterImg = null;
+    beauty_resetComparisonState();
     beauty_setStatus('');
     beauty_setError('');
     showToast('補正結果を破棄しました');
