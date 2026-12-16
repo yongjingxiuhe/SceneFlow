@@ -1979,12 +1979,41 @@
   }
   .btn-gen-primary {
     width: 100%;
-    min-height: 48px;
-    padding: 12px 16px;
+    min-height: 52px;
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
     font-size: 0.94rem;
     font-weight: 800;
     letter-spacing: 0.02em;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .btn-gen-primary.is-busy {
+    flex-direction: row;
+    gap: 8px;
+  }
+  .gen-btn-main {
+    display: block;
+    font-size: 0.93rem;
+    font-weight: 800;
+    line-height: 1.22;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gen-btn-model-sub {
+    display: block;
+    font-size: 0.69rem;
+    font-weight: 600;
+    line-height: 1.2;
+    opacity: 0.9;
+    letter-spacing: 0.01em;
+    max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -2352,43 +2381,13 @@
       white-space: nowrap;
     }
     .smart-route-wrap {
-      margin-bottom: 10px;
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 9px;
-    }
-    .smart-route-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      cursor: pointer;
-      user-select: none;
-    }
-    .smart-route-head-title {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .smart-route-wrap.collapsed .smart-route-grid {
-      display: none;
-    }
-    .smart-route-wrap.collapsed .smart-route-caret {
-      transform: rotate(-90deg);
-    }
-    .smart-route-caret {
-      display: inline-block;
-      transition: transform 0.15s;
+      /* Inherits .studio-acc-sec layout for exact 1-line unification */
     }
     .smart-route-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
-      margin-top: 7px;
+      margin-top: 0;
     }
     .smart-route-grid .smart-route-btn:last-child:nth-child(odd) {
       grid-column: 1 / -1;
@@ -5347,32 +5346,36 @@
   
 /* ==================== STYLE KIT (v35) ==================== */
 .style-kit-bar {
-  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 10px 12px;
-  margin-bottom: 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(11, 15, 25, 0.35);
+  padding: 0;
+  margin-top: 0;
+  margin-bottom: 9px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0;
 }
 .style-kit-bar-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(28, 36, 54, 0.42);
   min-width: 0;
 }
 .style-kit-bar-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
   flex: 1;
 }
 .style-kit-bar-label {
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.77rem;
+  font-weight: 800;
   color: var(--text);
   white-space: nowrap;
   flex-shrink: 0;
@@ -5380,19 +5383,21 @@
 .style-kit-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   min-width: 0;
-  max-width: 100%;
-  padding: 3px 9px;
+  max-width: 170px;
+  padding: 1px 6px;
   border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-size: 0.67rem;
+  font-weight: 700;
   color: var(--text-muted);
-  background: var(--surface-2);
+  background: var(--bg);
   border: 1px solid var(--border);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  cursor: default;
+  user-select: none;
 }
 .style-kit-badge.active {
   color: #f8fafc;
@@ -5417,6 +5422,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  margin: 8px 10px 9px;
   padding: 6px 9px;
   border-radius: 10px;
   background: rgba(59, 130, 246, 0.10);
@@ -6536,34 +6542,39 @@
    MY CHARACTERS (マイキャラ機能 Step 1) - Scoped myChar_ Styles
    ========================================================================== */
 .myChar_bar {
-  margin-top: 8px;
-  padding: 8px 10px;
-  background: rgba(17, 24, 39, 0.72);
-  border: 1px solid rgba(99, 102, 241, 0.28);
-  border-radius: 10px;
+  margin-top: 0;
+  margin-bottom: 9px;
+  padding: 0;
+  background: rgba(11, 15, 25, 0.35);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0;
 }
 .myChar_barRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(28, 36, 54, 0.42);
   flex-wrap: wrap;
 }
 .myChar_barLeft {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
   flex: 1 1 180px;
 }
 .myChar_barLabel {
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: #c7d2fe;
+  font-size: 0.77rem;
+  font-weight: 800;
+  color: var(--text);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 .myChar_miniThumb {
   width: 28px;
@@ -6822,6 +6833,7 @@ textarea.input-field {
   background: rgba(245, 158, 11, 0.1);
   border: 1px solid rgba(245, 158, 11, 0.28);
   border-radius: 6px;
+  margin: 6px 10px 8px;
   padding: 4px 8px;
   line-height: 1.4;
   display: none;
@@ -9073,8 +9085,8 @@ textarea.input-field {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding: 8px 12px;
+    gap: 6px;
+    padding: 6px 10px;
     background: rgba(15, 23, 42, 0.96);
     border-bottom: 1px solid rgba(148, 163, 184, 0.2);
     flex-shrink: 0;
@@ -9225,57 +9237,69 @@ textarea.input-field {
     display: block;
   }
   .liquify_zoomBar {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
-    gap: 4px;
-    padding: 4px 6px;
-    border-radius: 999px;
-    background: rgba(15, 23, 42, 0.86);
-    border: 1px solid rgba(148, 163, 184, 0.28);
-    backdrop-filter: blur(8px);
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 4px 10px;
+    background: rgba(15, 23, 42, 0.96);
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+  }
+  .liquify_modal.is-expanded .liquify_zoomBar {
+    padding-bottom: calc(5px + env(safe-area-inset-bottom, 0px));
   }
   .liquify_zoomBtn {
-    border: 1px solid transparent;
-    background: transparent;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(30, 41, 59, 0.65);
     color: #cbd5e1;
-    font-size: 0.68rem;
+    font-size: 0.69rem;
     font-weight: 700;
-    padding: 3px 8px;
+    padding: 3px 9px;
     border-radius: 999px;
     cursor: pointer;
+    touch-action: manipulation;
   }
   .liquify_zoomBtn.active {
     background: rgba(139, 92, 246, 0.35);
-    border-color: rgba(192, 132, 252, 0.7);
+    border-color: rgba(192, 132, 252, 0.75);
     color: #f5d0fe;
+  }
+  .liquify_zoomHint {
+    font-size: 0.64rem;
+    color: #94a3b8;
+    margin-left: 4px;
+    display: none;
+  }
+  .liquify_zoomHint.visible {
+    display: inline;
+  }
+  .liquify_modal.is-expanded .liquify_controls {
+    display: none;
   }
 
   .liquify_controls {
     flex-shrink: 0;
     background: rgba(15, 23, 42, 0.97);
     border-top: 1px solid rgba(148, 163, 184, 0.22);
-    padding: 9px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 6px 10px calc(7px + env(safe-area-inset-bottom, 0px));
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 5px;
   }
   .liquify_toolRow {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 6px;
+    gap: 5px;
   }
   .liquify_toolBtn {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
-    padding: 7px 4px;
+    gap: 1px;
+    padding: 5px 4px;
     border-radius: 9px;
     border: 1px solid rgba(148, 163, 184, 0.22);
     background: rgba(30, 41, 59, 0.75);
@@ -9657,12 +9681,17 @@ textarea.input-field {
         </div>
 
         <!-- Smart Routing Bar (Pillar 4) -->
-        <div id="smartRouteWrap" class="smart-route-wrap">
-          <div class="smart-route-head" onclick="toggleSmartRouteBar()">
-            <span class="smart-route-head-title"><span class="smart-route-caret">▾</span> 🧭 用途別おすすめモデル切替（ワンタップ）</span>
-            <span id="smartRouteActiveBadge" class="usecase-badge">🔤 文字・デザイン</span>
+        <div id="smartRouteWrap" class="studio-acc-sec smart-route-wrap">
+          <div class="studio-acc-head" onclick="toggleSmartRouteBar()">
+            <div class="studio-acc-left">
+              <span class="studio-acc-caret">▾</span>
+              <span class="studio-acc-title">用途別おすすめモデル</span>
+              <span id="smartRouteActiveBadge" class="studio-acc-summary">🔤 文字・デザイン</span>
+            </div>
           </div>
-          <div id="smartRouteGrid" class="smart-route-grid"></div>
+          <div class="studio-acc-body">
+            <div id="smartRouteGrid" class="smart-route-grid"></div>
+          </div>
         </div>
 
         <!-- Section 1: 表現モード -->
@@ -9862,7 +9891,7 @@ textarea.input-field {
           <div class="style-kit-bar-row">
             <div class="style-kit-bar-left">
               <span class="style-kit-bar-label">🎨 スタイルタグ</span>
-              <span id="studioStyleTagBadge" class="style-kit-badge" onclick="openStyleKitPickerModal()" style="cursor:pointer;" title="クリックしてスタイルタグを選択">なし</span>
+              <span id="studioStyleTagBadge" class="style-kit-badge">なし</span>
             </div>
             <div class="style-kit-bar-actions">
               <button type="button" class="btn btn-secondary btn-xs" onclick="openStyleKitPickerModal()">選択</button>
@@ -9913,7 +9942,6 @@ textarea.input-field {
             </div>
             <div class="chips-head-actions" onclick="event.stopPropagation()">
               <button type="button" id="autoSelectChipsHeaderBtn" class="btn btn-secondary btn-xs" onclick="autoSelectOptimalPresetChips()" title="プロンプト内容から最適なプリセットチップをAIが自動選択">🪄 自動選択</button>
-              <button type="button" id="undoAutoSelectChipsBtn" class="btn btn-outline btn-xs auto-chip-undo-btn" style="display:none;" onclick="undoAutoSelectPresetChips()" title="自動選択前のチップ状態へ戻す">↩️ 元に戻す</button>
               <button type="button" class="btn btn-outline btn-xs" onclick="clearAllStudioChips()">全解除</button>
             </div>
           </div>
@@ -9992,7 +10020,6 @@ textarea.input-field {
             <div class="studio-acc-left">
               <span class="studio-acc-caret">▾</span>
               <span class="studio-acc-title">プリセット・レシピ</span>
-              <span id="studioSum-recipe" class="studio-acc-summary">おすすめ5件</span>
             </div>
             <button type="button" class="btn btn-secondary btn-xs" onclick="event.stopPropagation(); openSaveCustomPresetModal()">＋ 現在設定を保存</button>
           </div>
@@ -10793,7 +10820,7 @@ textarea.input-field {
             <div class="beauty_liquifyLaunchWrap">
               <button type="button" id="beauty_liquifyLaunchBtn" class="beauty_liquifyLaunchBtn" onclick="liquify_openModal()">
                 <span class="beauty_liquifyLaunchTitle">🪄 体型ワープ (Liquify)</span>
-                <span class="beauty_liquifyLaunchArrow">開く →</span>
+                <span class="beauty_liquifyLaunchArrow">開く</span>
               </button>
             </div>
 
@@ -13051,6 +13078,7 @@ textarea.input-field {
     <div class="liquify_topActions">
       <button type="button" id="liquify_undoBtn" class="liquify_topBtn" onclick="liquify_undo()" disabled title="元に戻す">↩ 戻す</button>
       <button type="button" id="liquify_redoBtn" class="liquify_topBtn" onclick="liquify_redo()" disabled title="やり直す">↪ 進む</button>
+      <button type="button" id="liquify_expandBtn" class="liquify_topBtn" onclick="liquify_toggleExpandedView()" title="下部ツールバーを折りたたんで画像を大きく表示">⛶ 大きく表示</button>
       <button type="button" id="liquify_compareBtn" class="liquify_topBtn" onpointerdown="liquify_setCompareHold(true)" onpointerup="liquify_setCompareHold(false)" onpointerleave="liquify_setCompareHold(false)" onpointercancel="liquify_setCompareHold(false)" title="長押しで元画像と比較">👁 長押し比較</button>
       <button type="button" id="liquify_resetBtn" class="liquify_topBtn danger" onclick="liquify_confirmReset()" title="すべてのワープをリセット">リセット</button>
       <button type="button" class="liquify_topBtn" onclick="liquify_closeModal()" title="閉じる">✕</button>
@@ -13063,12 +13091,13 @@ textarea.input-field {
       <canvas id="liquify_canvas" class="liquify_canvas"></canvas>
       <canvas id="liquify_maskCanvas" class="liquify_maskCanvas"></canvas>
     </div>
-    <div class="liquify_zoomBar">
-      <button type="button" class="liquify_zoomBtn active" data-zoom="1" onclick="liquify_setZoom(1)">100%</button>
-      <button type="button" class="liquify_zoomBtn" data-zoom="2" onclick="liquify_setZoom(2)">200%</button>
-      <button type="button" class="liquify_zoomBtn" data-zoom="3" onclick="liquify_setZoom(3)">300%</button>
-      <button type="button" id="liquify_panModeBtn" class="liquify_zoomBtn" onclick="liquify_togglePanMode()">✋ 移動</button>
-    </div>
+  </div>
+  <div id="liquify_zoomBar" class="liquify_zoomBar">
+    <button type="button" class="liquify_zoomBtn active" data-zoom="1" onclick="liquify_setZoom(1)">100%</button>
+    <button type="button" class="liquify_zoomBtn" data-zoom="2" onclick="liquify_setZoom(2)">200%</button>
+    <button type="button" class="liquify_zoomBtn" data-zoom="3" onclick="liquify_setZoom(3)">300%</button>
+    <button type="button" id="liquify_panModeBtn" class="liquify_zoomBtn" onclick="liquify_togglePanMode()">✋ 移動</button>
+    <span id="liquify_panTapHint" class="liquify_zoomHint">※画像タップで大型表示切替</span>
   </div>
   <div id="liquify_cursorRing" class="liquify_cursorRing"></div>
 
@@ -13210,11 +13239,11 @@ const DEFAULT_RUNPOD_MODELS = [
 ];
 
 const SMART_ROUTE_PRESETS = [
-  { id: 'fast_rough',  tag: '⚡ 高速ラフ試験',   provider: 'fal',     modelId: 'fal-ai/flux/schnell',     shortModel: 'FLUX Schnell' },
-  { id: 'photoreal',   tag: '📸 高精細写実',     provider: 'fal',     modelId: 'fal-ai/flux-2-pro',       shortModel: 'FLUX 2 Pro' },
-  { id: 'text_design', tag: '🔤 文字・デザイン', provider: 'alibaba', modelId: 'qwen-image-3.0',          shortModel: 'Qwen 3.0' },
-  { id: 'multi_edit',  tag: '🧩 合成・文脈編集', provider: 'gemini',  modelId: 'gemini-nano-banana-3',    shortModel: 'Nano Banana 3' },
-  { id: 'runpod_free', tag: '🚀 無料・LoRA / 自由生成', provider: 'runpod', modelId: 'flux1-dev-comfyui', shortModel: 'RunPod FLUX.1 [dev]' }
+  { id: 'fast_rough',  tag: '⚡ 高速ラフ試験',          provider: 'fal',     modelId: 'fal-ai/flux/schnell',  shortModel: 'FLUX Schnell',        modeTab: 'real', realismMode: 'cinematic_art' },
+  { id: 'photoreal',   tag: '📸 高精細写実',            provider: 'fal',     modelId: 'fal-ai/flux-2-pro',    shortModel: 'FLUX 2 Pro',          modeTab: 'real', realismMode: 'photo_hd' },
+  { id: 'text_design', tag: '🔤 文字・デザイン',        provider: 'alibaba', modelId: 'qwen-image-3.0',       shortModel: 'Qwen 3.0',            modeTab: 'logo', logoMode: 'logo_typography' },
+  { id: 'multi_edit',  tag: '🧩 合成・文脈編集',        provider: 'gemini',  modelId: 'gemini-nano-banana-3', shortModel: 'Nano Banana 3',       modeTab: 'real', realismMode: 'photo_hd' },
+  { id: 'runpod_free', tag: '🚀 無料・LoRA / 自由生成', provider: 'runpod',  modelId: 'flux1-dev-comfyui',    shortModel: 'RunPod FLUX.1 [dev]', modeTab: 'real', realismMode: 'photo_hd' }
 ];
 
 const BUILTIN_RECIPE_PRESETS = [
@@ -18287,6 +18316,9 @@ function setBusyState(busy, activeBtnId = null, label = '生成中…') {
       btn.disabled = false;
     }
   });
+  if (!busy && typeof updateGenerateButtonUI === 'function') {
+    updateGenerateButtonUI();
+  }
   if (!busy) {
     updateStudioButtons();
     updateProviderStudioUI();
@@ -23641,12 +23673,7 @@ function updateProviderStudioUI() {
   updateNb3StudioOptionsUI();
   updateGenCostEstimateUI();
 
-  const genBtn = document.getElementById('generateBtn');
-  if (genBtn && !appState.isBusy) {
-    genBtn.textContent = appState.genMode === 'draft4'
-      ? '⚡ 4枚ドラフトを生成（2×2）'
-      : meta.btnLabel;
-  }
+  updateGenerateButtonUI();
   populateDraftAndRefineSelects();
   updateGenModeUI();
 
@@ -23659,6 +23686,37 @@ function updateProviderStudioUI() {
   renderSmartRouteBar();
   syncEnglishPromptBoxUI();
   if (typeof myChar_updateStudioNotice === 'function') myChar_updateStudioNotice();
+}
+
+function updateGenerateButtonUI() {
+  const genBtn = document.getElementById('generateBtn');
+  if (!genBtn || appState.isBusy) return;
+  let mainLabel = '';
+  let modelSub = '';
+  if (appState.genMode === 'draft4') {
+    mainLabel = '⚡ 4枚ドラフトを生成（2×2）';
+    const d = resolveCuratedModelByKey('draft', appState.draftModelKey) || resolveCuratedModelByKey('draft', pickDefaultDraftModelKey());
+    if (d && d.model) {
+      const pName = AI_PROVIDERS[d.pid]?.name || d.pid;
+      const nb3Suffix = (d.pid === 'gemini' && isNanoBanana3Model(d.model.id)) ? ` ${appState.geminiImageSize || '1K'}` : '';
+      modelSub = `[${pName}] ${d.model.name}${nb3Suffix}`;
+    } else {
+      const pid = getActiveProviderId();
+      const meta = getActiveProviderMeta(pid);
+      const m = getActiveModelObj(pid);
+      modelSub = `[${meta.name}] ${m.name}`;
+    }
+  } else {
+    const pid = getActiveProviderId();
+    const meta = getActiveProviderMeta(pid);
+    const m = getActiveModelObj(pid);
+    mainLabel = meta.btnLabel;
+    const isNb3 = pid === 'gemini' && isNanoBanana3Model(m.id);
+    const nb3Suffix = isNb3 ? ` (${appState.geminiImageSize || '1K'})` : '';
+    modelSub = `[${meta.name}] ${m.name}${nb3Suffix}`;
+  }
+  genBtn.innerHTML = `<span class="gen-btn-main">${escapeHtml(mainLabel)}</span><span class="gen-btn-model-sub">${escapeHtml(modelSub)}</span>`;
+  genBtn.title = `${mainLabel} — ${modelSub}`;
 }
 
 function getModelUseCaseBadge(modelObj, pid) {
@@ -23724,7 +23782,28 @@ function applySmartRoutePreset(presetId) {
   else if (p.provider === 'gemini') appState.geminiModelId = p.modelId;
   else if (p.provider === 'fal') appState.falModelId = p.modelId;
   else if (p.provider === 'runpod') appState.runpodModelId = p.modelId;
+
+  // Auto-link optimal Expression Mode for selected use-case
+  let linkedModeLabel = '';
+  if (p.modeTab === 'logo') {
+    appState.modeTab = 'logo';
+    if (p.logoMode && LOGO_MODES.some(m => m.id === p.logoMode)) {
+      appState.logoMode = p.logoMode;
+    }
+    const lm = LOGO_MODES.find(m => m.id === appState.logoMode);
+    linkedModeLabel = lm ? lm.label : 'ロゴ・デザイン系';
+  } else if (p.modeTab === 'real') {
+    appState.modeTab = 'real';
+    if (p.realismMode && REALISM_MODES.some(m => m.id === p.realismMode)) {
+      appState.realismMode = p.realismMode;
+    }
+    const rm = REALISM_MODES.find(m => m.id === appState.realismMode);
+    linkedModeLabel = rm ? rm.label : '写真のような高精細';
+  }
+  autoSuggestSaveCategory();
+
   saveMeta();
+  renderRealismModes();
   updateProviderSettingsUI();
   renderAllModelLists();
   updatePromptPreview();
@@ -23732,9 +23811,10 @@ function applySmartRoutePreset(presetId) {
   const setupHint = p.provider === 'runpod'
     ? 'RunPod Pod URL を設定画面で登録してください'
     : `${AI_PROVIDERS[p.provider].name}のAPIキーを設定画面で登録してください`;
+  const modeSuffix = linkedModeLabel ? `・表現モード「${linkedModeLabel}」` : '';
   showToast(isReady
-    ? `「${p.tag}」推奨モデル（${p.shortModel}）へ切り替えました`
-    : `${p.shortModel} へ切替済（${setupHint}）`
+    ? `「${p.tag}」推奨モデル（${p.shortModel}）${modeSuffix}へ切り替えました`
+    : `${p.shortModel}${modeSuffix} へ切替済（${setupHint}）`
   );
 }
 
@@ -24542,7 +24622,8 @@ function sanitizeVaultVariants(rawVariants) {
   const out = {};
   let hasAny = false;
   for (const k of VAULT_VARIANT_KEYS) {
-    const val = String(rawVariants[k] || '').trim();
+    const rawVal = k === 'general' ? (rawVariants.general || rawVariants.generic || '') : (rawVariants[k] || '');
+    const val = String(rawVal || '').trim();
     if (val) {
       out[k] = val;
       hasAny = true;
@@ -24709,8 +24790,8 @@ function renderPromptVault() {
       : '';
     const gripSvg = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="11" x2="11" y2="3"/><line x1="7" y1="11" x2="11" y2="7"/></svg>`;
     const shortTabLblMap = { flux: 'FLUX', gemini: 'Gemini', alibaba: 'Alibaba', general: '汎用' };
-    const displayJa = (hasVariants && item.jaVariants && item.jaVariants[activeTab])
-      ? String(item.jaVariants[activeTab]).trim()
+    const displayJa = hasVariants
+      ? String((item.jaVariants && activeTab && item.jaVariants[activeTab]) ? item.jaVariants[activeTab] : '').trim()
       : String(item.memoJa || '').trim();
     const jaTabSuffix = (hasVariants && activeTab && shortTabLblMap[activeTab]) ? ` (${shortTabLblMap[activeTab]})` : '';
     const hasMemoJa = !!displayJa;
@@ -24919,12 +25000,11 @@ function openPromptVaultModal(editId = null, prefill = null) {
         general: existing.variants.general || ''
       };
       const jv = existing.jaVariants || {};
-      const fallbackJa = existing.memoJa || '';
       vaultModalJaVariantDraft = {
-        flux: jv.flux || fallbackJa,
-        gemini: jv.gemini || fallbackJa,
-        alibaba: jv.alibaba || fallbackJa,
-        general: jv.general || fallbackJa
+        flux: jv.flux || '',
+        gemini: jv.gemini || '',
+        alibaba: jv.alibaba || '',
+        general: jv.general || ''
       };
       vaultModalActiveTab = getActiveProviderVariantKey();
       if (varWrap) varWrap.style.display = 'block';
@@ -29311,12 +29391,7 @@ function selectGenMode(mode) {
     renderStudioPreviewStage();
   }
   updateGenCostEstimateUI();
-  const genBtn = document.getElementById('generateBtn');
-  if (genBtn && !appState.isBusy) {
-    genBtn.textContent = appState.genMode === 'draft4'
-      ? '⚡ 4枚ドラフトを生成（2×2）'
-      : getActiveProviderMeta(getActiveProviderId()).btnLabel;
-  }
+  updateGenerateButtonUI();
 }
 
 function updateGenModeUI() {
@@ -29338,6 +29413,7 @@ function onDraftModelChange(key) {
   renderModelPickerTrigger('draft');
   updateGenCostEstimateUI();
   updateRefSingleModelNotice();
+  updateGenerateButtonUI();
 }
 
 function setStudioPreviewTab(tab) {
@@ -30559,7 +30635,7 @@ function buildVaultGenerator4ProviderInstruction(detail) {
     '2. "gemini": Optimized for Gemini / Imagen. Well-structured, coherent descriptive English sentences clearly stating scene intent, spatial relationships between subject and background, mood, lighting direction, and visual style.',
     '3. "alibaba": Optimized for Alibaba (Wanx / Qwen). Well-organized, concise, crystal-clear English description with unmistakable visual hierarchy, faithfully preserving East Asian / Japanese cultural aesthetics when relevant.',
     '4. "general": Clean, versatile, high-quality standard English prompt suitable for any modern image generation model.',
-    '5. "ja_variants": For each of "flux", "gemini", "alibaba", and "general", provide a faithful, natural, complete Japanese translation of the corresponding English prompt in "variants" (preserving all visual details, lighting, composition, clothing, textures, and mood). NEVER copy or repeat the short user input keywords verbatim.',
+    '5. "ja_variants": For each of "flux", "gemini", "alibaba", and "general", provide an INDEPENDENT, faithful, natural, complete Japanese translation of THAT SPECIFIC key\'s English prompt in "variants" (preserving its exact scene details, composition, lighting, clothing, textures, and phrasing differences). STRICTLY FORBIDDEN: copying or reusing the same Japanese text across different keys, or repeating the short user input keywords verbatim.',
     detailRules,
     'Return ONLY valid JSON with this exact schema:',
     '{"variants":{"flux":"...","gemini":"...","alibaba":"...","general":"..."},"ja_variants":{"flux":"...","gemini":"...","alibaba":"...","general":"..."},"title_ja":"Short Japanese title (8-22 chars)","tags":["JapaneseTag1","JapaneseTag2","JapaneseTag3"]}',
@@ -30631,13 +30707,42 @@ async function generateVaultPrompt() {
 
     const jObj = (parsed && parsed.ja_variants && typeof parsed.ja_variants === 'object') ? parsed.ja_variants : {};
     const jGeneral = jObj.general || jObj.generic || '';
-    const fallbackJa = String(jGeneral || jObj.flux || jObj.gemini || jObj.alibaba || parsed?.translation_ja || '').trim();
     vaultGenState.jaVariants = {
-      flux: String(jObj.flux || fallbackJa).trim(),
-      gemini: String(jObj.gemini || fallbackJa).trim(),
-      alibaba: String(jObj.alibaba || fallbackJa).trim(),
-      general: String(jGeneral || fallbackJa).trim()
+      flux: String(jObj.flux || '').trim(),
+      gemini: String(jObj.gemini || '').trim(),
+      alibaba: String(jObj.alibaba || '').trim(),
+      general: String(jGeneral || '').trim()
     };
+
+    // Detect any missing or erroneously duplicated ja_variants (where English prompts differ) and re-translate accurately
+    const keysToFix = [];
+    const seenJaToEn = new Map();
+    for (const k of VAULT_VARIANT_KEYS) {
+      const enVal = vaultGenState.variants[k] || '';
+      if (!enVal) continue;
+      const jaVal = vaultGenState.jaVariants[k] || '';
+      if (!jaVal) {
+        keysToFix.push(k);
+      } else if (seenJaToEn.has(jaVal) && seenJaToEn.get(jaVal) !== enVal) {
+        keysToFix.push(k);
+      } else {
+        seenJaToEn.set(jaVal, enVal);
+      }
+    }
+    if (keysToFix.length > 0 && typeof translateVault4VariantsToJapaneseRaw === 'function') {
+      try {
+        const subset = {};
+        keysToFix.forEach(k => { subset[k] = vaultGenState.variants[k]; });
+        const fixedRes = await translateVault4VariantsToJapaneseRaw(subset);
+        keysToFix.forEach(k => {
+          if (fixedRes.jaVariants && fixedRes.jaVariants[k]) {
+            vaultGenState.jaVariants[k] = fixedRes.jaVariants[k];
+          }
+        });
+      } catch (fixErr) {
+        console.warn('Per-variant ja translation repair skipped:', fixErr);
+      }
+    }
 
     const titleJa = (parsed?.title_ja || keywords.slice(0, 22)).trim();
     const tagsArr = Array.isArray(parsed?.tags)
@@ -38486,6 +38591,59 @@ async function translateEnglishPromptToJapaneseRaw(englishPrompt) {
   return { text, provider: res?.provider || 'gemini' };
 }
 
+async function translateVault4VariantsToJapaneseRaw(variantsObj) {
+  const entries = {};
+  for (const k of VAULT_VARIANT_KEYS) {
+    const v = String((variantsObj && variantsObj[k]) || '').trim();
+    if (v) entries[k] = v;
+  }
+  const keys = Object.keys(entries);
+  if (!keys.length) throw new Error('翻訳元の英語プロンプトが見つかりません');
+
+  const schemaExample = {};
+  keys.forEach(k => { schemaExample[k] = 'faithful Japanese translation of this specific English prompt'; });
+  const sysPrompt = [
+    'You are a professional Japanese translator specializing in AI image-generation prompts.',
+    'You will receive a JSON object mapping provider keys (e.g. "flux", "gemini", "alibaba", "general") to English image prompts.',
+    'Translate EACH provider\'s English prompt INDEPENDENTLY and FAITHFULLY into natural, complete Japanese.',
+    'CRITICAL: Different provider keys may describe completely different scenes, locations, clothing, lighting, or camera details. You MUST translate each key\'s exact English text separately. NEVER copy, merge, or reuse a translation from another key.',
+    'Preserve all visual details, subjects, environments, lighting, camera/lens nuances, clothing, textures, and mood.',
+    'Return ONLY valid JSON with this exact schema: ' + JSON.stringify({ ja_variants: schemaExample }),
+    'Do not output markdown code fences or any commentary outside the JSON object.'
+  ].join('\n');
+
+  const res = await callPromptOptimizationTextLLM({
+    systemPrompt: sysPrompt,
+    userPrompt: JSON.stringify({ variants: entries }, null, 2),
+    temperature: 0.2,
+    maxOutputTokens: 2200,
+    jsonMode: true,
+    timeoutMs: 45000
+  });
+  const rawText = String(res?.text || '').trim();
+  let parsed = null;
+  try {
+    const cleaned = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
+    parsed = JSON.parse(cleaned);
+  } catch (_) {
+    const m = rawText.match(/\{[\s\S]*\}/);
+    if (m) {
+      try { parsed = JSON.parse(m[0]); } catch (__) {}
+    }
+  }
+  const jObj = (parsed && parsed.ja_variants && typeof parsed.ja_variants === 'object')
+    ? parsed.ja_variants
+    : (parsed && typeof parsed === 'object' ? parsed : {});
+
+  const out = {};
+  for (const k of keys) {
+    const rawVal = k === 'general' ? (jObj.general || jObj.generic || '') : (jObj[k] || '');
+    const cleanedVal = String(rawVal || '').replace(/^["'`「]+|["'`」]+$/g, '').trim();
+    if (cleanedVal) out[k] = cleanedVal;
+  }
+  return { jaVariants: out, provider: res?.provider || 'gemini' };
+}
+
 async function translateVaultItemToJapanese(id, btnEl, variantKey = '') {
   const item = (appState.promptVault || []).find(x => x.id === id);
   if (!item) return;
@@ -38507,29 +38665,63 @@ async function translateVaultItemToJapanese(id, btnEl, variantKey = '') {
   const origText = btnEl ? btnEl.textContent : '';
   if (btnEl) {
     btnEl.disabled = true;
-    btnEl.textContent = '翻訳中…';
+    btnEl.textContent = hasVariants ? '4種翻訳中…' : '翻訳中…';
   }
   try {
-    const res = await translateEnglishPromptToJapaneseRaw(srcEn);
-    // Preserve previous short keyword memo into sourceMemo if sourceMemo is empty
-    if (!item.sourceMemo && item.memoJa && String(item.memoJa).trim() && String(item.memoJa).trim().length <= 60 && String(item.memoJa).trim() !== res.text.trim()) {
-      item.sourceMemo = String(item.memoJa).trim();
-    }
-    if (hasVariants && targetTab) {
-      if (!item.jaVariants || typeof item.jaVariants !== 'object') item.jaVariants = {};
-      item.jaVariants[targetTab] = res.text;
-      if (!item.memoJa || targetTab === 'general' || !item.jaVariants.general) {
-        item.memoJa = res.text;
+    if (hasVariants) {
+      const availKeys = VAULT_VARIANT_KEYS.filter(k => !!(item.variants[k] && String(item.variants[k]).trim()));
+      let translatedMap = {};
+      let usedProvider = 'gemini';
+      let batchSuccess = false;
+      try {
+        const batchRes = await translateVault4VariantsToJapaneseRaw(item.variants);
+        translatedMap = batchRes.jaVariants || {};
+        usedProvider = batchRes.provider || 'gemini';
+        batchSuccess = Object.keys(translatedMap).length > 0;
+      } catch (batchErr) {
+        console.warn('Batch 4-variant Japanese translation failed, falling back to active tab:', batchErr);
       }
+
+      // Fill any missing key (or fallback to active tab if batch failed)
+      const missingKeys = batchSuccess
+        ? availKeys.filter(k => !translatedMap[k])
+        : (targetTab ? [targetTab] : []);
+      for (const mk of missingKeys) {
+        const singleRes = await translateEnglishPromptToJapaneseRaw(item.variants[mk]);
+        translatedMap[mk] = singleRes.text;
+        usedProvider = singleRes.provider || usedProvider;
+      }
+
+      if (!item.sourceMemo && item.memoJa && String(item.memoJa).trim() && String(item.memoJa).trim().length <= 60) {
+        item.sourceMemo = String(item.memoJa).trim();
+      }
+      if (!item.jaVariants || typeof item.jaVariants !== 'object') item.jaVariants = {};
+      for (const k of Object.keys(translatedMap)) {
+        if (translatedMap[k]) item.jaVariants[k] = translatedMap[k];
+      }
+      item.memoJa = item.jaVariants.general || item.jaVariants[targetTab] || item.jaVariants.flux || item.jaVariants.gemini || item.jaVariants.alibaba || '';
+      item.updatedAt = Date.now();
+      saveMeta();
+      renderPromptVault();
+      const provLbl = usedProvider === 'alibaba' ? 'Alibaba' : 'Gemini';
+      const updatedCount = Object.keys(translatedMap).length;
+      const tabHint = targetTab ? ` [${({ flux: 'FLUX', gemini: 'Gemini', alibaba: 'Alibaba', general: '汎用' })[targetTab] || targetTab}]` : '';
+      showToast(updatedCount > 1
+        ? `${updatedCount}プロバイダ分の日本語訳を個別に再生成しました（${provLbl}）`
+        : `日本語訳を再生成しました${tabHint}（${provLbl}）`
+      );
     } else {
+      const res = await translateEnglishPromptToJapaneseRaw(srcEn);
+      if (!item.sourceMemo && item.memoJa && String(item.memoJa).trim() && String(item.memoJa).trim().length <= 60 && String(item.memoJa).trim() !== res.text.trim()) {
+        item.sourceMemo = String(item.memoJa).trim();
+      }
       item.memoJa = res.text;
+      item.updatedAt = Date.now();
+      saveMeta();
+      renderPromptVault();
+      const provLbl = res.provider === 'alibaba' ? 'Alibaba' : 'Gemini';
+      showToast(`日本語訳を再生成しました（${provLbl}）`);
     }
-    item.updatedAt = Date.now();
-    saveMeta();
-    renderPromptVault();
-    const provLbl = res.provider === 'alibaba' ? 'Alibaba' : 'Gemini';
-    const tabHint = targetTab ? ` [${({ flux: 'FLUX', gemini: 'Gemini', alibaba: 'Alibaba', general: '汎用' })[targetTab] || targetTab}]` : '';
-    showToast(`日本語訳を再生成しました${tabHint}（${provLbl}）`);
   } catch (err) {
     showToast(err?.message || '日本語訳の生成に失敗しました', true);
     if (btnEl) {
@@ -38541,8 +38733,33 @@ async function translateVaultItemToJapanese(id, btnEl, variantKey = '') {
 
 async function autoFillVaultItemJapaneseTranslation(id) {
   const item = (appState.promptVault || []).find(x => x.id === id);
-  if (!item || (item.memoJa && item.memoJa.trim())) return;
-  const srcEn = item.promptEn || (item.variants && (item.variants.general || item.variants.flux || item.variants.gemini || item.variants.alibaba)) || '';
+  if (!item) return;
+  const hasVariants = !!(item.variants && Object.keys(item.variants).length > 0);
+  if (hasVariants) {
+    const availKeys = VAULT_VARIANT_KEYS.filter(k => !!(item.variants[k] && String(item.variants[k]).trim()));
+    const missing = {};
+    availKeys.forEach(k => {
+      if (!(item.jaVariants && item.jaVariants[k] && String(item.jaVariants[k]).trim())) {
+        missing[k] = item.variants[k];
+      }
+    });
+    if (!Object.keys(missing).length) return;
+    try {
+      const res = await translateVault4VariantsToJapaneseRaw(missing);
+      if (res?.jaVariants && Object.keys(res.jaVariants).length) {
+        if (!item.jaVariants || typeof item.jaVariants !== 'object') item.jaVariants = {};
+        Object.assign(item.jaVariants, res.jaVariants);
+        item.memoJa = item.jaVariants.general || item.jaVariants.flux || item.jaVariants.gemini || item.jaVariants.alibaba || item.memoJa || '';
+        saveMeta();
+        if (appState.view === 'vault') renderPromptVault();
+      }
+    } catch (err) {
+      console.warn('Background 4-variant Japanese translation skipped:', err);
+    }
+    return;
+  }
+  if (item.memoJa && item.memoJa.trim()) return;
+  const srcEn = item.promptEn || '';
   if (!srcEn) return;
   try {
     const res = await translateEnglishPromptToJapaneseRaw(srcEn);
@@ -41023,6 +41240,8 @@ const liquify_state = {
   panX: 0,
   panY: 0,
   panMode: false,
+  expandedView: false,
+  wasPinchGesture: false,
   comparing: false,
   undoStack: [],
   redoStack: [],
@@ -41093,13 +41312,17 @@ async function liquify_openModal() {
     liquify_state.panX = 0;
     liquify_state.panY = 0;
     liquify_state.panMode = false;
+    liquify_state.expandedView = false;
+    liquify_state.wasPinchGesture = false;
     liquify_state.comparing = false;
     liquify_state.open = true;
 
     const mCtx = maskCanvas.getContext('2d');
     mCtx.clearRect(0, 0, workW, workH);
 
+    modal.classList.remove('is-expanded');
     modal.classList.add('open');
+    liquify_updateExpandedUI();
     document.body.style.overflow = 'hidden';
 
     liquify_bindEvents();
@@ -41117,13 +41340,36 @@ async function liquify_openModal() {
 function liquify_closeModal() {
   liquify_stopHoldTimer();
   const modal = document.getElementById('liquifyModal');
-  if (modal) modal.classList.remove('open');
+  if (modal) {
+    modal.classList.remove('open');
+    modal.classList.remove('is-expanded');
+  }
   const ring = document.getElementById('liquify_cursorRing');
   if (ring) ring.style.display = 'none';
   document.body.style.overflow = '';
   liquify_state.open = false;
+  liquify_state.expandedView = false;
   liquify_state.pointers.clear();
   liquify_state.drawing = false;
+}
+
+function liquify_updateExpandedUI() {
+  const modal = document.getElementById('liquifyModal');
+  const btn = document.getElementById('liquify_expandBtn');
+  if (modal) modal.classList.toggle('is-expanded', !!liquify_state.expandedView);
+  if (btn) {
+    btn.classList.toggle('active', !!liquify_state.expandedView);
+    btn.textContent = liquify_state.expandedView ? '⛶ 閉じる' : '⛶ 大きく表示';
+    btn.title = liquify_state.expandedView ? '下部ツールバーを再表示' : '下部ツールバーを折りたたんで画像を大きく表示';
+  }
+}
+
+function liquify_toggleExpandedView(forceState) {
+  liquify_state.expandedView = (typeof forceState === 'boolean') ? forceState : !liquify_state.expandedView;
+  liquify_updateExpandedUI();
+  requestAnimationFrame(() => {
+    if (liquify_state.open) liquify_fitStage();
+  });
 }
 
 function liquify_fitStage() {
@@ -41131,9 +41377,9 @@ function liquify_fitStage() {
   const stage = document.getElementById('liquify_stageWrap');
   const canvas = document.getElementById('liquify_canvas');
   if (!vp || !stage || !canvas || !liquify_state.workW || !liquify_state.workH) return;
-  const pad = 16;
+  const pad = 6;
   const availW = Math.max(120, vp.clientWidth - pad * 2);
-  const availH = Math.max(120, vp.clientHeight - pad * 2 - 34);
+  const availH = Math.max(120, vp.clientHeight - pad * 2);
   const fitScale = Math.min(availW / liquify_state.workW, availH / liquify_state.workH);
   const cssW = Math.max(60, Math.round(liquify_state.workW * fitScale));
   const cssH = Math.max(60, Math.round(liquify_state.workH * fitScale));
@@ -41173,6 +41419,8 @@ function liquify_updateZoomUI() {
   });
   const panBtn = document.getElementById('liquify_panModeBtn');
   if (panBtn) panBtn.classList.toggle('active', !!liquify_state.panMode);
+  const hint = document.getElementById('liquify_panTapHint');
+  if (hint) hint.classList.toggle('visible', !!liquify_state.panMode);
 }
 
 const LIQUIFY_TOOL_GUIDES = {
@@ -41637,6 +41885,7 @@ function liquify_bindEvents() {
     liquify_state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
     if (liquify_state.pointers.size === 2) {
+      liquify_state.wasPinchGesture = true;
       liquify_stopHoldTimer();
       if (liquify_state.drawing && liquify_state.strokeDirty) {
         liquify_pushSnapshot();
@@ -41655,7 +41904,8 @@ function liquify_bindEvents() {
     }
 
     if (liquify_state.panMode) {
-      liquify_state.panDragStart = { x: e.clientX, y: e.clientY, panX: liquify_state.panX, panY: liquify_state.panY };
+      liquify_state.wasPinchGesture = false;
+      liquify_state.panDragStart = { x: e.clientX, y: e.clientY, panX: liquify_state.panX, panY: liquify_state.panY, moved: false };
       return;
     }
 
@@ -41693,8 +41943,13 @@ function liquify_bindEvents() {
     }
 
     if (liquify_state.panMode && liquify_state.panDragStart) {
-      liquify_state.panX = liquify_state.panDragStart.panX + (e.clientX - liquify_state.panDragStart.x);
-      liquify_state.panY = liquify_state.panDragStart.panY + (e.clientY - liquify_state.panDragStart.y);
+      const dxPan = e.clientX - liquify_state.panDragStart.x;
+      const dyPan = e.clientY - liquify_state.panDragStart.y;
+      if (Math.hypot(dxPan, dyPan) > 6) {
+        liquify_state.panDragStart.moved = true;
+      }
+      liquify_state.panX = liquify_state.panDragStart.panX + dxPan;
+      liquify_state.panY = liquify_state.panDragStart.panY + dyPan;
       liquify_applyTransform();
       return;
     }
@@ -41734,8 +41989,14 @@ function liquify_bindEvents() {
   const endPointer = (e) => {
     liquify_state.pointers.delete(e.pointerId);
     if (liquify_state.pointers.size === 0) {
+      const panInfo = liquify_state.panDragStart;
+      const wasPinch = liquify_state.wasPinchGesture;
       liquify_stopHoldTimer();
       liquify_state.panDragStart = null;
+      liquify_state.wasPinchGesture = false;
+      if (e.type === 'pointerup' && liquify_state.panMode && panInfo && !panInfo.moved && !wasPinch) {
+        liquify_toggleExpandedView();
+      }
       if (liquify_state.drawing) {
         liquify_state.drawing = false;
         liquify_state.lastCanvasPt = null;
