@@ -7196,6 +7196,184 @@ textarea.input-field {
   border-color: rgba(52, 211, 153, 0.55);
   color: #a7f3d0;
 }
+.beauty_rpPulidHint {
+  font-size: 0.67rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+  line-height: 1.4;
+}
+.beauty_rpLoraScaleBox {
+  display: none;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.22);
+}
+.beauty_rpLoraScaleBox.visible {
+  display: block;
+}
+.beauty_rpLoraScalePresets {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+}
+.beauty_rpScalePresetBtn {
+  flex: 1;
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.55);
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.beauty_rpScalePresetBtn.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.6);
+  color: #bae6fd;
+}
+.beauty_faceProtectBox {
+  margin-top: 8px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(15, 23, 42, 0.55);
+}
+.beauty_faceProtectHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.beauty_faceProtectLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  cursor: pointer;
+  user-select: none;
+}
+.beauty_faceProtectToggle {
+  width: 16px;
+  height: 16px;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+.beauty_faceProtectBadge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+}
+.beauty_faceProtectBadge.off {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.3);
+  color: var(--text-muted);
+}
+.beauty_faceProtectBody {
+  display: none;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.22);
+}
+.beauty_faceProtectBody.visible {
+  display: block;
+}
+.beauty_faceSliderRow {
+  margin-bottom: 7px;
+}
+.beauty_faceSliderRow:last-of-type {
+  margin-bottom: 8px;
+}
+.beauty_faceSliderHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.71rem;
+  color: #cbd5e1;
+  margin-bottom: 2px;
+}
+.beauty_faceSliderVal {
+  font-weight: 700;
+  color: #7dd3fc;
+  font-variant-numeric: tabular-nums;
+}
+.beauty_faceRange {
+  width: 100%;
+  accent-color: #38bdf8;
+}
+.beauty_facePosRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.beauty_facePosBtn.active {
+  background: rgba(245, 158, 11, 0.22) !important;
+  border-color: rgba(251, 191, 36, 0.75) !important;
+  color: #fde68a !important;
+}
+.beauty_facePosHint {
+  font-size: 0.67rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+  line-height: 1.4;
+}
+.beauty_faceGuideOverlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  touch-action: none;
+  cursor: move;
+}
+.beauty_faceGuideOverlay.visible {
+  display: block;
+  pointer-events: auto;
+  background: rgba(15, 23, 42, 0.14);
+}
+.beauty_faceGuideEllipse {
+  position: absolute;
+  border: 2px dashed rgba(56, 189, 248, 0.95);
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.14);
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.65), inset 0 0 14px rgba(56, 189, 248, 0.25);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.beauty_faceGuideCenterDot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #38bdf8;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.beauty_faceGuideBanner {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(56, 189, 248, 0.65);
+  color: #bae6fd;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
 .myChar_editorPanel {
   margin-bottom: 0;
   padding: 10px 12px;
@@ -9816,6 +9994,22 @@ textarea.input-field {
                 <button type="button" id="beauty_rpLoraToggle" class="beauty_rpToggleChip active" onclick="beauty_toggleRpOpt('lora')">3段LoRA: ON</button>
                 <button type="button" id="beauty_rpPulidToggle" class="beauty_rpToggleChip active" onclick="beauty_toggleRpOpt('pulid')">PuLID-Flux (顔ID維持): ON</button>
               </div>
+              <div id="beauty_rpPulidHint" class="beauty_rpPulidHint">
+                ※ 美顔補正ではPuLID強度を自動抑制（0.65〜0.75 / end_at 0.68）して表情の硬直を防ぎます。顔保護ON時はOFFでも可。
+              </div>
+              <div id="beauty_rpLoraScaleBox" class="beauty_rpLoraScaleBox visible">
+                <div class="beauty_rpSliderHead">
+                  <label for="beauty_rpLoraScaleSlider">LoRA適用倍率（美顔補正専用・設定値は維持）</label>
+                  <span id="beauty_rpLoraScaleVal" class="beauty_rpSliderVal">65%</span>
+                </div>
+                <input type="range" id="beauty_rpLoraScaleSlider" class="beauty_rpRange" min="30" max="100" step="5" value="65" oninput="beauty_onRpLoraScaleInput(this.value)">
+                <div class="beauty_rpLoraScalePresets" id="beauty_rpLoraScalePresets">
+                  <button type="button" class="beauty_rpScalePresetBtn" data-scale="50" onclick="beauty_onRpLoraScaleInput(50)">50%</button>
+                  <button type="button" class="beauty_rpScalePresetBtn active" data-scale="65" onclick="beauty_onRpLoraScaleInput(65)">65% (推奨)</button>
+                  <button type="button" class="beauty_rpScalePresetBtn" data-scale="75" onclick="beauty_onRpLoraScaleInput(75)">75%</button>
+                  <button type="button" class="beauty_rpScalePresetBtn" data-scale="100" onclick="beauty_onRpLoraScaleInput(100)">100%</button>
+                </div>
+              </div>
             </div>
 
             <div class="beauty_diagRow">
@@ -9871,6 +10065,11 @@ textarea.input-field {
                 <div id="beauty_abLeftBadge" class="ab-badge ab-badge-left">Before</div>
                 <div id="beauty_abRightBadge" class="ab-badge ab-badge-right">After (100%)</div>
                 <div id="beauty_abZoomHint" class="ab-zoom-hint">左右ドラッグで比較（200% / 300% 拡大可）</div>
+                <div id="beauty_faceGuideOverlay" class="beauty_faceGuideOverlay" aria-hidden="true">
+                  <div class="beauty_faceGuideBanner">顔エリアをドラッグして保護位置を調整</div>
+                  <div id="beauty_faceGuideEllipse" class="beauty_faceGuideEllipse"></div>
+                  <div id="beauty_faceGuideCenterDot" class="beauty_faceGuideCenterDot"></div>
+                </div>
               </div>
 
               <div class="ab-controls-bar" style="margin-top:8px;">
@@ -9891,6 +10090,46 @@ textarea.input-field {
                   <span id="beauty_strengthVal" class="beauty_strengthVal">100%</span>
                 </div>
                 <input type="range" id="beauty_strengthSlider" class="beauty_strengthRange" min="0" max="100" step="1" value="100" oninput="beauty_onStrengthInput(this.value)">
+              </div>
+
+              <div class="beauty_faceProtectBox" id="beauty_faceProtectBox">
+                <div class="beauty_faceProtectHead">
+                  <label class="beauty_faceProtectLabel" for="beauty_faceProtectToggle">
+                    <input type="checkbox" id="beauty_faceProtectToggle" class="beauty_faceProtectToggle" onchange="beauty_onFaceProtectToggle(this.checked)">
+                    <span>😊 顔・表情を元画像で保護（フェザー合成）</span>
+                  </label>
+                  <span id="beauty_faceProtectBadge" class="beauty_faceProtectBadge off">OFF</span>
+                </div>
+                <div id="beauty_faceProtectBody" class="beauty_faceProtectBody">
+                  <div class="beauty_faceSliderRow">
+                    <div class="beauty_faceSliderHead">
+                      <label for="beauty_faceStrengthSlider">保護強度</label>
+                      <span id="beauty_faceStrengthVal" class="beauty_faceSliderVal">95%</span>
+                    </div>
+                    <input type="range" id="beauty_faceStrengthSlider" class="beauty_faceRange" min="0" max="100" step="1" value="95" oninput="beauty_onFaceStrengthInput(this.value)">
+                  </div>
+                  <div class="beauty_faceSliderRow">
+                    <div class="beauty_faceSliderHead">
+                      <label for="beauty_faceSizeSlider">保護範囲サイズ</label>
+                      <span id="beauty_faceSizeVal" class="beauty_faceSliderVal">100%</span>
+                    </div>
+                    <input type="range" id="beauty_faceSizeSlider" class="beauty_faceRange" min="50" max="180" step="5" value="100" oninput="beauty_onFaceSizeInput(this.value)">
+                  </div>
+                  <div class="beauty_faceSliderRow">
+                    <div class="beauty_faceSliderHead">
+                      <label for="beauty_faceFeatherSlider">境界のぼかし（フェザー幅）</label>
+                      <span id="beauty_faceFeatherVal" class="beauty_faceSliderVal">35%</span>
+                    </div>
+                    <input type="range" id="beauty_faceFeatherSlider" class="beauty_faceRange" min="10" max="60" step="1" value="35" oninput="beauty_onFaceFeatherInput(this.value)">
+                  </div>
+                  <div class="beauty_facePosRow">
+                    <button type="button" id="beauty_faceAdjustPosBtn" class="btn btn-outline btn-xs beauty_facePosBtn" onclick="beauty_toggleFaceAdjustMode()">🎯 保護位置を調整</button>
+                    <button type="button" id="beauty_faceResetPosBtn" class="btn btn-outline btn-xs" onclick="beauty_resetFaceBoxToAuto()">↺ 自動位置に戻す</button>
+                  </div>
+                  <div id="beauty_facePosHint" class="beauty_facePosHint">
+                    自動検出した顔位置に楕円フェザーマスクを適用中です。ズレがある場合は「保護位置を調整」でドラッグ移動できます。
+                  </div>
+                </div>
               </div>
 
               <div class="beauty_resultActions">
@@ -37144,6 +37383,8 @@ const BEAUTY_RP_DENOISE_BY_LEVEL = {
   strong: 0.55
 };
 
+const BEAUTY_DEFAULT_FACE_BOX = Object.freeze({ x: 0.5, y: 0.27, w: 0.24, h: 0.28 });
+
 const beauty_state = {
   selected: new Set(),
   level: 'standard',
@@ -37152,20 +37393,32 @@ const beauty_state = {
   engine: 'nb3',
   rpDenoise: 0.42,
   rpUseLora: true,
+  rpLoraScale: 65,
   rpUsePulid: true,
   lastRunEngine: 'nb3',
   lastRunDenoise: 0.42,
   sceneDescCache: { key: '', desc: '' },
+  faceBoxCache: { key: '', box: null },
   busy: false,
   diagnosing: false,
   composition: null,
   strength: 100,
+  faceProtectEnabled: false,
+  faceProtectStrength: 95,
+  faceProtectSize: 100,
+  faceProtectFeather: 35,
+  faceBox: { ...BEAUTY_DEFAULT_FACE_BOX },
+  faceBoxSource: 'default',
+  faceAdjustMode: false,
+  faceGuideDragBound: false,
   beforeDataUrl: '',
   afterDataUrl: '',
   beforeImg: null,
   afterImg: null,
   previewCanvas: null,
   previewCtx: null,
+  faceMaskCanvas: null,
+  faceMaskCtx: null,
   blendRafId: 0,
   abController: null
 };
@@ -37200,6 +37453,21 @@ function beauty_toggleRpOpt(key) {
   beauty_updateEngineUI();
 }
 
+function beauty_onRpLoraScaleInput(val) {
+  const num = Math.max(30, Math.min(100, Math.round(Number(val) || 65)));
+  beauty_state.rpLoraScale = num;
+  const slider = document.getElementById('beauty_rpLoraScaleSlider');
+  const valEl = document.getElementById('beauty_rpLoraScaleVal');
+  if (slider) slider.value = String(num);
+  if (valEl) valEl.textContent = `${num}%`;
+  const presets = document.getElementById('beauty_rpLoraScalePresets');
+  if (presets) {
+    presets.querySelectorAll('.beauty_rpScalePresetBtn[data-scale]').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.getAttribute('data-scale')) === num);
+    });
+  }
+}
+
 function beauty_updateEngineUI() {
   const row = document.getElementById('beauty_engineRow');
   if (row) {
@@ -37226,6 +37494,20 @@ function beauty_updateEngineUI() {
     pulidBtn.classList.toggle('active', !!beauty_state.rpUsePulid);
     pulidBtn.textContent = `PuLID-Flux (顔ID維持): ${beauty_state.rpUsePulid ? 'ON' : 'OFF'}`;
   }
+  const loraScaleBox = document.getElementById('beauty_rpLoraScaleBox');
+  if (loraScaleBox) {
+    loraScaleBox.classList.toggle('visible', !!beauty_state.rpUseLora);
+  }
+  const loraScaleSlider = document.getElementById('beauty_rpLoraScaleSlider');
+  const loraScaleVal = document.getElementById('beauty_rpLoraScaleVal');
+  if (loraScaleSlider) loraScaleSlider.value = String(beauty_state.rpLoraScale);
+  if (loraScaleVal) loraScaleVal.textContent = `${beauty_state.rpLoraScale}%`;
+  const loraPresets = document.getElementById('beauty_rpLoraScalePresets');
+  if (loraPresets) {
+    loraPresets.querySelectorAll('.beauty_rpScalePresetBtn[data-scale]').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.getAttribute('data-scale')) === Number(beauty_state.rpLoraScale));
+    });
+  }
 
   const noteEl = document.getElementById('beauty_engineNote');
   if (noteEl) {
@@ -37247,12 +37529,16 @@ function beauty_resetComparisonState() {
   const resultArea = document.getElementById('beauty_resultArea');
   if (resultArea) resultArea.classList.remove('visible');
   beauty_setCompareFocusMode(false);
+  beauty_state.faceAdjustMode = false;
+  beauty_updateFaceGuideOverlay();
   beauty_state.beforeDataUrl = '';
   beauty_state.afterDataUrl = '';
   beauty_state.beforeImg = null;
   beauty_state.afterImg = null;
   beauty_state.previewCanvas = null;
   beauty_state.previewCtx = null;
+  beauty_state.faceMaskCanvas = null;
+  beauty_state.faceMaskCtx = null;
   beauty_state.strength = 100;
   const debugDetails = document.getElementById('beauty_debugPromptDetails');
   if (debugDetails) debugDetails.open = false;
@@ -37474,8 +37760,9 @@ async function beauty_runAutoDiagnose() {
       '- If composition is "no_person", return recommended_options: [].',
       '- Only include "teeth_white" if teeth are visibly shown and noticeably yellow.',
       '- Write "summary_ja" in concise natural Japanese (1 to 2 short sentences, max 90 Japanese characters) explaining the composition and the 2-3 highest-priority retouch points.',
+      '- Also estimate "face_box" for the main human subject face (forehead to chin, cheek to cheek) using normalized 0.0-1.0 coordinates: {"x": center_x, "y": center_y, "w": box_width, "h": box_height}. Return null if composition is "no_person" or no face is visible.',
       'Output JSON schema:',
-      '{"composition":"face_closeup|bust_up|upper_body|full_body|no_person","summary_ja":"...","recommended_options":["..."]}'
+      '{"composition":"face_closeup|bust_up|upper_body|full_body|no_person","summary_ja":"...","recommended_options":["..."],"face_box":{"x":0.5,"y":0.28,"w":0.22,"h":0.26}}'
     ].join('\n');
 
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -37514,6 +37801,9 @@ async function beauty_runAutoDiagnose() {
     beauty_state.composition = comp;
     beauty_state.selected.clear();
     filteredRecs.forEach(id => beauty_state.selected.add(id));
+    if (comp !== 'no_person' && parsed.face_box) {
+      beauty_cacheFaceBoxForImage(srcUrl, parsed.face_box);
+    }
 
     const diagBox = document.getElementById('beauty_diagBox');
     const compBadge = document.getElementById('beauty_compBadge');
@@ -37650,15 +37940,52 @@ function beauty_makeImageCacheKey(dataUrl) {
   return `${s.length}:${s.slice(0, 48)}:${s.slice(-48)}`;
 }
 
+function beauty_sanitizeFaceBox(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const x = Number(raw.x);
+  const y = Number(raw.y);
+  const w = Number(raw.w);
+  const h = Number(raw.h);
+  if (![x, y, w, h].every(Number.isFinite)) return null;
+  if (w <= 0.02 || h <= 0.02) return null;
+  return {
+    x: Math.max(0.05, Math.min(0.95, x)),
+    y: Math.max(0.05, Math.min(0.95, y)),
+    w: Math.max(0.08, Math.min(0.85, w)),
+    h: Math.max(0.08, Math.min(0.85, h))
+  };
+}
+
+function beauty_cacheFaceBoxForImage(baseDataUrl, rawBox) {
+  const clean = beauty_sanitizeFaceBox(rawBox);
+  if (!clean) return null;
+  const key = beauty_makeImageCacheKey(baseDataUrl);
+  beauty_state.faceBoxCache = { key, box: clean };
+  return clean;
+}
+
+function beauty_getCachedFaceBox(baseDataUrl) {
+  const key = beauty_makeImageCacheKey(baseDataUrl);
+  if (beauty_state.faceBoxCache && beauty_state.faceBoxCache.key === key && beauty_state.faceBoxCache.box) {
+    return { ...beauty_state.faceBoxCache.box };
+  }
+  return null;
+}
+
 async function beauty_getSceneDescriptionForFlux(baseDataUrl) {
   const cacheKey = beauty_makeImageCacheKey(baseDataUrl);
-  if (beauty_state.sceneDescCache.key === cacheKey && beauty_state.sceneDescCache.desc) {
+  if (
+    beauty_state.sceneDescCache.key === cacheKey &&
+    beauty_state.sceneDescCache.desc &&
+    beauty_state.faceBoxCache.key === cacheKey &&
+    beauty_state.faceBoxCache.box
+  ) {
     return beauty_state.sceneDescCache.desc;
   }
 
   const fallbackDesc = 'A candid, natural photorealistic portrait photograph of the same person in the same pose, outfit, lighting, and background setting';
   const apiKey = (typeof getActiveApiKey === 'function' ? getActiveApiKey('gemini') : appState.geminiApiKey || '').trim();
-  if (!apiKey) return fallbackDesc;
+  if (!apiKey) return beauty_state.sceneDescCache.key === cacheKey && beauty_state.sceneDescCache.desc ? beauty_state.sceneDescCache.desc : fallbackDesc;
 
   try {
     const resizedUrl = await beauty_downscaleDataUrlToJpeg(baseDataUrl, 768, 0.84);
@@ -37671,12 +37998,20 @@ async function beauty_getSceneDescriptionForFlux(baseDataUrl) {
         parts: [
           { inlineData: { mimeType: m[1], data: m[2] } },
           {
-            text: 'Describe this portrait photograph in 1 to 2 concise English sentences for an image-to-image diffusion prompt: include subject appearance, hair, pose, outfit (color/type), framing, lighting, and background. Do NOT mention flaws or give edit commands. Output ONLY the plain English description.'
+            text: [
+              'Analyze this portrait photograph and return ONLY valid JSON.',
+              '1. "description": 1 to 2 concise English sentences for an image-to-image diffusion prompt describing the subject appearance, natural expression, hair, pose, exact outfit (color/type/coverage), framing, warm/ambient lighting, and background. Do NOT mention flaws or give edit commands.',
+              '2. "face_box": normalized 0.0-1.0 bounding box of the main subject face (forehead to chin, cheek to cheek) as {"x": center_x, "y": center_y, "w": box_width, "h": box_height}, or null if no human face is visible.',
+              'Output JSON schema: {"description":"...","face_box":{"x":0.5,"y":0.28,"w":0.22,"h":0.26}}'
+            ].join('\n')
           }
         ]
       }],
       safetySettings: typeof GEMINI_RELAXED_SAFETY_SETTINGS !== 'undefined' ? GEMINI_RELAXED_SAFETY_SETTINGS : undefined,
-      generationConfig: { temperature: 0.2 }
+      generationConfig: {
+        temperature: 0.2,
+        responseMimeType: 'application/json'
+      }
     };
 
     const data = await safeFetchJson(endpoint, {
@@ -37685,11 +38020,24 @@ async function beauty_getSceneDescriptionForFlux(baseDataUrl) {
       body: JSON.stringify(reqBody)
     }, 'gemini', 35000);
 
-    const desc = (data?.candidates?.[0]?.content?.parts || [])
+    const rawText = (data?.candidates?.[0]?.content?.parts || [])
       .map(p => p?.text || '')
       .join(' ')
-      .replace(/\s+/g, ' ')
       .trim();
+
+    let desc = '';
+    if (rawText) {
+      try {
+        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+        const parsed = JSON.parse(cleaned);
+        desc = String(parsed.description || '').replace(/\s+/g, ' ').trim();
+        if (parsed.face_box) {
+          beauty_cacheFaceBoxForImage(baseDataUrl, parsed.face_box);
+        }
+      } catch (_) {
+        desc = rawText.replace(/\s+/g, ' ').trim();
+      }
+    }
 
     if (desc) {
       beauty_state.sceneDescCache = { key: cacheKey, desc };
@@ -37701,7 +38049,7 @@ async function beauty_getSceneDescriptionForFlux(baseDataUrl) {
   } catch (e) {
     console.warn('beauty_getSceneDescriptionForFlux fallback:', e);
   }
-  return fallbackDesc;
+  return beauty_state.sceneDescCache.key === cacheKey && beauty_state.sceneDescCache.desc ? beauty_state.sceneDescCache.desc : fallbackDesc;
 }
 
 function beauty_buildFluxPrompt(sceneDesc, selectedIds, level, curveOpts = {}) {
@@ -37710,19 +38058,19 @@ function beauty_buildFluxPrompt(sceneDesc, selectedIds, level, curveOpts = {}) {
   const hipLevel = Math.max(0, Math.min(5, Math.round(Number(curveOpts.hipLevel ?? beauty_state.hipLevel) || 0)));
 
   const bustFluxMap = {
-    1: 'with a subtly lifted, softly fuller bust silhouette and natural fabric contour',
-    2: 'with a noticeably fuller, rounder bust silhouette and form-fitting fabric drape with dimensional shading',
-    3: 'with a glamorous, visibly fuller and curvier bust silhouette, body-hugging fabric tension, natural folds, and sculpted shading',
-    4: 'with a bold, magazine-editorial fuller bust and pronounced upper-body curves, form-fitting draped fabric and sculpted shadows',
-    5: 'with a maximum glamorous, voluptuous fuller bust and striking hourglass projection, form-fitting re-draped fabric and rich natural shading'
+    1: 'a subtly lifted, softly fuller bust silhouette and natural fabric contour',
+    2: 'a noticeably fuller, rounder bust silhouette and naturally fitted fabric drape with dimensional shading',
+    3: 'a visibly fuller, curvier bust silhouette with gentle body-hugging fabric tension, natural folds, and realistic shading',
+    4: 'a bold, pronounced fuller bust silhouette and defined upper-body curves with naturally stretched fabric drape and realistic shadows',
+    5: 'a maximum voluptuous fuller bust silhouette and striking hourglass upper-body projection with realistic fitted fabric folds and natural shading'
   };
 
   const hipFluxMap = {
-    1: 'with subtly rounded, smooth hip curves',
-    2: 'with noticeably fuller, curvier hips and a smooth waist-to-hip contour',
-    3: 'with glamorous, clearly fuller rounded hips and a defined hourglass waist-to-hip curve',
-    4: 'with dramatic magazine-editorial fuller hips, cinched waist, and prominent curved lower silhouette',
-    5: 'with maximum voluptuous, glamorous hip curves and a striking hourglass lower-body silhouette'
+    1: 'subtly rounded, smooth hip curves',
+    2: 'noticeably fuller, curvier hips and a smooth waist-to-hip contour',
+    3: 'clearly fuller rounded hips and a defined hourglass waist-to-hip curve',
+    4: 'prominent, fuller rounded hips, a tapered waist, and a pronounced curved lower silhouette',
+    5: 'maximum voluptuous, fuller hip curves and a striking hourglass lower-body silhouette'
   };
 
   const bodyTraits = [];
@@ -37746,16 +38094,18 @@ function beauty_buildFluxPrompt(sceneDesc, selectedIds, level, curveOpts = {}) {
   if (ids.includes('healthy_tint')) faceHairTraits.push('fresh rosy-peach healthy lip and cheek color');
 
   const styleToneMap = {
-    natural: 'Natural high-resolution candid photography, authentic skin texture, soft realistic lighting, straight undistorted background lines.',
-    standard: 'Polished commercial fashion magazine photography, crisp focus, flattering studio-balanced natural lighting, realistic fabric drape, straight undistorted background lines.',
-    strong: 'High-impact gravure and luxury editorial photography, sculpted form-fitting silhouette, impeccable lighting, ultra-detailed photorealistic textures, straight undistorted background lines.'
+    natural: "Matching the original photograph's warm natural lighting, authentic skin warmth, and lively relaxed expression, candid high-resolution photography, natural skin texture, straight undistorted background lines.",
+    standard: "Matching the original photograph's warm natural lighting, authentic skin warmth, and lively relaxed expression, natural high-resolution portrait photography, crisp realistic fabric drape, straight undistorted background lines.",
+    strong: "Matching the original photograph's warm natural lighting, authentic skin warmth, and lively relaxed expression, ultra-detailed photorealistic portrait photography with natural dimensional shading and realistic fabric texture, straight undistorted background lines."
   };
 
   const parts = [];
   const base = String(sceneDesc || '').trim().replace(/\.+$/, '');
   if (base) parts.push(`${base}.`);
   if (bodyTraits.length > 0) {
-    parts.push(`The subject features ${bodyTraits.join(', ')}, wearing the same outfit naturally fitted and draped around the enhanced curves.`);
+    parts.push(
+      `The subject has ${bodyTraits.join(', ')}, fully clothed, securely wearing the exact same outfit with modest, natural coverage matching the original garment, enhancing the silhouette through natural fabric fit, gentle tension, and realistic shadows over the existing clothing, without removing or opening the garment.`
+    );
   }
   if (faceHairTraits.length > 0) {
     parts.push(`Portrait details: ${faceHairTraits.join(', ')}.`);
@@ -37805,12 +38155,18 @@ async function beauty_runRetouchRunPod(baseDataUrl, selectedIds, activeCount) {
     try {
       const caps = await myChar_detectRunpodPulidCapabilities(podBaseUrl, null);
       if (caps && caps.supported) {
+        const basePulidW = typeof myChar_clampPulidWeight === 'function'
+          ? myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85)
+          : (Number(appState.runpodPulidWeight) || 0.85);
+        const tunedPulidWeight = Math.round(Math.min(0.75, Math.max(0.65, basePulidW * 0.85)) * 100) / 100;
+        const baseEndAt = Number(appState.runpodPulidEndAt ?? 1.0);
+        const tunedPulidEndAt = Math.round(Math.min(0.68, Math.max(0.1, Number.isFinite(baseEndAt) ? baseEndAt : 1.0)) * 100) / 100;
         pulidConfig = {
           faceImageName: uploadedName,
           pulidFile: typeof myChar_resolvePulidModelFile === 'function' ? myChar_resolvePulidModelFile(caps) : 'pulid_flux_v0.9.1.safetensors',
-          weight: typeof myChar_clampPulidWeight === 'function' ? myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85) : 0.85,
+          weight: tunedPulidWeight,
           startAt: appState.runpodPulidStartAt ?? 0.0,
-          endAt: appState.runpodPulidEndAt ?? 1.0,
+          endAt: tunedPulidEndAt,
           provider: appState.runpodPulidProvider || 'CUDA',
           caps
         };
@@ -37822,10 +38178,16 @@ async function beauty_runRetouchRunPod(baseDataUrl, selectedIds, activeCount) {
     }
   }
 
+  const loraScalePct = Math.max(30, Math.min(100, Math.round(Number(beauty_state.rpLoraScale) || 65)));
+  const loraScaleFactor = loraScalePct / 100;
+  const rawLoraStrengths = [appState.runpodLora1Strength, appState.runpodLora2Strength, appState.runpodLora3Strength];
   const loraStrengths = beauty_state.rpUseLora
-    ? [appState.runpodLora1Strength, appState.runpodLora2Strength, appState.runpodLora3Strength]
+    ? rawLoraStrengths.map(v => {
+        const clamped = typeof clampLoraStrength === 'function' ? clampLoraStrength(v, 0) : (Number(v) || 0);
+        return clamped > 0 ? Math.round(clamped * loraScaleFactor * 1000) / 1000 : 0;
+      })
     : [0, 0, 0];
-  const activeLoraCount = loraStrengths.filter(v => (typeof clampLoraStrength === 'function' ? clampLoraStrength(v, 0) : Number(v) || 0) > 0).length;
+  const activeLoraCount = loraStrengths.filter(v => v > 0).length;
 
   const denoise = Math.max(0.15, Math.min(0.70, Number(beauty_state.rpDenoise) || 0.42));
   const seed = Math.floor(Math.random() * 2000000000) + 1;
@@ -37843,8 +38205,8 @@ async function beauty_runRetouchRunPod(baseDataUrl, selectedIds, activeCount) {
     pulidConfig
   });
 
-  const loraSeg = activeLoraCount > 0 ? ` + LoRA×${activeLoraCount}` : '';
-  const pulidSeg = pulidConfig ? ' + PuLID-Flux' : '';
+  const loraSeg = activeLoraCount > 0 ? ` + LoRA×${activeLoraCount}@${loraScalePct}%` : '';
+  const pulidSeg = pulidConfig ? ` + PuLID(${pulidConfig.weight.toFixed(2)}/${pulidConfig.endAt.toFixed(2)})` : '';
   const runLabel = `RunPod FLUX (Denoise ${denoise.toFixed(2)}${loraSeg}${pulidSeg})`;
   beauty_setStatus(`${runLabel} へワークフローを投入中…`);
 
@@ -37986,33 +38348,114 @@ function beauty_preparePreviewCanvas() {
   beauty_state.previewCanvas.height = ph;
 }
 
+function beauty_compositeResultToCanvas(targetCanvas, beforeImg, afterImg, opts = {}) {
+  const w = targetCanvas.width;
+  const h = targetCanvas.height;
+  const ctx = targetCanvas.getContext('2d');
+  const strength = Math.max(0, Math.min(100, Number(opts.strength ?? beauty_state.strength) || 0));
+  const faceEnabled = !!(opts.faceProtectEnabled ?? beauty_state.faceProtectEnabled);
+  const faceStrength = Math.max(0, Math.min(100, Number(opts.faceProtectStrength ?? beauty_state.faceProtectStrength) || 0));
+  const faceSizePct = Math.max(50, Math.min(180, Number(opts.faceProtectSize ?? beauty_state.faceProtectSize) || 100));
+  const faceFeatherPct = Math.max(10, Math.min(60, Number(opts.faceProtectFeather ?? beauty_state.faceProtectFeather) || 35));
+  const box = opts.faceBox || beauty_state.faceBox || BEAUTY_DEFAULT_FACE_BOX;
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = 1;
+  ctx.drawImage(beforeImg, 0, 0, w, h);
+  if (strength > 0) {
+    ctx.globalAlpha = strength / 100;
+    ctx.drawImage(afterImg, 0, 0, w, h);
+    ctx.globalAlpha = 1;
+  }
+
+  if (faceEnabled && faceStrength > 0 && strength > 0) {
+    let maskCanvas = opts.maskCanvas || null;
+    let maskCtx = null;
+    if (!maskCanvas) {
+      maskCanvas = document.createElement('canvas');
+      maskCanvas.width = w;
+      maskCanvas.height = h;
+      maskCtx = maskCanvas.getContext('2d');
+    } else {
+      if (maskCanvas.width !== w || maskCanvas.height !== h) {
+        maskCanvas.width = w;
+        maskCanvas.height = h;
+      }
+      maskCtx = maskCanvas.getContext('2d');
+    }
+
+    const sizeScale = faceSizePct / 100;
+    const cx = Math.max(0, Math.min(1, Number(box.x) || 0.5)) * w;
+    const cy = Math.max(0, Math.min(1, Number(box.y) || 0.27)) * h;
+    const rx = Math.max(8, (Math.max(0.05, Number(box.w) || 0.24) * w * 0.5) * sizeScale);
+    const ry = Math.max(8, (Math.max(0.05, Number(box.h) || 0.28) * h * 0.5) * sizeScale);
+    const featherFrac = Math.max(0.10, Math.min(0.60, faceFeatherPct / 100));
+    const innerStop = Math.max(0.05, Math.min(0.92, 1 - featherFrac));
+
+    maskCtx.clearRect(0, 0, w, h);
+    maskCtx.globalCompositeOperation = 'source-over';
+    maskCtx.globalAlpha = 1;
+    maskCtx.drawImage(beforeImg, 0, 0, w, h);
+
+    maskCtx.save();
+    maskCtx.globalCompositeOperation = 'destination-in';
+    maskCtx.translate(cx, cy);
+    maskCtx.scale(rx, ry);
+    const grad = maskCtx.createRadialGradient(0, 0, innerStop, 0, 0, 1);
+    grad.addColorStop(0, 'rgba(0, 0, 0, 1)');
+    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    maskCtx.fillStyle = grad;
+    maskCtx.fillRect(-1.2, -1.2, 2.4, 2.4);
+    maskCtx.restore();
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = faceStrength / 100;
+    ctx.drawImage(maskCanvas, 0, 0, w, h);
+    ctx.restore();
+  }
+}
+
+function beauty_schedulePreviewRender() {
+  if (beauty_state.blendRafId) cancelAnimationFrame(beauty_state.blendRafId);
+  beauty_state.blendRafId = requestAnimationFrame(() => {
+    beauty_state.blendRafId = 0;
+    beauty_renderBlendedPreview();
+  });
+}
+
 function beauty_renderBlendedPreview() {
   if (!beauty_state.beforeImg || !beauty_state.afterImg) return;
   const strength = Math.max(0, Math.min(100, Number(beauty_state.strength) || 0));
+  const faceActive = !!(beauty_state.faceProtectEnabled && Number(beauty_state.faceProtectStrength) > 0 && strength > 0);
   const rightImg = document.getElementById('beauty_abRightImg');
   const rightBadge = document.getElementById('beauty_abRightBadge');
-  if (rightBadge) rightBadge.textContent = `After (${strength}%)`;
-
-  if (strength >= 100) {
-    if (rightImg) rightImg.src = beauty_state.afterDataUrl;
-    return;
+  if (rightBadge) {
+    rightBadge.textContent = faceActive
+      ? `After (${strength}%・顔保護${beauty_state.faceProtectStrength}%)`
+      : `After (${strength}%)`;
   }
+
   if (strength <= 0) {
     if (rightImg) rightImg.src = beauty_state.beforeDataUrl;
+    return;
+  }
+  if (strength >= 100 && !faceActive) {
+    if (rightImg) rightImg.src = beauty_state.afterDataUrl;
     return;
   }
   if (!beauty_state.previewCanvas || !beauty_state.previewCtx) {
     beauty_preparePreviewCanvas();
   }
-  const c = beauty_state.previewCanvas;
-  const ctx = beauty_state.previewCtx;
-  ctx.clearRect(0, 0, c.width, c.height);
-  ctx.globalAlpha = 1;
-  ctx.drawImage(beauty_state.beforeImg, 0, 0, c.width, c.height);
-  ctx.globalAlpha = strength / 100;
-  ctx.drawImage(beauty_state.afterImg, 0, 0, c.width, c.height);
-  ctx.globalAlpha = 1;
-  if (rightImg) rightImg.src = c.toDataURL('image/jpeg', 0.92);
+  if (!beauty_state.faceMaskCanvas) {
+    beauty_state.faceMaskCanvas = document.createElement('canvas');
+    beauty_state.faceMaskCtx = beauty_state.faceMaskCanvas.getContext('2d');
+  }
+  beauty_compositeResultToCanvas(beauty_state.previewCanvas, beauty_state.beforeImg, beauty_state.afterImg, {
+    maskCanvas: beauty_state.faceMaskCanvas
+  });
+  if (rightImg) rightImg.src = beauty_state.previewCanvas.toDataURL('image/jpeg', 0.92);
 }
 
 function beauty_onStrengthInput(val) {
@@ -38020,11 +38463,214 @@ function beauty_onStrengthInput(val) {
   beauty_state.strength = num;
   const valEl = document.getElementById('beauty_strengthVal');
   if (valEl) valEl.textContent = `${num}%`;
-  if (beauty_state.blendRafId) cancelAnimationFrame(beauty_state.blendRafId);
-  beauty_state.blendRafId = requestAnimationFrame(() => {
-    beauty_state.blendRafId = 0;
-    beauty_renderBlendedPreview();
+  beauty_schedulePreviewRender();
+}
+
+function beauty_syncFaceProtectUI() {
+  const toggleEl = document.getElementById('beauty_faceProtectToggle');
+  const badgeEl = document.getElementById('beauty_faceProtectBadge');
+  const bodyEl = document.getElementById('beauty_faceProtectBody');
+  const strSlider = document.getElementById('beauty_faceStrengthSlider');
+  const strVal = document.getElementById('beauty_faceStrengthVal');
+  const sizeSlider = document.getElementById('beauty_faceSizeSlider');
+  const sizeVal = document.getElementById('beauty_faceSizeVal');
+  const feaSlider = document.getElementById('beauty_faceFeatherSlider');
+  const feaVal = document.getElementById('beauty_faceFeatherVal');
+  const posBtn = document.getElementById('beauty_faceAdjustPosBtn');
+  const hintEl = document.getElementById('beauty_facePosHint');
+
+  const enabled = !!beauty_state.faceProtectEnabled;
+  if (toggleEl) toggleEl.checked = enabled;
+  if (badgeEl) {
+    badgeEl.textContent = enabled ? 'ON' : 'OFF';
+    badgeEl.classList.toggle('off', !enabled);
+  }
+  if (bodyEl) bodyEl.classList.toggle('visible', enabled);
+  if (strSlider) strSlider.value = String(beauty_state.faceProtectStrength);
+  if (strVal) strVal.textContent = `${beauty_state.faceProtectStrength}%`;
+  if (sizeSlider) sizeSlider.value = String(beauty_state.faceProtectSize);
+  if (sizeVal) sizeVal.textContent = `${beauty_state.faceProtectSize}%`;
+  if (feaSlider) feaSlider.value = String(beauty_state.faceProtectFeather);
+  if (feaVal) feaVal.textContent = `${beauty_state.faceProtectFeather}%`;
+  if (posBtn) {
+    posBtn.classList.toggle('active', enabled && beauty_state.faceAdjustMode);
+    posBtn.textContent = (enabled && beauty_state.faceAdjustMode) ? '✅ 位置調整を完了' : '🎯 保護位置を調整';
+  }
+  if (hintEl) {
+    if (enabled && beauty_state.faceAdjustMode) {
+      hintEl.textContent = '上の比較プレビュー上で楕円をドラッグして顔の中心に合わせてください（完了ボタンで通常比較に戻ります）。';
+    } else if (beauty_state.faceBoxSource === 'auto') {
+      hintEl.textContent = 'AIが自動検出した顔位置に楕円フェザーマスクを適用中です。ズレがある場合は「保護位置を調整」で微調整できます。';
+    } else if (beauty_state.faceBoxSource === 'manual') {
+      hintEl.textContent = '手動調整した顔位置を適用中です。「自動位置に戻す」で初期位置へリセットできます。';
+    } else {
+      hintEl.textContent = '標準の上部中央エリアを初期位置として適用中です。必要に応じて「保護位置を調整」で顔へ合わせてください。';
+    }
+  }
+  beauty_updateFaceGuideOverlay();
+}
+
+function beauty_onFaceProtectToggle(checked) {
+  beauty_state.faceProtectEnabled = !!checked;
+  if (!beauty_state.faceProtectEnabled) {
+    beauty_state.faceAdjustMode = false;
+  }
+  beauty_syncFaceProtectUI();
+  beauty_schedulePreviewRender();
+}
+
+function beauty_onFaceStrengthInput(val) {
+  const num = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
+  beauty_state.faceProtectStrength = num;
+  const el = document.getElementById('beauty_faceStrengthVal');
+  if (el) el.textContent = `${num}%`;
+  beauty_schedulePreviewRender();
+}
+
+function beauty_onFaceSizeInput(val) {
+  const num = Math.max(50, Math.min(180, Math.round(Number(val) || 100)));
+  beauty_state.faceProtectSize = num;
+  const el = document.getElementById('beauty_faceSizeVal');
+  if (el) el.textContent = `${num}%`;
+  beauty_updateFaceGuideOverlay();
+  beauty_schedulePreviewRender();
+}
+
+function beauty_onFaceFeatherInput(val) {
+  const num = Math.max(10, Math.min(60, Math.round(Number(val) || 35)));
+  beauty_state.faceProtectFeather = num;
+  const el = document.getElementById('beauty_faceFeatherVal');
+  if (el) el.textContent = `${num}%`;
+  beauty_schedulePreviewRender();
+}
+
+function beauty_getStageImageRect() {
+  const stage = document.getElementById('beauty_abStage');
+  if (!stage) return null;
+  const sRect = stage.getBoundingClientRect();
+  if (!sRect.width || !sRect.height) return null;
+  const img = beauty_state.beforeImg || beauty_state.afterImg;
+  const iw = img ? (img.naturalWidth || img.width || sRect.width) : sRect.width;
+  const ih = img ? (img.naturalHeight || img.height || sRect.height) : sRect.height;
+  const imgAspect = iw / Math.max(1, ih);
+  const stageAspect = sRect.width / Math.max(1, sRect.height);
+  let drawW, drawH, offsetX, offsetY;
+  if (imgAspect > stageAspect) {
+    drawW = sRect.width;
+    drawH = sRect.width / imgAspect;
+    offsetX = 0;
+    offsetY = (sRect.height - drawH) / 2;
+  } else {
+    drawH = sRect.height;
+    drawW = sRect.height * imgAspect;
+    offsetX = (sRect.width - drawW) / 2;
+    offsetY = 0;
+  }
+  return { stageRect: sRect, offsetX, offsetY, drawW, drawH };
+}
+
+function beauty_updateFaceGuideOverlay() {
+  const overlay = document.getElementById('beauty_faceGuideOverlay');
+  const ellipse = document.getElementById('beauty_faceGuideEllipse');
+  const dot = document.getElementById('beauty_faceGuideCenterDot');
+  if (!overlay) return;
+  const show = !!(beauty_state.faceProtectEnabled && beauty_state.faceAdjustMode);
+  overlay.classList.toggle('visible', show);
+  overlay.setAttribute('aria-hidden', show ? 'false' : 'true');
+  if (!show || !ellipse || !dot) return;
+
+  const geom = beauty_getStageImageRect();
+  if (!geom) return;
+  const box = beauty_state.faceBox || BEAUTY_DEFAULT_FACE_BOX;
+  const sizeScale = (Number(beauty_state.faceProtectSize) || 100) / 100;
+  const cx = geom.offsetX + box.x * geom.drawW;
+  const cy = geom.offsetY + box.y * geom.drawH;
+  const ew = Math.max(20, box.w * geom.drawW * sizeScale);
+  const eh = Math.max(20, box.h * geom.drawH * sizeScale);
+
+  ellipse.style.left = `${cx}px`;
+  ellipse.style.top = `${cy}px`;
+  ellipse.style.width = `${ew}px`;
+  ellipse.style.height = `${eh}px`;
+  dot.style.left = `${cx}px`;
+  dot.style.top = `${cy}px`;
+}
+
+function beauty_bindFaceGuideDrag() {
+  if (beauty_state.faceGuideDragBound) return;
+  const overlay = document.getElementById('beauty_faceGuideOverlay');
+  if (!overlay) return;
+  beauty_state.faceGuideDragBound = true;
+
+  let activePtrId = null;
+  const updateFromClient = (clientX, clientY) => {
+    const geom = beauty_getStageImageRect();
+    if (!geom || !geom.drawW || !geom.drawH) return;
+    const relX = (clientX - geom.stageRect.left - geom.offsetX) / geom.drawW;
+    const relY = (clientY - geom.stageRect.top - geom.offsetY) / geom.drawH;
+    beauty_state.faceBox = {
+      ...(beauty_state.faceBox || BEAUTY_DEFAULT_FACE_BOX),
+      x: Math.max(0.05, Math.min(0.95, relX)),
+      y: Math.max(0.05, Math.min(0.95, relY))
+    };
+    beauty_state.faceBoxSource = 'manual';
+    beauty_updateFaceGuideOverlay();
+    beauty_schedulePreviewRender();
+  };
+
+  overlay.addEventListener('pointerdown', (e) => {
+    if (!beauty_state.faceAdjustMode) return;
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+    e.preventDefault();
+    e.stopPropagation();
+    activePtrId = e.pointerId;
+    try { overlay.setPointerCapture(e.pointerId); } catch (_) {}
+    updateFromClient(e.clientX, e.clientY);
   });
+
+  overlay.addEventListener('pointermove', (e) => {
+    if (activePtrId !== e.pointerId || !beauty_state.faceAdjustMode) return;
+    e.preventDefault();
+    e.stopPropagation();
+    updateFromClient(e.clientX, e.clientY);
+  });
+
+  const finishDrag = (e) => {
+    if (activePtrId !== e.pointerId) return;
+    e.stopPropagation();
+    activePtrId = null;
+    try { overlay.releasePointerCapture(e.pointerId); } catch (_) {}
+  };
+  overlay.addEventListener('pointerup', finishDrag);
+  overlay.addEventListener('pointercancel', finishDrag);
+  window.addEventListener('resize', () => {
+    if (beauty_state.faceAdjustMode) beauty_updateFaceGuideOverlay();
+  });
+}
+
+function beauty_toggleFaceAdjustMode() {
+  if (!beauty_state.faceProtectEnabled) return;
+  beauty_bindFaceGuideDrag();
+  beauty_state.faceAdjustMode = !beauty_state.faceAdjustMode;
+  if (beauty_state.faceAdjustMode) {
+    const ctrl = beauty_ensureAbController();
+    if (ctrl) ctrl.setZoom(1);
+  }
+  beauty_syncFaceProtectUI();
+}
+
+function beauty_resetFaceBoxToAuto() {
+  const cached = beauty_state.beforeDataUrl ? beauty_getCachedFaceBox(beauty_state.beforeDataUrl) : null;
+  if (cached) {
+    beauty_state.faceBox = cached;
+    beauty_state.faceBoxSource = 'auto';
+  } else {
+    beauty_state.faceBox = { ...BEAUTY_DEFAULT_FACE_BOX };
+    beauty_state.faceBoxSource = 'default';
+  }
+  beauty_syncFaceProtectUI();
+  beauty_schedulePreviewRender();
+  showToast('顔保護位置を初期位置へ戻しました');
 }
 
 function beauty_scrollResultIntoView() {
@@ -38187,7 +38833,19 @@ async function beauty_runRetouch() {
     beauty_state.beforeImg = beforeImg;
     beauty_state.afterImg = afterImg;
     beauty_state.strength = 100;
+    beauty_state.faceProtectEnabled = !!useRunPod;
+    beauty_state.faceAdjustMode = false;
+    const cachedFaceBox = beauty_getCachedFaceBox(baseDataUrl);
+    if (cachedFaceBox) {
+      beauty_state.faceBox = cachedFaceBox;
+      beauty_state.faceBoxSource = 'auto';
+    } else {
+      beauty_state.faceBox = { ...BEAUTY_DEFAULT_FACE_BOX };
+      beauty_state.faceBoxSource = 'default';
+    }
     beauty_preparePreviewCanvas();
+    beauty_bindFaceGuideDrag();
+    beauty_syncFaceProtectUI();
 
     const slider = document.getElementById('beauty_strengthSlider');
     const valEl = document.getElementById('beauty_strengthVal');
@@ -38243,21 +38901,24 @@ async function beauty_applyToEditor() {
   if (!beauty_state.beforeImg || !beauty_state.afterImg) return;
   try {
     const strength = Math.max(0, Math.min(100, Number(beauty_state.strength) || 0));
+    const faceActive = !!(beauty_state.faceProtectEnabled && Number(beauty_state.faceProtectStrength) > 0 && strength > 0);
     let finalDataUrl = beauty_state.afterDataUrl;
     if (strength <= 0) {
       finalDataUrl = beauty_state.beforeDataUrl;
-    } else if (strength < 100) {
+    } else if (strength < 100 || faceActive) {
       const w = beauty_state.afterImg.naturalWidth || beauty_state.afterImg.width || beauty_state.beforeImg.naturalWidth;
       const h = beauty_state.afterImg.naturalHeight || beauty_state.afterImg.height || beauty_state.beforeImg.naturalHeight;
       const c = document.createElement('canvas');
       c.width = w;
       c.height = h;
-      const ctx = c.getContext('2d');
-      ctx.globalAlpha = 1;
-      ctx.drawImage(beauty_state.beforeImg, 0, 0, w, h);
-      ctx.globalAlpha = strength / 100;
-      ctx.drawImage(beauty_state.afterImg, 0, 0, w, h);
-      ctx.globalAlpha = 1;
+      beauty_compositeResultToCanvas(c, beauty_state.beforeImg, beauty_state.afterImg, {
+        strength,
+        faceProtectEnabled: faceActive,
+        faceProtectStrength: beauty_state.faceProtectStrength,
+        faceProtectSize: beauty_state.faceProtectSize,
+        faceProtectFeather: beauty_state.faceProtectFeather,
+        faceBox: beauty_state.faceBox
+      });
       finalDataUrl = c.toDataURL('image/png');
     }
 
@@ -38286,7 +38947,9 @@ async function beauty_applyToEditor() {
     if (typeof saveStudioDraftNow === 'function') saveStudioDraftNow();
 
     beauty_resetComparisonState();
-    showToast(`美顔・スタイル補正（強度${strength}%）を編集画像に適用しました`);
+    showToast(faceActive
+      ? `美顔・スタイル補正（強度${strength}%・顔保護${beauty_state.faceProtectStrength}%）を編集画像に適用しました`
+      : `美顔・スタイル補正（強度${strength}%）を編集画像に適用しました`);
   } catch (e) {
     showToast('編集画像への適用に失敗しました: ' + (e.message || e), true);
   }
