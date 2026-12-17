@@ -659,6 +659,85 @@
     width: 66px; padding: 4px 6px; font-size: 0.75rem; text-align: right;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
+  .runpod-lora-row.is-off {
+    opacity: 0.56;
+    background: rgba(15, 23, 42, 0.35);
+    border-style: dashed;
+  }
+  .runpod-lora-row.is-off .runpod-lora-ctrl input[type="range"],
+  .runpod-lora-row.is-off .runpod-lora-ctrl input[type="number"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  .runpod-lora-off-tag {
+    display: none;
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: rgba(148, 163, 184, 0.14);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 999px;
+    padding: 1px 6px;
+    white-space: nowrap;
+  }
+  .runpod-lora-row.is-off .runpod-lora-off-tag {
+    display: inline-block;
+  }
+  .runpod-lora-sum-warn {
+    display: none;
+    margin-top: 7px;
+    padding: 6px 9px;
+    border-radius: 7px;
+    font-size: 0.71rem;
+    line-height: 1.45;
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.34);
+  }
+  .runpod-lora-sum-warn.is-visible {
+    display: block;
+  }
+  .runpod-trigger-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid rgba(139, 92, 246, 0.22);
+    font-size: 0.69rem;
+    color: var(--text-muted);
+  }
+  .runpod-trigger-bar.is-hidden {
+    display: none;
+  }
+  .runpod-trigger-bar-label {
+    font-weight: 700;
+    color: #c4b5fd;
+    white-space: nowrap;
+  }
+  .runpod-trigger-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.67rem;
+    font-weight: 700;
+    color: #ede9fe;
+    background: rgba(139, 92, 246, 0.28);
+    border: 1px solid rgba(167, 139, 250, 0.45);
+  }
+  .runpod-trigger-chip.is-empty {
+    color: var(--text-muted);
+    background: rgba(148, 163, 184, 0.12);
+    border-color: rgba(148, 163, 184, 0.24);
+    font-family: inherit;
+    font-weight: 600;
+  }
   .runpod-stack-note {
     font-size: 0.68rem; color: var(--text-muted); line-height: 1.5;
     background: var(--surface); border: 1px dashed var(--border-light);
@@ -10098,6 +10177,11 @@ textarea.input-field {
               </div>
             </div>
 
+            <div id="studioRunpodTriggerBar" class="runpod-trigger-bar is-hidden" aria-live="polite">
+              <span class="runpod-trigger-bar-label">🏷️ RunPod LoRA 自動トリガー:</span>
+              <span id="studioRunpodTriggerChips"></span>
+            </div>
+
             <details class="prompt-preview-box" style="margin-top:8px;">
               <summary>ネガティブプロンプト（除外したい要素・任意）</summary>
               <div id="negativePresetChips" class="neg-chip-bar"></div>
@@ -10909,52 +10993,60 @@ textarea.input-field {
                             <input type="number" id="beauty_rpStepsInput" class="form-input" min="1" max="60" step="1" value="25" onchange="beauty_saveRunpodGenParams()">
                           </div>
                           <div class="runpod-param-field">
-                            <label for="beauty_rpGuidanceInput">Guidance / CFG（既定: 3.5）</label>
-                            <input type="number" id="beauty_rpGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="3.5" onchange="beauty_saveRunpodGenParams()">
+                            <label for="beauty_rpGuidanceInput">Guidance / CFG（推奨: 2.5）</label>
+                            <input type="number" id="beauty_rpGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="2.5" onchange="beauty_saveRunpodGenParams()">
                           </div>
                         </div>
 
                         <div class="inpaint-rp-subhead" style="margin-top:9px;">🧩 3段LoRA（ON/OFF・強度／設定画面・部分修正と双方向同期）</div>
                         <div class="runpod-lora-list">
-                          <div class="runpod-lora-row">
+                          <div class="runpod-lora-row" id="beauty_rpLora1Row">
                             <div class="inpaint-rp-lora-head">
                               <label class="inpaint-rp-lora-toggle">
                                 <input type="checkbox" id="beauty_rpLora1Toggle" checked onchange="beauty_onRpLoraToggle(1, this.checked)">
                                 <span>1段目 LoRA</span>
                               </label>
+                              <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
                               <span class="runpod-lora-file">flux_base_660169.safetensors</span>
                             </div>
                             <div class="runpod-lora-ctrl">
-                              <input type="range" id="beauty_rpLora1Range" min="0" max="2" step="0.05" value="1.0" oninput="beauty_onRpLoraSlider(1, this.value)" onchange="beauty_saveRunpodGenParams()">
-                              <input type="number" id="beauty_rpLora1Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="beauty_onRpLoraNumber(1, this.value)" onchange="beauty_saveRunpodGenParams()">
+                              <input type="range" id="beauty_rpLora1Range" min="0" max="2" step="0.05" value="0.80" oninput="beauty_onRpLoraSlider(1, this.value)" onchange="beauty_saveRunpodGenParams()">
+                              <input type="number" id="beauty_rpLora1Input" class="form-input" min="0" max="2" step="0.05" value="0.80" oninput="beauty_onRpLoraNumber(1, this.value)" onchange="beauty_saveRunpodGenParams()">
                             </div>
                           </div>
-                          <div class="runpod-lora-row">
+                          <div class="runpod-lora-row is-off" id="beauty_rpLora2Row">
                             <div class="inpaint-rp-lora-head">
                               <label class="inpaint-rp-lora-toggle">
-                                <input type="checkbox" id="beauty_rpLora2Toggle" checked onchange="beauty_onRpLoraToggle(2, this.checked)">
+                                <input type="checkbox" id="beauty_rpLora2Toggle" onchange="beauty_onRpLoraToggle(2, this.checked)">
                                 <span>2段目 LoRA</span>
                               </label>
+                              <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
                               <span class="runpod-lora-file">skin_texture_1081450.safetensors</span>
                             </div>
                             <div class="runpod-lora-ctrl">
-                              <input type="range" id="beauty_rpLora2Range" min="0" max="2" step="0.05" value="1.0" oninput="beauty_onRpLoraSlider(2, this.value)" onchange="beauty_saveRunpodGenParams()">
-                              <input type="number" id="beauty_rpLora2Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="beauty_onRpLoraNumber(2, this.value)" onchange="beauty_saveRunpodGenParams()">
+                              <input type="range" id="beauty_rpLora2Range" min="0" max="2" step="0.05" value="0.00" disabled oninput="beauty_onRpLoraSlider(2, this.value)" onchange="beauty_saveRunpodGenParams()">
+                              <input type="number" id="beauty_rpLora2Input" class="form-input" min="0" max="2" step="0.05" value="0.00" disabled oninput="beauty_onRpLoraNumber(2, this.value)" onchange="beauty_saveRunpodGenParams()">
                             </div>
                           </div>
-                          <div class="runpod-lora-row">
+                          <div class="runpod-lora-row is-off" id="beauty_rpLora3Row">
                             <div class="inpaint-rp-lora-head">
                               <label class="inpaint-rp-lora-toggle">
-                                <input type="checkbox" id="beauty_rpLora3Toggle" checked onchange="beauty_onRpLoraToggle(3, this.checked)">
+                                <input type="checkbox" id="beauty_rpLora3Toggle" onchange="beauty_onRpLoraToggle(3, this.checked)">
                                 <span>3段目 LoRA</span>
                               </label>
+                              <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
                               <span class="runpod-lora-file">portrait_engine_2426731.safetensors</span>
                             </div>
                             <div class="runpod-lora-ctrl">
-                              <input type="range" id="beauty_rpLora3Range" min="0" max="2" step="0.05" value="1.0" oninput="beauty_onRpLoraSlider(3, this.value)" onchange="beauty_saveRunpodGenParams()">
-                              <input type="number" id="beauty_rpLora3Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="beauty_onRpLoraNumber(3, this.value)" onchange="beauty_saveRunpodGenParams()">
+                              <input type="range" id="beauty_rpLora3Range" min="0" max="2" step="0.05" value="0.00" disabled oninput="beauty_onRpLoraSlider(3, this.value)" onchange="beauty_saveRunpodGenParams()">
+                              <input type="number" id="beauty_rpLora3Input" class="form-input" min="0" max="2" step="0.05" value="0.00" disabled oninput="beauty_onRpLoraNumber(3, this.value)" onchange="beauty_saveRunpodGenParams()">
                             </div>
                           </div>
+                        </div>
+                        <div id="beauty_rpLoraSumWarn" class="runpod-lora-sum-warn" role="status"></div>
+                        <div id="beauty_rpLoraTriggerBar" class="runpod-trigger-bar">
+                          <span class="runpod-trigger-bar-label">🏷️ 自動適用トリガー:</span>
+                          <span id="beauty_rpLoraTriggerChips"></span>
                         </div>
 
                         <div class="inpaint-rp-subhead" style="margin-top:9px; display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
@@ -11412,46 +11504,64 @@ textarea.input-field {
                 <input type="number" id="runpodStepsInput" class="form-input" min="1" max="60" step="1" value="25" onchange="saveRunpodGenParams()">
               </div>
               <div class="runpod-param-field">
-                <label for="runpodGuidanceInput">Guidance（既定: 3.5）</label>
-                <input type="number" id="runpodGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="3.5" onchange="saveRunpodGenParams()">
+                <label for="runpodGuidanceInput">Guidance（推奨: 2.5）</label>
+                <input type="number" id="runpodGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="2.5" onchange="saveRunpodGenParams()">
               </div>
             </div>
 
             <div class="runpod-lora-list">
-              <div class="runpod-lora-row">
-                <div class="runpod-lora-head">
-                  <span class="runpod-lora-name">1段目 LoRA 強度</span>
+              <div class="runpod-lora-row" id="runpodLora1Row">
+                <div class="inpaint-rp-lora-head">
+                  <label class="inpaint-rp-lora-toggle">
+                    <input type="checkbox" id="runpodLora1Toggle" checked onchange="onSettingsRunpodLoraToggle(1, this.checked)">
+                    <span>1段目 LoRA</span>
+                  </label>
+                  <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
                   <span class="runpod-lora-file">flux_base_660169.safetensors</span>
                 </div>
                 <div class="runpod-lora-ctrl">
-                  <input type="range" id="runpodLora1Range" min="0" max="2" step="0.05" value="1.0" oninput="syncRunpodLoraInput(1, this.value)" onchange="saveRunpodGenParams()">
-                  <input type="number" id="runpodLora1Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="syncRunpodLoraRange(1, this.value)" onchange="saveRunpodGenParams()">
+                  <input type="range" id="runpodLora1Range" min="0" max="2" step="0.05" value="0.80" oninput="syncRunpodLoraInput(1, this.value)" onchange="saveRunpodGenParams()">
+                  <input type="number" id="runpodLora1Input" class="form-input" min="0" max="2" step="0.05" value="0.80" oninput="syncRunpodLoraRange(1, this.value)" onchange="saveRunpodGenParams()">
                 </div>
               </div>
-              <div class="runpod-lora-row">
-                <div class="runpod-lora-head">
-                  <span class="runpod-lora-name">2段目 LoRA 強度</span>
+              <div class="runpod-lora-row is-off" id="runpodLora2Row">
+                <div class="inpaint-rp-lora-head">
+                  <label class="inpaint-rp-lora-toggle">
+                    <input type="checkbox" id="runpodLora2Toggle" onchange="onSettingsRunpodLoraToggle(2, this.checked)">
+                    <span>2段目 LoRA</span>
+                  </label>
+                  <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
                   <span class="runpod-lora-file">skin_texture_1081450.safetensors</span>
                 </div>
                 <div class="runpod-lora-ctrl">
-                  <input type="range" id="runpodLora2Range" min="0" max="2" step="0.05" value="1.0" oninput="syncRunpodLoraInput(2, this.value)" onchange="saveRunpodGenParams()">
-                  <input type="number" id="runpodLora2Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="syncRunpodLoraRange(2, this.value)" onchange="saveRunpodGenParams()">
+                  <input type="range" id="runpodLora2Range" min="0" max="2" step="0.05" value="0.00" disabled oninput="syncRunpodLoraInput(2, this.value)" onchange="saveRunpodGenParams()">
+                  <input type="number" id="runpodLora2Input" class="form-input" min="0" max="2" step="0.05" value="0.00" disabled oninput="syncRunpodLoraRange(2, this.value)" onchange="saveRunpodGenParams()">
                 </div>
               </div>
-              <div class="runpod-lora-row">
-                <div class="runpod-lora-head">
-                  <span class="runpod-lora-name">3段目 LoRA 強度</span>
+              <div class="runpod-lora-row is-off" id="runpodLora3Row">
+                <div class="inpaint-rp-lora-head">
+                  <label class="inpaint-rp-lora-toggle">
+                    <input type="checkbox" id="runpodLora3Toggle" onchange="onSettingsRunpodLoraToggle(3, this.checked)">
+                    <span>3段目 LoRA</span>
+                  </label>
+                  <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
                   <span class="runpod-lora-file">portrait_engine_2426731.safetensors</span>
                 </div>
                 <div class="runpod-lora-ctrl">
-                  <input type="range" id="runpodLora3Range" min="0" max="2" step="0.05" value="1.0" oninput="syncRunpodLoraInput(3, this.value)" onchange="saveRunpodGenParams()">
-                  <input type="number" id="runpodLora3Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="syncRunpodLoraRange(3, this.value)" onchange="saveRunpodGenParams()">
+                  <input type="range" id="runpodLora3Range" min="0" max="2" step="0.05" value="0.00" disabled oninput="syncRunpodLoraInput(3, this.value)" onchange="saveRunpodGenParams()">
+                  <input type="number" id="runpodLora3Input" class="form-input" min="0" max="2" step="0.05" value="0.00" disabled oninput="syncRunpodLoraRange(3, this.value)" onchange="saveRunpodGenParams()">
                 </div>
               </div>
             </div>
 
+            <div id="runpodLoraSumWarn" class="runpod-lora-sum-warn" role="status"></div>
+            <div id="runpodLoraTriggerBar" class="runpod-trigger-bar">
+              <span class="runpod-trigger-bar-label">🏷️ 自動適用トリガー:</span>
+              <span id="runpodLoraTriggerChips"></span>
+            </div>
+
             <div style="display:flex; justify-content:flex-end; margin-top:7px;">
-              <button type="button" class="btn btn-outline btn-xs" onclick="resetRunpodLoraStrengths()">↺ LoRA強度をすべて 1.0 に戻す</button>
+              <button type="button" class="btn btn-outline btn-xs" onclick="resetRunpodLoraStrengths()">↺ おすすめ設定に戻す</button>
             </div>
 
               </div>
@@ -12362,45 +12472,53 @@ textarea.input-field {
 
                 <div class="inpaint-rp-subhead">🧩 3段LoRA（ON/OFF・強度／設定画面と双方向同期）</div>
                 <div class="runpod-lora-list">
-                  <div class="runpod-lora-row">
+                  <div class="runpod-lora-row" id="inpaintRpLora1Row">
                     <div class="inpaint-rp-lora-head">
                       <label class="inpaint-rp-lora-toggle">
                         <input type="checkbox" id="inpaintRpLora1Toggle" checked onchange="onInpaintLoraToggle(1, this.checked)">
                         <span>1段目 LoRA</span>
                       </label>
+                      <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
                       <span class="runpod-lora-file">flux_base_660169.safetensors</span>
                     </div>
                     <div class="runpod-lora-ctrl">
-                      <input type="range" id="inpaintRpLora1Range" min="0" max="2" step="0.05" value="1.0" oninput="onInpaintLoraSlider(1, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
-                      <input type="number" id="inpaintRpLora1Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="onInpaintLoraNumber(1, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                      <input type="range" id="inpaintRpLora1Range" min="0" max="2" step="0.05" value="0.80" oninput="onInpaintLoraSlider(1, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                      <input type="number" id="inpaintRpLora1Input" class="form-input" min="0" max="2" step="0.05" value="0.80" oninput="onInpaintLoraNumber(1, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
                     </div>
                   </div>
-                  <div class="runpod-lora-row">
+                  <div class="runpod-lora-row is-off" id="inpaintRpLora2Row">
                     <div class="inpaint-rp-lora-head">
                       <label class="inpaint-rp-lora-toggle">
-                        <input type="checkbox" id="inpaintRpLora2Toggle" checked onchange="onInpaintLoraToggle(2, this.checked)">
+                        <input type="checkbox" id="inpaintRpLora2Toggle" onchange="onInpaintLoraToggle(2, this.checked)">
                         <span>2段目 LoRA</span>
                       </label>
+                      <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
                       <span class="runpod-lora-file">skin_texture_1081450.safetensors</span>
                     </div>
                     <div class="runpod-lora-ctrl">
-                      <input type="range" id="inpaintRpLora2Range" min="0" max="2" step="0.05" value="1.0" oninput="onInpaintLoraSlider(2, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
-                      <input type="number" id="inpaintRpLora2Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="onInpaintLoraNumber(2, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                      <input type="range" id="inpaintRpLora2Range" min="0" max="2" step="0.05" value="0.00" disabled oninput="onInpaintLoraSlider(2, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                      <input type="number" id="inpaintRpLora2Input" class="form-input" min="0" max="2" step="0.05" value="0.00" disabled oninput="onInpaintLoraNumber(2, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
                     </div>
                   </div>
-                  <div class="runpod-lora-row">
+                  <div class="runpod-lora-row is-off" id="inpaintRpLora3Row">
                     <div class="inpaint-rp-lora-head">
                       <label class="inpaint-rp-lora-toggle">
-                        <input type="checkbox" id="inpaintRpLora3Toggle" checked onchange="onInpaintLoraToggle(3, this.checked)">
+                        <input type="checkbox" id="inpaintRpLora3Toggle" onchange="onInpaintLoraToggle(3, this.checked)">
                         <span>3段目 LoRA</span>
                       </label>
+                      <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
                       <span class="runpod-lora-file">portrait_engine_2426731.safetensors</span>
                     </div>
                     <div class="runpod-lora-ctrl">
-                      <input type="range" id="inpaintRpLora3Range" min="0" max="2" step="0.05" value="1.0" oninput="onInpaintLoraSlider(3, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
-                      <input type="number" id="inpaintRpLora3Input" class="form-input" min="0" max="2" step="0.05" value="1.0" oninput="onInpaintLoraNumber(3, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                      <input type="range" id="inpaintRpLora3Range" min="0" max="2" step="0.05" value="0.00" disabled oninput="onInpaintLoraSlider(3, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                      <input type="number" id="inpaintRpLora3Input" class="form-input" min="0" max="2" step="0.05" value="0.00" disabled oninput="onInpaintLoraNumber(3, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
                     </div>
                   </div>
+                </div>
+                <div id="inpaintRpLoraSumWarn" class="runpod-lora-sum-warn" role="status"></div>
+                <div id="inpaintRpLoraTriggerBar" class="runpod-trigger-bar">
+                  <span class="runpod-trigger-bar-label">🏷️ 自動適用トリガー:</span>
+                  <span id="inpaintRpLoraTriggerChips"></span>
                 </div>
 
                 <div class="inpaint-rp-subhead">🪪 PuLID-Flux 顔固定設定（設定画面と双方向同期）</div>
@@ -13749,10 +13867,13 @@ let appState = {
 
   runpodPodUrl: '',
   runpodSteps: 25,
-  runpodGuidance: 3.5,
-  runpodLora1Strength: 1.0,
-  runpodLora2Strength: 1.0,
-  runpodLora3Strength: 1.0,
+  runpodGuidance: 2.5,
+  runpodLora1Enabled: true,
+  runpodLora2Enabled: false,
+  runpodLora3Enabled: false,
+  runpodLora1Strength: 0.80,
+  runpodLora2Strength: 0.00,
+  runpodLora3Strength: 0.00,
   runpodPulidMode: 'auto', // 'auto' | 'on' | 'off'
   runpodPulidWeight: 0.85,
   runpodPulidStartAt: 0.0,
@@ -14075,15 +14196,26 @@ function loadSettings() {
   appState.runpodPodUrl = normalizeRunPodPodUrl(safeGetLS('sc_runpodPodUrl', ''));
   const rpSteps = parseInt(safeGetLS('sc_runpodSteps', '25'), 10);
   appState.runpodSteps = (Number.isFinite(rpSteps) && rpSteps >= 1 && rpSteps <= 60) ? rpSteps : 25;
-  const rpGuid = parseFloat(safeGetLS('sc_runpodGuidance', '3.5'));
-  appState.runpodGuidance = (Number.isFinite(rpGuid) && rpGuid >= 1 && rpGuid <= 15) ? rpGuid : 3.5;
-  const parseLoraStr = (k) => {
-    const v = parseFloat(safeGetLS(k, '1.0'));
-    return (Number.isFinite(v) && v >= 0 && v <= 2) ? Math.round(v * 100) / 100 : 1.0;
+  const rpGuid = parseFloat(safeGetLS('sc_runpodGuidance', '2.5'));
+  appState.runpodGuidance = (Number.isFinite(rpGuid) && rpGuid >= 1 && rpGuid <= 15) ? rpGuid : 2.5;
+  const parseLoraStr = (k, defVal) => {
+    const raw = safeGetLS(k, '');
+    if (raw === '' || raw === null || raw === undefined) return defVal;
+    const v = parseFloat(raw);
+    return (Number.isFinite(v) && v >= 0 && v <= 2) ? Math.round(v * 100) / 100 : defVal;
   };
-  appState.runpodLora1Strength = parseLoraStr('sc_runpodLora1Strength');
-  appState.runpodLora2Strength = parseLoraStr('sc_runpodLora2Strength');
-  appState.runpodLora3Strength = parseLoraStr('sc_runpodLora3Strength');
+  appState.runpodLora1Strength = parseLoraStr('sc_runpodLora1Strength', 0.80);
+  appState.runpodLora2Strength = parseLoraStr('sc_runpodLora2Strength', 0.00);
+  appState.runpodLora3Strength = parseLoraStr('sc_runpodLora3Strength', 0.00);
+  const parseLoraEnabled = (k, fallbackVal) => {
+    const raw = safeGetLS(k, '');
+    if (raw === 'true') return true;
+    if (raw === 'false') return false;
+    return !!fallbackVal;
+  };
+  appState.runpodLora1Enabled = parseLoraEnabled('sc_runpodLora1Enabled', appState.runpodLora1Strength > 0);
+  appState.runpodLora2Enabled = parseLoraEnabled('sc_runpodLora2Enabled', appState.runpodLora2Strength > 0);
+  appState.runpodLora3Enabled = parseLoraEnabled('sc_runpodLora3Enabled', appState.runpodLora3Strength > 0);
   const savedPulidMode = safeGetLS('sc_runpodPulidMode', 'auto');
   appState.runpodPulidMode = ['auto', 'on', 'off'].includes(savedPulidMode) ? savedPulidMode : 'auto';
   const savedPulidW = parseFloat(safeGetLS('sc_runpodPulidWeight', '0.85'));
@@ -14218,10 +14350,13 @@ function saveMeta() {
   safeSetLS('sc_falModelId', appState.falModelId);
   safeSetLS('sc_runpodPodUrl', normalizeRunPodPodUrl(appState.runpodPodUrl || ''));
   safeSetLS('sc_runpodSteps', String(appState.runpodSteps || 25));
-  safeSetLS('sc_runpodGuidance', String(appState.runpodGuidance || 3.5));
-  safeSetLS('sc_runpodLora1Strength', String(appState.runpodLora1Strength ?? 1.0));
-  safeSetLS('sc_runpodLora2Strength', String(appState.runpodLora2Strength ?? 1.0));
-  safeSetLS('sc_runpodLora3Strength', String(appState.runpodLora3Strength ?? 1.0));
+  safeSetLS('sc_runpodGuidance', String(appState.runpodGuidance || 2.5));
+  safeSetLS('sc_runpodLora1Enabled', String(!!appState.runpodLora1Enabled));
+  safeSetLS('sc_runpodLora2Enabled', String(!!appState.runpodLora2Enabled));
+  safeSetLS('sc_runpodLora3Enabled', String(!!appState.runpodLora3Enabled));
+  safeSetLS('sc_runpodLora1Strength', String(appState.runpodLora1Strength ?? 0.80));
+  safeSetLS('sc_runpodLora2Strength', String(appState.runpodLora2Strength ?? 0.00));
+  safeSetLS('sc_runpodLora3Strength', String(appState.runpodLora3Strength ?? 0.00));
   safeSetLS('sc_runpodPulidMode', appState.runpodPulidMode || 'auto');
   safeSetLS('sc_runpodPulidWeight', String(appState.runpodPulidWeight ?? 0.85));
   safeSetLS('sc_runpodPulidStartAt', String(appState.runpodPulidStartAt ?? 0.0));
@@ -15845,10 +15980,190 @@ function getRunPodDimensions(aspect) {
   return { width: round64(baseW), height: round64(baseH) };
 }
 
-function clampLoraStrength(val, fallback = 1.0) {
+function clampLoraStrength(val, fallback = 0.0) {
   const n = Number(val);
   if (!Number.isFinite(n)) return fallback;
   return Math.round(Math.min(2.0, Math.max(0.0, n)) * 100) / 100;
+}
+
+const RUNPOD_LORA_DEFS = [
+  { idx: 1, file: 'flux_base_660169.safetensors', label: '1段目 LoRA', trigger: 'NSFW', soloDefault: 0.80, multiDefault: 0.80 },
+  { idx: 2, file: 'skin_texture_1081450.safetensors', label: '2段目 LoRA', trigger: 'skin texture style', soloDefault: 0.70, multiDefault: 0.40 },
+  { idx: 3, file: 'portrait_engine_2426731.safetensors', label: '3段目 LoRA', trigger: 'fluxtrait', soloDefault: 0.70, multiDefault: 0.40 }
+];
+
+function getRunpodLoraEnabledFlags(masterEnabled = true) {
+  if (!masterEnabled) return [false, false, false];
+  return [1, 2, 3].map(i => !!appState[`runpodLora${i}Enabled`]);
+}
+
+function getEffectiveRunpodLoraStrength(idx, masterEnabled = true) {
+  if (!masterEnabled) return 0;
+  if (!appState[`runpodLora${idx}Enabled`]) return 0;
+  const v = clampLoraStrength(appState[`runpodLora${idx}Strength`], 0);
+  return v > 0 ? v : 0;
+}
+
+function getEffectiveRunpodLoraStrengths(masterEnabled = true) {
+  return [1, 2, 3].map(i => getEffectiveRunpodLoraStrength(i, masterEnabled));
+}
+
+function getActiveRunpodLoraTriggers(enabledFlags = null) {
+  const flags = Array.isArray(enabledFlags) ? enabledFlags : getRunpodLoraEnabledFlags(true);
+  const triggers = [];
+  RUNPOD_LORA_DEFS.forEach((def, idx) => {
+    if (flags[idx] && def.trigger) triggers.push(def.trigger);
+  });
+  return triggers;
+}
+
+function escapeRunpodTriggerRegex(str) {
+  return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function hasRunpodTriggerInText(text, trigger) {
+  if (!text || !trigger) return false;
+  const pat = escapeRunpodTriggerRegex(trigger).replace(/\s+/g, '\\s+');
+  const re = new RegExp(`(?:^|[\\s,;(\\[/"'])${pat}(?=$|[\\s,.;:!?\\)\\]/"'])`, 'i');
+  return re.test(text);
+}
+
+function removeRunpodTriggerFromText(text, trigger) {
+  if (!text || !trigger) return String(text || '');
+  const pat = escapeRunpodTriggerRegex(trigger).replace(/\s+/g, '\\s+');
+  const re = new RegExp(`(^|[\\s,;(\\[])(${pat})(?=$|[\\s,.;:!?\\)\\]])([\\s]*[,;]?)*`, 'gi');
+  let out = String(text).replace(re, (m, lead) => {
+    if (lead === '(' || lead === '[') return lead;
+    return lead ? ' ' : '';
+  });
+  return out;
+}
+
+function cleanRunpodPromptCommas(text) {
+  let out = String(text || '');
+  out = out.replace(/\s+,/g, ',');
+  out = out.replace(/,{2,}/g, ',');
+  out = out.replace(/,\s*,+/g, ',');
+  out = out.replace(/^[\s,;]+/, '');
+  out = out.replace(/[\s,;]+$/, '');
+  out = out.replace(/,\s*/g, ', ');
+  out = out.replace(/\s{2,}/g, ' ').trim();
+  return out;
+}
+
+function syncRunpodLoraTriggersToText(promptText, enabledFlags = null) {
+  const flags = Array.isArray(enabledFlags) ? enabledFlags : getRunpodLoraEnabledFlags(true);
+  let out = String(promptText || '');
+  // 1. Remove triggers belonging to OFF LoRAs
+  RUNPOD_LORA_DEFS.forEach((def, idx) => {
+    if (!flags[idx] && def.trigger) {
+      out = removeRunpodTriggerFromText(out, def.trigger);
+    }
+  });
+  out = cleanRunpodPromptCommas(out);
+  // 2. Prepend missing triggers belonging to ON LoRAs (deduplicated)
+  const missing = [];
+  RUNPOD_LORA_DEFS.forEach((def, idx) => {
+    if (flags[idx] && def.trigger && !hasRunpodTriggerInText(out, def.trigger)) {
+      missing.push(def.trigger);
+    }
+  });
+  if (missing.length > 0) {
+    out = out ? `${missing.join(', ')}, ${out}` : missing.join(', ');
+  }
+  return out;
+}
+
+function syncOptimizedEnglishPromptForRunpodLora() {
+  const ta = document.getElementById('optimizedEnglishPromptInput');
+  const cur = ta ? String(ta.value || '').trim() : String(appState.optimizedEnglishPrompt || '').trim();
+  if (!cur) return;
+  const next = syncRunpodLoraTriggersToText(cur);
+  if (next !== cur) {
+    appState.optimizedEnglishPrompt = next;
+    if (ta) ta.value = next;
+    if (typeof syncEnglishPromptBoxUI === 'function') syncEnglishPromptBoxUI();
+  }
+}
+
+function computeRunpodLoraAutoDefault(idx) {
+  const def = RUNPOD_LORA_DEFS[idx - 1];
+  if (!def) return 0.80;
+  const otherOn = [1, 2, 3].some(j => j !== idx && !!appState[`runpodLora${j}Enabled`]);
+  return otherOn ? def.multiDefault : def.soloDefault;
+}
+
+function setRunpodLoraEnabled(idx, checked, { silent = false } = {}) {
+  const enabled = !!checked;
+  const wasEnabled = !!appState[`runpodLora${idx}Enabled`];
+  appState[`runpodLora${idx}Enabled`] = enabled;
+  if (enabled && !wasEnabled) {
+    const curVal = clampLoraStrength(appState[`runpodLora${idx}Strength`], 0);
+    if (curVal <= 0) {
+      appState[`runpodLora${idx}Strength`] = computeRunpodLoraAutoDefault(idx);
+    }
+  }
+  syncOptimizedEnglishPromptForRunpodLora();
+  if (typeof syncRunpodParamInputsUI === 'function') syncRunpodParamInputsUI();
+  if (typeof updatePromptPreview === 'function') updatePromptPreview();
+  if (typeof saveMeta === 'function') saveMeta();
+  if (!silent && typeof showToast === 'function') {
+    const def = RUNPOD_LORA_DEFS[idx - 1];
+    const eff = getEffectiveRunpodLoraStrength(idx);
+    showToast(enabled
+      ? `${def.label} ON（強度 ${eff.toFixed(2)} / トリガー: ${def.trigger}）`
+      : `${def.label} OFF（送信時 0.00 / トリガー解除）`);
+  }
+}
+
+function renderRunpodLoraAuxUI() {
+  const effStrengths = getEffectiveRunpodLoraStrengths(true);
+  const sum = effStrengths.reduce((a, b) => a + b, 0);
+  const warnText = `⚠️ 合計強度が高めです（現在 ${sum.toFixed(2)} / 破綻しやすい場合は下げて調整）`;
+  const isOver = sum > 1.800001;
+
+  ['runpodLoraSumWarn', 'inpaintRpLoraSumWarn'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = isOver ? warnText : '';
+    el.classList.toggle('is-visible', isOver);
+  });
+
+  const beautyMasterOn = (typeof beauty_state !== 'undefined') ? !!beauty_state.rpUseLora : true;
+  const beautyEff = getEffectiveRunpodLoraStrengths(beautyMasterOn);
+  const beautySum = beautyEff.reduce((a, b) => a + b, 0);
+  const beautyWarnEl = document.getElementById('beauty_rpLoraSumWarn');
+  if (beautyWarnEl) {
+    const bOver = beautySum > 1.800001;
+    beautyWarnEl.textContent = bOver ? `⚠️ 合計強度が高めです（現在 ${beautySum.toFixed(2)} / 破綻しやすい場合は下げて調整）` : '';
+    beautyWarnEl.classList.toggle('is-visible', bOver);
+  }
+
+  const buildChipsHtml = (triggers) => {
+    if (!triggers || !triggers.length) {
+      return '<span class="runpod-trigger-chip is-empty">なし（LoRA全OFF）</span>';
+    }
+    return triggers.map(t => `<span class="runpod-trigger-chip">${escapeHtml(t)}</span>`).join('');
+  };
+
+  const activeTriggers = getActiveRunpodLoraTriggers();
+  const chipsHtml = buildChipsHtml(activeTriggers);
+  ['runpodLoraTriggerChips', 'inpaintRpLoraTriggerChips', 'studioRunpodTriggerChips'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = chipsHtml;
+  });
+
+  const beautyTriggersEl = document.getElementById('beauty_rpLoraTriggerChips');
+  if (beautyTriggersEl) {
+    const bTriggers = getActiveRunpodLoraTriggers(getRunpodLoraEnabledFlags(beautyMasterOn));
+    beautyTriggersEl.innerHTML = buildChipsHtml(bTriggers);
+  }
+
+  const studioBar = document.getElementById('studioRunpodTriggerBar');
+  if (studioBar) {
+    const showStudioBar = appState.aiProvider === 'runpod';
+    studioBar.classList.toggle('is-hidden', !showStudioBar);
+  }
 }
 
 const myChar_pulidCapsCache = {
@@ -16003,10 +16318,11 @@ function buildRunPodComfyWorkflow({ prompt, width, height, seed, steps, guidance
     ? String(modelId).trim()
     : RUNPOD_COMFY_STACK.unet;
 
+  const fallbackEff = getEffectiveRunpodLoraStrengths(true);
   const strengths = [
-    clampLoraStrength(loraStrengths?.[0] ?? appState.runpodLora1Strength, 1.0),
-    clampLoraStrength(loraStrengths?.[1] ?? appState.runpodLora2Strength, 1.0),
-    clampLoraStrength(loraStrengths?.[2] ?? appState.runpodLora3Strength, 1.0)
+    clampLoraStrength(loraStrengths?.[0] ?? fallbackEff[0], 0.0),
+    clampLoraStrength(loraStrengths?.[1] ?? fallbackEff[1], 0.0),
+    clampLoraStrength(loraStrengths?.[2] ?? fallbackEff[2], 0.0)
   ];
 
   const wf = {
@@ -16275,8 +16591,9 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
     }
   }
 
-  const activeLoraCount = [appState.runpodLora1Strength, appState.runpodLora2Strength, appState.runpodLora3Strength]
-    .filter(v => clampLoraStrength(v, 1.0) > 0).length;
+  effectivePrompt = syncRunpodLoraTriggersToText(effectivePrompt);
+  const effectiveLoraStrengths = getEffectiveRunpodLoraStrengths(true);
+  const activeLoraCount = effectiveLoraStrengths.filter(v => v > 0).length;
   const loraStatusSeg = activeLoraCount > 0 ? ` + LoRA×${activeLoraCount}` : '';
   const pulidStatusSeg = pulidConfig ? ` + PuLID-Flux (w=${pulidConfig.weight})` : '';
   const runpodGenLabel = `FLUX.1 [dev]${loraStatusSeg}${pulidStatusSeg}`;
@@ -16295,9 +16612,9 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
       height: dims.height,
       seed,
       steps: appState.runpodSteps || 25,
-      guidance: appState.runpodGuidance || 3.5,
+      guidance: appState.runpodGuidance || 2.5,
       modelId,
-      loraStrengths: [appState.runpodLora1Strength, appState.runpodLora2Strength, appState.runpodLora3Strength],
+      loraStrengths: effectiveLoraStrengths,
       imageName: uploadedName,
       denoise: strength,
       pulidConfig
@@ -16309,9 +16626,9 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
       height: dims.height,
       seed,
       steps: appState.runpodSteps || 25,
-      guidance: appState.runpodGuidance || 3.5,
+      guidance: appState.runpodGuidance || 2.5,
       modelId,
-      loraStrengths: [appState.runpodLora1Strength, appState.runpodLora2Strength, appState.runpodLora3Strength],
+      loraStrengths: effectiveLoraStrengths,
       pulidConfig
     });
   }
@@ -16453,10 +16770,11 @@ function buildRunPodComfyImg2ImgWorkflow({ prompt, width, height, seed, steps, g
     ? String(modelId).trim()
     : RUNPOD_COMFY_STACK.unet;
 
+  const fallbackEff = getEffectiveRunpodLoraStrengths(true);
   const strengths = [
-    clampLoraStrength(loraStrengths?.[0] ?? appState.runpodLora1Strength, 1.0),
-    clampLoraStrength(loraStrengths?.[1] ?? appState.runpodLora2Strength, 1.0),
-    clampLoraStrength(loraStrengths?.[2] ?? appState.runpodLora3Strength, 1.0)
+    clampLoraStrength(loraStrengths?.[0] ?? fallbackEff[0], 0.0),
+    clampLoraStrength(loraStrengths?.[1] ?? fallbackEff[1], 0.0),
+    clampLoraStrength(loraStrengths?.[2] ?? fallbackEff[2], 0.0)
   ];
 
   const wf = {
@@ -17542,12 +17860,15 @@ async function optimizePromptToEnglish() {
     saveMeta();
     updateStatsUI();
 
-    appState.optimizedEnglishPrompt = parsed.prompt;
-    appState.generatedFilenameBase = parsed.filename || deriveEnglishFilenameBase(parsed.prompt, rawPrompt, 40);
+    const finalOptPrompt = (pid === 'runpod' && typeof syncRunpodLoraTriggersToText === 'function')
+      ? syncRunpodLoraTriggersToText(parsed.prompt)
+      : parsed.prompt;
+    appState.optimizedEnglishPrompt = finalOptPrompt;
+    appState.generatedFilenameBase = parsed.filename || deriveEnglishFilenameBase(finalOptPrompt, rawPrompt, 40);
     appState.englishPromptBoxOpen = true;
 
     const ta = document.getElementById('optimizedEnglishPromptInput');
-    if (ta) ta.value = parsed.prompt;
+    if (ta) ta.value = finalOptPrompt;
     syncEnglishPromptBoxUI();
     updatePromptPreview();
     saveStudioDraftNow();
@@ -17934,7 +18255,11 @@ function buildAssembledPrompt(options = {}) {
     parts.push(`Avoid and exclude: ${negText}.`);
   }
 
-  return joinPromptSegments(parts, ' ');
+  let assembledOut = joinPromptSegments(parts, ' ');
+  if (activePid === 'runpod' && assembledOut && typeof syncRunpodLoraTriggersToText === 'function') {
+    assembledOut = syncRunpodLoraTriggersToText(assembledOut);
+  }
+  return assembledOut;
 }
 
 async function buildFinalPromptForGeneration(onStatus, targetOverride = null) {
@@ -18290,6 +18615,7 @@ function updatePromptPreview() {
       el.textContent = prompt;
     }
   }
+  if (typeof renderRunpodLoraAuxUI === 'function') renderRunpodLoraAuxUI();
   updateStudioSectionSummaries();
   scheduleDraftSave(600);
 }
@@ -23953,18 +24279,24 @@ async function testRunpodPodConnection() {
   }
 }
 
+function onSettingsRunpodLoraToggle(idx, checked) {
+  setRunpodLoraEnabled(idx, checked);
+}
+
 function syncRunpodLoraInput(idx, val) {
-  const v = clampLoraStrength(val, 1.0);
+  const v = clampLoraStrength(val, 0.0);
   const numEl = document.getElementById(`runpodLora${idx}Input`);
   if (numEl) numEl.value = v.toFixed(2);
   appState[`runpodLora${idx}Strength`] = v;
+  renderRunpodLoraAuxUI();
 }
 
 function syncRunpodLoraRange(idx, val) {
-  const v = clampLoraStrength(val, 1.0);
+  const v = clampLoraStrength(val, 0.0);
   const rngEl = document.getElementById(`runpodLora${idx}Range`);
   if (rngEl) rngEl.value = String(v);
   appState[`runpodLora${idx}Strength`] = v;
+  renderRunpodLoraAuxUI();
 }
 
 /* --- Settings Parameter Lock Controller (Prevent mobile scroll accidental edits) --- */
@@ -24068,14 +24400,20 @@ function syncRunpodParamInputsUI() {
   const sEl = document.getElementById('runpodStepsInput');
   const gEl = document.getElementById('runpodGuidanceInput');
   if (sEl) sEl.value = String(appState.runpodSteps || 25);
-  if (gEl) gEl.value = String(appState.runpodGuidance || 3.5);
+  if (gEl) gEl.value = String(appState.runpodGuidance || 2.5);
   [1, 2, 3].forEach(i => {
-    const v = clampLoraStrength(appState[`runpodLora${i}Strength`], 1.0);
+    const enabled = !!appState[`runpodLora${i}Enabled`];
+    const v = clampLoraStrength(appState[`runpodLora${i}Strength`], 0.0);
+    const row = document.getElementById(`runpodLora${i}Row`);
+    const tog = document.getElementById(`runpodLora${i}Toggle`);
     const rng = document.getElementById(`runpodLora${i}Range`);
     const num = document.getElementById(`runpodLora${i}Input`);
-    if (rng) rng.value = String(v);
-    if (num) num.value = v.toFixed(2);
+    if (row) row.classList.toggle('is-off', !enabled);
+    if (tog) tog.checked = enabled;
+    if (rng) { rng.value = String(v); rng.disabled = !enabled; }
+    if (num) { num.value = v.toFixed(2); num.disabled = !enabled; }
   });
+  renderRunpodLoraAuxUI();
   myChar_syncRunpodPulidUI();
   if (typeof syncInpaintRunpodParamsUI === 'function') syncInpaintRunpodParamsUI();
   if (typeof beauty_syncRunpodParamsUI === 'function') beauty_syncRunpodParamsUI();
@@ -24207,13 +24545,19 @@ async function myChar_checkRunpodPulidFromUI() {
 }
 
 function resetRunpodLoraStrengths() {
-  confirmAction('FLUX.1 [dev] の3段LoRA強度をすべて初期値（1.0）に戻しますか？', () => {
-    appState.runpodLora1Strength = 1.0;
-    appState.runpodLora2Strength = 1.0;
-    appState.runpodLora3Strength = 1.0;
+  confirmAction('FLUX.1 [dev] のパラメータをおすすめ設定（1段目ON 0.80 / 2段目OFF 0.00 / 3段目OFF 0.00 / Guidance 2.5）に戻しますか？', () => {
+    appState.runpodLora1Enabled = true;
+    appState.runpodLora1Strength = 0.80;
+    appState.runpodLora2Enabled = false;
+    appState.runpodLora2Strength = 0.00;
+    appState.runpodLora3Enabled = false;
+    appState.runpodLora3Strength = 0.00;
+    appState.runpodGuidance = 2.5;
+    syncOptimizedEnglishPromptForRunpodLora();
     syncRunpodParamInputsUI();
+    if (typeof updatePromptPreview === 'function') updatePromptPreview();
     saveMeta();
-    showToast('3段LoRAの強度をすべて 1.0 に戻しました');
+    showToast('おすすめ設定（1段目 0.80 / 2・3段目 OFF / Guidance 2.5）に戻しました');
   });
 }
 
@@ -24221,16 +24565,19 @@ function saveRunpodGenParams() {
   const sEl = document.getElementById('runpodStepsInput');
   const gEl = document.getElementById('runpodGuidanceInput');
   const steps = parseInt(sEl ? sEl.value : '25', 10);
-  const guidance = parseFloat(gEl ? gEl.value : '3.5');
+  const guidance = parseFloat(gEl ? gEl.value : '2.5');
   appState.runpodSteps = (Number.isFinite(steps) && steps >= 1 && steps <= 60) ? steps : 25;
-  appState.runpodGuidance = (Number.isFinite(guidance) && guidance >= 1 && guidance <= 15) ? guidance : 3.5;
+  appState.runpodGuidance = (Number.isFinite(guidance) && guidance >= 1 && guidance <= 15) ? Math.round(guidance * 10) / 10 : 2.5;
   [1, 2, 3].forEach(i => {
+    const tog = document.getElementById(`runpodLora${i}Toggle`);
     const num = document.getElementById(`runpodLora${i}Input`);
-    if (num) appState[`runpodLora${i}Strength`] = clampLoraStrength(num.value, 1.0);
+    if (tog) appState[`runpodLora${i}Enabled`] = !!tog.checked;
+    if (num) appState[`runpodLora${i}Strength`] = clampLoraStrength(num.value, 0.0);
   });
   syncRunpodParamInputsUI();
   saveMeta();
-  showToast(`FLUX + 3段LoRA 設定を保存しました (Steps:${appState.runpodSteps} / Guidance:${appState.runpodGuidance} / LoRA:${appState.runpodLora1Strength}, ${appState.runpodLora2Strength}, ${appState.runpodLora3Strength})`);
+  const eff = getEffectiveRunpodLoraStrengths(true).map(v => v.toFixed(2)).join(', ');
+  showToast(`FLUX + 3段LoRA 設定を保存しました (Steps:${appState.runpodSteps} / Guidance:${appState.runpodGuidance} / 有効LoRA:${eff})`);
 }
 
 let _editingModelCostTarget = null;
@@ -25236,6 +25583,9 @@ function exportBackupJson() {
     runpodPodUrl: appState.runpodPodUrl,
     runpodSteps: appState.runpodSteps,
     runpodGuidance: appState.runpodGuidance,
+    runpodLora1Enabled: !!appState.runpodLora1Enabled,
+    runpodLora2Enabled: !!appState.runpodLora2Enabled,
+    runpodLora3Enabled: !!appState.runpodLora3Enabled,
     runpodLora1Strength: appState.runpodLora1Strength,
     runpodLora2Strength: appState.runpodLora2Strength,
     runpodLora3Strength: appState.runpodLora3Strength,
@@ -25336,9 +25686,15 @@ async function importBackupJson(event) {
     if (Number.isFinite(Number(data.runpodGuidance)) && Number(data.runpodGuidance) >= 1 && Number(data.runpodGuidance) <= 15) {
       appState.runpodGuidance = Number(data.runpodGuidance);
     }
-    if (data.runpodLora1Strength !== undefined) appState.runpodLora1Strength = clampLoraStrength(data.runpodLora1Strength, 1.0);
-    if (data.runpodLora2Strength !== undefined) appState.runpodLora2Strength = clampLoraStrength(data.runpodLora2Strength, 1.0);
-    if (data.runpodLora3Strength !== undefined) appState.runpodLora3Strength = clampLoraStrength(data.runpodLora3Strength, 1.0);
+    if (data.runpodLora1Strength !== undefined) appState.runpodLora1Strength = clampLoraStrength(data.runpodLora1Strength, 0.80);
+    if (data.runpodLora2Strength !== undefined) appState.runpodLora2Strength = clampLoraStrength(data.runpodLora2Strength, 0.00);
+    if (data.runpodLora3Strength !== undefined) appState.runpodLora3Strength = clampLoraStrength(data.runpodLora3Strength, 0.00);
+    if (typeof data.runpodLora1Enabled === 'boolean') appState.runpodLora1Enabled = data.runpodLora1Enabled;
+    else if (data.runpodLora1Strength !== undefined) appState.runpodLora1Enabled = appState.runpodLora1Strength > 0;
+    if (typeof data.runpodLora2Enabled === 'boolean') appState.runpodLora2Enabled = data.runpodLora2Enabled;
+    else if (data.runpodLora2Strength !== undefined) appState.runpodLora2Enabled = appState.runpodLora2Strength > 0;
+    if (typeof data.runpodLora3Enabled === 'boolean') appState.runpodLora3Enabled = data.runpodLora3Enabled;
+    else if (data.runpodLora3Strength !== undefined) appState.runpodLora3Enabled = appState.runpodLora3Strength > 0;
     if (['auto', 'on', 'off'].includes(data.runpodPulidMode)) {
       appState.runpodPulidMode = data.runpodPulidMode;
     }
@@ -27438,11 +27794,8 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
         'skin_texture_1081450.safetensors',
         'portrait_engine_2426731.safetensors'
       ];
-  const loraStrengths = [
-    clampLoraStrength(appState.runpodLora1Strength, 1.0),
-    clampLoraStrength(appState.runpodLora2Strength, 1.0),
-    clampLoraStrength(appState.runpodLora3Strength, 1.0)
-  ];
+  effectivePrompt = syncRunpodLoraTriggersToText(effectivePrompt);
+  const loraStrengths = getEffectiveRunpodLoraStrengths(true);
 
   // Detect optional boundary-blending nodes (DifferentialDiffusion / MaskBlur) with safe fallback
   const blendCaps = await detectRunpodInpaintBlendCapabilities(podBaseUrl);
@@ -38900,18 +39253,22 @@ function syncInpaintRunpodParamsUI() {
 
   let activeLoraCnt = 0;
   [1, 2, 3].forEach(i => {
-    const v = clampLoraStrength(appState[`runpodLora${i}Strength`], 1.0);
-    if (v > 0) {
+    const enabled = !!appState[`runpodLora${i}Enabled`];
+    const v = clampLoraStrength(appState[`runpodLora${i}Strength`], 0.0);
+    if (enabled && v > 0) {
       _inpaintLoraSavedStrength[i] = v;
       activeLoraCnt++;
     }
+    const row = document.getElementById(`inpaintRpLora${i}Row`);
     const tog = document.getElementById(`inpaintRpLora${i}Toggle`);
     const rng = document.getElementById(`inpaintRpLora${i}Range`);
     const num = document.getElementById(`inpaintRpLora${i}Input`);
-    if (tog) tog.checked = v > 0;
-    if (rng) rng.value = String(v);
-    if (num) num.value = v.toFixed(2);
+    if (row) row.classList.toggle('is-off', !enabled);
+    if (tog) tog.checked = enabled;
+    if (rng) { rng.value = String(v); rng.disabled = !enabled; }
+    if (num) { num.value = v.toFixed(2); num.disabled = !enabled; }
   });
+  renderRunpodLoraAuxUI();
 
   const badge = document.getElementById('inpaintRpSummaryBadge');
   if (badge) {
@@ -38937,39 +39294,36 @@ function syncInpaintRunpodPulidUI() {
 }
 
 function onInpaintLoraToggle(idx, checked) {
-  const nextVal = checked ? (_inpaintLoraSavedStrength[idx] > 0 ? _inpaintLoraSavedStrength[idx] : 1.0) : 0;
-  const rng = document.getElementById(`inpaintRpLora${idx}Range`);
-  const num = document.getElementById(`inpaintRpLora${idx}Input`);
-  if (rng) rng.value = String(nextVal);
-  if (num) num.value = nextVal.toFixed(2);
-  saveRunpodGenParamsFromInpaint();
+  setRunpodLoraEnabled(idx, checked);
 }
 
 function onInpaintLoraSlider(idx, val) {
-  const v = clampLoraStrength(val, 1.0);
+  const v = clampLoraStrength(val, 0.0);
   const num = document.getElementById(`inpaintRpLora${idx}Input`);
-  const tog = document.getElementById(`inpaintRpLora${idx}Toggle`);
   if (num) num.value = v.toFixed(2);
-  if (tog) tog.checked = v > 0;
+  appState[`runpodLora${idx}Strength`] = v;
   if (v > 0) _inpaintLoraSavedStrength[idx] = v;
+  renderRunpodLoraAuxUI();
 }
 
 function onInpaintLoraNumber(idx, val) {
-  const v = clampLoraStrength(val, 1.0);
+  const v = clampLoraStrength(val, 0.0);
   const rng = document.getElementById(`inpaintRpLora${idx}Range`);
-  const tog = document.getElementById(`inpaintRpLora${idx}Toggle`);
   if (rng) rng.value = String(v);
-  if (tog) tog.checked = v > 0;
+  appState[`runpodLora${idx}Strength`] = v;
   if (v > 0) _inpaintLoraSavedStrength[idx] = v;
+  renderRunpodLoraAuxUI();
 }
 
 function saveRunpodGenParamsFromInpaint() {
   const sRaw = Number(document.getElementById('inpaintRpStepsInput')?.value);
   const gRaw = Number(document.getElementById('inpaintRpGuidanceInput')?.value);
   appState.runpodSteps = (Number.isFinite(sRaw) && sRaw >= 1) ? Math.min(60, Math.round(sRaw)) : 25;
-  appState.runpodGuidance = (Number.isFinite(gRaw) && gRaw >= 1) ? Math.min(15, Math.round(gRaw * 10) / 10) : 3.5;
+  appState.runpodGuidance = (Number.isFinite(gRaw) && gRaw >= 1) ? Math.min(15, Math.round(gRaw * 10) / 10) : 2.5;
   [1, 2, 3].forEach(i => {
-    const v = clampLoraStrength(document.getElementById(`inpaintRpLora${i}Input`)?.value, 1.0);
+    const tog = document.getElementById(`inpaintRpLora${i}Toggle`);
+    const v = clampLoraStrength(document.getElementById(`inpaintRpLora${i}Input`)?.value, 0.0);
+    if (tog) appState[`runpodLora${i}Enabled`] = !!tog.checked;
     appState[`runpodLora${i}Strength`] = v;
     if (v > 0) _inpaintLoraSavedStrength[i] = v;
   });
@@ -39216,20 +39570,24 @@ function beauty_syncRunpodParamsUI() {
 
   let activeLoraCount = 0;
   [1, 2, 3].forEach(i => {
+    const enabled = !!appState[`runpodLora${i}Enabled`];
     const v = typeof clampLoraStrength === 'function'
-      ? clampLoraStrength(appState[`runpodLora${i}Strength`], 1.0)
+      ? clampLoraStrength(appState[`runpodLora${i}Strength`], 0.0)
       : Math.max(0, Math.min(2, Number(appState[`runpodLora${i}Strength`]) || 0));
-    if (v > 0) {
+    if (enabled && v > 0) {
       beauty_state.rpLoraPrevStrengths[i] = v;
       activeLoraCount++;
     }
+    const row = document.getElementById(`beauty_rpLora${i}Row`);
     const chk = document.getElementById(`beauty_rpLora${i}Toggle`);
     const rng = document.getElementById(`beauty_rpLora${i}Range`);
     const num = document.getElementById(`beauty_rpLora${i}Input`);
-    if (chk) chk.checked = v > 0;
-    if (rng) rng.value = String(v);
-    if (num) num.value = v.toFixed(2);
+    if (row) row.classList.toggle('is-off', !enabled);
+    if (chk) chk.checked = enabled;
+    if (rng) { rng.value = String(v); rng.disabled = !enabled; }
+    if (num) { num.value = v.toFixed(2); num.disabled = !enabled; }
   });
+  if (typeof renderRunpodLoraAuxUI === 'function') renderRunpodLoraAuxUI();
 
   const w = typeof myChar_clampPulidWeight === 'function'
     ? myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85)
@@ -39253,9 +39611,11 @@ function beauty_saveRunpodGenParams() {
   const sEl = document.getElementById('beauty_rpStepsInput');
   const gEl = document.getElementById('beauty_rpGuidanceInput');
   if (sEl) appState.runpodSteps = Math.max(1, Math.min(60, Math.round(Number(sEl.value) || 25)));
-  if (gEl) appState.runpodGuidance = Math.max(1.0, Math.min(15.0, Math.round((Number(gEl.value) || 3.5) * 10) / 10));
+  if (gEl) appState.runpodGuidance = Math.max(1.0, Math.min(15.0, Math.round((Number(gEl.value) || 2.5) * 10) / 10));
   [1, 2, 3].forEach(i => {
+    const chk = document.getElementById(`beauty_rpLora${i}Toggle`);
     const num = document.getElementById(`beauty_rpLora${i}Input`);
+    if (chk) appState[`runpodLora${i}Enabled`] = !!chk.checked;
     if (num) {
       const v = typeof clampLoraStrength === 'function' ? clampLoraStrength(num.value, 0) : Math.max(0, Math.min(2, Number(num.value) || 0));
       appState[`runpodLora${i}Strength`] = v;
@@ -39267,15 +39627,7 @@ function beauty_saveRunpodGenParams() {
 }
 
 function beauty_onRpLoraToggle(idx, checked) {
-  const prev = beauty_state.rpLoraPrevStrengths[idx] > 0 ? beauty_state.rpLoraPrevStrengths[idx] : 1.0;
-  const v = checked ? prev : 0;
-  appState[`runpodLora${idx}Strength`] = v;
-  const rng = document.getElementById(`beauty_rpLora${idx}Range`);
-  const num = document.getElementById(`beauty_rpLora${idx}Input`);
-  if (rng) rng.value = String(v);
-  if (num) num.value = v.toFixed(2);
-  if (typeof saveMeta === 'function') saveMeta();
-  if (typeof syncRunpodParamInputsUI === 'function') syncRunpodParamInputsUI();
+  setRunpodLoraEnabled(idx, checked);
 }
 
 function beauty_onRpLoraSlider(idx, val) {
@@ -39283,9 +39635,7 @@ function beauty_onRpLoraSlider(idx, val) {
   appState[`runpodLora${idx}Strength`] = v;
   if (v > 0) beauty_state.rpLoraPrevStrengths[idx] = v;
   const num = document.getElementById(`beauty_rpLora${idx}Input`);
-  const chk = document.getElementById(`beauty_rpLora${idx}Toggle`);
   if (num) num.value = v.toFixed(2);
-  if (chk) chk.checked = v > 0;
   if (typeof syncRunpodParamInputsUI === 'function') syncRunpodParamInputsUI();
 }
 
@@ -39294,9 +39644,7 @@ function beauty_onRpLoraNumber(idx, val) {
   appState[`runpodLora${idx}Strength`] = v;
   if (v > 0) beauty_state.rpLoraPrevStrengths[idx] = v;
   const rng = document.getElementById(`beauty_rpLora${idx}Range`);
-  const chk = document.getElementById(`beauty_rpLora${idx}Toggle`);
   if (rng) rng.value = String(v);
-  if (chk) chk.checked = v > 0;
   if (typeof syncRunpodParamInputsUI === 'function') syncRunpodParamInputsUI();
 }
 
@@ -40049,11 +40397,17 @@ async function beauty_runRetouchRunPod(baseDataUrl, selectedIds, activeCount) {
 
   beauty_setStatus('RunPod FLUX 用の自然言語プロンプトを構築中（シーン解析）…');
   const sceneDesc = await beauty_getSceneDescriptionForFlux(baseDataUrl);
-  const promptText = beauty_buildFluxPrompt(sceneDesc, selectedIds, beauty_state.level, {
+  const rawBeautyPrompt = beauty_buildFluxPrompt(sceneDesc, selectedIds, beauty_state.level, {
     bustLevel: beauty_state.bustLevel,
     hipLevel: beauty_state.hipLevel,
     warpFinishMode: beauty_state.warpFinishMode
   });
+  const beautyEnabledFlags = typeof getRunpodLoraEnabledFlags === 'function'
+    ? getRunpodLoraEnabledFlags(!!beauty_state.rpUseLora)
+    : [false, false, false];
+  const promptText = typeof syncRunpodLoraTriggersToText === 'function'
+    ? syncRunpodLoraTriggersToText(rawBeautyPrompt, beautyEnabledFlags)
+    : rawBeautyPrompt;
 
   const debugText = document.getElementById('beauty_debugPromptText');
   const debugDetails = document.getElementById('beauty_debugPromptDetails');
@@ -40091,12 +40445,8 @@ async function beauty_runRetouchRunPod(baseDataUrl, selectedIds, activeCount) {
     }
   }
 
-  const rawLoraStrengths = [appState.runpodLora1Strength, appState.runpodLora2Strength, appState.runpodLora3Strength];
-  const loraStrengths = beauty_state.rpUseLora
-    ? rawLoraStrengths.map(v => {
-        const clamped = typeof clampLoraStrength === 'function' ? clampLoraStrength(v, 0) : (Number(v) || 0);
-        return clamped > 0 ? Math.round(clamped * 1000) / 1000 : 0;
-      })
+  const loraStrengths = typeof getEffectiveRunpodLoraStrengths === 'function'
+    ? getEffectiveRunpodLoraStrengths(!!beauty_state.rpUseLora)
     : [0, 0, 0];
   const activeLoraCount = loraStrengths.filter(v => v > 0).length;
 
@@ -41062,6 +41412,7 @@ function beauty_applyPreset(presetId, silent = false) {
     if (typeof c[key] === 'number' && Number.isFinite(c[key])) {
       const v = typeof clampLoraStrength === 'function' ? clampLoraStrength(c[key], 0) : Math.max(0, Math.min(2, c[key]));
       appState[`runpodLora${i}Strength`] = v;
+      appState[`runpodLora${i}Enabled`] = v > 0;
       if (v > 0) beauty_state.rpLoraPrevStrengths[i] = v;
       touchedRunpodMeta = true;
     }
@@ -41130,8 +41481,11 @@ function beauty_openSavePresetModal() {
   const inp = document.getElementById('beauty_savePresetNameInput');
   if (!modal) return;
   if (sumEl) {
+    const effBeautyLoras = typeof getEffectiveRunpodLoraStrengths === 'function'
+      ? getEffectiveRunpodLoraStrengths(!!beauty_state.rpUseLora)
+      : [0, 0, 0];
     const loraSummary = beauty_state.engine === 'runpod'
-      ? ` / 3段LoRA:${beauty_state.rpUseLora ? `[${Number(appState.runpodLora1Strength || 0).toFixed(2)}, ${Number(appState.runpodLora2Strength || 0).toFixed(2)}, ${Number(appState.runpodLora3Strength || 0).toFixed(2)}]` : 'OFF'} / PuLID:${beauty_state.rpUsePulid ? 'ON' : 'OFF'}`
+      ? ` / 3段LoRA:${beauty_state.rpUseLora ? `[${effBeautyLoras.map(v => v.toFixed(2)).join(', ')}]` : 'OFF'} / PuLID:${beauty_state.rpUsePulid ? 'ON' : 'OFF'}`
       : '';
     sumEl.textContent = `保存内容: ${beauty_buildCurrentPresetSummary()}${loraSummary}`;
   }
