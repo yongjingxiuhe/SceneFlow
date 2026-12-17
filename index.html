@@ -2997,6 +2997,75 @@
       color: #0b0f19; font-size: 0.62rem; font-weight: 800;
       padding: 2px 6px; border-radius: 5px; box-shadow: 0 1px 4px rgba(0,0,0,0.4);
     }
+    .refine-res-seg {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
+    }
+    .refine-res-seg button {
+      border: 1px solid var(--border); background: var(--bg-input);
+      color: var(--text-muted); border-radius: 8px; padding: 6px 4px;
+      font-size: 0.74rem; font-weight: 800; cursor: pointer; text-align: center;
+      line-height: 1.25; transition: all 0.14s ease;
+    }
+    .refine-res-seg button span.rr-sub {
+      display: block; font-size: 0.58rem; font-weight: 500; opacity: 0.78; margin-top: 2px;
+    }
+    .refine-res-seg button.active {
+      border-color: #f59e0b; background: rgba(245, 158, 11, 0.2); color: #fef3c7;
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
+    }
+    .refine-res-seg button[data-rtier="8K"].active {
+      border-color: #f97316; background: rgba(249, 115, 22, 0.22); color: #ffedd5;
+    }
+    .refine-8k-warn-chip {
+      display: none; align-items: center; gap: 4px;
+      font-size: 0.62rem; font-weight: 700; color: #fed7aa;
+      background: rgba(234, 88, 12, 0.22); border: 1px solid rgba(249, 115, 22, 0.5);
+      border-radius: 999px; padding: 2px 7px;
+    }
+    .refine-8k-warn-chip.visible { display: inline-flex; }
+    .refine-post-upscaler-box {
+      display: none; flex-direction: column; gap: 5px;
+      background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px; padding: 7px 9px;
+    }
+    .refine-post-upscaler-box.visible { display: flex; }
+    .refine-post-upscaler-select {
+      width: 100%; background: var(--bg-input); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px;
+      font-size: 0.72rem; font-family: inherit; outline: none;
+    }
+    .refine-post-upscaler-select:focus { border-color: #38bdf8; }
+    .refine-post-upscaler-note {
+      font-size: 0.64rem; color: #bae6fd; line-height: 1.4;
+    }
+    .refine-post-upscaler-note.is-warn { color: #fde68a; }
+    .refine-mychar-toggle-row {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 8px; padding: 7px 9px;
+    }
+    .refine-mychar-toggle-row.visible { display: flex; }
+    .refine-mychar-toggle-label {
+      display: flex; align-items: center; gap: 7px; cursor: pointer;
+      font-size: 0.71rem; font-weight: 700; color: #d1fae5; flex: 1;
+    }
+    .refine-mychar-toggle-label input[type="checkbox"] {
+      width: 15px; height: 15px; accent-color: #10b981; cursor: pointer; flex-shrink: 0;
+    }
+    .refine-mychar-sub {
+      font-size: 0.62rem; color: #a7f3d0; opacity: 0.85; font-weight: 500;
+    }
+    .refine-pipeline-box {
+      display: flex; flex-direction: column; gap: 3px;
+      background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 8px; padding: 7px 9px; font-size: 0.68rem; line-height: 1.4;
+    }
+    .refine-pipeline-flow { color: #e2e8f0; font-weight: 700; }
+    .refine-pipeline-meta {
+      display: flex; flex-wrap: wrap; gap: 6px 10px;
+      color: var(--text-muted); font-size: 0.64rem;
+    }
+    .refine-pipeline-meta .rp-warn { color: #fcd34d; font-weight: 600; }
 
   /* --- Style Ref (--sref) & Subject Ref (--cref) 2-Slot UI --- */
   .sref-cref-grid {
@@ -10356,13 +10425,47 @@ textarea.input-field {
           </div>
 
           <div class="refine-field">
-            <label>本命モデル選択（清書専用・高品質）</label>
+            <label>本命モデル選択（清書専用・異プロバイダ選択可）</label>
             <button type="button" id="refineModelPickerBtn" class="model-picker-trigger" aria-haspopup="dialog" onclick="openModelPickerModal('refine')">
               <span class="model-picker-trigger-main">
                 <span class="model-picker-trigger-top"><span class="model-picker-trigger-name">モデルを選択…</span></span>
               </span>
               <span class="model-picker-trigger-caret" aria-hidden="true">▾</span>
             </button>
+          </div>
+
+          <div class="refine-field">
+            <label>
+              <span>清書解像度（全プロバイダ対応）</span>
+              <span id="refine8kWarnChip" class="refine-8k-warn-chip">⚠️ 高額・時間長・大容量</span>
+            </label>
+            <div id="refineResSeg" class="refine-res-seg" role="group" aria-label="清書解像度">
+              <button type="button" data-rtier="1K" class="active" onclick="selectRefineResolution('1K')">1K<span class="rr-sub">標準</span></button>
+              <button type="button" data-rtier="2K" onclick="selectRefineResolution('2K')">2K<span class="rr-sub">高精細</span></button>
+              <button type="button" data-rtier="4K" onclick="selectRefineResolution('4K')">4K<span class="rr-sub">超高精細</span></button>
+              <button type="button" data-rtier="8K" onclick="selectRefineResolution('8K')">8K<span class="rr-sub">極大</span></button>
+            </div>
+          </div>
+
+          <div id="refinePostUpscalerField" class="refine-post-upscaler-box">
+            <label for="refinePostUpscalerSelect" style="font-size:0.68rem; font-weight:700; color:#7dd3fc;">後段アップスケーラー連携（ネイティブ上限超えの自動2段階拡大）</label>
+            <select id="refinePostUpscalerSelect" class="refine-post-upscaler-select" onchange="onRefinePostUpscalerChange(this.value)">
+              <option value="none">なし（プロバイダ上限で停止）</option>
+              <option value="gemini">Gemini Nano Banana 3（高精細AI拡大・最大8K）</option>
+              <option value="fal">fal.ai ESRGAN（高速拡大・50MP上限）</option>
+              <option value="runpod">RunPod RealESRGAN（自前GPU・無料）</option>
+            </select>
+            <div id="refinePostUpscalerNote" class="refine-post-upscaler-note"></div>
+          </div>
+
+          <div id="refineMyCharField" class="refine-mychar-toggle-row">
+            <label class="refine-mychar-toggle-label" for="refineApplyMyCharToggle">
+              <input type="checkbox" id="refineApplyMyCharToggle" checked onchange="onRefineApplyMyCharChange(this.checked)">
+              <span>
+                <span id="refineMyCharLabel">👤 マイキャラの顔を適用（参照画像を同梱）</span>
+                <span id="refineMyCharSub" class="refine-mychar-sub" style="display:block;">異プロバイダ清書でも構図を保ちつつ顔を適用</span>
+              </span>
+            </label>
           </div>
 
           <div class="refine-field">
@@ -10400,6 +10503,11 @@ textarea.input-field {
               </div>
             </div>
             <textarea id="refinePromptInput" class="refine-prompt-input" placeholder="ディテール追加や質感の微調整があれば入力（日本語OK・英語化ボタンで清書向け補完）…"></textarea>
+          </div>
+
+          <div id="refinePipelineInfo" class="refine-pipeline-box">
+            <div id="refinePipelineFlow" class="refine-pipeline-flow">処理フロー: 1段階: 清書</div>
+            <div id="refinePipelineMeta" class="refine-pipeline-meta">目標サイズ: —</div>
           </div>
 
           <div class="refine-footer">
@@ -10459,6 +10567,7 @@ textarea.input-field {
           <button type="button" id="saveJpgBtn" class="btn btn-outline" onclick="downloadCurrentImage('jpg')" disabled>JPG保存</button>
           <button type="button" id="setRef2StudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsStyleRef()" disabled>🎨 画風にセット</button>
           <button type="button" id="setRefStudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsSubjectRef()" disabled>👤 キャラ固定にセット</button>
+          <button type="button" id="refineStudioBtn" class="btn btn-accent" onclick="openRefinePanelFromStudio()" disabled title="現在のプレビュー画像を1K〜8K（異プロバイダ含む）で高解像度清書">★ 高解像度清書</button>
           <button type="button" id="upscaleStudioBtn" class="btn btn-accent upscale-launch-btn" onclick="openHybridUpscaleModal('studio')" disabled title="RunPod / fal.ai / Gemini (Nano Banana 3) 対応">⬆ アップスケール</button>
           <button type="button" id="inpaintStudioBtn" class="btn btn-accent" onclick="openInpaintModal('studio')" disabled>🖌 部分修正</button>
           <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
@@ -11828,6 +11937,7 @@ textarea.input-field {
 
     <div class="btn-grid-2">
       <button type="button" class="btn btn-primary" onclick="detailAction('open_adjust')" style="grid-column: 1 / -1;">画像補正で開く</button>
+      <button type="button" class="btn btn-accent" onclick="detailAction('refine')" style="grid-column: 1 / -1;">★ 高解像度清書 (1K〜8K / 異プロバイダ対応)</button>
       <button type="button" class="btn btn-accent upscale-launch-btn" onclick="detailAction('upscale')" style="grid-column: 1 / -1;">⬆ アップスケール (RunPod / fal.ai / Gemini)</button>
       <button type="button" class="btn btn-accent" onclick="detailAction('inpaint')" style="grid-column: 1 / -1;">🖌 部分修正 (インペイント)</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('use_style_ref')">🎨 画風にセット</button>
@@ -13921,6 +14031,10 @@ let appState = {
   refineModelKey: '',
   refineMode: 'img2img',
   refineStrength: 0.55,
+  refineResolution: '1K',
+  refinePostUpscaler: 'auto',
+  refineApplyMyChar: true,
+  refineStandaloneSource: null,
   previewTab: 'single',
   refineTargetIdx: null,
   styleWeight: 0.6,
@@ -14312,6 +14426,11 @@ function loadSettings() {
   appState.refineMode = safeGetLS('sc_refineMode', 'img2img') === 'prompt_seed' ? 'prompt_seed' : 'img2img';
   const savedRefineStr = parseFloat(safeGetLS('sc_refineStrength', '0.55'));
   appState.refineStrength = (Number.isFinite(savedRefineStr) && savedRefineStr >= 0.35 && savedRefineStr <= 0.75) ? savedRefineStr : 0.55;
+  const savedRefineRes = String(safeGetLS('sc_refineResolution', '1K') || '1K').toUpperCase();
+  appState.refineResolution = ['1K', '2K', '4K', '8K'].includes(savedRefineRes) ? savedRefineRes : '1K';
+  const savedRefinePostUp = String(safeGetLS('sc_refinePostUpscaler', 'auto') || 'auto');
+  appState.refinePostUpscaler = ['auto', 'none', 'gemini', 'fal', 'runpod'].includes(savedRefinePostUp) ? savedRefinePostUp : 'auto';
+  appState.refineApplyMyChar = safeGetLS('sc_refineApplyMyChar', 'true') !== 'false';
   const savedStyleW = parseFloat(safeGetLS('sc_styleWeight', '0.6'));
   appState.styleWeight = (Number.isFinite(savedStyleW) && savedStyleW >= 0.2 && savedStyleW <= 1.0) ? Math.round(savedStyleW * 10) / 10 : 0.6;
   try {
@@ -14397,6 +14516,9 @@ function saveMeta() {
   safeSetLS('sc_refineModelKey', appState.refineModelKey || '');
   safeSetLS('sc_refineMode', appState.refineMode || 'img2img');
   safeSetLS('sc_refineStrength', String(appState.refineStrength ?? 0.55));
+  safeSetLS('sc_refineResolution', appState.refineResolution || '1K');
+  safeSetLS('sc_refinePostUpscaler', appState.refinePostUpscaler || 'auto');
+  safeSetLS('sc_refineApplyMyChar', String(appState.refineApplyMyChar !== false));
   safeSetLS('sc_styleWeight', String(appState.styleWeight ?? 0.6));
   safeSetLS('sc_styleElements', JSON.stringify(appState.styleElements || { color: true, lighting: true, texture: true }));
   safeSetLS('sc_subjectScope', appState.subjectScope || 'face');
@@ -15395,9 +15517,12 @@ async function safeFetchJson(url, options = {}, providerId = getActiveProviderId
       || `HTTP ${statusText}`;
     const rawApiMsg = typeof apiMsg === 'string' ? apiMsg : JSON.stringify(apiMsg);
     const isQuotaErr = resp.status === 429 || /RESOURCE_EXHAUSTED|quota|rate.?limit/i.test(`${apiCode} ${rawApiMsg}`);
-    const displayApiMsg = isQuotaErr
-      ? `クォータ超過またはレート制限に達しました。時間をおいて再試行するか、APIの利用上限・課金設定を確認してください。（${rawApiMsg}）`
-      : rawApiMsg;
+    const isPayloadTooLarge = resp.status === 413 || /payload too large|request entity too large|body size/i.test(`${apiCode} ${rawApiMsg}`);
+    const displayApiMsg = isPayloadTooLarge
+      ? `リクエストサイズ上限（HTTP 413）を超過しました。CORSプロキシの送信容量制限または参照画像のサイズが大きすぎる可能性があります。解像度を一段下げるか、プロキシ設定を確認してください。（${rawApiMsg}）`
+      : (isQuotaErr
+        ? `クォータ超過またはレート制限に達しました。時間をおいて再試行するか、APIの利用上限・課金設定を確認してください。（${rawApiMsg}）`
+        : rawApiMsg);
     const apiErr = new Error(displayApiMsg);
     apiErr.httpStatus = statusText;
     apiErr.requestUrl = safeUrl;
@@ -15537,7 +15662,7 @@ async function pollAlibabaTask(baseUrl, apiKey, taskId, onStatus, signal = null)
   throw new Error('Alibaba 画像生成タスクがタイムアウトしました。時間をおいて再度お試しください。');
 }
 
-async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, extraRefImages, seed, aspect, onStatus, signal }) {
+async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, extraRefImages, seed, aspect, overrideSize = null, timeoutMs = null, onStatus, signal }) {
   const baseUrl = getAlibabaBaseUrl();
   const endpoint = `${baseUrl}/api/v1/services/aigc/multimodal-generation/generation`;
   const content = [];
@@ -15551,7 +15676,7 @@ async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImag
   content.push({ text: prompt });
   const parameters = {
     prompt_extend: Boolean(appState.alibabaPromptExtend),
-    size: aspect.alibabaSize
+    size: overrideSize || aspect.alibabaSize
   };
   if (negativePrompt) parameters.negative_prompt = negativePrompt;
   if (typeof seed === 'number' && Number.isFinite(seed)) parameters.seed = Math.floor(seed);
@@ -15568,7 +15693,7 @@ async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImag
       parameters
     }),
     signal
-  }, 'alibaba');
+  }, 'alibaba', timeoutMs || 120000);
 
   let output = data?.output || null;
   let imgSrc = extractAlibabaImageFromOutput(output);
@@ -15586,10 +15711,10 @@ async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImag
 }
 
 const NB3_RESOLUTION_COSTS = {
-  '1K': 0.034,
-  '2K': 0.050,
+  '1K': 0.0336,
+  '2K': 0.0504,
   '4K': 0.113,
-  '8K': 0.340
+  '8K': 0.3402
 };
 
 const GEMINI_VALID_ASPECT_RATIOS = new Set([
@@ -15708,7 +15833,11 @@ async function callGeminiApi({ modelId, apiKey, prompt, refImageDataUrl, refImag
     generationConfig.imageConfig = imageConfig;
   }
 
-  const reqTimeout = timeoutMs || (isNB3 && generationConfig.imageConfig?.imageSize === '4K' ? 180000 : 120000);
+  const nb3Sz = generationConfig.imageConfig?.imageSize || '1K';
+  const defaultGemTimeout = isNB3
+    ? (nb3Sz === '8K' ? 330000 : (nb3Sz === '4K' ? 210000 : (nb3Sz === '2K' ? 150000 : 120000)))
+    : 120000;
+  const reqTimeout = timeoutMs || defaultGemTimeout;
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const data = await safeFetchJson(endpoint, {
     method: 'POST',
@@ -15832,14 +15961,22 @@ async function composeDualReferenceImage(dataUrl1, dataUrl2) {
   return c.toDataURL('image/jpeg', 0.92);
 }
 
-async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, strength, onStatus, signal }) {
+async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, strength, overrideDims = null, omitImageSize = false, timeoutMs = null, onStatus, signal }) {
   const cleanModel = String(modelId || '').replace(/^\/+/, '');
   const endpoint = `https://fal.run/${cleanModel}`;
+  const hasRef = !!(refImageDataUrl || refImage2DataUrl);
+  const endpointDisallowsSizeOverride = hasRef && /\/image-to-image|\/edit(?:$|\/)|kontext/i.test(cleanModel);
   const payload = {
     prompt,
-    image_size: { width: aspect.falWidth, height: aspect.falHeight },
     num_images: 1
   };
+  if (!omitImageSize && !endpointDisallowsSizeOverride) {
+    const rawW = Number(overrideDims?.width) || Number(aspect?.falWidth) || 1024;
+    const rawH = Number(overrideDims?.height) || Number(aspect?.falHeight) || 1024;
+    const safeW = Math.max(256, Math.min(2048, Math.round(rawW / 64) * 64));
+    const safeH = Math.max(256, Math.min(2048, Math.round(rawH / 64) * 64));
+    payload.image_size = { width: safeW, height: safeH };
+  }
   const isFluxModel = /flux/i.test(cleanModel);
   if (negativePrompt && !isFluxModel) {
     payload.negative_prompt = negativePrompt;
@@ -15870,7 +16007,7 @@ async function callFalApi({ modelId, apiKey, prompt, negativePrompt, refImageDat
     },
     body: JSON.stringify(payload),
     signal
-  }, 'fal');
+  }, 'fal', timeoutMs || 120000);
 
   let imgSrc = extractFalImageSrc(data);
   if (!imgSrc && (data?.status_url || data?.response_url || data?.request_id)) {
@@ -16539,7 +16676,7 @@ async function cancelActiveRunpodJobs() {
   showToast('ComfyUI に中断リクエスト（/interrupt）を送信しました');
 }
 
-async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDataUrl = null, strength = null, myCharFaceDataUrl = null, onStatus, signal = null }) {
+async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDataUrl = null, strength = null, myCharFaceDataUrl = null, overrideDims = null, onStatus, signal = null }) {
   const podBaseUrl = getRunPodPodBaseUrl();
   if (!podBaseUrl) {
     throw new Error('設定画面で RunPod Pod の ComfyUI URL（または Pod ID）を登録してください。');
@@ -16598,7 +16735,12 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
   const pulidStatusSeg = pulidConfig ? ` + PuLID-Flux (w=${pulidConfig.weight})` : '';
   const runpodGenLabel = `FLUX.1 [dev]${loraStatusSeg}${pulidStatusSeg}`;
 
-  const dims = getRunPodDimensions(aspect);
+  const dims = (overrideDims && overrideDims.width && overrideDims.height)
+    ? {
+        width: Math.max(512, Math.round(Number(overrideDims.width) / 64) * 64),
+        height: Math.max(512, Math.round(Number(overrideDims.height) / 64) * 64)
+      }
+    : getRunPodDimensions(aspect);
   let workflow;
   if (refImageDataUrl && typeof strength === 'number') {
     if (onStatus) onStatus('RunPod (ComfyUI) へ元画像をアップロード中…');
@@ -16849,8 +16991,8 @@ function buildRunPodComfyImg2ImgWorkflow({ prompt, width, height, seed, steps, g
   return wf;
 }
 
-async function callRunPodApi({ modelId, prompt, seed, aspect, refImageDataUrl = null, strength = null, myCharFaceDataUrl = null, onStatus, signal = null }) {
-  return await callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDataUrl, strength, myCharFaceDataUrl, onStatus, signal });
+async function callRunPodApi({ modelId, prompt, seed, aspect, refImageDataUrl = null, strength = null, myCharFaceDataUrl = null, overrideDims = null, onStatus, signal = null }) {
+  return await callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDataUrl, strength, myCharFaceDataUrl, overrideDims, onStatus, signal });
 }
 
 async function callImageToPromptApi(dataUrl, onStatus) {
@@ -20669,7 +20811,7 @@ function updateStudioButtons() {
   const has = !!(appState.currentResult && appState.currentResult.dataUrl);
   const hasDrafts = !!(appState.draftGrid && appState.draftGrid.items && appState.draftGrid.items.length > 0);
   const busy = appState.isBusy;
-  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'setRef2StudioBtn', 'upscaleStudioBtn', 'inpaintStudioBtn', 'studioImg2PromptBtn', 'sendStampFlowBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn'];
+  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'setRef2StudioBtn', 'refineStudioBtn', 'upscaleStudioBtn', 'inpaintStudioBtn', 'studioImg2PromptBtn', 'sendStampFlowBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn'];
   ids.forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = !has;
@@ -23380,6 +23522,10 @@ async function detailAction(act) {
     await openSceneInAdjustMode(scene.id);
     return;
   }
+  if (act === 'refine') {
+    openRefinePanelFromGallery(scene);
+    return;
+  }
   if (act === 'upscale') {
     openHybridUpscaleModal('gallery', scene);
     return;
@@ -25616,6 +25762,9 @@ function exportBackupJson() {
     compositionChips: appState.compositionChips,
     stylePresets: appState.stylePresets,
     customPresets: appState.customPresets,
+    refineResolution: appState.refineResolution || '1K',
+    refinePostUpscaler: appState.refinePostUpscaler || 'auto',
+    refineApplyMyChar: appState.refineApplyMyChar !== false,
     myStyles: appState.myStyles || [],
     builtinStyleRefs: Object.values(appState.builtinStyleSamples || {}),
     scenes: appState.scenes
@@ -25767,6 +25916,15 @@ async function importBackupJson(event) {
     if (Array.isArray(data.compositionChips)) appState.compositionChips = data.compositionChips;
     if (Array.isArray(data.stylePresets)) appState.stylePresets = data.stylePresets.filter(x => x && x.id && x.name);
     if (Array.isArray(data.customPresets)) appState.customPresets = data.customPresets.filter(x => x && x.id && x.title);
+    if (['1K', '2K', '4K', '8K'].includes(String(data.refineResolution || '').toUpperCase())) {
+      appState.refineResolution = String(data.refineResolution).toUpperCase();
+    }
+    if (['auto', 'none', 'gemini', 'fal', 'runpod'].includes(String(data.refinePostUpscaler || ''))) {
+      appState.refinePostUpscaler = String(data.refinePostUpscaler);
+    }
+    if (typeof data.refineApplyMyChar === 'boolean') {
+      appState.refineApplyMyChar = data.refineApplyMyChar;
+    }
 
     let restoredCount = 0;
     if (Array.isArray(data.scenes)) {
@@ -28946,7 +29104,7 @@ async function runRunPodComfyUpscale(dataUrl, scale, onStatus) {
   throw new Error('RunPod ComfyUI アップスケールがタイムアウトしました。');
 }
 
-async function runFalEsrganSinglePass(apiKey, imageUrl, passScale, onStatus, labelPrefix = '') {
+async function runFalEsrganSinglePass(apiKey, imageUrl, passScale, onStatus, labelPrefix = '', signal = null) {
   const endpoint = 'https://fal.run/fal-ai/esrgan';
   if (onStatus) onStatus(`fal.ai (${labelPrefix}ESRGAN ${passScale}x) でアップスケール中…`);
 
@@ -28959,8 +29117,9 @@ async function runFalEsrganSinglePass(apiKey, imageUrl, passScale, onStatus, lab
     body: JSON.stringify({
       image_url: imageUrl,
       scale: Number(passScale) === 4 ? 4 : 2
-    })
-  }, 'fal', 120000);
+    }),
+    signal
+  }, 'fal', 180000);
 
   if (data && (data.request_id || data.status_url) && !extractFalImageSrc(data)) {
     data = await pollFalQueue({
@@ -28969,7 +29128,8 @@ async function runFalEsrganSinglePass(apiKey, imageUrl, passScale, onStatus, lab
       statusUrl: data.status_url,
       responseUrl: data.response_url,
       requestId: data.request_id,
-      onStatus
+      onStatus,
+      signal
     });
   }
 
@@ -29013,7 +29173,7 @@ async function runFalEsrganUpscale(dataUrl, scale, onStatus) {
   };
 }
 
-async function callGeminiUpscaleStep(dataUrl, targetTier, apiKey, hasAlpha) {
+async function callGeminiUpscaleStep(dataUrl, targetTier, apiKey, hasAlpha, signal = null) {
   const m = dataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
   if (!m) throw new Error('アップスケール対象画像のエンコードに失敗しました。');
   const imageConfig = {
@@ -29023,7 +29183,7 @@ async function callGeminiUpscaleStep(dataUrl, targetTier, apiKey, hasAlpha) {
   if (hasAlpha) {
     imageConfig.background = 'TRANSPARENT';
   }
-  const timeoutMs = targetTier === '8K' ? 300000 : (targetTier === '4K' ? 180000 : 120000);
+  const timeoutMs = targetTier === '8K' ? 330000 : (targetTier === '4K' ? 210000 : 150000);
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:generateContent?key=${encodeURIComponent(apiKey)}`;
   const data = await safeFetchJson(endpoint, {
     method: 'POST',
@@ -29038,7 +29198,8 @@ async function callGeminiUpscaleStep(dataUrl, targetTier, apiKey, hasAlpha) {
         responseModalities: ['IMAGE'],
         imageConfig
       }
-    })
+    }),
+    signal
   }, 'gemini', timeoutMs);
 
   const imgPart = extractGeminiImagePart(data);
@@ -29470,44 +29631,60 @@ const CURATED_DRAFT_MODELS = [
 
 const CURATED_REFINE_MODELS = [
   {
+    pid: 'gemini',
+    modelId: 'gemini-nano-banana-3',
+    fallbackName: 'Nano Banana 3',
+    fallbackCost: 0.0336,
+    desc: '1K〜4K直接清書＆8K(2段階)・マイキャラ適用・構図維持が最強',
+    badges: [{ text: '最大8K', tone: 'best' }, { text: '構図維持', tone: 'pro' }]
+  },
+  {
     pid: 'fal',
     modelId: 'fal-ai/flux-2-pro',
     fallbackName: 'FLUX 2 Pro',
     fallbackCost: 0.030,
-    desc: '最新プロ品質・フォトリアルな人物や風景の清書に最適',
+    desc: '最新プロ品質・フォトリアルな人物や風景の清書（4K/8KはESRGAN連携）',
     badges: [{ text: '高品質', tone: 'pro' }, { text: '写実', tone: 'default' }]
   },
   {
-    pid: 'gemini',
-    modelId: 'gemini-nano-banana-3',
-    fallbackName: 'Nano Banana 3',
-    fallbackCost: 0.034,
-    desc: '元構図・被写体の維持力が高い次世代編集モデル',
-    badges: [{ text: '高品質', tone: 'pro' }, { text: '構図維持', tone: 'best' }]
-  },
-  {
-    pid: 'gemini',
-    modelId: 'gemini-3-pro-image',
-    fallbackName: 'Gemini 3 Pro Image',
-    fallbackCost: 0.067,
-    desc: '最高クラスの光と繊細描写で仕上げる上位モデル',
-    badges: [{ text: '最高品質', tone: 'pro' }, { text: '繊細描写', tone: 'pro' }]
-  },
-  {
-    pid: 'alibaba',
-    modelId: 'qwen-image-3.0-pro',
-    fallbackName: 'Qwen-Image 3.0 Pro',
-    fallbackCost: 0.045,
-    desc: '繊細な質感・光表現・デザイン要素の清書に強い',
-    badges: [{ text: '高品質', tone: 'pro' }, { text: '質感重視', tone: 'default' }]
+    pid: 'fal',
+    modelId: 'fal-ai/flux-pro/v1.1',
+    fallbackName: 'FLUX Pro v1.1',
+    fallbackCost: 0.040,
+    desc: '安定した光とディテール描写のFLUX上位モデル（4K/8KはESRGAN連携）',
+    badges: [{ text: '安定写実', tone: 'pro' }]
   },
   {
     pid: 'runpod',
     modelId: 'flux1-dev-comfyui',
     fallbackName: 'FLUX.1 [dev] + 3段LoRA',
     fallbackCost: 0.015,
-    desc: '自前GPU Pod + 3段LoRAで検閲なしの高精細清書',
-    badges: [{ text: '自前GPU', tone: 'uncensored' }, { text: '検閲なし', tone: 'uncensored' }]
+    desc: '自前GPU Pod + 3段LoRA / PuLID + RealESRGANで最大8Kまで検閲なし清書',
+    badges: [{ text: '自前GPU', tone: 'uncensored' }, { text: '最大8K', tone: 'uncensored' }]
+  },
+  {
+    pid: 'alibaba',
+    modelId: 'qwen-image-3.0-pro',
+    fallbackName: 'Qwen-Image 3.0 Pro',
+    fallbackCost: 0.045,
+    desc: '繊細な質感・光表現・デザイン要素の2K清書（4K/8Kは後段拡大連携）',
+    badges: [{ text: '高品質', tone: 'pro' }, { text: '質感重視', tone: 'default' }]
+  },
+  {
+    pid: 'alibaba',
+    modelId: 'qwen-image-3.0',
+    fallbackName: 'Qwen-Image 3.0',
+    fallbackCost: 0.025,
+    desc: '高コスパ・自然な描写とデザイン清書（4K/8Kは後段拡大連携）',
+    badges: [{ text: '標準2K', tone: 'default' }]
+  },
+  {
+    pid: 'gemini',
+    modelId: 'gemini-3-pro-image',
+    fallbackName: 'Gemini 3 Pro Image',
+    fallbackCost: 0.067,
+    desc: '繊細な光と構図の表現に強い上位モデル（2K〜8Kは後段拡大連携）',
+    badges: [{ text: '最高品質', tone: 'pro' }, { text: '繊細描写', tone: 'pro' }]
   }
 ];
 
@@ -29793,26 +29970,32 @@ function updateStudioPreviewTabsUI() {
   if (gridWrap) gridWrap.classList.toggle('active', showDraft);
   if (singleWrap) singleWrap.style.display = showDraft ? 'none' : '';
   if (refineEl) {
-    const showRefine = showDraft && appState.refineTargetIdx !== null && !!appState.draftGrid.items[appState.refineTargetIdx]?.dataUrl;
-    refineEl.classList.toggle('active', showRefine);
+    const hasDraftRefine = showDraft && appState.refineTargetIdx !== null && !!appState.draftGrid.items[appState.refineTargetIdx]?.dataUrl;
+    const hasStandaloneRefine = !showDraft && !!(appState.refineStandaloneSource && appState.refineStandaloneSource.dataUrl);
+    refineEl.classList.toggle('active', hasDraftRefine || hasStandaloneRefine);
   }
 }
 
-async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, strength, onStatus, signal = null }) {
+async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, strength, applyMyChar = true, overrideImageSize = null, overrideAlibabaSize = null, overrideFalDims = null, overrideRunpodDims = null, timeoutMs = null, onStatus, signal = null }) {
   try {
-    const myCharApplied = myChar_applyToStudioRequest({
-      pid,
-      modelId,
-      prompt,
-      ref1: refImageDataUrl,
-      ref2: refImage2DataUrl
-    });
+    const myCharApplied = applyMyChar
+      ? myChar_applyToStudioRequest({
+          pid,
+          modelId,
+          prompt,
+          ref1: refImageDataUrl,
+          ref2: refImage2DataUrl
+        })
+      : { prompt, extraRefImages: [], runpodFaceDataUrl: null };
     const effectivePrompt = myCharApplied.prompt;
     const myCharExtraRefs = myCharApplied.extraRefImages;
     if (pid === 'alibaba') {
       return await callAlibabaApi({
         modelId, apiKey, prompt: effectivePrompt, negativePrompt,
-        refImageDataUrl, refImage2DataUrl, extraRefImages: myCharExtraRefs, seed, aspect, onStatus, signal
+        refImageDataUrl, refImage2DataUrl, extraRefImages: myCharExtraRefs, seed, aspect,
+        overrideSize: overrideAlibabaSize,
+        timeoutMs,
+        onStatus, signal
       });
     }
     if (pid === 'gemini') {
@@ -29822,8 +30005,9 @@ async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativeP
         refImageDataUrl, refImage2DataUrl,
         extraRefImages: myCharExtraRefs,
         aspectRatio: aspect?.id,
-        imageSize: useNb3 ? (appState.geminiImageSize || '1K') : undefined,
+        imageSize: useNb3 ? (overrideImageSize || appState.geminiImageSize || '1K') : undefined,
         transparentBg: useNb3 ? !!appState.geminiTransparentBg : false,
+        timeoutMs,
         signal
       });
     }
@@ -29836,13 +30020,17 @@ async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativeP
         refImageDataUrl,
         strength,
         myCharFaceDataUrl: myCharApplied.runpodFaceDataUrl || null,
+        overrideDims: overrideRunpodDims,
         onStatus,
         signal
       });
     }
     return await callFalApi({
       modelId, apiKey, prompt: effectivePrompt, negativePrompt,
-      refImageDataUrl, refImage2DataUrl, seed, aspect, strength, onStatus, signal
+      refImageDataUrl, refImage2DataUrl, seed, aspect, strength,
+      overrideDims: overrideFalDims,
+      timeoutMs,
+      onStatus, signal
     });
   } catch (err) {
     if (err && typeof err === 'object') {
@@ -30517,10 +30705,352 @@ async function saveDraftSlotToGallery(idx) {
   }
 }
 
+const REFINE_TIER_LONG_EDGE = {
+  '1K': 1024,
+  '2K': 2048,
+  '4K': 4096,
+  '8K': 8192
+};
+
+function computeRefineTargetDimensions(aspectOrW, hOrOpts, tierArg, optsArg) {
+  let baseW = 1024;
+  let baseH = 1024;
+  let tier = '1K';
+  let opts = {};
+
+  if (typeof aspectOrW === 'number' && typeof hOrOpts === 'number') {
+    baseW = Math.max(64, aspectOrW);
+    baseH = Math.max(64, hOrOpts);
+    tier = String(tierArg || '1K').toUpperCase();
+    opts = optsArg || {};
+  } else {
+    const asp = aspectOrW || getActiveAspect();
+    if (asp && Number(asp.falWidth) > 0 && Number(asp.falHeight) > 0) {
+      baseW = Number(asp.falWidth);
+      baseH = Number(asp.falHeight);
+    } else if (asp && typeof asp.ratio === 'string' && asp.ratio.includes(':')) {
+      const parts = asp.ratio.split(':').map(Number);
+      if (parts[0] > 0 && parts[1] > 0) { baseW = parts[0]; baseH = parts[1]; }
+    }
+    tier = String(hOrOpts || '1K').toUpperCase();
+    opts = tierArg || {};
+  }
+
+  const mult = Number(opts.multipleOf) > 0 ? Number(opts.multipleOf) : 64;
+  const targetLongEdge = REFINE_TIER_LONG_EDGE[tier] || 1024;
+  const clampedLongEdge = opts.maxLongEdge ? Math.min(targetLongEdge, Number(opts.maxLongEdge)) : targetLongEdge;
+
+  const ratio = baseW / Math.max(1, baseH);
+  let rawW, rawH;
+  if (ratio >= 1) {
+    rawW = clampedLongEdge;
+    rawH = clampedLongEdge / ratio;
+  } else {
+    rawH = clampedLongEdge;
+    rawW = clampedLongEdge * ratio;
+  }
+
+  let mpClamped = false;
+  const maxMp = Number(opts.maxMegapixels) || 0;
+  if (maxMp > 0) {
+    const maxPixels = maxMp * 1000000;
+    const curPixels = rawW * rawH;
+    if (curPixels > maxPixels) {
+      const scale = Math.sqrt(maxPixels / curPixels);
+      rawW *= scale;
+      rawH *= scale;
+      mpClamped = true;
+    }
+  }
+
+  const roundMult = (v) => Math.max(256, Math.round(v / mult) * mult);
+  let width = roundMult(rawW);
+  let height = roundMult(rawH);
+
+  if (maxMp > 0) {
+    const maxPixels = maxMp * 1000000;
+    while (width * height > maxPixels && (width > 256 || height > 256)) {
+      if (width >= height) {
+        width = Math.max(256, width - mult);
+        height = roundMult(width / ratio);
+      } else {
+        height = Math.max(256, height - mult);
+        width = roundMult(height * ratio);
+      }
+      mpClamped = true;
+    }
+  }
+
+  return {
+    width,
+    height,
+    longEdge: Math.max(width, height),
+    megapixels: +(width * height / 1000000).toFixed(2),
+    mpClamped,
+    tier
+  };
+}
+
+function getRefineModelCapabilities(pid, modelId) {
+  if (pid === 'gemini') {
+    if (isNanoBanana3Model(modelId)) {
+      return { nativeMaxTier: '4K', builtIn8K: true, defaultPostUpscaler: 'gemini', showPostUpscalerFor: [] };
+    }
+    return { nativeMaxTier: '1K', builtIn8K: false, defaultPostUpscaler: 'gemini', showPostUpscalerFor: ['2K', '4K', '8K'] };
+  }
+  if (pid === 'runpod') {
+    return { nativeMaxTier: '1K', builtIn8K: true, defaultPostUpscaler: 'runpod', showPostUpscalerFor: ['4K', '8K'] };
+  }
+  if (pid === 'fal') {
+    return { nativeMaxTier: '2K', builtIn8K: false, defaultPostUpscaler: 'fal', showPostUpscalerFor: ['4K', '8K'] };
+  }
+  // alibaba
+  return { nativeMaxTier: '2K', builtIn8K: false, defaultPostUpscaler: 'auto', showPostUpscalerFor: ['4K', '8K'] };
+}
+
+function pickBestConfiguredPostUpscaler(preferredPid) {
+  if (preferredPid && preferredPid !== 'auto' && preferredPid !== 'none') {
+    if (isProviderConfigured(preferredPid)) return preferredPid;
+  }
+  if (isProviderConfigured('gemini')) return 'gemini';
+  if (isProviderConfigured('fal')) return 'fal';
+  if (isProviderConfigured('runpod')) return 'runpod';
+  return 'none';
+}
+
+function resolveEffectiveRefinePostUpscaler(pid, modelId, tier, userPref) {
+  const caps = getRefineModelCapabilities(pid, modelId);
+  const needsExternal = caps.showPostUpscalerFor.includes(tier);
+  if (!needsExternal) {
+    if (pid === 'gemini' && isNanoBanana3Model(modelId) && tier === '8K') return 'gemini';
+    if (pid === 'runpod' && tier === '2K') return 'runpod';
+    return 'none';
+  }
+  if (userPref && userPref !== 'auto') return userPref;
+  if (caps.defaultPostUpscaler === 'auto') {
+    return pickBestConfiguredPostUpscaler('gemini');
+  }
+  return caps.defaultPostUpscaler;
+}
+
+function getPostUpscalerDisplayName(upscaler) {
+  if (upscaler === 'gemini') return 'Gemini NB3';
+  if (upscaler === 'fal') return 'fal.ai ESRGAN';
+  if (upscaler === 'runpod') return 'RunPod RealESRGAN';
+  return 'なし';
+}
+
+function estimatePostUpscalerCost(upscaler, tier, step1Tier = '2K') {
+  if (upscaler === 'gemini') {
+    if (tier === '8K') {
+      const needsMid = step1Tier === '1K';
+      return needsMid ? (getNb3ResolutionCost('2K') + getNb3ResolutionCost('8K')) : getNb3ResolutionCost('8K');
+    }
+    if (tier === '4K') return getNb3ResolutionCost('4K');
+    if (tier === '2K') return getNb3ResolutionCost('2K');
+    return 0;
+  }
+  if (upscaler === 'fal') {
+    if (tier === '8K' && step1Tier === '1K') return 0.02;
+    return 0.01;
+  }
+  // runpod or none
+  return 0;
+}
+
+function planRefinePipeline({ pid, modelId, tier = '1K', postUpscaler = 'auto', mode = 'img2img', hasMyChar = false, aspect = null, unitCost = 0 }) {
+  const normTier = ['1K', '2K', '4K', '8K'].includes(String(tier || '').toUpperCase())
+    ? String(tier).toUpperCase()
+    : '1K';
+  const caps = getRefineModelCapabilities(pid, modelId);
+  const showPostUpscaler = caps.showPostUpscalerFor.includes(normTier);
+  const effUp = resolveEffectiveRefinePostUpscaler(pid, modelId, normTier, postUpscaler);
+  const asp = aspect || getActiveAspect();
+
+  const isNb3 = pid === 'gemini' && isNanoBanana3Model(modelId);
+  let step1Tier = normTier;
+  let is2Stage = false;
+  let clampedTo2K = false;
+  let flowText = '';
+  let estCost = Number(unitCost) || 0;
+  let estCostNote = '';
+  let mpClampedNote = '';
+  let targetDims = computeRefineTargetDimensions(asp, normTier, { multipleOf: 64 });
+
+  if (isNb3) {
+    if (normTier === '8K') {
+      step1Tier = '2K';
+      is2Stage = true;
+      estCost = +(getNb3ResolutionCost('2K') + getNb3ResolutionCost('8K')).toFixed(4);
+      flowText = '2段階: Gemini NB3 2K清書 → Gemini NB3 8K拡大';
+    } else {
+      step1Tier = normTier;
+      is2Stage = false;
+      estCost = getNb3ResolutionCost(normTier);
+      flowText = `1段階: Gemini NB3 ${normTier}清書` + (normTier === '4K' ? '（失敗時は2K→4K自動切替）' : '');
+    }
+  } else if (pid === 'gemini') {
+    step1Tier = '1K';
+    if (normTier === '1K' || effUp === 'none') {
+      is2Stage = false;
+      targetDims = computeRefineTargetDimensions(asp, '1K', { multipleOf: 64 });
+      flowText = `1段階: Gemini 1K清書` + (normTier !== '1K' ? '（プロバイダ上限で停止）' : '');
+    } else {
+      is2Stage = true;
+      const upCost = estimatePostUpscalerCost(effUp, normTier, '1K');
+      estCost = +(estCost + upCost).toFixed(4);
+      if (effUp === 'fal') {
+        targetDims = computeRefineTargetDimensions(asp, normTier, { multipleOf: 64, maxMegapixels: 50 });
+        if (targetDims.mpClamped) mpClampedNote = '※fal.ai ESRGAN 50MP上限内に自動調整';
+      }
+      flowText = `2段階: Gemini 1K清書 → ${getPostUpscalerDisplayName(effUp)} ${normTier}拡大`;
+    }
+  } else if (pid === 'runpod') {
+    step1Tier = '1K';
+    if (normTier === '1K') {
+      is2Stage = false;
+      targetDims = computeRefineTargetDimensions(asp, '1K', { multipleOf: 64, maxLongEdge: 1024 });
+      flowText = '1段階: RunPod FLUX.1 [dev] 1K清書';
+    } else if (effUp === 'none') {
+      is2Stage = false;
+      targetDims = computeRefineTargetDimensions(asp, '1K', { multipleOf: 64, maxLongEdge: 1344 });
+      flowText = '1段階: RunPod FLUX.1 [dev] 1K清書（上限停止）';
+    } else {
+      is2Stage = true;
+      const upCost = estimatePostUpscalerCost(effUp, normTier, '1K');
+      estCost = +(estCost + upCost).toFixed(4);
+      if (effUp === 'fal') {
+        targetDims = computeRefineTargetDimensions(asp, normTier, { multipleOf: 64, maxMegapixels: 50 });
+        if (targetDims.mpClamped) mpClampedNote = '※fal.ai ESRGAN 50MP上限内に自動調整';
+      }
+      flowText = `2段階: RunPod FLUX.1 [dev] 清書 → ${getPostUpscalerDisplayName(effUp)} ${normTier}拡大`;
+    }
+  } else if (pid === 'fal') {
+    if (normTier === '1K' || normTier === '2K') {
+      step1Tier = normTier;
+      is2Stage = false;
+      targetDims = computeRefineTargetDimensions(asp, normTier, { multipleOf: 64, maxLongEdge: normTier === '2K' ? 2048 : 1024 });
+      flowText = `1段階: fal.ai ${normTier} ${mode === 'img2img' ? 'img2img清書' : '再生成清書'}`;
+    } else if (effUp === 'none') {
+      step1Tier = '2K';
+      is2Stage = false;
+      clampedTo2K = true;
+      targetDims = computeRefineTargetDimensions(asp, '2K', { multipleOf: 64, maxLongEdge: 2048 });
+      flowText = '1段階: fal.ai 2K清書（プロバイダ上限で停止）';
+    } else {
+      step1Tier = '2K';
+      is2Stage = true;
+      const upCost = estimatePostUpscalerCost(effUp, normTier, '2K');
+      estCost = +(estCost + upCost).toFixed(4);
+      if (effUp === 'fal') {
+        targetDims = computeRefineTargetDimensions(asp, normTier, { multipleOf: 64, maxMegapixels: 50 });
+        if (targetDims.mpClamped) mpClampedNote = '※fal.ai ESRGAN 50MP上限内に自動調整';
+      }
+      flowText = `2段階: fal.ai 2K img2img → ${getPostUpscalerDisplayName(effUp)} ${normTier}拡大`;
+    }
+  } else {
+    // alibaba
+    if (normTier === '1K' || normTier === '2K') {
+      step1Tier = normTier;
+      is2Stage = false;
+      targetDims = computeRefineTargetDimensions(asp, normTier, { multipleOf: 64, maxLongEdge: normTier === '2K' ? 2048 : 1664 });
+      flowText = `1段階: Alibaba ${normTier}清書`;
+    } else if (effUp === 'none') {
+      step1Tier = '2K';
+      is2Stage = false;
+      clampedTo2K = true;
+      targetDims = computeRefineTargetDimensions(asp, '2K', { multipleOf: 64, maxLongEdge: 2048 });
+      flowText = '1段階: Alibaba 2K清書（編集API上限のため2K停止）';
+    } else {
+      step1Tier = '2K';
+      is2Stage = true;
+      const upCost = estimatePostUpscalerCost(effUp, normTier, '2K');
+      estCost = +(estCost + upCost).toFixed(4);
+      if (effUp === 'fal') {
+        targetDims = computeRefineTargetDimensions(asp, normTier, { multipleOf: 64, maxMegapixels: 50 });
+        if (targetDims.mpClamped) mpClampedNote = '※fal.ai ESRGAN 50MP上限内に自動調整';
+      }
+      flowText = `2段階: Alibaba 2K清書 → ${getPostUpscalerDisplayName(effUp)} ${normTier}拡大`;
+    }
+  }
+
+  const upscalerConfigured = (!is2Stage || effUp === 'none') ? true : isProviderConfigured(effUp);
+  return {
+    pid,
+    modelId,
+    tier: normTier,
+    step1Tier,
+    is2Stage,
+    showPostUpscaler,
+    effectiveUpscaler: effUp,
+    upscalerConfigured,
+    clampedTo2K,
+    mpClampedNote,
+    targetDims,
+    flowText,
+    estCost,
+    estCostNote,
+    warn8K: normTier === '8K' && !clampedTo2K,
+    hasMyChar: !!hasMyChar
+  };
+}
+
+function getActiveRefineSourceInfo() {
+  if (appState.refineTargetIdx !== null && appState.draftGrid?.items) {
+    const slot = appState.draftGrid.items[appState.refineTargetIdx];
+    if (slot && slot.dataUrl) {
+      return {
+        type: 'draft',
+        idx: appState.refineTargetIdx,
+        label: `ドラフト #${appState.refineTargetIdx + 1}`,
+        dataUrl: slot.dataUrl,
+        seed: slot.seed,
+        prompt: appState.draftGrid.prompt || '',
+        userPrompt: appState.draftGrid.userPrompt || '',
+        translatedUserPrompt: appState.draftGrid.translatedUserPrompt || '',
+        negativePrompt: appState.draftGrid.negativePrompt || '',
+        effectiveNegativePrompt: appState.draftGrid.effectiveNegativePrompt || '',
+        aspect: appState.draftGrid.aspect || getActiveAspect(),
+        ref1: appState.draftGrid.ref1 || null,
+        ref2: appState.draftGrid.ref2 || null,
+        hasStyleRef: !!appState.draftGrid.hasStyleRef,
+        hasSubjectRef: !!appState.draftGrid.hasSubjectRef,
+        modelName: appState.draftGrid.modelName || '',
+        filenameBase: appState.draftGrid.filenameBase || ''
+      };
+    }
+  }
+  const st = appState.refineStandaloneSource;
+  if (st && st.dataUrl) {
+    const asp = ASPECT_PRESETS.find(a => a.id === st.aspectId) || getActiveAspect();
+    return {
+      type: st.type || 'studio',
+      idx: null,
+      label: st.label || '現在の画像',
+      dataUrl: st.dataUrl,
+      seed: st.seed ?? null,
+      prompt: st.prompt || '',
+      userPrompt: st.userPrompt || '',
+      translatedUserPrompt: st.translatedUserPrompt || '',
+      negativePrompt: st.negativePrompt || '',
+      effectiveNegativePrompt: st.negativePrompt || '',
+      aspect: asp,
+      ref1: null,
+      ref2: null,
+      hasStyleRef: !!st.hasStyleRef,
+      hasSubjectRef: !!st.hasSubjectRef,
+      modelName: st.modelName || '',
+      filenameBase: st.filenameBase || ''
+    };
+  }
+  return null;
+}
+
 function openRefinePanel(idx) {
   const g = appState.draftGrid;
   const slot = g?.items?.[idx];
   if (!slot || !slot.dataUrl) return;
+  appState.refineStandaloneSource = null;
   appState.refineTargetIdx = idx;
   populateDraftAndRefineSelects();
   appState.refinePromptUndoText = null;
@@ -30538,8 +31068,82 @@ function openRefinePanel(idx) {
   }, 60);
 }
 
+function openRefinePanelFromStudio() {
+  const cur = appState.currentResult;
+  if (!cur || !cur.dataUrl) {
+    showToast('清書対象の画像がまだありません', true);
+    return;
+  }
+  appState.refineTargetIdx = null;
+  appState.refineStandaloneSource = {
+    type: 'studio',
+    label: 'プレビュー画像',
+    dataUrl: cur.dataUrl,
+    seed: cur.seed ?? null,
+    prompt: cur.prompt || '',
+    userPrompt: cur.userPrompt || '',
+    translatedUserPrompt: cur.translatedUserPrompt || '',
+    negativePrompt: cur.negativePrompt || '',
+    aspectId: cur.aspectId || appState.aspectId,
+    hasStyleRef: !!cur.hasStyleRef,
+    hasSubjectRef: !!cur.hasSubjectRef,
+    modelName: cur.model || '',
+    filenameBase: cur.filenameBase || ''
+  };
+  appState.previewTab = 'single';
+  populateDraftAndRefineSelects();
+  appState.refinePromptUndoText = null;
+  updateRefineUndoButtonUI();
+  const promptEl = document.getElementById('refinePromptInput');
+  if (promptEl) {
+    promptEl.value = cur.userPrompt || cur.prompt || '';
+  }
+  renderRefinePanel();
+  updateStudioPreviewTabsUI();
+  setTimeout(() => {
+    document.getElementById('refinePanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 60);
+}
+
+function openRefinePanelFromGallery(scene) {
+  if (!scene || !scene.dataUrl) return;
+  closeDetailModal();
+  switchView('studio');
+  appState.refineTargetIdx = null;
+  appState.refineStandaloneSource = {
+    type: 'gallery',
+    sceneId: scene.id,
+    label: `ギャラリー画像 (${(scene.title || '無題').slice(0, 14)})`,
+    dataUrl: scene.dataUrl,
+    seed: scene.seed ?? null,
+    prompt: scene.prompt || '',
+    userPrompt: scene.userPrompt || '',
+    translatedUserPrompt: scene.translatedUserPrompt || '',
+    negativePrompt: scene.negativePrompt || '',
+    aspectId: scene.aspectId || appState.aspectId,
+    hasStyleRef: !!scene.hasStyleRef,
+    hasSubjectRef: !!scene.hasSubjectRef,
+    modelName: scene.model || '',
+    filenameBase: scene.filenameBase || ''
+  };
+  appState.previewTab = 'single';
+  populateDraftAndRefineSelects();
+  appState.refinePromptUndoText = null;
+  updateRefineUndoButtonUI();
+  const promptEl = document.getElementById('refinePromptInput');
+  if (promptEl) {
+    promptEl.value = scene.userPrompt || scene.prompt || '';
+  }
+  renderRefinePanel();
+  updateStudioPreviewTabsUI();
+  setTimeout(() => {
+    document.getElementById('refinePanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 90);
+}
+
 function closeRefinePanel() {
   appState.refineTargetIdx = null;
+  appState.refineStandaloneSource = null;
   renderDraftGrid();
   renderRefinePanel();
   updateStudioPreviewTabsUI();
@@ -30552,12 +31156,34 @@ function selectRefineMode(mode) {
   renderRefinePanel();
 }
 
+function selectRefineResolution(tier) {
+  const norm = ['1K', '2K', '4K', '8K'].includes(String(tier || '').toUpperCase())
+    ? String(tier).toUpperCase()
+    : '1K';
+  appState.refineResolution = norm;
+  saveMeta();
+  renderRefinePanel();
+}
+
+function onRefinePostUpscalerChange(val) {
+  const norm = ['none', 'gemini', 'fal', 'runpod'].includes(val) ? val : 'auto';
+  appState.refinePostUpscaler = norm;
+  saveMeta();
+  renderRefinePanel();
+}
+
+function onRefineApplyMyCharChange(checked) {
+  appState.refineApplyMyChar = !!checked;
+  saveMeta();
+  renderRefinePanel();
+}
+
 function onRefineModelChange(key) {
   if (!resolveCuratedModelByKey('refine', key)) return;
   appState.refineModelKey = key;
   saveMeta();
   renderModelPickerTrigger('refine');
-  updateRefineCostBadge();
+  renderRefinePanel();
 }
 
 function formatStrengthLabel(val) {
@@ -30577,34 +31203,104 @@ function onRefineStrengthInput(val) {
 
 function updateRefineCostBadge() {
   const badge = document.getElementById('refineCostBadge');
-  if (!badge) return;
+  const flowEl = document.getElementById('refinePipelineFlow');
+  const metaEl = document.getElementById('refinePipelineMeta');
+  const postField = document.getElementById('refinePostUpscalerField');
+  const postSelect = document.getElementById('refinePostUpscalerSelect');
+  const postNote = document.getElementById('refinePostUpscalerNote');
+  const warnChip = document.getElementById('refine8kWarnChip');
+
   const resolved = resolveCuratedModelByKey('refine', appState.refineModelKey) || resolveCuratedModelByKey('refine', pickDefaultRefineModelKey());
   if (!resolved) {
-    badge.textContent = '清書概算: —';
+    if (badge) badge.textContent = '清書概算: —';
     return;
   }
-  const configured = isProviderConfigured(resolved.pid);
-  badge.textContent = configured
-    ? `清書概算: 約${formatUnitCost(resolved.unitCost)}/枚`
-    : `${AI_PROVIDERS[resolved.pid].name} 未設定`;
+
+  const src = getActiveRefineSourceInfo();
+  const activeMyChar = myChar_getSelected('studio');
+  const plan = planRefinePipeline({
+    pid: resolved.pid,
+    modelId: resolved.model.id,
+    tier: appState.refineResolution || '1K',
+    postUpscaler: appState.refinePostUpscaler || 'auto',
+    mode: appState.refineMode || 'img2img',
+    hasMyChar: !!(activeMyChar && appState.refineApplyMyChar !== false),
+    aspect: src?.aspect || getActiveAspect(),
+    unitCost: resolved.unitCost
+  });
+
+  if (warnChip) warnChip.classList.toggle('visible', plan.tier === '8K');
+
+  if (postField) {
+    postField.classList.toggle('visible', plan.showPostUpscaler);
+  }
+  if (postSelect && plan.showPostUpscaler) {
+    postSelect.value = plan.effectiveUpscaler || 'none';
+  }
+  if (postNote && plan.showPostUpscaler) {
+    const notes = [];
+    let isWarn = false;
+    if (plan.clampedTo2K) {
+      notes.push('編集API上限のため2Kで出力します。4K/8Kにするには後段アップスケーラーを選択してください。');
+      isWarn = true;
+    } else if (!plan.upscalerConfigured) {
+      notes.push(`⚠️ 後段アップスケーラー（${getPostUpscalerDisplayName(plan.effectiveUpscaler)}）の接続設定が未完了です。設定画面で登録するか別の拡大先を選択してください。`);
+      isWarn = true;
+    } else if (plan.mpClampedNote) {
+      notes.push(plan.mpClampedNote);
+    } else if (plan.effectiveUpscaler === 'runpod') {
+      notes.push('自前GPU Podの RealESRGAN_x4plus.pth を使用して追加API課金なしで拡大します。');
+    } else if (plan.effectiveUpscaler === 'gemini') {
+      notes.push('Step 1の結果を Gemini Nano Banana 3 (UPSCALE) で高精細拡大します。');
+    } else if (plan.effectiveUpscaler === 'fal') {
+      notes.push('Step 1の結果を fal.ai ESRGAN で高速拡大します（50MP上限自動調整）。');
+    }
+    postNote.textContent = notes.join(' ');
+    postNote.classList.toggle('is-warn', isWarn);
+  }
+
+  if (flowEl) {
+    flowEl.textContent = `処理フロー: ${plan.flowText}`;
+  }
+  if (metaEl) {
+    const dimText = `目標サイズ: 約${plan.targetDims.width}×${plan.targetDims.height}px (${plan.targetDims.megapixels}MP)`;
+    const warnParts = [];
+    if (plan.mpClampedNote) warnParts.push(`<span class="rp-warn">${escapeHtml(plan.mpClampedNote)}</span>`);
+    if (plan.clampedTo2K) warnParts.push(`<span class="rp-warn">※2K上限停止</span>`);
+    if (plan.hasMyChar) warnParts.push(`<span style="color:#6ee7b7;">👤 マイキャラ適用ON</span>`);
+    metaEl.innerHTML = `<span>${escapeHtml(dimText)}</span>${warnParts.join('')}`;
+  }
+
+  if (badge) {
+    const configured = isProviderConfigured(resolved.pid);
+    if (!configured) {
+      badge.textContent = `${AI_PROVIDERS[resolved.pid].name} 未設定`;
+    } else if (!plan.upscalerConfigured) {
+      badge.textContent = `後段 ${getPostUpscalerDisplayName(plan.effectiveUpscaler)} 未設定`;
+    } else {
+      badge.textContent = `清書概算 (${plan.clampedTo2K ? '2K' : plan.tier}): 約${formatUnitCost(plan.estCost)}/枚`;
+    }
+  }
 }
 
 function renderRefinePanel() {
   const panel = document.getElementById('refinePanel');
   if (!panel) return;
-  const idx = appState.refineTargetIdx;
-  const slot = (idx !== null && appState.draftGrid?.items) ? appState.draftGrid.items[idx] : null;
-  if (!slot || !slot.dataUrl) {
+  const src = getActiveRefineSourceInfo();
+  if (!src || !src.dataUrl) {
     panel.classList.remove('active');
     return;
   }
   const thumb = document.getElementById('refineThumbMini');
-  if (thumb) thumb.src = slot.dataUrl;
+  if (thumb) thumb.src = src.dataUrl;
   const heading = document.getElementById('refinePanelHeading');
-  if (heading) heading.textContent = `ドラフト #${idx + 1} を本命モデルで清書 (Refine)`;
+  if (heading) heading.textContent = `${src.label} を高解像度清書 (Refine)`;
 
   document.querySelectorAll('#refineModeSeg button').forEach(b => {
     b.classList.toggle('active', b.dataset.rmode === appState.refineMode);
+  });
+  document.querySelectorAll('#refineResSeg button').forEach(b => {
+    b.classList.toggle('active', b.dataset.rtier === (appState.refineResolution || '1K'));
   });
   const strField = document.getElementById('refineStrengthField');
   if (strField) strField.style.display = appState.refineMode === 'img2img' ? 'flex' : 'none';
@@ -30612,16 +31308,359 @@ function renderRefinePanel() {
   if (rangeEl) rangeEl.value = String(appState.refineStrength ?? 0.55);
   const strLbl = document.getElementById('refineStrengthVal');
   if (strLbl) strLbl.textContent = formatStrengthLabel(appState.refineStrength ?? 0.55);
+
+  const myCharRow = document.getElementById('refineMyCharField');
+  const myCharToggle = document.getElementById('refineApplyMyCharToggle');
+  const myCharLbl = document.getElementById('refineMyCharLabel');
+  const activeMyChar = myChar_getSelected('studio');
+  if (myCharRow) {
+    myCharRow.classList.toggle('visible', !!activeMyChar);
+    if (activeMyChar) {
+      if (myCharToggle) myCharToggle.checked = appState.refineApplyMyChar !== false;
+      if (myCharLbl) myCharLbl.textContent = `👤 マイキャラ「${activeMyChar.name}」の顔を適用（参照画像を同梱）`;
+    }
+  }
   updateRefineCostBadge();
+}
+
+async function resizeDataUrlToExactDimsIfNeeded(dataUrl, targetW, targetH) {
+  const img = await loadImage(dataUrl);
+  const w = img.naturalWidth || img.width || 0;
+  const h = img.naturalHeight || img.height || 0;
+  if (!w || !h || !targetW || !targetH) return dataUrl;
+  // Avoid unnecessary re-encoding if already within 2% of target
+  if (Math.abs(w - targetW) / targetW <= 0.02 && Math.abs(h - targetH) / targetH <= 0.02) {
+    return dataUrl;
+  }
+  const c = document.createElement('canvas');
+  c.width = targetW;
+  c.height = targetH;
+  const ctx = c.getContext('2d');
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, targetW, targetH);
+  return c.toDataURL('image/png');
+}
+
+async function runRunPodComfyUpscaleToTarget(dataUrl, { targetWidth, targetHeight, tier = '4K', onStatus, signal = null }) {
+  const podBaseUrl = getRunPodPodBaseUrl();
+  if (!podBaseUrl) {
+    throw new Error('設定画面で RunPod Pod の ComfyUI URL（または Pod ID）を登録してください。');
+  }
+  if (signal && signal.aborted) {
+    throw createUserCancelledError('runpod', 'RunPod アップスケールを中止しました。');
+  }
+  if (onStatus) onStatus(`RunPod (ComfyUI) へStep 1画像をアップロード中…`);
+  const uploadedImageRef = await uploadImageToRunPodComfy(podBaseUrl, dataUrl, `sceneflow_ref_up_${Date.now()}.png`);
+  if (signal && signal.aborted) {
+    throw createUserCancelledError('runpod', 'RunPod アップスケールを中止しました。');
+  }
+
+  const safeW = Math.max(512, Math.round((Number(targetWidth) || 2048) / 64) * 64);
+  const safeH = Math.max(512, Math.round((Number(targetHeight) || 2048) / 64) * 64);
+
+  const workflow = {
+    '1': { class_type: 'LoadImage', inputs: { image: uploadedImageRef, upload: 'image' } },
+    '2': { class_type: 'UpscaleModelLoader', inputs: { model_name: 'RealESRGAN_x4plus.pth' } },
+    '3': { class_type: 'ImageUpscaleWithModel', inputs: { upscale_model: ['2', 0], image: ['1', 0] } }
+  };
+
+  if (tier === '8K') {
+    // 4x -> 0.5x (=2x) -> 4x (=8x) -> exact target ImageScale (VRAM-safe)
+    workflow['4'] = { class_type: 'ImageScaleBy', inputs: { image: ['3', 0], upscale_method: 'lanczos', scale_by: 0.5 } };
+    workflow['5'] = { class_type: 'ImageUpscaleWithModel', inputs: { upscale_model: ['2', 0], image: ['4', 0] } };
+    workflow['6'] = { class_type: 'ImageScale', inputs: { image: ['5', 0], upscale_method: 'lanczos', width: safeW, height: safeH, crop: 'disabled' } };
+    workflow['9'] = { class_type: 'SaveImage', inputs: { images: ['6', 0], filename_prefix: 'sceneflow_refine_8k' } };
+  } else {
+    workflow['6'] = { class_type: 'ImageScale', inputs: { image: ['3', 0], upscale_method: 'lanczos', width: safeW, height: safeH, crop: 'disabled' } };
+    workflow['9'] = { class_type: 'SaveImage', inputs: { images: ['6', 0], filename_prefix: `sceneflow_refine_${tier.toLowerCase()}` } };
+  }
+
+  const clientId = 'sceneflow_refup_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+  if (onStatus) onStatus(`RunPod (RealESRGAN → ${tier}: ${safeW}×${safeH}) 実行中…`);
+
+  const promptData = await safeFetchJson(`${podBaseUrl}/prompt`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt: workflow, client_id: clientId }),
+    signal
+  }, 'runpod', 45000);
+
+  if (promptData?.node_errors && Object.keys(promptData.node_errors).length > 0) {
+    const errJson = JSON.stringify(promptData.node_errors);
+    if (/RealESRGAN_x4plus|UpscaleModelLoader|value_not_in_list/i.test(errJson)) {
+      throw new Error('RunPod側に RealESRGAN_x4plus.pth が未配置です。models/upscale_models/ フォルダへ配置してください。');
+    }
+    throw new Error('ComfyUI ワークフロー検証エラー: ' + errJson.slice(0, 360));
+  }
+  const promptId = promptData?.prompt_id;
+  if (!promptId) throw new Error('ComfyUI /prompt から prompt_id が返されませんでした。');
+
+  const jobTracker = { podBaseUrl, promptId, cancelled: false };
+  appState.activeRunpodJobs.push(jobTracker);
+  updateRunpodCancelButtonUI();
+  const onSignalAbort = () => {
+    jobTracker.cancelled = true;
+    fetch(`${podBaseUrl}/interrupt`, { method: 'POST' }).catch(() => {});
+  };
+  if (signal) signal.addEventListener('abort', onSignalAbort, { once: true });
+
+  try {
+    const historyUrl = `${podBaseUrl}/history/${encodeURIComponent(promptId)}`;
+    const startedAt = Date.now();
+    const maxPolls = tier === '8K' ? 240 : 160;
+    let transientErrors = 0;
+
+    for (let attempt = 0; attempt < maxPolls; attempt++) {
+      if (attempt > 0) await sleepAbortable(1500, signal);
+      if (jobTracker.cancelled || (signal && signal.aborted)) {
+        throw createUserCancelledError('runpod', 'RunPod アップスケールを中止しました。');
+      }
+      let histData;
+      try {
+        histData = await safeFetchJson(historyUrl, { method: 'GET', signal }, 'runpod', 25000);
+        transientErrors = 0;
+      } catch (pollErr) {
+        if (pollErr && pollErr.isUserCancelled) throw pollErr;
+        transientErrors++;
+        if (transientErrors >= 4) throw pollErr;
+        continue;
+      }
+      const elapsedSec = Math.round((Date.now() - startedAt) / 1000);
+      const entry = histData && histData[promptId];
+      if (!entry) {
+        if (onStatus) onStatus(`RunPod (RealESRGAN ${tier}) 処理中… (${elapsedSec}秒)`);
+        continue;
+      }
+      const statusStr = String(entry?.status?.status_str || '').toLowerCase();
+      if (statusStr === 'error') {
+        const msgs = Array.isArray(entry?.status?.messages) ? entry.status.messages : [];
+        const errEntry = msgs.find(m => Array.isArray(m) && m[0] === 'execution_error');
+        const detail = errEntry && errEntry[1]
+          ? `${errEntry[1].node_type || ''}: ${errEntry[1].exception_message || JSON.stringify(errEntry[1])}`
+          : 'ComfyUI アップスケール実行エラー';
+        throw new Error(`ComfyUI アップスケールエラー: ${detail}`);
+      }
+      const imgMeta = extractComfyHistoryImageMeta(entry);
+      if (imgMeta && imgMeta.filename) {
+        if (onStatus) onStatus(`${tier} 画像を取得中…`);
+        const params = new URLSearchParams({
+          filename: String(imgMeta.filename),
+          subfolder: String(imgMeta.subfolder || ''),
+          type: String(imgMeta.type || 'output')
+        });
+        const viewUrl = `${podBaseUrl}/view?${params.toString()}`;
+        const resultDataUrl = await fetchImageUrlAsSafeDataUrl(viewUrl, 'runpod', tier === '8K' ? 120000 : 60000, signal);
+        return { dataUrl: resultDataUrl, costDelta: 0, engineLabel: `RunPod RealESRGAN (${tier})` };
+      }
+      if (onStatus) onStatus(`RunPod (RealESRGAN ${tier}) 出力待機中… (${elapsedSec}秒)`);
+    }
+    throw new Error(`RunPod ComfyUI ${tier} アップスケールがタイムアウトしました。`);
+  } finally {
+    if (signal) signal.removeEventListener('abort', onSignalAbort);
+    appState.activeRunpodJobs = appState.activeRunpodJobs.filter(j => j !== jobTracker);
+    updateRunpodCancelButtonUI();
+  }
+}
+
+async function runFalEsrganUpscaleToTarget(dataUrl, { targetWidth, targetHeight, tier = '4K', onStatus, signal = null }) {
+  const apiKey = (appState.falApiKey || '').trim();
+  if (!apiKey) throw new Error('設定画面で fal.ai APIキーを登録してください。');
+
+  const srcImg = await loadImage(dataUrl);
+  const srcLong = Math.max(srcImg.naturalWidth || srcImg.width || 1024, srcImg.naturalHeight || srcImg.height || 1024);
+  const clampedTarget = computeRefineTargetDimensions(
+    srcImg.naturalWidth || targetWidth || 1024,
+    srcImg.naturalHeight || targetHeight || 1024,
+    tier,
+    { multipleOf: 64, maxMegapixels: 50 }
+  );
+  const ratioNeeded = clampedTarget.longEdge / Math.max(1, srcLong);
+
+  let finalImgSrc;
+  let costDelta = 0.01;
+  if (ratioNeeded > 4.1) {
+    const pass1Url = await runFalEsrganSinglePass(apiKey, dataUrl, 4, onStatus, 'Step 2a: ', signal);
+    finalImgSrc = await runFalEsrganSinglePass(apiKey, pass1Url, 2, onStatus, 'Step 2b: ', signal);
+    costDelta = 0.02;
+  } else if (ratioNeeded > 2.15) {
+    finalImgSrc = await runFalEsrganSinglePass(apiKey, dataUrl, 4, onStatus, 'Step 2: ', signal);
+  } else {
+    finalImgSrc = await runFalEsrganSinglePass(apiKey, dataUrl, 2, onStatus, 'Step 2: ', signal);
+  }
+
+  if (onStatus) onStatus(`fal.ai ${tier} 拡大画像を取得中…`);
+  let resultDataUrl = await fetchImageUrlAsSafeDataUrl(finalImgSrc, 'fal', 120000, signal);
+  resultDataUrl = await resizeDataUrlToExactDimsIfNeeded(resultDataUrl, clampedTarget.width, clampedTarget.height);
+  return { dataUrl: resultDataUrl, costDelta, engineLabel: `fal.ai ESRGAN (${tier})` };
+}
+
+async function runRefinePostUpscaleStep({ upscaler, step1DataUrl, targetDims, tier, onStatus, signal = null }) {
+  if (upscaler === 'gemini') {
+    const apiKey = (getActiveApiKey('gemini') || appState.geminiApiKey || '').trim();
+    if (!apiKey) throw new Error('後段アップスケーラー（Gemini Nano Banana 3）のAPIキーが未設定です。');
+    const hasAlpha = await detectImageHasAlpha(step1DataUrl);
+    const img1 = await loadImage(step1DataUrl);
+    const w1 = img1.naturalWidth || img1.width || 0;
+    const h1 = img1.naturalHeight || img1.height || 0;
+
+    if (tier === '8K' && isInputBelow2KTier(w1, h1)) {
+      if (onStatus) onStatus('Step 2/2 (中間): Gemini NB3 で 2K へ中間拡大中…');
+      const mid2k = await callGeminiUpscaleStep(step1DataUrl, '2K', apiKey, hasAlpha, signal);
+      const midCost = getNb3ResolutionCost('2K');
+      appState.genCount += 1;
+      appState.estCost = +(Number(appState.estCost || 0) + midCost).toFixed(4);
+      saveMeta();
+      updateStatsUI();
+
+      if (onStatus) onStatus('Step 2/2 (最終): Gemini NB3 で 8K へ拡大中…（最大5分）');
+      const out8k = await callGeminiUpscaleStep(mid2k, '8K', apiKey, hasAlpha, signal);
+      const cost8k = getNb3ResolutionCost('8K');
+      appState.genCount += 1;
+      appState.estCost = +(Number(appState.estCost || 0) + cost8k).toFixed(4);
+      saveMeta();
+      updateStatsUI();
+      return { dataUrl: out8k, costDelta: +(midCost + cost8k).toFixed(4), alreadyAccounted: true, engineLabel: 'Gemini NB3 (2K→8K)' };
+    }
+
+    if (onStatus) onStatus(`Step 2/2: Gemini NB3 で ${tier} へ拡大中…${tier === '8K' ? '（最大5分）' : ''}`);
+    const outUrl = await callGeminiUpscaleStep(step1DataUrl, tier, apiKey, hasAlpha, signal);
+    const upCost = getNb3ResolutionCost(tier);
+    appState.genCount += 1;
+    appState.estCost = +(Number(appState.estCost || 0) + upCost).toFixed(4);
+    saveMeta();
+    updateStatsUI();
+    return { dataUrl: outUrl, costDelta: upCost, alreadyAccounted: true, engineLabel: `Gemini NB3 (${tier})` };
+  }
+
+  if (upscaler === 'fal') {
+    const res = await runFalEsrganUpscaleToTarget(step1DataUrl, {
+      targetWidth: targetDims.width,
+      targetHeight: targetDims.height,
+      tier,
+      onStatus,
+      signal
+    });
+    appState.estCost = +(Number(appState.estCost || 0) + res.costDelta).toFixed(4);
+    saveMeta();
+    updateStatsUI();
+    return { ...res, alreadyAccounted: true };
+  }
+
+  if (upscaler === 'runpod') {
+    return await runRunPodComfyUpscaleToTarget(step1DataUrl, {
+      targetWidth: targetDims.width,
+      targetHeight: targetDims.height,
+      tier,
+      onStatus,
+      signal
+    });
+  }
+
+  return { dataUrl: step1DataUrl, costDelta: 0, alreadyAccounted: true, engineLabel: '' };
+}
+
+async function persistRefinedResultToStudioAndGallery({ dataUrl, src, resolved, pid, finalPrompt, tweakText, mode, strength, tierLabel, pipelineLabel, isPartialStep1 = false }) {
+  const img = await loadImage(dataUrl);
+  const nowTs = Date.now();
+  const aspect = src.aspect || getActiveAspect();
+  const refinedMeta = {
+    draftIndex: src.idx !== null ? src.idx + 1 : null,
+    draftModel: src.modelName || '',
+    mode,
+    strength: mode === 'img2img' ? strength : null,
+    resolutionTier: tierLabel,
+    pipeline: pipelineLabel,
+    partialStep1: !!isPartialStep1
+  };
+  const refineFnBase = await resolveUnifiedAutoFilenameBaseAsync({
+    explicitBase: src.filenameBase || '',
+    sentEnglishPrompt: src.translatedUserPrompt || '',
+    finalPrompt,
+    userPrompt: tweakText || src.userPrompt || ''
+  });
+  const suffix = isPartialStep1 ? `refined_${tierLabel.toLowerCase()}_step1` : `refined_${tierLabel.toLowerCase()}`;
+  const refineDlName = refineFnBase ? `${refineFnBase}_${suffix}_${formatFilenameTimestamp(nowTs)}` : '';
+  const refineFilename = refineDlName ? `${refineDlName}.png` : '';
+
+  const genRecord = {
+    id: 'gen_ref_' + nowTs + '_' + Math.random().toString(36).slice(2, 5),
+    dataUrl,
+    width: img.naturalWidth || img.width,
+    height: img.naturalHeight || img.height,
+    aspectId: aspect.id,
+    prompt: finalPrompt,
+    userPrompt: tweakText || src.userPrompt || '',
+    translatedUserPrompt: src.translatedUserPrompt || '',
+    negativePrompt: src.negativePrompt || '',
+    seed: src.seed,
+    provider: AI_PROVIDERS[pid].name,
+    model: `${resolved.model.name} [${tierLabel}]`,
+    refined: true,
+    refinedFrom: refinedMeta,
+    hasStyleRef: !!src.hasStyleRef,
+    hasSubjectRef: !!src.hasSubjectRef,
+    filenameBase: refineFnBase,
+    downloadFilename: refineDlName,
+    filename: refineFilename,
+    createdAt: nowTs,
+    sourceSceneId: null,
+    title: refineFilename || ''
+  };
+
+  appState.currentResult = genRecord;
+  appState.sessionHistory.unshift(genRecord);
+  if (appState.sessionHistory.length > 12) appState.sessionHistory.length = 12;
+
+  const titleBase = (tweakText || src.userPrompt || `${aspect.id} 清書シーン`).slice(0, 18);
+  const galleryItem = {
+    id: 'sc_ref_' + nowTs,
+    title: refineFilename || `★ ${titleBase}`,
+    category: appState.saveCategory || 'landscape',
+    aspectId: aspect.id,
+    width: genRecord.width,
+    height: genRecord.height,
+    prompt: finalPrompt,
+    userPrompt: genRecord.userPrompt,
+    translatedUserPrompt: src.translatedUserPrompt || '',
+    negativePrompt: genRecord.negativePrompt,
+    provider: genRecord.provider,
+    model: genRecord.model,
+    seed: src.seed,
+    refined: true,
+    refinedFrom: refinedMeta,
+    hasStyleRef: !!src.hasStyleRef,
+    hasSubjectRef: !!src.hasSubjectRef,
+    filenameBase: refineFnBase,
+    downloadFilename: refineDlName,
+    filename: refineFilename,
+    dataUrl,
+    createdAt: nowTs
+  };
+  try {
+    await dbPut(galleryItem);
+    appState.scenes.unshift(galleryItem);
+    renderGallery();
+    updateStatsUI();
+  } catch (dbErr) {
+    console.warn('Auto-save refined image to gallery failed (large image or quota):', dbErr);
+    showToast('高解像度画像のギャラリー保存に失敗しました（プレビューからPNG/JPG保存可能です）', true);
+  }
+
+  autoSuggestSaveCategory();
+  renderStudioPreviewStage();
+  renderSessionHistory();
+  updateStudioPreviewTabsUI();
+  updateStudioButtons();
+  try { await saveStudioDraftNow(); } catch (_) {}
+  return genRecord;
 }
 
 async function executeRefine() {
   if (appState.isBusy) return;
-  const g = appState.draftGrid;
-  const idx = appState.refineTargetIdx;
-  const slot = (idx !== null && g?.items) ? g.items[idx] : null;
-  if (!slot || !slot.dataUrl) {
-    showToast('清書するドラフト画像を選択してください', true);
+  const src = getActiveRefineSourceInfo();
+  if (!src || !src.dataUrl) {
+    showToast('清書する画像を選択してください', true);
     return;
   }
   const resolved = resolveCuratedModelByKey('refine', appState.refineModelKey) || resolveCuratedModelByKey('refine', pickDefaultRefineModelKey());
@@ -30640,22 +31679,62 @@ async function executeRefine() {
   const tweakText = (document.getElementById('refinePromptInput')?.value || '').trim();
   const mode = appState.refineMode;
   const strength = appState.refineStrength ?? 0.55;
-  const aspect = g.aspect || getActiveAspect();
+  const aspect = src.aspect || getActiveAspect();
+  const tier = appState.refineResolution || '1K';
+  const activeMyChar = myChar_getSelected('studio');
+  const applyMyChar = !!(activeMyChar && appState.refineApplyMyChar !== false);
+
+  const plan = planRefinePipeline({
+    pid,
+    modelId: resolved.model.id,
+    tier,
+    postUpscaler: appState.refinePostUpscaler || 'auto',
+    mode,
+    hasMyChar: applyMyChar,
+    aspect,
+    unitCost: resolved.unitCost
+  });
+
+  if (plan.is2Stage && !plan.upscalerConfigured) {
+    showToast(`後段アップスケーラー（${getPostUpscalerDisplayName(plan.effectiveUpscaler)}）の設定が未完了です。設定画面で登録するか、別の拡大先を選んでください。`, true);
+    return;
+  }
+
+  // 8K Guard Confirmation Dialog
+  if (plan.warn8K) {
+    const confirmMsg = `8K高解像度清書を実行します。\n\n` +
+      `・処理フロー: ${plan.flowText}\n` +
+      `・目標サイズ: 約${plan.targetDims.width}×${plan.targetDims.height}px (${plan.targetDims.megapixels}MP)\n` +
+      `・目安費用: 約${formatUnitCost(plan.estCost)} / 枚\n` +
+      `・所要時間: 最大3〜5分（ファイルサイズも大きくなります）\n\n` +
+      `※2段階処理中にStep 2で失敗・中止した場合も、Step 1の清書画像は破棄せず保持されます。`;
+    const ok = await showInPageConfirmDialog('⚠️ 8K 高解像度清書の確認', confirmMsg, '8K清書を実行');
+    if (!ok) return;
+  }
 
   const refineBtn = document.getElementById('executeRefineBtn');
   const origBtnText = refineBtn ? refineBtn.textContent : '';
   if (refineBtn) {
     refineBtn.disabled = true;
-    refineBtn.textContent = '★ 本命モデルで清書中…';
+    refineBtn.textContent = `★ ${plan.clampedTo2K ? '2K' : plan.tier} 清書中…`;
   }
+
+  const abortController = new AbortController();
+  appState.singleGenAbortController = abortController;
+  const signal = abortController.signal;
+
   setBusyState(true, null, '清書中…');
+  updateSingleGenCancelButtonUI(true);
   const loading = document.getElementById('studioLoading');
   const loadingText = document.getElementById('studioLoadingText');
 
+  let step1DataUrl = null;
+  let finalPrompt = '';
+
   try {
-    let basePrompt = g.prompt || tweakText;
+    let basePrompt = src.prompt || tweakText;
     const isEnglishRequiredRefine = (pid === 'runpod' || pid === 'fal');
-    if (tweakText && (tweakText !== g.userPrompt && tweakText !== g.prompt || (isEnglishRequiredRefine && needsEnglishTranslation(tweakText)))) {
+    if (tweakText && (tweakText !== src.userPrompt && tweakText !== src.prompt || (isEnglishRequiredRefine && needsEnglishTranslation(tweakText)))) {
       let translatedTweak = tweakText;
       if (needsEnglishTranslation(tweakText)) {
         try {
@@ -30671,10 +31750,10 @@ async function executeRefine() {
           }
         }
       }
-      if (tweakText !== g.userPrompt && tweakText !== g.prompt) {
-        basePrompt = g.userPrompt && g.translatedUserPrompt && g.prompt.includes(g.translatedUserPrompt)
-          ? g.prompt.replace(g.translatedUserPrompt, translatedTweak)
-          : (mode === 'img2img' ? `${translatedTweak}. ${g.prompt}` : translatedTweak);
+      if (tweakText !== src.userPrompt && tweakText !== src.prompt) {
+        basePrompt = src.userPrompt && src.translatedUserPrompt && src.prompt.includes(src.translatedUserPrompt)
+          ? src.prompt.replace(src.translatedUserPrompt, translatedTweak)
+          : (mode === 'img2img' ? `${translatedTweak}. ${src.prompt}` : translatedTweak);
       } else if (isEnglishRequiredRefine && needsEnglishTranslation(basePrompt)) {
         basePrompt = translatedTweak;
       }
@@ -30687,149 +31766,215 @@ async function executeRefine() {
       }
     }
 
-    let finalPrompt = basePrompt;
+    finalPrompt = basePrompt;
     let ref1 = null;
     let ref2 = null;
     let useStrength = undefined;
 
     if (mode === 'img2img') {
-      ref1 = slot.dataUrl;
+      ref1 = src.dataUrl;
       useStrength = strength;
       const fidelityNote = strength <= 0.42
-        ? 'Strictly preserve the exact composition, subject pose, framing, and spatial layout of the reference image while upgrading fine textures, micro-details, natural lighting, and photographic clarity.'
+        ? 'Strictly preserve the exact composition, subject pose, clothing, lighting, and background of the reference image while upgrading fine details (face, hair, fabric, background) and naturally correcting minor defects such as hands, fingers, or text.'
         : (strength >= 0.65
-          ? 'Use the reference image as a compositional guide while richly enhancing lighting, intricate textures, depth, and high-resolution photographic detail.'
-          : 'Faithfully preserve the composition, subject pose, and overall framing of the reference image while elevating resolution, skin/material textures, lighting nuance, and realistic clarity.');
+          ? 'Use the reference image as a compositional guide while richly enhancing lighting, intricate textures, depth, and high-resolution photographic detail, naturally refining hands and fine features.'
+          : 'Faithfully preserve the composition, subject pose, clothing, lighting, and background of the reference image while elevating resolution, skin and fabric textures, micro-details, and realistic clarity, naturally fixing any minor defects in hands, fingers, or text.');
       finalPrompt = `${fidelityNote} ${basePrompt}`;
     } else {
-      ref1 = g.ref1;
-      ref2 = g.ref2;
+      ref1 = src.ref1;
+      ref2 = src.ref2;
     }
 
     appState.previewTab = 'single';
     updateStudioPreviewTabsUI();
     if (loading) loading.classList.add('active');
-    if (loadingText) loadingText.textContent = `[${AI_PROVIDERS[pid].name}] ${resolved.model.name} で清書中…`;
 
-    const dataUrl = await callSingleProviderImage({
-      pid,
-      modelId: resolved.model.id,
-      apiKey,
-      prompt: finalPrompt,
-      negativePrompt: g.effectiveNegativePrompt,
-      refImageDataUrl: ref1,
-      refImage2DataUrl: ref2,
-      seed: slot.seed,
-      aspect,
-      strength: useStrength,
-      onStatus: (msg) => { if (loadingText) loadingText.textContent = `清書中: ${msg}`; }
-    });
+    const isNb3 = pid === 'gemini' && isNanoBanana3Model(resolved.model.id);
 
-    const img = await loadImage(dataUrl);
+    // Compute Step 1 provider-specific size options
+    const step1AlibabaDims = pid === 'alibaba'
+      ? computeRefineTargetDimensions(aspect, plan.step1Tier, { multipleOf: 64, maxLongEdge: plan.step1Tier === '2K' ? 2048 : 1664 })
+      : null;
+    const overrideAlibabaSize = pid === 'alibaba'
+      ? (plan.step1Tier === '1K' ? aspect.alibabaSize : `${step1AlibabaDims.width}*${step1AlibabaDims.height}`)
+      : null;
+    const overrideFalDims = pid === 'fal'
+      ? computeRefineTargetDimensions(aspect, plan.step1Tier, { multipleOf: 64, maxLongEdge: plan.step1Tier === '2K' ? 2048 : 1024 })
+      : null;
+    const overrideRunpodDims = pid === 'runpod'
+      ? computeRefineTargetDimensions(aspect, '1K', { multipleOf: 64, maxLongEdge: plan.is2Stage ? 1344 : 1024 })
+      : null;
+
+    const stepPrefix = plan.is2Stage ? 'Step 1/2: ' : '';
+    if (loadingText) {
+      loadingText.textContent = `${stepPrefix}[${AI_PROVIDERS[pid].name}] ${resolved.model.name} (${plan.step1Tier}) で清書中…`;
+    }
+
+    let step1Cost = isNb3 ? getNb3ResolutionCost(plan.step1Tier) : resolved.unitCost;
+    let used4kFallback = false;
+
+    // Step 1 Execution (with Gemini NB3 4K auto-fallback to 2K -> 4K)
+    if (isNb3 && plan.tier === '4K') {
+      try {
+        step1DataUrl = await callSingleProviderImage({
+          pid,
+          modelId: resolved.model.id,
+          apiKey,
+          prompt: finalPrompt,
+          negativePrompt: src.effectiveNegativePrompt,
+          refImageDataUrl: ref1,
+          refImage2DataUrl: ref2,
+          seed: src.seed,
+          aspect,
+          strength: useStrength,
+          applyMyChar,
+          overrideImageSize: '4K',
+          timeoutMs: 210000,
+          onStatus: (msg) => { if (loadingText) loadingText.textContent = `4K清書中: ${msg}`; },
+          signal
+        });
+        step1Cost = getNb3ResolutionCost('4K');
+      } catch (err4k) {
+        if (err4k && err4k.isUserCancelled) throw err4k;
+        console.warn('Gemini NB3 direct 4K refine failed, falling back to 2K -> 4K:', err4k);
+        used4kFallback = true;
+        if (loadingText) loadingText.textContent = 'Step 1/2 (自動切替): Gemini NB3 2K清書を実行中…';
+        step1DataUrl = await callSingleProviderImage({
+          pid,
+          modelId: resolved.model.id,
+          apiKey,
+          prompt: finalPrompt,
+          negativePrompt: src.effectiveNegativePrompt,
+          refImageDataUrl: ref1,
+          refImage2DataUrl: ref2,
+          seed: src.seed,
+          aspect,
+          strength: useStrength,
+          applyMyChar,
+          overrideImageSize: '2K',
+          timeoutMs: 150000,
+          onStatus: (msg) => { if (loadingText) loadingText.textContent = `Step 1/2 (2K清書): ${msg}`; },
+          signal
+        });
+        step1Cost = getNb3ResolutionCost('2K');
+      }
+    } else {
+      step1DataUrl = await callSingleProviderImage({
+        pid,
+        modelId: resolved.model.id,
+        apiKey,
+        prompt: finalPrompt,
+        negativePrompt: src.effectiveNegativePrompt,
+        refImageDataUrl: ref1,
+        refImage2DataUrl: ref2,
+        seed: src.seed,
+        aspect,
+        strength: useStrength,
+        applyMyChar,
+        overrideImageSize: isNb3 ? plan.step1Tier : null,
+        overrideAlibabaSize,
+        overrideFalDims,
+        overrideRunpodDims,
+        timeoutMs: isNb3 && plan.step1Tier === '2K' ? 150000 : null,
+        onStatus: (msg) => { if (loadingText) loadingText.textContent = `${stepPrefix}清書中: ${msg}`; },
+        signal
+      });
+    }
+
+    // Account Step 1 cost immediately upon success ($0 if Step 1 failed)
     appState.genCount += 1;
-    appState.estCost += resolved.unitCost;
+    appState.estCost = +(Number(appState.estCost || 0) + step1Cost).toFixed(4);
     saveMeta();
     updateStatsUI();
 
-    const nowTs = Date.now();
-    const refinedMeta = {
-      draftIndex: idx + 1,
-      draftModel: g.modelName,
-      mode,
-      strength: mode === 'img2img' ? strength : null
-    };
+    let finalDataUrl = step1DataUrl;
+    let finalTierLabel = plan.clampedTo2K ? '2K' : plan.tier;
+    let finalPipelineLabel = used4kFallback ? '2段階(自動切替): Gemini NB3 2K清書 → 4K拡大' : plan.flowText;
 
-    const refineFnBase = await resolveUnifiedAutoFilenameBaseAsync({
-      explicitBase: g.filenameBase || '',
-      sentEnglishPrompt: g.translatedUserPrompt || '',
-      finalPrompt: finalPrompt,
-      userPrompt: tweakText || g.userPrompt || ''
-    });
-    const refineDlName = refineFnBase ? `${refineFnBase}_refined_${formatFilenameTimestamp(nowTs)}` : '';
-    const refineFilename = refineDlName ? `${refineDlName}.png` : '';
-    const genRecord = {
-      id: 'gen_ref_' + nowTs + '_' + Math.random().toString(36).slice(2, 5),
-      dataUrl,
-      width: img.naturalWidth || img.width,
-      height: img.naturalHeight || img.height,
-      aspectId: aspect.id,
-      prompt: finalPrompt,
-      userPrompt: tweakText || g.userPrompt || '',
-      translatedUserPrompt: g.translatedUserPrompt || '',
-      negativePrompt: g.negativePrompt || '',
-      seed: slot.seed,
-      provider: AI_PROVIDERS[pid].name,
-      model: resolved.model.name,
-      refined: true,
-      refinedFrom: refinedMeta,
-      hasStyleRef: !!g.hasStyleRef,
-      hasSubjectRef: !!g.hasSubjectRef,
-      filenameBase: refineFnBase,
-      downloadFilename: refineDlName,
-      filename: refineFilename,
-      createdAt: nowTs,
-      sourceSceneId: null,
-      title: refineFilename || ''
-    };
-
-    appState.currentResult = genRecord;
-    appState.sessionHistory.unshift(genRecord);
-    if (appState.sessionHistory.length > 12) appState.sessionHistory.length = 12;
-
-    // Auto-save refined result to IndexedDB gallery
-    const titleBase = (tweakText || g.userPrompt || `${aspect.id} 清書シーン`).slice(0, 18);
-    const galleryItem = {
-      id: 'sc_ref_' + nowTs,
-      title: refineFilename || `★ ${titleBase}`,
-      category: appState.saveCategory || 'landscape',
-      aspectId: aspect.id,
-      width: genRecord.width,
-      height: genRecord.height,
-      prompt: finalPrompt,
-      userPrompt: genRecord.userPrompt,
-      translatedUserPrompt: g.translatedUserPrompt || '',
-      negativePrompt: genRecord.negativePrompt,
-      provider: genRecord.provider,
-      model: genRecord.model,
-      seed: slot.seed,
-      refined: true,
-      refinedFrom: refinedMeta,
-      hasStyleRef: !!g.hasStyleRef,
-      hasSubjectRef: !!g.hasSubjectRef,
-      filenameBase: refineFnBase,
-      downloadFilename: refineDlName,
-      filename: refineFilename,
-      dataUrl,
-      createdAt: nowTs
-    };
-    try {
-      await dbPut(galleryItem);
-      appState.scenes.unshift(galleryItem);
-      renderGallery();
-      updateStatsUI();
-    } catch (dbErr) {
-      console.warn('Auto-save refined image to gallery failed:', dbErr);
+    // Step 2 Execution (if 2-stage or 4K fallback)
+    const needStep2 = plan.is2Stage || used4kFallback;
+    if (needStep2) {
+      const step2Upscaler = used4kFallback ? 'gemini' : plan.effectiveUpscaler;
+      const step2Tier = used4kFallback ? '4K' : plan.tier;
+      try {
+        if (loadingText) {
+          loadingText.textContent = `Step 2/2: ${getPostUpscalerDisplayName(step2Upscaler)} で ${step2Tier} へ拡大中…${step2Tier === '8K' ? '（最大5分）' : ''}`;
+        }
+        const upRes = await runRefinePostUpscaleStep({
+          upscaler: step2Upscaler,
+          step1DataUrl,
+          targetDims: plan.targetDims,
+          tier: step2Tier,
+          onStatus: (msg) => { if (loadingText) loadingText.textContent = msg; },
+          signal
+        });
+        finalDataUrl = upRes.dataUrl;
+      } catch (step2Err) {
+        // Preserve Step 1 image so user work & cost are NEVER lost!
+        await persistRefinedResultToStudioAndGallery({
+          dataUrl: step1DataUrl,
+          src,
+          resolved,
+          pid,
+          finalPrompt,
+          tweakText,
+          mode,
+          strength,
+          tierLabel: plan.step1Tier,
+          pipelineLabel: `${plan.step1Tier}清書（Step 2 ${step2Tier}拡大は中断/失敗のためStep 1を保持）`,
+          isPartialStep1: true
+        });
+        if (step2Err && step2Err.isUserCancelled) {
+          showToast(`Step 2（${step2Tier}拡大）を中止しました。完了済みのStep 1（${plan.step1Tier}清書）画像を保持しています。`);
+          return;
+        }
+        showToast(`Step 2（${step2Tier}拡大）でエラーが発生しましたが、Step 1（${plan.step1Tier}清書）画像を保持しました。`, true);
+        showAiErrorModal(`清書 Step 2（${step2Tier}拡大）エラー — Step 1画像は保持済み`, step2Err);
+        return;
+      }
     }
 
-    autoSuggestSaveCategory();
-    renderStudioPreviewStage();
-    renderSessionHistory();
-    updateStudioPreviewTabsUI();
-    updateStudioButtons();
-    await saveStudioDraftNow();
-    showToast(`ドラフト #${idx + 1} を ${resolved.model.name} で清書し、ギャラリーに自動保存しました！`);
+    const genRecord = await persistRefinedResultToStudioAndGallery({
+      dataUrl: finalDataUrl,
+      src,
+      resolved,
+      pid,
+      finalPrompt,
+      tweakText,
+      mode,
+      strength,
+      tierLabel: finalTierLabel,
+      pipelineLabel: finalPipelineLabel,
+      isPartialStep1: false
+    });
+
+    if (plan.clampedTo2K) {
+      showToast(`編集API上限のため2K（${genRecord.width}×${genRecord.height}）で清書出力し、ギャラリーに保存しました`);
+    } else {
+      showToast(`${src.label} を ${resolved.model.name} (${finalTierLabel}: ${genRecord.width}×${genRecord.height}) で清書し、ギャラリーに保存しました！`);
+    }
   } catch (err) {
+    if (err && err.isUserCancelled) {
+      showToast('清書を中止しました');
+      return;
+    }
     console.error(err);
     if (err && typeof err === 'object' && resolved) {
       err.providerId = err.providerId || resolved.pid;
       err.modelId = err.modelId || resolved.model.id;
       err.modelName = err.modelName || resolved.model.name;
     }
-    appState.previewTab = 'draft4';
-    updateStudioPreviewTabsUI();
+    if (src.type === 'draft') {
+      appState.previewTab = 'draft4';
+      updateStudioPreviewTabsUI();
+    }
     showToast('清書エラー: ' + (err.message || '通信に失敗しました'), true);
     showAiErrorModal('清書（Refine）エラー', err);
   } finally {
+    if (appState.singleGenAbortController === abortController) {
+      appState.singleGenAbortController = null;
+    }
+    updateSingleGenCancelButtonUI(false);
     if (loading) loading.classList.remove('active');
     if (refineBtn) {
       refineBtn.disabled = false;
