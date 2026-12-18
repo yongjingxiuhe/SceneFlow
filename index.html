@@ -714,6 +714,97 @@
   .runpod-trigger-bar.is-hidden {
     display: none;
   }
+  .prompt-opt-bar {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 7px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: rgba(56, 189, 248, 0.07);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    font-size: 0.71rem;
+    color: var(--text);
+  }
+  .prompt-opt-bar.is-visible {
+    display: flex;
+  }
+  .prompt-opt-bar.is-flux {
+    background: rgba(16, 185, 129, 0.07);
+    border-color: rgba(16, 185, 129, 0.24);
+  }
+  .prompt-opt-bar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .prompt-opt-bar-label {
+    font-weight: 700;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .prompt-opt-seg {
+    display: inline-grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+    background: rgba(15, 23, 42, 0.55);
+    padding: 2px;
+    border-radius: 7px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    flex: 1 1 210px;
+    max-width: 310px;
+  }
+  .prompt-opt-seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 4px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .prompt-opt-seg-btn:hover {
+    color: var(--text);
+    background: rgba(148, 163, 184, 0.14);
+  }
+  .prompt-opt-seg-btn.active {
+    background: rgba(56, 189, 248, 0.24);
+    color: #e0f2fe;
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.48);
+  }
+  .prompt-opt-bar.is-flux .prompt-opt-seg-btn.active {
+    background: rgba(16, 185, 129, 0.24);
+    color: #d1fae5;
+    box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.48);
+  }
+  .prompt-opt-bar-hint {
+    font-size: 0.66rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .inpaint-panfocus-notice {
+    display: none;
+    margin-top: 6px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    background: rgba(245, 158, 11, 0.10);
+    border: 1px solid rgba(245, 158, 11, 0.30);
+    color: #fde68a;
+    font-size: 0.69rem;
+    line-height: 1.4;
+  }
+  .inpaint-panfocus-notice.visible {
+    display: block;
+  }
   .runpod-trigger-bar-label {
     font-weight: 700;
     color: #c4b5fd;
@@ -10595,6 +10686,30 @@ textarea.input-field {
               </div>
             </div>
 
+            <div id="nb3VisualEnhanceBar" class="prompt-opt-bar" aria-label="Nano Banana 3 ビジュアル補正">
+              <div class="prompt-opt-bar-row">
+                <span class="prompt-opt-bar-label">✨ ビジュアル補正</span>
+                <div id="nb3VisualEnhanceSeg" class="prompt-opt-seg" role="radiogroup" aria-label="ビジュアル補正">
+                  <button type="button" class="prompt-opt-seg-btn" data-nb3-ve="off" onclick="selectNb3VisualEnhance('off')">OFF</button>
+                  <button type="button" class="prompt-opt-seg-btn active" data-nb3-ve="standard" onclick="selectNb3VisualEnhance('standard')">標準</button>
+                  <button type="button" class="prompt-opt-seg-btn" data-nb3-ve="strong" onclick="selectNb3VisualEnhance('strong')">強め</button>
+                </div>
+              </div>
+              <div id="nb3VisualEnhanceHint" class="prompt-opt-bar-hint">標準：商業ルックブック調の整った顔立ち＋すっきりしたフィット感（風景・部分修正・マイキャラ顔・ルーズ服指定時は自動回避）</div>
+            </div>
+
+            <div id="fluxRealismBar" class="prompt-opt-bar is-flux" aria-label="FLUX 写実・ピント補正">
+              <div class="prompt-opt-bar-row">
+                <span class="prompt-opt-bar-label">📷 写実・ピント補正</span>
+                <div id="fluxRealismSeg" class="prompt-opt-seg" role="radiogroup" aria-label="写実・ピント補正">
+                  <button type="button" class="prompt-opt-seg-btn active" data-flux-rm="off" onclick="selectFluxRealismMode('off')">OFF</button>
+                  <button type="button" class="prompt-opt-seg-btn" data-flux-rm="raw" onclick="selectFluxRealismMode('raw')">生写真質感</button>
+                  <button type="button" class="prompt-opt-seg-btn" data-flux-rm="panfocus" onclick="selectFluxRealismMode('panfocus')">パンフォーカス</button>
+                </div>
+              </div>
+              <div id="fluxRealismHint" class="prompt-opt-bar-hint">OFF：従来のFLUX自然言語変換そのまま（LoRAトリガー維持）</div>
+            </div>
+
             <div id="studioRunpodTriggerBar" class="runpod-trigger-bar is-hidden" aria-live="polite">
               <span class="runpod-trigger-bar-label">🏷️ RunPod LoRA 自動トリガー:</span>
               <span id="studioRunpodTriggerChips"></span>
@@ -13252,6 +13367,9 @@ textarea.input-field {
         </div>
       </div>
 
+      <div id="inpaintPanfocusNotice" class="inpaint-panfocus-notice" role="status" aria-live="polite">
+        ⚠️ 写実・ピント補正が「パンフォーカス」に設定されていますが、部分修正（Inpaint）では元画像の被写界深度・背景ボケとの不整合を防ぐため自動適用をスキップします。
+      </div>
       <div id="inpaintRunpodParamsWrap" style="display:none;">
         <div id="inpaintRunpodParamsAcc" class="inpaint-rp-acc">
           <div class="inpaint-rp-acc-head" onclick="toggleInpaintRunpodParamsAcc()">
@@ -14759,6 +14877,11 @@ let appState = {
   seedLocked: false,
   batchCount: 1,
   optimizedEnglishPrompt: '',
+  optimizedEnglishPromptProtected: false,
+  lastOptimizedSourcePrompt: '',
+  lastOptimizedRawEnglish: '',
+  nb3VisualEnhance: 'standard', // 'off' | 'standard' | 'strong'
+  fluxRealismMode: 'off', // 'off' | 'raw' | 'panfocus'
   generatedFilenameBase: '',
   englishPromptBoxOpen: false,
   isOptimizingPrompt: false,
@@ -15069,6 +15192,10 @@ function loadSettings() {
   appState.geminiTransparentBg = safeGetLS('sc_geminiTransparentBg', 'false') === 'true';
   const savedNb3Size = safeGetLS('sc_geminiImageSize', '1K');
   appState.geminiImageSize = ['1K', '2K', '4K'].includes(savedNb3Size) ? savedNb3Size : '1K';
+  const savedNb3Ve = safeGetLS('sc_nb3VisualEnhance', 'standard');
+  appState.nb3VisualEnhance = ['off', 'standard', 'strong'].includes(savedNb3Ve) ? savedNb3Ve : 'standard';
+  const savedFluxRm = safeGetLS('sc_fluxRealismMode', 'off');
+  appState.fluxRealismMode = ['off', 'raw', 'panfocus'].includes(savedFluxRm) ? savedFluxRm : 'off';
   buildProviderModels('gemini');
 
   appState.falApiKey = safeGetLS('sc_falApiKey', '');
@@ -15247,6 +15374,8 @@ function saveMeta() {
   safeSetLS('sc_geminiModelId', appState.geminiModelId);
   safeSetLS('sc_geminiTransparentBg', String(!!appState.geminiTransparentBg));
   safeSetLS('sc_geminiImageSize', appState.geminiImageSize || '1K');
+  safeSetLS('sc_nb3VisualEnhance', ['off', 'standard', 'strong'].includes(appState.nb3VisualEnhance) ? appState.nb3VisualEnhance : 'standard');
+  safeSetLS('sc_fluxRealismMode', ['off', 'raw', 'panfocus'].includes(appState.fluxRealismMode) ? appState.fluxRealismMode : 'off');
   safeSetLS('sc_falModelId', appState.falModelId);
   safeSetLS('sc_runpodPodUrl', normalizeRunPodPodUrl(appState.runpodPodUrl || ''));
   safeSetLS('sc_runpodSteps', String(appState.runpodSteps || 25));
@@ -15854,6 +15983,7 @@ function buildStudioDraftSnapshot() {
     promptInput: document.getElementById('scenePromptInput')?.value || '',
     studioLoadedVaultTitle: appState.studioLoadedVaultTitle || '',
     optimizedEnglishPrompt: document.getElementById('optimizedEnglishPromptInput')?.value || '',
+    optimizedEnglishPromptProtected: !!appState.optimizedEnglishPromptProtected,
     generatedFilenameBase: appState.generatedFilenameBase || '',
     englishPromptBoxOpen: !!appState.englishPromptBoxOpen,
     negativePrompt: document.getElementById('negativePromptInput')?.value || '',
@@ -16005,6 +16135,11 @@ async function restoreStudioDraftIfAvailable() {
       appState.optimizedEnglishPrompt = draft.optimizedEnglishPrompt;
       const eEl = document.getElementById('optimizedEnglishPromptInput');
       if (eEl) eEl.value = draft.optimizedEnglishPrompt;
+      if (typeof draft.optimizedEnglishPromptProtected === 'boolean') {
+        appState.optimizedEnglishPromptProtected = draft.optimizedEnglishPromptProtected && !!draft.optimizedEnglishPrompt.trim();
+      } else {
+        appState.optimizedEnglishPromptProtected = !!(draft.optimizedEnglishPrompt.trim() && draft.studioLoadedVaultTitle);
+      }
     }
     if (typeof draft.studioLoadedVaultTitle === 'string' && draft.studioLoadedVaultTitle.trim()) {
       if (typeof setLoadedVaultBadge === 'function') setLoadedVaultBadge(draft.studioLoadedVaultTitle.trim());
@@ -18926,7 +19061,549 @@ function buildDownloadFilename({ filenameBase, downloadFilename, fallbackBase, e
   return `${fallbackBase || ('SceneFlow_' + formatFilenameTimestamp(ts))}.${cleanExt}`;
 }
 
-function buildProviderPromptOptimizeInstruction(pid, modelId = '', isAnime = false, styleTag = null) {
+// === Nano Banana 3 Visual Enhance & FLUX Realism/Panfocus Prompt Optimization Engine ===
+const NB3_VE_EDIT_OR_PRESERVE_RE = /(?:seamlessly\s+blend|retouch(?:ing|ed)?|masked\s+transition|preserve\s+the\s+exact\s+face|keep\s+existing\s+clothing|mask\s+boundary|boundary\s+repair|exact\s+same\s+face|keep\s+original|maintain\s+original|inpaint(?:ing)?|outpaint(?:ing)?|清書|つなぎ目|境界(?:修復|自然|なじませ)?|修復|マスク|元画像を維持|元画像維持|部分修正|レタッチ|そのまま維持|顔を完全維持)/i;
+
+const NB3_VE_HUMAN_RE = /(?:女性|男性|女子|男子|人物|彼女|彼氏|モデル|ポートレート|美人|美女|イケメン|会社員|(?<![a-zA-Z])OL(?![a-zA-Z])|女子大生|人妻|ママ|婦人|紳士|青年|若者|店員|看護師|医師|教師|ダンサー|歌手|俳優|女優|アイドル|グラビア|花嫁|新婦|新郎|夫婦|カップル|友人|ウェイトレス|バリスタ|スーツ姿|制服姿|水着姿|\b(?:woman|women|man|men|lady|ladies|girl|boy|person|people|portrait|model|female|male|couple|bride|groom|businesswoman|businessman|waitress|barista|student|adult|actress|actor|idol|influencer)\b)/i;
+
+const NB3_VE_EXPLICIT_FACE_SKIP_RE = /(?:普通の人|普通の女性|普通の男性|地味(?:な|め)?|素朴|一般人|すっぴん|ノーメイク|高齢者|老人|おじいちゃん|おばあちゃん|シニア|子供|子ども|こども|幼児|赤ちゃん|ベビー|小学生|キッズ|太め|ぽっちゃり|ふくよか|肥満|コメディ|コミカル|変顔|ギャグ|群衆|大勢の人|通行人|モブ|\b(?:ordinary\s+person|ordinary\s+woman|ordinary\s+man|average\s+person|average-looking|plain-looking|everyday\s+person|homely|regular\s+person|no\s+makeup|bare\s+face|elderly|old\s+man|old\s+woman|senior\s+citizen|child|children|kid|kids|toddler|baby|infant|plus-size|chubby|overweight|comedy|comedic|funny\s+face|crowd|crowded\s+street|passersby)\b)/i;
+
+const NB3_VE_EXPLICIT_LOOSE_OR_TRADITIONAL_RE = /(?:オーバーサイズ|ダボッと|だぼっと|ダボダボ|ゆったり|ルーズ|ビッグシルエット|ワイドパンツ|バルーンシルエット|ボックスシルエット|着物|浴衣|和服|振袖|袴|羽織|法被|作務衣|甚平|\b(?:oversized|baggy|loose-fit|loose\s+fit|loose-fitting|loose\s+fitting|slouchy|boxy|big\s+silhouette|wide-leg|wide\s+leg|wide\s+pants|kimono|yukata|wafuku|hakama|haori|traditional\s+japanese\s+robe)\b)/i;
+
+const NB3_VE_MYCHAR_CLOTHING_FIXED_RE = /(?:wearing\s+|dressed\s+in\s+|outfit\s*:|clothing\s*:|t-shirt|shirt|blouse|dress|skirt|jeans|trousers|pants|hoodie|jacket|coat|suit|uniform|sweater|knit|Tシャツ|シャツ|ブラウス|ワンピース|ドレス|スカート|パンツ|ジーンズ|パーカー|ジャケット|コート|スーツ|制服|ニット|セーター|服装|衣装)/i;
+
+const NB3_VE_WEAK_TERMS_RE = /\b(?:ordinary|average|plain|everyday\s+person|homely|regular\s+person)\b/gi;
+const NB3_VE_BAGGY_TERMS_RE = /\b(?:baggy|shapeless|boxy|oversized)\b/gi;
+const NB3_VE_UNSAFE_AUTO_TERMS = [
+  'curvy goddess',
+  'ultra-revealing',
+  'lingerie-like',
+  'skin-tight',
+  'erotic',
+  'busty',
+  'sexy',
+  'hot'
+];
+
+const FLUX_USER_BOKEH_RE = /(?:背景ボケ|背景ぼけ|玉ボケ|たまボケ|ボケ味|ポートレートぼかし|ぼかし|f\s*\/?\s*1\.4|f\s*\/?\s*1\.8|f\s*\/?\s*2\.0|f1\.4|f1\.8|f2\.0|\b(?:shallow\s+depth\s+of\s+field|creamy\s+bokeh|blurred\s+background|soft\s+bokeh|bokeh)\b)/i;
+const FLUX_RAW_TEXTURE_PHRASE = 'raw unedited candid photograph, visible natural skin pores, subtle organic film grain, authentic imperfect lighting';
+const FLUX_PANFOCUS_PHRASE = 'deep depth of field, shot at f/8, sharp focus across both subject and background';
+
+function getNb3VisualEnhanceLevel() {
+  const v = appState.nb3VisualEnhance;
+  return ['off', 'standard', 'strong'].includes(v) ? v : 'standard';
+}
+
+function getFluxRealismMode() {
+  const v = appState.fluxRealismMode;
+  return ['off', 'raw', 'panfocus'].includes(v) ? v : 'off';
+}
+
+function isMyCharClothingFixed(charObj) {
+  if (!charObj) return false;
+  if (appState.subjectScope === 'full') return true;
+  const combined = `${charObj.identityProfile || ''} ${charObj.defaultNote || ''}`.trim();
+  return !!combined && NB3_VE_MYCHAR_CLOTHING_FIXED_RE.test(combined);
+}
+
+function analyzeNb3VisualEnhanceGuards(inputText, options = {}) {
+  const pid = options.providerId || (typeof getActiveProviderId === 'function' ? getActiveProviderId() : 'gemini');
+  const modelId = options.modelId !== undefined ? options.modelId : (typeof getActiveModelId === 'function' ? getActiveModelId(pid) : '');
+  const level = options.level || getNb3VisualEnhanceLevel();
+  const isAnime = !!options.isAnime;
+  const nonPhotoStyle = !!options.nonPhotoStyle;
+  const isLogo = !!options.isLogo;
+  const isInpaint = !!options.isInpaint;
+  const studioMyChar = options.myChar !== undefined
+    ? options.myChar
+    : (typeof myChar_getSelected === 'function' ? myChar_getSelected('studio') : null);
+  const hasMyChar = options.hasMyChar !== undefined ? !!options.hasMyChar : !!studioMyChar;
+  const myCharClothingFixed = options.myCharClothingFixed !== undefined
+    ? !!options.myCharClothingFixed
+    : (hasMyChar ? isMyCharClothingFixed(studioMyChar) : false);
+
+  const reasons = [];
+  const text = String(inputText || '').trim();
+  const isNb3Target = pid === 'gemini' && (!modelId || (typeof isNanoBanana3Model === 'function' ? isNanoBanana3Model(modelId) : /gemini/i.test(modelId)));
+
+  if (!isNb3Target) {
+    return { eligible: false, applyFace: false, applyClothing: false, level, reasons: ['not_nb3'] };
+  }
+  if (level === 'off') {
+    return { eligible: false, applyFace: false, applyClothing: false, level, reasons: ['level_off'] };
+  }
+  if (isAnime || nonPhotoStyle || isLogo) {
+    return { eligible: false, applyFace: false, applyClothing: false, level, reasons: ['non_photo_mode'] };
+  }
+  if (isInpaint || NB3_VE_EDIT_OR_PRESERVE_RE.test(text)) {
+    return { eligible: false, applyFace: false, applyClothing: false, level, reasons: ['edit_or_preserve_instruction'] };
+  }
+
+  const hasAdultHuman = NB3_VE_HUMAN_RE.test(text) || hasMyChar || !!options.hasPortraitChip;
+  if (!hasAdultHuman) {
+    return { eligible: false, applyFace: false, applyClothing: false, level, reasons: ['no_adult_human_subject'] };
+  }
+
+  let applyFace = true;
+  let applyClothing = true;
+
+  if (hasMyChar) {
+    applyFace = false;
+    reasons.push('my_character_face_preserved');
+    if (myCharClothingFixed) {
+      applyClothing = false;
+      reasons.push('my_character_clothing_fixed');
+    }
+  }
+  if (NB3_VE_EXPLICIT_FACE_SKIP_RE.test(text)) {
+    applyFace = false;
+    reasons.push('explicit_face_attribute_skip');
+  }
+  if (NB3_VE_EXPLICIT_LOOSE_OR_TRADITIONAL_RE.test(text)) {
+    applyClothing = false;
+    reasons.push('explicit_loose_or_traditional_clothing');
+  }
+
+  return {
+    eligible: applyFace || applyClothing,
+    applyFace,
+    applyClothing,
+    level,
+    hasMyChar,
+    reasons
+  };
+}
+
+function sanitizeNb3WeakAndUnsafeTerms(text, options = {}) {
+  let out = String(text || '');
+  const sourceLower = String(options.sourceText || '').toLowerCase();
+  const allowWeak = !!options.allowWeakTerms;
+  const allowLoose = !!options.allowLooseTerms;
+
+  if (!allowWeak) {
+    out = out.replace(NB3_VE_WEAK_TERMS_RE, (m) => (sourceLower.includes(m.toLowerCase()) ? m : ''));
+  }
+  if (!allowLoose) {
+    out = out.replace(NB3_VE_BAGGY_TERMS_RE, (m) => (sourceLower.includes(m.toLowerCase()) ? m : ''));
+  }
+  for (const unsafeTerm of NB3_VE_UNSAFE_AUTO_TERMS) {
+    const escaped = unsafeTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`\\b${escaped}\\b`, 'gi');
+    if (!re.test(sourceLower)) {
+      out = out.replace(new RegExp(`\\b${escaped}\\b`, 'gi'), '');
+    }
+  }
+  return out
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s+,/g, ',')
+    .replace(/,\s*,+/g, ', ')
+    .replace(/\(\s*\)/g, '')
+    .replace(/^\s*,\s*|\s*,\s*$/g, '')
+    .trim();
+}
+
+function applyNb3ApparelFitMapping(promptText, level = 'standard') {
+  let out = String(promptText || '');
+  const isStrong = level === 'strong';
+  const hasBottom = /\b(?:jeans|denim|trousers|pants|skirt)\b/i.test(out);
+  const qualifierRe = /(?:fitted|form-fitting|tailored|slim-fit|slim-straight|structured|bespoke|cropped|belted|ribbed|rib-knit|fine-ribbed|fine-knit|oversized|baggy|loose|loose-fit|wide-leg|sculpted|pencil|a-line|waist-defined|cinched|crew-neck|zip-up|lightweight|crisp|sleeveless)\s*$/i;
+
+  const replacementMap = {
+    't-shirt': isStrong ? 'form-fitting sculpted rib-knit tee' : 'fitted crew-neck t-shirt with clean shoulder seams',
+    't shirt': isStrong ? 'form-fitting sculpted rib-knit tee' : 'fitted crew-neck t-shirt with clean shoulder seams',
+    'tee': isStrong ? 'form-fitting sculpted rib-knit tee' : 'fitted crew-neck t-shirt with clean shoulder seams',
+    'blouse': hasBottom ? 'well-fitted structured blouse neatly tucked in' : 'well-fitted structured blouse',
+    'shirt': hasBottom ? 'tailored crisp fitted shirt neatly tucked in' : 'tailored crisp fitted shirt',
+    'knit top': 'form-fitting fine-ribbed knit top',
+    'knitwear': 'form-fitting fine-ribbed knit top',
+    'knit': 'form-fitting fine-ribbed knit top',
+    'sweater': 'slim-fit lightweight sweater',
+    'tank top': 'fitted ribbed sleeveless top',
+    'sleeveless top': 'fitted ribbed sleeveless top',
+    'camisole': 'clean tailored cami top',
+    'cami top': 'clean tailored cami top',
+    'cami': 'clean tailored cami top',
+    'one-piece dress': isStrong ? 'figure-skimming structured dress with cinched waist' : 'tailored waist-defined dress',
+    'dress': isStrong ? 'figure-skimming structured dress with cinched waist' : 'tailored waist-defined dress',
+    'denim pants': 'high-waisted slim-straight jeans',
+    'jeans': 'high-waisted slim-straight jeans',
+    'denim': 'high-waisted slim-straight jeans',
+    'trousers': 'high-waisted tailored slim-fit trousers',
+    'pants': 'high-waisted tailored slim-fit trousers',
+    'skirt': isStrong ? 'structured fitted pencil skirt' : 'high-waisted tailored A-line skirt',
+    'jacket': 'structured waist-skimming cropped jacket',
+    'coat': 'tailored belted coat',
+    'cardigan': 'slim-fit fine-knit cardigan',
+    'hoodie': 'fitted modern zip-up hoodie',
+    'sweatshirt': 'clean tailored slim-fit sweatshirt',
+    'suit': 'bespoke slim-tailored suit',
+    'loungewear': 'sleek fitted modern loungewear',
+    'roomwear': 'sleek fitted modern loungewear',
+    'casual outfit': 'refined slim-tailored casual outfit',
+    'casual clothes': 'refined slim-tailored casual outfit',
+    'casual wear': 'refined slim-tailored casual outfit'
+  };
+
+  // Single-pass longest-first match so replacements never cascade into each other
+  const singlePassRe = /(?<![-\w])(?:one-piece dress|casual outfit|casual clothes|casual wear|sleeveless top|denim pants|tank top|cami top|knit top|t-shirt|t shirt|sweatshirt|loungewear|roomwear|cardigan|knitwear|camisole|trousers|sweater|blouse|jacket|hoodie|skirt|jeans|denim|pants|shirt|dress|coat|suit|knit|cami|tee)(?![-\w])/gi;
+  let replacedAny = false;
+  out = out.replace(singlePassRe, (match, offset, fullStr) => {
+    const before = fullStr.slice(Math.max(0, offset - 32), offset);
+    if (qualifierRe.test(before)) return match;
+    const key = match.toLowerCase();
+    if (replacementMap[key]) {
+      replacedAny = true;
+      return replacementMap[key];
+    }
+    return match;
+  });
+
+  const hasSilhouetteCue = /(?:clean flattering tailoring|naturally defined waistline|well-proportioned silhouette without boxy or baggy drape)/i.test(out);
+  if ((replacedAny || /\b(?:wearing|dressed in|outfit|attire)\b/i.test(out)) && !hasSilhouetteCue) {
+    const reinforcement = isStrong
+      ? 'naturally defined waistline and well-proportioned silhouette without boxy or baggy drape'
+      : 'clean flattering tailoring';
+    out = out.replace(/[.\s]+$/, '') + `, ${reinforcement}`;
+  }
+  return out.replace(/\s{2,}/g, ' ').trim();
+}
+
+function applyNb3VisualEnhancePostProcess(englishPrompt, context = {}) {
+  const original = String(englishPrompt || '').trim();
+  if (!original) return { prompt: original, applied: false, guard: { eligible: false, reasons: ['empty'] } };
+
+  const sourceText = String(context.sourceText || '').trim();
+  const combinedForGuard = `${sourceText} ${original}`.trim();
+  const guard = analyzeNb3VisualEnhanceGuards(combinedForGuard, context);
+  if (!guard.eligible) {
+    return { prompt: original, applied: false, guard };
+  }
+
+  const level = guard.level;
+  const isStrong = level === 'strong';
+  let out = sanitizeNb3WeakAndUnsafeTerms(original, {
+    sourceText,
+    allowWeakTerms: !guard.applyFace,
+    allowLooseTerms: !guard.applyClothing
+  });
+
+  if (guard.applyClothing) {
+    out = applyNb3ApparelFitMapping(out, level);
+  }
+
+  if (guard.applyFace) {
+    // Elevate person framing while strictly preserving user-specified nationality/ethnicity/age/gender
+    const hasEditorialModel = /(?:fashion magazine editorial model|fashion magazine cover editorial|commercial beauty lookbook|luxury commercial campaign)/i.test(out);
+    if (!hasEditorialModel) {
+      const natPersonRe = /\b(Japanese|Korean|Chinese|East Asian|Asian|European|American|British|French|Italian|Spanish|Brazilian|Indian|African|Middle Eastern|Latina|Hispanic)\s+(woman|man|lady|girl)\b/i;
+      if (isStrong && natPersonRe.test(out)) {
+        out = out.replace(natPersonRe, (_, nat, noun) => {
+          const isFemale = /woman|lady|girl/i.test(noun);
+          return `photogenic ${nat} ${isFemale ? 'fashion magazine editorial model' : 'male fashion editorial model'}`;
+        });
+      }
+    }
+
+    const isFullBody = /\b(?:full[\s-]body|full[\s-]length|head[\s-]to[\s-]toe|knee[\s-]up|standing\s+full|wide\s+shot)\b/i.test(combinedForGuard) || /全身|膝上|立ち姿/.test(combinedForGuard);
+    const additions = [];
+    if (isStrong) {
+      if (!/high-end fashion magazine cover editorial|luxury commercial campaign/i.test(out)) {
+        additions.push('high-end fashion magazine cover editorial');
+      }
+      if (!/strikingly photogenic|harmonious symmetrical face/i.test(out)) {
+        additions.push('strikingly photogenic refined facial features, sculpted delicate nose bridge and jawline, radiant healthy complexion with authentic skin detail, glossy well-styled hair with dimensional movement, sophisticated magazine-grade makeup');
+      }
+      if (isFullBody && !/eight-head silhouette|refined balanced body line/i.test(out)) {
+        additions.push('slender well-proportioned eight-head silhouette, graceful elongated posture, refined balanced body line');
+      } else if (!/graceful elongated posture|poised/i.test(out)) {
+        additions.push('graceful elongated posture, confident natural gaze');
+      }
+      if (!/(?:85mm|50mm)\s+(?:portrait|prime)\s+lens/i.test(out)) {
+        additions.push(`${isFullBody ? 'shot on 50mm prime lens' : 'shot on 85mm portrait lens'}, flattering directional soft light, crisp commercial editorial color grading`);
+      }
+    } else {
+      if (!/commercial beauty lookbook|refined lifestyle magazine/i.test(out)) {
+        additions.push('commercial beauty lookbook portrait');
+      }
+      if (!/attractive balanced facial features|clear luminous skin/i.test(out)) {
+        additions.push('attractive balanced facial features, clear luminous skin with subtle realistic texture, bright expressive eyes with natural catchlights, clean defined jawline, salon-styled effortless hair, polished natural editorial makeup');
+      }
+      if (!/poised relaxed posture|confident natural gaze/i.test(out)) {
+        additions.push('poised relaxed posture, confident natural gaze, clean flattering proportions');
+      }
+    }
+
+    if (additions.length) {
+      out = out.replace(/[.\s]+$/, '') + ', ' + additions.join(', ');
+    }
+  }
+
+  return { prompt: out.replace(/\s{2,}/g, ' ').trim(), applied: true, guard };
+}
+
+function buildNb3VisualEnhanceSystemPromptBlock(guard) {
+  if (!guard || !guard.eligible) return [];
+  const isStrong = guard.level === 'strong';
+  const lines = [
+    `NANO BANANA 3 VISUAL ENHANCEMENT MODE (${isStrong ? 'STRONG / 強め' : 'STANDARD / 標準'}):`,
+    '- RULE 1 (EXCLUDE DULL/BAGGY & SAFETY-FILTER-SAFE): Unless explicitly requested by the user, NEVER use words that dull appearance or silhouette ("ordinary", "average", "plain", "everyday person", "homely", "regular person", "baggy", "shapeless", "boxy", "oversized"). NEVER auto-inject safety-filter-triggering words ("sexy", "erotic", "hot", "busty", "curvy goddess", "skin-tight", "ultra-revealing", "lingerie-like"). Use commercial editorial, casting, and tailoring terminology instead.'
+  ];
+  if (guard.applyFace) {
+    lines.push('- RULE 2 (PRESERVE ATTRIBUTES & ELEVATE CASTING/LOOKBOOK CONTEXT): Always preserve the user\'s specified nationality, ethnicity, age group, and gender (never invent a nationality if none was stated).');
+    if (isStrong) {
+      lines.push('  - Elevate naturally into high-end fashion magazine cover editorial / luxury commercial campaign portrait context: strikingly photogenic refined facial features, harmonious symmetrical face, sculpted delicate nose bridge and jawline, radiant healthy complexion with authentic skin detail, glossy well-styled hair with dimensional movement, sophisticated magazine-grade makeup.');
+      lines.push('  - For full-body or knee-up framing, include: slender well-proportioned eight-head silhouette, graceful elongated posture, refined balanced body line.');
+      lines.push('  - Include photographic finish matching framing: shot on 85mm portrait lens (or 50mm prime lens for full body), flattering directional soft light, crisp commercial editorial color grading.');
+    } else {
+      lines.push('  - Naturally weave in commercial beauty lookbook portrait / refined lifestyle magazine photography cues suited to the framing: attractive balanced facial features, clear luminous skin with subtle realistic texture, bright expressive eyes with natural catchlights, clean defined jawline, salon-styled effortless hair, polished natural editorial makeup, poised relaxed posture, confident natural gaze, clean flattering proportions.');
+    }
+  } else {
+    lines.push('- RULE 2 (FACE GUARD ACTIVE): Do NOT alter or beautify the subject\'s facial features or identity (My Character or user-specified face attribute must be preserved as-is).');
+  }
+  if (guard.applyClothing) {
+    lines.push('- RULE 3 (TAILORED APPAREL FIT MAPPING — preserve all colors, patterns, and materials): When generic clothing nouns appear without explicit loose/tight qualifiers, upgrade them to clean tailored fits:');
+    lines.push(isStrong
+      ? '  - t-shirt -> form-fitting sculpted rib-knit tee; shirt/blouse -> tailored crisp fitted shirt / well-fitted structured blouse (neatly tucked in when paired with bottoms); knit/sweater -> form-fitting fine-ribbed knit top / slim-fit lightweight sweater; tank/cami -> fitted ribbed sleeveless top / clean tailored cami top; dress -> figure-skimming structured dress with cinched waist; pants/jeans -> high-waisted tailored slim-fit trousers / high-waisted slim-straight jeans; skirt -> structured fitted pencil skirt / high-waisted tailored A-line skirt; jacket/coat/cardigan -> structured waist-skimming cropped jacket / tailored belted coat / slim-fit fine-knit cardigan; hoodie/sweatshirt -> fitted modern zip-up hoodie / clean tailored slim-fit sweatshirt; suit -> bespoke slim-tailored suit; loungewear/casual -> sleek fitted modern loungewear / refined slim-tailored casual outfit.'
+      : '  - t-shirt -> fitted crew-neck t-shirt with clean shoulder seams; shirt/blouse -> tailored crisp fitted shirt / well-fitted structured blouse (neatly tucked in when paired with bottoms); knit/sweater -> form-fitting fine-ribbed knit top / slim-fit lightweight sweater; tank/cami -> fitted ribbed sleeveless top / clean tailored cami top; dress -> tailored waist-defined dress; pants/jeans -> high-waisted tailored slim-fit trousers / high-waisted slim-straight jeans; skirt -> high-waisted tailored A-line skirt / structured fitted pencil skirt; jacket/coat/cardigan -> structured waist-skimming cropped jacket / tailored belted coat / slim-fit fine-knit cardigan; hoodie/sweatshirt -> fitted modern zip-up hoodie / clean tailored slim-fit sweatshirt; suit -> bespoke slim-tailored suit; loungewear/casual -> sleek fitted modern loungewear / refined slim-tailored casual outfit.');
+    lines.push('  - Add at most ONE natural silhouette reinforcement phrase (e.g., "clean flattering tailoring", "naturally defined waistline", or "well-proportioned silhouette without boxy or baggy drape").');
+  } else {
+    lines.push('- RULE 3 (CLOTHING GUARD ACTIVE): Preserve the exact user-specified loose/oversized/traditional or fixed clothing silhouette without forcing a tight/fitted cut.');
+  }
+  return lines;
+}
+
+function analyzeFluxRealismGuards(inputText, options = {}) {
+  const pid = options.providerId || (typeof getActiveProviderId === 'function' ? getActiveProviderId() : 'runpod');
+  const mode = options.mode || getFluxRealismMode();
+  const isAnime = !!options.isAnime;
+  const nonPhotoStyle = !!options.nonPhotoStyle;
+  const isLogo = !!options.isLogo;
+  const isInpaint = !!options.isInpaint;
+  const text = String(inputText || '').trim();
+
+  if (pid !== 'runpod' && pid !== 'fal') {
+    return { eligible: false, applyRaw: false, applyPanfocus: false, mode, panfocusSkippedReason: '' };
+  }
+  if (mode === 'off' || isAnime || nonPhotoStyle || isLogo) {
+    return { eligible: false, applyRaw: false, applyPanfocus: false, mode, panfocusSkippedReason: '' };
+  }
+
+  let applyRaw = (mode === 'raw' || mode === 'panfocus');
+  let applyPanfocus = (mode === 'panfocus');
+  let panfocusSkippedReason = '';
+
+  if (applyPanfocus && (isInpaint || NB3_VE_EDIT_OR_PRESERVE_RE.test(text))) {
+    applyPanfocus = false;
+    panfocusSkippedReason = 'inpaint_or_boundary';
+  } else if (applyPanfocus && FLUX_USER_BOKEH_RE.test(text)) {
+    applyPanfocus = false;
+    panfocusSkippedReason = 'user_bokeh';
+  }
+
+  return {
+    eligible: applyRaw || applyPanfocus,
+    applyRaw,
+    applyPanfocus,
+    mode,
+    panfocusSkippedReason
+  };
+}
+
+function applyFluxRealismPostProcess(englishPrompt, context = {}) {
+  const original = String(englishPrompt || '').trim();
+  if (!original) return { prompt: original, applied: false, guard: { eligible: false } };
+
+  const sourceText = String(context.sourceText || '').trim();
+  const guard = analyzeFluxRealismGuards(`${sourceText} ${original}`.trim(), context);
+  if (!guard.eligible) {
+    return { prompt: original, applied: false, guard };
+  }
+
+  let out = original;
+  // Strip any previously appended phrases so toggling raw <-> panfocus <-> off is 100% clean
+  out = out
+    .replace(new RegExp(`(?:,\\s*|\\.\\s*)?${FLUX_RAW_TEXTURE_PHRASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'gi'), '')
+    .replace(new RegExp(`(?:,\\s*|\\.\\s*)?${FLUX_PANFOCUS_PHRASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'gi'), '')
+    .replace(/[,\s]+$/, '')
+    .trim();
+
+  const tail = [];
+  if (guard.applyRaw && !/raw unedited candid photograph/i.test(out)) {
+    tail.push(FLUX_RAW_TEXTURE_PHRASE);
+  }
+  if (guard.applyPanfocus && !/deep depth of field,\s*shot at f\/8/i.test(out)) {
+    tail.push(FLUX_PANFOCUS_PHRASE);
+  }
+  if (tail.length) {
+    const cleanBase = out.replace(/[.\s]+$/, '');
+    out = cleanBase ? `${cleanBase}, ${tail.join(', ')}` : tail.join(', ');
+  }
+
+  if ((context.providerId || '') === 'runpod' && typeof syncRunpodLoraTriggersToText === 'function') {
+    out = syncRunpodLoraTriggersToText(out, context.runpodEnabledFlags || null, context.lora1TrigAllowedOverride ?? null);
+  }
+
+  return { prompt: out, applied: true, guard };
+}
+
+function buildFluxRealismSystemPromptBlock(guard) {
+  if (!guard || !guard.eligible) return [];
+  const lines = [
+    `FLUX REALISM / FOCUS OPTION (${guard.applyPanfocus ? 'PAN-FOCUS + RAW TEXTURE' : 'RAW PHOTO TEXTURE'}):`,
+    `- Keep the exact FLUX natural-language prose order (Subject -> Clothing -> Background -> Lighting -> Camera), and naturally incorporate at the end: "${FLUX_RAW_TEXTURE_PHRASE}".`
+  ];
+  if (guard.applyPanfocus) {
+    lines.push(`- Also naturally incorporate at the end for crisp deep focus without unwanted background blur: "${FLUX_PANFOCUS_PHRASE}".`);
+  } else if (guard.panfocusSkippedReason === 'user_bokeh') {
+    lines.push('- USER BOKEH PRIORITY: The user explicitly requested background bokeh / shallow depth of field. Preserve their bokeh intent and DO NOT add f/8 or deep depth of field.');
+  } else if (guard.panfocusSkippedReason === 'inpaint_or_boundary') {
+    lines.push('- INPAINT / BOUNDARY GUARD: Do NOT add deep depth of field or f/8 so the edited region matches the original image depth of field.');
+  }
+  return lines;
+}
+
+function updatePromptEnhancementControlsUI() {
+  const pid = typeof getActiveProviderId === 'function' ? getActiveProviderId() : 'gemini';
+  const isNb3 = (typeof isNanoBanana3ActiveInStudio === 'function' && isNanoBanana3ActiveInStudio()) || pid === 'gemini';
+  const activeMid = typeof getActiveModelId === 'function' ? getActiveModelId(pid) : '';
+  const isFlux = pid === 'runpod' || (pid === 'fal' && /flux/i.test(activeMid || 'flux'));
+  const hasMyChar = typeof myChar_getSelected === 'function' && !!myChar_getSelected('studio');
+  const isProtected = !!appState.optimizedEnglishPromptProtected && !!String(appState.optimizedEnglishPrompt || '').trim();
+
+  const nb3Bar = document.getElementById('nb3VisualEnhanceBar');
+  if (nb3Bar) {
+    nb3Bar.classList.toggle('is-visible', isNb3);
+    const lv = getNb3VisualEnhanceLevel();
+    nb3Bar.querySelectorAll('#nb3VisualEnhanceSeg .prompt-opt-seg-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.nb3Ve === lv);
+    });
+    const hint = document.getElementById('nb3VisualEnhanceHint');
+    if (hint) {
+      const baseDesc = lv === 'off'
+        ? 'OFF：入力を忠実に変換（一般人・ルーズ服もそのまま）'
+        : (lv === 'strong'
+          ? '強め：ファッション誌カバーモデル水準の造形＋明確なウエストライン・洗練されたプロポーション'
+          : '標準：商業ルックブック調の整った顔立ち＋すっきりしたフィット感');
+      const notes = [];
+      if (hasMyChar && lv !== 'off') notes.push('マイキャラ有効中：顔維持・未固定服のフィットのみ対象');
+      if (isProtected) notes.push('🔒 英語プロンプト保護中（切替しても上書きしません）');
+      hint.textContent = notes.length ? `${baseDesc} / ${notes.join(' / ')}` : baseDesc;
+    }
+  }
+
+  const fluxBar = document.getElementById('fluxRealismBar');
+  if (fluxBar) {
+    fluxBar.classList.toggle('is-visible', isFlux);
+    const fm = getFluxRealismMode();
+    fluxBar.querySelectorAll('#fluxRealismSeg .prompt-opt-seg-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.fluxRm === fm);
+    });
+    const hint = document.getElementById('fluxRealismHint');
+    if (hint) {
+      const baseDesc = fm === 'off'
+        ? 'OFF：従来のFLUX自然言語変換そのまま（LoRAトリガー維持）'
+        : (fm === 'panfocus'
+          ? 'パンフォーカス：生写真質感＋f/8・深い被写界深度で背景までくっきり（ボケ指定時はユーザー優先／部分修正時は自動スキップ）'
+          : '生写真質感：プラスチック肌を抑え、自然な毛穴・フィルム粒状感・自然な光を付与');
+      hint.textContent = isProtected ? `${baseDesc} / 🔒 英語プロンプト保護中（切替しても上書きしません）` : baseDesc;
+    }
+  }
+
+  const inpaintNotice = document.getElementById('inpaintPanfocusNotice');
+  if (inpaintNotice) {
+    const isFluxInpaint = appState.inpaintEngine === 'runpod' || appState.inpaintEngine === 'fal';
+    inpaintNotice.classList.toggle('visible', isFluxInpaint && getFluxRealismMode() === 'panfocus');
+  }
+}
+
+function reapplyUnprotectedOptimizedPromptForCurrentEnhancement() {
+  const ta = document.getElementById('optimizedEnglishPromptInput');
+  const currentEn = (ta ? ta.value : (appState.optimizedEnglishPrompt || '')).trim();
+  if (!currentEn) return { updated: false, reason: 'empty' };
+  if (appState.optimizedEnglishPromptProtected) {
+    return { updated: false, reason: 'protected' };
+  }
+
+  const pid = getActiveProviderId();
+  const modelId = getActiveModelId(pid);
+  const rawSource = appState.lastOptimizedSourcePrompt || (document.getElementById('scenePromptInput')?.value || '').trim();
+  const baseEn = (appState.lastOptimizedRawEnglish || currentEn).trim();
+  const activeStyleTag = (typeof getSelectedStyleTag === 'function') ? getSelectedStyleTag() : null;
+  const nonPhotoStyle = !!(activeStyleTag && activeStyleTag.modeHint && activeStyleTag.modeHint !== 'photo');
+  const isAnime = (typeof isAnimeModeActive === 'function' && isAnimeModeActive()) || activeStyleTag?.modeHint === 'anime';
+  const isLogo = typeof isLogoModeActive === 'function' && isLogoModeActive();
+
+  let nextEn = baseEn;
+  if (pid === 'gemini') {
+    const res = applyNb3VisualEnhancePostProcess(baseEn, {
+      providerId: pid,
+      modelId,
+      level: getNb3VisualEnhanceLevel(),
+      sourceText: rawSource,
+      isAnime,
+      nonPhotoStyle,
+      isLogo,
+      hasPortraitChip: appState.selectedPortraitIdx !== null
+    });
+    nextEn = res.prompt;
+  } else if (pid === 'runpod' || pid === 'fal') {
+    const res = applyFluxRealismPostProcess(baseEn, {
+      providerId: pid,
+      mode: getFluxRealismMode(),
+      sourceText: rawSource,
+      isAnime,
+      nonPhotoStyle,
+      isLogo
+    });
+    nextEn = res.prompt;
+    if (pid === 'runpod' && typeof syncRunpodLoraTriggersToText === 'function') {
+      nextEn = syncRunpodLoraTriggersToText(nextEn);
+    }
+  }
+
+  appState.optimizedEnglishPrompt = nextEn;
+  if (ta) ta.value = nextEn;
+  syncEnglishPromptBoxUI();
+  updatePromptPreview();
+  saveStudioDraftNow();
+  return { updated: true, reason: 'reapplied', prompt: nextEn };
+}
+
+function selectNb3VisualEnhance(level) {
+  const norm = ['off', 'standard', 'strong'].includes(level) ? level : 'standard';
+  appState.nb3VisualEnhance = norm;
+  saveMeta();
+  const reRes = reapplyUnprotectedOptimizedPromptForCurrentEnhancement();
+  updatePromptEnhancementControlsUI();
+  updatePromptPreview();
+  const lbl = { off: 'OFF', standard: '標準', strong: '強め' }[norm];
+  if (reRes.reason === 'protected') {
+    showToast(`ビジュアル補正を「${lbl}」に変更しました（保護中の英語プロンプトは上書きせず維持しました）`);
+  } else if (reRes.updated) {
+    showToast(`ビジュアル補正を「${lbl}」に変更し、英語プロンプトを再変換しました`);
+  } else {
+    showToast(`ビジュアル補正を「${lbl}」に設定しました`);
+  }
+}
+
+function selectFluxRealismMode(mode) {
+  const norm = ['off', 'raw', 'panfocus'].includes(mode) ? mode : 'off';
+  appState.fluxRealismMode = norm;
+  saveMeta();
+  const reRes = reapplyUnprotectedOptimizedPromptForCurrentEnhancement();
+  updatePromptEnhancementControlsUI();
+  updatePromptPreview();
+  const lbl = { off: 'OFF', raw: '生写真質感', panfocus: 'パンフォーカス' }[norm];
+  if (reRes.reason === 'protected') {
+    showToast(`写実・ピント補正を「${lbl}」に変更しました（保護中の英語プロンプトは上書きせず維持しました）`);
+  } else if (reRes.updated) {
+    showToast(`写実・ピント補正を「${lbl}」に変更し、英語プロンプトを再変換しました`);
+  } else {
+    showToast(`写実・ピント補正を「${lbl}」に設定しました`);
+  }
+}
+
+function buildProviderPromptOptimizeInstruction(pid, modelId = '', isAnime = false, styleTag = null, optContext = null) {
   const nonPhotoStyle = !!(styleTag && styleTag.modeHint && styleTag.modeHint !== 'photo');
   const effectiveNonPhoto = isAnime || nonPhotoStyle;
   const styleTagRule = styleTag && styleTag.promptSnippet
@@ -18975,7 +19652,17 @@ function buildProviderPromptOptimizeInstruction(pid, modelId = '', isAnime = fal
       '3. Avoid all negative phrasing (such as "no ...", "without ...", "not ..."); rewrite every intent as positive visual descriptions.',
       effectiveNonPhoto
         ? '4. Keep the entire rendering faithful to the selected non-photographic art/anime/3D/graphic style; never drift into live-action DSLR photography.'
-        : '4. For photographic scenes, subtly and naturally weave in authentic skin texture, fine tactile fabric/material details, and believable natural lighting without sounding artificial.'
+        : '4. For photographic scenes, subtly and naturally weave in authentic skin texture, fine tactile fabric/material details, and believable natural lighting without sounding artificial.',
+      ...(!effectiveNonPhoto
+        ? buildFluxRealismSystemPromptBlock(analyzeFluxRealismGuards(optContext?.sourceText || '', {
+            providerId: pid,
+            mode: optContext?.fluxRealismMode || getFluxRealismMode(),
+            isAnime,
+            nonPhotoStyle,
+            isLogo: !!optContext?.isLogo,
+            isInpaint: !!optContext?.isInpaint
+          }))
+        : [])
     ].join('\n');
   }
 
@@ -18996,7 +19683,21 @@ function buildProviderPromptOptimizeInstruction(pid, modelId = '', isAnime = fal
     'STRICT GEMINI IMAGE OPTIMIZATION RULES:',
     '1. Describe the entire scene in clear, natural, flowing English sentences.',
     '2. Explicitly specify the visual style (e.g., candid photograph, editorial portrait, watercolor illustration, minimalist vector graphic) and the exact direction, quality, and color of light.',
-    '3. Keep the scene cohesive, expressive, and easy for a multimodal model to interpret cleanly.'
+    '3. Keep the scene cohesive, expressive, and easy for a multimodal model to interpret cleanly.',
+    ...(!effectiveNonPhoto
+      ? buildNb3VisualEnhanceSystemPromptBlock(analyzeNb3VisualEnhanceGuards(optContext?.sourceText || '', {
+          providerId: pid,
+          modelId,
+          level: optContext?.nb3VisualEnhance || getNb3VisualEnhanceLevel(),
+          isAnime,
+          nonPhotoStyle,
+          isLogo: !!optContext?.isLogo,
+          isInpaint: !!optContext?.isInpaint,
+          hasMyChar: optContext?.hasMyChar,
+          myChar: optContext?.myChar,
+          hasPortraitChip: !!optContext?.hasPortraitChip
+        }))
+      : [])
   ].join('\n');
 }
 
@@ -19069,9 +19770,11 @@ function syncEnglishPromptBoxUI() {
     toggleBtn.textContent = appState.englishPromptBoxOpen ? '英語確認欄を閉じる' : (hasContent ? '英語確認欄を開く（入力済）' : '英語確認欄を開く');
   }
   if (statusPill) {
-    statusPill.textContent = hasContent ? '優先送信ON' : '未入力';
+    const isProt = hasContent && !!appState.optimizedEnglishPromptProtected;
+    statusPill.textContent = hasContent ? (isProt ? '優先送信ON（保護中）' : '優先送信ON') : '未入力';
     statusPill.classList.toggle('is-empty', !hasContent);
   }
+  if (typeof updatePromptEnhancementControlsUI === 'function') updatePromptEnhancementControlsUI();
   if (fnBar && fnVal) {
     const cleanFn = sanitizeSnakeFilename(appState.generatedFilenameBase || '', 40);
     fnBar.classList.toggle('visible', !!cleanFn);
@@ -19088,8 +19791,12 @@ function onOptimizedEnglishPromptInput() {
   if (typeof renderRealismModes === 'function') renderRealismModes();
   const ta = document.getElementById('optimizedEnglishPromptInput');
   appState.optimizedEnglishPrompt = ta ? ta.value : '';
-  if (!appState.optimizedEnglishPrompt.trim()) {
+  const hasVal = !!appState.optimizedEnglishPrompt.trim();
+  appState.optimizedEnglishPromptProtected = hasVal;
+  if (!hasVal) {
     appState.generatedFilenameBase = '';
+    appState.lastOptimizedSourcePrompt = '';
+    appState.lastOptimizedRawEnglish = '';
   }
   syncEnglishPromptBoxUI();
   updatePromptPreview();
@@ -19107,6 +19814,9 @@ function clearEnglishPromptBox() {
     try { document.activeElement.blur(); } catch (_) {}
   }
   appState.optimizedEnglishPrompt = '';
+  appState.optimizedEnglishPromptProtected = false;
+  appState.lastOptimizedSourcePrompt = '';
+  appState.lastOptimizedRawEnglish = '';
   appState.generatedFilenameBase = '';
   if (typeof clearLoadedVaultBadge === 'function') clearLoadedVaultBadge(true);
   syncEnglishPromptBoxUI();
@@ -19155,7 +19865,14 @@ async function optimizePromptToEnglish() {
 
   const pid = getActiveProviderId();
   const modelId = getActiveModelId(pid);
-  const sysInst = buildProviderPromptOptimizeInstruction(pid, modelId, isAnime, activeStyleTag);
+  const optContext = {
+    sourceText: [rawPrompt, activeSubj?.prompt || '', pChip?.label || '', pChip?.prompt || ''].filter(Boolean).join(' '),
+    isLogo: isLogoModeActive(),
+    hasPortraitChip: !!pChip,
+    nb3VisualEnhance: getNb3VisualEnhanceLevel(),
+    fluxRealismMode: getFluxRealismMode()
+  };
+  const sysInst = buildProviderPromptOptimizeInstruction(pid, modelId, isAnime, activeStyleTag, optContext);
   const btn = document.getElementById('optimizePromptBtn');
   const origHtml = btn ? btn.innerHTML : '';
 
@@ -19213,10 +19930,38 @@ async function optimizePromptToEnglish() {
     saveMeta();
     updateStatsUI();
 
+    appState.lastOptimizedSourcePrompt = optContext.sourceText;
+    appState.lastOptimizedRawEnglish = parsed.prompt;
+    const nonPhotoStyle = !!(activeStyleTag && activeStyleTag.modeHint && activeStyleTag.modeHint !== 'photo');
+    let enhancedOptPrompt = parsed.prompt;
+    if (pid === 'gemini') {
+      const nb3Res = applyNb3VisualEnhancePostProcess(enhancedOptPrompt, {
+        providerId: pid,
+        modelId,
+        level: getNb3VisualEnhanceLevel(),
+        sourceText: optContext.sourceText,
+        isAnime,
+        nonPhotoStyle,
+        isLogo: optContext.isLogo,
+        hasPortraitChip: optContext.hasPortraitChip
+      });
+      enhancedOptPrompt = nb3Res.prompt;
+    } else if (pid === 'runpod' || pid === 'fal') {
+      const fluxRes = applyFluxRealismPostProcess(enhancedOptPrompt, {
+        providerId: pid,
+        mode: getFluxRealismMode(),
+        sourceText: optContext.sourceText,
+        isAnime,
+        nonPhotoStyle,
+        isLogo: optContext.isLogo
+      });
+      enhancedOptPrompt = fluxRes.prompt;
+    }
     const finalOptPrompt = (pid === 'runpod' && typeof syncRunpodLoraTriggersToText === 'function')
-      ? syncRunpodLoraTriggersToText(parsed.prompt)
-      : parsed.prompt;
+      ? syncRunpodLoraTriggersToText(enhancedOptPrompt)
+      : enhancedOptPrompt;
     appState.optimizedEnglishPrompt = finalOptPrompt;
+    appState.optimizedEnglishPromptProtected = false;
     appState.generatedFilenameBase = parsed.filename || deriveEnglishFilenameBase(finalOptPrompt, rawPrompt, 40);
     appState.englishPromptBoxOpen = true;
 
@@ -19624,7 +20369,31 @@ function buildAssembledPrompt(options = {}) {
     parts.push(`Avoid and exclude: ${negText}.`);
   }
 
-  return finalizeAssembledPromptForProvider(joinPromptSegments(parts, ' '), activePid);
+  let assembled = joinPromptSegments(parts, ' ');
+  if (!hasEnOverride && !options.forPreview) {
+    if (activePid === 'gemini') {
+      assembled = applyNb3VisualEnhancePostProcess(assembled, {
+        providerId: activePid,
+        modelId: activeMid,
+        level: getNb3VisualEnhanceLevel(),
+        sourceText: `${rawUserText} ${subjPromptText}`.trim(),
+        isAnime,
+        nonPhotoStyle: nonPhotoStyleTag,
+        isLogo,
+        hasPortraitChip: !!portraitChip
+      }).prompt;
+    } else if (activePid === 'runpod' || activePid === 'fal') {
+      assembled = applyFluxRealismPostProcess(assembled, {
+        providerId: activePid,
+        mode: getFluxRealismMode(),
+        sourceText: `${rawUserText} ${subjPromptText}`.trim(),
+        isAnime,
+        nonPhotoStyle: nonPhotoStyleTag,
+        isLogo
+      }).prompt;
+    }
+  }
+  return finalizeAssembledPromptForProvider(assembled, activePid);
 }
 
 async function buildFinalPromptForGeneration(onStatus, targetOverride = null) {
@@ -25569,6 +26338,7 @@ function updateProviderStudioUI() {
   warn.style.display = cfgErr ? 'block' : 'none';
   renderSmartRouteBar();
   syncEnglishPromptBoxUI();
+  if (typeof updatePromptEnhancementControlsUI === 'function') updatePromptEnhancementControlsUI();
   if (typeof myChar_updateStudioNotice === 'function') myChar_updateStudioNotice();
 }
 
@@ -26981,6 +27751,9 @@ function applyVaultPromptToStudio(id) {
   const enEl = document.getElementById('optimizedEnglishPromptInput');
   if (enEl) enEl.value = chosenEn;
   appState.optimizedEnglishPrompt = chosenEn;
+  appState.optimizedEnglishPromptProtected = true;
+  appState.lastOptimizedSourcePrompt = '';
+  appState.lastOptimizedRawEnglish = '';
   appState.generatedFilenameBase = deriveEnglishFilenameBase(chosenEn, item.memoJa || '', 40);
   appState.englishPromptBoxOpen = true;
 
@@ -27395,6 +28168,8 @@ function exportBackupJson() {
     alibabaCustomModels: sanitizeCustomModels('sc_alibabaCustomModels', DEFAULT_ALIBABA_MODELS),
     alibabaHiddenModels: getHiddenDefaultModelIds('sc_alibabaHiddenModels', DEFAULT_ALIBABA_MODELS),
     geminiModelId: appState.geminiModelId,
+    nb3VisualEnhance: appState.nb3VisualEnhance || 'standard',
+    fluxRealismMode: appState.fluxRealismMode || 'off',
     geminiCustomModels: sanitizeCustomModels('sc_geminiCustomModels', DEFAULT_GEMINI_MODELS),
     geminiHiddenModels: getHiddenDefaultModelIds('sc_geminiHiddenModels', DEFAULT_GEMINI_MODELS),
     falModelId: appState.falModelId,
@@ -27507,6 +28282,12 @@ async function importBackupJson(event) {
     }
     if (Array.isArray(data.falHiddenModels)) {
       safeSetLS('sc_falHiddenModels', JSON.stringify(data.falHiddenModels));
+    }
+    if (['off', 'standard', 'strong'].includes(data.nb3VisualEnhance)) {
+      appState.nb3VisualEnhance = data.nb3VisualEnhance;
+    }
+    if (['off', 'raw', 'panfocus'].includes(data.fluxRealismMode)) {
+      appState.fluxRealismMode = data.fluxRealismMode;
     }
     if (data.falModelId) appState.falModelId = data.falModelId;
     buildProviderModels('fal');
@@ -29050,6 +29831,9 @@ function selectInpaintEngine(engine) {
   if (appState.inpaintEngine === 'runpod' && typeof syncInpaintRunpodParamsUI === 'function') {
     syncInpaintRunpodParamsUI();
   }
+  if (typeof updatePromptEnhancementControlsUI === 'function') {
+    updatePromptEnhancementControlsUI();
+  }
   if (typeof myChar_updateInpaintNotice === 'function') {
     myChar_updateInpaintNotice();
   }
@@ -29415,6 +30199,7 @@ function buildInpaintEnglishOptimizationSystemPrompt(engine) {
       'CRITICAL RULES FOR FLUX:',
       '- NEVER use imperative edit commands like "Change X to Y", "Replace", "Remove", "Erase", "Make it", or "Edit".',
       '- Instead, directly depict what is visible in the final image inside the masked area (subject appearance, clothing/objects, materials, textures, lighting direction, and seamless match with surrounding scene).',
+      '- NEVER inject deep depth of field or f/8 pan-focus descriptors that conflict with the original image background blur.',
       '- If the user asks to remove an object, describe the clean natural background/surface that seamlessly fills that area instead.',
       '- Output ONLY the final English prompt as a single concise paragraph with no quotes, markdown, or explanations.'
     ].join('\n');
@@ -34150,21 +34935,36 @@ function onVaultGenResultInput() {
   }
 }
 
-function buildVaultGenerator4ProviderInstruction(detail) {
+function buildVaultGenerator4ProviderInstruction(detail, keywordsText = '') {
   const detailRules = {
     concise: 'Keep each prompt concise and punchy (around 25–45 words, 1–2 tight sentences focusing on core subject, lighting, and mood).',
     standard: 'Write each prompt as a well-balanced, vivid description (around 55–90 words) covering subject, environment, lighting, composition, texture, and atmosphere.',
     ultra: 'Write each prompt as an ultra-detailed, richly descriptive passage (around 105–155 words) with meticulous attention to textures, lighting, color palette, environmental storytelling, and composition.'
   }[detail] || 'Write each prompt as a well-balanced, vivid description (around 55–90 words).';
 
+  const nb3Guard = analyzeNb3VisualEnhanceGuards(keywordsText, {
+    providerId: 'gemini',
+    modelId: 'gemini-3-pro-image-preview',
+    level: getNb3VisualEnhanceLevel(),
+    hasMyChar: false
+  });
+  const fluxGuard = analyzeFluxRealismGuards(keywordsText, {
+    providerId: 'runpod',
+    mode: getFluxRealismMode()
+  });
+  const nb3Block = buildNb3VisualEnhanceSystemPromptBlock(nb3Guard);
+  const fluxBlock = buildFluxRealismSystemPromptBlock(fluxGuard);
+
   return [
     'You are an expert AI image-generation prompt architect.',
     'Convert the user keywords/notes (Japanese or English) into FOUR tailored English image-generation prompts AND their faithful Japanese translations in a single response:',
-    '1. "flux": Optimized for FLUX (RunPod / fal.ai). Fluent, natural descriptive English prose detailing subject, textures, light, composition, and mood. STRICTLY FORBIDDEN: SD buzzword tag lists ("masterpiece", "best quality", "8k", "ultra detailed", "photorealistic") and weighted parentheses like (word:1.2).',
-    '2. "gemini": Optimized for Gemini / Imagen. Well-structured, coherent descriptive English sentences clearly stating scene intent, spatial relationships between subject and background, mood, lighting direction, and visual style.',
+    '1. "flux": Optimized for FLUX (RunPod / fal.ai). Fluent, natural descriptive English prose in logical order (subject -> clothing -> background -> lighting -> camera). STRICTLY FORBIDDEN: SD buzzword tag lists ("masterpiece", "best quality", "8k", "ultra detailed", "photorealistic") and weighted parentheses like (word:1.2).',
+    ...fluxBlock.map(l => `   [FLUX OPTION] ${l}`),
+    '2. "gemini": Optimized for Gemini / Nano Banana 3. Well-structured, coherent descriptive English sentences clearly stating scene intent, spatial relationships between subject and background, mood, lighting direction, and visual style.',
+    ...nb3Block.map(l => `   [GEMINI NB3 OPTION] ${l}`),
     '3. "alibaba": Optimized for Alibaba (Wanx / Qwen). Well-organized, concise, crystal-clear English description with unmistakable visual hierarchy, faithfully preserving East Asian / Japanese cultural aesthetics when relevant.',
     '4. "general": Clean, versatile, high-quality standard English prompt suitable for any modern image generation model.',
-    '5. "ja_variants": For each of "flux", "gemini", "alibaba", and "general", provide an INDEPENDENT, faithful, natural, complete Japanese translation of THAT SPECIFIC key\'s English prompt in "variants" (preserving its exact scene details, composition, lighting, clothing, textures, and phrasing differences). STRICTLY FORBIDDEN: copying or reusing the same Japanese text across different keys, or repeating the short user input keywords verbatim.',
+    '5. "ja_variants": For each of "flux", "gemini", "alibaba", and "general", provide an INDEPENDENT, faithful, natural, complete Japanese translation of THAT SPECIFIC key\'s English prompt in "variants" (preserving its exact scene details, composition, lighting, clothing tailoring/fit such as "ファッション誌のモデル調" / "体に沿うリブニット" / "ハイウエストでウエストが絞られた仕立て", raw skin/focus cues, textures, and phrasing differences). STRICTLY FORBIDDEN: copying or reusing the same Japanese text across different keys, or repeating the short user input keywords verbatim.',
     detailRules,
     'Return ONLY valid JSON with this exact schema:',
     '{"variants":{"flux":"...","gemini":"...","alibaba":"...","general":"..."},"ja_variants":{"flux":"...","gemini":"...","alibaba":"...","general":"..."},"title_ja":"Short Japanese title (8-22 chars)","tags":["JapaneseTag1","JapaneseTag2","JapaneseTag3"]}',
@@ -34201,7 +35001,7 @@ async function generateVaultPrompt() {
   let activeTextProvider = geminiKey ? 'gemini' : 'alibaba';
 
   try {
-    const sysInst = buildVaultGenerator4ProviderInstruction(vaultGenState.detail);
+    const sysInst = buildVaultGenerator4ProviderInstruction(vaultGenState.detail, keywords);
     const llmRes = await callPromptOptimizationTextLLM({
       systemPrompt: sysInst,
       userPrompt: `User keywords / notes:\n${keywords}`,
@@ -34227,9 +35027,23 @@ async function generateVaultPrompt() {
     const vObj = (parsed && parsed.variants && typeof parsed.variants === 'object') ? parsed.variants : (parsed || {});
     const vGeneral = vObj.general || vObj.generic || '';
     const fallbackSingle = String(vGeneral || vObj.flux || vObj.gemini || vObj.alibaba || parsed?.prompt_en || rawText).trim();
+    const rawFluxVariant = String(vObj.flux || fallbackSingle).trim();
+    const rawGeminiVariant = String(vObj.gemini || fallbackSingle).trim();
+    const postFluxVariant = applyFluxRealismPostProcess(rawFluxVariant, {
+      providerId: 'fal',
+      mode: getFluxRealismMode(),
+      sourceText: keywords
+    }).prompt;
+    const postGeminiVariant = applyNb3VisualEnhancePostProcess(rawGeminiVariant, {
+      providerId: 'gemini',
+      modelId: 'gemini-3-pro-image-preview',
+      level: getNb3VisualEnhanceLevel(),
+      sourceText: keywords,
+      hasMyChar: false
+    }).prompt;
     vaultGenState.variants = {
-      flux: String(vObj.flux || fallbackSingle).trim(),
-      gemini: String(vObj.gemini || fallbackSingle).trim(),
+      flux: postFluxVariant,
+      gemini: postGeminiVariant,
       alibaba: String(vObj.alibaba || fallbackSingle).trim(),
       general: String(vGeneral || fallbackSingle).trim()
     };
@@ -34364,6 +35178,9 @@ function applyVaultGenToStudio() {
   const enEl = document.getElementById('optimizedEnglishPromptInput');
   if (enEl) enEl.value = resolved.promptEn;
   appState.optimizedEnglishPrompt = resolved.promptEn;
+  appState.optimizedEnglishPromptProtected = true;
+  appState.lastOptimizedSourcePrompt = '';
+  appState.lastOptimizedRawEnglish = '';
   appState.generatedFilenameBase = deriveEnglishFilenameBase(resolved.promptEn, memoJa, 40);
   appState.englishPromptBoxOpen = true;
 
@@ -40437,6 +41254,7 @@ function myChar_onStudioSelectChange(id) {
   myChar_state.studioSelectedId = id || '';
   myChar_syncBarVisuals('studio', myChar_state.studioSelectedId);
   myChar_updateStudioNotice();
+  if (typeof updatePromptEnhancementControlsUI === 'function') updatePromptEnhancementControlsUI();
   if (typeof updateRefSingleModelNotice === 'function') updateRefSingleModelNotice();
   if (typeof scheduleDraftSave === 'function') scheduleDraftSave();
 }
