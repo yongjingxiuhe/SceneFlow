@@ -315,7 +315,7 @@
     font-size: 0.85rem; color: var(--text); outline: none;
   }
   .form-input:focus, .form-textarea:focus { border-color: var(--primary); }
-  .form-textarea { resize: vertical; min-height: 76px; line-height: 1.5; }
+  .form-textarea { resize: vertical; min-height: 56px; line-height: 1.5; }
 
   .btn {
     border: none; border-radius: var(--radius-sm); padding: 9px 13px;
@@ -1021,9 +1021,54 @@
   @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
   .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
   .modal-header h3 { margin: 0; font-size: 1rem; font-weight: 700; }
-  .close-btn {
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-    width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 1rem; flex-shrink: 0;
+  .close-btn,
+  .modal-close-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #cbd5e1;
+    cursor: pointer;
+    font-size: 0.95rem;
+    line-height: 1;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .close-btn:hover,
+  .modal-close-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+  }
+  .close-btn:active,
+  .modal-close-btn:active {
+    transform: scale(0.95);
+  }
+  .modal-close-btn svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+    pointer-events: none;
+  }
+  #inpaintModal .modal-header {
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    gap: 8px;
+  }
+  #inpaintModal .modal-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .detail-img-box {
     width: 100%; max-height: 46vh; border-radius: 10px;
@@ -3682,14 +3727,28 @@
     background: rgba(6, 182, 212, 0.26);
   }
   .vault-card-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-direction: column;
     gap: 6px;
     margin-top: auto;
-    padding-top: 2px;
+    padding-top: 4px;
+    width: 100%;
+    min-width: 0;
   }
-  .vault-card-actions .btn-apply-studio {
-    grid-column: 1 / -1;
+  .vault-card-secondary-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+  }
+  .vault-card-secondary-row .btn {
+    width: 100%;
+    min-width: 0;
+    padding: 5px 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .vault-quick-tags {
     display: flex;
@@ -10004,11 +10063,26 @@ textarea.input-field {
     }
     .vault-card-apply-row {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
       align-items: stretch;
+      width: 100%;
+      min-width: 0;
     }
     .vault-card-apply-row .btn-apply-studio {
-      flex: 1;
+      flex: 1 1 160px;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 6px 10px;
+    }
+    .vault-card-apply-row .btn-apply-textonly {
+      flex: 0 1 auto;
+      min-width: 0;
+      white-space: nowrap;
+      padding: 6px 10px;
     }
     .runpod-lora1-trig-row {
       display: flex;
@@ -10064,14 +10138,18 @@ textarea.input-field {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 8px;
+      flex-wrap: nowrap;
       margin-bottom: 5px;
     }
     .pulid-guidance-title {
       font-size: 0.72rem;
       font-weight: 700;
       color: #e0f2fe;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .pulid-guidance-badge {
       font-size: 0.64rem;
@@ -10082,6 +10160,7 @@ textarea.input-field {
       color: #7dd3fc;
       border: 1px solid rgba(56, 189, 248, 0.45);
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .pulid-guidance-box.is-inactive .pulid-guidance-badge {
       background: rgba(148, 163, 184, 0.16);
@@ -10209,7 +10288,7 @@ textarea.input-field {
         <div class="vault-gen-body">
           <div>
             <label class="vault-gen-label" for="vaultGenKeywordsInput">キーワード・イメージメモ（日本語・箇条書きOK）</label>
-            <textarea id="vaultGenKeywordsInput" class="form-textarea" style="min-height:66px;" placeholder="例：雨の夜の渋谷、サイバーパンク、透明な傘を持つ女性、ネオン反射"></textarea>
+            <textarea id="vaultGenKeywordsInput" class="form-textarea" data-resize-key="vault_gen_kw" style="min-height:56px;" placeholder="例：雨の夜の渋谷、サイバーパンク、透明な傘を持つ女性、ネオン反射"></textarea>
           </div>
 
           <div class="vault-gen-info-note dismissible-tip" data-tip-id="tip_vault_4prov">
@@ -10745,7 +10824,7 @@ textarea.input-field {
               </div>
               <button type="button" id="clearScenePromptBtn" class="btn btn-outline btn-xs prompt-clear-btn" onclick="clearPromptField('scenePromptInput')" title="プロンプト入力をクリア">× クリア</button>
             </div>
-            <textarea id="scenePromptInput" class="form-textarea" placeholder="例：雨上がりの渋谷の裏通り、水たまりに映るネオン、傘をさす後ろ姿 / 朝焼けの富士山と湖面の逆さ富士" oninput="updatePromptPreview()"></textarea>
+            <textarea id="scenePromptInput" class="form-textarea" data-resize-key="studio_ja" style="min-height:56px;" placeholder="例：雨上がりの渋谷の裏通り、水たまりに映るネオン、傘をさす後ろ姿 / 朝焼けの富士山と湖面の逆さ富士" oninput="updatePromptPreview()"></textarea>
 
             <div class="en-opt-action-row">
               <div class="en-opt-action-left">
@@ -10782,7 +10861,7 @@ textarea.input-field {
                 <div class="prompt-input-toolbar">
                   <span id="optimizedEnglishPromptCharCount" class="prompt-char-count">0文字（入力時は自動でこちらを優先送信）</span>
                 </div>
-                <textarea id="optimizedEnglishPromptInput" class="form-textarea" style="min-height:84px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" placeholder="「✨ 最適化して英語化」を押すと、選択中プロバイダ向けの英語プロンプトがここに入ります。手動編集もそのまま送信されます。" oninput="onOptimizedEnglishPromptInput()"></textarea>
+                <textarea id="optimizedEnglishPromptInput" class="form-textarea" data-resize-key="studio_en" style="min-height:56px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" placeholder="「✨ 最適化して英語化」を押すと、選択中プロバイダ向けの英語プロンプトがここに入ります。手動編集もそのまま送信されます。" oninput="onOptimizedEnglishPromptInput()"></textarea>
                 <div id="enOptFilenameBar" class="en-opt-filename-bar">
                   <span>📁 自動ファイル名:</span>
                   <span id="enOptFilenameVal" class="en-opt-filename-val"></span>
@@ -10835,10 +10914,10 @@ textarea.input-field {
                   <div class="param-lock-body">
                     <div class="inpaint-rp-subhead" style="margin-top:2px;">⚡ RunPod プリセット（通常Guidance・3段LoRA更新／PuLID専用Guidance維持）</div>
                     <div class="runpod-preset-row">
-                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_bikini_2only', 'studio')">👙 着衣・ビキニ高画質（2段のみ）</button>
-                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_3d_weak1', 'studio')">✨ 着衣＋立体感（1段極弱）</button>
-                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_portrait', 'studio')">🏖️ 水着ポートレート</button>
-                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_fullbody', 'studio')">🧍‍♀️ 水着全身</button>
+                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_bikini_2only', 'studio')">👗 着衣・ナチュラル</button>
+                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_3d_weak1', 'studio')">✨ 着衣・立体感</button>
+                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_portrait', 'studio')">🏖️ 水着・近景</button>
+                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_fullbody', 'studio')">🧍 水着・全身</button>
                       <button type="button" class="runpod-preset-chip is-reset" onclick="applyRunpodLoraPreset('standard_default', 'studio')">↺ 標準値に戻す</button>
                     </div>
 
@@ -10943,8 +11022,8 @@ textarea.input-field {
                     </div>
                     <div id="studioRpPulidGuidanceBox" class="pulid-guidance-box">
                       <div class="pulid-guidance-head">
-                        <span class="pulid-guidance-title">🎯 キャラ固定専用 Guidance（PuLID時のみ有効）</span>
-                        <span id="studioRpPulidGuidanceBadge" class="pulid-guidance-badge">PuLID専用 Guidance 2.2 適用中</span>
+                        <span class="pulid-guidance-title">🎯 キャラ固定専用 Guidance</span>
+                        <span id="studioRpPulidGuidanceBadge" class="pulid-guidance-badge">適用中</span>
                       </div>
                       <div class="runpod-lora-ctrl">
                         <input type="range" id="studioRpPulidGuidanceRange" min="1.0" max="5.0" step="0.1" value="2.2" oninput="onSharedPulidGuidanceInput('studioRp', 'range', this.value)" onchange="saveRunpodPulidGuidanceFromPrefix('studioRp')">
@@ -10964,7 +11043,7 @@ textarea.input-field {
                 <span id="negativePromptCharCount" class="prompt-char-count">0文字</span>
                 <button type="button" id="clearNegPromptBtn" class="btn btn-outline btn-xs prompt-clear-btn" onclick="clearPromptField('negativePromptInput')" title="ネガティブプロンプトをクリア">× クリア</button>
               </div>
-              <textarea id="negativePromptInput" class="form-textarea" style="min-height:58px;" placeholder="例：文字、UI、アイコン、ステータスバー、余計な人物、透かし、ぼやけ" oninput="updatePromptPreview()"></textarea>
+              <textarea id="negativePromptInput" class="form-textarea" data-resize-key="studio_neg" style="min-height:56px;" placeholder="例：文字、UI、アイコン、ステータスバー、余計な人物、透かし、ぼやけ" oninput="updatePromptPreview()"></textarea>
             </details>
 
             <div id="seedControlRow" class="seed-control-row is-unlocked">
@@ -11130,7 +11209,7 @@ textarea.input-field {
               <img id="refineThumbMini" class="refine-thumb-mini" src="" alt="Draft">
               <span id="refinePanelHeading">ドラフト #1 を本命モデルで清書</span>
             </div>
-            <button type="button" class="btn btn-outline btn-xs" onclick="closeRefinePanel()">× 閉じる</button>
+            <button type="button" class="modal-close-btn" onclick="closeRefinePanel()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
           </div>
 
           <div class="refine-field">
@@ -11217,16 +11296,16 @@ textarea.input-field {
                   <div class="param-lock-body">
                     <div class="inpaint-rp-subhead" style="margin-top:2px;">⚡ RunPod プリセット（通常Guidance・3段LoRA更新／PuLID専用Guidance維持）</div>
                     <div class="runpod-preset-row">
-                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_bikini_2only', 'refine')">👙 着衣・ビキニ高画質（2段のみ）</button>
-                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_3d_weak1', 'refine')">✨ 着衣＋立体感（1段極弱）</button>
-                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_portrait', 'refine')">🏖️ 水着ポートレート</button>
-                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_fullbody', 'refine')">🧍‍♀️ 水着全身</button>
+                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_bikini_2only', 'refine')">👗 着衣・ナチュラル</button>
+                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_3d_weak1', 'refine')">✨ 着衣・立体感</button>
+                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_portrait', 'refine')">🏖️ 水着・近景</button>
+                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_fullbody', 'refine')">🧍 水着・全身</button>
                       <button type="button" class="runpod-preset-chip is-reset" onclick="applyRunpodLoraPreset('standard_default', 'refine')">↺ 標準値に戻す</button>
                     </div>
                     <div class="inpaint-rp-subhead" style="margin-top:4px;">🎨 部分修正・Img2Img専用（Denoise連動）</div>
                     <div class="runpod-preset-row">
-                      <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('outfit_rewrite', 'refine')">👗 衣装書き換え (D:0.88)</button>
-                      <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('blend_finish', 'refine')">🫧 馴染ませ仕上げ (D:0.40)</button>
+                      <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('outfit_rewrite', 'refine')">✂️ 衣装書き換え</button>
+                      <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('blend_finish', 'refine')">🪄 馴染ませ仕上げ</button>
                     </div>
 
                     <div class="runpod-param-grid" style="margin-top:4px;">
@@ -11330,8 +11409,8 @@ textarea.input-field {
                     </div>
                     <div id="refineRpPulidGuidanceBox" class="pulid-guidance-box">
                       <div class="pulid-guidance-head">
-                        <span class="pulid-guidance-title">🎯 キャラ固定専用 Guidance（PuLID時のみ有効）</span>
-                        <span id="refineRpPulidGuidanceBadge" class="pulid-guidance-badge">PuLID専用 Guidance 2.2 適用中</span>
+                        <span class="pulid-guidance-title">🎯 キャラ固定専用 Guidance</span>
+                        <span id="refineRpPulidGuidanceBadge" class="pulid-guidance-badge">適用中</span>
                       </div>
                       <div class="runpod-lora-ctrl">
                         <input type="range" id="refineRpPulidGuidanceRange" min="1.0" max="5.0" step="0.1" value="2.2" oninput="onSharedPulidGuidanceInput('refineRp', 'range', this.value)" onchange="saveRunpodPulidGuidanceFromPrefix('refineRp')">
@@ -12062,8 +12141,8 @@ textarea.input-field {
                         </div>
                         <div id="beauty_rpPulidGuidanceBox" class="pulid-guidance-box">
                           <div class="pulid-guidance-head">
-                            <span class="pulid-guidance-title">🎯 キャラ固定専用 Guidance（PuLID時のみ有効）</span>
-                            <span id="beauty_rpPulidGuidanceBadge" class="pulid-guidance-badge">PuLID専用 Guidance 2.2 適用中</span>
+                            <span class="pulid-guidance-title">🎯 キャラ固定専用 Guidance</span>
+                            <span id="beauty_rpPulidGuidanceBadge" class="pulid-guidance-badge">適用中</span>
                           </div>
                           <div class="runpod-lora-ctrl">
                             <input type="range" id="beauty_rpPulidGuidanceRange" min="1.0" max="5.0" step="0.1" value="2.2" oninput="beauty_onRpPulidGuidanceInput('range', this.value)" onchange="beauty_saveRunpodPulidGuidance()">
@@ -12575,10 +12654,10 @@ textarea.input-field {
             </div>
 
             <div class="runpod-preset-row" style="margin-top:8px;">
-              <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_bikini_2only', 'settings')">👙 着衣・ビキニ高画質（2段のみ）</button>
-              <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_3d_weak1', 'settings')">✨ 着衣＋立体感（1段極弱）</button>
-              <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_portrait', 'settings')">🏖️ 水着ポートレート</button>
-              <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_fullbody', 'settings')">🧍‍♀️ 水着全身</button>
+              <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_bikini_2only', 'settings')">👗 着衣・ナチュラル</button>
+              <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_3d_weak1', 'settings')">✨ 着衣・立体感</button>
+              <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_portrait', 'settings')">🏖️ 水着・近景</button>
+              <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_fullbody', 'settings')">🧍 水着・全身</button>
               <button type="button" class="runpod-preset-chip is-reset" onclick="applyRunpodLoraPreset('standard_default', 'settings')">↺ 標準値に戻す</button>
             </div>
 
@@ -12643,8 +12722,8 @@ textarea.input-field {
 
             <div id="settingsPulidGuidanceBox" class="pulid-guidance-box">
               <div class="pulid-guidance-head">
-                <span class="pulid-guidance-title">🎯 キャラ固定専用 Guidance（PuLID時のみ有効）</span>
-                <span id="settingsPulidGuidanceBadge" class="pulid-guidance-badge">PuLID専用 Guidance 2.2 適用中</span>
+                <span class="pulid-guidance-title">🎯 キャラ固定専用 Guidance</span>
+                <span id="settingsPulidGuidanceBadge" class="pulid-guidance-badge">適用中</span>
               </div>
               <div class="runpod-lora-ctrl">
                 <input type="range" id="settingsPulidGuidanceRange" min="1.0" max="5.0" step="0.1" value="2.2" oninput="onSharedPulidGuidanceInput('settings', 'range', this.value)" onchange="saveRunpodPulidGuidanceFromPrefix('settings')">
@@ -12843,7 +12922,7 @@ textarea.input-field {
   <div class="modal-box">
     <div class="modal-header">
       <h3 id="detailTitle" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">画像詳細</h3>
-      <button type="button" class="close-btn" onclick="closeDetailModal()">×</button>
+      <button type="button" class="modal-close-btn" onclick="closeDetailModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div class="detail-img-box">
       <img id="detailImg" src="" alt="scene" onclick="openLightbox(this.src)">
@@ -12896,7 +12975,7 @@ textarea.input-field {
   <div class="modal-box" style="max-width:520px;">
     <div class="modal-header">
       <h3 id="refGalleryPickerTitle">ギャラリーから参照画像を選択</h3>
-      <button type="button" class="close-btn" onclick="closeRefGalleryPicker()">×</button>
+      <button type="button" class="modal-close-btn" onclick="closeRefGalleryPicker()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div id="refGalleryPickerGrid" class="ref-picker-grid"></div>
   </div>
@@ -12907,7 +12986,7 @@ textarea.input-field {
   <div class="modal-box" style="max-width:420px;">
     <div class="modal-header">
       <h3>カテゴリを選択・管理</h3>
-      <button type="button" class="close-btn" onclick="closeCategoryModal()">×</button>
+      <button type="button" class="modal-close-btn" onclick="closeCategoryModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div id="categoryCardGrid" class="choice-card-grid"></div>
     <div class="cat-add-row">
@@ -12922,7 +13001,7 @@ textarea.input-field {
   <div class="modal-box" style="max-width:440px;">
     <div class="modal-header">
       <h3 id="mySubjectModalTitle">マイ被写体を登録</h3>
-      <button type="button" class="close-btn" onclick="closeMySubjectModal()">×</button>
+      <button type="button" class="modal-close-btn" onclick="closeMySubjectModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div style="margin-bottom:10px;">
       <label style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">被写体名（例：愛犬ポチ・愛車・自分のポートレート）</label>
@@ -12960,7 +13039,7 @@ textarea.input-field {
   <div class="modal-box" style="max-width:400px;">
     <div class="modal-header">
       <h3>並び順を選択</h3>
-      <button type="button" class="close-btn" onclick="closeSortModal()">×</button>
+      <button type="button" class="modal-close-btn" onclick="closeSortModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div id="sortCardGrid" class="choice-card-grid"></div>
   </div>
@@ -12971,7 +13050,7 @@ textarea.input-field {
   <div class="modal-box" style="max-width:420px;">
     <div class="modal-header">
       <h3 id="addChipTitle">チップを追加</h3>
-      <button type="button" class="close-btn" onclick="closeAddChipModal()">×</button>
+      <button type="button" class="modal-close-btn" onclick="closeAddChipModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div style="margin-bottom:10px;">
       <label style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">表示名</label>
@@ -12990,7 +13069,7 @@ textarea.input-field {
   <div class="modal-box" style="max-width:400px;">
     <div class="modal-header">
       <h3>確認</h3>
-      <button type="button" class="close-btn" onclick="closeConfirmModal()">×</button>
+      <button type="button" class="modal-close-btn" onclick="closeConfirmModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <p id="confirmModalMessage" style="font-size:0.84rem; color:var(--text); line-height:1.6; margin:0 0 16px;"></p>
     <div class="btn-grid-2">
@@ -13005,7 +13084,7 @@ textarea.input-field {
   <div class="modal-box" style="max-width:520px;">
     <div class="modal-header">
       <h3 id="aiErrorModalTitle" style="color:#f87171;">AIエラー詳細</h3>
-      <button type="button" class="close-btn" onclick="closeAiErrorModal()">×</button>
+      <button type="button" class="modal-close-btn" onclick="closeAiErrorModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:8px; line-height:1.45;">
       通信エラー・APIレスポンスの詳細です。原因確認やサポート共有にご利用ください。
@@ -13023,7 +13102,7 @@ textarea.input-field {
   <div class="modal-box" style="max-width:500px;">
     <div class="modal-header">
       <h3>🔍 画像からプロンプト作成</h3>
-      <button type="button" class="close-btn" onclick="closeImg2PromptModal()">×</button>
+      <button type="button" class="modal-close-btn" onclick="closeImg2PromptModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
       <img id="img2PromptThumb" class="ref-thumb" src="" alt="analyzed image" style="width:60px; height:60px;">
@@ -13062,7 +13141,7 @@ textarea.input-field {
   <div class="modal-box" style="max-width:540px;">
     <div class="modal-header">
       <h3 id="tplModalTitle" style="font-size:0.96rem; line-height:1.35;">📋 テンプレート</h3>
-      <button type="button" class="close-btn" onclick="closeTemplateFillModal()">×</button>
+      <button type="button" class="modal-close-btn" onclick="closeTemplateFillModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <p id="tplModalDesc" class="tpl-fill-subtitle"></p>
 
@@ -13105,7 +13184,7 @@ textarea.input-field {
   <div class="modal-box style-kit-modal-box">
     <div class="modal-header">
       <h3>🎨 スタイルタグ（Style Kit）</h3>
-      <button type="button" class="icon-btn" onclick="closeStyleKitPickerModal()" aria-label="閉じる">✕</button>
+      <button type="button" class="modal-close-btn" onclick="closeStyleKitPickerModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div class="style-kit-search-row">
       <input type="text" id="styleKitSearchInput" class="style-kit-search-input" placeholder="タグ名・@ID・キーワードで検索…" oninput="onStyleKitSearchInput(this.value)">
@@ -13134,7 +13213,7 @@ textarea.input-field {
   <div class="modal-box" style="max-width:520px;">
     <div class="modal-header">
       <h3 id="myStyleModalTitle">⭐ マイスタイルを作成</h3>
-      <button type="button" class="icon-btn" onclick="closeMyStyleModal()" aria-label="閉じる">✕</button>
+      <button type="button" class="modal-close-btn" onclick="closeMyStyleModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div style="display:flex; flex-direction:column; gap:10px;">
       <div class="form-group" style="margin:0;">
@@ -13192,7 +13271,7 @@ textarea.input-field {
   <div class="modal-box" style="max-width:460px;">
     <div class="modal-header">
       <h3 id="builtinStyleSampleModalTitle">🖼 見本画像を設定</h3>
-      <button type="button" class="icon-btn" onclick="closeBuiltinStyleSampleModal()" aria-label="閉じる">✕</button>
+      <button type="button" class="modal-close-btn" onclick="closeBuiltinStyleSampleModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div style="display:flex; flex-direction:column; gap:10px;">
       <div id="builtinStyleSampleTagMeta" style="font-size:0.76rem; color:var(--text-muted); line-height:1.4;"></div>
@@ -13221,7 +13300,7 @@ textarea.input-field {
   <div class="modal-box" style="max-width:500px;">
     <div class="modal-header">
       <h3 id="promptVaultModalTitle">📚 プロンプトを保管庫へ登録</h3>
-      <button type="button" class="close-btn" onclick="closePromptVaultModal()">×</button>
+      <button type="button" class="modal-close-btn" onclick="closePromptVaultModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div style="margin-bottom:10px;">
       <label for="vaultTitleInput" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">タイトル</label>
@@ -13310,7 +13389,7 @@ textarea.input-field {
   <div class="modal-card tweak-modal-card">
     <div class="modal-header">
       <div class="modal-title">🎯 構図維持で微調整（事前設定）</div>
-      <button type="button" class="modal-close" onclick="closeTweakModal()" aria-label="閉じる">✕</button>
+      <button type="button" class="modal-close-btn" onclick="closeTweakModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div class="tweak-modal-body">
       <div class="tweak-preview-strip">
@@ -13383,7 +13462,7 @@ textarea.input-field {
   <div class="modal-box" style="max-width:440px;">
     <div class="modal-header">
       <h3>⭐ マイプリセットを保存</h3>
-      <button type="button" class="close-btn" onclick="closeSaveCustomPresetModal()">×</button>
+      <button type="button" class="modal-close-btn" onclick="closeSaveCustomPresetModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div style="margin-bottom:10px;">
       <label for="customPresetTitleInput" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">プリセット名</label>
@@ -13403,7 +13482,7 @@ textarea.input-field {
   <div class="modal-box">
     <div class="modal-header">
       <h3 id="modelPickerModalTitle">モデルを選択</h3>
-      <button type="button" class="modal-close" onclick="closeModelPickerModal()" aria-label="閉じる">&times;</button>
+      <button type="button" class="modal-close-btn" onclick="closeModelPickerModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div id="modelPickerModalSub" class="model-picker-modal-sub"></div>
     <div id="modelPickerModalBody" class="model-picker-modal-body"></div>
@@ -13414,8 +13493,8 @@ textarea.input-field {
 <div id="inpaintModal" class="modal-backdrop" style="z-index:236;" onclick="if(event.target===this) closeInpaintModal()">
   <div class="modal-box" style="max-width:720px;">
     <div class="modal-header">
-      <div class="modal-title">🖌 部分修正（インペインティング）</div>
-      <button type="button" class="modal-close" onclick="closeInpaintModal()">✕</button>
+      <div class="modal-title">🖌️ 部分修正</div>
+      <button type="button" class="modal-close-btn" onclick="closeInpaintModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
@@ -13547,16 +13626,16 @@ textarea.input-field {
               <div class="param-lock-body">
                 <div class="inpaint-rp-subhead" style="margin-top:2px;">⚡ RunPod プリセット（通常Guidance・3段LoRA更新／PuLID専用Guidance維持）</div>
                 <div class="runpod-preset-row">
-                  <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_bikini_2only', 'inpaint')">👙 着衣・ビキニ高画質（2段のみ）</button>
-                  <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_3d_weak1', 'inpaint')">✨ 着衣＋立体感（1段極弱）</button>
-                  <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_portrait', 'inpaint')">🏖️ 水着ポートレート</button>
-                  <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_fullbody', 'inpaint')">🧍‍♀️ 水着全身</button>
+                  <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_bikini_2only', 'inpaint')">👗 着衣・ナチュラル</button>
+                  <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_3d_weak1', 'inpaint')">✨ 着衣・立体感</button>
+                  <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_portrait', 'inpaint')">🏖️ 水着・近景</button>
+                  <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_fullbody', 'inpaint')">🧍 水着・全身</button>
                   <button type="button" class="runpod-preset-chip is-reset" onclick="applyRunpodLoraPreset('standard_default', 'inpaint')">↺ 標準値に戻す</button>
                 </div>
                 <div class="inpaint-rp-subhead" style="margin-top:4px;">🎨 部分修正・Img2Img専用（Denoise連動）</div>
                 <div class="runpod-preset-row">
-                  <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('outfit_rewrite', 'inpaint')">👗 衣装書き換え (D:0.88)</button>
-                  <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('blend_finish', 'inpaint')">🫧 馴染ませ仕上げ (D:0.40)</button>
+                  <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('outfit_rewrite', 'inpaint')">✂️ 衣装書き換え</button>
+                  <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('blend_finish', 'inpaint')">🪄 馴染ませ仕上げ</button>
                 </div>
 
                 <div class="runpod-param-grid" style="margin-top:4px;">
@@ -13664,8 +13743,8 @@ textarea.input-field {
                 </div>
                 <div id="inpaintRpPulidGuidanceBox" class="pulid-guidance-box">
                   <div class="pulid-guidance-head">
-                    <span class="pulid-guidance-title">🎯 キャラ固定専用 Guidance（PuLID時のみ有効）</span>
-                    <span id="inpaintRpPulidGuidanceBadge" class="pulid-guidance-badge">PuLID専用 Guidance 2.2 適用中</span>
+                    <span class="pulid-guidance-title">🎯 キャラ固定専用 Guidance</span>
+                    <span id="inpaintRpPulidGuidanceBadge" class="pulid-guidance-badge">適用中</span>
                   </div>
                   <div class="runpod-lora-ctrl">
                     <input type="range" id="inpaintRpPulidGuidanceRange" min="1.0" max="5.0" step="0.1" value="2.2" oninput="onSharedPulidGuidanceInput('inpaintRp', 'range', this.value)" onchange="saveRunpodPulidGuidanceFromPrefix('inpaintRp')">
@@ -13789,7 +13868,7 @@ textarea.input-field {
   <div class="modal-box" style="max-width:440px;">
     <div class="modal-header">
       <div class="modal-title" id="nb3CostConfirmTitle">⚠️ 高額課金防止の確認</div>
-      <button type="button" class="close-btn" onclick="resolveNb3CostConfirm(false)">×</button>
+      <button type="button" class="modal-close-btn" onclick="resolveNb3CostConfirm(false)" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div id="nb3CostConfirmMessage" style="font-size:0.84rem; line-height:1.65; color:var(--text); white-space:pre-line; margin:10px 0 16px;"></div>
     <div style="display:flex; gap:8px; justify-content:flex-end;">
@@ -13804,7 +13883,7 @@ textarea.input-field {
   <div class="modal-box" style="max-width:660px;">
     <div class="modal-header">
       <div class="modal-title">⬆ ハイブリッド・アップスケール</div>
-      <button type="button" class="close-btn" onclick="closeHybridUpscaleModal()">×</button>
+      <button type="button" class="modal-close-btn" onclick="closeHybridUpscaleModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
 
     <div class="upscale-engine-grid has-three" role="radiogroup" aria-label="アップスケールエンジン選択">
@@ -13903,7 +13982,7 @@ textarea.input-field {
   <div class="modal-box" style="max-width:760px;">
     <div class="modal-header">
       <div class="modal-title" id="abCompareModalTitle">⇄ A/B 画像比較スライダー</div>
-      <button type="button" class="close-btn" onclick="closeAbCompareModal()">×</button>
+      <button type="button" class="modal-close-btn" onclick="closeAbCompareModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
 
     <div class="ab-meta-strip">
@@ -13959,7 +14038,7 @@ textarea.input-field {
       <button type="button" class="btn btn-outline btn-xs" onclick="setLightboxZoom(8)">8x</button>
       <button type="button" class="btn btn-outline btn-xs" onclick="setLightboxZoom(16)">16x</button>
     </div>
-    <button type="button" class="close-btn" onclick="closeLightbox()" title="閉じる">×</button>
+    <button type="button" class="modal-close-btn" onclick="closeLightbox()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
   </div>
   <div id="lightboxStage" class="lightbox-stage">
     <img id="lightboxImg" src="" alt="Enlarged Preview">
@@ -13976,7 +14055,7 @@ textarea.input-field {
       <div class="myChar_modalTitle" id="myChar_modalTitle">👤 マイキャラ管理（My Characters）</div>
       <div style="display:flex; align-items:center; gap:8px;">
         <button type="button" class="btn btn-secondary btn-xs" onclick="myChar_startNewCharacter()">＋ 新規作成</button>
-        <button type="button" class="btn btn-outline btn-xs" onclick="myChar_closeModal()">✕ 閉じる</button>
+        <button type="button" class="modal-close-btn" onclick="myChar_closeModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
       </div>
     </div>
     <div class="myChar_modalBody">
@@ -14067,7 +14146,7 @@ textarea.input-field {
   <div class="myChar_pickerBox" role="dialog" aria-modal="true" aria-labelledby="myChar_pickerTitle">
     <div class="myChar_pickerHeader">
       <div class="myChar_pickerTitle" id="myChar_pickerTitle">👤 マイキャラを選択</div>
-      <button type="button" class="btn btn-outline btn-xs" onclick="myChar_closePicker()">✕ 閉じる</button>
+      <button type="button" class="modal-close-btn" onclick="myChar_closePicker()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div id="myChar_pickerList" class="myChar_pickerList"></div>
     <div class="myChar_pickerFooter">
@@ -14081,7 +14160,7 @@ textarea.input-field {
   <div class="myChar_galleryAddBox" role="dialog" aria-modal="true" aria-labelledby="myChar_galleryAddTitle">
     <div class="myChar_pickerHeader">
       <div class="myChar_pickerTitle" id="myChar_galleryAddTitle">👤 マイキャラに追加</div>
-      <button type="button" class="btn btn-outline btn-xs" onclick="myChar_closeGalleryAddModal()">✕ 閉じる</button>
+      <button type="button" class="modal-close-btn" onclick="myChar_closeGalleryAddModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div class="myChar_galleryAddPreview">
       <img id="myChar_galleryAddThumb" class="myChar_galleryAddPreviewImg" src="" alt="選択中のギャラリー画像">
@@ -14110,7 +14189,7 @@ textarea.input-field {
   <div class="myChar_gpBox" role="dialog" aria-modal="true" aria-labelledby="myChar_gpTitle">
     <div class="myChar_pickerHeader">
       <div class="myChar_pickerTitle" id="myChar_gpTitle">🖼️ ギャラリーから写真を選ぶ</div>
-      <button type="button" class="btn btn-outline btn-xs" onclick="myChar_closeGalleryPicker()">✕ 閉じる</button>
+      <button type="button" class="modal-close-btn" onclick="myChar_closeGalleryPicker()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div id="myChar_gpQuotaBar" class="myChar_gpQuotaBar">
       <span id="myChar_gpQuotaText">あと 10 枚選択可能（現在 0/10 枚）</span>
@@ -14140,7 +14219,7 @@ textarea.input-field {
       <h3 class="nb3Layer_modalTitle" id="nb3Layer_modalTitleText">
         <span>🧩 レイヤー分解 / SVG化</span>
       </h3>
-      <button type="button" id="nb3Layer_closeBtn" class="nb3Layer_closeBtn" onclick="nb3Layer_closeModal()" aria-label="閉じる">✕</button>
+      <button type="button" id="nb3Layer_closeBtn" class="modal-close-btn" onclick="nb3Layer_closeModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
 
     <div class="nb3Layer_tabBar" role="tablist">
@@ -14336,7 +14415,7 @@ textarea.input-field {
       <button type="button" id="liquify_expandBtn" class="liquify_topBtn" onclick="liquify_toggleExpandedView()" title="下部ツールバーを折りたたんで画像を大きく表示">⛶ 大きく表示</button>
       <button type="button" id="liquify_compareBtn" class="liquify_topBtn" onpointerdown="liquify_setCompareHold(true)" onpointerup="liquify_setCompareHold(false)" onpointerleave="liquify_setCompareHold(false)" onpointercancel="liquify_setCompareHold(false)" title="長押しで元画像と比較">👁 長押し比較</button>
       <button type="button" id="liquify_resetBtn" class="liquify_topBtn danger" onclick="liquify_confirmReset()" title="すべてのワープをリセット">リセット</button>
-      <button type="button" class="liquify_topBtn" onclick="liquify_closeModal()" title="閉じる">✕</button>
+      <button type="button" class="modal-close-btn" onclick="liquify_closeModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
   </div>
 
@@ -14421,7 +14500,7 @@ textarea.input-field {
   <div class="modal-card" style="max-width:400px;">
     <div class="modal-header">
       <div class="modal-title">✎ モデル単価を編集</div>
-      <button type="button" class="btn-icon" onclick="closeEditModelCostModal()" aria-label="閉じる">✕</button>
+      <button type="button" class="modal-close-btn" onclick="closeEditModelCostModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px; line-height:1.5;">
       <div id="editModelCostTargetName" style="color:var(--text); font-weight:700; margin-bottom:2px;"></div>
@@ -17605,7 +17684,7 @@ function applyRunpodLoraPreset(presetId, context = 'studio') {
     appState.runpodLora3Enabled = false;
     appState.runpodLora3Strength = 0.00;
     appState.runpodGuidance = 2.8;
-    showToast('👙「着衣・ビキニ高画質（2段のみ）」を適用しました（2段 0.55 / 通常G 2.8 / 1段トリガーOFF）');
+    showToast('👗「着衣・ナチュラル」を適用しました（2段 0.55 / 通常G 2.8 / 1段トリガーOFF）');
   } else if (presetId === 'clothed_3d_weak1') {
     appState.runpodLora1Enabled = true;
     appState.runpodLora1Strength = 0.25;
@@ -17615,7 +17694,7 @@ function applyRunpodLoraPreset(presetId, context = 'studio') {
     appState.runpodLora3Enabled = false;
     appState.runpodLora3Strength = 0.00;
     appState.runpodGuidance = 3.0;
-    showToast('✨「着衣＋立体感（1段極弱）」を適用しました（1段 0.25 / 2段 0.55 / 通常G 3.0 / 1段トリガーOFF）');
+    showToast('✨「着衣・立体感」を適用しました（1段 0.25 / 2段 0.55 / 通常G 3.0 / 1段トリガーOFF）');
   } else if (presetId === 'swimsuit_portrait') {
     appState.runpodLora1Enabled = true;
     appState.runpodLora1Strength = 0.55;
@@ -17625,7 +17704,7 @@ function applyRunpodLoraPreset(presetId, context = 'studio') {
     appState.runpodLora3Enabled = true;
     appState.runpodLora3Strength = 0.30;
     appState.runpodGuidance = 2.2;
-    showToast('🏖️「水着ポートレート」を適用しました（1段 0.55 / 2段 0.35 / 3段 0.30 / 通常G 2.2 / 1段トリガーOFF）');
+    showToast('🏖️「水着・近景」を適用しました（1段 0.55 / 2段 0.35 / 3段 0.30 / 通常G 2.2 / 1段トリガーOFF）');
   } else if (presetId === 'swimsuit_fullbody') {
     appState.runpodLora1Enabled = true;
     appState.runpodLora1Strength = 0.70;
@@ -17635,7 +17714,7 @@ function applyRunpodLoraPreset(presetId, context = 'studio') {
     appState.runpodLora3Enabled = false;
     appState.runpodLora3Strength = 0.00;
     appState.runpodGuidance = 2.3;
-    showToast('🧍‍♀️「水着全身」を適用しました（1段 0.70 / 2段 0.25 / 3段OFF / 通常G 2.3 / 1段トリガーOFF）');
+    showToast('🧍「水着・全身」を適用しました（1段 0.70 / 2段 0.25 / 3段OFF / 通常G 2.3 / 1段トリガーOFF）');
   } else if (presetId === 'outfit_rewrite') {
     appState.runpodLora1Enabled = true;
     appState.runpodLora1Strength = 0.70;
@@ -17646,7 +17725,7 @@ function applyRunpodLoraPreset(presetId, context = 'studio') {
     appState.runpodLora3Strength = 0.00;
     appState.runpodGuidance = 2.3;
     syncRunpodPresetDenoiseForContext(0.88, context === 'refine' ? 'refine' : 'inpaint');
-    showToast('👗「衣装書き換え」を適用しました（1段 0.70 / 通常G 2.3 / D:0.88 / 1段トリガーOFF）');
+    showToast('✂️「衣装書き換え」を適用しました（1段 0.70 / 通常G 2.3 / D:0.88 / 1段トリガーOFF）');
   } else if (presetId === 'blend_finish') {
     appState.runpodLora1Enabled = true;
     appState.runpodLora1Strength = 0.60;
@@ -17657,7 +17736,7 @@ function applyRunpodLoraPreset(presetId, context = 'studio') {
     appState.runpodLora3Strength = 0.00;
     appState.runpodGuidance = 2.0;
     syncRunpodPresetDenoiseForContext(0.40, context === 'refine' ? 'refine' : 'inpaint');
-    showToast('🫧「馴染ませ仕上げ」を適用しました（1段 0.60 / 2段 0.25 / 通常G 2.0 / D:0.40 / 1段トリガーOFF）');
+    showToast('🪄「馴染ませ仕上げ」を適用しました（1段 0.60 / 2段 0.25 / 通常G 2.0 / D:0.40 / 1段トリガーOFF）');
   } else {
     appState.runpodLora1Enabled = true;
     appState.runpodLora1Strength = 0.80;
@@ -27102,15 +27181,7 @@ function syncPulidGuidanceBoxUI(prefix, context) {
   if (num) { num.value = pg.toFixed(1); num.disabled = !isActive; }
   if (box) box.classList.toggle('is-inactive', !isActive);
   if (badge) {
-    if (isActive) {
-      badge.textContent = `PuLID専用 Guidance ${pg.toFixed(1)} 適用中`;
-    } else if (status.reason === 'force_no_face_image' || status.reason === 'char_no_face_image') {
-      badge.textContent = `参照画像未指定のためPuLID無効（通常 Guidance ${normalG}）`;
-    } else if (status.reason === 'mode_off') {
-      badge.textContent = `OFF（通常 Guidance ${normalG} を適用）`;
-    } else {
-      badge.textContent = `OFF（キャラ未指定のため通常 Guidance ${normalG} を適用）`;
-    }
+    badge.textContent = isActive ? '適用中' : 'OFF';
   }
   if (note) {
     if (isActive) {
@@ -27209,7 +27280,7 @@ function onSharedPulidGuidanceInput(prefix, from, val) {
   }
   const badge = document.getElementById(`${prefix}PulidGuidanceBadge`);
   if (badge && !document.getElementById(`${prefix}PulidGuidanceBox`)?.classList.contains('is-inactive')) {
-    badge.textContent = `PuLID専用 Guidance ${pg.toFixed(1)} 適用中`;
+    badge.textContent = '適用中';
   }
 }
 
@@ -28081,7 +28152,7 @@ function renderPromptVault() {
             <button type="button" class="vault-card-ja-regen-btn" title="表示中の英語プロンプトから日本語訳を再生成" onclick="translateVaultItemToJapanese('${escapeAttr(item.id)}', this, '${escapeAttr(activeTab || '')}')">🔄 再生成</button>
           </div>
           <div class="resizable-prompt-wrap">
-            <div class="vault-card-memo resizable-prompt-box" id="vaultCardMemo_${escapeAttr(item.id)}">${escapeHtml(displayJa)}</div>
+            <div class="vault-card-memo resizable-prompt-box" data-resize-key="vault_ja" id="vaultCardMemo_${escapeAttr(item.id)}">${escapeHtml(displayJa)}</div>
             <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整">${gripSvg}</span>
           </div>
         </div>`
@@ -28089,15 +28160,18 @@ function renderPromptVault() {
           <span>日本語訳が未登録です</span>
           <button type="button" class="btn btn-outline btn-xs" onclick="translateVaultItemToJapanese('${escapeAttr(item.id)}', this, '${escapeAttr(activeTab || '')}')">🇯🇵 日本語訳を自動生成</button>
         </div>`;
-    const activeProvHint = hasVariants ? `（${VAULT_VARIANT_LABELS[getActiveProviderVariantKey()]}を自動選択）` : '';
+    const activeProvShort = hasVariants ? (shortTabLblMap[getActiveProviderVariantKey()] || '') : '';
+    const activeProvHint = activeProvShort ? ` (${activeProvShort})` : '';
     const hasRp = !!(item.runpodParams && typeof item.runpodParams === 'object');
     const rpBadgesHtml = hasRp ? formatVaultRunpodCardBadges(item.runpodParams) : '';
     const applyRowHtml = hasRp
       ? `<div class="vault-card-apply-row">
-          <button type="button" class="btn btn-primary btn-sm btn-apply-studio" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}', { applyRunpodParams: true })">✨ 適用＋RunPod設定${escapeHtml(activeProvHint)}</button>
-          <button type="button" class="btn btn-outline btn-xs" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}', { applyRunpodParams: false })" title="RunPod設定を変更せずプロンプト文章のみ適用">文章のみ</button>
+          <button type="button" class="btn btn-primary btn-sm btn-apply-studio" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}', { applyRunpodParams: true })" title="プロンプトとRunPod設定を同時に適用">✨ 適用＋設定${escapeHtml(activeProvHint)}</button>
+          <button type="button" class="btn btn-outline btn-xs btn-apply-textonly" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}', { applyRunpodParams: false })" title="RunPod設定を変更せずプロンプト文章のみ適用">文章のみ</button>
         </div>`
-      : `<button type="button" class="btn btn-primary btn-sm btn-apply-studio" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}')">✨ スタジオに適用${escapeHtml(activeProvHint)}</button>`;
+      : `<div class="vault-card-apply-row">
+          <button type="button" class="btn btn-primary btn-sm btn-apply-studio" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}')">✨ スタジオに適用${escapeHtml(activeProvHint)}</button>
+        </div>`;
     return `
       <div class="vault-card">
         <div class="vault-card-head">
@@ -28112,20 +28186,21 @@ function renderPromptVault() {
         ${sourceMemoHtml}
         ${variantTabsHtml}
         <div class="resizable-prompt-wrap">
-          <div class="vault-card-prompt resizable-prompt-box" id="vaultCardPrompt_${escapeAttr(item.id)}">${escapeHtml(displayPrompt)}</div>
+          <div class="vault-card-prompt resizable-prompt-box" data-resize-key="vault_en" id="vaultCardPrompt_${escapeAttr(item.id)}">${escapeHtml(displayPrompt)}</div>
           <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整">${gripSvg}</span>
         </div>
         ${memoHtml}
         <div class="vault-card-actions">
           ${applyRowHtml}
-          <button type="button" class="btn btn-secondary btn-xs" onclick="copyVaultPrompt('${escapeAttr(item.id)}')">📋 コピー</button>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="btn btn-outline btn-xs" style="flex:1;" onclick="openPromptVaultModal('${escapeAttr(item.id)}')">編集</button>
-            <button type="button" class="btn btn-danger btn-xs" style="flex:1;" onclick="requestDeleteVaultPrompt('${escapeAttr(item.id)}')">削除</button>
+          <div class="vault-card-secondary-row">
+            <button type="button" class="btn btn-secondary btn-xs" onclick="copyVaultPrompt('${escapeAttr(item.id)}')">📋 コピー</button>
+            <button type="button" class="btn btn-outline btn-xs" onclick="openPromptVaultModal('${escapeAttr(item.id)}')">編集</button>
+            <button type="button" class="btn btn-danger btn-xs" onclick="requestDeleteVaultPrompt('${escapeAttr(item.id)}')">削除</button>
           </div>
         </div>
       </div>`;
   }).join('');
+  if (typeof applySavedPromptBoxHeights === 'function') applySavedPromptBoxHeights(grid);
 }
 
 function switchVaultCardVariant(id, variantKey) {
@@ -28395,7 +28470,6 @@ function openPromptVaultModal(editId = null, prefill = null) {
   populateVaultModalRunpodEditor(initialRp, defaultRpEnabled);
   renderVaultQuickTagButtons();
   document.getElementById('promptVaultModal')?.classList.add('open');
-  setTimeout(() => (titleEl && !titleEl.value ? titleEl : enEl)?.focus(), 40);
 }
 
 function populateVaultModalRunpodEditor(rp, enabled) {
@@ -37444,20 +37518,21 @@ function renderTemplateLibrary() {
         <div style="margin-top:6px;" onclick="event.stopPropagation()">
           <div class="tpl-card-box-label">🇬🇧 英語プロンプト</div>
           <div class="resizable-prompt-wrap">
-            <div class="tpl-card-prompt resizable-prompt-box">${escapeHtml(previewEn)}</div>
+            <div class="tpl-card-prompt resizable-prompt-box" data-resize-key="tpl_en">${escapeHtml(previewEn)}</div>
             <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整">${gripSvg}</span>
           </div>
         </div>
         <div style="margin-top:6px;" onclick="event.stopPropagation()">
           <div class="tpl-card-box-label">🇯🇵 日本語訳</div>
           <div class="resizable-prompt-wrap">
-            <div class="tpl-card-ja resizable-prompt-box">${escapeHtml(jaText)}</div>
+            <div class="tpl-card-ja resizable-prompt-box" data-resize-key="tpl_ja">${escapeHtml(jaText)}</div>
             <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整">${gripSvg}</span>
           </div>
         </div>
       </div>
     `;
   }).join('');
+  if (typeof applySavedPromptBoxHeights === 'function') applySavedPromptBoxHeights(grid);
 }
 
 function assembleTemplatePrompt(tpl, valuesMap) {
@@ -43838,6 +43913,108 @@ function handleTemplateCardClick(ev, tplId) {
   openTemplateFillModal(tplId);
 }
 
+const PROMPT_BOX_HEIGHTS_STORAGE_KEY = 'sc_promptBoxHeights';
+
+function loadSavedPromptBoxHeights() {
+  try {
+    const raw = typeof safeGetLS === 'function'
+      ? safeGetLS(PROMPT_BOX_HEIGHTS_STORAGE_KEY, '')
+      : (localStorage.getItem(PROMPT_BOX_HEIGHTS_STORAGE_KEY) || '');
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+  } catch (_) {
+    return {};
+  }
+}
+
+function savePromptBoxHeight(key, heightPx) {
+  if (!key) return;
+  const h = Math.round(Number(heightPx));
+  if (!Number.isFinite(h) || h < 48 || h > 480) return;
+  const map = loadSavedPromptBoxHeights();
+  if (map[key] === h) return;
+  map[key] = h;
+  try {
+    if (typeof safeSetLS === 'function') {
+      safeSetLS(PROMPT_BOX_HEIGHTS_STORAGE_KEY, JSON.stringify(map));
+    } else {
+      localStorage.setItem(PROMPT_BOX_HEIGHTS_STORAGE_KEY, JSON.stringify(map));
+    }
+  } catch (_) {}
+}
+
+function resolvePromptBoxResizeKey(el) {
+  if (!el) return '';
+  if (el.dataset && el.dataset.resizeKey) return el.dataset.resizeKey;
+  if (el.classList.contains('vault-card-prompt')) return 'vault_en';
+  if (el.classList.contains('vault-card-memo')) return 'vault_ja';
+  if (el.classList.contains('tpl-card-prompt')) return 'tpl_en';
+  if (el.classList.contains('tpl-card-ja')) return 'tpl_ja';
+  return '';
+}
+
+function applySavedPromptBoxHeights(root = document) {
+  const map = loadSavedPromptBoxHeights();
+  if (!map || !Object.keys(map).length) return;
+  const scope = root && root.querySelectorAll ? root : document;
+  scope.querySelectorAll('[data-resize-key]').forEach((el) => {
+    const key = el.dataset.resizeKey;
+    const saved = Number(map[key]);
+    if (Number.isFinite(saved) && saved >= 48 && saved <= 480) {
+      el.style.height = saved + 'px';
+      if (el.classList.contains('resizable-prompt-box')) {
+        el.style.maxHeight = 'none';
+      }
+    }
+  });
+}
+
+function initStudioTextareaHeightPersistence() {
+  if (window._studioTextareaHeightPersistenceInit) return;
+  window._studioTextareaHeightPersistenceInit = true;
+  const ids = ['scenePromptInput', 'optimizedEnglishPromptInput', 'negativePromptInput', 'vaultGenKeywordsInput'];
+  const persistEl = (el) => {
+    if (!el || !el.dataset || !el.dataset.resizeKey) return;
+    const inlineH = parseInt(el.style.height, 10);
+    const rectH = Math.round(el.getBoundingClientRect().height);
+    const h = Number.isFinite(inlineH) && inlineH >= 48 ? inlineH : rectH;
+    if (h >= 48 && h <= 480 && rectH > 0) {
+      savePromptBoxHeight(el.dataset.resizeKey, h);
+    }
+  };
+
+  ids.forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    let lastInlineH = el.style.height || '';
+    const onResizeDone = () => {
+      if (el.style.height && el.style.height !== lastInlineH) {
+        lastInlineH = el.style.height;
+        persistEl(el);
+      }
+    };
+    el.addEventListener('pointerup', onResizeDone);
+    el.addEventListener('mouseup', onResizeDone);
+    el.addEventListener('touchend', onResizeDone);
+    if (typeof ResizeObserver === 'function') {
+      let timer = null;
+      const ro = new ResizeObserver(() => {
+        if (!el.style.height) return;
+        const h = parseInt(el.style.height, 10);
+        if (!Number.isFinite(h) || h < 48 || h > 480) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          lastInlineH = el.style.height;
+          persistEl(el);
+        }, 120);
+      });
+      ro.observe(el);
+    }
+  });
+  applySavedPromptBoxHeights(document);
+}
+
 function initPromptBoxResizeHandlers() {
   if (window._promptBoxResizeInitialized) return;
   window._promptBoxResizeInitialized = true;
@@ -43859,9 +44036,11 @@ function initPromptBoxResizeHandlers() {
     dragState = {
       grip,
       box,
+      resizeKey: resolvePromptBoxResizeKey(box),
       pointerId: e.pointerId,
       startY: e.clientY,
-      startH: Math.round(box.getBoundingClientRect().height)
+      startH: Math.round(box.getBoundingClientRect().height),
+      lastH: Math.round(box.getBoundingClientRect().height)
     };
   }, { passive: false });
 
@@ -43870,6 +44049,7 @@ function initPromptBoxResizeHandlers() {
     e.preventDefault();
     const delta = e.clientY - dragState.startY;
     const nextH = Math.max(48, Math.min(480, Math.round(dragState.startH + delta)));
+    dragState.lastH = nextH;
     dragState.box.style.height = nextH + 'px';
     dragState.box.style.maxHeight = 'none';
   }, { passive: false });
@@ -43879,12 +44059,24 @@ function initPromptBoxResizeHandlers() {
     if (e && e.pointerId != null && e.pointerId !== dragState.pointerId) return;
     try { dragState.grip.releasePointerCapture(dragState.pointerId); } catch (_) {}
     dragState.grip.classList.remove('is-dragging');
+    const key = dragState.resizeKey;
+    const finalH = dragState.lastH;
+    if (key && Number.isFinite(finalH) && finalH >= 48 && finalH <= 480) {
+      savePromptBoxHeight(key, finalH);
+      document.querySelectorAll(`[data-resize-key="${key}"]`).forEach((sibling) => {
+        sibling.style.height = finalH + 'px';
+        if (sibling.classList.contains('resizable-prompt-box')) {
+          sibling.style.maxHeight = 'none';
+        }
+      });
+    }
     dragState = null;
     window._promptResizeJustEndedAt = Date.now();
   };
 
   document.addEventListener('pointerup', endDrag);
   document.addEventListener('pointercancel', endDrag);
+  initStudioTextareaHeightPersistence();
 }
 
 // Item 4: Direct Inpaint launch from Image Editor (bakes current non-destructive adjustments)
@@ -44388,9 +44580,7 @@ function beauty_syncPulidGuidanceUI() {
   if (num) { num.value = pg.toFixed(1); num.disabled = !isActive; }
   if (box) box.classList.toggle('is-inactive', !isActive);
   if (badge) {
-    badge.textContent = isActive
-      ? `PuLID専用 Guidance ${pg.toFixed(1)} 適用中`
-      : 'OFF（通常のGuidanceを参照）';
+    badge.textContent = isActive ? '適用中' : 'OFF';
   }
   if (note) {
     note.textContent = isActive
