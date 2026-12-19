@@ -3692,8 +3692,9 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.74rem;
     color: #e2e8f0;
-    line-height: 1.5;
-    max-height: 112px;
+    line-height: 1.48;
+    height: 68px;
+    min-height: 56px;
     overflow-y: auto;
     white-space: pre-wrap;
     word-break: break-word;
@@ -3707,6 +3708,9 @@
     background: rgba(28, 36, 54, 0.45);
     border-radius: 6px;
     padding: 6px 8px;
+    height: 64px;
+    min-height: 56px;
+    overflow-y: auto;
   }
   .vault-tag-row {
     display: flex;
@@ -8723,26 +8727,35 @@ textarea.input-field {
   .resizable-prompt-box {
     overflow-y: auto;
     padding-bottom: 22px !important;
-    min-height: 48px;
+    min-height: 56px;
+    box-sizing: border-box;
+  }
+  .resizable-prompt-wrap textarea.form-textarea {
+    display: block;
+    width: 100%;
+    resize: none !important;
+    min-height: 56px;
+    padding-bottom: 24px;
     box-sizing: border-box;
   }
   .prompt-resize-grip {
     position: absolute;
     right: 2px;
     bottom: 2px;
-    width: 24px;
-    height: 24px;
+    width: 30px;
+    height: 28px;
     display: flex;
     align-items: flex-end;
     justify-content: flex-end;
-    padding: 4px;
+    padding: 5px;
     cursor: ns-resize;
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
-    z-index: 4;
-    border-radius: 4px;
-    color: rgba(148, 163, 184, 0.72);
+    z-index: 6;
+    border-radius: 5px;
+    color: rgba(148, 163, 184, 0.82);
+    background: linear-gradient(135deg, transparent 45%, rgba(15, 23, 42, 0.55) 100%);
   }
   .prompt-resize-grip:hover,
   .prompt-resize-grip.is-dragging {
@@ -10288,7 +10301,10 @@ textarea.input-field {
         <div class="vault-gen-body">
           <div>
             <label class="vault-gen-label" for="vaultGenKeywordsInput">キーワード・イメージメモ（日本語・箇条書きOK）</label>
-            <textarea id="vaultGenKeywordsInput" class="form-textarea" data-resize-key="vault_gen_kw" style="min-height:56px;" placeholder="例：雨の夜の渋谷、サイバーパンク、透明な傘を持つ女性、ネオン反射"></textarea>
+            <div class="resizable-prompt-wrap">
+              <textarea id="vaultGenKeywordsInput" class="form-textarea" data-resize-key="vault_gen_kw" style="min-height:56px; height:72px;" placeholder="例：雨の夜の渋谷、サイバーパンク、透明な傘を持つ女性、ネオン反射"></textarea>
+              <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+            </div>
           </div>
 
           <div class="vault-gen-info-note dismissible-tip" data-tip-id="tip_vault_4prov">
@@ -10824,7 +10840,10 @@ textarea.input-field {
               </div>
               <button type="button" id="clearScenePromptBtn" class="btn btn-outline btn-xs prompt-clear-btn" onclick="clearPromptField('scenePromptInput')" title="プロンプト入力をクリア">× クリア</button>
             </div>
-            <textarea id="scenePromptInput" class="form-textarea" data-resize-key="studio_ja" style="min-height:56px;" placeholder="例：雨上がりの渋谷の裏通り、水たまりに映るネオン、傘をさす後ろ姿 / 朝焼けの富士山と湖面の逆さ富士" oninput="updatePromptPreview()"></textarea>
+            <div class="resizable-prompt-wrap">
+              <textarea id="scenePromptInput" class="form-textarea" data-resize-key="studio_ja" style="min-height:56px;" placeholder="例：雨上がりの渋谷の裏通り、水たまりに映るネオン、傘をさす後ろ姿 / 朝焼けの富士山と湖面の逆さ富士" oninput="updatePromptPreview()"></textarea>
+              <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+            </div>
 
             <div class="en-opt-action-row">
               <div class="en-opt-action-left">
@@ -10861,7 +10880,10 @@ textarea.input-field {
                 <div class="prompt-input-toolbar">
                   <span id="optimizedEnglishPromptCharCount" class="prompt-char-count">0文字（入力時は自動でこちらを優先送信）</span>
                 </div>
-                <textarea id="optimizedEnglishPromptInput" class="form-textarea" data-resize-key="studio_en" style="min-height:56px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" placeholder="「✨ 最適化して英語化」を押すと、選択中プロバイダ向けの英語プロンプトがここに入ります。手動編集もそのまま送信されます。" oninput="onOptimizedEnglishPromptInput()"></textarea>
+                <div class="resizable-prompt-wrap">
+                  <textarea id="optimizedEnglishPromptInput" class="form-textarea" data-resize-key="studio_en" style="min-height:56px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" placeholder="「✨ 最適化して英語化」を押すと、選択中プロバイダ向けの英語プロンプトがここに入ります。手動編集もそのまま送信されます。" oninput="onOptimizedEnglishPromptInput()"></textarea>
+                  <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+                </div>
                 <div id="enOptFilenameBar" class="en-opt-filename-bar">
                   <span>📁 自動ファイル名:</span>
                   <span id="enOptFilenameVal" class="en-opt-filename-val"></span>
@@ -11043,7 +11065,10 @@ textarea.input-field {
                 <span id="negativePromptCharCount" class="prompt-char-count">0文字</span>
                 <button type="button" id="clearNegPromptBtn" class="btn btn-outline btn-xs prompt-clear-btn" onclick="clearPromptField('negativePromptInput')" title="ネガティブプロンプトをクリア">× クリア</button>
               </div>
-              <textarea id="negativePromptInput" class="form-textarea" data-resize-key="studio_neg" style="min-height:56px;" placeholder="例：文字、UI、アイコン、ステータスバー、余計な人物、透かし、ぼやけ" oninput="updatePromptPreview()"></textarea>
+              <div class="resizable-prompt-wrap">
+                <textarea id="negativePromptInput" class="form-textarea" data-resize-key="studio_neg" style="min-height:56px;" placeholder="例：文字、UI、アイコン、ステータスバー、余計な人物、透かし、ぼやけ" oninput="updatePromptPreview()"></textarea>
+                <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+              </div>
             </details>
 
             <div id="seedControlRow" class="seed-control-row is-unlocked">
@@ -11492,8 +11517,8 @@ textarea.input-field {
           </div>
         </div>
 
-        <div class="meta-pill-row">
-          <span id="studioImageMeta">出力待機中</span>
+        <div id="studioMetaPillRow" class="meta-pill-row" style="display:none;">
+          <span id="studioImageMeta"></span>
           <span id="studioProviderMeta" style="font-size:0.7rem;"></span>
         </div>
 
@@ -11506,29 +11531,31 @@ textarea.input-field {
           <div id="sessionHistoryStrip" class="session-history-strip"></div>
         </div>
 
-        <div class="control-row" style="margin-bottom:10px;">
-          <label>保存カテゴリ</label>
-          <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openCategoryModal('studio')">
-            <span id="studioSaveCatLabel">PC壁紙</span>
-            <span class="caret">▾</span>
-          </button>
-        </div>
+        <div id="studioResultControlsWrap" style="display:none;">
+          <div class="control-row" style="margin-bottom:10px;">
+            <label>保存カテゴリ</label>
+            <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openCategoryModal('studio')">
+              <span id="studioSaveCatLabel">PC壁紙</span>
+              <span class="caret">▾</span>
+            </button>
+          </div>
 
-        <div class="btn-grid-2">
-          <button type="button" id="openInEditorBtn" class="btn btn-accent" onclick="openCurrentStudioInEditor()" disabled>画像編集で開く</button>
-          <button type="button" id="saveGalleryBtn" class="btn btn-primary" onclick="saveCurrentToGallery(false)" disabled>ギャラリー新規保存</button>
-          <button type="button" id="copyStudioBtn" class="btn btn-secondary" onclick="copyCurrentImage()" disabled>クリップボードコピー</button>
-          <button type="button" id="shareStudioBtn" class="btn btn-outline" onclick="shareCurrentImage()" disabled>OS共有</button>
-          <button type="button" id="savePngBtn" class="btn btn-outline" onclick="downloadCurrentImage('png')" disabled>PNG保存</button>
-          <button type="button" id="saveJpgBtn" class="btn btn-outline" onclick="downloadCurrentImage('jpg')" disabled>JPG保存</button>
-          <button type="button" id="setRef2StudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsStyleRef()" disabled>🎨 画風にセット</button>
-          <button type="button" id="setRefStudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsSubjectRef()" disabled>👤 キャラ固定にセット</button>
-          <button type="button" id="refineStudioBtn" class="btn btn-accent" onclick="openRefinePanelFromStudio()" disabled title="現在のプレビュー画像を1K〜8K（異プロバイダ含む）で高解像度清書">★ 高解像度清書</button>
-          <button type="button" id="upscaleStudioBtn" class="btn btn-accent upscale-launch-btn" onclick="openHybridUpscaleModal('studio')" disabled title="RunPod / fal.ai / Gemini (Nano Banana 3) 対応">⬆ アップスケール</button>
-          <button type="button" id="inpaintStudioBtn" class="btn btn-accent" onclick="openInpaintModal('studio')" disabled>🖌 部分修正</button>
-          <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
-          <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" onclick="sendCurrentToStampFlow()" disabled>StampFlowへ送る</button>
-          <button type="button" id="nb3Layer_openFromStudioBtn" class="btn btn-outline nb3Layer_launchBtn" onclick="nb3Layer_openModal('studio')" title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
+          <div class="btn-grid-2">
+            <button type="button" id="openInEditorBtn" class="btn btn-accent" onclick="openCurrentStudioInEditor()" disabled>画像編集で開く</button>
+            <button type="button" id="saveGalleryBtn" class="btn btn-primary" onclick="saveCurrentToGallery(false)" disabled>ギャラリー新規保存</button>
+            <button type="button" id="copyStudioBtn" class="btn btn-secondary" onclick="copyCurrentImage()" disabled>クリップボードコピー</button>
+            <button type="button" id="shareStudioBtn" class="btn btn-outline" onclick="shareCurrentImage()" disabled>OS共有</button>
+            <button type="button" id="savePngBtn" class="btn btn-outline" onclick="downloadCurrentImage('png')" disabled>PNG保存</button>
+            <button type="button" id="saveJpgBtn" class="btn btn-outline" onclick="downloadCurrentImage('jpg')" disabled>JPG保存</button>
+            <button type="button" id="setRef2StudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsStyleRef()" disabled>🎨 画風にセット</button>
+            <button type="button" id="setRefStudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsSubjectRef()" disabled>👤 キャラ固定にセット</button>
+            <button type="button" id="refineStudioBtn" class="btn btn-accent" onclick="openRefinePanelFromStudio()" disabled title="現在のプレビュー画像を1K〜8K（異プロバイダ含む）で高解像度清書">★ 高解像度清書</button>
+            <button type="button" id="upscaleStudioBtn" class="btn btn-accent upscale-launch-btn" onclick="openHybridUpscaleModal('studio')" disabled title="RunPod / fal.ai / Gemini (Nano Banana 3) 対応">⬆ アップスケール</button>
+            <button type="button" id="inpaintStudioBtn" class="btn btn-accent" onclick="openInpaintModal('studio')" disabled>🖌 部分修正</button>
+            <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
+            <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" onclick="sendCurrentToStampFlow()" disabled>StampFlowへ送る</button>
+            <button type="button" id="nb3Layer_openFromStudioBtn" class="btn btn-outline nb3Layer_launchBtn" onclick="nb3Layer_openModal('studio')" disabled title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
+          </div>
         </div>
       </div>
     </div>
@@ -13317,11 +13344,17 @@ textarea.input-field {
     </div>
     <div style="margin-bottom:10px;">
       <label for="vaultPromptEnInput" id="vaultPromptEnLabel" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">英語プロンプト（本体・必須）</label>
-      <textarea id="vaultPromptEnInput" class="form-textarea" style="min-height:110px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" placeholder="英語プロンプトを貼り付けまたは入力…" oninput="onVaultModalPromptEnInput()"></textarea>
+      <div class="resizable-prompt-wrap">
+        <textarea id="vaultPromptEnInput" class="form-textarea" data-resize-key="modal_en" style="min-height:56px; height:116px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" placeholder="英語プロンプトを貼り付けまたは入力…" oninput="onVaultModalPromptEnInput()"></textarea>
+        <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+      </div>
     </div>
     <div style="margin-bottom:10px;">
       <label for="vaultMemoJaInput" id="vaultMemoJaLabel" style="font-size:0.76rem; font-weight:700; color:#93c5fd; display:block; margin-bottom:4px;">🇯🇵 日本語訳（英語プロンプトの忠実な翻訳・任意）</label>
-      <textarea id="vaultMemoJaInput" class="form-textarea" style="min-height:74px;" placeholder="英語プロンプトに対応する日本語訳を入力…" oninput="onVaultModalMemoJaInput()"></textarea>
+      <div class="resizable-prompt-wrap">
+        <textarea id="vaultMemoJaInput" class="form-textarea" data-resize-key="modal_ja" style="min-height:56px; height:84px;" placeholder="英語プロンプトに対応する日本語訳を入力…" oninput="onVaultModalMemoJaInput()"></textarea>
+        <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+      </div>
     </div>
     <div style="margin-bottom:10px;">
       <label for="vaultSourceMemoInput" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">📝 元のキーワード・メモ（任意）</label>
@@ -23266,7 +23299,7 @@ function updateStudioButtons() {
   const has = !!(appState.currentResult && appState.currentResult.dataUrl);
   const hasDrafts = !!(appState.draftGrid && appState.draftGrid.items && appState.draftGrid.items.length > 0);
   const busy = appState.isBusy;
-  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'setRef2StudioBtn', 'refineStudioBtn', 'upscaleStudioBtn', 'inpaintStudioBtn', 'studioImg2PromptBtn', 'sendStampFlowBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn'];
+  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'setRef2StudioBtn', 'refineStudioBtn', 'upscaleStudioBtn', 'inpaintStudioBtn', 'studioImg2PromptBtn', 'sendStampFlowBtn', 'nb3Layer_openFromStudioBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn'];
   ids.forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = !has;
@@ -24353,23 +24386,32 @@ function handleAdjustCanvasClick(e) {
 function renderStudioPreviewStage() {
   const previewImg = document.getElementById('studioPreviewImg');
   const emptyEl = document.getElementById('studioEmpty');
+  const metaRowEl = document.getElementById('studioMetaPillRow');
   const metaEl = document.getElementById('studioImageMeta');
   const provEl = document.getElementById('studioProviderMeta');
+  const controlsWrap = document.getElementById('studioResultControlsWrap');
   const stage = document.getElementById('studioPreviewStage');
 
-  const r = appState.currentResult;
+  const r = appState && appState.currentResult ? appState.currentResult : null;
   if (!r || !r.dataUrl) {
-    if (previewImg) previewImg.style.display = 'none';
+    if (previewImg) {
+      previewImg.style.display = 'none';
+      previewImg.removeAttribute('src');
+    }
     if (stage) stage.classList.remove('checkerboard-bg');
     if (emptyEl) emptyEl.style.display = 'block';
-    if (metaEl) metaEl.textContent = '出力待機中';
+    if (metaRowEl) metaRowEl.style.display = 'none';
+    if (metaEl) metaEl.textContent = '';
     if (provEl) provEl.textContent = '';
-    applyAspectToPreviewStage();
-    updateStudioButtons();
+    if (controlsWrap) controlsWrap.style.display = 'none';
+    if (typeof applyAspectToPreviewStage === 'function') applyAspectToPreviewStage();
+    if (typeof updateStudioButtons === 'function') updateStudioButtons();
     return;
   }
 
   if (emptyEl) emptyEl.style.display = 'none';
+  if (metaRowEl) metaRowEl.style.display = 'flex';
+  if (controlsWrap) controlsWrap.style.display = 'block';
   if (previewImg) {
     previewImg.src = r.dataUrl;
     previewImg.style.display = 'block';
@@ -24381,7 +24423,10 @@ function renderStudioPreviewStage() {
     }
     stage.classList.toggle('checkerboard-bg', !!r.isTransparent);
   }
-  if (metaEl) metaEl.textContent = `${r.width}×${r.height}px (${r.aspectId || 'IMG'}${r.isTransparent ? '・🏁透過PNG' : ''})`;
+  if (metaEl) {
+    const dimText = (r.width && r.height) ? `${r.width}×${r.height}px` : '生成完了';
+    metaEl.textContent = `${dimText} (${r.aspectId || 'IMG'}${r.isTransparent ? '・🏁透過PNG' : ''})`;
+  }
   const rpGuidLabel = (typeof r.runpodGuidance === 'number')
     ? `Guidance:${r.runpodGuidance.toFixed(1)}(${r.runpodGuidanceMode === 'pulid' ? 'PuLID専用' : '通常'})`
     : '';
@@ -24393,7 +24438,7 @@ function renderStudioPreviewStage() {
   if (provEl) provEl.textContent = [r.refined ? '★清書済' : '', r.provider, r.model, rpGuidLabel, seedMetaText].filter(Boolean).join(' / ');
   const pLbl = document.getElementById('previewRatioLabel');
   if (pLbl) pLbl.textContent = r.aspectId || 'IMG';
-  updateStudioButtons();
+  if (typeof updateStudioButtons === 'function') updateStudioButtons();
 }
 
 function renderEditorPreviewStage() {
@@ -28200,7 +28245,7 @@ function renderPromptVault() {
         </div>
       </div>`;
   }).join('');
-  if (typeof applySavedPromptBoxHeights === 'function') applySavedPromptBoxHeights(grid);
+  if (typeof applySavedPromptBoxHeights === 'function') applySavedPromptBoxHeights(container);
 }
 
 function switchVaultCardVariant(id, variantKey) {
@@ -28469,7 +28514,9 @@ function openPromptVaultModal(editId = null, prefill = null) {
         : captureCurrentRunpodParams((prefill && prefill.sourceScreen) || 'studio'));
   populateVaultModalRunpodEditor(initialRp, defaultRpEnabled);
   renderVaultQuickTagButtons();
-  document.getElementById('promptVaultModal')?.classList.add('open');
+  const modalEl = document.getElementById('promptVaultModal');
+  modalEl?.classList.add('open');
+  if (typeof applySavedPromptBoxHeights === 'function') applySavedPromptBoxHeights(modalEl || document);
 }
 
 function populateVaultModalRunpodEditor(rp, enabled) {
@@ -29185,9 +29232,16 @@ function switchView(viewName, opts = {}) {
   document.querySelectorAll('[data-view]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.view === viewName);
   });
-  if (viewName === 'studio') updateProviderStudioUI();
+  if (viewName === 'studio') {
+    updateProviderStudioUI();
+    if (typeof applySavedPromptBoxHeights === 'function') applySavedPromptBoxHeights(document.getElementById('view-studio') || document);
+  }
   if (viewName === 'editor') renderEditorPreviewStage();
-  if (viewName === 'vault') { renderPromptVault(); renderTemplateLibrary(); }
+  if (viewName === 'vault') {
+    renderPromptVault();
+    renderTemplateLibrary();
+    if (typeof applySavedPromptBoxHeights === 'function') applySavedPromptBoxHeights(document.getElementById('view-vault') || document);
+  }
   if (viewName === 'gallery') renderGallery();
   updateGlobalBackButtonUI();
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -43914,58 +43968,120 @@ function handleTemplateCardClick(ev, tplId) {
 }
 
 const PROMPT_BOX_HEIGHTS_STORAGE_KEY = 'sc_promptBoxHeights';
+const PROMPT_BOX_MIN_VALID_HEIGHT = 40;
+const PROMPT_BOX_MIN_CLAMP_HEIGHT = 56;
+const PROMPT_BOX_MAX_CLAMP_HEIGHT = 480;
+const PROMPT_BOX_LS_KEY_MAP = {
+  vault_en: 'sf_lib_en_height',
+  vault_ja: 'sf_lib_ja_height',
+  modal_en: 'sf_modal_en_height',
+  modal_ja: 'sf_modal_ja_height',
+  studio_ja: 'sf_studio_ja_height',
+  studio_en: 'sf_studio_en_height',
+  studio_neg: 'sf_studio_neg_height',
+  vault_gen_kw: 'sf_vault_kw_height',
+  tpl_en: 'sf_tpl_en_height',
+  tpl_ja: 'sf_tpl_ja_height'
+};
 
 function loadSavedPromptBoxHeights() {
+  const result = {};
   try {
     const raw = typeof safeGetLS === 'function'
       ? safeGetLS(PROMPT_BOX_HEIGHTS_STORAGE_KEY, '')
       : (localStorage.getItem(PROMPT_BOX_HEIGHTS_STORAGE_KEY) || '');
-    if (!raw) return {};
-    const parsed = JSON.parse(raw);
-    return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
-  } catch (_) {
-    return {};
-  }
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        Object.keys(parsed).forEach((k) => {
+          const v = Math.round(Number(parsed[k]));
+          if (Number.isFinite(v) && v >= PROMPT_BOX_MIN_VALID_HEIGHT && v <= PROMPT_BOX_MAX_CLAMP_HEIGHT) {
+            result[k] = v;
+          }
+        });
+      }
+    }
+  } catch (_) {}
+  Object.keys(PROMPT_BOX_LS_KEY_MAP).forEach((key) => {
+    const lsKey = PROMPT_BOX_LS_KEY_MAP[key];
+    try {
+      const rawVal = typeof safeGetLS === 'function'
+        ? safeGetLS(lsKey, '')
+        : (localStorage.getItem(lsKey) || '');
+      const v = Math.round(Number(rawVal));
+      if (Number.isFinite(v) && v >= PROMPT_BOX_MIN_VALID_HEIGHT && v <= PROMPT_BOX_MAX_CLAMP_HEIGHT) {
+        result[key] = v;
+      }
+    } catch (_) {}
+  });
+  return result;
 }
 
 function savePromptBoxHeight(key, heightPx) {
-  if (!key) return;
+  if (!key) return false;
   const h = Math.round(Number(heightPx));
-  if (!Number.isFinite(h) || h < 48 || h > 480) return;
-  const map = loadSavedPromptBoxHeights();
-  if (map[key] === h) return;
-  map[key] = h;
+  // Guard: NEVER save hidden-tab 0px or <40px heights
+  if (!Number.isFinite(h) || h < PROMPT_BOX_MIN_VALID_HEIGHT || h > PROMPT_BOX_MAX_CLAMP_HEIGHT) return false;
+  const clamped = Math.max(PROMPT_BOX_MIN_CLAMP_HEIGHT, Math.min(PROMPT_BOX_MAX_CLAMP_HEIGHT, h));
+  const lsKey = PROMPT_BOX_LS_KEY_MAP[key];
   try {
+    if (lsKey) {
+      if (typeof safeSetLS === 'function') safeSetLS(lsKey, String(clamped));
+      else localStorage.setItem(lsKey, String(clamped));
+    }
+    const map = loadSavedPromptBoxHeights();
+    map[key] = clamped;
     if (typeof safeSetLS === 'function') {
       safeSetLS(PROMPT_BOX_HEIGHTS_STORAGE_KEY, JSON.stringify(map));
     } else {
       localStorage.setItem(PROMPT_BOX_HEIGHTS_STORAGE_KEY, JSON.stringify(map));
     }
   } catch (_) {}
+  return true;
 }
 
 function resolvePromptBoxResizeKey(el) {
   if (!el) return '';
   if (el.dataset && el.dataset.resizeKey) return el.dataset.resizeKey;
-  if (el.classList.contains('vault-card-prompt')) return 'vault_en';
-  if (el.classList.contains('vault-card-memo')) return 'vault_ja';
-  if (el.classList.contains('tpl-card-prompt')) return 'tpl_en';
-  if (el.classList.contains('tpl-card-ja')) return 'tpl_ja';
+  if (el.id === 'vaultPromptEnInput') return 'modal_en';
+  if (el.id === 'vaultMemoJaInput') return 'modal_ja';
+  if (el.id === 'scenePromptInput') return 'studio_ja';
+  if (el.id === 'optimizedEnglishPromptInput') return 'studio_en';
+  if (el.id === 'negativePromptInput') return 'studio_neg';
+  if (el.id === 'vaultGenKeywordsInput') return 'vault_gen_kw';
+  if (el.classList && el.classList.contains('vault-card-prompt')) return 'vault_en';
+  if (el.classList && el.classList.contains('vault-card-memo')) return 'vault_ja';
+  if (el.classList && el.classList.contains('tpl-card-prompt')) return 'tpl_en';
+  if (el.classList && el.classList.contains('tpl-card-ja')) return 'tpl_ja';
   return '';
 }
 
 function applySavedPromptBoxHeights(root = document) {
   const map = loadSavedPromptBoxHeights();
   if (!map || !Object.keys(map).length) return;
-  const scope = root && root.querySelectorAll ? root : document;
+  const scope = root && typeof root.querySelectorAll === 'function' ? root : document;
   scope.querySelectorAll('[data-resize-key]').forEach((el) => {
-    const key = el.dataset.resizeKey;
+    const key = resolvePromptBoxResizeKey(el);
     const saved = Number(map[key]);
-    if (Number.isFinite(saved) && saved >= 48 && saved <= 480) {
-      el.style.height = saved + 'px';
-      if (el.classList.contains('resizable-prompt-box')) {
+    if (Number.isFinite(saved) && saved >= PROMPT_BOX_MIN_VALID_HEIGHT && saved <= PROMPT_BOX_MAX_CLAMP_HEIGHT) {
+      const applied = Math.max(PROMPT_BOX_MIN_CLAMP_HEIGHT, Math.min(PROMPT_BOX_MAX_CLAMP_HEIGHT, Math.round(saved)));
+      el.style.height = applied + 'px';
+      if (el.classList && el.classList.contains('resizable-prompt-box')) {
         el.style.maxHeight = 'none';
       }
+    }
+  });
+}
+
+function syncSiblingPromptBoxHeights(key, heightPx) {
+  if (!key) return;
+  const h = Math.round(Number(heightPx));
+  if (!Number.isFinite(h) || h < PROMPT_BOX_MIN_VALID_HEIGHT || h > PROMPT_BOX_MAX_CLAMP_HEIGHT) return;
+  const applied = Math.max(PROMPT_BOX_MIN_CLAMP_HEIGHT, Math.min(PROMPT_BOX_MAX_CLAMP_HEIGHT, h));
+  document.querySelectorAll(`[data-resize-key="${key}"]`).forEach((sibling) => {
+    sibling.style.height = applied + 'px';
+    if (sibling.classList && sibling.classList.contains('resizable-prompt-box')) {
+      sibling.style.maxHeight = 'none';
     }
   });
 }
@@ -43973,14 +44089,26 @@ function applySavedPromptBoxHeights(root = document) {
 function initStudioTextareaHeightPersistence() {
   if (window._studioTextareaHeightPersistenceInit) return;
   window._studioTextareaHeightPersistenceInit = true;
-  const ids = ['scenePromptInput', 'optimizedEnglishPromptInput', 'negativePromptInput', 'vaultGenKeywordsInput'];
+  const ids = [
+    'scenePromptInput',
+    'optimizedEnglishPromptInput',
+    'negativePromptInput',
+    'vaultGenKeywordsInput',
+    'vaultPromptEnInput',
+    'vaultMemoJaInput'
+  ];
   const persistEl = (el) => {
-    if (!el || !el.dataset || !el.dataset.resizeKey) return;
+    if (!el) return;
+    const key = resolvePromptBoxResizeKey(el);
+    if (!key) return;
+    const rectH = Math.round(el.getBoundingClientRect ? el.getBoundingClientRect().height : 0);
+    const offsetH = Math.round(Number(el.offsetHeight || 0));
+    // Strict guard: do not save when hidden (display:none => 0px) or below 40px
+    if (rectH < PROMPT_BOX_MIN_VALID_HEIGHT || offsetH < PROMPT_BOX_MIN_VALID_HEIGHT) return;
     const inlineH = parseInt(el.style.height, 10);
-    const rectH = Math.round(el.getBoundingClientRect().height);
-    const h = Number.isFinite(inlineH) && inlineH >= 48 ? inlineH : rectH;
-    if (h >= 48 && h <= 480 && rectH > 0) {
-      savePromptBoxHeight(el.dataset.resizeKey, h);
+    const h = (Number.isFinite(inlineH) && inlineH >= PROMPT_BOX_MIN_VALID_HEIGHT) ? inlineH : rectH;
+    if (h >= PROMPT_BOX_MIN_VALID_HEIGHT && h <= PROMPT_BOX_MAX_CLAMP_HEIGHT) {
+      savePromptBoxHeight(key, h);
     }
   };
 
@@ -43997,20 +44125,6 @@ function initStudioTextareaHeightPersistence() {
     el.addEventListener('pointerup', onResizeDone);
     el.addEventListener('mouseup', onResizeDone);
     el.addEventListener('touchend', onResizeDone);
-    if (typeof ResizeObserver === 'function') {
-      let timer = null;
-      const ro = new ResizeObserver(() => {
-        if (!el.style.height) return;
-        const h = parseInt(el.style.height, 10);
-        if (!Number.isFinite(h) || h < 48 || h > 480) return;
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          lastInlineH = el.style.height;
-          persistEl(el);
-        }, 120);
-      });
-      ro.observe(el);
-    }
   });
   applySavedPromptBoxHeights(document);
 }
@@ -44021,11 +44135,38 @@ function initPromptBoxResizeHandlers() {
 
   let dragState = null;
 
+  const findResizableTarget = (grip) => {
+    const wrap = grip && grip.closest ? grip.closest('.resizable-prompt-wrap') : null;
+    if (!wrap) return null;
+    return wrap.querySelector('.resizable-prompt-box, textarea[data-resize-key], textarea');
+  };
+
+  const getStartHeight = (box) => {
+    const rectH = box && box.getBoundingClientRect ? Math.round(box.getBoundingClientRect().height) : 0;
+    if (rectH >= PROMPT_BOX_MIN_VALID_HEIGHT) return rectH;
+    const inlineH = parseInt(box && box.style ? box.style.height : '', 10);
+    if (Number.isFinite(inlineH) && inlineH >= PROMPT_BOX_MIN_VALID_HEIGHT) return inlineH;
+    return 68;
+  };
+
+  // Prevent Android Chrome touch scroll from hijacking drag on custom grips
+  document.addEventListener('touchstart', (e) => {
+    const grip = e.target && e.target.closest ? e.target.closest('.prompt-resize-grip') : null;
+    if (grip) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  document.addEventListener('touchmove', (e) => {
+    if (dragState) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
   document.addEventListener('pointerdown', (e) => {
     const grip = e.target && e.target.closest ? e.target.closest('.prompt-resize-grip') : null;
     if (!grip) return;
-    const wrap = grip.closest('.resizable-prompt-wrap');
-    const box = wrap ? wrap.querySelector('.resizable-prompt-box') : null;
+    const box = findResizableTarget(grip);
     if (!box) return;
 
     e.preventDefault();
@@ -44033,14 +44174,15 @@ function initPromptBoxResizeHandlers() {
     try { grip.setPointerCapture(e.pointerId); } catch (_) {}
     grip.classList.add('is-dragging');
 
+    const startH = getStartHeight(box);
     dragState = {
       grip,
       box,
       resizeKey: resolvePromptBoxResizeKey(box),
       pointerId: e.pointerId,
       startY: e.clientY,
-      startH: Math.round(box.getBoundingClientRect().height),
-      lastH: Math.round(box.getBoundingClientRect().height)
+      startH,
+      lastH: startH
     };
   }, { passive: false });
 
@@ -44048,10 +44190,12 @@ function initPromptBoxResizeHandlers() {
     if (!dragState || e.pointerId !== dragState.pointerId) return;
     e.preventDefault();
     const delta = e.clientY - dragState.startY;
-    const nextH = Math.max(48, Math.min(480, Math.round(dragState.startH + delta)));
+    const nextH = Math.max(PROMPT_BOX_MIN_CLAMP_HEIGHT, Math.min(PROMPT_BOX_MAX_CLAMP_HEIGHT, Math.round(dragState.startH + delta)));
     dragState.lastH = nextH;
     dragState.box.style.height = nextH + 'px';
-    dragState.box.style.maxHeight = 'none';
+    if (dragState.box.classList && dragState.box.classList.contains('resizable-prompt-box')) {
+      dragState.box.style.maxHeight = 'none';
+    }
   }, { passive: false });
 
   const endDrag = (e) => {
@@ -44061,14 +44205,9 @@ function initPromptBoxResizeHandlers() {
     dragState.grip.classList.remove('is-dragging');
     const key = dragState.resizeKey;
     const finalH = dragState.lastH;
-    if (key && Number.isFinite(finalH) && finalH >= 48 && finalH <= 480) {
+    if (key && Number.isFinite(finalH) && finalH >= PROMPT_BOX_MIN_VALID_HEIGHT && finalH <= PROMPT_BOX_MAX_CLAMP_HEIGHT) {
       savePromptBoxHeight(key, finalH);
-      document.querySelectorAll(`[data-resize-key="${key}"]`).forEach((sibling) => {
-        sibling.style.height = finalH + 'px';
-        if (sibling.classList.contains('resizable-prompt-box')) {
-          sibling.style.maxHeight = 'none';
-        }
-      });
+      syncSiblingPromptBoxHeights(key, finalH);
     }
     dragState = null;
     window._promptResizeJustEndedAt = Date.now();
