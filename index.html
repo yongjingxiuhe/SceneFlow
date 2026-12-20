@@ -10403,6 +10403,358 @@ textarea.input-field {
   justify-content: center;
 }
 
+
+    /* === Photobook Folders, Pagination, Multi-Select, Storage Monitor & PNG Offload === */
+    .gallery-storage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding: 9px 13px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(19, 25, 38, 0.92), rgba(15, 23, 42, 0.85));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .gallery-storage-stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      line-height: 1.45;
+    }
+    .gallery-storage-stats strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .gallery-storage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #7dd3fc;
+      font-size: 0.69rem;
+      font-weight: 600;
+    }
+    .gallery-storage-pill.is-exported {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.34);
+      color: #6ee7b7;
+    }
+    .gallery-storage-pill.is-warn {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #fcd34d;
+    }
+    .photobook-folder-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 2px 8px;
+      margin-bottom: 8px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pb-folder-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(19, 25, 38, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .pb-folder-chip:hover {
+      border-color: rgba(129, 140, 248, 0.45);
+      color: var(--text);
+    }
+    .pb-folder-chip.active {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(56, 189, 248, 0.18));
+      border-color: rgba(129, 140, 248, 0.68);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(99, 102, 241, 0.18);
+    }
+    .pb-folder-chip .pb-count {
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+    }
+    .pb-folder-chip.pb-folder-add-btn {
+      border-style: dashed;
+      border-color: rgba(56, 189, 248, 0.42);
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.06);
+    }
+    .photobook-folder-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: rgba(19, 25, 38, 0.78);
+      border: 1px solid rgba(99, 102, 241, 0.24);
+    }
+    .pb-action-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .pb-action-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pb-action-sub {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+    .pb-action-btns {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .gallery-multiselect-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .gallery-multiselect-info {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #a7f3d0;
+    }
+    .gallery-multiselect-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .scene-card.multi-mode {
+      cursor: pointer;
+    }
+    .scene-card.multi-selected {
+      border-color: #10b981 !important;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.38);
+    }
+    .multi-select-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 6;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(11, 15, 25, 0.78);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+    }
+    .multi-select-badge.is-checked {
+      background: #10b981;
+      border-color: #34d399;
+      color: #042f2e;
+    }
+    .exported-badge {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      z-index: 4;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(6, 78, 59, 0.9);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #6ee7b7;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+    .gallery-lazy-img {
+      background: rgba(15, 23, 42, 0.65);
+      transition: opacity 0.18s ease;
+    }
+    .gallery-lazy-img.is-loading {
+      opacity: 0.25;
+    }
+    .gallery-pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin: 12px 0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(19, 25, 38, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .gallery-page-info {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .offload-summary-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .offload-summary-box strong {
+      color: var(--text);
+    }
+    .offload-progress-wrap {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .offload-progress-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-bottom: 6px;
+    }
+    .offload-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .offload-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      transition: width 0.14s ease;
+    }
+    .offload-part-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 44vh;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+    .offload-part-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(19, 25, 38, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .offload-part-card.is-done {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(6, 78, 59, 0.22);
+    }
+    .offload-part-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .offload-part-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .offload-part-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .offload-cleanup-banner {
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.36);
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .offload-cleanup-banner p {
+      margin: 0;
+      font-size: 0.74rem;
+      line-height: 1.5;
+      color: #fde68a;
+    }
+    .pb-folder-choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 48vh;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+    .pb-folder-choice-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(19, 25, 38, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .pb-folder-choice-btn.active {
+      border-color: rgba(99, 102, 241, 0.72);
+      background: rgba(99, 102, 241, 0.22);
+    }
+    .pb-folder-choice-btn small {
+      color: var(--text-muted);
+      font-size: 0.71rem;
+      font-weight: 500;
+    }
 </style>
 </head>
 <body>
@@ -10559,6 +10911,17 @@ textarea.input-field {
 
   <!-- ==================== VIEW 1: GALLERY ==================== -->
   <section id="view-gallery" class="view">
+    <div id="galleryStorageBar" class="gallery-storage-bar">
+      <div class="gallery-storage-stats" id="galleryStorageStatsText">
+        <span>💾 全0枚 / うち退避済 0枚 / 使用量 約0MB</span>
+      </div>
+      <div class="pb-action-btns" id="galleryStorageQuickActions"></div>
+    </div>
+
+    <div id="photobookFolderBar" class="photobook-folder-bar" aria-label="写真集フォルダ一覧"></div>
+
+    <div id="photobookFolderActionBar" class="photobook-folder-actions" style="display:none;"></div>
+
     <div class="toolbar">
       <div class="tab-group" id="galleryCatTabs">
         <button type="button" class="tab-btn active" data-cat="all" onclick="setGalleryCategory('all')">すべて <span id="galleryCountAll"></span></button>
@@ -10571,15 +10934,30 @@ textarea.input-field {
       </div>
       <div class="filter-right">
         <div class="search-box">
-          <input type="text" id="gallerySearchInput" placeholder="プロンプト・名前で検索…" oninput="renderGallery()">
+          <input type="text" id="gallerySearchInput" placeholder="プロンプト・名前で検索…" oninput="onGalleryFilterChanged()">
         </div>
         <button type="button" class="trigger-btn" onclick="openSortModal()" title="並び順を変更">
           <span id="sortTriggerLabel">新しい順</span>
           <span class="caret">▾</span>
         </button>
+        <button type="button" id="galleryMultiSelectToggleBtn" class="trigger-btn" onclick="toggleGalleryMultiSelectMode()" title="複数画像を選択してフォルダ移動やPNG一括退避">
+          <span id="galleryMultiSelectToggleLabel">☑ 複数選択</span>
+        </button>
         <button type="button" id="galleryCompareToggleBtn" class="trigger-btn gallery-compare-toggle-btn" onclick="toggleGalleryCompareMode()" title="2枚の画像をA/Bスライダーで比較">
           <span id="galleryCompareToggleLabel">⇄ 2枚比較</span>
         </button>
+      </div>
+    </div>
+
+    <div id="galleryMultiSelectBar" class="gallery-multiselect-bar" style="display:none;">
+      <div class="gallery-multiselect-info" id="galleryMultiSelectInfo">選択中: 0枚</div>
+      <div class="gallery-multiselect-actions">
+        <button type="button" class="btn btn-outline btn-xs" onclick="selectAllOnGalleryPage()">このページ全選択</button>
+        <button type="button" class="btn btn-outline btn-xs" onclick="clearGalleryMultiSelection()">選択解除</button>
+        <button type="button" id="galleryMultiMoveBtn" class="btn btn-secondary btn-xs" onclick="openPhotobookFolderPickerModal('move_selected')" disabled>📁 フォルダへ移動</button>
+        <button type="button" id="galleryMultiOffloadBtn" class="btn btn-primary btn-xs" onclick="openPngOffloadModal('selected')" disabled>📦 PNG一括退避</button>
+        <button type="button" id="galleryMultiDeleteBtn" class="btn btn-danger btn-xs" onclick="deleteSelectedGalleryScenes()" disabled>🗑 選択削除</button>
+        <button type="button" class="btn btn-outline btn-xs" onclick="toggleGalleryMultiSelectMode(false)">終了</button>
       </div>
     </div>
 
@@ -10592,7 +10970,9 @@ textarea.input-field {
       </div>
     </div>
 
+    <div id="galleryPaginationTop" class="gallery-pagination-bar" style="display:none;"></div>
     <div id="galleryGrid" class="gallery-grid"></div>
+    <div id="galleryPaginationBottom" class="gallery-pagination-bar" style="display:none;"></div>
   </section>
 
   <!-- ==================== VIEW 2: STUDIO ==================== -->
@@ -11713,10 +12093,17 @@ textarea.input-field {
         </div>
 
         <div id="studioResultControlsWrap" style="display:none;">
-          <div class="control-row" style="margin-bottom:10px;">
+          <div class="control-row" style="margin-bottom:8px;">
             <label>保存カテゴリ</label>
             <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openCategoryModal('studio')">
               <span id="studioSaveCatLabel">PC壁紙</span>
+              <span class="caret">▾</span>
+            </button>
+          </div>
+          <div class="control-row" style="margin-bottom:10px;">
+            <label>保存先フォルダ</label>
+            <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openPhotobookFolderPickerModal('studio')">
+              <span id="studioSaveFolderLabel">🖼 通常ギャラリー</span>
               <span class="caret">▾</span>
             </button>
           </div>
@@ -12593,10 +12980,17 @@ textarea.input-field {
               <span id="editorProviderMeta" style="font-size:0.7rem;"></span>
             </div>
 
-            <div class="control-row" style="margin-bottom:10px;">
+            <div class="control-row" style="margin-bottom:8px;">
               <label>保存カテゴリ</label>
               <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openCategoryModal('editor')">
                 <span id="editorSaveCatLabel">PC壁紙</span>
+                <span class="caret">▾</span>
+              </button>
+            </div>
+            <div class="control-row" style="margin-bottom:10px;">
+              <label>保存先フォルダ</label>
+              <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openPhotobookFolderPickerModal('editor')">
+                <span id="editorSaveFolderLabel">🖼 通常ギャラリー</span>
                 <span class="caret">▾</span>
               </button>
             </div>
@@ -13051,7 +13445,7 @@ textarea.input-field {
 
         <h3><span>JSONバックアップ / 復元</span></h3>
         <p style="font-size:0.76rem; color:var(--text-muted); margin-top:0; line-height:1.5;">
-          ギャラリー画像・マイキャラ・お気に入り・カスタムチップ・モデル設定・プロバイダ設定をJSONで書き出し／復元できます。（APIキーは含まれません）
+          設定・写真集フォルダ定義・ギャラリーメタ情報・マイキャラ・お気に入り・カスタムチップを軽量JSON（画像バイナリ非埋込）で書き出し／復元できます。（原寸PNGはギャラリーの「PNG一括退避」をご利用ください／旧形式JSONの復元にも対応）
         </p>
         <label class="myChar_backupOption" for="myChar_backupIncludeToggle">
           <input type="checkbox" id="myChar_backupIncludeToggle" checked>
@@ -13145,10 +13539,17 @@ textarea.input-field {
       <input type="text" id="detailNameInput" class="form-input" style="padding:5px 8px; font-size:0.8rem; flex:1;" onkeydown="if(event.key==='Enter'){renameDetailScene();}">
       <button type="button" class="btn btn-secondary btn-xs" onclick="renameDetailScene()">更新</button>
     </div>
-    <div class="control-row" style="margin-bottom:10px;">
+    <div class="control-row" style="margin-bottom:8px;">
       <label>カテゴリ</label>
       <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openCategoryModal('detail')">
         <span id="detailCatLabel">風景</span>
+        <span class="caret">▾</span>
+      </button>
+    </div>
+    <div class="control-row" style="margin-bottom:10px;">
+      <label>フォルダ</label>
+      <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openPhotobookFolderPickerModal('detail')">
+        <span id="detailFolderLabel">🖼 通常ギャラリー</span>
         <span class="caret">▾</span>
       </button>
     </div>
@@ -13274,6 +13675,67 @@ textarea.input-field {
 </div>
 
 <!-- ==================== MODAL: CONFIRMATION ==================== -->
+<!-- Photobook Folder Picker Modal -->
+<div id="pbFolderPickerModal" class="modal-backdrop" style="z-index:262;" onclick="if(event.target===this) closePhotobookFolderPickerModal()">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="modal-header">
+      <h3 id="pbFolderPickerTitle">📁 保存先フォルダを選択</h3>
+      <button type="button" class="modal-close-btn" onclick="closePhotobookFolderPickerModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
+    </div>
+    <div id="pbFolderPickerList" class="pb-folder-choice-list"></div>
+    <div style="display:flex; gap:8px; justify-content:space-between; align-items:center;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="openPhotobookFolderEditModal('create', '', true)">＋ 新しい写真集フォルダを作成</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="closePhotobookFolderPickerModal()">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- Photobook Folder Create / Rename Modal -->
+<div id="pbFolderEditModal" class="modal-backdrop" style="z-index:268;" onclick="if(event.target===this) closePhotobookFolderEditModal()">
+  <div class="modal-box" style="max-width:420px;">
+    <div class="modal-header">
+      <h3 id="pbFolderEditTitle">📚 写真集フォルダを作成</h3>
+      <button type="button" class="modal-close-btn" onclick="closePhotobookFolderEditModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
+    </div>
+    <p id="pbFolderEditDesc" style="font-size:0.75rem; color:var(--text-muted); margin:0 0 10px; line-height:1.5;">
+      写真集フォルダ内の画像は、フォルダを開くまで読み込み・デコードを行わないため、500枚規模でも軽快に動作します。
+    </p>
+    <div class="control-row" style="margin-bottom:14px;">
+      <input type="text" id="pbFolderNameInput" class="form-input" maxlength="48" placeholder="例：南国写真集_第1章" style="flex:1;" onkeydown="if(event.key==='Enter'){submitPhotobookFolderEdit();}">
+    </div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="closePhotobookFolderEditModal()">キャンセル</button>
+      <button type="button" id="pbFolderEditSubmitBtn" class="btn btn-primary btn-sm" onclick="submitPhotobookFolderEdit()">作成する</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lossless PNG Bulk Offload Modal -->
+<div id="pngOffloadModal" class="modal-backdrop" style="z-index:265;" onclick="if(event.target===this) closePngOffloadModal()">
+  <div class="modal-box" style="max-width:520px;">
+    <div class="modal-header">
+      <h3 id="pngOffloadTitle">📦 PNG一括退避（無劣化ZIP）</h3>
+      <button type="button" class="modal-close-btn" onclick="closePngOffloadModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
+    </div>
+    <div id="pngOffloadSummary" class="offload-summary-box"></div>
+    <div id="pngOffloadDirectDirWrap" style="display:none; margin-bottom:12px;">
+      <button type="button" id="pngOffloadDirectDirBtn" class="btn btn-accent" style="width:100%;" onclick="runOffloadDirectDirectory()">📁 フォルダへ直接PNG書き出し（PC向け・ZIP不要）</button>
+    </div>
+    <div id="pngOffloadProgressWrap" class="offload-progress-wrap" style="display:none;">
+      <div id="pngOffloadProgressLabel" class="offload-progress-label">準備中…</div>
+      <div class="offload-progress-track"><div id="pngOffloadProgressFill" class="offload-progress-fill"></div></div>
+    </div>
+    <div id="pngOffloadPartList" class="offload-part-list"></div>
+    <div id="pngOffloadCleanupBanner" class="offload-cleanup-banner" style="display:none;">
+      <p>⚠ 端末側への保存・解凍が完了したことを確認してから容量解放を行ってください（自動削除は行いません）。</p>
+      <button type="button" id="pngOffloadCleanupBtn" class="btn btn-danger btn-sm" onclick="cleanupExportedScenesFromOffloadModal()">🧹 退避済みの画像をアプリから削除して容量を空ける</button>
+    </div>
+    <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+      <button type="button" id="pngOffloadCloseBtn" class="btn btn-secondary btn-sm" onclick="closePngOffloadModal()">閉じる</button>
+    </div>
+  </div>
+</div>
+
 <div id="confirmModal" class="modal-backdrop" style="z-index:280;" onclick="if(event.target===this) closeConfirmModal()">
   <div class="modal-box" style="max-width:400px;">
     <div class="modal-header">
@@ -15302,6 +15764,13 @@ let appState = {
   view: 'studio',
   galleryCategory: 'all',
   gallerySort: 'newest',
+  galleryPage: 1,
+  activeFolderId: '',
+  photobookFolders: [],
+  saveFolderId: '',
+  editorSaveFolderId: '',
+  galleryMultiSelectMode: false,
+  galleryMultiSelectIds: [],
   galleryCompareMode: false,
   galleryCompareIds: [],
   upscaleEngine: 'runpod',
@@ -15877,6 +16346,19 @@ function loadSettings() {
   appState.smartRouteCollapsed = safeGetLS('sc_smartRouteCollapsed', 'false') === 'true';
   appState.inpaintStrictMask = safeGetLS('sc_inpaintStrictMask', '1') !== '0';
   appState.lastSeenStampFlowTs = parseInt(safeGetLS('sc_lastSeenStampFlowTs', '0'), 10) || 0;
+  try {
+    const savedFolders = JSON.parse(safeGetLS('sc_photobookFolders', '[]'));
+    appState.photobookFolders = Array.isArray(savedFolders)
+      ? savedFolders.filter(f => f && typeof f.id === 'string' && f.id && typeof f.name === 'string' && f.name.trim())
+          .map(f => ({ id: String(f.id), name: String(f.name).trim().slice(0, 48), createdAt: Number(f.createdAt) || Date.now() }))
+      : [];
+  } catch (e) {
+    appState.photobookFolders = [];
+  }
+  const savedSf = safeGetLS('sc_saveFolderId', '');
+  appState.saveFolderId = appState.photobookFolders.some(f => f.id === savedSf) ? savedSf : '';
+  const savedEf = safeGetLS('sc_editorSaveFolderId', '');
+  appState.editorSaveFolderId = appState.photobookFolders.some(f => f.id === savedEf) ? savedEf : '';
   const aspObj = getActiveAspect();
   appState.saveCategory = appState.modeTab === 'logo' ? 'logo' : aspObj.defaultCat;
 }
@@ -15922,6 +16404,9 @@ function saveMeta() {
   safeSetLS('sc_favorites', JSON.stringify(appState.favorites));
   safeSetLS('sc_mySubjects', JSON.stringify(appState.mySubjects));
   safeSetLS('sc_customCategories', JSON.stringify(appState.customCategories));
+  safeSetLS('sc_photobookFolders', JSON.stringify(appState.photobookFolders || []));
+  safeSetLS('sc_saveFolderId', appState.saveFolderId || '');
+  safeSetLS('sc_editorSaveFolderId', appState.editorSaveFolderId || '');
   safeSetLS('sc_portraitChips', JSON.stringify(appState.portraitChips));
   safeSetLS('sc_landscapeChips', JSON.stringify(appState.landscapeChips));
   safeSetLS('sc_objectChips', JSON.stringify(appState.objectChips));
@@ -15968,8 +16453,10 @@ function saveMeta() {
    3. INDEXEDDB (SceneFlowDB)
    ========================================================================== */
 const DB_NAME = 'SceneFlowDB';
-const DB_VER = 5;
+const DB_VER = 6;
 const STORE_NAME = 'scenes';
+const SCENE_MEDIA_STORE_NAME = 'scene_media';
+const SCENE_THUMB_STORE_NAME = 'scene_thumbs';
 const DRAFT_STORE_NAME = 'studio_drafts';
 const MY_STYLES_STORE_NAME = 'my_styles';
 const BUILTIN_STYLE_REFS_STORE_NAME = 'builtin_style_refs';
@@ -16251,6 +16738,18 @@ function initStampFlowBridgeListeners() {
   });
 }
 
+const GALLERY_QUOTA_ERROR_MSG = '容量上限のため保存できません。写真集フォルダからPNG一括退避→容量解放を行ってください';
+
+function showGalleryQuotaError(err, fallbackMsg = 'ギャラリー保存に失敗しました') {
+  if (isQuotaExceededError(err)) {
+    showToast(GALLERY_QUOTA_ERROR_MSG, true);
+    return true;
+  }
+  const msg = err && err.message ? `${fallbackMsg}: ${err.message}` : fallbackMsg;
+  showToast(msg, true);
+  return false;
+}
+
 function openDB() {
   return new Promise((resolve) => {
     try {
@@ -16259,6 +16758,12 @@ function openDB() {
         const d = e.target.result;
         if (!d.objectStoreNames.contains(STORE_NAME)) {
           d.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        }
+        if (!d.objectStoreNames.contains(SCENE_MEDIA_STORE_NAME)) {
+          d.createObjectStore(SCENE_MEDIA_STORE_NAME, { keyPath: 'id' });
+        }
+        if (!d.objectStoreNames.contains(SCENE_THUMB_STORE_NAME)) {
+          d.createObjectStore(SCENE_THUMB_STORE_NAME, { keyPath: 'id' });
         }
         if (!d.objectStoreNames.contains(DRAFT_STORE_NAME)) {
           d.createObjectStore(DRAFT_STORE_NAME, { keyPath: 'id' });
@@ -16279,47 +16784,365 @@ function openDB() {
   });
 }
 
+function stripHeavySceneFields(rec) {
+  if (!rec || typeof rec !== 'object') return rec;
+  const meta = { ...rec };
+  let byteSize = Number(meta.byteSize) || 0;
+  let hasLegacyInlineData = !!meta.hasLegacyInlineData;
+  if (typeof meta.dataUrl === 'string' && meta.dataUrl.length > 0) {
+    if (!byteSize) byteSize = estimateDataUrlBytes(meta.dataUrl);
+    if (!meta.mediaExternalized) hasLegacyInlineData = true;
+    delete meta.dataUrl;
+  }
+  if (meta.blob instanceof Blob) {
+    if (!byteSize) byteSize = meta.blob.size || 0;
+    if (!meta.mediaExternalized) hasLegacyInlineData = true;
+    delete meta.blob;
+  }
+  meta.byteSize = byteSize;
+  meta.hasLegacyInlineData = hasLegacyInlineData;
+  meta.folderId = typeof meta.folderId === 'string' ? meta.folderId : '';
+  meta.exportedAt = Number(meta.exportedAt) || null;
+  return meta;
+}
+
+function fastDataUrlToBlob(dataUrl) {
+  if (!dataUrl || typeof dataUrl !== 'string') return null;
+  const commaIdx = dataUrl.indexOf(',');
+  if (commaIdx < 0) return null;
+  const header = dataUrl.slice(0, commaIdx);
+  const mimeMatch = header.match(/data:([^;]+)/i);
+  const mime = mimeMatch ? mimeMatch[1] : 'image/png';
+  const b64 = dataUrl.slice(commaIdx + 1);
+  const binStr = atob(b64);
+  const len = binStr.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
+  return new Blob([bytes], { type: mime });
+}
+
+function blobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    if (!blob) { resolve(''); return; }
+    const reader = new FileReader();
+    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+    reader.onerror = () => reject(reader.error || new Error('Blobの読み込みに失敗しました'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function generateSceneThumbnailBlob(sourceBlob, isTransparent = false, maxWidth = 420) {
+  if (!sourceBlob) return null;
+  let bmp = null;
+  let img = null;
+  let tempUrl = '';
+  const canvas = document.createElement('canvas');
+  try {
+    let srcW = 0, srcH = 0;
+    if (typeof createImageBitmap === 'function') {
+      try {
+        bmp = await createImageBitmap(sourceBlob);
+        srcW = bmp.width;
+        srcH = bmp.height;
+      } catch (e) {
+        bmp = null;
+      }
+    }
+    if (!bmp) {
+      tempUrl = URL.createObjectURL(sourceBlob);
+      img = await loadImage(tempUrl);
+      srcW = img.naturalWidth || img.width || 1;
+      srcH = img.naturalHeight || img.height || 1;
+    }
+    const scale = srcW > maxWidth ? (maxWidth / srcW) : 1;
+    const dstW = Math.max(1, Math.round(srcW * scale));
+    const dstH = Math.max(1, Math.round(srcH * scale));
+    canvas.width = dstW;
+    canvas.height = dstH;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    if (!isTransparent) {
+      ctx.fillStyle = '#0b0f19';
+      ctx.fillRect(0, 0, dstW, dstH);
+    }
+    ctx.drawImage(bmp || img, 0, 0, dstW, dstH);
+    const tryTypes = isTransparent ? ['image/webp', 'image/png'] : ['image/webp', 'image/jpeg'];
+    for (const mime of tryTypes) {
+      const thumbBlob = await new Promise((r) => canvas.toBlob(r, mime, mime === 'image/png' ? undefined : 0.80));
+      if (thumbBlob && thumbBlob.size > 0) {
+        return { blob: thumbBlob, width: dstW, height: dstH, mimeType: thumbBlob.type || mime };
+      }
+    }
+    return null;
+  } catch (e) {
+    return null;
+  } finally {
+    if (bmp && typeof bmp.close === 'function') { try { bmp.close(); } catch (_) {} }
+    if (tempUrl) { try { URL.revokeObjectURL(tempUrl); } catch (_) {} }
+    if (typeof releaseCanvas === 'function') releaseCanvas(canvas);
+    else { canvas.width = 0; canvas.height = 0; }
+  }
+}
+
 function dbGetAll() {
   if (!db) return Promise.resolve([]);
   return new Promise((res) => {
     try {
-      const req = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).getAll();
-      req.onsuccess = () => res(req.result || []);
-      req.onerror = () => res([]);
+      const list = [];
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const req = tx.objectStore(STORE_NAME).openCursor();
+      req.onsuccess = (e) => {
+        const cursor = e.target.result;
+        if (cursor) {
+          list.push(stripHeavySceneFields(cursor.value));
+          cursor.continue();
+        } else {
+          res(list);
+        }
+      };
+      req.onerror = () => res(list);
     } catch (e) { res([]); }
   });
 }
 
-function dbPut(item) {
-  if (!db) return Promise.resolve();
-  return new Promise((res, rej) => {
+function dbGetRawSceneRecord(id) {
+  if (!db || !id) return Promise.resolve(null);
+  return new Promise((res) => {
     try {
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      tx.objectStore(STORE_NAME).put(item);
-      tx.oncomplete = () => res();
-      tx.onerror = () => rej(tx.error);
-    } catch (e) { res(); }
+      const req = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).get(id);
+      req.onsuccess = () => res(req.result || null);
+      req.onerror = () => res(null);
+    } catch (e) { res(null); }
   });
 }
 
-function dbDelete(id) {
-  if (!db) return Promise.resolve();
+function dbGetSceneMediaRecord(id) {
+  if (!db || !id || !db.objectStoreNames.contains(SCENE_MEDIA_STORE_NAME)) return Promise.resolve(null);
+  return new Promise((res) => {
+    try {
+      const req = db.transaction(SCENE_MEDIA_STORE_NAME, 'readonly').objectStore(SCENE_MEDIA_STORE_NAME).get(id);
+      req.onsuccess = () => res(req.result || null);
+      req.onerror = () => res(null);
+    } catch (e) { res(null); }
+  });
+}
+
+function dbGetSceneThumbRecord(id) {
+  if (!db || !id || !db.objectStoreNames.contains(SCENE_THUMB_STORE_NAME)) return Promise.resolve(null);
+  return new Promise((res) => {
+    try {
+      const req = db.transaction(SCENE_THUMB_STORE_NAME, 'readonly').objectStore(SCENE_THUMB_STORE_NAME).get(id);
+      req.onsuccess = () => res(req.result || null);
+      req.onerror = () => res(null);
+    } catch (e) { res(null); }
+  });
+}
+
+function dbPutSceneThumbOnly(id, thumbInfo) {
+  if (!db || !id || !thumbInfo || !thumbInfo.blob || !db.objectStoreNames.contains(SCENE_THUMB_STORE_NAME)) {
+    return Promise.resolve(false);
+  }
+  return new Promise((res) => {
+    try {
+      const tx = db.transaction(SCENE_THUMB_STORE_NAME, 'readwrite');
+      tx.objectStore(SCENE_THUMB_STORE_NAME).put({
+        id,
+        blob: thumbInfo.blob,
+        mimeType: thumbInfo.mimeType || thumbInfo.blob.type || 'image/webp',
+        width: thumbInfo.width || 0,
+        height: thumbInfo.height || 0,
+        byteSize: thumbInfo.blob.size || 0,
+        updatedAt: Date.now()
+      });
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+      tx.onabort = () => res(false);
+    } catch (e) { res(false); }
+  });
+}
+
+async function dbPutMetadataOnly(sceneMeta) {
+  if (!db || !sceneMeta || !sceneMeta.id) return;
+  const cleanMeta = stripHeavySceneFields(sceneMeta);
+  if (cleanMeta.hasLegacyInlineData) {
+    const existingRaw = await dbGetRawSceneRecord(cleanMeta.id);
+    if (existingRaw && (existingRaw.dataUrl || existingRaw.blob)) {
+      const merged = { ...existingRaw, ...cleanMeta };
+      if (existingRaw.dataUrl) merged.dataUrl = existingRaw.dataUrl;
+      if (existingRaw.blob) merged.blob = existingRaw.blob;
+      return new Promise((res, rej) => {
+        try {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(merged);
+          tx.oncomplete = () => res();
+          tx.onerror = () => rej(tx.error || new Error('メタデータ保存エラー'));
+          tx.onabort = () => rej(tx.error || new Error('メタデータ保存中断'));
+        } catch (e) { rej(e); }
+      });
+    }
+  }
   return new Promise((res, rej) => {
     try {
       const tx = db.transaction(STORE_NAME, 'readwrite');
-      tx.objectStore(STORE_NAME).delete(id);
+      tx.objectStore(STORE_NAME).put(cleanMeta);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error || new Error('メタデータ保存エラー'));
+      tx.onabort = () => rej(tx.error || new Error('メタデータ保存中断'));
+    } catch (e) { rej(e); }
+  });
+}
+
+async function dbPut(item) {
+  if (!db || !item || !item.id) return;
+  const hasInlineImage = (typeof item.dataUrl === 'string' && item.dataUrl.length > 0) || (item.blob instanceof Blob);
+  if (!hasInlineImage) {
+    return dbPutMetadataOnly(item);
+  }
+  const fullBlob = (item.blob instanceof Blob) ? item.blob : fastDataUrlToBlob(item.dataUrl);
+  if (!fullBlob) {
+    return dbPutMetadataOnly(item);
+  }
+  const thumbInfo = await generateSceneThumbnailBlob(fullBlob, !!item.isTransparent, 420);
+  const metaRecord = stripHeavySceneFields({
+    ...item,
+    byteSize: fullBlob.size || item.byteSize || 0,
+    mimeType: fullBlob.type || 'image/png',
+    mediaExternalized: true,
+    hasLegacyInlineData: false,
+    hasThumb: !!(thumbInfo && thumbInfo.blob)
+  });
+  const stores = [STORE_NAME];
+  if (db.objectStoreNames.contains(SCENE_MEDIA_STORE_NAME)) stores.push(SCENE_MEDIA_STORE_NAME);
+  if (thumbInfo && thumbInfo.blob && db.objectStoreNames.contains(SCENE_THUMB_STORE_NAME)) stores.push(SCENE_THUMB_STORE_NAME);
+
+  await new Promise((res, rej) => {
+    try {
+      const tx = db.transaction(stores, 'readwrite');
+      tx.objectStore(STORE_NAME).put(metaRecord);
+      if (stores.includes(SCENE_MEDIA_STORE_NAME)) {
+        tx.objectStore(SCENE_MEDIA_STORE_NAME).put({
+          id: item.id,
+          blob: fullBlob,
+          mimeType: fullBlob.type || 'image/png',
+          byteSize: fullBlob.size || 0,
+          updatedAt: Date.now()
+        });
+      }
+      if (stores.includes(SCENE_THUMB_STORE_NAME) && thumbInfo && thumbInfo.blob) {
+        tx.objectStore(SCENE_THUMB_STORE_NAME).put({
+          id: item.id,
+          blob: thumbInfo.blob,
+          mimeType: thumbInfo.mimeType || thumbInfo.blob.type || 'image/webp',
+          width: thumbInfo.width || 0,
+          height: thumbInfo.height || 0,
+          byteSize: thumbInfo.blob.size || 0,
+          updatedAt: Date.now()
+        });
+      }
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error || new Error('IndexedDB書き込みエラー'));
+      tx.onabort = () => rej(tx.error || new Error('IndexedDB書き込み中断'));
+    } catch (e) { rej(e); }
+  });
+
+  // Keep in-memory scene object lightweight after persisting binaries
+  delete item.dataUrl;
+  delete item.blob;
+  item.byteSize = metaRecord.byteSize;
+  item.mimeType = metaRecord.mimeType;
+  item.mediaExternalized = true;
+  item.hasLegacyInlineData = false;
+  item.hasThumb = metaRecord.hasThumb;
+  item.folderId = metaRecord.folderId;
+  item.exportedAt = metaRecord.exportedAt;
+}
+
+async function getSceneFullBlob(sceneId) {
+  if (!sceneId) return null;
+  const mediaRec = await dbGetSceneMediaRecord(sceneId);
+  if (mediaRec) {
+    if (mediaRec.blob instanceof Blob) return mediaRec.blob;
+    if (typeof mediaRec.dataUrl === 'string' && mediaRec.dataUrl) return fastDataUrlToBlob(mediaRec.dataUrl);
+  }
+  const rawScene = await dbGetRawSceneRecord(sceneId);
+  if (rawScene) {
+    if (rawScene.blob instanceof Blob) return rawScene.blob;
+    if (typeof rawScene.dataUrl === 'string' && rawScene.dataUrl) return fastDataUrlToBlob(rawScene.dataUrl);
+  }
+  return null;
+}
+
+async function getSceneFullDataUrl(sceneId) {
+  if (!sceneId) return '';
+  const mediaRec = await dbGetSceneMediaRecord(sceneId);
+  if (mediaRec) {
+    if (mediaRec.blob instanceof Blob) return blobToDataUrl(mediaRec.blob);
+    if (typeof mediaRec.dataUrl === 'string' && mediaRec.dataUrl) return mediaRec.dataUrl;
+  }
+  const rawScene = await dbGetRawSceneRecord(sceneId);
+  if (rawScene) {
+    if (typeof rawScene.dataUrl === 'string' && rawScene.dataUrl) return rawScene.dataUrl;
+    if (rawScene.blob instanceof Blob) return blobToDataUrl(rawScene.blob);
+  }
+  return '';
+}
+
+async function getSceneThumbObjectUrl(sceneId, urlBucket = null, isTransparent = false) {
+  if (!sceneId) return '';
+  const thumbRec = await dbGetSceneThumbRecord(sceneId);
+  if (thumbRec && thumbRec.blob instanceof Blob) {
+    const objUrl = URL.createObjectURL(thumbRec.blob);
+    if (urlBucket && typeof urlBucket.add === 'function') urlBucket.add(objUrl);
+    return objUrl;
+  }
+  // Fallback for legacy images lacking a thumbnail: load once and progressively cache thumbnail
+  const fullBlob = await getSceneFullBlob(sceneId);
+  if (!fullBlob) return '';
+  const generated = await generateSceneThumbnailBlob(fullBlob, isTransparent, 420);
+  if (generated && generated.blob) {
+    dbPutSceneThumbOnly(sceneId, generated).catch(() => {});
+    const objUrl = URL.createObjectURL(generated.blob);
+    if (urlBucket && typeof urlBucket.add === 'function') urlBucket.add(objUrl);
+    return objUrl;
+  }
+  const fallbackUrl = URL.createObjectURL(fullBlob);
+  if (urlBucket && typeof urlBucket.add === 'function') urlBucket.add(fallbackUrl);
+  return fallbackUrl;
+}
+
+function dbDelete(id) {
+  return dbDeleteMany([id]);
+}
+
+function dbDeleteMany(ids) {
+  if (!db || !Array.isArray(ids) || !ids.length) return Promise.resolve();
+  const stores = [STORE_NAME];
+  if (db.objectStoreNames.contains(SCENE_MEDIA_STORE_NAME)) stores.push(SCENE_MEDIA_STORE_NAME);
+  if (db.objectStoreNames.contains(SCENE_THUMB_STORE_NAME)) stores.push(SCENE_THUMB_STORE_NAME);
+  return new Promise((res, rej) => {
+    try {
+      const tx = db.transaction(stores, 'readwrite');
+      for (const id of ids) {
+        if (!id) continue;
+        for (const st of stores) tx.objectStore(st).delete(id);
+      }
       tx.oncomplete = () => res();
       tx.onerror = () => rej(tx.error);
+      tx.onabort = () => rej(tx.error);
     } catch (e) { res(); }
   });
 }
 
 function dbClear() {
   if (!db) return Promise.resolve();
+  const stores = [STORE_NAME];
+  if (db.objectStoreNames.contains(SCENE_MEDIA_STORE_NAME)) stores.push(SCENE_MEDIA_STORE_NAME);
+  if (db.objectStoreNames.contains(SCENE_THUMB_STORE_NAME)) stores.push(SCENE_THUMB_STORE_NAME);
   return new Promise((res, rej) => {
     try {
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      tx.objectStore(STORE_NAME).clear();
+      const tx = db.transaction(stores, 'readwrite');
+      for (const st of stores) tx.objectStore(st).clear();
       tx.oncomplete = () => res();
       tx.onerror = () => rej(tx.error);
     } catch (e) { res(); }
@@ -23168,15 +23991,18 @@ function openRefGalleryPicker(target) {
   }
   const grid = document.getElementById('refGalleryPickerGrid');
   if (!grid) return;
+  revokeRefPickerObjectUrls();
   if (!appState.scenes || !appState.scenes.length) {
     grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:28px 12px; color:var(--text-muted); font-size:0.78rem;">ギャラリーに保存された画像がありません</div>';
   } else {
-    grid.innerHTML = appState.scenes.slice(0, 48).map(s => `
+    const pickItems = appState.scenes.slice(0, 48);
+    grid.innerHTML = pickItems.map(s => `
       <button type="button" class="ref-picker-item" onclick="pickGalleryRefImage('${escapeAttr(s.id)}')">
-        <img src="${s.dataUrl}" alt="${escapeHtml(s.title || 'scene')}" loading="lazy">
+        <img class="gallery-lazy-img is-loading" data-ref-pick-id="${escapeAttr(s.id)}" alt="${escapeHtml(s.title || 'scene')}" loading="lazy" decoding="async">
         <span>${escapeHtml(s.title || '無題のシーン')}</span>
       </button>
     `).join('');
+    hydrateRefPickerThumbnails(pickItems);
   }
   const modal = document.getElementById('refGalleryPickerModal');
   if (modal) {
@@ -23191,24 +24017,60 @@ function openRefGalleryPicker(target) {
   }
 }
 
+const activeRefPickerObjectUrls = new Set();
+let refPickerHydrateToken = 0;
+
+function revokeRefPickerObjectUrls() {
+  refPickerHydrateToken++;
+  activeRefPickerObjectUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (_) {} });
+  activeRefPickerObjectUrls.clear();
+}
+
+async function hydrateRefPickerThumbnails(items) {
+  const token = refPickerHydrateToken;
+  const grid = document.getElementById('refGalleryPickerGrid');
+  if (!grid) return;
+  for (const s of items) {
+    if (token !== refPickerHydrateToken) return;
+    const imgEl = grid.querySelector(`img[data-ref-pick-id="${CSS.escape(s.id)}"]`);
+    if (!imgEl) continue;
+    try {
+      const url = await getSceneThumbObjectUrl(s.id, activeRefPickerObjectUrls, !!s.isTransparent);
+      if (token !== refPickerHydrateToken) return;
+      if (url) {
+        imgEl.src = url;
+        imgEl.classList.remove('is-loading');
+      }
+    } catch (_) {}
+  }
+}
+
 function closeRefGalleryPicker() {
+  revokeRefPickerObjectUrls();
+  const grid = document.getElementById('refGalleryPickerGrid');
+  if (grid) grid.innerHTML = '';
   document.getElementById('refGalleryPickerModal')?.classList.remove('open');
 }
 
-function pickGalleryRefImage(sceneId) {
+async function pickGalleryRefImage(sceneId) {
   const scene = appState.scenes.find(x => x.id === sceneId);
   if (!scene) return;
+  const dataUrl = await getSceneFullDataUrl(scene.id);
+  if (!dataUrl) {
+    showToast('画像の読み込みに失敗しました', true);
+    return;
+  }
   if (appState.refPickerTarget === 'mystyle') {
-    myStyleModalState.sampleImageDataUrl = scene.dataUrl;
+    myStyleModalState.sampleImageDataUrl = dataUrl;
     renderMyStyleModalImageSlot();
     showToast('マイスタイルの見本画像にセットしました');
   } else if (appState.refPickerTarget === 'builtin_style_sample') {
-    applyBuiltinStyleSampleDataUrl(scene.dataUrl, 'ギャラリーから見本画像をセットしました');
+    applyBuiltinStyleSampleDataUrl(dataUrl, 'ギャラリーから見本画像をセットしました');
   } else if (appState.refPickerTarget === 'style') {
-    setStyleRefImage(scene.dataUrl, `🎨 画風: ${scene.title || 'ギャラリー画像'}`);
+    setStyleRefImage(dataUrl, `🎨 画風: ${scene.title || 'ギャラリー画像'}`);
     showToast('画風・トーン参照（--sref）にセットしました');
   } else {
-    setSubjectRefImage(scene.dataUrl, `👤 キャラ: ${scene.title || 'ギャラリー画像'}`);
+    setSubjectRefImage(dataUrl, `👤 キャラ: ${scene.title || 'ギャラリー画像'}`);
     showToast('キャラ・被写体固定（--cref）にセットしました');
   }
   closeRefGalleryPicker();
@@ -25708,13 +26570,17 @@ async function openSceneInAdjustMode(sceneId) {
   const scene = appState.scenes.find(x => x.id === sceneId);
   if (!scene) return;
   try {
-    const img = await loadImage(scene.dataUrl);
+    const fullDataUrl = await getSceneFullDataUrl(scene.id);
+    if (!fullDataUrl) throw new Error('画像データが見つかりません');
+    const img = await loadImage(fullDataUrl);
+    appState.editorSaveFolderId = getValidFolderId(scene.folderId || '');
+    updateSaveFolderLabelsUI();
     closeDetailModal();
     await loadImageIntoEditor({
-      dataUrl: scene.dataUrl,
+      dataUrl: fullDataUrl,
       img,
       editorResult: {
-        dataUrl: scene.dataUrl,
+        dataUrl: fullDataUrl,
         width: img.naturalWidth || img.width,
         height: img.naturalHeight || img.height,
         aspectId: scene.aspectId || '16:9',
@@ -25836,10 +26702,12 @@ async function saveCurrentToGallery(overwrite = false) {
   const pChip = appState.selectedPortraitIdx !== null ? appState.portraitChips[appState.selectedPortraitIdx]?.label : '';
   const lChip = appState.selectedLandscapeIdx !== null ? appState.landscapeChips[appState.selectedLandscapeIdx]?.label : '';
   const title = fullFilename || r.title || (r.userPrompt ? r.userPrompt.slice(0, 18) : '') || pChip || lChip || `${out.aspectId} シーン`;
+  const targetFolderId = getValidFolderId(appState.saveFolderId);
   const item = {
     id: 'sc_' + savedTs,
     title,
     category: appState.saveCategory || 'landscape',
+    folderId: targetFolderId,
     aspectId: out.aspectId,
     width: out.width,
     height: out.height,
@@ -25847,6 +26715,10 @@ async function saveCurrentToGallery(overwrite = false) {
     userPrompt: r.userPrompt || '',
     translatedUserPrompt: r.translatedUserPrompt || '',
     negativePrompt: r.negativePrompt || '',
+    seed: r.seed ?? null,
+    runpodGuidance: r.runpodGuidance ?? appState.runpodGuidance ?? null,
+    runpodSteps: r.runpodSteps ?? appState.runpodSteps ?? null,
+    loraSummary: r.loraSummary || (typeof getActiveRunpodLoraSummary === 'function' ? getActiveRunpodLoraSummary() : ''),
     provider: r.provider,
     model: r.model,
     hasStyleRef: !!r.hasStyleRef,
@@ -25855,7 +26727,9 @@ async function saveCurrentToGallery(overwrite = false) {
     filenameBase: fnBase,
     downloadFilename: dlName,
     filename: fullFilename,
-    dataUrl: out.dataUrl,
+    blob: out.blob || null,
+    dataUrl: out.blob ? '' : out.dataUrl,
+    exportedAt: null,
     createdAt: savedTs
   };
   try {
@@ -25864,10 +26738,11 @@ async function saveCurrentToGallery(overwrite = false) {
     updateStatsUI();
     renderGallery();
     const catLabel = getCategoryLabel(item.category);
-    showToast(`ギャラリー（${catLabel}）に新規保存しました（${out.width}×${out.height}px）`);
+    const folderLabel = targetFolderId ? ` / 📁 ${getPhotobookFolderName(targetFolderId)}` : '';
+    showToast(`ギャラリー（${catLabel}${folderLabel}）に新規保存しました（${out.width}×${out.height}px）`);
   } catch (err) {
     console.error(err);
-    showToast('ギャラリー保存に失敗しました（ブラウザ容量上限の可能性があります）', true);
+    showGalleryQuotaError(err, 'ギャラリー保存に失敗しました');
   }
 }
 
@@ -25946,12 +26821,20 @@ async function saveEditorToGallery(overwrite = false) {
   if (overwrite && r.sourceSceneId) {
     const existing = appState.scenes.find(s => s.id === r.sourceSceneId);
     if (existing) {
-      existing.dataUrl = out.dataUrl;
-      existing.width = out.width;
-      existing.height = out.height;
-      existing.aspectId = out.aspectId;
-      existing.category = appState.editorSaveCategory || existing.category;
-      await dbPut(existing);
+      try {
+        existing.blob = out.blob || null;
+        existing.dataUrl = out.blob ? '' : out.dataUrl;
+        existing.width = out.width;
+        existing.height = out.height;
+        existing.aspectId = out.aspectId;
+        existing.category = appState.editorSaveCategory || existing.category;
+        existing.folderId = getValidFolderId(appState.editorSaveFolderId !== undefined ? appState.editorSaveFolderId : existing.folderId);
+        await dbPut(existing);
+      } catch (err) {
+        console.error(err);
+        showGalleryQuotaError(err, '上書き保存に失敗しました');
+        return;
+      }
       const newImg = await loadImage(out.dataUrl);
       appState.editorResult = { ...r, dataUrl: out.dataUrl, width: out.width, height: out.height, aspectId: out.aspectId };
       appState.adjustSourceImg = newImg;
@@ -25979,10 +26862,12 @@ async function saveEditorToGallery(overwrite = false) {
   const fullFilename = dlName ? `${dlName}.png` : '';
   const baseTitle = r.title || (r.userPrompt ? r.userPrompt.slice(0, 18) : '') || `${out.aspectId} シーン`;
   const title = fullFilename || (hasActiveAdjustments(appState.adjust) ? `${baseTitle}（編集）` : baseTitle);
+  const targetFolderId = getValidFolderId(appState.editorSaveFolderId);
   const item = {
     id: 'sc_' + savedTs,
     title,
     category: appState.editorSaveCategory || 'landscape',
+    folderId: targetFolderId,
     aspectId: out.aspectId,
     width: out.width,
     height: out.height,
@@ -25995,7 +26880,9 @@ async function saveEditorToGallery(overwrite = false) {
     filenameBase: fnBase ? `${fnBase}_edit` : '',
     downloadFilename: dlName,
     filename: fullFilename,
-    dataUrl: out.dataUrl,
+    blob: out.blob || null,
+    dataUrl: out.blob ? '' : out.dataUrl,
+    exportedAt: null,
     createdAt: savedTs
   };
   try {
@@ -26004,10 +26891,11 @@ async function saveEditorToGallery(overwrite = false) {
     updateStatsUI();
     renderGallery();
     const catLabel = getCategoryLabel(item.category);
-    showToast(`ギャラリー（${catLabel}）に新規保存しました（${out.width}×${out.height}px）`);
+    const folderLabel = targetFolderId ? ` / 📁 ${getPhotobookFolderName(targetFolderId)}` : '';
+    showToast(`ギャラリー（${catLabel}${folderLabel}）に新規保存しました（${out.width}×${out.height}px）`);
   } catch (err) {
     console.error(err);
-    showToast('ギャラリー保存に失敗しました（ブラウザ容量上限の可能性があります）', true);
+    showGalleryQuotaError(err, 'ギャラリー保存に失敗しました');
   }
 }
 
@@ -26115,11 +27003,196 @@ async function sendEditorToStampFlow() {
 /* ==========================================================================
    8. GALLERY VIEW & DETAIL MODAL
    ========================================================================== */
+const GALLERY_PAGE_SIZE = 30;
+const OFFLOAD_MAX_ITEMS_PER_PART = 30;
+const OFFLOAD_MAX_BYTES_PER_PART = 150 * 1024 * 1024;
+const activeGalleryObjectUrls = new Set();
+let galleryRenderToken = 0;
+let activeDetailObjectUrl = '';
+let lastGalleryPageIds = [];
+
+function revokeActiveGalleryObjectUrls() {
+  galleryRenderToken++;
+  activeGalleryObjectUrls.forEach(u => {
+    try { URL.revokeObjectURL(u); } catch (_) {}
+  });
+  activeGalleryObjectUrls.clear();
+}
+
+function revokeDetailModalObjectUrl() {
+  if (activeDetailObjectUrl) {
+    try { URL.revokeObjectURL(activeDetailObjectUrl); } catch (_) {}
+    activeDetailObjectUrl = '';
+  }
+}
+
+function getValidFolderId(folderId) {
+  if (!folderId || typeof folderId !== 'string') return '';
+  return (appState.photobookFolders || []).some(f => f.id === folderId) ? folderId : '';
+}
+
+function getPhotobookFolderName(folderId) {
+  if (!folderId) return '通常ギャラリー';
+  const f = (appState.photobookFolders || []).find(x => x.id === folderId);
+  return f ? f.name : '通常ギャラリー';
+}
+
+function updateSaveFolderLabelsUI() {
+  const sfId = getValidFolderId(appState.saveFolderId);
+  const efId = getValidFolderId(appState.editorSaveFolderId);
+  appState.saveFolderId = sfId;
+  appState.editorSaveFolderId = efId;
+  const sEl = document.getElementById('studioSaveFolderLabel');
+  if (sEl) sEl.textContent = sfId ? `📚 ${getPhotobookFolderName(sfId)}` : '🖼 通常ギャラリー';
+  const eEl = document.getElementById('editorSaveFolderLabel');
+  if (eEl) eEl.textContent = efId ? `📚 ${getPhotobookFolderName(efId)}` : '🖼 通常ギャラリー';
+}
+
+function getSceneByteSize(s) {
+  if (!s) return 0;
+  if (Number(s.byteSize) > 0) return Number(s.byteSize);
+  if (s.dataUrl) return estimateDataUrlBytes(s.dataUrl);
+  return 0;
+}
+
+function getScenesInFolder(folderId) {
+  const validId = getValidFolderId(folderId);
+  return (appState.scenes || []).filter(s => getValidFolderId(s.folderId || '') === validId);
+}
+
+let storageEstimateCache = { text: '', ts: 0 };
+async function refreshGalleryStorageMonitor(forceEstimate = false) {
+  const statsEl = document.getElementById('galleryStorageStatsText');
+  const actionsEl = document.getElementById('galleryStorageQuickActions');
+  if (!statsEl) return;
+
+  const all = appState.scenes || [];
+  const totalCount = all.length;
+  const exportedCount = all.filter(s => !!s.exportedAt).length;
+  const totalBytes = all.reduce((sum, s) => sum + getSceneByteSize(s), 0);
+  const totalMb = (totalBytes / (1024 * 1024)).toFixed(totalBytes >= 10 * 1024 * 1024 ? 0 : 1);
+
+  const now = Date.now();
+  if ((forceEstimate || now - storageEstimateCache.ts > 15000) && navigator.storage && typeof navigator.storage.estimate === 'function') {
+    storageEstimateCache.ts = now;
+    navigator.storage.estimate().then(est => {
+      if (est && typeof est.quota === 'number' && typeof est.usage === 'number' && est.quota > 0) {
+        const remainBytes = Math.max(0, est.quota - est.usage);
+        const remainStr = remainBytes >= 1024 * 1024 * 1024
+          ? `${(remainBytes / (1024 * 1024 * 1024)).toFixed(1)}GB`
+          : `${Math.round(remainBytes / (1024 * 1024))}MB`;
+        const usedRatio = est.usage / est.quota;
+        storageEstimateCache.text = remainStr;
+        storageEstimateCache.warn = usedRatio >= 0.82;
+        const qSpan = document.getElementById('galleryQuotaRemainPill');
+        if (qSpan) {
+          qSpan.textContent = `残容量目安 約${remainStr}`;
+          qSpan.style.display = 'inline-flex';
+          qSpan.classList.toggle('is-warn', !!storageEstimateCache.warn);
+        }
+      }
+    }).catch(() => {});
+  }
+
+  const remainHtml = storageEstimateCache.text
+    ? `<span id="galleryQuotaRemainPill" class="gallery-storage-pill${storageEstimateCache.warn ? ' is-warn' : ''}">残容量目安 約${escapeHtml(storageEstimateCache.text)}</span>`
+    : `<span id="galleryQuotaRemainPill" class="gallery-storage-pill" style="display:none;"></span>`;
+
+  statsEl.innerHTML = `
+    <span>💾 全<strong>${totalCount}</strong>枚 / うち退避済 <strong>${exportedCount}</strong>枚 / 使用量 <strong>約${totalMb}MB</strong></span>
+    ${exportedCount > 0 ? `<span class="gallery-storage-pill is-exported">✓ 退避済 ${exportedCount}枚</span>` : ''}
+    ${remainHtml}
+  `;
+
+  if (actionsEl) {
+    if (exportedCount > 0) {
+      actionsEl.innerHTML = `<button type="button" class="btn btn-outline btn-xs" onclick="cleanupExportedScenes('all')" title="退避済みの画像をアプリから削除して容量を空ける">🧹 退避済みを一括解放 (${exportedCount}枚)</button>`;
+    } else {
+      actionsEl.innerHTML = '';
+    }
+  }
+}
+
+function renderPhotobookFolderBar() {
+  const bar = document.getElementById('photobookFolderBar');
+  if (!bar) return;
+  const activeId = getValidFolderId(appState.activeFolderId);
+  appState.activeFolderId = activeId;
+
+  const counts = new Map();
+  let normalCount = 0;
+  for (const s of (appState.scenes || [])) {
+    const fid = getValidFolderId(s.folderId || '');
+    if (!fid) normalCount++;
+    else counts.set(fid, (counts.get(fid) || 0) + 1);
+  }
+
+  const chips = [
+    `<button type="button" class="pb-folder-chip ${activeId === '' ? 'active' : ''}" onclick="selectPhotobookFolder('')">🖼 通常ギャラリー <span class="pb-count">${normalCount}</span></button>`,
+    ...(appState.photobookFolders || []).map(f => {
+      const cnt = counts.get(f.id) || 0;
+      return `<button type="button" class="pb-folder-chip ${activeId === f.id ? 'active' : ''}" onclick="selectPhotobookFolder('${escapeAttr(f.id)}')">📚 ${escapeHtml(f.name)} <span class="pb-count">${cnt}</span></button>`;
+    }),
+    `<button type="button" class="pb-folder-chip pb-folder-add-btn" onclick="openPhotobookFolderEditModal('create')">＋ 写真集フォルダ作成</button>`
+  ];
+  bar.innerHTML = chips.join('');
+}
+
+function renderPhotobookFolderActionBar() {
+  const bar = document.getElementById('photobookFolderActionBar');
+  if (!bar) return;
+  const activeId = getValidFolderId(appState.activeFolderId);
+  const folderScenes = getScenesInFolder(activeId);
+  const count = folderScenes.length;
+  const exportedCount = folderScenes.filter(s => !!s.exportedAt).length;
+  const bytes = folderScenes.reduce((sum, s) => sum + getSceneByteSize(s), 0);
+  const mbText = (bytes / (1024 * 1024)).toFixed(bytes >= 10 * 1024 * 1024 ? 0 : 1);
+  const supportsDirPicker = typeof window.showDirectoryPicker === 'function';
+
+  if (!activeId && count === 0) {
+    bar.style.display = 'none';
+    return;
+  }
+
+  const folderName = getPhotobookFolderName(activeId);
+  bar.style.display = 'flex';
+  bar.innerHTML = `
+    <div class="pb-action-meta">
+      <div class="pb-action-title">${activeId ? '📚' : '🖼'} ${escapeHtml(folderName)} <span class="gallery-storage-pill">${count}枚 / 約${mbText}MB</span></div>
+      <div class="pb-action-sub">${activeId ? '隔離アーカイブ（選択時のみ現在ページを読み込み）' : '通常ギャラリー（写真集フォルダ内の画像はここには読み込まれません）'}${exportedCount > 0 ? ` ・ 退避済 ${exportedCount}枚` : ''}</div>
+    </div>
+    <div class="pb-action-btns">
+      <button type="button" class="btn btn-primary btn-xs" onclick="openPngOffloadModal('folder')" ${count === 0 ? 'disabled' : ''}>📦 PNG一括退避 (ZIP)</button>
+      ${supportsDirPicker ? `<button type="button" class="btn btn-accent btn-xs" onclick="openPngOffloadModal('folder', true)" ${count === 0 ? 'disabled' : ''}>📁 フォルダへ直接PNG書き出し</button>` : ''}
+      ${exportedCount > 0 ? `<button type="button" class="btn btn-danger btn-xs" onclick="cleanupExportedScenes('folder')">🧹 退避済みの画像をアプリから削除して容量を空ける</button>` : ''}
+      ${activeId ? `<button type="button" class="btn btn-outline btn-xs" onclick="openPhotobookFolderEditModal('rename', '${escapeAttr(activeId)}')">✏ 名前変更</button>` : ''}
+      ${activeId ? `<button type="button" class="btn btn-outline btn-xs" onclick="confirmDeletePhotobookFolder('${escapeAttr(activeId)}')">🗑 フォルダ削除</button>` : ''}
+    </div>
+  `;
+}
+
+function selectPhotobookFolder(folderId) {
+  const nextId = getValidFolderId(folderId);
+  if (appState.activeFolderId === nextId && appState.galleryPage === 1) return;
+  revokeActiveGalleryObjectUrls();
+  appState.activeFolderId = nextId;
+  appState.galleryPage = 1;
+  appState.galleryMultiSelectIds = [];
+  renderGallery();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function onGalleryFilterChanged() {
+  appState.galleryPage = 1;
+  renderGallery();
+}
+
 function renderGalleryCategoryTabs() {
   const el = document.getElementById('galleryCatTabs');
   if (!el) return;
   const allCats = getAllCategories();
-  const countStr = appState.scenes.length ? `(${appState.scenes.length})` : '';
+  const folderScenes = getScenesInFolder(appState.activeFolderId);
+  const countStr = folderScenes.length ? `(${folderScenes.length})` : '';
   const tabs = [
     `<button type="button" class="tab-btn ${appState.galleryCategory === 'all' ? 'active' : ''}" data-cat="all" onclick="setGalleryCategory('all')">すべて <span id="galleryCountAll">${countStr}</span></button>`,
     `<button type="button" class="tab-btn ${appState.galleryCategory === 'fav' ? 'active' : ''}" data-cat="fav" onclick="setGalleryCategory('fav')">★ お気に入り</button>`,
@@ -26131,6 +27204,7 @@ function renderGalleryCategoryTabs() {
 
 function setGalleryCategory(cat) {
   appState.galleryCategory = cat;
+  appState.galleryPage = 1;
   renderGalleryCategoryTabs();
   renderGallery();
 }
@@ -26138,7 +27212,6 @@ function setGalleryCategory(cat) {
 function getCategoryLabel(catId) {
   return getAllCategories().find(c => c.id === catId)?.label || '風景';
 }
-
 
 function estimateDataUrlBytes(dataUrl) {
   if (!dataUrl || typeof dataUrl !== 'string') return 0;
@@ -26171,14 +27244,172 @@ function formatSceneDate(ts, compact = false) {
   return compact ? `${m}/${day} ${hh}:${mm}` : `${y}/${m}/${day} ${hh}:${mm}`;
 }
 
-function renderGallery() {
-  renderGalleryCategoryTabs();
-  const grid = document.getElementById('galleryGrid');
+function goToGalleryPage(pageNum) {
+  const next = Math.max(1, Number(pageNum) || 1);
+  if (next === appState.galleryPage) return;
+  revokeActiveGalleryObjectUrls();
+  appState.galleryPage = next;
+  renderGallery();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
+function renderGalleryPaginationBars(totalItems, page, totalPages, startIdx, endIdx) {
+  const topEl = document.getElementById('galleryPaginationTop');
+  const botEl = document.getElementById('galleryPaginationBottom');
+  if (!topEl || !botEl) return;
+  if (totalPages <= 1) {
+    topEl.style.display = 'none';
+    botEl.style.display = 'none';
+    topEl.innerHTML = '';
+    botEl.innerHTML = '';
+    return;
+  }
+  const htmlStr = `
+    <button type="button" class="btn btn-outline btn-xs" onclick="goToGalleryPage(1)" ${page <= 1 ? 'disabled' : ''}>« 最初</button>
+    <button type="button" class="btn btn-secondary btn-xs" onclick="goToGalleryPage(${page - 1})" ${page <= 1 ? 'disabled' : ''}>← 前へ</button>
+    <span class="gallery-page-info">${page} / ${totalPages} ページ（全${totalItems}枚中 ${startIdx + 1}〜${endIdx}件表示）</span>
+    <button type="button" class="btn btn-secondary btn-xs" onclick="goToGalleryPage(${page + 1})" ${page >= totalPages ? 'disabled' : ''}>次へ →</button>
+    <button type="button" class="btn btn-outline btn-xs" onclick="goToGalleryPage(${totalPages})" ${page >= totalPages ? 'disabled' : ''}>最後 »</button>
+  `;
+  topEl.style.display = 'flex';
+  botEl.style.display = 'flex';
+  topEl.innerHTML = htmlStr;
+  botEl.innerHTML = htmlStr;
+}
+
+function renderGalleryMultiSelectBar() {
+  const bar = document.getElementById('galleryMultiSelectBar');
+  const btn = document.getElementById('galleryMultiSelectToggleBtn');
+  const lbl = document.getElementById('galleryMultiSelectToggleLabel');
+  if (btn) btn.classList.toggle('active', !!appState.galleryMultiSelectMode);
+  if (lbl) lbl.textContent = appState.galleryMultiSelectMode ? '✓ 複数選択中' : '☑ 複数選択';
+  if (!bar) return;
+  if (!appState.galleryMultiSelectMode) {
+    bar.style.display = 'none';
+    return;
+  }
+  const existingSet = new Set((appState.scenes || []).map(s => s.id));
+  appState.galleryMultiSelectIds = (appState.galleryMultiSelectIds || []).filter(id => existingSet.has(id));
+  const cnt = appState.galleryMultiSelectIds.length;
+  bar.style.display = 'flex';
+  const infoEl = document.getElementById('galleryMultiSelectInfo');
+  if (infoEl) infoEl.textContent = `選択中: ${cnt}枚`;
+  ['galleryMultiMoveBtn', 'galleryMultiOffloadBtn', 'galleryMultiDeleteBtn'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = cnt === 0;
+  });
+}
+
+function toggleGalleryMultiSelectMode(forceState) {
+  const next = typeof forceState === 'boolean' ? forceState : !appState.galleryMultiSelectMode;
+  appState.galleryMultiSelectMode = next;
+  if (next && appState.galleryCompareMode && typeof toggleGalleryCompareMode === 'function') {
+    appState.galleryCompareMode = false;
+    appState.galleryCompareIds = [];
+  }
+  if (!next) appState.galleryMultiSelectIds = [];
+  renderGallery();
+}
+
+function toggleGalleryMultiSelectItem(id) {
+  if (!id) return;
+  const list = appState.galleryMultiSelectIds || [];
+  const idx = list.indexOf(id);
+  if (idx >= 0) list.splice(idx, 1);
+  else list.push(id);
+  appState.galleryMultiSelectIds = list;
+  renderGalleryMultiSelectBar();
+  const card = document.querySelector(`.scene-card[data-scene-id="${CSS.escape(id)}"]`);
+  if (card) {
+    const checked = idx < 0;
+    card.classList.toggle('multi-selected', checked);
+    const badge = card.querySelector('.multi-select-badge');
+    if (badge) {
+      badge.classList.toggle('is-checked', checked);
+      badge.textContent = checked ? '✓' : '';
+    }
+  }
+}
+
+function selectAllOnGalleryPage() {
+  const set = new Set(appState.galleryMultiSelectIds || []);
+  for (const id of lastGalleryPageIds) set.add(id);
+  appState.galleryMultiSelectIds = Array.from(set);
+  renderGallery();
+}
+
+function clearGalleryMultiSelection() {
+  appState.galleryMultiSelectIds = [];
+  renderGallery();
+}
+
+async function deleteSelectedGalleryScenes() {
+  const ids = (appState.galleryMultiSelectIds || []).slice();
+  if (!ids.length) return;
+  confirmAction(`選択中の ${ids.length}枚 をアプリから削除しますか？（未退避の画像は復元できません）`, async () => {
+    await dbDeleteMany(ids);
+    const idSet = new Set(ids);
+    appState.scenes = appState.scenes.filter(s => !idSet.has(s.id));
+    ids.forEach(id => { delete appState.favorites[id]; });
+    appState.galleryMultiSelectIds = [];
+    saveMeta();
+    updateStatsUI();
+    renderGallery();
+    showToast(`${ids.length}枚を削除しました`);
+  });
+}
+
+async function hydrateGalleryPageThumbnails(pageItems, token) {
+  const grid = document.getElementById('galleryGrid');
+  if (!grid) return;
+  const CONCURRENCY = 6;
+  let cursor = 0;
+  async function worker() {
+    while (cursor < pageItems.length) {
+      if (token !== galleryRenderToken || appState.view !== 'gallery') return;
+      const item = pageItems[cursor++];
+      if (!item || !item.id) continue;
+      try {
+        const objUrl = await getSceneThumbObjectUrl(item.id, activeGalleryObjectUrls, !!item.isTransparent);
+        if (token !== galleryRenderToken || appState.view !== 'gallery') return;
+        if (objUrl) {
+          const imgEl = grid.querySelector(`img.gallery-lazy-img[data-scene-id="${CSS.escape(item.id)}"]`);
+          if (imgEl) {
+            imgEl.src = objUrl;
+            imgEl.classList.remove('is-loading');
+          }
+        }
+      } catch (_) {}
+    }
+  }
+  const workers = [];
+  for (let i = 0; i < Math.min(CONCURRENCY, pageItems.length); i++) workers.push(worker());
+  await Promise.all(workers);
+}
+
+function renderGallery() {
+  refreshGalleryStorageMonitor(false);
+  renderPhotobookFolderBar();
+  renderPhotobookFolderActionBar();
+  renderGalleryCategoryTabs();
+  renderGalleryMultiSelectBar();
+
+  // Strict lazy isolation: do NOT build gallery DOM or decode any images when Gallery tab is inactive
+  if (appState.view !== 'gallery') {
+    return;
+  }
+
+  revokeActiveGalleryObjectUrls();
+  const renderToken = galleryRenderToken;
+  const grid = document.getElementById('galleryGrid');
+  if (!grid) return;
+
+  const activeFolderId = getValidFolderId(appState.activeFolderId);
   const q = (document.getElementById('gallerySearchInput')?.value || '').trim().toLowerCase();
   const cat = appState.galleryCategory;
 
   let list = appState.scenes.filter(s => {
+    if (getValidFolderId(s.folderId || '') !== activeFolderId) return false;
     if (cat === 'fav' && !appState.favorites[s.id]) return false;
     if (cat !== 'all' && cat !== 'fav' && s.category !== cat) return false;
     if (q) {
@@ -26202,38 +27433,57 @@ function renderGallery() {
   }
 
   if (!list.length) {
+    lastGalleryPageIds = [];
+    renderGalleryPaginationBars(0, 1, 1, 0, 0);
     grid.innerHTML = `
       <div style="grid-column:1/-1; text-align:center; padding:52px 16px; color:var(--text-muted); font-size:0.84rem; line-height:1.7;">
-        保存された画像がありません。<br>
+        ${activeFolderId ? `「${escapeHtml(getPhotobookFolderName(activeFolderId))}」に保存された画像がありません。` : '保存された画像がありません。'}<br>
         <button type="button" class="btn btn-primary btn-sm" style="margin-top:14px;" onclick="switchView('studio')">生成スタジオで作成する</button>
       </div>`;
     return;
   }
 
+  const totalPages = Math.max(1, Math.ceil(list.length / GALLERY_PAGE_SIZE));
+  const curPage = Math.min(Math.max(1, appState.galleryPage || 1), totalPages);
+  appState.galleryPage = curPage;
+  const startIdx = (curPage - 1) * GALLERY_PAGE_SIZE;
+  const endIdx = Math.min(list.length, startIdx + GALLERY_PAGE_SIZE);
+  const pageItems = list.slice(startIdx, endIdx);
+  lastGalleryPageIds = pageItems.map(s => s.id);
+
+  renderGalleryPaginationBars(list.length, curPage, totalPages, startIdx, endIdx);
   if (typeof renderGalleryCompareBar === 'function') renderGalleryCompareBar();
+
   const cmpMode = !!appState.galleryCompareMode;
   const cmpIds = Array.isArray(appState.galleryCompareIds) ? appState.galleryCompareIds : [];
+  const multiMode = !!appState.galleryMultiSelectMode;
+  const multiSet = new Set(appState.galleryMultiSelectIds || []);
 
-  grid.innerHTML = list.map(s => {
+  grid.innerHTML = pageItems.map(s => {
     const isFav = !!appState.favorites[s.id];
     const dims = (s.width && s.height) ? `${s.width}×${s.height}` : (s.aspectId || '');
-    const sizeText = formatFileSize(estimateDataUrlBytes(s.dataUrl));
+    const sizeText = formatFileSize(getSceneByteSize(s));
     const dateText = formatSceneDate(s.createdAt, true);
     const cmpIdx = cmpMode ? cmpIds.indexOf(s.id) : -1;
-    const cmpCardClass = cmpMode
+    const isMultiChecked = multiMode && multiSet.has(s.id);
+    const cardExtraClass = cmpMode
       ? (' compare-mode' + (cmpIdx === 0 ? ' compare-selected-a' : cmpIdx === 1 ? ' compare-selected-b' : ''))
-      : '';
-    const cmpBadgeHtml = cmpMode
+      : (multiMode ? (' multi-mode' + (isMultiChecked ? ' multi-selected' : '')) : '');
+    const topLeftBadgeHtml = cmpMode
       ? `<span class="compare-select-badge ${cmpIdx === 0 ? 'is-a' : cmpIdx === 1 ? 'is-b' : ''}">${cmpIdx === 0 ? 'A' : cmpIdx === 1 ? 'B' : '○'}</span>`
-      : '';
+      : (multiMode
+          ? `<span class="multi-select-badge ${isMultiChecked ? 'is-checked' : ''}">${isMultiChecked ? '✓' : ''}</span>`
+          : '');
+    const hideRatio = cmpMode || multiMode;
     return `
-      <div class="scene-card${cmpCardClass}" onclick="handleGalleryCardTap(event, '${escapeAttr(s.id)}')">
-        ${cmpBadgeHtml}
-        <span class="ratio-badge" ${cmpMode ? 'style="display:none;"' : ''}>${escapeHtml(s.aspectId || 'IMG')}</span>
+      <div class="scene-card${cardExtraClass}" data-scene-id="${escapeAttr(s.id)}" onclick="handleGalleryCardTap(event, '${escapeAttr(s.id)}')">
+        ${topLeftBadgeHtml}
+        <span class="ratio-badge" ${hideRatio ? 'style="display:none;"' : ''}>${escapeHtml(s.aspectId || 'IMG')}</span>
         <button type="button" class="fav-badge ${isFav ? 'is-fav' : ''}" onclick="toggleFavorite(event, '${escapeAttr(s.id)}')" title="お気に入り">${isFav ? '★' : '☆'}</button>
         <div class="scene-thumb-wrap${s.isTransparent ? ' checkerboard-bg' : ''}">
           ${s.isTransparent ? '<span class="alpha-png-badge">🏁 透過</span>' : ''}
-          <img src="${s.dataUrl}" alt="${escapeHtml(s.title || 'scene')}" loading="lazy">
+          ${s.exportedAt ? '<span class="exported-badge" title="PNG退避済み">退避済</span>' : ''}
+          <img class="gallery-lazy-img is-loading" data-scene-id="${escapeAttr(s.id)}" alt="${escapeHtml(s.title || 'scene')}" loading="lazy" decoding="async">
           ${s.refined ? '<span class="refined-badge">★清書</span>' : ''}
           ${(s.hasStyleRef || s.hasSubjectRef) ? `<div class="scene-ref-badges">${s.hasStyleRef ? '<span class="scene-ref-badge style">🎨画風</span>' : ''}${s.hasSubjectRef ? '<span class="scene-ref-badge subject">👤キャラ</span>' : ''}</div>` : ''}
           <span class="cat-tag">${escapeHtml(getCategoryLabel(s.category))}</span>
@@ -26253,10 +27503,16 @@ function renderGallery() {
         </div>
       </div>`;
   }).join('');
+
+  hydrateGalleryPageThumbnails(pageItems, renderToken);
 }
 
 async function handleGalleryCardTap(e, id) {
   if (e.target.closest('button')) return;
+  if (appState.galleryMultiSelectMode) {
+    toggleGalleryMultiSelectItem(id);
+    return;
+  }
   if (appState.galleryCompareMode) {
     toggleGalleryCompareSelection(id);
     return;
@@ -26267,7 +27523,8 @@ async function handleGalleryCardTap(e, id) {
   flash.className = 'copy-flash';
   e.currentTarget.appendChild(flash);
   setTimeout(() => flash.remove(), 480);
-  const ok = await copyImageDataUrl(scene.dataUrl);
+  const fullDataUrl = await getSceneFullDataUrl(scene.id);
+  const ok = fullDataUrl ? await copyImageDataUrl(fullDataUrl) : false;
   if (!ok) openDetailModal(null, id);
 }
 
@@ -26279,42 +27536,53 @@ function toggleFavorite(e, id) {
   renderGallery();
 }
 
-function setSceneAsStyleRef(e, id) {
+async function setSceneAsStyleRef(e, id) {
   if (e) e.stopPropagation();
   const scene = appState.scenes.find(x => x.id === id);
   if (!scene) return;
-  setStyleRefImage(scene.dataUrl, `🎨 画風: ${scene.title || 'ギャラリー画像'}`);
+  const fullDataUrl = await getSceneFullDataUrl(scene.id);
+  if (!fullDataUrl) { showToast('画像の読み込みに失敗しました', true); return; }
+  setStyleRefImage(fullDataUrl, `🎨 画風: ${scene.title || 'ギャラリー画像'}`);
   ensureRefSectionExpanded();
   switchView('studio');
   showToast('画風・トーン参照（--sref）にセットしました');
 }
 
-function setSceneAsSubjectRef(e, id) {
+async function setSceneAsSubjectRef(e, id) {
   if (e) e.stopPropagation();
   const scene = appState.scenes.find(x => x.id === id);
   if (!scene) return;
-  setSubjectRefImage(scene.dataUrl, `👤 キャラ: ${scene.title || 'ギャラリー画像'}`);
+  const fullDataUrl = await getSceneFullDataUrl(scene.id);
+  if (!fullDataUrl) { showToast('画像の読み込みに失敗しました', true); return; }
+  setSubjectRefImage(fullDataUrl, `👤 キャラ: ${scene.title || 'ギャラリー画像'}`);
   ensureRefSectionExpanded();
   switchView('studio');
   showToast('キャラ・被写体固定（--cref）にセットしました');
 }
 
-function openDetailModal(e, id) {
+async function openDetailModal(e, id) {
   if (e) e.stopPropagation();
   const scene = appState.scenes.find(x => x.id === id);
   if (!scene) return;
+  revokeDetailModalObjectUrl();
   appState.detailSceneId = scene.id;
   document.getElementById('detailTitle').textContent = scene.title || '画像詳細';
   const detailImgEl = document.getElementById('detailImg');
-  detailImgEl.src = scene.dataUrl;
+  detailImgEl.src = '';
   detailImgEl.classList.toggle('checkerboard-bg', !!scene.isTransparent);
   document.getElementById('detailNameInput').value = scene.title || '';
   document.getElementById('detailCatLabel').textContent = getCategoryLabel(scene.category);
+  const folderLbl = document.getElementById('detailFolderLabel');
+  if (folderLbl) {
+    const fid = getValidFolderId(scene.folderId || '');
+    folderLbl.textContent = fid ? `📚 ${getPhotobookFolderName(fid)}` : '🖼 通常ギャラリー';
+  }
   const dims = (scene.width && scene.height) ? `${scene.width}×${scene.height}px` : '';
-  const sizeText = formatFileSize(estimateDataUrlBytes(scene.dataUrl));
+  const sizeText = formatFileSize(getSceneByteSize(scene));
   const dateText = formatSceneDate(scene.createdAt, false);
+  const exportedTag = scene.exportedAt ? `✓ 退避済 (${formatSceneDate(scene.exportedAt, true)})` : '';
   const refTags = [scene.hasStyleRef ? '🎨画風参照' : '', scene.hasSubjectRef ? '👤キャラ固定' : ''].filter(Boolean).join('・');
-  const metaParts = [dims, scene.aspectId, sizeText, dateText, scene.provider, scene.model, refTags].filter(Boolean);
+  const metaParts = [dims, scene.aspectId, sizeText, dateText, scene.provider, scene.model, exportedTag, refTags].filter(Boolean);
   document.getElementById('detailMetaLine').textContent = metaParts.join(' / ');
   const fnEl = document.getElementById('detailFilenameLine');
   if (fnEl) {
@@ -26335,10 +27603,23 @@ function openDetailModal(e, id) {
   }
   document.getElementById('detailPromptText').textContent = scene.prompt || '（プロンプト情報なし）';
   document.getElementById('detailModal').classList.add('open');
+
+  // Load full-res image from IndexedDB only when detail modal is opened
+  try {
+    const fullBlob = await getSceneFullBlob(scene.id);
+    if (appState.detailSceneId !== scene.id) return;
+    if (fullBlob) {
+      activeDetailObjectUrl = URL.createObjectURL(fullBlob);
+      detailImgEl.src = activeDetailObjectUrl;
+    }
+  } catch (_) {}
 }
 
 function closeDetailModal() {
   document.getElementById('detailModal').classList.remove('open');
+  const detailImgEl = document.getElementById('detailImg');
+  if (detailImgEl) detailImgEl.src = '';
+  revokeDetailModalObjectUrl();
   appState.detailSceneId = null;
 }
 
@@ -26348,7 +27629,7 @@ async function renameDetailScene() {
   const val = document.getElementById('detailNameInput').value.trim();
   if (!val) { showToast('タイトルを入力してください'); return; }
   scene.title = val;
-  await dbPut(scene);
+  await dbPutMetadataOnly(scene);
   document.getElementById('detailTitle').textContent = val;
   renderGallery();
   showToast('タイトルを更新しました');
@@ -26361,24 +27642,8 @@ async function detailAction(act) {
     await openSceneInAdjustMode(scene.id);
     return;
   }
-  if (act === 'refine') {
-    openRefinePanelFromGallery(scene);
-    return;
-  }
-  if (act === 'upscale') {
-    openHybridUpscaleModal('gallery', scene);
-    return;
-  }
-  if (act === 'inpaint') {
-    openInpaintModal('gallery', scene);
-    return;
-  }
   if (act === 'save_vault') {
     openPromptVaultFromGalleryScene(scene);
-    return;
-  }
-  if (act === 'img2prompt') {
-    await analyzeImageToPrompt('gallery', scene.dataUrl);
     return;
   }
   if (act === 'apply_studio') {
@@ -26406,15 +27671,61 @@ async function detailAction(act) {
     showToast('画像のプロンプトと比率をスタジオに反映しました');
     return;
   }
+  if (act === 'delete') {
+    const targetId = scene.id;
+    const targetTitle = scene.title || 'この画像';
+    confirmAction(`「${targetTitle}」をギャラリーから削除しますか？`, async () => {
+      await dbDelete(targetId);
+      appState.scenes = appState.scenes.filter(x => x.id !== targetId);
+      delete appState.favorites[targetId];
+      saveMeta();
+      updateStatsUI();
+      renderGallery();
+      closeDetailModal();
+      showToast('画像を削除しました');
+    });
+    return;
+  }
+
+  // Actions requiring full-res image data
+  const fullDataUrl = await getSceneFullDataUrl(scene.id);
+  if (!fullDataUrl) {
+    showToast('原寸画像の読み込みに失敗しました', true);
+    return;
+  }
+  const hydratedScene = { ...scene, dataUrl: fullDataUrl };
+
+  if (act === 'refine') {
+    openRefinePanelFromGallery(hydratedScene);
+    return;
+  }
+  if (act === 'upscale') {
+    openHybridUpscaleModal('gallery', hydratedScene);
+    return;
+  }
+  if (act === 'inpaint') {
+    openInpaintModal('gallery', hydratedScene);
+    return;
+  }
+  if (act === 'img2prompt') {
+    await analyzeImageToPrompt('gallery', fullDataUrl);
+    return;
+  }
   if (act === 'send_stampflow') {
-    const ok = await sendToStampFlow(scene.dataUrl, scene.title || scene.prompt || 'SceneFlow画像');
+    const ok = await sendToStampFlow(fullDataUrl, scene.title || scene.prompt || 'SceneFlow画像');
     if (ok) closeDetailModal();
     return;
   }
   if (act === 'copy') {
-    await copyImageDataUrl(scene.dataUrl);
+    await copyImageDataUrl(fullDataUrl);
   } else if (act === 'png' || act === 'jpg') {
-    const blob = await dataUrlToFormatBlob(scene.dataUrl, act);
+    let blob;
+    if (act === 'png') {
+      const pngBytes = await ensureLosslessPngBytes(scene.id);
+      blob = new Blob([pngBytes], { type: 'image/png' });
+    } else {
+      blob = await dataUrlToFormatBlob(fullDataUrl, 'jpg');
+    }
     const filename = buildDownloadFilename({
       filenameBase: scene.filenameBase || extractCleanBaseFromSource(scene),
       downloadFilename: scene.downloadFilename || scene.filename || '',
@@ -26431,35 +27742,743 @@ async function detailAction(act) {
       ext: 'png',
       ts: scene.createdAt || Date.now()
     }).replace(/\.png$/i, '');
-    await shareImageDataUrl(scene.dataUrl, shareBase);
+    await shareImageDataUrl(fullDataUrl, shareBase);
   } else if (act === 'use_style_ref') {
-    setStyleRefImage(scene.dataUrl, `🎨 画風: ${scene.title || 'ギャラリー画像'}`);
+    setStyleRefImage(fullDataUrl, `🎨 画風: ${scene.title || 'ギャラリー画像'}`);
     ensureRefSectionExpanded();
     closeDetailModal();
     switchView('studio');
     showToast('画風・トーン参照（--sref）にセットしました');
   } else if (act === 'use_subject_ref' || act === 'use_ref') {
-    setSubjectRefImage(scene.dataUrl, `👤 キャラ: ${scene.title || 'ギャラリー画像'}`);
+    setSubjectRefImage(fullDataUrl, `👤 キャラ: ${scene.title || 'ギャラリー画像'}`);
     ensureRefSectionExpanded();
     closeDetailModal();
     switchView('studio');
     showToast('キャラ・被写体固定（--cref）にセットしました');
   } else if (act === 'add_mychar') {
-    myChar_openGalleryAddModal(scene);
-  } else if (act === 'delete') {
-    const targetId = scene.id;
-    const targetTitle = scene.title || 'この画像';
-    confirmAction(`「${targetTitle}」をギャラリーから削除しますか？`, async () => {
-      await dbDelete(targetId);
-      appState.scenes = appState.scenes.filter(x => x.id !== targetId);
-      delete appState.favorites[targetId];
-      saveMeta();
-      updateStatsUI();
+    myChar_openGalleryAddModal(hydratedScene);
+  }
+}
+
+/* ==========================================================================
+   8.5 PHOTOBOOK FOLDER MODALS, PURE-JS UNCOMPRESSED ZIP (STORE) & PNG OFFLOAD
+   ========================================================================== */
+let pbFolderPickerContext = 'studio'; // 'studio' | 'editor' | 'detail' | 'move_selected'
+let pbFolderEditState = { mode: 'create', folderId: '', returnToPicker: false };
+
+function openPhotobookFolderPickerModal(context) {
+  pbFolderPickerContext = context || 'studio';
+  const titleMap = {
+    studio: '📁 スタジオ保存先フォルダを選択',
+    editor: '📁 画像編集の保存先フォルダを選択',
+    detail: '📁 この画像の保存先フォルダを変更',
+    move_selected: `📁 選択中の ${(appState.galleryMultiSelectIds || []).length}枚 を移動`
+  };
+  const titleEl = document.getElementById('pbFolderPickerTitle');
+  if (titleEl) titleEl.textContent = titleMap[pbFolderPickerContext] || '📁 フォルダを選択';
+
+  let currentId = '';
+  if (pbFolderPickerContext === 'studio') currentId = getValidFolderId(appState.saveFolderId);
+  else if (pbFolderPickerContext === 'editor') currentId = getValidFolderId(appState.editorSaveFolderId);
+  else if (pbFolderPickerContext === 'detail') {
+    const sc = appState.scenes.find(x => x.id === appState.detailSceneId);
+    currentId = getValidFolderId(sc?.folderId || '');
+  } else if (pbFolderPickerContext === 'move_selected') {
+    currentId = getValidFolderId(appState.activeFolderId);
+  }
+
+  const counts = new Map();
+  let normalCount = 0;
+  for (const s of (appState.scenes || [])) {
+    const fid = getValidFolderId(s.folderId || '');
+    if (!fid) normalCount++;
+    else counts.set(fid, (counts.get(fid) || 0) + 1);
+  }
+
+  const listEl = document.getElementById('pbFolderPickerList');
+  if (listEl) {
+    const rows = [
+      `<button type="button" class="pb-folder-choice-btn ${currentId === '' ? 'active' : ''}" onclick="selectPhotobookFolderFromPicker('')"><span>🖼 通常ギャラリー</span><small>${normalCount}枚</small></button>`,
+      ...(appState.photobookFolders || []).map(f => `<button type="button" class="pb-folder-choice-btn ${currentId === f.id ? 'active' : ''}" onclick="selectPhotobookFolderFromPicker('${escapeAttr(f.id)}')"><span>📚 ${escapeHtml(f.name)}</span><small>${counts.get(f.id) || 0}枚</small></button>`)
+    ];
+    listEl.innerHTML = rows.join('');
+  }
+  document.getElementById('pbFolderPickerModal')?.classList.add('open');
+}
+
+function closePhotobookFolderPickerModal() {
+  document.getElementById('pbFolderPickerModal')?.classList.remove('open');
+}
+
+async function selectPhotobookFolderFromPicker(folderId) {
+  const validId = getValidFolderId(folderId);
+  if (pbFolderPickerContext === 'studio') {
+    appState.saveFolderId = validId;
+    saveMeta();
+    updateSaveFolderLabelsUI();
+    showToast(`保存先を「${getPhotobookFolderName(validId)}」に設定しました`);
+  } else if (pbFolderPickerContext === 'editor') {
+    appState.editorSaveFolderId = validId;
+    saveMeta();
+    updateSaveFolderLabelsUI();
+    showToast(`編集保存先を「${getPhotobookFolderName(validId)}」に設定しました`);
+  } else if (pbFolderPickerContext === 'detail') {
+    const sc = appState.scenes.find(x => x.id === appState.detailSceneId);
+    if (sc) {
+      sc.folderId = validId;
+      await dbPutMetadataOnly(sc);
+      const lbl = document.getElementById('detailFolderLabel');
+      if (lbl) lbl.textContent = validId ? `📚 ${getPhotobookFolderName(validId)}` : '🖼 通常ギャラリー';
       renderGallery();
-      closeDetailModal();
-      showToast('画像を削除しました');
+      showToast(`「${getPhotobookFolderName(validId)}」へ移動しました`);
+    }
+  } else if (pbFolderPickerContext === 'move_selected') {
+    const ids = (appState.galleryMultiSelectIds || []).slice();
+    let moved = 0;
+    for (const id of ids) {
+      const sc = appState.scenes.find(x => x.id === id);
+      if (sc && getValidFolderId(sc.folderId || '') !== validId) {
+        sc.folderId = validId;
+        await dbPutMetadataOnly(sc);
+        moved++;
+      }
+    }
+    appState.galleryMultiSelectIds = [];
+    appState.galleryMultiSelectMode = false;
+    renderGallery();
+    showToast(`${moved}枚を「${getPhotobookFolderName(validId)}」へ移動しました`);
+  }
+  closePhotobookFolderPickerModal();
+}
+
+function openPhotobookFolderEditModal(mode = 'create', folderId = '', returnToPicker = false) {
+  pbFolderEditState = { mode, folderId, returnToPicker: !!returnToPicker };
+  const titleEl = document.getElementById('pbFolderEditTitle');
+  const submitBtn = document.getElementById('pbFolderEditSubmitBtn');
+  const inputEl = document.getElementById('pbFolderNameInput');
+  if (mode === 'rename') {
+    const existing = (appState.photobookFolders || []).find(f => f.id === folderId);
+    if (!existing) return;
+    if (titleEl) titleEl.textContent = '✏ 写真集フォルダ名を変更';
+    if (submitBtn) submitBtn.textContent = '変更する';
+    if (inputEl) inputEl.value = existing.name;
+  } else {
+    if (titleEl) titleEl.textContent = '📚 写真集フォルダを作成';
+    if (submitBtn) submitBtn.textContent = '作成する';
+    if (inputEl) inputEl.value = '';
+  }
+  document.getElementById('pbFolderEditModal')?.classList.add('open');
+  setTimeout(() => inputEl?.focus(), 60);
+}
+
+function closePhotobookFolderEditModal() {
+  document.getElementById('pbFolderEditModal')?.classList.remove('open');
+}
+
+function submitPhotobookFolderEdit() {
+  const inputEl = document.getElementById('pbFolderNameInput');
+  const name = (inputEl?.value || '').trim().slice(0, 48);
+  if (!name) {
+    showToast('フォルダ名を入力してください', true);
+    return;
+  }
+  if (pbFolderEditState.mode === 'rename') {
+    const f = (appState.photobookFolders || []).find(x => x.id === pbFolderEditState.folderId);
+    if (f) {
+      f.name = name;
+      saveMeta();
+      updateSaveFolderLabelsUI();
+      renderGallery();
+      showToast(`フォルダ名を「${name}」に変更しました`);
+    }
+  } else {
+    const newFolder = { id: 'pbf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name, createdAt: Date.now() };
+    appState.photobookFolders.push(newFolder);
+    saveMeta();
+    updateSaveFolderLabelsUI();
+    renderGallery();
+    showToast(`写真集フォルダ「${name}」を作成しました`);
+    if (pbFolderEditState.returnToPicker) {
+      closePhotobookFolderEditModal();
+      openPhotobookFolderPickerModal(pbFolderPickerContext);
+      return;
+    }
+  }
+  closePhotobookFolderEditModal();
+}
+
+function confirmDeletePhotobookFolder(folderId) {
+  const f = (appState.photobookFolders || []).find(x => x.id === folderId);
+  if (!f) return;
+  const count = getScenesInFolder(folderId).length;
+  const msg = count > 0
+    ? `写真集フォルダ「${f.name}」を削除しますか？\n（中の画像 ${count}枚 は削除されず「通常ギャラリー」へ戻ります）`
+    : `写真集フォルダ「${f.name}」を削除しますか？`;
+  confirmAction(msg, async () => {
+    for (const s of appState.scenes) {
+      if (s.folderId === folderId) {
+        s.folderId = '';
+        await dbPutMetadataOnly(s);
+      }
+    }
+    appState.photobookFolders = appState.photobookFolders.filter(x => x.id !== folderId);
+    if (appState.activeFolderId === folderId) appState.activeFolderId = '';
+    if (appState.saveFolderId === folderId) appState.saveFolderId = '';
+    if (appState.editorSaveFolderId === folderId) appState.editorSaveFolderId = '';
+    saveMeta();
+    updateSaveFolderLabelsUI();
+    renderGallery();
+    showToast(`フォルダ「${f.name}」を削除しました`);
+  });
+}
+
+/* --- Pure-JS Uncompressed ZIP (Store Method, Level 0, CRC32, UTF-8) --- */
+const CRC32_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32Bytes(u8) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < u8.length; i++) {
+    c = CRC32_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+  }
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function dateToDosTimeDate(d) {
+  const dt = d instanceof Date && !isNaN(d.getTime()) ? d : new Date();
+  const year = Math.max(1980, Math.min(2107, dt.getFullYear()));
+  const dosTime = ((dt.getHours() & 0x1F) << 11) | ((dt.getMinutes() & 0x3F) << 5) | ((dt.getSeconds() >> 1) & 0x1F);
+  const dosDate = (((year - 1980) & 0x7F) << 9) | (((dt.getMonth() + 1) & 0x0F) << 5) | (dt.getDate() & 0x1F);
+  return { dosTime, dosDate };
+}
+
+function buildUncompressedZipBlob(entries) {
+  const encoder = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+
+  for (const entry of entries) {
+    const nameBytes = encoder.encode(entry.name);
+    const data = entry.data instanceof Uint8Array ? entry.data : new Uint8Array(entry.data);
+    const crc = crc32Bytes(data);
+    const size = data.length >>> 0;
+    const { dosTime, dosDate } = dateToDosTimeDate(entry.date);
+
+    // Local File Header (30 bytes + filename)
+    const lfh = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(lfh.buffer);
+    lv.setUint32(0, 0x04034b50, true); // signature
+    lv.setUint16(4, 20, true);         // version needed (2.0)
+    lv.setUint16(6, 0x0800, true);     // UTF-8 filename flag
+    lv.setUint16(8, 0, true);          // compression method: 0 (Store)
+    lv.setUint16(10, dosTime, true);
+    lv.setUint16(12, dosDate, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, size, true);      // compressed size
+    lv.setUint32(22, size, true);      // uncompressed size
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);         // extra length
+    lfh.set(nameBytes, 30);
+
+    localParts.push(lfh, data);
+
+    // Central Directory Header (46 bytes + filename)
+    const cdh = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(cdh.buffer);
+    cv.setUint32(0, 0x02014b50, true); // signature
+    cv.setUint16(4, 20, true);         // version made by
+    cv.setUint16(6, 20, true);         // version needed
+    cv.setUint16(8, 0x0800, true);     // UTF-8 filename flag
+    cv.setUint16(10, 0, true);         // compression method: 0 (Store)
+    cv.setUint16(12, dosTime, true);
+    cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, size, true);
+    cv.setUint32(24, size, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);         // extra length
+    cv.setUint16(32, 0, true);         // comment length
+    cv.setUint16(34, 0, true);         // disk number start
+    cv.setUint16(36, 0, true);         // internal attrs
+    cv.setUint32(38, 0, true);         // external attrs
+    cv.setUint32(42, offset, true);    // local header offset
+    cdh.set(nameBytes, 46);
+
+    centralParts.push(cdh);
+    offset += lfh.length + size;
+  }
+
+  let centralSize = 0;
+  for (const c of centralParts) centralSize += c.length;
+
+  // End of Central Directory Record (22 bytes)
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+
+  return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+}
+
+function sanitizeOffloadSegment(raw, fallback = 'SceneFlow') {
+  const cleaned = String(raw || '')
+    .replace(/[\\/:*?"<>|\x00-\x1F]/g, '_')
+    .replace(/\s+/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^[._\s]+|[._\s]+$/g, '')
+    .slice(0, 40);
+  return cleaned || fallback;
+}
+
+function formatOffloadTimestamp(ts) {
+  const d = new Date(ts || Date.now());
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+}
+
+function buildOffloadPngFilename(folderName, seqNum, totalCount, createdAt) {
+  const safeFolder = sanitizeOffloadSegment(folderName, 'SceneFlow');
+  const digits = totalCount >= 1000 ? 4 : 3;
+  const seqStr = String(seqNum).padStart(digits, '0');
+  const tsStr = formatOffloadTimestamp(createdAt);
+  return `${safeFolder}_${seqStr}_${tsStr}.png`;
+}
+
+function isPngSignatureBytes(u8) {
+  return u8 && u8.length >= 8 &&
+    u8[0] === 0x89 && u8[1] === 0x50 && u8[2] === 0x4E && u8[3] === 0x47 &&
+    u8[4] === 0x0D && u8[5] === 0x0A && u8[6] === 0x1A && u8[7] === 0x0A;
+}
+
+async function ensureLosslessPngBytes(sceneId) {
+  const blob = await getSceneFullBlob(sceneId);
+  if (!blob) throw new Error('画像データが見つかりません');
+  const rawBytes = new Uint8Array(await blob.arrayBuffer());
+  // If already PNG binary, pass through directly with ZERO re-encoding
+  if (blob.type === 'image/png' || isPngSignatureBytes(rawBytes)) {
+    return rawBytes;
+  }
+  // Convert WebP/JPEG/etc. to lossless PNG via offscreen canvas and release immediately
+  let bmp = null;
+  let img = null;
+  let tempUrl = '';
+  const canvas = document.createElement('canvas');
+  try {
+    if (typeof createImageBitmap === 'function') {
+      try { bmp = await createImageBitmap(blob); } catch (_) { bmp = null; }
+    }
+    if (bmp) {
+      canvas.width = bmp.width;
+      canvas.height = bmp.height;
+      canvas.getContext('2d').drawImage(bmp, 0, 0);
+    } else {
+      tempUrl = URL.createObjectURL(blob);
+      img = await loadImage(tempUrl);
+      canvas.width = img.naturalWidth || img.width;
+      canvas.height = img.naturalHeight || img.height;
+      canvas.getContext('2d').drawImage(img, 0, 0);
+    }
+    const pngBlob = await new Promise((r) => canvas.toBlob(r, 'image/png'));
+    if (!pngBlob) throw new Error('PNG変換に失敗しました');
+    return new Uint8Array(await pngBlob.arrayBuffer());
+  } finally {
+    if (bmp && typeof bmp.close === 'function') { try { bmp.close(); } catch (_) {} }
+    if (tempUrl) { try { URL.revokeObjectURL(tempUrl); } catch (_) {} }
+    if (typeof releaseCanvas === 'function') releaseCanvas(canvas);
+    else { canvas.width = 0; canvas.height = 0; }
+  }
+}
+
+function buildOffloadMetadataPayload(folderName, itemsWithNames, partInfo = null) {
+  return {
+    app: 'SceneFlow',
+    format: 'lossless_png_offload_v1',
+    folderName,
+    exportedAt: new Date().toISOString(),
+    part: partInfo,
+    count: itemsWithNames.length,
+    images: itemsWithNames.map(({ scene, filename }) => ({
+      filename,
+      id: scene.id,
+      title: scene.title || '',
+      category: scene.category || '',
+      categoryLabel: getCategoryLabel(scene.category),
+      folderName,
+      prompt: scene.prompt || '',
+      userPrompt: scene.userPrompt || '',
+      translatedUserPrompt: scene.translatedUserPrompt || '',
+      negativePrompt: scene.negativePrompt || '',
+      seed: scene.seed ?? null,
+      lora: scene.loraSummary || '',
+      guidance: scene.runpodGuidance ?? null,
+      steps: scene.runpodSteps ?? null,
+      provider: scene.provider || '',
+      model: scene.model || '',
+      aspectId: scene.aspectId || '',
+      width: scene.width || 0,
+      height: scene.height || 0,
+      isTransparent: !!scene.isTransparent,
+      createdAt: scene.createdAt ? new Date(scene.createdAt).toISOString() : ''
+    }))
+  };
+}
+
+let pngOffloadState = {
+  busy: false,
+  mode: 'folder',
+  folderId: '',
+  folderName: '通常ギャラリー',
+  scenes: [],
+  parts: [],
+  completedParts: new Set(),
+  directDone: false
+};
+
+function splitScenesIntoOffloadParts(scenes) {
+  const parts = [];
+  let cur = [];
+  let curBytes = 0;
+  let globalIdx = 1;
+  for (const s of scenes) {
+    const sz = Math.max(getSceneByteSize(s), 512 * 1024);
+    if (cur.length > 0 && (cur.length >= OFFLOAD_MAX_ITEMS_PER_PART || (curBytes + sz) > OFFLOAD_MAX_BYTES_PER_PART)) {
+      parts.push({
+        partIndex: parts.length + 1,
+        startNum: globalIdx - cur.length,
+        endNum: globalIdx - 1,
+        scenes: cur,
+        estBytes: curBytes
+      });
+      cur = [];
+      curBytes = 0;
+    }
+    cur.push({ scene: s, seqNum: globalIdx });
+    curBytes += sz;
+    globalIdx++;
+  }
+  if (cur.length > 0) {
+    parts.push({
+      partIndex: parts.length + 1,
+      startNum: globalIdx - cur.length,
+      endNum: globalIdx - 1,
+      scenes: cur,
+      estBytes: curBytes
     });
   }
+  return parts;
+}
+
+function openPngOffloadModal(mode = 'folder', autoStartDirectDir = false) {
+  if (pngOffloadState.busy) return;
+  let targetScenes = [];
+  let folderName = getPhotobookFolderName(appState.activeFolderId);
+  if (mode === 'selected') {
+    const selSet = new Set(appState.galleryMultiSelectIds || []);
+    targetScenes = (appState.scenes || []).filter(s => selSet.has(s.id));
+    if (targetScenes.length === 0) {
+      showToast('退避する画像を選択してください', true);
+      return;
+    }
+    folderName = `${getPhotobookFolderName(appState.activeFolderId)}_選択画像`;
+  } else {
+    targetScenes = getScenesInFolder(appState.activeFolderId);
+    if (targetScenes.length === 0) {
+      showToast('このフォルダに退避対象の画像はまだありません', true);
+      return;
+    }
+  }
+  // Sort oldest-first so sequential numbering (001, 002...) matches creation order
+  targetScenes = targetScenes.slice().sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+  pngOffloadState = {
+    busy: false,
+    mode,
+    folderId: getValidFolderId(appState.activeFolderId),
+    folderName,
+    scenes: targetScenes,
+    parts: splitScenesIntoOffloadParts(targetScenes),
+    completedParts: new Set(),
+    directDone: false
+  };
+
+  renderPngOffloadModalUI();
+  document.getElementById('pngOffloadModal')?.classList.add('open');
+
+  if (autoStartDirectDir && typeof window.showDirectoryPicker === 'function') {
+    runOffloadDirectDirectory();
+  }
+}
+
+function closePngOffloadModal() {
+  if (pngOffloadState.busy) {
+    showToast('パック処理中は閉じられません。完了までお待ちください', true);
+    return;
+  }
+  document.getElementById('pngOffloadModal')?.classList.remove('open');
+}
+
+function setOffloadProgressUI(visible, label = '', pct = 0) {
+  const wrap = document.getElementById('pngOffloadProgressWrap');
+  const lblEl = document.getElementById('pngOffloadProgressLabel');
+  const fillEl = document.getElementById('pngOffloadProgressFill');
+  if (wrap) wrap.style.display = visible ? 'block' : 'none';
+  if (lblEl) lblEl.textContent = label;
+  if (fillEl) fillEl.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+}
+
+function renderPngOffloadModalUI() {
+  const st = pngOffloadState;
+  const totalCount = st.scenes.length;
+  const totalBytes = st.scenes.reduce((sum, s) => sum + getSceneByteSize(s), 0);
+  const totalMb = (totalBytes / (1024 * 1024)).toFixed(1);
+  const exportedInTarget = st.scenes.filter(s => !!s.exportedAt).length;
+
+  const titleEl = document.getElementById('pngOffloadTitle');
+  if (titleEl) titleEl.textContent = `📦 PNG一括退避：${st.folderName}`;
+
+  const sumEl = document.getElementById('pngOffloadSummary');
+  if (sumEl) {
+    sumEl.innerHTML = `
+      <div>対象：<strong>${escapeHtml(st.folderName)}</strong>（全 <strong>${totalCount}枚</strong> / 推定 <strong>約${totalMb}MB</strong>）</div>
+      <div>形式：<strong>無劣化PNG（.png）＋ metadata.json</strong> ／ 無圧縮ZIP（Store方式・外部CDN不要）</div>
+      ${st.parts.length > 1 ? `<div style="color:#fcd34d;">⚡ メモリ安全ガード：スマホのクラッシュを防ぐため <strong>${st.parts.length}パート</strong> に自動分割しました。上から順にタップして保存してください。</div>` : ''}
+    `;
+  }
+
+  const directWrap = document.getElementById('pngOffloadDirectDirWrap');
+  const directBtn = document.getElementById('pngOffloadDirectDirBtn');
+  if (directWrap) directWrap.style.display = (typeof window.showDirectoryPicker === 'function') ? 'block' : 'none';
+  if (directBtn) {
+    directBtn.disabled = st.busy;
+    directBtn.textContent = st.directDone
+      ? '✓ フォルダへ直接PNG書き出し完了（再実行可）'
+      : '📁 フォルダへ直接PNG書き出し（PC向け・ZIP不要）';
+  }
+
+  const partListEl = document.getElementById('pngOffloadPartList');
+  if (partListEl) {
+    partListEl.innerHTML = st.parts.map((p, idx) => {
+      const done = st.completedParts.has(idx);
+      const estMb = (p.estBytes / (1024 * 1024)).toFixed(1);
+      const label = st.parts.length > 1
+        ? `Part ${p.partIndex} / ${st.parts.length}（${p.startNum}〜${p.endNum}枚目）`
+        : `全 ${p.scenes.length}枚 を一括パック`;
+      return `
+        <div class="offload-part-card ${done ? 'is-done' : ''}">
+          <div class="offload-part-meta">
+            <div class="offload-part-title">${escapeHtml(label)}</div>
+            <div class="offload-part-sub">${p.scenes.length}枚 ＋ metadata.json（目安 約${estMb}MB）</div>
+          </div>
+          <button type="button" class="btn ${done ? 'btn-secondary' : 'btn-primary'} btn-xs" onclick="runOffloadZipPart(${idx})" ${st.busy ? 'disabled' : ''}>
+            ${done ? '✓ 退避完了（再保存）' : '📦 ZIP保存'}
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const cleanupBanner = document.getElementById('pngOffloadCleanupBanner');
+  const cleanupBtn = document.getElementById('pngOffloadCleanupBtn');
+  const anyExported = exportedInTarget > 0 || st.completedParts.size > 0 || st.directDone;
+  if (cleanupBanner) cleanupBanner.style.display = anyExported ? 'flex' : 'none';
+  if (cleanupBtn) {
+    cleanupBtn.disabled = st.busy || exportedInTarget === 0;
+    cleanupBtn.textContent = `🧹 退避済みの画像をアプリから削除して容量を空ける（対象 ${exportedInTarget}枚）`;
+  }
+  const closeBtn = document.getElementById('pngOffloadCloseBtn');
+  if (closeBtn) closeBtn.disabled = st.busy;
+}
+
+async function markScenesExported(scenes) {
+  const ts = Date.now();
+  for (const s of scenes) {
+    s.exportedAt = ts;
+    try { await dbPutMetadataOnly(s); } catch (_) {}
+  }
+  refreshGalleryStorageMonitor(true);
+  renderPhotobookFolderActionBar();
+  if (appState.view === 'gallery') renderGallery();
+}
+
+async function runOffloadZipPart(partIdx) {
+  const st = pngOffloadState;
+  if (st.busy) return;
+  const part = st.parts[partIdx];
+  if (!part || !part.scenes.length) return;
+
+  st.busy = true;
+  renderPngOffloadModalUI();
+  const safeFolder = sanitizeOffloadSegment(st.folderName, 'SceneFlow');
+  const zipInnerFolder = st.parts.length > 1 ? `${safeFolder}_Part${part.partIndex}` : safeFolder;
+  const entries = [];
+  const metaItems = [];
+  const total = part.scenes.length;
+
+  try {
+    for (let i = 0; i < total; i++) {
+      const { scene, seqNum } = part.scenes[i];
+      setOffloadProgressUI(true, `${i + 1} / ${total} 枚パック中… (${scene.title || scene.id})`, Math.round(((i + 0.5) / (total + 1)) * 100));
+      const pngBytes = await ensureLosslessPngBytes(scene.id);
+      const filename = buildOffloadPngFilename(st.folderName, seqNum, st.scenes.length, scene.createdAt);
+      entries.push({
+        name: `${zipInnerFolder}/${filename}`,
+        data: pngBytes,
+        date: new Date(scene.createdAt || Date.now())
+      });
+      metaItems.push({ scene, filename });
+      // Yield briefly to keep mobile UI responsive
+      await new Promise(r => setTimeout(r, 0));
+    }
+
+    setOffloadProgressUI(true, 'metadata.json を同梱してZIP生成中…', 95);
+    const metaPayload = buildOffloadMetadataPayload(st.folderName, metaItems, {
+      partIndex: part.partIndex,
+      totalParts: st.parts.length,
+      startNum: part.startNum,
+      endNum: part.endNum
+    });
+    const metaBytes = new TextEncoder().encode(JSON.stringify(metaPayload, null, 2));
+    entries.push({
+      name: `${zipInnerFolder}/metadata.json`,
+      data: metaBytes,
+      date: new Date()
+    });
+
+    const zipBlob = buildUncompressedZipBlob(entries);
+    const zipFilename = st.parts.length > 1
+      ? `${safeFolder}_Part${part.partIndex}of${st.parts.length}_${formatOffloadTimestamp(Date.now())}.zip`
+      : `${safeFolder}_${formatOffloadTimestamp(Date.now())}.zip`;
+
+    downloadBlob(zipBlob, zipFilename);
+    st.completedParts.add(partIdx);
+    await markScenesExported(part.scenes.map(x => x.scene));
+    setOffloadProgressUI(true, `✓ ${total}枚の無劣化PNG＋metadata.json を保存しました（${formatFileSize(zipBlob.size)}）`, 100);
+    showToast(`📦 ${zipFilename} をダウンロードしました（${total}枚・退避済マーク付与）`);
+  } catch (err) {
+    console.error('[Offload ZIP] error:', err);
+    setOffloadProgressUI(false);
+    showToast('PNG一括退避に失敗しました: ' + (err?.message || err), true);
+  } finally {
+    st.busy = false;
+    renderPngOffloadModalUI();
+  }
+}
+
+async function runOffloadDirectDirectory() {
+  const st = pngOffloadState;
+  if (st.busy || typeof window.showDirectoryPicker !== 'function') return;
+  let dirHandle;
+  try {
+    dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+  } catch (e) {
+    if (e && e.name !== 'AbortError') showToast('フォルダの選択に失敗しました', true);
+    return;
+  }
+
+  st.busy = true;
+  renderPngOffloadModalUI();
+  const safeFolder = sanitizeOffloadSegment(st.folderName, 'SceneFlow');
+  const total = st.scenes.length;
+  const metaItems = [];
+
+  try {
+    const subDir = await dirHandle.getDirectoryHandle(safeFolder, { create: true });
+    for (let i = 0; i < total; i++) {
+      const scene = st.scenes[i];
+      setOffloadProgressUI(true, `${i + 1} / ${total} 枚を直接書き出し中…`, Math.round(((i + 0.5) / (total + 1)) * 100));
+      const pngBytes = await ensureLosslessPngBytes(scene.id);
+      const filename = buildOffloadPngFilename(st.folderName, i + 1, total, scene.createdAt);
+      const fileHandle = await subDir.getFileHandle(filename, { create: true });
+      const writable = await fileHandle.createWritable();
+      await writable.write(pngBytes);
+      await writable.close();
+      metaItems.push({ scene, filename });
+    }
+
+    setOffloadProgressUI(true, 'metadata.json を書き出し中…', 96);
+    const metaPayload = buildOffloadMetadataPayload(st.folderName, metaItems, { partIndex: 1, totalParts: 1, startNum: 1, endNum: total });
+    const metaHandle = await subDir.getFileHandle('metadata.json', { create: true });
+    const metaWritable = await metaHandle.createWritable();
+    await metaWritable.write(JSON.stringify(metaPayload, null, 2));
+    await metaWritable.close();
+
+    st.directDone = true;
+    await markScenesExported(st.scenes);
+    setOffloadProgressUI(true, `✓ ${total}枚の無劣化PNG＋metadata.json を「${safeFolder}」へ直接書き出しました`, 100);
+    showToast(`📁 「${safeFolder}」へ ${total}枚の無劣化PNGを直接書き出しました`);
+  } catch (err) {
+    console.error('[Offload DirectDir] error:', err);
+    setOffloadProgressUI(false);
+    showToast('フォルダ直接書き出しに失敗しました: ' + (err?.message || err), true);
+  } finally {
+    st.busy = false;
+    renderPngOffloadModalUI();
+  }
+}
+
+function cleanupExportedScenesFromOffloadModal() {
+  const st = pngOffloadState;
+  const targetIds = st.scenes.filter(s => !!s.exportedAt).map(s => s.id);
+  if (!targetIds.length) {
+    showToast('退避済みの画像がありません');
+    return;
+  }
+  cleanupExportedSceneIds(targetIds, st.folderName, () => {
+    st.scenes = st.scenes.filter(s => !targetIds.includes(s.id));
+    st.parts = splitScenesIntoOffloadParts(st.scenes);
+    if (!st.scenes.length) {
+      closePngOffloadModal();
+    } else {
+      renderPngOffloadModalUI();
+    }
+  });
+}
+
+function cleanupExportedScenes(scope = 'folder') {
+  const pool = scope === 'all' ? (appState.scenes || []) : getScenesInFolder(appState.activeFolderId);
+  const targets = pool.filter(s => !!s.exportedAt);
+  if (!targets.length) {
+    showToast('退避済みの画像はありません');
+    return;
+  }
+  const label = scope === 'all' ? '全フォルダ' : getPhotobookFolderName(appState.activeFolderId);
+  cleanupExportedSceneIds(targets.map(s => s.id), label);
+}
+
+function cleanupExportedSceneIds(ids, scopeLabel, onDone = null) {
+  if (!ids.length) return;
+  const idSet = new Set(ids);
+  const freedBytes = (appState.scenes || []).filter(s => idSet.has(s.id)).reduce((sum, s) => sum + getSceneByteSize(s), 0);
+  const freedStr = formatFileSize(freedBytes);
+  confirmAction(
+    `「${scopeLabel}」の退避済み画像 ${ids.length}枚（約${freedStr}）をアプリ内ストレージから削除して容量を空けますか？\n※端末へのZIP保存・解凍が完了していることを必ずご確認ください。`,
+    async () => {
+      await dbDeleteMany(ids);
+      appState.scenes = appState.scenes.filter(s => !idSet.has(s.id));
+      ids.forEach(id => { delete appState.favorites[id]; });
+      appState.galleryMultiSelectIds = (appState.galleryMultiSelectIds || []).filter(id => !idSet.has(id));
+      saveMeta();
+      updateStatsUI();
+      refreshGalleryStorageMonitor(true);
+      renderGallery();
+      if (typeof onDone === 'function') onDone();
+      showToast(`🧹 退避済み ${ids.length}枚（約${freedStr}）を削除し、容量を解放しました`);
+    }
+  );
 }
 
 /* ==========================================================================
@@ -29480,7 +31499,9 @@ function exportBackupJson() {
     beautyPresets: typeof beauty_loadCustomPresets === 'function' ? beauty_loadCustomPresets() : [],
     myStyles: appState.myStyles || [],
     builtinStyleRefs: Object.values(appState.builtinStyleSamples || {}),
-    scenes: appState.scenes
+    photobookFolders: appState.photobookFolders || [],
+    scenesBackupMode: 'metadata_only',
+    scenes: (appState.scenes || []).map(s => stripHeavySceneFields(s))
   };
   const includeMyCharsToggle = document.getElementById('myChar_backupIncludeToggle');
   const includeMyChars = includeMyCharsToggle ? !!includeMyCharsToggle.checked : true;
@@ -29652,12 +31673,41 @@ async function importBackupJson(event) {
       appState.refineApplyMyChar = data.refineApplyMyChar;
     }
 
+    if (Array.isArray(data.photobookFolders)) {
+      const existingFolderMap = new Map((appState.photobookFolders || []).map(f => [f.id, f]));
+      for (const f of data.photobookFolders) {
+        if (f && typeof f.id === 'string' && f.id && typeof f.name === 'string' && f.name.trim()) {
+          existingFolderMap.set(f.id, {
+            id: String(f.id),
+            name: String(f.name).trim().slice(0, 48),
+            createdAt: Number(f.createdAt) || Date.now()
+          });
+        }
+      }
+      appState.photobookFolders = Array.from(existingFolderMap.values());
+      updateSaveFolderLabelsUI();
+    }
+
     let restoredCount = 0;
     if (Array.isArray(data.scenes)) {
+      const existingLocalIds = new Set((appState.scenes || []).map(x => x.id));
       for (const s of data.scenes) {
-        if (s && s.id && s.dataUrl) {
+        if (!s || !s.id) continue;
+        if (s.dataUrl) {
+          // Legacy full-image backup compatibility
           await dbPut(s);
           restoredCount++;
+        } else if (existingLocalIds.has(s.id)) {
+          // Lightweight metadata-only backup: merge folderId/exportedAt/title/category without erasing local binaries
+          const curLocal = appState.scenes.find(x => x.id === s.id);
+          if (curLocal) {
+            curLocal.folderId = getValidFolderId(s.folderId || curLocal.folderId || '');
+            if (s.exportedAt) curLocal.exportedAt = Number(s.exportedAt) || curLocal.exportedAt;
+            if (s.title) curLocal.title = s.title;
+            if (s.category) curLocal.category = s.category;
+            await dbPutMetadataOnly(curLocal);
+            restoredCount++;
+          }
         }
       }
       appState.scenes = (await dbGetAll()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -29840,7 +31890,14 @@ function switchView(viewName, opts = {}) {
     renderTemplateLibrary();
     if (typeof applySavedPromptBoxHeights === 'function') applySavedPromptBoxHeights(document.getElementById('view-vault') || document);
   }
-  if (viewName === 'gallery') renderGallery();
+  if (prevView === 'gallery' && viewName !== 'gallery') {
+    revokeActiveGalleryObjectUrls();
+    const gGrid = document.getElementById('galleryGrid');
+    if (gGrid) gGrid.innerHTML = '';
+  }
+  if (viewName === 'gallery') {
+    renderGallery();
+  }
   updateGlobalBackButtonUI();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -30340,10 +32397,17 @@ function renderGalleryCompareBar() {
     if (!scene) {
       return `<div class="compare-slot-chip"><span class="compare-slot-badge ${cls}">${slotKey}</span><span class="compare-slot-name">画像を選択…</span></div>`;
     }
-    return `<div class="compare-slot-chip ${filledCls}"><span class="compare-slot-badge ${cls}">${slotKey}</span><img class="compare-slot-thumb" src="${scene.dataUrl}" alt=""><span class="compare-slot-name">${escapeHtml(scene.title || '無題')}</span></div>`;
+    return `<div class="compare-slot-chip ${filledCls}"><span class="compare-slot-badge ${cls}">${slotKey}</span><img class="compare-slot-thumb" data-cmp-thumb-id="${escapeAttr(scene.id)}" alt=""><span class="compare-slot-name">${escapeHtml(scene.title || '無題')}</span></div>`;
   };
 
   slotsEl.innerHTML = renderSlot('A', sceneA) + renderSlot('B', sceneB);
+  [sceneA, sceneB].forEach(sc => {
+    if (!sc) return;
+    getSceneThumbObjectUrl(sc.id, activeGalleryObjectUrls, !!sc.isTransparent).then(url => {
+      const el = slotsEl.querySelector(`img[data-cmp-thumb-id="${CSS.escape(sc.id)}"]`);
+      if (el && url) el.src = url;
+    }).catch(() => {});
+  });
   launchBtn.disabled = !(sceneA && sceneB);
   launchBtn.textContent = `⇄ 比較する (${ids.length}/2)`;
 }
@@ -30354,7 +32418,7 @@ function formatCompareSceneMeta(scene) {
   return `${dims} / ${model}`;
 }
 
-function openGalleryAbCompare() {
+async function openGalleryAbCompare() {
   const ids = appState.galleryCompareIds || [];
   if (ids.length < 2) {
     showToast('比較する画像を2枚選択してください', 'error');
@@ -30366,12 +32430,20 @@ function openGalleryAbCompare() {
     showToast('選択された画像が見つかりませんでした', 'error');
     return;
   }
+  const [leftSrc, rightSrc] = await Promise.all([
+    getSceneFullDataUrl(sceneA.id),
+    getSceneFullDataUrl(sceneB.id)
+  ]);
+  if (!leftSrc || !rightSrc) {
+    showToast('比較画像の読み込みに失敗しました', true);
+    return;
+  }
   const badgeA = `A: ${sceneA.modelId || sceneA.provider || sceneA.title || '画像A'}`;
   const badgeB = `B: ${sceneB.modelId || sceneB.provider || sceneB.title || '画像B'}`;
   openAbCompareModalWithPayload({
     modalTitle: '⇄ ギャラリー 2枚比較スライダー',
-    leftSrc: sceneA.dataUrl,
-    rightSrc: sceneB.dataUrl,
+    leftSrc,
+    rightSrc,
     leftLabel: badgeA,
     rightLabel: badgeB,
     leftTitle: `A: ${sceneA.title || '無題のシーン'}`,
@@ -32711,7 +34783,7 @@ async function saveInpaintedToGallery() {
     }
     showToast(`ギャラリーに新規保存しました (${res.downloadFilename})`);
   } catch (err) {
-    showToast('ギャラリー保存に失敗しました: ' + (err?.message || err), true);
+    showGalleryQuotaError(err, 'ギャラリー保存に失敗しました');
   }
 }
 
@@ -34890,7 +36962,7 @@ async function saveDraftSlotToGallery(idx) {
     showToast(`ドラフト #${idx + 1} をギャラリーに保存しました`);
   } catch (err) {
     console.error(err);
-    showToast('ギャラリー保存に失敗しました', true);
+    showGalleryQuotaError(err, 'ギャラリー保存に失敗しました');
   }
 }
 
@@ -35776,7 +37848,7 @@ async function persistRefinedResultToStudioAndGallery({ dataUrl, src, resolved, 
     updateStatsUI();
   } catch (dbErr) {
     console.warn('Auto-save refined image to gallery failed (large image or quota):', dbErr);
-    showToast('高解像度画像のギャラリー保存に失敗しました（プレビューからPNG/JPG保存可能です）', true);
+    showGalleryQuotaError(dbErr, '高解像度画像のギャラリー保存に失敗しました（プレビューからPNG/JPG保存可能です）');
   }
 
   autoSuggestSaveCategory();
@@ -36175,6 +38247,7 @@ async function initApp() {
   renderAllChips();
   updateSaveCategoryLabel();
   updateEditorSaveCategoryLabel();
+  updateSaveFolderLabelsUI();
   updateSafeMarginUI();
   updateProviderSettingsUI();
   renderAllModelLists();
@@ -36196,7 +38269,9 @@ async function initApp() {
   updateEditorButtons();
   updateStatsUI();
   renderPromptVault();
-  renderGallery();
+  refreshGalleryStorageMonitor(false);
+  renderPhotobookFolderBar();
+  if (appState.view === 'gallery') renderGallery();
   syncEnglishPromptBoxUI();
   updatePromptPreview();
   initSliderScrollGuards();
@@ -41243,7 +43318,7 @@ async function nb3Layer_saveSingleLayerToGallery(idx) {
     showToast(`「${newScene.title}」を${newScene.isTransparent ? '透過PNGのまま' : 'PNG形式で'}ギャラリー（ロゴ・素材）に保存しました`);
   } catch (err) {
     console.error('nb3Layer_saveSingleLayerToGallery error:', err);
-    showToast('ギャラリー保存に失敗しました: ' + (err?.message || err), true);
+    showGalleryQuotaError(err, 'ギャラリー保存に失敗しました');
     if (btn) {
       btn.disabled = false;
       btn.textContent = '💾 ギャラリーに保存';
@@ -43463,7 +45538,7 @@ async function myChar_saveEditorResultToGallery() {
     if (typeof updateStatsUI === 'function') updateStatsUI();
     showToast('ギャラリーに保存しました！');
   } catch (e) {
-    showToast('ギャラリー保存に失敗しました: ' + (e.message || e), true);
+    showGalleryQuotaError(e, 'ギャラリー保存に失敗しました');
   }
 }
 
@@ -43977,7 +46052,17 @@ async function myChar_openGalleryAddModal(scene) {
 
   const thumbEl = document.getElementById('myChar_galleryAddThumb');
   const titleEl = document.getElementById('myChar_galleryAddSceneTitle');
-  if (thumbEl) thumbEl.src = scene.dataUrl || '';
+  if (thumbEl) {
+    thumbEl.src = scene.dataUrl || '';
+    if (!scene.dataUrl && scene.id) {
+      getSceneFullDataUrl(scene.id).then(url => {
+        if (url && myChar_galleryAddState.scene && myChar_galleryAddState.scene.id === scene.id) {
+          myChar_galleryAddState.scene = { ...scene, dataUrl: url };
+          thumbEl.src = url;
+        }
+      }).catch(() => {});
+    }
+  }
   if (titleEl) titleEl.textContent = scene.title || 'ギャラリー画像';
 
   myChar_setGalleryAddPos('append');
@@ -44251,9 +46336,10 @@ function myChar_renderGalleryPicker() {
 
   myChar_revokeGalleryPickerObjectUrls();
   const scenes = (Array.isArray(appState.scenes) ? appState.scenes : [])
-    .filter(s => s && (s.dataUrl || s.blob))
+    .filter(s => s && s.id)
     .slice()
-    .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+    .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0))
+    .slice(0, 60);
 
   if (!scenes.length) {
     grid.style.display = 'block';
@@ -44264,16 +46350,29 @@ function myChar_renderGalleryPicker() {
 
   grid.style.display = '';
   grid.innerHTML = scenes.map(s => {
-    const src = myChar_getGalleryScenePreviewUrl(s, myChar_galleryPickerState.objectUrls);
     const selIdx = myChar_galleryPickerState.selectedIds.indexOf(s.id);
     const isSelected = selIdx >= 0;
     return `
       <button type="button" class="myChar_gpItem ${isSelected ? 'selected' : ''}" data-scene-id="${escapeAttr(s.id)}" onclick="myChar_toggleGalleryPickerItem('${escapeAttr(s.id)}')" title="${escapeAttr(s.title || 'ギャラリー画像')}">
-        <img src="${src}" alt="${escapeAttr(s.title || '')}" loading="lazy" decoding="async">
+        <img class="gallery-lazy-img is-loading" data-mychar-gp-id="${escapeAttr(s.id)}" alt="${escapeAttr(s.title || '')}" loading="lazy" decoding="async">
         <span class="myChar_gpOrderBadge">${isSelected ? `✓ ${selIdx + 1}` : ''}</span>
       </button>
     `;
   }).join('');
+  (async () => {
+    const bucket = { add: (u) => myChar_galleryPickerState.objectUrls.push(u) };
+    for (const s of scenes) {
+      const imgEl = grid.querySelector(`img[data-mychar-gp-id="${CSS.escape(s.id)}"]`);
+      if (!imgEl) break;
+      try {
+        const url = await getSceneThumbObjectUrl(s.id, bucket, !!s.isTransparent);
+        if (url && imgEl.isConnected) {
+          imgEl.src = url;
+          imgEl.classList.remove('is-loading');
+        }
+      } catch (_) {}
+    }
+  })();
 
   myChar_updateGalleryPickerHeaderAndFooter();
 }
@@ -44344,7 +46443,9 @@ async function myChar_confirmGalleryPicker() {
       continue;
     }
     try {
-      const compressed = await myChar_compressImageSource(scene);
+      const fullBlob = await getSceneFullBlob(scene.id);
+      const srcObj = fullBlob ? { ...scene, blob: fullBlob } : { ...scene, dataUrl: await getSceneFullDataUrl(scene.id) };
+      const compressed = await myChar_compressImageSource(srcObj);
       compressedItems.push(compressed);
     } catch (e) {
       console.warn('[MyChar] Failed to compress gallery scene:', id, e);
@@ -48256,6 +50357,21 @@ function liquify_bindEvents() {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      const pbEdit = document.getElementById('pbFolderEditModal');
+      if (pbEdit && pbEdit.classList.contains('open')) {
+        closePhotobookFolderEditModal();
+        return;
+      }
+      const offloadM = document.getElementById('pngOffloadModal');
+      if (offloadM && offloadM.classList.contains('open')) {
+        closePngOffloadModal();
+        return;
+      }
+      const pbPick = document.getElementById('pbFolderPickerModal');
+      if (pbPick && pbPick.classList.contains('open')) {
+        closePhotobookFolderPickerModal();
+        return;
+      }
       const pm = document.getElementById('beauty_savePresetModal');
       if (pm && pm.classList.contains('open')) {
         beauty_closeSavePresetModal();
