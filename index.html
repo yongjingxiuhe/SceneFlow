@@ -10903,38 +10903,175 @@ textarea.input-field {
   background: rgba(15,23,42,0.78);
   border: 1px solid rgba(167,139,250,0.35);
   border-radius: 10px;
-  padding: 9px 10px;
-  margin-bottom: 10px;
+  padding: 7px 9px;
+  margin-bottom: 8px;
 }
 .vault-var-preview-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  margin-bottom: 5px;
-  font-size: 0.7rem;
+  margin-bottom: 4px;
+  font-size: 0.69rem;
   font-weight: 700;
   color: #c4b5fd;
 }
 .vault-var-preview-text {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72rem;
-  line-height: 1.48;
+  font-size: 0.71rem;
+  line-height: 1.44;
   color: #e2e8f0;
-  max-height: 96px;
+  height: 66px;
+  min-height: 56px;
+  max-height: 360px;
   overflow-y: auto;
   white-space: pre-wrap;
   word-break: break-word;
+  padding: 5px 26px 18px 6px;
+  border-radius: 7px;
+  background: rgba(2,6,23,0.45);
+  border: 1px solid rgba(148,163,184,0.16);
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 .vault-var-param-pill {
-  margin-top: 6px;
-  padding: 5px 8px;
-  border-radius: 8px;
+  margin-top: 5px;
+  padding: 4px 7px;
+  border-radius: 7px;
   background: rgba(124,58,237,0.16);
   border: 1px solid rgba(167,139,250,0.28);
-  font-size: 0.69rem;
+  font-size: 0.67rem;
   color: #ddd6fe;
-  line-height: 1.4;
+  line-height: 1.35;
+}
+
+/* ===== Global Modal Scroll Lock & Overscroll Containment ===== */
+html.modal-scroll-locked,
+body.modal-scroll-locked {
+  overscroll-behavior: none !important;
+}
+.modal-backdrop,
+.lightbox-backdrop,
+.inpaint-fs-modal,
+.liquify_modal,
+.beauty_presetModal {
+  overscroll-behavior: contain;
+}
+.modal-box,
+.modal-card,
+.vault-var-body,
+.tweak-modal-body,
+.vault-picker-list,
+.model-picker-modal-body,
+.style-kit-grid-wrap,
+.nb3Layer_modalBody,
+.nb3Layer_listCol,
+.myChar_modalBody,
+.myChar_list,
+.myChar_pickerList,
+.myChar_addCharList,
+.myChar_gpGridWrap,
+.ref-picker-grid,
+.offload-part-list,
+.pb-folder-choice-list,
+.error-detail-pre,
+.tpl-preview-text {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+/* ===== Unified Dual EN / JA Translation Output Box ===== */
+.en-ja-dual-wrap {
+  display: none;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 7px;
+  padding: 8px 9px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.30);
+}
+.en-ja-dual-wrap.is-visible {
+  display: flex;
+}
+.en-ja-dual-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.en-ja-dual-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.en-ja-dual-label {
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #7dd3fc;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.en-ja-dual-label.is-ja {
+  color: #cbd5e1;
+}
+.en-ja-dual-en-input {
+  width: 100%;
+  height: 66px;
+  min-height: 56px;
+  padding: 7px 26px 18px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(2, 6, 23, 0.55);
+  color: #f1f5f9;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  line-height: 1.46;
+  resize: none !important;
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.en-ja-dual-en-input:focus {
+  outline: none;
+  border-color: rgba(56, 189, 248, 0.7);
+}
+.en-ja-dual-ja-box {
+  width: 100%;
+  height: 58px;
+  min-height: 56px;
+  max-height: 360px;
+  padding: 6px 26px 18px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.58);
+  color: #e2e8f0;
+  font-size: 0.72rem;
+  line-height: 1.48;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+.en-ja-dual-ja-box.is-empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+.studio-en-ja-subwrap {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 .vault-var-group {
   background: rgba(15,23,42,0.42);
@@ -11678,6 +11815,16 @@ textarea.input-field {
                   <textarea id="optimizedEnglishPromptInput" class="form-textarea" data-resize-key="studio_en" style="min-height:56px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" placeholder="「✨ 最適化して英語化」を押すと、選択中プロバイダ向けの英語プロンプトがここに入ります。手動編集もそのまま送信されます。" oninput="onOptimizedEnglishPromptInput()"></textarea>
                   <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
                 </div>
+                <div id="studioEnJaTransWrap" class="studio-en-ja-subwrap">
+                  <div class="en-ja-dual-head">
+                    <span class="en-ja-dual-label is-ja">🇯🇵 日本語訳（自動確認用）</span>
+                    <button type="button" id="studioRegenJaBtn" class="btn btn-outline btn-xs" onclick="regenerateJaTranslationForEnglishBox('optimizedEnglishPromptInput', 'studioEnJaTransBox', 'studioRegenJaBtn', 'studio')" title="現在の英語プロンプトから日本語訳を再生成">🔄 再生成</button>
+                  </div>
+                  <div class="resizable-prompt-wrap">
+                    <div id="studioEnJaTransBox" class="en-ja-dual-ja-box resizable-prompt-box is-empty" data-resize-key="studio_en_ja">英語化すると、ここに日本語訳が自動表示されます</div>
+                    <span class="prompt-resize-grip" role="separator" aria-label="日本語訳枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+                  </div>
+                </div>
                 <div id="enOptFilenameBar" class="en-opt-filename-bar">
                   <span>📁 自動ファイル名:</span>
                   <span id="enOptFilenameVal" class="en-opt-filename-val"></span>
@@ -12309,7 +12456,29 @@ textarea.input-field {
                 <button type="button" id="refineUndoBtn" class="btn btn-outline btn-xs auto-chip-undo-btn" style="display:none;" onclick="undoRefinePromptEnhancement()" title="変換前の入力テキストに戻す">↩️ 元に戻す</button>
               </div>
             </div>
-            <textarea id="refinePromptInput" class="refine-prompt-input" oninput="onRefinePromptManualEdit()" placeholder="ディテール追加や質感の微調整があれば入力（日本語OK・英語化ボタンで清書向け補完）…"></textarea>
+            <textarea id="refinePromptInput" class="refine-prompt-input" oninput="onRefinePromptManualEdit()" placeholder="ディテール追加や質感の微調整があれば入力（日本語OK・英語化しても元入力は消えません）…"></textarea>
+            <div id="refineEnJaWrap" class="en-ja-dual-wrap">
+              <div class="en-ja-dual-section">
+                <div class="en-ja-dual-head">
+                  <span class="en-ja-dual-label">🇺🇸 英語プロンプト（編集可・実行時優先）</span>
+                  <button type="button" class="btn btn-outline btn-xs prompt-clear-btn" onclick="clearEnJaDualBox('refine')" title="英語プロンプトと日本語訳をクリア">× クリア</button>
+                </div>
+                <div class="resizable-prompt-wrap">
+                  <textarea id="refineEnPromptInput" class="en-ja-dual-en-input" data-resize-key="refine_en" placeholder="英語化＆詳細補完された清書プロンプト（入力時は実行時にこちらを優先送信）"></textarea>
+                  <span class="prompt-resize-grip" role="separator" aria-label="英語枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+                </div>
+              </div>
+              <div class="en-ja-dual-section">
+                <div class="en-ja-dual-head">
+                  <span class="en-ja-dual-label is-ja">🇯🇵 日本語訳（自動確認用）</span>
+                  <button type="button" id="refineRegenJaBtn" class="btn btn-outline btn-xs" onclick="regenerateJaTranslationForEnglishBox('refineEnPromptInput', 'refineJaTransBox', 'refineRegenJaBtn', 'refine')" title="英語プロンプトを手動編集した後に日本語訳を再生成">🔄 再生成</button>
+                </div>
+                <div class="resizable-prompt-wrap">
+                  <div id="refineJaTransBox" class="en-ja-dual-ja-box resizable-prompt-box is-empty" data-resize-key="refine_ja">英語化＆詳細補完すると、ここに日本語訳が自動表示されます</div>
+                  <span class="prompt-resize-grip" role="separator" aria-label="日本語訳枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div id="refinePipelineInfo" class="refine-pipeline-box">
@@ -14096,7 +14265,10 @@ textarea.input-field {
         <span>✨ 合成プレビュー（元プロンプトは書き換えません）</span>
         <button type="button" class="btn btn-outline btn-xs" onclick="resetVaultVariation()">↺ リセット</button>
       </div>
-      <div id="vaultVarPreviewText" class="vault-var-preview-text"></div>
+      <div class="resizable-prompt-wrap">
+        <div id="vaultVarPreviewText" class="vault-var-preview-text resizable-prompt-box" data-resize-key="variant_preview"></div>
+        <span class="prompt-resize-grip" role="separator" aria-label="合成プレビュー枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+      </div>
       <div id="vaultVarParamSummary" class="vault-var-param-pill"></div>
     </div>
 
@@ -14559,8 +14731,30 @@ textarea.input-field {
         </div>
         <label for="tweakBasePromptInput" style="font-size:0.71rem; color:var(--text-muted);">ベースプロンプト（編集可）</label>
         <textarea id="tweakBasePromptInput" class="form-textarea" rows="3" placeholder="元画像のプロンプト..." oninput="syncTweakDraftState()"></textarea>
-        <label for="tweakInstructionInput" style="font-size:0.71rem; color:var(--text-muted);">変更・追加したいポイント（日本語OK・例：夕暮れの暖かい光に変更、背景に桜の花びらを追加）</label>
+        <label for="tweakInstructionInput" style="font-size:0.71rem; color:var(--text-muted);">変更・追加したいポイント（日本語OK・英語化しても元入力は消えません）</label>
         <textarea id="tweakInstructionInput" class="form-textarea" rows="2" placeholder="例：髪色を少し明るく、夕方の柔らかい逆光に変更" oninput="syncTweakDraftState()"></textarea>
+        <div id="tweakEnJaWrap" class="en-ja-dual-wrap">
+          <div class="en-ja-dual-section">
+            <div class="en-ja-dual-head">
+              <span class="en-ja-dual-label">🇺🇸 英語プロンプト（編集可・実行時優先）</span>
+              <button type="button" class="btn btn-outline btn-xs prompt-clear-btn" onclick="clearEnJaDualBox('tweak')" title="英語プロンプトと日本語訳をクリア">× クリア</button>
+            </div>
+            <div class="resizable-prompt-wrap">
+              <textarea id="tweakEnPromptInput" class="en-ja-dual-en-input" data-resize-key="tweak_en" placeholder="英語化された微調整プロンプト（入力時は実行時にこちらを優先送信）" oninput="syncTweakDraftState()"></textarea>
+              <span class="prompt-resize-grip" role="separator" aria-label="英語枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+            </div>
+          </div>
+          <div class="en-ja-dual-section">
+            <div class="en-ja-dual-head">
+              <span class="en-ja-dual-label is-ja">🇯🇵 日本語訳（自動確認用）</span>
+              <button type="button" id="tweakRegenJaBtn" class="btn btn-outline btn-xs" onclick="regenerateJaTranslationForEnglishBox('tweakEnPromptInput', 'tweakJaTransBox', 'tweakRegenJaBtn', 'tweak')" title="英語プロンプトを手動編集した後に日本語訳を再生成">🔄 再生成</button>
+            </div>
+            <div class="resizable-prompt-wrap">
+              <div id="tweakJaTransBox" class="en-ja-dual-ja-box resizable-prompt-box is-empty" data-resize-key="tweak_ja">英語化すると、ここに日本語訳が自動表示されます</div>
+              <span class="prompt-resize-grip" role="separator" aria-label="日本語訳枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- 2. Studio Style Tag & Preset Chips -->
@@ -14708,6 +14902,28 @@ textarea.input-field {
         </div>
         <div class="inpaint-prompt-row">
           <textarea id="inpaintPromptInput" class="input-field" oninput="onInpaintPromptManualEdit()" placeholder="例：柔らかな自然光で自然な笑顔に / 背景の電柱を自然に消去 / モノトーンのトレンチコートに変更"></textarea>
+        </div>
+        <div id="inpaintEnJaWrap" class="en-ja-dual-wrap">
+          <div class="en-ja-dual-section">
+            <div class="en-ja-dual-head">
+              <span class="en-ja-dual-label">🇺🇸 英語プロンプト（編集可・実行時優先）</span>
+              <button type="button" class="btn btn-outline btn-xs prompt-clear-btn" onclick="clearEnJaDualBox('inpaint')" title="英語プロンプトと日本語訳をクリア">× クリア</button>
+            </div>
+            <div class="resizable-prompt-wrap">
+              <textarea id="inpaintEnPromptInput" class="en-ja-dual-en-input" data-resize-key="inpaint_en" placeholder="英語最適化された部分修正プロンプト（入力時は実行時にこちらを優先送信）"></textarea>
+              <span class="prompt-resize-grip" role="separator" aria-label="英語枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+            </div>
+          </div>
+          <div class="en-ja-dual-section">
+            <div class="en-ja-dual-head">
+              <span class="en-ja-dual-label is-ja">🇯🇵 日本語訳（自動確認用）</span>
+              <button type="button" id="inpaintRegenJaBtn" class="btn btn-outline btn-xs" onclick="regenerateJaTranslationForEnglishBox('inpaintEnPromptInput', 'inpaintJaTransBox', 'inpaintRegenJaBtn', 'inpaint')" title="英語プロンプトを手動編集した後に日本語訳を再生成">🔄 再生成</button>
+            </div>
+            <div class="resizable-prompt-wrap">
+              <div id="inpaintJaTransBox" class="en-ja-dual-ja-box resizable-prompt-box is-empty" data-resize-key="inpaint_ja">英語最適化すると、ここに日本語訳が自動表示されます</div>
+              <span class="prompt-resize-grip" role="separator" aria-label="日本語訳枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+            </div>
+          </div>
         </div>
         <div class="dismissible-tip" data-tip-id="tip_inpaint_translate" style="font-size:0.71rem; color:var(--text-muted); margin-top:4px;">
           <span class="dismissible-tip-text">※ RunPod / fal.ai 選択時に日本語のまま実行すると、自動で英語翻訳してから送信します（Gemini / Alibaba は日本語のまま直接理解します）。</span>
@@ -21583,8 +21799,9 @@ function buildProviderPromptOptimizeInstruction(pid, modelId = '', isAnime = fal
     'CRITICAL ATTRIBUTE PRESERVATION RULE: If the input includes specifications for a person\'s nationality, ethnicity, age, hairstyle, or clothing (such as "日本人", "アジア人", "20代", etc.), you MUST NEVER omit or vaguely paraphrase them. Always place clear, explicit English descriptors (e.g., "Japanese woman", "East Asian features", "in her 20s", exact hairstyle and outfit) near the beginning of the prompt.',
     ...animeRule,
     ...styleTagRule,
-    'Return ONLY a valid JSON object with EXACTLY two string keys: "prompt" and "filename".',
+    'Return ONLY a valid JSON object with EXACTLY three string keys: "prompt", "ja_translation", and "filename".',
     '- "prompt": The optimized English prompt string.',
+    '- "ja_translation": A faithful, natural Japanese translation of the generated English "prompt" so the user can accurately verify every nuance and detail.',
     '- "filename": A short 3 to 5 word English snake_case filename describing the image content (lowercase letters, digits, and underscores ONLY, e.g., "cafe_smiling_woman_natural_light").',
     'Do not wrap the JSON in markdown code fences or include any extra explanation.'
   ];
@@ -21663,8 +21880,9 @@ function parseOptimizedPromptJsonResponse(rawText) {
       const obj = JSON.parse(candidate);
       if (obj && typeof obj === 'object' && typeof obj.prompt === 'string' && obj.prompt.trim()) {
         const cleanPrompt = cleanTranslatedPromptOutput(obj.prompt);
+        const cleanJa = typeof obj.ja_translation === 'string' ? obj.ja_translation.trim() : '';
         const cleanFile = sanitizeSnakeFilename(obj.filename || '', 40) || deriveEnglishFilenameBase(cleanPrompt, '', 40);
-        return { prompt: cleanPrompt, filename: cleanFile, fallbackUsed: false };
+        return { prompt: cleanPrompt, jaTranslation: cleanJa, filename: cleanFile, fallbackUsed: false };
       }
     } catch (_) {}
     return null;
@@ -21769,7 +21987,11 @@ function clearEnglishPromptBox() {
   appState.optimizedEnglishPromptProtected = false;
   appState.lastOptimizedSourcePrompt = '';
   appState.lastOptimizedRawEnglish = '';
+  appState.optimizedEnglishJaTranslation = '';
   appState.generatedFilenameBase = '';
+  if (typeof renderEnJaTranslationBox === 'function') {
+    renderEnJaTranslationBox('studioEnJaTransBox', '', '英語化すると、ここに日本語訳が自動表示されます');
+  }
   if (typeof clearLoadedVaultBadge === 'function') clearLoadedVaultBadge(true);
   syncEnglishPromptBoxUI();
   updatePromptPreview();
@@ -21917,6 +22139,10 @@ async function optimizePromptToEnglish() {
 
     const ta = document.getElementById('optimizedEnglishPromptInput');
     if (ta) ta.value = finalOptPrompt;
+    appState.optimizedEnglishJaTranslation = parsed.jaTranslation || '';
+    if (typeof renderEnJaTranslationBox === 'function') {
+      renderEnJaTranslationBox('studioEnJaTransBox', parsed.jaTranslation || '', '英語化すると、ここに日本語訳が自動表示されます');
+    }
     syncEnglishPromptBoxUI();
     updatePromptPreview();
     saveStudioDraftNow();
@@ -22818,9 +23044,13 @@ function syncTweakDraftState() {
   if (!appState.tweakDraft) appState.tweakDraft = {};
   const baseEl = document.getElementById('tweakBasePromptInput');
   const instEl = document.getElementById('tweakInstructionInput');
+  const enEl = document.getElementById('tweakEnPromptInput');
+  const jaEl = document.getElementById('tweakJaTransBox');
   const applyEl = document.getElementById('tweakApplyStudioSettingsToggle');
   if (baseEl) appState.tweakDraft.basePrompt = baseEl.value;
   if (instEl) appState.tweakDraft.instruction = instEl.value;
+  if (enEl) appState.tweakDraft.enPrompt = enEl.value;
+  if (jaEl && !jaEl.classList.contains('is-empty')) appState.tweakDraft.jaTranslation = jaEl.textContent || '';
   if (applyEl) appState.tweakDraft.applyStudioSettings = !!applyEl.checked;
 }
 
@@ -22889,6 +23119,11 @@ function openTweakModal() {
   const instEl = document.getElementById('tweakInstructionInput');
   const applyEl = document.getElementById('tweakApplyStudioSettingsToggle');
   const sliderEl = document.getElementById('tweakStrengthSlider');
+  if (sameSource && (draft.enPrompt || draft.jaTranslation)) {
+    setEnJaDualBoxValues('tweak', draft.enPrompt || '', draft.jaTranslation || '', true);
+  } else {
+    clearEnJaDualBox('tweak', true);
+  }
 
   if (baseEl) baseEl.value = sameSource && typeof draft.basePrompt === 'string' ? draft.basePrompt : defaultBase;
   if (instEl) instEl.value = sameSource && typeof draft.instruction === 'string' ? draft.instruction : '';
@@ -22958,7 +23193,11 @@ async function translateTweakPromptWithGemini() {
     const sysInst = [
       'You are an expert AI image-editing prompt translator.',
       'Combine the Base Prompt and the Edit/Addition Instruction into ONE clean, natural English image generation prompt that preserves the original composition while applying the requested tweaks.',
-      'Translate any Japanese faithfully into vivid English. Output ONLY the final English prompt (no markdown, no labels, no quotes).'
+      'Translate any Japanese faithfully into vivid English.',
+      'Return ONLY a valid JSON object with EXACTLY two string keys: "prompt" and "ja_translation".',
+      '- "prompt": The final combined English prompt string (no quotes or markdown).',
+      '- "ja_translation": A faithful, natural Japanese translation of the generated English "prompt" so the user can verify every detail.',
+      'Do not wrap the JSON in markdown code fences or include any extra text.'
     ].join('\n');
     const userMsg = [
       baseText ? `Base prompt:\n${baseText}` : '',
@@ -22973,26 +23212,22 @@ async function translateTweakPromptWithGemini() {
         systemInstruction: { parts: [{ text: sysInst }] },
         contents: [{ role: 'user', parts: [{ text: userMsg }] }],
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: { temperature: 0.35, maxOutputTokens: 380 }
+        generationConfig: { temperature: 0.35, maxOutputTokens: 640, responseMimeType: 'application/json' }
       })
     }, 'gemini', 30000);
 
-    const out = (data?.candidates?.[0]?.content?.parts || [])
-      .map(p => p.text || '')
-      .join('')
-      .trim()
-      .replace(/^["'`]+|["'`]+$/g, '')
-      .trim();
-    if (!out) throw new Error('英語プロンプトを取得できませんでした');
+    const rawOut = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+    const parsed = parseEnJaJsonResponse(rawOut);
+    if (!parsed.prompt) throw new Error('英語プロンプトを取得できませんでした');
 
     appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data?.usageMetadata);
     saveMeta();
     updateStatsUI();
 
-    if (baseEl) baseEl.value = out;
-    if (instEl) instEl.value = '';
+    // Preserve original base & instruction inputs; populate separate EN + JA boxes
+    setEnJaDualBoxValues('tweak', parsed.prompt, parsed.jaTranslation, true);
     syncTweakDraftState();
-    showToast('✨ 微調整プロンプトを英語化しました');
+    showToast('✨ 英語プロンプトと日本語訳を生成しました（元入力は保持）');
   } catch (err) {
     console.error(err);
     showToast('英語化に失敗しました: ' + (err.message || '通信エラー'), true);
@@ -23044,8 +23279,9 @@ async function executeTweakGeneration() {
 
   syncTweakDraftState();
   const sourceResult = appState.currentResult;
-  const basePromptRaw = (document.getElementById('tweakBasePromptInput')?.value || '').trim();
-  const instructionRaw = (document.getElementById('tweakInstructionInput')?.value || '').trim();
+  const tweakEnOverride = (document.getElementById('tweakEnPromptInput')?.value || '').trim();
+  const basePromptRaw = tweakEnOverride || (document.getElementById('tweakBasePromptInput')?.value || '').trim();
+  const instructionRaw = tweakEnOverride ? '' : (document.getElementById('tweakInstructionInput')?.value || '').trim();
   const applyStudioSettings = document.getElementById('tweakApplyStudioSettingsToggle')?.checked !== false;
   const tweakStrength = Math.max(0.25, Math.min(0.75, Number(document.getElementById('tweakStrengthSlider')?.value) || 0.45));
   const seedMode = (appState.tweakDraft && appState.tweakDraft.seedMode === 'random') ? 'random' : 'keep';
@@ -33803,6 +34039,7 @@ async function openInpaintModal(sourceType, sceneObj) {
     myChar_state.inpaintSelectedId = '';
     if (typeof myChar_syncBarVisuals === 'function') myChar_syncBarVisuals('inpaint', '');
   }
+  if (typeof clearEnJaDualBox === 'function') clearEnJaDualBox('inpaint', true);
   let src = null;
   if (sourceType === 'studio' || sourceType === 'generated') {
     const cur = (sceneObj && (sceneObj.dataUrl || sceneObj.blob)) ? sceneObj : appState.currentResult;
@@ -34100,21 +34337,29 @@ async function translateInpaintPromptWithGemini() {
   }
   setInpaintError('');
   try {
-    const systemPrompt = buildInpaintEnglishOptimizationSystemPrompt(engine);
+    const baseSysPrompt = buildInpaintEnglishOptimizationSystemPrompt(engine);
+    const systemPrompt = [
+      baseSysPrompt,
+      'OUTPUT FORMAT OVERRIDE: Return ONLY a valid JSON object with EXACTLY two string keys: "prompt" and "ja_translation".',
+      '- "prompt": The optimized English inpainting prompt string (no quotes or markdown).',
+      '- "ja_translation": A faithful, natural Japanese translation of the generated English "prompt" so the user can verify every detail.',
+      'Do not wrap the JSON in markdown code fences or include any extra commentary.'
+    ].join('\n');
     const res = await callPromptOptimizationTextLLM({
       systemPrompt,
       userPrompt: `Target Engine: ${engine}\nUser Edit Request: ${raw}`,
       temperature: 0.22,
-      maxOutputTokens: 320,
-      jsonMode: false,
+      maxOutputTokens: 560,
+      jsonMode: true,
       timeoutMs: 25000,
       onProviderStart: (p) => { usedProv = p; }
     });
-    const translated = String(res?.text || '').replace(/^["'`]+|["'`]+$/g, '').trim();
-    if (!translated) throw new Error('英語最適化の結果が空でした。');
-    inputEl.value = translated;
+    const parsed = parseEnJaJsonResponse(res?.text || '');
+    if (!parsed.prompt) throw new Error('英語最適化の結果が空でした。');
+    // Preserve original Japanese input; write to dedicated EN + JA boxes
+    setEnJaDualBoxValues('inpaint', parsed.prompt, parsed.jaTranslation, true);
     const provLbl = (res?.provider || usedProv) === 'alibaba' ? 'Alibaba' : 'Gemini';
-    showToast(`${engineNames[engine] || engine} 向けに英語最適化しました（${provLbl}）`);
+    showToast(`${engineNames[engine] || engine} 向けに英語最適化＆日本語訳を生成しました（${provLbl}）`);
   } catch (err) {
     setInpaintError(err?.message || String(err));
     showToast('英語最適化に失敗しました', true);
@@ -34901,7 +35146,8 @@ async function executeInpaint() {
     return;
   }
 
-  const rawPrompt = (document.getElementById('inpaintPromptInput')?.value || '').trim();
+  const inpaintEnOverride = (document.getElementById('inpaintEnPromptInput')?.value || '').trim();
+  const rawPrompt = inpaintEnOverride || (document.getElementById('inpaintPromptInput')?.value || '').trim();
   const hasInpaintMyChar = !!myChar_getSelected('inpaint');
   if (!rawPrompt && !hasInpaintMyChar) {
     setInpaintError('修正指示プロンプトを入力してください（例：自然な笑顔に変える）。');
@@ -38325,7 +38571,8 @@ async function executeRefine() {
     return;
   }
 
-  const tweakText = (document.getElementById('refinePromptInput')?.value || '').trim();
+  const refineEnOverride = (document.getElementById('refineEnPromptInput')?.value || '').trim();
+  const tweakText = refineEnOverride || (document.getElementById('refinePromptInput')?.value || '').trim();
   const mode = appState.refineMode;
   const strength = appState.refineStrength ?? 0.55;
   const aspect = src.aspect || getActiveAspect();
@@ -38700,6 +38947,7 @@ async function initApp() {
   initDevToolReorderHandlers();
   applyDismissedTipsUI();
   initPromptBoxResizeHandlers();
+  if (typeof initModalScrollLockObserver === 'function') initModalScrollLockObserver();
   navHistoryStack.length = 0;
   updateGlobalBackButtonUI();
   syncAdjustControlsUI();
@@ -39164,7 +39412,10 @@ async function enhanceRefinePromptWithGemini() {
       'You are an expert image-refinement prompt engineer.',
       'Convert the user refinement instruction (Japanese or English) into natural, vivid English that elevates fine textures, lighting, and photographic/artistic micro-details while strictly honoring the user instruction and staying consistent with the original draft context.',
       providerRule,
-      'Output ONLY the final English refinement prompt text (no quotes, no explanations, no markdown).'
+      'Return ONLY a valid JSON object with EXACTLY two string keys: "prompt" and "ja_translation".',
+      '- "prompt": The final English refinement prompt string (no quotes or markdown).',
+      '- "ja_translation": A faithful, natural Japanese translation of the generated English "prompt" so the user can verify every nuance.',
+      'Do not wrap the JSON in markdown code fences or include any extra text.'
     ].join('\n');
 
     const userMsg = [
@@ -39181,23 +39432,21 @@ async function enhanceRefinePromptWithGemini() {
         systemInstruction: { parts: [{ text: sysInst }] },
         contents: [{ parts: [{ text: userMsg }] }],
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: { temperature: 0.45, maxOutputTokens: 500 }
+        generationConfig: { temperature: 0.45, maxOutputTokens: 700, responseMimeType: 'application/json' }
       })
     }, 'gemini', 45000);
 
-    const enhanced = (data?.candidates?.[0]?.content?.parts || [])
-      .map(p => p.text || '').join('')
-      .replace(/^```[a-z]*\s*/i, '').replace(/```$/i, '').trim();
-    if (!enhanced) throw new Error('Geminiからの応答が空でした');
+    const rawOut = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+    const parsed = parseEnJaJsonResponse(rawOut);
+    if (!parsed.prompt) throw new Error('Geminiからの応答が空でした');
 
-    appState.refinePromptUndoText = inputEl ? inputEl.value : currentText;
-    if (inputEl) inputEl.value = enhanced;
-    updateRefineUndoButtonUI();
+    // Preserve original input; populate dedicated EN + JA output boxes
+    setEnJaDualBoxValues('refine', parsed.prompt, parsed.jaTranslation, true);
 
     appState.estCost += estimateGeminiFlashTextCost(data?.usageMetadata);
     saveMeta();
     updateStatsUI();
-    showToast('清書プロンプトを英語化＆詳細補完しました！');
+    showToast('✨ 清書プロンプトの英語化＆日本語訳を生成しました（元入力は保持）');
   } catch (err) {
     console.error('Refine prompt enhance error:', err);
     showToast('清書プロンプト補完エラー: ' + (err.message || '失敗しました'), true);
@@ -47195,11 +47444,26 @@ const PROMPT_BOX_LS_KEY_MAP = {
   modal_ja: 'sf_modal_ja_height',
   studio_ja: 'sf_studio_ja_height',
   studio_en: 'sf_studio_en_height',
+  studio_en_ja: 'sf_studio_en_ja_height',
   studio_neg: 'sf_studio_neg_height',
   vault_gen_kw: 'sf_vault_kw_height',
   tpl_en: 'sf_tpl_en_height',
-  tpl_ja: 'sf_tpl_ja_height'
+  tpl_ja: 'sf_tpl_ja_height',
+  variant_preview: 'sf_variant_preview_height',
+  tweak_en: 'sf_tweak_en_height',
+  tweak_ja: 'sf_tweak_ja_height',
+  inpaint_en: 'sf_inpaint_en_height',
+  inpaint_ja: 'sf_inpaint_ja_height',
+  refine_en: 'sf_refine_en_height',
+  refine_ja: 'sf_refine_ja_height'
 };
+
+function getPromptBoxMaxClampHeight(key) {
+  if (key === 'variant_preview' || key === 'tweak_ja' || key === 'inpaint_ja' || key === 'refine_ja' || key === 'studio_en_ja') {
+    return 360;
+  }
+  return PROMPT_BOX_MAX_CLAMP_HEIGHT;
+}
 
 function loadSavedPromptBoxHeights() {
   const result = {};
@@ -47239,7 +47503,8 @@ function savePromptBoxHeight(key, heightPx) {
   const h = Math.round(Number(heightPx));
   // Guard: NEVER save hidden-tab 0px or <40px heights
   if (!Number.isFinite(h) || h < PROMPT_BOX_MIN_VALID_HEIGHT || h > PROMPT_BOX_MAX_CLAMP_HEIGHT) return false;
-  const clamped = Math.max(PROMPT_BOX_MIN_CLAMP_HEIGHT, Math.min(PROMPT_BOX_MAX_CLAMP_HEIGHT, h));
+  const maxH = getPromptBoxMaxClampHeight(key);
+  const clamped = Math.max(PROMPT_BOX_MIN_CLAMP_HEIGHT, Math.min(maxH, h));
   const lsKey = PROMPT_BOX_LS_KEY_MAP[key];
   try {
     if (lsKey) {
@@ -47281,7 +47546,7 @@ function applySavedPromptBoxHeights(root = document) {
     const key = resolvePromptBoxResizeKey(el);
     const saved = Number(map[key]);
     if (Number.isFinite(saved) && saved >= PROMPT_BOX_MIN_VALID_HEIGHT && saved <= PROMPT_BOX_MAX_CLAMP_HEIGHT) {
-      const applied = Math.max(PROMPT_BOX_MIN_CLAMP_HEIGHT, Math.min(PROMPT_BOX_MAX_CLAMP_HEIGHT, Math.round(saved)));
+      const applied = Math.max(PROMPT_BOX_MIN_CLAMP_HEIGHT, Math.min(getPromptBoxMaxClampHeight(key), Math.round(saved)));
       el.style.height = applied + 'px';
       if (el.classList && el.classList.contains('resizable-prompt-box')) {
         el.style.maxHeight = 'none';
@@ -47407,7 +47672,8 @@ function initPromptBoxResizeHandlers() {
     if (!dragState || e.pointerId !== dragState.pointerId) return;
     e.preventDefault();
     const delta = e.clientY - dragState.startY;
-    const nextH = Math.max(PROMPT_BOX_MIN_CLAMP_HEIGHT, Math.min(PROMPT_BOX_MAX_CLAMP_HEIGHT, Math.round(dragState.startH + delta)));
+    const maxDragH = getPromptBoxMaxClampHeight(dragState.resizeKey);
+    const nextH = Math.max(PROMPT_BOX_MIN_CLAMP_HEIGHT, Math.min(maxDragH, Math.round(dragState.startH + delta)));
     dragState.lastH = nextH;
     dragState.box.style.height = nextH + 'px';
     if (dragState.box.classList && dragState.box.classList.contains('resizable-prompt-box')) {
@@ -50092,7 +50358,7 @@ async function liquify_openModal() {
     modal.classList.remove('is-expanded');
     modal.classList.add('open');
     liquify_updateExpandedUI();
-    document.body.style.overflow = 'hidden';
+    if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
 
     liquify_bindEvents();
     liquify_setTool('push');
@@ -50115,7 +50381,7 @@ function liquify_closeModal() {
   }
   const ring = document.getElementById('liquify_cursorRing');
   if (ring) ring.style.display = 'none';
-  document.body.style.overflow = '';
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
   liquify_state.open = false;
   liquify_state.expandedView = false;
   liquify_state.pointers.clear();
@@ -52013,7 +52279,13 @@ function openVaultVariationModal(vaultId, targetContext = 'studio') {
   highlightVariationScenePresetChip('');
   renderVaultVariationChips();
   renderVaultVariationPreviewAndSummary();
-  document.getElementById('vaultVariationModal')?.classList.add('open');
+  const varModalEl = document.getElementById('vaultVariationModal');
+  if (varModalEl) {
+    varModalEl.classList.add('open');
+    if (typeof applySavedPromptBoxHeights === 'function') {
+      applySavedPromptBoxHeights(varModalEl);
+    }
+  }
 }
 
 function closeVaultVariationModal() {
@@ -52222,6 +52494,236 @@ function saveVaultVariationAsNew() {
     renderVaultPickerList();
   }
   showToast(`📚「${newTitle}」として保管庫へ新規保存しました`);
+}
+
+
+// ==================== CENTRALIZED MODAL SCROLL LOCK (ALL 37 MODALS/OVERLAYS) ====================
+const MODAL_SCROLL_LOCK_SELECTOR = '.modal-backdrop.open, .lightbox-backdrop.open, .inpaint-fs-modal.open, .liquify_modal.open, .beauty_presetModal.open';
+const MODAL_SCROLL_LOCK_CLASS_RE = /\b(modal-backdrop|lightbox-backdrop|inpaint-fs-modal|liquify_modal|beauty_presetModal)\b/;
+const _modalScrollLockState = {
+  locked: false,
+  savedScrollY: 0,
+  openCount: 0
+};
+
+function syncModalScrollLock() {
+  const openCount = document.querySelectorAll(MODAL_SCROLL_LOCK_SELECTOR).length;
+  _modalScrollLockState.openCount = openCount;
+
+  if (openCount > 0) {
+    if (!_modalScrollLockState.locked) {
+      const currentY = Math.max(
+        0,
+        Math.round(window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0)
+      );
+      _modalScrollLockState.savedScrollY = currentY;
+      _modalScrollLockState.locked = true;
+
+      document.documentElement.classList.add('modal-scroll-locked');
+      document.body.classList.add('modal-scroll-locked');
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${currentY}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+      document.body.style.overflow = 'hidden';
+    }
+    return openCount;
+  }
+
+  if (_modalScrollLockState.locked) {
+    const restoreY = _modalScrollLockState.savedScrollY || 0;
+    _modalScrollLockState.locked = false;
+
+    document.documentElement.classList.remove('modal-scroll-locked');
+    document.body.classList.remove('modal-scroll-locked');
+    document.documentElement.style.overflow = '';
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    document.body.style.overflow = '';
+
+    try {
+      window.scrollTo(0, restoreY);
+    } catch (_) {}
+  }
+  return 0;
+}
+
+function initModalScrollLockObserver() {
+  if (window._modalScrollLockObserverInit) return;
+  window._modalScrollLockObserverInit = true;
+
+  if (typeof MutationObserver === 'function' && document.body) {
+    const observer = new MutationObserver((mutations) => {
+      for (let i = 0; i < mutations.length; i++) {
+        const target = mutations[i].target;
+        if (target && target.nodeType === 1) {
+          const cls = typeof target.className === 'string' ? target.className : '';
+          if (MODAL_SCROLL_LOCK_CLASS_RE.test(cls)) {
+            syncModalScrollLock();
+            return;
+          }
+        }
+      }
+    });
+    observer.observe(document.body, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class']
+    });
+    window._modalScrollLockObserver = observer;
+  }
+  syncModalScrollLock();
+}
+
+// ==================== UNIFIED DUAL EN / JA TRANSLATION HELPERS ====================
+function parseEnJaJsonResponse(rawText) {
+  let text = String(rawText || '').trim();
+  if (!text) return { prompt: '', jaTranslation: '', fallbackUsed: true };
+  text = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+
+  const tryParse = (candidate) => {
+    try {
+      const obj = JSON.parse(candidate);
+      if (obj && typeof obj === 'object' && typeof obj.prompt === 'string' && obj.prompt.trim()) {
+        const cleanEn = obj.prompt.trim().replace(/^["'`]+|["'`]+$/g, '').trim();
+        const cleanJa = typeof obj.ja_translation === 'string' ? obj.ja_translation.trim() : '';
+        return { prompt: cleanEn, jaTranslation: cleanJa, fallbackUsed: false };
+      }
+    } catch (_) {}
+    return null;
+  };
+
+  let parsed = tryParse(text);
+  if (parsed) return parsed;
+
+  const firstBrace = text.indexOf('{');
+  const lastBrace = text.lastIndexOf('}');
+  if (firstBrace >= 0 && lastBrace > firstBrace) {
+    parsed = tryParse(text.slice(firstBrace, lastBrace + 1));
+    if (parsed) return parsed;
+  }
+
+  const fallbackPrompt = text.replace(/^["'`]+|["'`]+$/g, '').trim();
+  return { prompt: fallbackPrompt, jaTranslation: '', fallbackUsed: true };
+}
+
+function renderEnJaTranslationBox(boxId, jaText, emptyPlaceholder = '英語化すると、ここに日本語訳が自動表示されます') {
+  const el = document.getElementById(boxId);
+  if (!el) return;
+  const clean = String(jaText || '').trim();
+  if (clean) {
+    el.textContent = clean;
+    el.classList.remove('is-empty');
+  } else {
+    el.textContent = emptyPlaceholder;
+    el.classList.add('is-empty');
+  }
+}
+
+function setEnJaDualBoxValues(prefix, enText, jaText, showWrap = true) {
+  const wrap = document.getElementById(`${prefix}EnJaWrap`);
+  const enEl = document.getElementById(`${prefix}EnPromptInput`);
+  const jaBoxId = `${prefix}JaTransBox`;
+  if (enEl) enEl.value = String(enText || '').trim();
+  renderEnJaTranslationBox(jaBoxId, jaText || '');
+  if (wrap) {
+    if (showWrap && (String(enText || '').trim() || String(jaText || '').trim())) {
+      wrap.classList.add('is-visible');
+      if (typeof applySavedPromptBoxHeights === 'function') applySavedPromptBoxHeights(wrap);
+    } else if (!showWrap) {
+      wrap.classList.remove('is-visible');
+    }
+  }
+}
+
+function clearEnJaDualBox(prefix, silent = false) {
+  const wrap = document.getElementById(`${prefix}EnJaWrap`);
+  const enEl = document.getElementById(`${prefix}EnPromptInput`);
+  const hadVal = !!(enEl && enEl.value.trim());
+  if (enEl) enEl.value = '';
+  renderEnJaTranslationBox(`${prefix}JaTransBox`, '');
+  if (wrap) wrap.classList.remove('is-visible');
+  if (prefix === 'tweak' && typeof syncTweakDraftState === 'function') {
+    if (appState.tweakDraft) {
+      appState.tweakDraft.enPrompt = '';
+      appState.tweakDraft.jaTranslation = '';
+    }
+    syncTweakDraftState();
+  }
+  if (!silent && hadVal) {
+    showToast('英語プロンプトと日本語訳をクリアしました');
+  }
+}
+
+async function regenerateJaTranslationForEnglishBox(enInputId, jaBoxId, btnId, contextKey = '') {
+  const enEl = document.getElementById(enInputId);
+  const enText = (enEl?.value || '').trim();
+  if (!enText) {
+    showToast('先に英語プロンプトを入力または生成してください', true);
+    return;
+  }
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) {
+    showToast('日本語訳の再生成には設定タブで Gemini APIキー の登録が必要です', true);
+    return;
+  }
+  const btn = btnId ? document.getElementById(btnId) : null;
+  const origHtml = btn ? btn.innerHTML : '🔄 再生成';
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳ 翻訳中…';
+  }
+  try {
+    const sysInst = [
+      'You are an accurate English-to-Japanese translator for AI image generation prompts.',
+      'Translate the user\'s English image prompt into faithful, natural Japanese so the user can verify every visual detail (subject, pose, outfit, lighting, camera, and mood).',
+      'Output ONLY the Japanese translation text (no markdown, no quotes, no commentary).'
+    ].join('\n');
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysInst }] },
+        contents: [{ role: 'user', parts: [{ text: enText }] }],
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+        generationConfig: { temperature: 0.2, maxOutputTokens: 500 }
+      })
+    }, 'gemini', 25000);
+
+    const jaOut = (data?.candidates?.[0]?.content?.parts || [])
+      .map(p => p.text || '')
+      .join('')
+      .trim()
+      .replace(/^["'`「]+|["'`」]+$/g, '')
+      .trim();
+    if (!jaOut) throw new Error('日本語訳を取得できませんでした');
+
+    appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data?.usageMetadata);
+    saveMeta();
+    updateStatsUI();
+
+    renderEnJaTranslationBox(jaBoxId, jaOut);
+    if (contextKey === 'studio') {
+      appState.optimizedEnglishJaTranslation = jaOut;
+    } else if (contextKey === 'tweak' && typeof syncTweakDraftState === 'function') {
+      syncTweakDraftState();
+    }
+    showToast('🇯🇵 日本語訳を再生成しました');
+  } catch (err) {
+    console.error(err);
+    showToast('日本語訳の再生成に失敗しました: ' + (err.message || '通信エラー'), true);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = origHtml;
+    }
+  }
 }
 
 </script>
