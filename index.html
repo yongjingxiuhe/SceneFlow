@@ -10755,6 +10755,250 @@ textarea.input-field {
       font-size: 0.71rem;
       font-weight: 500;
     }
+
+/* ==================== PART A: RESTORE IMPORT MODAL ==================== */
+.restore-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.restore-mode-tab {
+  padding: 9px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(148,163,184,0.22);
+  background: rgba(15,23,42,0.55);
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+  line-height: 1.3;
+}
+.restore-mode-tab.active {
+  background: rgba(124,58,237,0.26);
+  border-color: rgba(167,139,250,0.75);
+  color: #f5f3ff;
+  box-shadow: 0 0 0 1px rgba(167,139,250,0.25);
+}
+.restore-file-box {
+  border: 1.5px dashed rgba(148,163,184,0.34);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(15,23,42,0.45);
+  margin-bottom: 10px;
+}
+.restore-file-box-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin-bottom: 6px;
+}
+.restore-file-meta {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  margin-top: 6px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+.restore-guide-banner {
+  background: rgba(245,158,11,0.14);
+  border: 1px solid rgba(251,191,36,0.48);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.74rem;
+  color: #fde68a;
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+.restore-opt-section {
+  background: rgba(15,23,42,0.42);
+  border: 1px solid rgba(148,163,184,0.16);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.restore-opt-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-bottom: 6px;
+}
+.restore-seg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.restore-seg-btn {
+  flex: 1 1 130px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148,163,184,0.22);
+  background: rgba(30,41,59,0.55);
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+.restore-seg-btn.active {
+  background: rgba(14,165,233,0.22);
+  border-color: rgba(56,189,248,0.72);
+  color: #e0f2fe;
+}
+.restore-progress-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+/* ==================== PART B: SCENE PRESET SCROLL ROW & VARIATION MODAL ==================== */
+.runpod-preset-scroll-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0 6px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.runpod-preset-scroll-row::-webkit-scrollbar {
+  height: 4px;
+}
+.runpod-preset-scroll-row::-webkit-scrollbar-thumb {
+  background: rgba(148,163,184,0.35);
+  border-radius: 999px;
+}
+.runpod-preset-chip.is-scene {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  background: rgba(14,165,233,0.13);
+  border-color: rgba(56,189,248,0.38);
+  color: #bae6fd;
+}
+.runpod-preset-chip.is-scene:hover,
+.runpod-preset-chip.is-scene.active {
+  background: rgba(14,165,233,0.30);
+  border-color: rgba(56,189,248,0.85);
+  color: #f0f9ff;
+}
+.vault-var-card {
+  max-width: 580px;
+  width: 96vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.vault-var-body {
+  overflow-y: auto;
+  padding-right: 2px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.vault-var-preview-box {
+  background: rgba(15,23,42,0.78);
+  border: 1px solid rgba(167,139,250,0.35);
+  border-radius: 10px;
+  padding: 9px 10px;
+  margin-bottom: 10px;
+}
+.vault-var-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #c4b5fd;
+}
+.vault-var-preview-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  line-height: 1.48;
+  color: #e2e8f0;
+  max-height: 96px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.vault-var-param-pill {
+  margin-top: 6px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(124,58,237,0.16);
+  border: 1px solid rgba(167,139,250,0.28);
+  font-size: 0.69rem;
+  color: #ddd6fe;
+  line-height: 1.4;
+}
+.vault-var-group {
+  background: rgba(15,23,42,0.42);
+  border: 1px solid rgba(148,163,184,0.15);
+  border-radius: 10px;
+  padding: 8px 9px;
+  margin-bottom: 8px;
+}
+.vault-var-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+.vault-var-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.vault-var-chip {
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,184,0.24);
+  background: rgba(30,41,59,0.58);
+  color: #cbd5e1;
+  font-size: 0.71rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  line-height: 1.25;
+}
+.vault-var-chip:hover {
+  border-color: rgba(167,139,250,0.55);
+  color: #f8fafc;
+}
+.vault-var-chip.active {
+  background: rgba(124,58,237,0.34);
+  border-color: rgba(167,139,250,0.88);
+  color: #f5f3ff;
+  box-shadow: 0 0 0 1px rgba(167,139,250,0.25);
+}
+.vault-var-autolink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: #bae6fd;
+  cursor: pointer;
+}
+.vault-var-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(148,163,184,0.16);
+}
+
 </style>
 </head>
 <body>
@@ -11492,6 +11736,16 @@ textarea.input-field {
                       <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_fullbody', 'studio')">🧍 水着・全身</button>
                       <button type="button" class="runpod-preset-chip is-reset" onclick="applyRunpodLoraPreset('standard_default', 'studio')">↺ 標準値に戻す</button>
                     </div>
+                    <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 写真集シーン別 LoRA＋PuLID プリセット（NSFW OFF・Steps 25・3段OFF／PuLIDモード維持）</div>
+<div class="runpod-preset-scroll-row" data-scene-preset-ctx="studio">
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'studio')">🏖️ 表紙・バストアップ</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'studio')">🛏️ 朝ベッド・シアー</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'studio')">🏊 プール・全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'studio')">🌅 夕暮れ・濡れ髪</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'studio')">🌙 ナイトプール</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'studio')">👗 着衣・ワンピ全身</button>
+</div>
+
 
                     <div class="runpod-param-grid" style="margin-top:4px;">
                       <div class="runpod-param-field">
@@ -11883,6 +12137,16 @@ textarea.input-field {
                       <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('outfit_rewrite', 'refine')">✂️ 衣装書き換え</button>
                       <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('blend_finish', 'refine')">🪄 馴染ませ仕上げ</button>
                     </div>
+                    <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 写真集シーン別 LoRA＋PuLID プリセット（NSFW OFF・Steps 25・3段OFF／PuLIDモード維持）</div>
+<div class="runpod-preset-scroll-row" data-scene-preset-ctx="refine">
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'refine')">🏖️ 表紙・バストアップ</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'refine')">🛏️ 朝ベッド・シアー</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'refine')">🏊 プール・全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'refine')">🌅 夕暮れ・濡れ髪</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'refine')">🌙 ナイトプール</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'refine')">👗 着衣・ワンピ全身</button>
+</div>
+
 
                     <div class="runpod-param-grid" style="margin-top:4px;">
                       <div class="runpod-param-field">
@@ -13186,6 +13450,16 @@ textarea.input-field {
                 <span class="param-lock-shield-badge">🔒 タップして編集（スクロール誤操作防止中）</span>
               </div>
               <div class="param-lock-body">
+            <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 写真集シーン別 LoRA＋PuLID プリセット（NSFW OFF・Steps 25・3段OFF／PuLIDモード維持）</div>
+<div class="runpod-preset-scroll-row" data-scene-preset-ctx="settings">
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'settings')">🏖️ 表紙・バストアップ</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'settings')">🛏️ 朝ベッド・シアー</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'settings')">🏊 プール・全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'settings')">🌅 夕暮れ・濡れ髪</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'settings')">🌙 ナイトプール</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'settings')">👗 着衣・ワンピ全身</button>
+</div>
+
             <div class="runpod-param-grid" style="margin-top:4px;">
               <div class="runpod-param-field">
                 <label for="runpodStepsInput">Steps（既定: 25）</label>
@@ -13736,6 +14010,157 @@ textarea.input-field {
   </div>
 </div>
 
+
+<!-- Smartphone PNG / Uncompressed ZIP Restore Import Modal (Part A) -->
+<div id="pngRestoreModal" class="modal-backdrop" style="z-index:266;" onclick="if(event.target===this && !pngRestoreState.busy) closePngRestoreModal()">
+  <div class="modal-box" style="max-width:520px;">
+    <div class="modal-header">
+      <h3>📥 スマホから戻す（復元インポート）</h3>
+      <button type="button" class="modal-close-btn" onclick="closePngRestoreModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
+    </div>
+
+    <div class="restore-mode-tabs">
+      <button type="button" id="pngRestoreTabZip" class="restore-mode-tab active" onclick="switchPngRestoreMode('zip')">📦 モード1：退避ZIPから丸ごと復元<br><span style="font-size:0.65rem; font-weight:500; opacity:0.85;">無圧縮ZIP＋metadata.json対応</span></button>
+      <button type="button" id="pngRestoreTabFiles" class="restore-mode-tab" onclick="switchPngRestoreMode('files')">🖼 モード2：解凍済みPNGを複数選択<br><span style="font-size:0.65rem; font-weight:500; opacity:0.85;">PNG一括＋metadata.json任意添付</span></button>
+    </div>
+
+    <!-- Mode 1: Uncompressed ZIP -->
+    <div id="pngRestoreZipPane" class="restore-file-box">
+      <div class="restore-file-box-title">📦 退避した無圧縮ZIP（.zip）を選択</div>
+      <input type="file" id="pngRestoreZipInput" accept=".zip,application/zip" style="display:none;" onchange="onPngRestoreZipSelected(this.files)">
+      <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="document.getElementById('pngRestoreZipInput').click()">📂 退避ZIPファイルを選ぶ</button>
+      <div id="pngRestoreZipInfo" class="restore-file-meta">SceneFlowの「PNG一括退避 (ZIP)」で作成した無圧縮ZIPを選ぶと、PNGと撮影データ（metadata.json）を丸ごと復元します。</div>
+    </div>
+
+    <!-- Mode 2: Extracted PNGs + optional metadata.json -->
+    <div id="pngRestoreFilesPane" class="restore-file-box" style="display:none;">
+      <div class="restore-file-box-title">🖼 解凍済みPNG画像を複数選択（metadata.jsonの同時選択もOK）</div>
+      <input type="file" id="pngRestoreFilesInput" accept="image/png,image/*,application/json,.json" multiple style="display:none;" onchange="onPngRestoreFilesSelected(this.files)">
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" style="flex:1 1 160px;" onclick="document.getElementById('pngRestoreFilesInput').click()">🖼 PNG画像を複数選択</button>
+        <input type="file" id="pngRestoreMetaJsonInput" accept="application/json,.json" style="display:none;" onchange="onPngRestoreMetaJsonSelected(this.files)">
+        <button type="button" class="btn btn-outline btn-sm" style="flex:0 1 auto;" onclick="document.getElementById('pngRestoreMetaJsonInput').click()">📄 metadata.json添付（任意）</button>
+      </div>
+      <div id="pngRestoreFilesInfo" class="restore-file-meta">スマホの実フォルダからPNG画像を複数選択すると、軽量サムネイルを自動生成しながら1枚ずつ安全に取り込みます。</div>
+    </div>
+
+    <div id="pngRestoreGuideBanner" class="restore-guide-banner" style="display:none;"></div>
+
+    <!-- Destination Folder -->
+    <div class="restore-opt-section">
+      <div class="restore-opt-label">📁 復元先フォルダ</div>
+      <div class="restore-seg-row">
+        <button type="button" id="pngRestoreDestCurrentBtn" class="restore-seg-btn active" onclick="setPngRestoreDestMode('current')">現在開いているフォルダ</button>
+        <button type="button" id="pngRestoreDestNewBtn" class="restore-seg-btn" onclick="setPngRestoreDestMode('new_folder')">ZIP名／元フォルダ名で新規作成</button>
+      </div>
+      <div id="pngRestoreNewFolderWrap" style="display:none; margin-top:8px;">
+        <input type="text" id="pngRestoreNewFolderNameInput" class="input-field" maxlength="48" placeholder="新規フォルダ名（例：南国写真集_第1章）" style="font-size:0.78rem; padding:7px 10px;">
+      </div>
+    </div>
+
+    <!-- Duplicate Handling -->
+    <div class="restore-opt-section">
+      <div class="restore-opt-label">🔁 重複画像の扱い</div>
+      <div class="restore-seg-row">
+        <button type="button" id="pngRestoreDupSkipBtn" class="restore-seg-btn active" onclick="setPngRestoreDupMode('skip')">重複スキップ（デフォルト）</button>
+        <button type="button" id="pngRestoreDupAddBtn" class="restore-seg-btn" onclick="setPngRestoreDupMode('add')">別アイテムとして追加</button>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div id="pngRestoreProgressWrap" class="offload-progress-wrap" style="display:none;">
+      <div class="restore-progress-bar-row">
+        <div id="pngRestoreProgressLabel" class="offload-progress-label" style="margin:0;">準備中…</div>
+        <button type="button" id="pngRestoreCancelRunBtn" class="btn btn-danger btn-xs" onclick="cancelPngRestoreImport()">⏹ キャンセル</button>
+      </div>
+      <div class="offload-progress-track"><div id="pngRestoreProgressFill" class="offload-progress-fill"></div></div>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button type="button" id="pngRestoreCloseBtn" class="btn btn-outline btn-sm" onclick="closePngRestoreModal()">閉じる</button>
+      <button type="button" id="pngRestoreStartBtn" class="btn btn-primary btn-sm" onclick="runPngRestoreImport()" disabled>📥 復元を開始する</button>
+    </div>
+  </div>
+</div>
+
+<!-- Prompt Vault Photobook Variation Switcher Modal (Part B) -->
+<div id="vaultVariationModal" class="modal-backdrop" style="z-index:264;" onclick="if(event.target===this) closeVaultVariationModal()">
+  <div class="modal-card vault-var-card">
+    <div class="modal-header">
+      <div class="modal-title" id="vaultVarModalTitle">🎬 バリエーション調整して適用</div>
+      <button type="button" class="modal-close-btn" onclick="closeVaultVariationModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
+    </div>
+
+    <div class="vault-var-preview-box">
+      <div class="vault-var-preview-head">
+        <span>✨ 合成プレビュー（元プロンプトは書き換えません）</span>
+        <button type="button" class="btn btn-outline btn-xs" onclick="resetVaultVariation()">↺ リセット</button>
+      </div>
+      <div id="vaultVarPreviewText" class="vault-var-preview-text"></div>
+      <div id="vaultVarParamSummary" class="vault-var-param-pill"></div>
+    </div>
+
+    <div class="vault-var-body">
+      <div class="vault-var-group">
+        <div class="vault-var-group-head">
+          <span>🎬 シーン別 LoRA＋PuLID プリセット（NSFW OFF・Steps 25・3段OFF）</span>
+        </div>
+        <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 写真集シーン別 LoRA＋PuLID プリセット（NSFW OFF・Steps 25・3段OFF／PuLIDモード維持）</div>
+<div class="runpod-preset-scroll-row" data-scene-preset-ctx="variation">
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'variation')">🏖️ 表紙・バストアップ</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'variation')">🛏️ 朝ベッド・シアー</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'variation')">🏊 プール・全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'variation')">🌅 夕暮れ・濡れ髪</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'variation')">🌙 ナイトプール</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'variation')">👗 着衣・ワンピ全身</button>
+</div>
+
+      </div>
+
+      <div class="vault-var-group">
+        <div class="vault-var-group-head">
+          <span>1. 距離・構図（単一選択）</span>
+          <label class="vault-var-autolink">
+            <input type="checkbox" id="vaultVarAutoLinkToggle" checked onchange="onVaultVarAutoLinkChange(this.checked)">
+            <span>PuLID/LoRA自動連動</span>
+          </label>
+        </div>
+        <div id="vaultVarChips_distance" class="vault-var-chips"></div>
+      </div>
+
+      <div class="vault-var-group">
+        <div class="vault-var-group-head"><span>2. 目線・表情（単一選択）</span></div>
+        <div id="vaultVarChips_expression" class="vault-var-chips"></div>
+      </div>
+
+      <div class="vault-var-group">
+        <div class="vault-var-group-head"><span>3. ポーズ・体の向き（単一選択）</span></div>
+        <div id="vaultVarChips_pose" class="vault-var-chips"></div>
+      </div>
+
+      <div class="vault-var-group">
+        <div class="vault-var-group-head"><span>4. 時間帯・光（単一選択）</span></div>
+        <div id="vaultVarChips_lighting" class="vault-var-chips"></div>
+      </div>
+
+      <div class="vault-var-group">
+        <div class="vault-var-group-head"><span>5. 衣装・生地感（単一選択）</span></div>
+        <div id="vaultVarChips_outfit" class="vault-var-chips"></div>
+      </div>
+
+      <div class="vault-var-group">
+        <div class="vault-var-group-head"><span>6. 質感・エフェクト（複数選択可）</span></div>
+        <div id="vaultVarChips_effects" class="vault-var-chips"></div>
+      </div>
+    </div>
+
+    <div class="vault-var-footer">
+      <button type="button" class="btn btn-outline btn-sm" style="flex:1 1 140px;" onclick="saveVaultVariationAsNew()">📚 別名で保管庫へ新規保存</button>
+      <button type="button" id="vaultVarApplyBtn" class="btn btn-primary btn-sm" style="flex:1.4 1 170px;" onclick="applyVaultVariation()">✨ この内容で適用する</button>
+    </div>
+  </div>
+</div>
+
 <div id="confirmModal" class="modal-backdrop" style="z-index:280;" onclick="if(event.target===this) closeConfirmModal()">
   <div class="modal-box" style="max-width:400px;">
     <div class="modal-header">
@@ -14016,6 +14441,16 @@ textarea.input-field {
       </label>
       <div id="vaultRunpodParamsEditorWrap" style="display:none;">
         <div id="vaultRunpodParamsSummary" class="vault-rp-summary">Steps:25 / G:2.5 / LoRA: 0.80, OFF, OFF / 1段トリガー:ON</div>
+        <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 写真集シーン別 LoRA＋PuLID プリセット（NSFW OFF・Steps 25・3段OFF／PuLIDモード維持）</div>
+<div class="runpod-preset-scroll-row" data-scene-preset-ctx="vault_modal">
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'vault_modal')">🏖️ 表紙・バストアップ</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'vault_modal')">🛏️ 朝ベッド・シアー</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'vault_modal')">🏊 プール・全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'vault_modal')">🌅 夕暮れ・濡れ髪</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'vault_modal')">🌙 ナイトプール</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'vault_modal')">👗 着衣・ワンピ全身</button>
+</div>
+
         <div class="vault-rp-editor-grid">
           <div>
             <label for="vaultRpStepsInput">Steps</label>
@@ -14356,6 +14791,16 @@ textarea.input-field {
                   <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('outfit_rewrite', 'inpaint')">✂️ 衣装書き換え</button>
                   <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('blend_finish', 'inpaint')">🪄 馴染ませ仕上げ</button>
                 </div>
+                <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 写真集シーン別 LoRA＋PuLID プリセット（NSFW OFF・Steps 25・3段OFF／PuLIDモード維持）</div>
+<div class="runpod-preset-scroll-row" data-scene-preset-ctx="inpaint">
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'inpaint')">🏖️ 表紙・バストアップ</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'inpaint')">🛏️ 朝ベッド・シアー</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'inpaint')">🏊 プール・全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'inpaint')">🌅 夕暮れ・濡れ髪</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'inpaint')">🌙 ナイトプール</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'inpaint')">👗 着衣・ワンピ全身</button>
+</div>
+
 
                 <div class="runpod-param-grid" style="margin-top:4px;">
                   <div class="runpod-param-field">
@@ -27149,11 +27594,6 @@ function renderPhotobookFolderActionBar() {
   const mbText = (bytes / (1024 * 1024)).toFixed(bytes >= 10 * 1024 * 1024 ? 0 : 1);
   const supportsDirPicker = typeof window.showDirectoryPicker === 'function';
 
-  if (!activeId && count === 0) {
-    bar.style.display = 'none';
-    return;
-  }
-
   const folderName = getPhotobookFolderName(activeId);
   bar.style.display = 'flex';
   bar.innerHTML = `
@@ -27162,6 +27602,7 @@ function renderPhotobookFolderActionBar() {
       <div class="pb-action-sub">${activeId ? '隔離アーカイブ（選択時のみ現在ページを読み込み）' : '通常ギャラリー（写真集フォルダ内の画像はここには読み込まれません）'}${exportedCount > 0 ? ` ・ 退避済 ${exportedCount}枚` : ''}</div>
     </div>
     <div class="pb-action-btns">
+      <button type="button" class="btn btn-outline btn-xs" onclick="openPngRestoreModal()">📥 スマホから戻す</button>
       <button type="button" class="btn btn-primary btn-xs" onclick="openPngOffloadModal('folder')" ${count === 0 ? 'disabled' : ''}>📦 PNG一括退避 (ZIP)</button>
       ${supportsDirPicker ? `<button type="button" class="btn btn-accent btn-xs" onclick="openPngOffloadModal('folder', true)" ${count === 0 ? 'disabled' : ''}>📁 フォルダへ直接PNG書き出し</button>` : ''}
       ${exportedCount > 0 ? `<button type="button" class="btn btn-danger btn-xs" onclick="cleanupExportedScenes('folder')">🧹 退避済みの画像をアプリから削除して容量を空ける</button>` : ''}
@@ -30591,10 +31032,12 @@ function renderPromptVault() {
     const applyRowHtml = hasRp
       ? `<div class="vault-card-apply-row">
           <button type="button" class="btn btn-primary btn-sm btn-apply-studio" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}', { applyRunpodParams: true })" title="プロンプトとRunPod設定を同時に適用">✨ 適用＋設定${escapeHtml(activeProvHint)}</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="openVaultVariationModal('${escapeAttr(item.id)}', 'studio')" title="距離・表情・ポーズ・光・衣装を非破壊で調整して適用">🎬 調整して適用</button>
           <button type="button" class="btn btn-outline btn-xs btn-apply-textonly" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}', { applyRunpodParams: false })" title="RunPod設定を変更せずプロンプト文章のみ適用">文章のみ</button>
         </div>`
       : `<div class="vault-card-apply-row">
           <button type="button" class="btn btn-primary btn-sm btn-apply-studio" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}')">✨ スタジオに適用${escapeHtml(activeProvHint)}</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="openVaultVariationModal('${escapeAttr(item.id)}', 'studio')" title="距離・表情・ポーズ・光・衣装を非破壊で調整して適用">🎬 調整して適用</button>
         </div>`;
     return `
       <div class="vault-card">
@@ -30896,8 +31339,10 @@ function renderVaultPickerList() {
       : '';
     const actionsHtml = hasRp
       ? `<button type="button" class="btn btn-primary btn-sm" onclick="applyVaultPickerItem('${escapeAttr(item.id)}', true)">✨ 適用＋設定</button>
+         <button type="button" class="btn btn-outline btn-sm" onclick="openVaultVariationModal('${escapeAttr(item.id)}', '${escapeAttr(ctx)}')">🎬 調整して適用</button>
          <button type="button" class="btn btn-outline btn-sm" onclick="applyVaultPickerItem('${escapeAttr(item.id)}', false)">文章のみ</button>`
-      : `<button type="button" class="btn btn-primary btn-sm" onclick="applyVaultPickerItem('${escapeAttr(item.id)}', false)">✨ プロンプトを適用</button>`;
+      : `<button type="button" class="btn btn-primary btn-sm" onclick="applyVaultPickerItem('${escapeAttr(item.id)}', false)">✨ プロンプトを適用</button>
+         <button type="button" class="btn btn-outline btn-sm" onclick="openVaultVariationModal('${escapeAttr(item.id)}', '${escapeAttr(ctx)}')">🎬 調整して適用</button>`;
 
     return `
       <div class="vault-picker-item">
@@ -50362,6 +50807,16 @@ function liquify_bindEvents() {
         closePhotobookFolderEditModal();
         return;
       }
+      const restoreM = document.getElementById('pngRestoreModal');
+      if (restoreM && restoreM.classList.contains('open')) {
+        if (!pngRestoreState.busy) closePngRestoreModal();
+        return;
+      }
+      const varM = document.getElementById('vaultVariationModal');
+      if (varM && varM.classList.contains('open')) {
+        closeVaultVariationModal();
+        return;
+      }
       const offloadM = document.getElementById('pngOffloadModal');
       if (offloadM && offloadM.classList.contains('open')) {
         closePngOffloadModal();
@@ -50548,6 +51003,1225 @@ async function liquify_applyResult(proceedToAiFinish) {
     if (onlyBtn) onlyBtn.disabled = false;
     if (aiBtn) aiBtn.disabled = false;
   }
+}
+
+
+// ============================================================================
+// PART A: SMARTPHONE PNG / UNCOMPRESSED ZIP RESTORE IMPORT (ZERO EXTERNAL CDN)
+// ============================================================================
+const pngRestoreState = {
+  mode: 'zip',            // 'zip' | 'files'
+  destMode: 'current',    // 'current' | 'new_folder'
+  dupMode: 'skip',        // 'skip' | 'add'
+  busy: false,
+  cancelled: false,
+  zipFile: null,
+  zipParsed: null,        // { pngEntries, metadataMap, metadataObj, suggestedFolderName }
+  selectedImageFiles: [],
+  selectedMetaFile: null,
+  selectedMetaMap: null,
+  selectedMetaObj: null
+};
+
+function parseUncompressedZipEntries(arrayBuffer) {
+  const u8 = new Uint8Array(arrayBuffer);
+  const dv = new DataView(arrayBuffer);
+  const len = u8.length;
+  if (len < 22) {
+    return { ok: false, compressed: false, message: 'ZIPファイルとして認識できませんでした（ファイルサイズが不足しています）。' };
+  }
+
+  // Locate End of Central Directory (EOCD: 0x06054b50) scanning backwards (up to 65KB comment)
+  let eocdOff = -1;
+  const minOff = Math.max(0, len - 65557);
+  for (let i = len - 22; i >= minOff; i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) {
+      eocdOff = i;
+      break;
+    }
+  }
+  if (eocdOff < 0) {
+    return { ok: false, compressed: false, message: '有効なZIPヘッダーが見つかりませんでした。' };
+  }
+
+  const totalEntries = dv.getUint16(eocdOff + 10, true);
+  const cdOffset = dv.getUint32(eocdOff + 16, true);
+  const decoder = new TextDecoder('utf-8');
+  const entries = [];
+  let pos = cdOffset;
+
+  for (let i = 0; i < totalEntries; i++) {
+    if (pos + 46 > len || dv.getUint32(pos, true) !== 0x02014b50) {
+      return { ok: false, compressed: false, message: 'ZIPのセントラルディレクトリ解析に失敗しました。' };
+    }
+    const method = dv.getUint16(pos + 10, true);
+    const compSize = dv.getUint32(pos + 20, true);
+    const uncompSize = dv.getUint32(pos + 24, true);
+    const nameLen = dv.getUint16(pos + 28, true);
+    const extraLen = dv.getUint16(pos + 30, true);
+    const commentLen = dv.getUint16(pos + 32, true);
+    const localHeaderOff = dv.getUint32(pos + 42, true);
+
+    const nameBytes = u8.subarray(pos + 46, pos + 46 + nameLen);
+    const fullPath = decoder.decode(nameBytes);
+    pos += 46 + nameLen + extraLen + commentLen;
+
+    // Skip directories and macOS resource forks
+    if (fullPath.endsWith('/') || fullPath.startsWith('__MACOSX/')) continue;
+
+    if (method !== 0) {
+      return {
+        ok: false,
+        compressed: true,
+        message: '圧縮ZIPが選択されました。端末で解凍してからモード2（解凍済みPNG複数選択）で読み込んでください。'
+      };
+    }
+
+    if (localHeaderOff + 30 > len || dv.getUint32(localHeaderOff, true) !== 0x04034b50) {
+      return { ok: false, compressed: false, message: `ZIP内ファイル「${fullPath}」のローカルヘッダーが破損しています。` };
+    }
+    const lhNameLen = dv.getUint16(localHeaderOff + 26, true);
+    const lhExtraLen = dv.getUint16(localHeaderOff + 28, true);
+    const dataStart = localHeaderOff + 30 + lhNameLen + lhExtraLen;
+    const dataSize = uncompSize || compSize;
+    if (dataStart + dataSize > len) {
+      return { ok: false, compressed: false, message: `ZIP内ファイル「${fullPath}」のデータ範囲が不正です。` };
+    }
+
+    const baseName = fullPath.split('/').pop() || fullPath;
+    entries.push({
+      path: fullPath,
+      name: baseName,
+      size: dataSize,
+      data: u8.subarray(dataStart, dataStart + dataSize)
+    });
+  }
+
+  return { ok: true, compressed: false, entries };
+}
+
+function buildMetadataLookupMap(metaObj) {
+  const map = new Map();
+  if (!metaObj || typeof metaObj !== 'object') return map;
+  const arr = Array.isArray(metaObj.images) ? metaObj.images : (Array.isArray(metaObj) ? metaObj : []);
+  for (const rec of arr) {
+    if (!rec || typeof rec !== 'object') continue;
+    const fn = String(rec.filename || rec.name || '').trim();
+    if (fn) {
+      map.set(fn.toLowerCase(), rec);
+      const base = fn.split('/').pop();
+      if (base) map.set(base.toLowerCase(), rec);
+    }
+  }
+  return map;
+}
+
+function deriveFolderNameFromZipFilename(zipName) {
+  let base = String(zipName || '').trim();
+  base = base.replace(/\.zip$/i, '');
+  base = base.replace(/^SceneFlow_/i, '');
+  base = base.replace(/_Part\d+(_\d+-\d+)?$/i, '');
+  base = base.replace(/_\d{8}_\d{6}$/, '');
+  return base.trim().slice(0, 48) || '復元フォルダ';
+}
+
+function openPngRestoreModal() {
+  if (pngRestoreState.busy) return;
+  pngRestoreState.mode = 'zip';
+  pngRestoreState.destMode = 'current';
+  pngRestoreState.dupMode = 'skip';
+  pngRestoreState.cancelled = false;
+  pngRestoreState.zipFile = null;
+  pngRestoreState.zipParsed = null;
+  pngRestoreState.selectedImageFiles = [];
+  pngRestoreState.selectedMetaFile = null;
+  pngRestoreState.selectedMetaMap = null;
+  pngRestoreState.selectedMetaObj = null;
+
+  const zipInput = document.getElementById('pngRestoreZipInput');
+  const filesInput = document.getElementById('pngRestoreFilesInput');
+  const metaInput = document.getElementById('pngRestoreMetaJsonInput');
+  if (zipInput) zipInput.value = '';
+  if (filesInput) filesInput.value = '';
+  if (metaInput) metaInput.value = '';
+
+  const curFolderName = getPhotobookFolderName(getValidFolderId(appState.activeFolderId));
+  const curBtn = document.getElementById('pngRestoreDestCurrentBtn');
+  if (curBtn) curBtn.textContent = `現在開いているフォルダ（${curFolderName}）`;
+
+  const newNameIn = document.getElementById('pngRestoreNewFolderNameInput');
+  if (newNameIn) newNameIn.value = '';
+
+  const zipInfo = document.getElementById('pngRestoreZipInfo');
+  if (zipInfo) zipInfo.textContent = 'SceneFlowの「PNG一括退避 (ZIP)」で作成した無圧縮ZIPを選ぶと、PNGと撮影データ（metadata.json）を丸ごと復元します。';
+  const filesInfo = document.getElementById('pngRestoreFilesInfo');
+  if (filesInfo) filesInfo.textContent = 'スマホの実フォルダからPNG画像を複数選択すると、軽量サムネイルを自動生成しながら1枚ずつ安全に取り込みます。';
+
+  hidePngRestoreGuideBanner();
+  const progWrap = document.getElementById('pngRestoreProgressWrap');
+  if (progWrap) progWrap.style.display = 'none';
+
+  switchPngRestoreMode('zip');
+  setPngRestoreDestMode('current');
+  setPngRestoreDupMode('skip');
+  updatePngRestoreStartBtn();
+
+  document.getElementById('pngRestoreModal')?.classList.add('open');
+}
+
+function closePngRestoreModal() {
+  if (pngRestoreState.busy) {
+    showToast('復元処理の実行中です。中止する場合は「キャンセル」を押してください', true);
+    return;
+  }
+  document.getElementById('pngRestoreModal')?.classList.remove('open');
+}
+
+function switchPngRestoreMode(mode) {
+  if (pngRestoreState.busy) return;
+  pngRestoreState.mode = mode === 'files' ? 'files' : 'zip';
+  document.getElementById('pngRestoreTabZip')?.classList.toggle('active', pngRestoreState.mode === 'zip');
+  document.getElementById('pngRestoreTabFiles')?.classList.toggle('active', pngRestoreState.mode === 'files');
+  const zipPane = document.getElementById('pngRestoreZipPane');
+  const filesPane = document.getElementById('pngRestoreFilesPane');
+  if (zipPane) zipPane.style.display = pngRestoreState.mode === 'zip' ? '' : 'none';
+  if (filesPane) filesPane.style.display = pngRestoreState.mode === 'files' ? '' : 'none';
+  if (pngRestoreState.mode === 'files') hidePngRestoreGuideBanner();
+  updatePngRestoreStartBtn();
+}
+
+function setPngRestoreDestMode(destMode) {
+  if (pngRestoreState.busy) return;
+  pngRestoreState.destMode = destMode === 'new_folder' ? 'new_folder' : 'current';
+  document.getElementById('pngRestoreDestCurrentBtn')?.classList.toggle('active', pngRestoreState.destMode === 'current');
+  document.getElementById('pngRestoreDestNewBtn')?.classList.toggle('active', pngRestoreState.destMode === 'new_folder');
+  const wrap = document.getElementById('pngRestoreNewFolderWrap');
+  if (wrap) wrap.style.display = pngRestoreState.destMode === 'new_folder' ? '' : 'none';
+}
+
+function setPngRestoreDupMode(dupMode) {
+  if (pngRestoreState.busy) return;
+  pngRestoreState.dupMode = dupMode === 'add' ? 'add' : 'skip';
+  document.getElementById('pngRestoreDupSkipBtn')?.classList.toggle('active', pngRestoreState.dupMode === 'skip');
+  document.getElementById('pngRestoreDupAddBtn')?.classList.toggle('active', pngRestoreState.dupMode === 'add');
+}
+
+function showPngRestoreGuideBanner(msg, showSwitchToFilesBtn = false) {
+  const el = document.getElementById('pngRestoreGuideBanner');
+  if (!el) return;
+  el.style.display = '';
+  el.innerHTML = `<div>⚠ ${escapeHtml(msg)}</div>` +
+    (showSwitchToFilesBtn
+      ? `<div style="margin-top:7px;"><button type="button" class="btn btn-outline btn-xs" onclick="switchPngRestoreMode('files')">🖼 モード2（解凍済みPNG複数選択）へ切り替える</button></div>`
+      : '');
+}
+
+function hidePngRestoreGuideBanner() {
+  const el = document.getElementById('pngRestoreGuideBanner');
+  if (el) {
+    el.style.display = 'none';
+    el.innerHTML = '';
+  }
+}
+
+function updatePngRestoreStartBtn() {
+  const btn = document.getElementById('pngRestoreStartBtn');
+  if (!btn) return;
+  if (pngRestoreState.busy) {
+    btn.disabled = true;
+    return;
+  }
+  if (pngRestoreState.mode === 'zip') {
+    const count = pngRestoreState.zipParsed?.pngEntries?.length || 0;
+    btn.disabled = count === 0;
+    btn.textContent = count > 0 ? `📥 ${count}枚をZIPから復元する` : '📥 復元を開始する';
+  } else {
+    const count = pngRestoreState.selectedImageFiles.length;
+    btn.disabled = count === 0;
+    btn.textContent = count > 0 ? `📥 ${count}枚を一括取り込みする` : '📥 復元を開始する';
+  }
+}
+
+async function onPngRestoreZipSelected(fileList) {
+  hidePngRestoreGuideBanner();
+  pngRestoreState.zipFile = null;
+  pngRestoreState.zipParsed = null;
+  const infoEl = document.getElementById('pngRestoreZipInfo');
+  const file = fileList && fileList[0];
+  if (!file) {
+    updatePngRestoreStartBtn();
+    return;
+  }
+  if (infoEl) infoEl.textContent = `解析中: ${file.name} (${(file.size / (1024 * 1024)).toFixed(1)}MB)...`;
+  try {
+    const buf = await file.arrayBuffer();
+    const parsed = parseUncompressedZipEntries(buf);
+    if (!parsed.ok) {
+      if (parsed.compressed) {
+        showPngRestoreGuideBanner(parsed.message, true);
+        if (infoEl) infoEl.textContent = `「${file.name}」は圧縮ZIPのため直接展開できません。解凍後にモード2をご利用ください。`;
+      } else {
+        showPngRestoreGuideBanner(parsed.message, false);
+        if (infoEl) infoEl.textContent = parsed.message;
+      }
+      updatePngRestoreStartBtn();
+      return;
+    }
+    const pngEntries = parsed.entries.filter(e => /\.(png|webp|jpe?g)$/i.test(e.name));
+    const metaEntry = parsed.entries.find(e => e.name.toLowerCase() === 'metadata.json');
+    let metadataObj = null;
+    let metadataMap = new Map();
+    if (metaEntry) {
+      try {
+        const text = new TextDecoder('utf-8').decode(metaEntry.data);
+        metadataObj = JSON.parse(text);
+        metadataMap = buildMetadataLookupMap(metadataObj);
+      } catch (e) {
+        console.warn('metadata.json parse failed', e);
+      }
+    }
+    const suggestedFolderName = (metadataObj && typeof metadataObj.folderName === 'string' && metadataObj.folderName.trim() && metadataObj.folderName.trim() !== '通常ギャラリー')
+      ? metadataObj.folderName.trim().slice(0, 48)
+      : deriveFolderNameFromZipFilename(file.name);
+
+    pngRestoreState.zipFile = file;
+    pngRestoreState.zipParsed = {
+      pngEntries,
+      metadataObj,
+      metadataMap,
+      suggestedFolderName
+    };
+
+    const newNameIn = document.getElementById('pngRestoreNewFolderNameInput');
+    if (newNameIn && !newNameIn.value.trim()) {
+      newNameIn.value = suggestedFolderName;
+    }
+
+    if (pngEntries.length === 0) {
+      showPngRestoreGuideBanner('ZIP内に復元可能なPNG/画像ファイルが見つかりませんでした。', false);
+    } else if (infoEl) {
+      const metaLabel = metadataObj ? `metadata.json同梱（${metadataMap.size > 0 ? '撮影データ紐付け可' : '情報あり'}）` : 'metadata.jsonなし（画像のみ復元）';
+      infoEl.textContent = `✅ ${file.name} — 画像 ${pngEntries.length}枚 / ${metaLabel} / 推奨フォルダ名: ${suggestedFolderName}`;
+    }
+  } catch (err) {
+    showPngRestoreGuideBanner(`ZIP読み込みエラー: ${err.message || err}`, false);
+  }
+  updatePngRestoreStartBtn();
+}
+
+async function onPngRestoreFilesSelected(fileList) {
+  hidePngRestoreGuideBanner();
+  const files = Array.from(fileList || []);
+  const imgs = [];
+  let metaFile = pngRestoreState.selectedMetaFile;
+  for (const f of files) {
+    if (/\.json$/i.test(f.name) || f.type === 'application/json') {
+      metaFile = f;
+    } else if (/^image\//i.test(f.type) || /\.(png|webp|jpe?g)$/i.test(f.name)) {
+      imgs.push(f);
+    }
+  }
+  pngRestoreState.selectedImageFiles = imgs;
+  if (metaFile && metaFile !== pngRestoreState.selectedMetaFile) {
+    await loadRestoreMetaJsonFile(metaFile);
+  }
+  refreshRestoreFilesInfoUI();
+  updatePngRestoreStartBtn();
+}
+
+async function onPngRestoreMetaJsonSelected(fileList) {
+  const f = fileList && fileList[0];
+  if (!f) return;
+  await loadRestoreMetaJsonFile(f);
+  refreshRestoreFilesInfoUI();
+}
+
+async function loadRestoreMetaJsonFile(file) {
+  try {
+    const text = await file.text();
+    const obj = JSON.parse(text);
+    pngRestoreState.selectedMetaFile = file;
+    pngRestoreState.selectedMetaObj = obj;
+    pngRestoreState.selectedMetaMap = buildMetadataLookupMap(obj);
+    const newNameIn = document.getElementById('pngRestoreNewFolderNameInput');
+    if (newNameIn && !newNameIn.value.trim() && obj && typeof obj.folderName === 'string' && obj.folderName.trim()) {
+      newNameIn.value = obj.folderName.trim().slice(0, 48);
+    }
+  } catch (err) {
+    showToast('metadata.json の解析に失敗しました', true);
+  }
+}
+
+function refreshRestoreFilesInfoUI() {
+  const el = document.getElementById('pngRestoreFilesInfo');
+  if (!el) return;
+  const n = pngRestoreState.selectedImageFiles.length;
+  const metaNote = pngRestoreState.selectedMetaFile
+    ? ` / 📄 ${pngRestoreState.selectedMetaFile.name}（撮影データ照合ON）`
+    : ' / metadata.json未添付（画像のみ取り込み）';
+  if (n === 0) {
+    el.textContent = '画像ファイルが選択されていません。PNG画像を選択してください。';
+  } else {
+    const totalMb = (pngRestoreState.selectedImageFiles.reduce((s, f) => s + (f.size || 0), 0) / (1024 * 1024)).toFixed(1);
+    el.textContent = `✅ 画像 ${n}枚（計 約${totalMb}MB）選択済み${metaNote}`;
+  }
+}
+
+function cancelPngRestoreImport() {
+  if (!pngRestoreState.busy) return;
+  pngRestoreState.cancelled = true;
+  const lbl = document.getElementById('pngRestoreProgressLabel');
+  if (lbl) lbl.textContent = 'キャンセル処理中… 現在の1枚が完了次第停止します';
+}
+
+function readBlobImageDimensionsSafe(blob) {
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    const cleanup = () => { try { URL.revokeObjectURL(url); } catch (_) {} };
+    img.onload = () => {
+      const dims = { width: img.naturalWidth || 0, height: img.naturalHeight || 0 };
+      cleanup();
+      resolve(dims);
+    };
+    img.onerror = () => {
+      cleanup();
+      resolve({ width: 0, height: 0 });
+    };
+    img.src = url;
+  });
+}
+
+function resolveOrCreateRestoreTargetFolder() {
+  if (pngRestoreState.destMode !== 'new_folder') {
+    const fid = getValidFolderId(appState.activeFolderId);
+    return { folderId: fid, folderName: getPhotobookFolderName(fid) };
+  }
+  const inputVal = (document.getElementById('pngRestoreNewFolderNameInput')?.value || '').trim();
+  const fallback = pngRestoreState.mode === 'zip'
+    ? (pngRestoreState.zipParsed?.suggestedFolderName || '復元フォルダ')
+    : ((pngRestoreState.selectedMetaObj && pngRestoreState.selectedMetaObj.folderName) || `復元_${formatFilenameTimestamp(Date.now()).slice(0, 8)}`);
+  const folderName = (inputVal || fallback).slice(0, 48);
+  const existing = (appState.photobookFolders || []).find(f => f.name === folderName);
+  if (existing) {
+    return { folderId: existing.id, folderName: existing.name };
+  }
+  const newFolder = {
+    id: 'pbf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    name: folderName,
+    createdAt: Date.now()
+  };
+  if (!Array.isArray(appState.photobookFolders)) appState.photobookFolders = [];
+  appState.photobookFolders.push(newFolder);
+  saveMeta();
+  if (typeof updateSaveFolderLabelsUI === 'function') updateSaveFolderLabelsUI();
+  return { folderId: newFolder.id, folderName: newFolder.name };
+}
+
+function isDuplicateRestoredScene(existingScenes, candidateFilename, metaRec, byteSize) {
+  const fnLower = String(candidateFilename || '').trim().toLowerCase();
+  const metaId = metaRec && metaRec.id ? String(metaRec.id) : '';
+  return existingScenes.some(s => {
+    if (metaId && s.id === metaId) return true;
+    const sFn = String(s.filename || s.downloadFilename || '').trim().toLowerCase();
+    if (fnLower && sFn && (sFn === fnLower || (sFn + '.png') === fnLower)) return true;
+    if (metaRec && metaRec.title && s.title === metaRec.title && byteSize > 0 && s.byteSize === byteSize) return true;
+    return false;
+  });
+}
+
+async function runPngRestoreImport() {
+  if (pngRestoreState.busy) return;
+  const items = pngRestoreState.mode === 'zip'
+    ? (pngRestoreState.zipParsed?.pngEntries || []).map(e => ({
+        filename: e.name,
+        getBlob: () => {
+          const mime = /\.webp$/i.test(e.name) ? 'image/webp' : (/\.jpe?g$/i.test(e.name) ? 'image/jpeg' : 'image/png');
+          return new Blob([e.data], { type: mime });
+        },
+        meta: pngRestoreState.zipParsed?.metadataMap?.get(e.name.toLowerCase()) || null
+      }))
+    : pngRestoreState.selectedImageFiles.map(f => ({
+        filename: f.name,
+        getBlob: () => f,
+        meta: pngRestoreState.selectedMetaMap?.get(f.name.toLowerCase()) || null
+      }));
+
+  if (!items.length) {
+    showToast('復元する画像が選択されていません', true);
+    return;
+  }
+
+  pngRestoreState.busy = true;
+  pngRestoreState.cancelled = false;
+  hidePngRestoreGuideBanner();
+
+  const progWrap = document.getElementById('pngRestoreProgressWrap');
+  const progLbl = document.getElementById('pngRestoreProgressLabel');
+  const progFill = document.getElementById('pngRestoreProgressFill');
+  const startBtn = document.getElementById('pngRestoreStartBtn');
+  const closeBtn = document.getElementById('pngRestoreCloseBtn');
+  if (progWrap) progWrap.style.display = '';
+  if (startBtn) startBtn.disabled = true;
+  if (closeBtn) closeBtn.disabled = true;
+
+  const { folderId: targetFolderId, folderName: targetFolderName } = resolveOrCreateRestoreTargetFolder();
+  const existingInFolder = getScenesInFolder(targetFolderId);
+
+  let imported = 0;
+  let skipped = 0;
+  let failed = 0;
+  let quotaStopped = false;
+  const total = items.length;
+
+  try {
+    for (let i = 0; i < total; i++) {
+      if (pngRestoreState.cancelled) break;
+      const entry = items[i];
+      if (progLbl) progLbl.textContent = `復元中... ${i + 1} / ${total} 枚（${entry.filename}）`;
+      if (progFill) progFill.style.width = `${Math.round(((i + 0.2) / total) * 100)}%`;
+
+      let blob = entry.getBlob();
+      const meta = entry.meta;
+
+      if (pngRestoreState.dupMode === 'skip' && isDuplicateRestoredScene(existingInFolder, entry.filename, meta, blob.size || 0)) {
+        skipped++;
+        blob = null;
+        if (progFill) progFill.style.width = `${Math.round(((i + 1) / total) * 100)}%`;
+        continue;
+      }
+
+      let width = Number(meta?.width) || 0;
+      let height = Number(meta?.height) || 0;
+      if (!width || !height) {
+        const dims = await readBlobImageDimensionsSafe(blob);
+        width = dims.width;
+        height = dims.height;
+      }
+
+      const now = Date.now();
+      const parsedCreatedAt = meta && meta.createdAt ? Date.parse(meta.createdAt) : NaN;
+      const createdAt = Number.isFinite(parsedCreatedAt) ? parsedCreatedAt : (now - (total - i));
+      const baseTitle = (meta && meta.title) ? String(meta.title) : entry.filename.replace(/\.[^.]+$/, '');
+      const uniqueId = (meta && meta.id && pngRestoreState.dupMode === 'skip' && !appState.scenes.some(s => s.id === meta.id))
+        ? String(meta.id)
+        : `sc_rst_${now}_${i}_${Math.random().toString(36).slice(2, 5)}`;
+
+      const sceneItem = {
+        id: uniqueId,
+        title: baseTitle,
+        category: (meta && meta.category) ? String(meta.category) : 'landscape',
+        folderId: targetFolderId,
+        aspectId: (meta && meta.aspectId) ? String(meta.aspectId) : '',
+        width,
+        height,
+        prompt: (meta && meta.prompt) ? String(meta.prompt) : '',
+        userPrompt: (meta && meta.userPrompt) ? String(meta.userPrompt) : '',
+        translatedUserPrompt: (meta && meta.translatedUserPrompt) ? String(meta.translatedUserPrompt) : '',
+        negativePrompt: (meta && meta.negativePrompt) ? String(meta.negativePrompt) : '',
+        seed: (meta && meta.seed !== undefined && meta.seed !== null) ? meta.seed : null,
+        loraSummary: (meta && (meta.lora || meta.loraSummary)) ? String(meta.lora || meta.loraSummary) : '',
+        runpodGuidance: (meta && meta.guidance !== undefined && meta.guidance !== null) ? Number(meta.guidance) : null,
+        runpodSteps: (meta && meta.steps !== undefined && meta.steps !== null) ? Number(meta.steps) : null,
+        provider: (meta && meta.provider) ? String(meta.provider) : '復元インポート',
+        model: (meta && meta.model) ? String(meta.model) : '',
+        filename: entry.filename,
+        downloadFilename: entry.filename.replace(/\.[^.]+$/, ''),
+        isTransparent: !!(meta && meta.isTransparent),
+        blob,
+        dataUrl: '',
+        exportedAt: null, // Explicitly protect restored images from bulk cleanup
+        createdAt
+      };
+
+      try {
+        await dbPut(sceneItem);
+        appState.scenes.unshift(sceneItem);
+        existingInFolder.push(sceneItem);
+        imported++;
+      } catch (err) {
+        if (typeof isQuotaExceededError === 'function' && isQuotaExceededError(err)) {
+          quotaStopped = true;
+          showPngRestoreGuideBanner(
+            `端末の保存容量上限に達したため、${imported}枚目で安全に中断しました（復元済みの${imported}枚は保存されています）。不要な画像を整理してから残りを復元してください。`,
+            false
+          );
+          break;
+        }
+        failed++;
+        console.error('Restore item failed:', entry.filename, err);
+      } finally {
+        blob = null;
+      }
+
+      if (progFill) progFill.style.width = `${Math.round(((i + 1) / total) * 100)}%`;
+      // Yield to browser main thread & GC between sequential items
+      await new Promise(r => setTimeout(r, 12));
+    }
+  } finally {
+    pngRestoreState.busy = false;
+    if (closeBtn) closeBtn.disabled = false;
+    updatePngRestoreStartBtn();
+  }
+
+  if (imported > 0) {
+    appState.activeFolderId = targetFolderId;
+    appState.galleryPage = 1;
+    if (typeof revokeActiveGalleryObjectUrls === 'function') revokeActiveGalleryObjectUrls();
+    if (typeof updateStatsUI === 'function') updateStatsUI();
+    if (typeof renderGallery === 'function') renderGallery();
+    if (typeof saveMeta === 'function') saveMeta();
+  }
+
+  if (quotaStopped) {
+    showToast(`容量上限のため安全中断（${imported}枚を復元済み）`, true);
+  } else if (pngRestoreState.cancelled) {
+    showToast(`復元をキャンセルしました（${imported}枚を復元 / ${skipped}枚スキップ）`);
+    if (progLbl) progLbl.textContent = `キャンセル済み（復元 ${imported}枚 / スキップ ${skipped}枚）`;
+  } else {
+    const detail = [
+      `${imported}枚復元`,
+      skipped > 0 ? `${skipped}枚重複スキップ` : '',
+      failed > 0 ? `${failed}枚失敗` : ''
+    ].filter(Boolean).join('・');
+    showToast(`📥「${targetFolderName}」へ復元完了（${detail}）`);
+    closePngRestoreModal();
+  }
+}
+
+// ============================================================================
+// PART B: SCENE-SPECIFIC LORA/PULID PRESETS & PHOTOBOOK VARIATION SWITCHER
+// ============================================================================
+const SCENE_RUNPOD_PRESETS = {
+  scene_cover_bust: {
+    id: 'scene_cover_bust',
+    label: '🏖️ 表紙・バストアップ',
+    steps: 25,
+    guidance: 2.2,
+    lora1: 0.55,
+    lora2: 0.35,
+    lora3: 0.00,
+    lora1AutoTrigger: false,
+    pulidWeight: 0.65,
+    pulidStartAt: 0.15,
+    pulidEndAt: 0.65,
+    pulidGuidance: 2.2
+  },
+  scene_morning_sheer: {
+    id: 'scene_morning_sheer',
+    label: '🛏️ 朝ベッド・シアー',
+    steps: 25,
+    guidance: 2.1,
+    lora1: 0.65,
+    lora2: 0.40,
+    lora3: 0.00,
+    lora1AutoTrigger: false,
+    pulidWeight: 0.60,
+    pulidStartAt: 0.15,
+    pulidEndAt: 0.65,
+    pulidGuidance: 2.1
+  },
+  scene_pool_full: {
+    id: 'scene_pool_full',
+    label: '🏊 プール・全身',
+    steps: 25,
+    guidance: 2.2,
+    lora1: 0.70,
+    lora2: 0.25,
+    lora3: 0.00,
+    lora1AutoTrigger: false,
+    pulidWeight: 0.78,
+    pulidStartAt: 0.10,
+    pulidEndAt: 0.70,
+    pulidGuidance: 2.2
+  },
+  scene_sunset_wet: {
+    id: 'scene_sunset_wet',
+    label: '🌅 夕暮れ・濡れ髪',
+    steps: 25,
+    guidance: 2.1,
+    lora1: 0.60,
+    lora2: 0.40,
+    lora3: 0.00,
+    lora1AutoTrigger: false,
+    pulidWeight: 0.65,
+    pulidStartAt: 0.15,
+    pulidEndAt: 0.65,
+    pulidGuidance: 2.1
+  },
+  scene_night_pool: {
+    id: 'scene_night_pool',
+    label: '🌙 ナイトプール',
+    steps: 25,
+    guidance: 2.1,
+    lora1: 0.60,
+    lora2: 0.35,
+    lora3: 0.00,
+    lora1AutoTrigger: false,
+    pulidWeight: 0.65,
+    pulidStartAt: 0.15,
+    pulidEndAt: 0.65,
+    pulidGuidance: 2.1
+  },
+  scene_clothed_dress: {
+    id: 'scene_clothed_dress',
+    label: '👗 着衣・ワンピ全身',
+    steps: 25,
+    guidance: 2.3,
+    lora1: 0.40,
+    lora2: 0.40,
+    lora3: 0.00,
+    lora1AutoTrigger: false,
+    pulidWeight: 0.78,
+    pulidStartAt: 0.10,
+    pulidEndAt: 0.70,
+    pulidGuidance: 2.3
+  }
+};
+
+function buildRunpodParamsFromScenePreset(p) {
+  return {
+    steps: p.steps,
+    guidance: p.guidance,
+    denoise: null,
+    lora1AutoTrigger: false,
+    loras: [
+      { enabled: p.lora1 > 0, weight: p.lora1 },
+      { enabled: p.lora2 > 0, weight: p.lora2 },
+      { enabled: false, weight: 0.00 }
+    ],
+    pulid: {
+      weight: p.pulidWeight,
+      startAt: p.pulidStartAt,
+      endAt: p.pulidEndAt,
+      guidance: p.pulidGuidance
+    }
+  };
+}
+
+function applySceneRunpodPreset(presetId, targetContext = 'studio') {
+  const p = SCENE_RUNPOD_PRESETS[presetId];
+  if (!p) return;
+
+  // 1) Vault Add/Edit Modal context: populate modal fields only (never touch global appState)
+  if (targetContext === 'vault_modal') {
+    const saveChk = document.getElementById('vaultSaveRunpodParamsToggle');
+    if (saveChk && !saveChk.checked) {
+      saveChk.checked = true;
+      if (typeof onVaultSaveRunpodParamsToggle === 'function') onVaultSaveRunpodParamsToggle(true);
+    }
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    const setChk = (id, b) => { const el = document.getElementById(id); if (el) el.checked = !!b; };
+    setVal('vaultRpStepsInput', String(p.steps));
+    setVal('vaultRpGuidanceInput', p.guidance.toFixed(1));
+    setChk('vaultRpLora1Toggle', p.lora1 > 0);
+    setVal('vaultRpLora1Weight', p.lora1.toFixed(2));
+    setChk('vaultRpLora2Toggle', p.lora2 > 0);
+    setVal('vaultRpLora2Weight', p.lora2.toFixed(2));
+    setChk('vaultRpLora3Toggle', false);
+    setVal('vaultRpLora3Weight', '0.00');
+    setChk('vaultRpLora1TriggerToggle', false);
+    setChk('vaultRpSavePulidToggle', true);
+    if (typeof onVaultRpSavePulidToggle === 'function') onVaultRpSavePulidToggle(true);
+    setVal('vaultRpPulidWeight', p.pulidWeight.toFixed(2));
+    setVal('vaultRpPulidStartAt', p.pulidStartAt.toFixed(2));
+    setVal('vaultRpPulidEndAt', p.pulidEndAt.toFixed(2));
+    setVal('vaultRpPulidGuidance', p.pulidGuidance.toFixed(1));
+    if (typeof updateVaultModalRunpodSummary === 'function') updateVaultModalRunpodSummary();
+    showToast(`${p.label} を保管庫フォームにセットしました`);
+    return;
+  }
+
+  // 2) Variation Sheet context: set override RunPod/PuLID params for live synthesis
+  if (targetContext === 'variation') {
+    vaultVarState.scenePresetId = presetId;
+    vaultVarState.overrideRunpodParams = buildRunpodParamsFromScenePreset(p);
+    renderVaultVariationPreviewAndSummary();
+    highlightVariationScenePresetChip(presetId);
+    showToast(`${p.label} のLoRA＋PuLID設定をバリエーションにセットしました`);
+    return;
+  }
+
+  // 3) Studio / Refine / Inpaint / Settings live RunPod state (NEVER overwrite appState.runpodPulidMode)
+  appState.runpodSteps = p.steps;
+  appState.runpodGuidance = p.guidance;
+  appState.runpodLora1Enabled = p.lora1 > 0;
+  appState.runpodLora1Strength = p.lora1;
+  appState.runpodLora1TriggerEnabled = false;
+  appState.runpodLora2Enabled = p.lora2 > 0;
+  appState.runpodLora2Strength = p.lora2;
+  appState.runpodLora3Enabled = false;
+  appState.runpodLora3Strength = 0.00;
+  appState.runpodPulidWeight = p.pulidWeight;
+  appState.runpodPulidStartAt = p.pulidStartAt;
+  appState.runpodPulidEndAt = p.pulidEndAt;
+  appState.runpodPulidGuidance = p.pulidGuidance;
+
+  if (typeof syncOptimizedEnglishPromptForRunpodLora === 'function') syncOptimizedEnglishPromptForRunpodLora();
+  if (typeof syncRunpodParamInputsUI === 'function') syncRunpodParamInputsUI();
+  if (typeof myChar_syncRunpodPulidUI === 'function') myChar_syncRunpodPulidUI();
+  if (typeof updatePromptPreview === 'function') updatePromptPreview();
+  if (typeof saveMeta === 'function') saveMeta();
+
+  showToast(`${p.label} を適用しました（1段 ${p.lora1.toFixed(2)} / 2段 ${p.lora2.toFixed(2)} / G ${p.guidance.toFixed(1)} / PuLID W:${p.pulidWeight.toFixed(2)} ${p.pulidStartAt.toFixed(2)}-${p.pulidEndAt.toFixed(2)} PG:${p.pulidGuidance.toFixed(1)}）`);
+}
+
+const VAULT_VARIATION_SCHEMA = {
+  distance: [
+    {
+      id: '',
+      label: '変更なし',
+      en: '',
+      link: null
+    },
+    {
+      id: 'full_body',
+      label: '全身（引き）',
+      en: 'full-body shot',
+      link: { pulidWeight: 0.78, pulidStartAt: 0.10, pulidEndAt: 0.70, lora1: 0.70, lora2: 0.25, lora3: 0.00 }
+    },
+    {
+      id: 'knees_up',
+      label: '膝上（中遠景）',
+      en: 'medium-full shot framed from the knees up',
+      link: { pulidWeight: 0.70, pulidStartAt: 0.12, pulidEndAt: 0.68, lora1: 0.65, lora2: 0.30, lora3: 0.00 }
+    },
+    {
+      id: 'waist_up',
+      label: '腰上（中景）',
+      en: 'waist-up framing',
+      link: { pulidWeight: 0.65, pulidStartAt: 0.15, pulidEndAt: 0.65, lora1: 0.60, lora2: 0.35, lora3: 0.00 }
+    },
+    {
+      id: 'chest_up',
+      label: '胸上（寄り）',
+      en: 'chest-up portrait',
+      link: { pulidWeight: 0.62, pulidStartAt: 0.15, pulidEndAt: 0.65, lora1: 0.55, lora2: 0.35, lora3: 0.00 }
+    },
+    {
+      id: 'close_up',
+      label: '顔アップ（超寄り）',
+      en: 'close-up portrait',
+      link: { pulidWeight: 0.60, pulidStartAt: 0.15, pulidEndAt: 0.60, lora1: 0.50, lora2: 0.40, lora3: 0.00 }
+    }
+  ],
+  expression: [
+    { id: '', label: '変更なし', en: '' },
+    { id: 'royal_smile', label: '王道スマイル', en: 'looking toward the camera with a radiant natural smile' },
+    { id: 'innocent_laugh', label: '無邪気な笑い', en: 'laughing candidly with eyes slightly crinkled' },
+    { id: 'look_away', label: '目線外し', en: 'looking softly away toward the horizon with a serene natural expression' },
+    { id: 'alluring_gaze', label: '大人・吸い込まれる視線', en: 'gazing calmly and alluringly into the lens with softly parted lips' },
+    { id: 'wistful', label: 'アンニュイ', en: 'gentle dreamy wistful gaze toward the camera' },
+    { id: 'over_shoulder_smile', label: '振り返り微笑み', en: 'glancing back over her shoulder toward the camera with a charming smile' },
+    { id: 'shy_smile', label: 'はにかみ笑顔', en: 'shy gentle smile with a slight head tilt' },
+    { id: 'downcast_eyes', label: '伏し目', en: 'eyes gently lowered in a peaceful candid moment' }
+  ],
+  pose: [
+    { id: '', label: '変更なし', en: '' },
+    { id: 'front', label: '正面', en: 'facing the camera naturally' },
+    { id: 'three_quarter', label: '斜め3/4', en: 'posed in a graceful three-quarter angle' },
+    { id: 'back_glance', label: '見返り', en: 'standing in a three-quarter back view glancing over her shoulder' },
+    { id: 'brush_hair', label: '髪をかき上げる', en: 'gently brushing her long dark hair behind her ear with one hand' },
+    { id: 'hand_hip', label: '片手を腰に', en: 'posing naturally with one hand resting lightly on her hip' },
+    { id: 'knee_sit', label: '膝抱え座り', en: 'sitting gracefully with one knee drawn softly up' },
+    { id: 'reclining', label: '寝そべり・寄りかかり', en: 'reclining relaxed and leaning lightly on one arm' },
+    { id: 'walking', label: '歩きながら', en: 'captured mid-stride walking naturally' }
+  ],
+  lighting: [
+    { id: '', label: '変更なし', en: '' },
+    { id: 'morning', label: '朝の光', en: 'warm soft early morning sunlight streaming gently' },
+    { id: 'midday', label: '真昼の南国光', en: 'bright crisp midday tropical sunlight' },
+    { id: 'dappled', label: '木陰のまだら光', en: 'soft dappled sunlight filtering through palm fronds' },
+    { id: 'sunset', label: '夕暮れ', en: 'rich warm golden-hour sunset light' },
+    { id: 'twilight', label: '薄暮', en: 'soft pastel twilight glow after sunset' },
+    { id: 'lantern_night', label: '夜のランタン光', en: 'warm golden resort lantern light and soft turquoise pool reflections illuminating her face evenly' }
+  ],
+  outfit: [
+    { id: '', label: '変更なし', en: '' },
+    { id: 'white_rib_bikini', label: '白リブビキニ', en: 'wearing a chic crisp white ribbed triangle bikini' },
+    { id: 'navy_bikini', label: '濃紺ビキニ', en: 'wearing a sleek deep-navy minimalist two-piece bikini' },
+    { id: 'black_bikini', label: '黒ビキニ', en: 'wearing a sleek minimalist black opaque bikini' },
+    { id: 'sheer_silk', label: '極薄シアーシルク', en: 'wearing a delicate ivory top made of diaphanous sheer silk and gossamer-thin see-through fabric' },
+    { id: 'sheer_shirt_bikini', label: 'シアー羽織り＋ビキニ', en: 'wearing a stylish bikini layered under an open resort shirt made of diaphanous sheer silk and gossamer-thin see-through fabric' },
+    { id: 'white_sundress', label: '白サマードレス', en: 'wearing a fitted waist-defined white cotton-silk sundress' }
+  ],
+  effects: [
+    { id: 'damp_hair', label: '濡れ髪', en: 'slightly damp hair' },
+    { id: 'water_droplets', label: '肌の水滴', en: 'fine glistening water droplets on her shoulders and collarbones' },
+    { id: 'sea_breeze', label: '海風', en: 'hair and fabric lightly blowing in the sea breeze' },
+    { id: 'pan_focus', label: 'パンフォーカス', en: 'shot at f/8 with deep depth of field, sharp focus across subject and background' }
+  ]
+};
+
+const FRAMING_REPLACE_REGEX = /\b(?:wide[- ]angle\s+)?(?:medium[- ]full\s+shot\s+framed\s+from\s+the\s+knees\s+up|full[- ]body\s+(?:shot|portrait|framing|view)|medium[- ]full\s+(?:shot|portrait|framing)|medium\s+close[- ]up(?:\s+(?:shot|portrait|framing))?|extreme\s+close[- ]up(?:\s+(?:shot|portrait|framing))?|tight\s+close[- ]up(?:\s+(?:shot|portrait|framing))?|close[- ]up\s+(?:shot|portrait|framing)|close[- ]up|framed\s+from\s+the\s+(?:knees|thighs|waist|chest|bust)\s+up|(?:thigh|knees|knee|waist|bust|chest)[- ]up\s+(?:shot|portrait|framing)|(?:thigh|knees|knee|waist|bust|chest)[- ]up)\b/gi;
+
+function synthesizeVariationPrompt(baseEn, selections) {
+  let result = String(baseEn || '').trim();
+  const sel = selections || {};
+
+  // 1. Distance / Framing (regex replace existing framing phrase; prepend cleanly if not found)
+  const distItem = VAULT_VARIATION_SCHEMA.distance.find(x => x.id === sel.distance);
+  if (distItem && distItem.en) {
+    FRAMING_REPLACE_REGEX.lastIndex = 0;
+    if (FRAMING_REPLACE_REGEX.test(result)) {
+      FRAMING_REPLACE_REGEX.lastIndex = 0;
+      let replacedFirst = false;
+      result = result.replace(FRAMING_REPLACE_REGEX, (match) => {
+        if (!replacedFirst) {
+          replacedFirst = true;
+          const startsUpper = /^[A-Z]/.test(match);
+          return startsUpper ? (distItem.en.charAt(0).toUpperCase() + distItem.en.slice(1)) : distItem.en;
+        }
+        return '';
+      });
+    } else {
+      result = result ? `${distItem.en}, ${result}` : distItem.en;
+    }
+  }
+
+  // 2..6 Append non-empty overrides cleanly
+  const additions = [];
+  for (const cat of ['expression', 'pose', 'lighting', 'outfit']) {
+    const found = VAULT_VARIATION_SCHEMA[cat].find(x => x.id === sel[cat]);
+    if (found && found.en) additions.push(found.en);
+  }
+  const effIds = Array.isArray(sel.effects) ? sel.effects : [];
+  for (const eid of effIds) {
+    const found = VAULT_VARIATION_SCHEMA.effects.find(x => x.id === eid);
+    if (found && found.en) additions.push(found.en);
+  }
+
+  if (additions.length > 0) {
+    const cleanedBase = result.replace(/[\s,]+$/, '');
+    result = cleanedBase ? `${cleanedBase}, ${additions.join(', ')}` : additions.join(', ');
+  }
+
+  // Normalize stray punctuation / double commas
+  result = result
+    .replace(/,\s*,+/g, ', ')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/^\s*,\s*/, '')
+    .trim();
+  return result;
+}
+
+const vaultVarState = {
+  vaultId: '',
+  targetContext: 'studio', // 'studio' | 'inpaint' | 'refine'
+  baseTitle: '',
+  basePromptEn: '',
+  baseRunpodParams: null,
+  autoLinkPulidLora: true,
+  scenePresetId: '',
+  overrideRunpodParams: null,
+  selections: {
+    distance: '',
+    expression: '',
+    pose: '',
+    lighting: '',
+    outfit: '',
+    effects: []
+  }
+};
+
+function computeEffectiveVariationRunpodParams() {
+  // Start from scenePreset override if chosen, else Vault item's saved runpodParams, else null
+  let base = vaultVarState.overrideRunpodParams
+    ? JSON.parse(JSON.stringify(vaultVarState.overrideRunpodParams))
+    : (vaultVarState.baseRunpodParams ? JSON.parse(JSON.stringify(vaultVarState.baseRunpodParams)) : null);
+
+  const distItem = VAULT_VARIATION_SCHEMA.distance.find(x => x.id === vaultVarState.selections.distance);
+  if (vaultVarState.autoLinkPulidLora && distItem && distItem.link) {
+    const lk = distItem.link;
+    if (!base) {
+      base = {
+        steps: appState.runpodSteps || 25,
+        guidance: appState.runpodGuidance || 2.2,
+        denoise: null,
+        lora1AutoTrigger: !!appState.runpodLora1TriggerEnabled,
+        loras: [
+          { enabled: lk.lora1 > 0, weight: lk.lora1 },
+          { enabled: lk.lora2 > 0, weight: lk.lora2 },
+          { enabled: false, weight: 0.00 }
+        ],
+        pulid: {
+          weight: lk.pulidWeight,
+          startAt: lk.pulidStartAt,
+          endAt: lk.pulidEndAt,
+          guidance: appState.runpodPulidGuidance || 2.2
+        }
+      };
+    } else {
+      base.loras = [
+        { enabled: lk.lora1 > 0, weight: lk.lora1 },
+        { enabled: lk.lora2 > 0, weight: lk.lora2 },
+        { enabled: false, weight: 0.00 }
+      ];
+      base.pulid = {
+        weight: lk.pulidWeight,
+        startAt: lk.pulidStartAt,
+        endAt: lk.pulidEndAt,
+        guidance: (base.pulid && typeof base.pulid.guidance === 'number') ? base.pulid.guidance : (appState.runpodPulidGuidance || 2.2)
+      };
+    }
+  }
+  return base;
+}
+
+function openVaultVariationModal(vaultId, targetContext = 'studio') {
+  const item = (appState.promptVault || []).find(x => x.id === vaultId);
+  if (!item) return;
+
+  const ctx = (targetContext === 'inpaint' || targetContext === 'refine') ? targetContext : 'studio';
+  let baseEn = '';
+  if (ctx === 'studio') {
+    const activeTab = appState.vaultCardActiveTabs && appState.vaultCardActiveTabs[item.id];
+    baseEn = (item.variants && activeTab && item.variants[activeTab])
+      ? item.variants[activeTab]
+      : resolvePromptForActiveProvider(item.variants, item.promptEn).promptEn;
+  } else {
+    baseEn = resolveVaultPromptForTargetContext(item, ctx).promptEn;
+  }
+
+  vaultVarState.vaultId = item.id;
+  vaultVarState.targetContext = ctx;
+  vaultVarState.baseTitle = item.title || '無題のプロンプト';
+  vaultVarState.basePromptEn = String(baseEn || item.promptEn || '').trim();
+  vaultVarState.baseRunpodParams = sanitizeVaultRunpodParams(item.runpodParams);
+  vaultVarState.autoLinkPulidLora = true;
+  vaultVarState.scenePresetId = '';
+  vaultVarState.overrideRunpodParams = null;
+  vaultVarState.selections = {
+    distance: '',
+    expression: '',
+    pose: '',
+    lighting: '',
+    outfit: '',
+    effects: []
+  };
+
+  const titleEl = document.getElementById('vaultVarModalTitle');
+  const ctxLabel = ctx === 'inpaint' ? '部分修正' : (ctx === 'refine' ? '清書' : 'スタジオ');
+  if (titleEl) titleEl.textContent = `🎬 ${vaultVarState.baseTitle}（${ctxLabel}へ調整適用）`;
+
+  const applyBtn = document.getElementById('vaultVarApplyBtn');
+  if (applyBtn) applyBtn.textContent = `✨ ${ctxLabel}へ適用する`;
+
+  const autoChk = document.getElementById('vaultVarAutoLinkToggle');
+  if (autoChk) autoChk.checked = true;
+
+  highlightVariationScenePresetChip('');
+  renderVaultVariationChips();
+  renderVaultVariationPreviewAndSummary();
+  document.getElementById('vaultVariationModal')?.classList.add('open');
+}
+
+function closeVaultVariationModal() {
+  document.getElementById('vaultVariationModal')?.classList.remove('open');
+}
+
+function highlightVariationScenePresetChip(presetId) {
+  const row = document.querySelector('#vaultVariationModal .runpod-preset-scroll-row');
+  if (!row) return;
+  row.querySelectorAll('.runpod-preset-chip.is-scene').forEach(btn => {
+    const oc = btn.getAttribute('onclick') || '';
+    btn.classList.toggle('active', !!presetId && oc.includes(`'${presetId}'`));
+  });
+}
+
+function renderVaultVariationChips() {
+  for (const cat of ['distance', 'expression', 'pose', 'lighting', 'outfit']) {
+    const wrap = document.getElementById(`vaultVarChips_${cat}`);
+    if (!wrap) continue;
+    wrap.innerHTML = VAULT_VARIATION_SCHEMA[cat].map(opt => {
+      const active = vaultVarState.selections[cat] === opt.id ? 'active' : '';
+      return `<button type="button" class="vault-var-chip ${active}" onclick="selectVaultVariationSingle('${cat}', '${escapeAttr(opt.id)}')">${escapeHtml(opt.label)}</button>`;
+    }).join('');
+  }
+  const effWrap = document.getElementById('vaultVarChips_effects');
+  if (effWrap) {
+    const selectedEffs = vaultVarState.selections.effects || [];
+    const noneActive = selectedEffs.length === 0 ? 'active' : '';
+    effWrap.innerHTML =
+      `<button type="button" class="vault-var-chip ${noneActive}" onclick="clearVaultVariationEffects()">変更なし</button>` +
+      VAULT_VARIATION_SCHEMA.effects.map(opt => {
+        const active = selectedEffs.includes(opt.id) ? 'active' : '';
+        return `<button type="button" class="vault-var-chip ${active}" onclick="toggleVaultVariationEffect('${escapeAttr(opt.id)}')">${escapeHtml(opt.label)}</button>`;
+      }).join('');
+  }
+}
+
+function selectVaultVariationSingle(cat, id) {
+  vaultVarState.selections[cat] = id;
+  renderVaultVariationChips();
+  renderVaultVariationPreviewAndSummary();
+}
+
+function toggleVaultVariationEffect(id) {
+  const list = vaultVarState.selections.effects || [];
+  const idx = list.indexOf(id);
+  if (idx >= 0) list.splice(idx, 1);
+  else list.push(id);
+  vaultVarState.selections.effects = list;
+  renderVaultVariationChips();
+  renderVaultVariationPreviewAndSummary();
+}
+
+function clearVaultVariationEffects() {
+  vaultVarState.selections.effects = [];
+  renderVaultVariationChips();
+  renderVaultVariationPreviewAndSummary();
+}
+
+function onVaultVarAutoLinkChange(checked) {
+  vaultVarState.autoLinkPulidLora = !!checked;
+  renderVaultVariationPreviewAndSummary();
+}
+
+function resetVaultVariation() {
+  vaultVarState.selections = { distance: '', expression: '', pose: '', lighting: '', outfit: '', effects: [] };
+  vaultVarState.scenePresetId = '';
+  vaultVarState.overrideRunpodParams = null;
+  vaultVarState.autoLinkPulidLora = true;
+  const autoChk = document.getElementById('vaultVarAutoLinkToggle');
+  if (autoChk) autoChk.checked = true;
+  highlightVariationScenePresetChip('');
+  renderVaultVariationChips();
+  renderVaultVariationPreviewAndSummary();
+}
+
+function renderVaultVariationPreviewAndSummary() {
+  const synth = synthesizeVariationPrompt(vaultVarState.basePromptEn, vaultVarState.selections);
+  const preEl = document.getElementById('vaultVarPreviewText');
+  if (preEl) preEl.textContent = synth || '(プロンプトが空です)';
+
+  const paramEl = document.getElementById('vaultVarParamSummary');
+  if (paramEl) {
+    const effRp = computeEffectiveVariationRunpodParams();
+    if (!effRp) {
+      paramEl.textContent = '⚙️ RunPod / PuLID 設定：現在のアプリ設定を維持します';
+    } else {
+      const l1 = effRp.loras?.[0]?.enabled ? effRp.loras[0].weight.toFixed(2) : 'OFF';
+      const l2 = effRp.loras?.[1]?.enabled ? effRp.loras[1].weight.toFixed(2) : 'OFF';
+      const l3 = effRp.loras?.[2]?.enabled ? effRp.loras[2].weight.toFixed(2) : 'OFF';
+      const pTxt = effRp.pulid
+        ? ` / PuLID W:${effRp.pulid.weight.toFixed(2)} (${effRp.pulid.startAt.toFixed(2)}-${effRp.pulid.endAt.toFixed(2)}) PG:${effRp.pulid.guidance.toFixed(1)}`
+        : '';
+      const srcTag = vaultVarState.scenePresetId
+        ? `[${SCENE_RUNPOD_PRESETS[vaultVarState.scenePresetId]?.label || 'シーンプリセット'}]`
+        : (vaultVarState.autoLinkPulidLora && vaultVarState.selections.distance ? '[距離自動連動]' : '[保管庫設定]');
+      paramEl.textContent = `⚙️ ${srcTag} Steps:${effRp.steps} / G:${effRp.guidance.toFixed(1)} / LoRA ${l1}·${l2}·${l3}${pTxt}`;
+    }
+  }
+}
+
+function buildVariationSuffixLabels() {
+  const labels = [];
+  for (const cat of ['distance', 'expression', 'pose', 'lighting', 'outfit']) {
+    const found = VAULT_VARIATION_SCHEMA[cat].find(x => x.id === vaultVarState.selections[cat]);
+    if (found && found.id) labels.push(found.label);
+  }
+  for (const eid of (vaultVarState.selections.effects || [])) {
+    const found = VAULT_VARIATION_SCHEMA.effects.find(x => x.id === eid);
+    if (found) labels.push(found.label);
+  }
+  return labels;
+}
+
+function applyVaultVariation() {
+  const chosenEn = synthesizeVariationPrompt(vaultVarState.basePromptEn, vaultVarState.selections);
+  if (!chosenEn) {
+    showToast('適用できる英語プロンプトが空です', true);
+    return;
+  }
+  const ctx = vaultVarState.targetContext;
+  const effRp = computeEffectiveVariationRunpodParams();
+  let rpRes = null;
+
+  if (ctx === 'inpaint') {
+    const ta = document.getElementById('inpaintPromptInput');
+    if (ta) ta.value = chosenEn;
+    appState.inpaintPromptProtected = true;
+    appState.inpaintProtectedPromptValue = chosenEn;
+    if (effRp) rpRes = applyVaultRunpodParams(effRp, 'inpaint');
+    closeVaultVariationModal();
+    if (typeof closeVaultPickerModal === 'function') closeVaultPickerModal();
+  } else if (ctx === 'refine') {
+    const ta = document.getElementById('refinePromptInput');
+    if (ta) ta.value = chosenEn;
+    appState.refinePromptProtected = true;
+    appState.refineProtectedPromptValue = chosenEn;
+    if (effRp) rpRes = applyVaultRunpodParams(effRp, 'refine');
+    closeVaultVariationModal();
+    if (typeof closeVaultPickerModal === 'function') closeVaultPickerModal();
+  } else {
+    const enEl = document.getElementById('optimizedEnglishPromptInput');
+    if (enEl) enEl.value = chosenEn;
+    appState.optimizedEnglishPrompt = chosenEn;
+    appState.optimizedEnglishPromptProtected = true;
+    appState.lastOptimizedSourcePrompt = '';
+    appState.lastOptimizedRawEnglish = '';
+    appState.generatedFilenameBase = deriveEnglishFilenameBase(chosenEn, '', 40);
+    appState.englishPromptBoxOpen = true;
+
+    const varLabels = buildVariationSuffixLabels();
+    const badgeTitle = varLabels.length ? `${vaultVarState.baseTitle}（${varLabels.slice(0, 2).join('・')}）` : vaultVarState.baseTitle;
+    if (typeof setLoadedVaultBadge === 'function') setLoadedVaultBadge(badgeTitle);
+
+    if (appState.studioSectionsCollapsed && appState.studioSectionsCollapsed.prompt) {
+      appState.studioSectionsCollapsed.prompt = false;
+      if (typeof applyStudioSectionsUI === 'function') applyStudioSectionsUI();
+      saveMeta();
+    }
+    if (effRp) rpRes = applyVaultRunpodParams(effRp, 'studio');
+    if (typeof syncEnglishPromptBoxUI === 'function') syncEnglishPromptBoxUI();
+    if (typeof updatePromptPreview === 'function') updatePromptPreview();
+    if (typeof saveStudioDraftNow === 'function') saveStudioDraftNow();
+    closeVaultVariationModal();
+    switchView('studio');
+    setTimeout(() => document.getElementById('englishPromptBoxWrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+  }
+
+  const ctxLabel = ctx === 'inpaint' ? '部分修正' : (ctx === 'refine' ? '清書' : 'スタジオ');
+  if (rpRes && rpRes.applied) {
+    showToast(`🎬 ${ctxLabel}へバリエーション適用＋RunPod連動（${rpRes.summaryText}）`);
+  } else {
+    showToast(`🎬 ${ctxLabel}へバリエーション適用しました（元保管庫は未変更）`);
+  }
+}
+
+function saveVaultVariationAsNew() {
+  const chosenEn = synthesizeVariationPrompt(vaultVarState.basePromptEn, vaultVarState.selections);
+  if (!chosenEn) {
+    showToast('保存するプロンプトが空です', true);
+    return;
+  }
+  const orig = (appState.promptVault || []).find(x => x.id === vaultVarState.vaultId);
+  const labels = buildVariationSuffixLabels();
+  const suffix = labels.length ? `_${labels.slice(0, 3).join('_')}` : '_バリエーション';
+  const newTitle = `${(vaultVarState.baseTitle || 'プロンプト').slice(0, 56)}${suffix}`.slice(0, 80);
+  const effRp = computeEffectiveVariationRunpodParams();
+  const now = Date.now();
+  const newItem = sanitizePromptVaultItem({
+    id: 'pv_' + now + '_' + Math.random().toString(36).slice(2, 6),
+    title: newTitle,
+    promptEn: chosenEn,
+    memoJa: orig?.memoJa ? `${orig.memoJa}${labels.length ? `\n[バリエーション: ${labels.join(' / ')}]` : ''}` : (labels.length ? `バリエーション: ${labels.join(' / ')}` : ''),
+    sourceMemo: orig?.sourceMemo || '',
+    tags: Array.from(new Set([...(orig?.tags || []), 'バリエーション'])),
+    runpodParams: effRp || null,
+    createdAt: now,
+    updatedAt: now
+  });
+  if (!newItem) return;
+  if (!Array.isArray(appState.promptVault)) appState.promptVault = [];
+  appState.promptVault.unshift(newItem);
+  saveMeta();
+  if (typeof renderPromptVault === 'function') renderPromptVault();
+  if (typeof renderVaultPickerList === 'function' && document.getElementById('vaultPickerModal')?.classList.contains('open')) {
+    renderVaultPickerList();
+  }
+  showToast(`📚「${newTitle}」として保管庫へ新規保存しました`);
 }
 
 </script>
