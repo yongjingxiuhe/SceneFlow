@@ -10058,6 +10058,73 @@ textarea.input-field {
       gap: 6px;
       margin-top: 8px;
     }
+    .vault-rp-pulid-wrap {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(139, 92, 246, 0.28);
+    }
+    .vault-rp-pulid-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ddd6fe;
+      cursor: pointer;
+    }
+    .vault-rp-pulid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .vault-rp-pulid-grid label {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .vault-rp-badge.is-pulid {
+      background: rgba(124, 58, 237, 0.22);
+      border-color: rgba(167, 139, 250, 0.45);
+      color: #ddd6fe;
+    }
+    .pulid-source-line {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #94a3b8;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 7px;
+      padding: 4px 8px;
+      margin-bottom: 7px;
+      line-height: 1.4;
+    }
+    .pulid-source-line.is-active {
+      color: #ddd6fe;
+      background: rgba(124, 58, 237, 0.14);
+      border-color: rgba(167, 139, 250, 0.36);
+    }
+    .refine-pulid-source-wrap {
+      margin-bottom: 7px;
+    }
+    .refine-pulid-source-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .subject-ref-mode-note {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-top: 6px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
     .vault-rp-lora-cell {
       padding: 6px;
       border-radius: 7px;
@@ -10633,7 +10700,7 @@ textarea.input-field {
           </div>
         </div>
 
-        <!-- Section 3: 画風参照（--sref）＆キャラ・被写体固定（--cref）2スロット分離UI（マイ被写体統合） -->
+        <!-- Section 3: 画風参照（--sref）＆キャラ・被写体固定（--cref）2スロット分離UI（マイキャラ統合） -->
         <div id="studioSec-ref" class="studio-acc-sec">
           <div class="studio-acc-head" onclick="toggleStudioSection('ref')">
             <div class="studio-acc-left">
@@ -10646,7 +10713,7 @@ textarea.input-field {
             </div>
           </div>
           <div class="studio-acc-body">
-            <div class="section-role-hint dismissible-tip" data-tip-id="tip_ref_role"><span class="dismissible-tip-text">画風参照（--sref）とキャラ・被写体固定（--cref）を指定します。被写体固定は保存済みマイ被写体からの呼び出し、または今回だけ使う画像の選択に対応しています</span><button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_ref_role')">×</button></div>
+            <div class="section-role-hint dismissible-tip" data-tip-id="tip_ref_role"><span class="dismissible-tip-text">画風参照（--sref）とキャラ・被写体固定（--cref）を指定します。キャラ・被写体固定は今回だけ使う一時参照画像（スポット固定）、または登録済みマイキャラからの呼び出しに対応しています</span><button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_ref_role')">×</button></div>
             <div class="sref-cref-grid">
               <!-- スロットA：画風・トーン参照（Style Ref / --sref） -->
               <div id="styleRefCard" class="ref-role-card is-style">
@@ -10702,14 +10769,7 @@ textarea.input-field {
                   </div>
                   <button type="button" id="clearRefBtn" class="ref-slot-clear-x" style="display:none;" onclick="clearSubjectRefImage()" title="キャラ・被写体固定を解除">×</button>
                 </div>
-                <div class="subject-saved-block">
-                  <div class="subject-sub-head">
-                    <span class="subject-sub-label">保存済み被写体（マイ被写体）</span>
-                    <button type="button" class="btn btn-outline btn-xs" onclick="openMySubjectModal(null)">＋ 登録</button>
-                  </div>
-                  <div id="mySubjectsStrip" class="my-subjects-strip"></div>
-                </div>
-                <div class="subject-spot-label">スポット参照（今回だけ使う画像）</div>
+                <div class="subject-spot-label">① 一時参照画像（スポット固定・今回だけ使う画像）</div>
                 <div id="subjectRefDropZone" class="ref-drop-zone"
                   ondragover="event.preventDefault(); this.classList.add('drag-over');"
                   ondragleave="this.classList.remove('drag-over');"
@@ -10729,6 +10789,14 @@ textarea.input-field {
                     </div>
                   </div>
                 </div>
+                <div class="subject-saved-block" style="margin-top:8px;">
+                  <div class="subject-sub-head">
+                    <span class="subject-sub-label">② マイキャラから呼出（登録済み）</span>
+                    <button type="button" class="btn btn-outline btn-xs" onclick="openMySubjectModal(null)">＋ 登録</button>
+                  </div>
+                  <div id="mySubjectsStrip" class="my-subjects-strip"></div>
+                </div>
+                <div class="subject-ref-mode-note">※Nano Banana 3は人物・物どちらも固定可／RunPod(PuLID)は人物の顔固定に対応</div>
                 <div id="subjectRefEditRow" class="ref-slot-edit-row">
                   <button type="button" id="subjectRefInpaintBtn" class="btn btn-secondary ref-slot-edit-btn" onclick="openRefSlotInpaint('subject')" title="このキャラ・被写体参照画像を部分修正（インペインティング）">🖌️ 部分修正</button>
                   <button type="button" id="subjectRefEditorBtn" class="btn btn-outline ref-slot-edit-btn" onclick="openRefSlotInEditor('subject')" title="このキャラ・被写体参照画像を画像編集タブで開く">🎛️ 画像編集</button>
@@ -11114,16 +11182,17 @@ textarea.input-field {
                       <span id="studioRpLoraTriggerChips"></span>
                     </div>
 
-                    <div class="inpaint-rp-subhead" style="margin-top:9px;">🪪 PuLID-Flux 顔固定パラメータ（マイキャラ適用時に有効）</div>
+                    <div class="inpaint-rp-subhead" style="margin-top:9px;">🪪 PuLID-Flux 顔固定パラメータ（キャラ固定／顔参照時に有効）</div>
                     <div class="runpod-preset-row">
                       <button type="button" class="runpod-preset-chip is-pulid" onclick="applyRunpodPulidPreset('natural_skin')">🌿 自然肌・陶器顔回避</button>
                       <button type="button" class="runpod-preset-chip is-reset" onclick="applyRunpodPulidPreset('pulid_default')">↺ PuLID標準に戻す</button>
                     </div>
-                    <div id="studioRpPulidModeGroup" class="myChar_pulidModeGroup" style="margin-bottom:7px;">
+                    <div id="studioRpPulidModeGroup" class="myChar_pulidModeGroup" style="margin-bottom:6px;">
                       <button type="button" class="myChar_pulidPill active" data-mode="auto" onclick="myChar_setRunpodPulidMode('auto')">✨ 自動</button>
                       <button type="button" class="myChar_pulidPill" data-mode="on" onclick="myChar_setRunpodPulidMode('on')">🔒 強制ON</button>
                       <button type="button" class="myChar_pulidPill" data-mode="off" onclick="myChar_setRunpodPulidMode('off')">OFF</button>
                     </div>
+                    <div id="studioRpPulidSourceLine" class="pulid-source-line">参照元：なし</div>
                     <div class="runpod-lora-row" style="margin-bottom:6px;">
                       <div class="runpod-lora-head">
                         <span class="runpod-lora-name">顔固定の強さ (Weight)</span>
@@ -11504,16 +11573,25 @@ textarea.input-field {
                       <span id="refineRpLoraTriggerChips"></span>
                     </div>
 
-                    <div class="inpaint-rp-subhead" style="margin-top:9px;">🪪 PuLID-Flux 顔固定パラメータ（マイキャラ適用時に有効）</div>
+                    <div class="inpaint-rp-subhead" style="margin-top:9px;">🪪 PuLID-Flux 顔固定パラメータ（キャラ固定／顔参照時に有効）</div>
                     <div class="runpod-preset-row">
                       <button type="button" class="runpod-preset-chip is-pulid" onclick="applyRunpodPulidPreset('natural_skin')">🌿 自然肌・陶器顔回避</button>
                       <button type="button" class="runpod-preset-chip is-reset" onclick="applyRunpodPulidPreset('pulid_default')">↺ PuLID標準に戻す</button>
                     </div>
-                    <div id="refineRpPulidModeGroup" class="myChar_pulidModeGroup" style="margin-bottom:7px;">
+                    <div id="refineRpPulidModeGroup" class="myChar_pulidModeGroup" style="margin-bottom:6px;">
                       <button type="button" class="myChar_pulidPill active" data-mode="auto" onclick="myChar_setRunpodPulidMode('auto')">✨ 自動</button>
                       <button type="button" class="myChar_pulidPill" data-mode="on" onclick="myChar_setRunpodPulidMode('on')">🔒 強制ON</button>
                       <button type="button" class="myChar_pulidPill" data-mode="off" onclick="myChar_setRunpodPulidMode('off')">OFF</button>
                     </div>
+                    <div class="refine-pulid-source-wrap">
+                      <div class="refine-pulid-source-label">顔固定の参照元（Img2Img）</div>
+                      <div id="refineRpPulidSourceGroup" class="myChar_pulidModeGroup">
+                        <button type="button" class="myChar_pulidPill" data-source="none" onclick="setRefinePulidSource('none')">なし（通常Img2Img）</button>
+                        <button type="button" class="myChar_pulidPill" data-source="self" onclick="setRefinePulidSource('self')">元画像自身の顔を維持</button>
+                        <button type="button" class="myChar_pulidPill active" data-source="mychar" onclick="setRefinePulidSource('mychar')">マイキャラ / キャラ固定画像</button>
+                      </div>
+                    </div>
+                    <div id="refineRpPulidSourceLine" class="pulid-source-line">参照元：なし</div>
                     <div class="runpod-lora-row" style="margin-bottom:6px;">
                       <div class="runpod-lora-head">
                         <span class="runpod-lora-name">顔固定の強さ (Weight)</span>
@@ -12804,7 +12882,7 @@ textarea.input-field {
           <!-- PULID-FLUX MY CHARACTER FACE LOCK -->
           <div id="settingsLockPanel_runpodPulid" class="settings-sub-box param-lock-box is-locked" data-param-lock-panel="runpodPulid" style="margin-top:8px;">
             <div class="settings-sub-box-title" style="flex-wrap:wrap; gap:6px;">
-              <span>👤 マイキャラ顔固定（PuLID-Flux 連携）</span>
+              <span>👤 顔固定（PuLID-Flux 連携）</span>
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                 <span id="myChar_pulidStatusPill" class="myChar_pulidStatusPill">未確認</span>
                 <button type="button" id="myChar_pulidCheckBtn" class="btn btn-outline btn-xs" onclick="myChar_checkRunpodPulidFromUI()">🔍 PuLID検出</button>
@@ -12812,7 +12890,7 @@ textarea.input-field {
               </div>
             </div>
             <p class="settings-sub-desc" style="margin-top:4px;">
-              RunPod Pod に <code>ComfyUI_PuLID_Flux_ll</code> が導入されている場合、マイキャラ1枚目の写真をそのまま参照してスタジオ新規生成・マスク部分修正で顔固定を行います。
+              RunPod Pod に <code>ComfyUI_PuLID_Flux_ll</code> が導入されている場合、マイキャラや一時参照画像、Img2Img元画像の顔を参照してスタジオ新規生成・清書(Img2Img)・マスク部分修正で顔固定を行います。
             </p>
             <div class="param-lock-body-wrap">
               <div class="param-lock-shield" onclick="unlockSettingsParamPanel('runpodPulid', event)" title="タップしてPuLIDパラメータ編集を有効化">
@@ -12827,6 +12905,7 @@ textarea.input-field {
                 <button type="button" class="myChar_pulidPill" data-mode="off" onclick="myChar_setRunpodPulidMode('off')">OFF</button>
               </div>
             </div>
+            <div id="settingsPulidSourceLine" class="pulid-source-line" style="margin-top:6px;">参照元：なし</div>
 
             <div class="runpod-lora-row" style="margin-top:8px;">
               <div class="runpod-lora-head">
@@ -13130,7 +13209,7 @@ textarea.input-field {
 <div id="mySubjectModal" class="modal-backdrop" style="z-index:215;" onclick="if(event.target===this) closeMySubjectModal()">
   <div class="modal-box" style="max-width:440px;">
     <div class="modal-header">
-      <h3 id="mySubjectModalTitle">マイ被写体を登録</h3>
+      <h3 id="mySubjectModalTitle">マイキャラを登録</h3>
       <button type="button" class="modal-close-btn" onclick="closeMySubjectModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
     <div style="margin-bottom:10px;">
@@ -13471,7 +13550,7 @@ textarea.input-field {
     <div class="vault-rp-box">
       <label class="vault-rp-toggle-label">
         <input type="checkbox" id="vaultSaveRunpodParamsToggle" onchange="onVaultSaveRunpodParamsToggle(this.checked)">
-        <span>⚙️ RunPod生成設定（LoRA / Guidance / Denoise）も一緒に保存する</span>
+        <span>⚙️ RunPod生成設定（LoRA / Guidance / Denoise / PuLID）も一緒に保存する</span>
       </label>
       <div id="vaultRunpodParamsEditorWrap" style="display:none;">
         <div id="vaultRunpodParamsSummary" class="vault-rp-summary">Steps:25 / G:2.5 / LoRA: 0.80, OFF, OFF / 1段トリガー:ON</div>
@@ -13510,6 +13589,30 @@ textarea.input-field {
           <input type="checkbox" id="vaultRpLora1TriggerToggle" onchange="updateVaultModalRunpodSummary()">
           <span>1段LoRA 自動トリガー（NSFW）を有効にする</span>
         </label>
+        <div class="vault-rp-pulid-wrap">
+          <label class="vault-rp-pulid-toggle">
+            <input type="checkbox" id="vaultRpSavePulidToggle" checked onchange="onVaultRpSavePulidToggle(this.checked)">
+            <span>👤 PuLID顔固定パラメータ（Weight / start / end / 専用Guidance）も保存する</span>
+          </label>
+          <div id="vaultRpPulidFieldsWrap" class="vault-rp-pulid-grid">
+            <div>
+              <label for="vaultRpPulidWeight">PuLID Weight (0.00〜1.00)</label>
+              <input type="number" id="vaultRpPulidWeight" class="form-input" min="0" max="1.5" step="0.05" value="0.85" oninput="updateVaultModalRunpodSummary()">
+            </div>
+            <div>
+              <label for="vaultRpPulidGuidance">PuLID専用 Guidance (1.0〜5.0)</label>
+              <input type="number" id="vaultRpPulidGuidance" class="form-input" min="1.0" max="5.0" step="0.1" value="2.2" oninput="updateVaultModalRunpodSummary()">
+            </div>
+            <div>
+              <label for="vaultRpPulidStartAt">start_at (0.00〜0.50)</label>
+              <input type="number" id="vaultRpPulidStartAt" class="form-input" min="0" max="0.5" step="0.05" value="0.00" oninput="updateVaultModalRunpodSummary()">
+            </div>
+            <div>
+              <label for="vaultRpPulidEndAt">end_at (0.50〜1.00)</label>
+              <input type="number" id="vaultRpPulidEndAt" class="form-input" min="0.5" max="1.0" step="0.05" value="1.00" oninput="updateVaultModalRunpodSummary()">
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <div class="btn-grid-2">
@@ -15246,6 +15349,7 @@ let appState = {
   runpodLora2Strength: 0.00,
   runpodLora3Strength: 0.00,
   runpodPulidMode: 'auto', // 'auto' | 'on' | 'off'
+  refinePulidSource: 'mychar', // 'none' | 'self' | 'mychar'
   runpodPulidWeight: 0.85,
   runpodPulidStartAt: 0.0,
   runpodPulidEndAt: 1.0,
@@ -15407,7 +15511,7 @@ function safeSetLS(key, val) {
       if (now - lastLsQuotaWarnTs > 6000) {
         lastLsQuotaWarnTs = now;
         if (typeof showToast === 'function') {
-          showToast('設定ストレージ容量が上限に達しました。不要なマイ被写体やスタイルプリセットを整理してください', true);
+          showToast('設定ストレージ容量が上限に達しました。不要なマイキャラやスタイルプリセットを整理してください', true);
         }
       }
     }
@@ -15638,6 +15742,8 @@ function loadSettings() {
   appState.runpodLora3Enabled = parseLoraEnabled('sc_runpodLora3Enabled', appState.runpodLora3Strength > 0);
   const savedPulidMode = safeGetLS('sc_runpodPulidMode', 'auto');
   appState.runpodPulidMode = ['auto', 'on', 'off'].includes(savedPulidMode) ? savedPulidMode : 'auto';
+  const savedRefinePulidSrc = safeGetLS('sc_refinePulidSource', 'mychar');
+  appState.refinePulidSource = ['none', 'self', 'mychar'].includes(savedRefinePulidSrc) ? savedRefinePulidSrc : 'mychar';
   const savedPulidW = parseFloat(safeGetLS('sc_runpodPulidWeight', '0.85'));
   appState.runpodPulidWeight = (Number.isFinite(savedPulidW) && savedPulidW >= 0.2 && savedPulidW <= 1.5) ? Math.round(savedPulidW * 100) / 100 : 0.85;
   const savedPulidStart = parseFloat(safeGetLS('sc_runpodPulidStartAt', '0.0'));
@@ -15798,6 +15904,7 @@ function saveMeta() {
   safeSetLS('sc_runpodLora2Strength', String(appState.runpodLora2Strength ?? 0.00));
   safeSetLS('sc_runpodLora3Strength', String(appState.runpodLora3Strength ?? 0.00));
   safeSetLS('sc_runpodPulidMode', appState.runpodPulidMode || 'auto');
+  safeSetLS('sc_refinePulidSource', appState.refinePulidSource || 'mychar');
   safeSetLS('sc_runpodPulidWeight', String(appState.runpodPulidWeight ?? 0.85));
   safeSetLS('sc_runpodPulidStartAt', String(appState.runpodPulidStartAt ?? 0.0));
   safeSetLS('sc_runpodPulidEndAt', String(appState.runpodPulidEndAt ?? 1.0));
@@ -17669,46 +17776,93 @@ function hasMyCharFaceImage(charObj) {
   return !!(charObj && Array.isArray(charObj.images) && charObj.images[0] && charObj.images[0].dataUrl);
 }
 
+function resolveRunpodPulidFaceSource(context = 'studio', options = {}) {
+  if (options && Object.prototype.hasOwnProperty.call(options, 'faceDataUrlOverride')) {
+    const ov = options.faceDataUrlOverride || null;
+    return {
+      dataUrl: ov,
+      sourceType: ov ? (options.sourceTypeOverride || 'override') : 'none',
+      label: ov ? (options.labelOverride || '参照顔画像') : 'なし',
+      charName: ''
+    };
+  }
+  if (context === 'inpaint') {
+    const char = typeof myChar_getSelected === 'function' ? myChar_getSelected('inpaint') : null;
+    if (hasMyCharFaceImage(char)) {
+      const cName = String(char.name || 'マイキャラ').trim();
+      return { dataUrl: char.images[0].dataUrl, sourceType: 'mychar', label: `マイキャラ（${cName}）`, charName: cName };
+    }
+    return { dataUrl: null, sourceType: 'none', label: 'なし', charName: char ? String(char.name || '') : '' };
+  }
+  if (context === 'refine') {
+    const srcMode = appState.refinePulidSource || 'mychar';
+    if (srcMode === 'none') {
+      return { dataUrl: null, sourceType: 'none', label: 'なし（通常Img2Img）', charName: '' };
+    }
+    if (srcMode === 'self') {
+      const refineSrc = (options && options.refineSourceInfo)
+        || (typeof getActiveRefineSourceInfo === 'function' ? getActiveRefineSourceInfo() : null);
+      if (refineSrc && refineSrc.dataUrl) {
+        return { dataUrl: refineSrc.dataUrl, sourceType: 'refine_self', label: '元画像自身の顔', charName: '' };
+      }
+      return { dataUrl: null, sourceType: 'none', label: 'なし（元画像未選択）', charName: '' };
+    }
+    // srcMode === 'mychar': priority 1 = Studio MyChar face, priority 2 = Studio temporary subject ref image
+    const char = typeof myChar_getSelected === 'function' ? myChar_getSelected('studio') : null;
+    if (hasMyCharFaceImage(char)) {
+      const cName = String(char.name || 'マイキャラ').trim();
+      return { dataUrl: char.images[0].dataUrl, sourceType: 'mychar', label: `マイキャラ（${cName}）`, charName: cName };
+    }
+    if (appState.refImageDataUrl) {
+      return { dataUrl: appState.refImageDataUrl, sourceType: 'spot_ref', label: '一時参照画像', charName: '' };
+    }
+    return { dataUrl: null, sourceType: 'none', label: 'なし', charName: char ? String(char.name || '') : '' };
+  }
+  // 'studio' or 'settings': priority 1 = Studio MyChar face, priority 2 = temporary subject ref image
+  const char = typeof myChar_getSelected === 'function' ? myChar_getSelected('studio') : null;
+  if (hasMyCharFaceImage(char)) {
+    const cName = String(char.name || 'マイキャラ').trim();
+    return { dataUrl: char.images[0].dataUrl, sourceType: 'mychar', label: `マイキャラ（${cName}）`, charName: cName };
+  }
+  if (appState.refImageDataUrl) {
+    return { dataUrl: appState.refImageDataUrl, sourceType: 'spot_ref', label: '一時参照画像', charName: '' };
+  }
+  return { dataUrl: null, sourceType: 'none', label: 'なし', charName: char ? String(char.name || '') : '' };
+}
+
 function isPulidActuallyActive(context = 'studio', options = {}) {
   const mode = appState.runpodPulidMode || 'auto';
   if (context === 'beauty') {
     const on = typeof beauty_state !== 'undefined' ? !!beauty_state.rpUsePulid : false;
     return { active: on, reason: on ? 'beauty_active' : 'beauty_off' };
   }
+  const sourceInfo = (options && Object.prototype.hasOwnProperty.call(options, 'faceImageAvailable'))
+    ? { dataUrl: options.faceImageAvailable ? '__available__' : null, sourceType: options.faceImageAvailable ? 'override' : 'none', label: options.faceImageAvailable ? '参照顔画像' : 'なし', charName: '' }
+    : resolveRunpodPulidFaceSource(context, options);
+
   if (mode === 'off') {
-    return { active: false, reason: 'mode_off' };
+    return { active: false, reason: 'mode_off', sourceInfo };
   }
   if (options && Object.prototype.hasOwnProperty.call(options, 'faceImageAvailable')) {
     const hasFace = !!options.faceImageAvailable;
     if (!hasFace) {
-      return { active: false, reason: mode === 'on' ? 'force_no_face_image' : 'no_char_selected' };
+      return { active: false, reason: mode === 'on' ? 'force_no_face_image' : 'no_char_selected', sourceInfo };
     }
-    return { active: true, reason: mode === 'on' ? 'force_active' : 'auto_active' };
+    return { active: true, reason: mode === 'on' ? 'force_active' : 'auto_active', sourceInfo };
   }
-  let char = null;
-  let hasFace = false;
-  if (context === 'inpaint') {
-    char = typeof myChar_getSelected === 'function' ? myChar_getSelected('inpaint') : null;
-    hasFace = hasMyCharFaceImage(char);
-  } else if (context === 'refine') {
-    const applyMyChar = appState.refineApplyMyChar !== false;
-    char = (applyMyChar && typeof myChar_getSelected === 'function') ? myChar_getSelected('studio') : null;
-    hasFace = hasMyCharFaceImage(char);
-  } else {
-    // 'studio' or 'settings' (settings mirrors studio selection)
-    char = typeof myChar_getSelected === 'function' ? myChar_getSelected('studio') : null;
-    hasFace = hasMyCharFaceImage(char);
+  if (context === 'refine' && (appState.refinePulidSource || 'mychar') === 'none') {
+    return { active: false, reason: 'refine_source_none', sourceInfo };
+  }
+  const hasFace = !!sourceInfo.dataUrl;
+  if (hasFace) {
+    return { active: true, reason: mode === 'on' ? 'force_active' : 'auto_active', sourceInfo };
   }
   if (mode === 'auto') {
-    if (char && hasFace) return { active: true, reason: 'auto_active' };
-    if (char && !hasFace) return { active: false, reason: 'char_no_face_image' };
-    return { active: false, reason: 'no_char_selected' };
+    if (sourceInfo.charName) return { active: false, reason: 'char_no_face_image', sourceInfo };
+    return { active: false, reason: 'no_char_selected', sourceInfo };
   }
   // mode === 'on' (強制ON): active ONLY if a referenceable face image exists
-  if (hasFace) {
-    return { active: true, reason: 'force_active' };
-  }
-  return { active: false, reason: 'force_no_face_image' };
+  return { active: false, reason: 'force_no_face_image', sourceInfo };
 }
 
 function isRunpodPulidUiActive(context = 'studio') {
@@ -18641,7 +18795,7 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
       throw createUserCancelledError('runpod', 'ComfyUI 生成をユーザー操作により中断しました。');
     }
     if (caps.supported) {
-      if (onStatus) onStatus('マイキャラ顔写真を RunPod (PuLID-Flux) へアップロード中…');
+      if (onStatus) onStatus('顔固定の参照画像を RunPod (PuLID-Flux) へアップロード中…');
       const faceName = await uploadImageToRunPodComfy(podBaseUrl, myCharFaceDataUrl, `sceneflow_mychar_${Date.now()}.png`, signal);
       if (signal && signal.aborted) {
         throw createUserCancelledError('runpod', 'ComfyUI 生成をユーザー操作により中断しました。');
@@ -22467,7 +22621,7 @@ async function deleteSessionHistoryItem(e, idx) {
   showToast('生成履歴から1件削除しました');
 }
 
-/* --- My Subjects (マイ被写体) --- */
+/* --- My Subjects (マイキャラ登録済み画像) --- */
 function renderMySubjects() {
   const el = document.getElementById('mySubjectsStrip');
   if (!el) return;
@@ -22503,20 +22657,20 @@ function toggleSelectMySubject(id) {
     updateStudioSectionSummaries();
     updatePromptPreview();
     scheduleDraftSave();
-    showToast('マイ被写体の選択を解除しました');
+    showToast('マイキャラの選択を解除しました');
     return;
   }
   const subj = appState.mySubjects.find(s => s.id === id);
   if (!subj) return;
   appState.activeSubjectId = subj.id;
   if (subj.imageDataUrl) {
-    setRefImage(subj.imageDataUrl, `マイ被写体: ${subj.name}`);
+    setRefImage(subj.imageDataUrl, `マイキャラ: ${subj.name}`);
   }
   renderMySubjects();
   updateStudioSectionSummaries();
   updatePromptPreview();
   scheduleDraftSave();
-  showToast(`マイ被写体「${subj.name}」を選択しました`);
+  showToast(`マイキャラ「${subj.name}」を選択しました`);
 }
 
 function openMySubjectModal(id, e) {
@@ -22525,7 +22679,7 @@ function openMySubjectModal(id, e) {
   appState.editingSubjectId = existing ? existing.id : null;
   appState.mySubjectPendingImg = existing ? (existing.imageDataUrl || null) : null;
 
-  document.getElementById('mySubjectModalTitle').textContent = existing ? 'マイ被写体を編集' : 'マイ被写体を登録';
+  document.getElementById('mySubjectModalTitle').textContent = existing ? 'マイキャラを編集' : 'マイキャラを登録';
   document.getElementById('mySubjectNameInput').value = existing ? existing.name : '';
   document.getElementById('mySubjectPromptInput').value = existing ? (existing.prompt || '') : '';
   document.getElementById('mySubjectDeleteBtn').style.display = existing ? 'inline-flex' : 'none';
@@ -22593,7 +22747,7 @@ function saveMySubject() {
       target.prompt = promptTxt;
       target.imageDataUrl = appState.mySubjectPendingImg || '';
       if (appState.activeSubjectId === target.id && target.imageDataUrl) {
-        setRefImage(target.imageDataUrl, `マイ被写体: ${target.name}`);
+        setRefImage(target.imageDataUrl, `マイキャラ: ${target.name}`);
       }
     }
     showToast(`「${name}」を更新しました`);
@@ -22618,14 +22772,14 @@ function deleteEditingMySubject() {
   const id = appState.editingSubjectId;
   if (!id) return;
   const target = appState.mySubjects.find(s => s.id === id);
-  confirmAction(`マイ被写体「${target ? target.name : ''}」を削除しますか？`, () => {
+  confirmAction(`マイキャラ「${target ? target.name : ''}」を削除しますか？`, () => {
     appState.mySubjects = appState.mySubjects.filter(s => s.id !== id);
     if (appState.activeSubjectId === id) appState.activeSubjectId = null;
     saveMeta();
     renderMySubjects();
     updatePromptPreview();
     closeMySubjectModal();
-    showToast('マイ被写体を削除しました');
+    showToast('マイキャラを削除しました');
   });
 }
 
@@ -27335,6 +27489,12 @@ function syncSharedRunpodPanelUI(prefix, context) {
   document.querySelectorAll(`#${prefix}PulidModeGroup .myChar_pulidPill`).forEach(btn => {
     btn.classList.toggle('active', btn.dataset.mode === mode);
   });
+  if (prefix === 'refineRp') {
+    const refineSrc = appState.refinePulidSource || 'mychar';
+    document.querySelectorAll('#refineRpPulidSourceGroup .myChar_pulidPill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.source === refineSrc);
+    });
+  }
   const w = myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85);
   const wRng = document.getElementById(`${prefix}PulidWeightRange`);
   const wNum = document.getElementById(`${prefix}PulidWeightInput`);
@@ -27356,11 +27516,24 @@ function syncSharedRunpodPanelUI(prefix, context) {
   }
 }
 
+function setRefinePulidSource(srcMode) {
+  appState.refinePulidSource = ['none', 'self', 'mychar'].includes(srcMode) ? srcMode : 'mychar';
+  if (typeof saveMeta === 'function') saveMeta();
+  if (typeof syncSharedRunpodPanelUI === 'function') syncSharedRunpodPanelUI('refineRp', 'refine');
+  if (typeof syncAllPulidGuidanceBoxesUI === 'function') syncAllPulidGuidanceBoxesUI();
+}
+
 function syncPulidGuidanceBoxUI(prefix, context) {
   const pg = myChar_clampPulidGuidance(appState.runpodPulidGuidance, 2.2);
   const status = isPulidActuallyActive(context);
   const isActive = status.active;
+  const srcInfo = status.sourceInfo || resolveRunpodPulidFaceSource(context);
   const normalG = resolveRunpodEffectiveGuidance(false).value.toFixed(1);
+  const srcLine = document.getElementById(`${prefix}PulidSourceLine`);
+  if (srcLine) {
+    srcLine.textContent = `参照元：${srcInfo.label}`;
+    srcLine.classList.toggle('is-active', isActive);
+  }
   const box = document.getElementById(`${prefix}PulidGuidanceBox`);
   const badge = document.getElementById(`${prefix}PulidGuidanceBadge`);
   const note = document.getElementById(`${prefix}PulidGuidanceNote`);
@@ -27374,7 +27547,9 @@ function syncPulidGuidanceBoxUI(prefix, context) {
   }
   if (note) {
     if (isActive) {
-      note.textContent = `キャラ固定ON（参照顔画像あり）のため、通常の Guidance (${normalG}) ではなく ${pg.toFixed(1)} を FluxGuidance へ送信します。`;
+      note.textContent = `顔固定ON（参照元：${srcInfo.label}）のため、通常の Guidance (${normalG}) ではなく ${pg.toFixed(1)} を FluxGuidance へ送信します。`;
+    } else if (status.reason === 'refine_source_none') {
+      note.textContent = `参照元が「なし（通常Img2Img）」のためPuLIDは無効となり、通常の Guidance (${normalG}) を送信します。`;
     } else if (status.reason === 'force_no_face_image') {
       note.textContent = `強制ONですが参照可能な顔画像が未指定のためPuLIDは無効となり、通常の Guidance (${normalG}) を送信します。`;
     } else if (status.reason === 'char_no_face_image') {
@@ -27382,7 +27557,7 @@ function syncPulidGuidanceBoxUI(prefix, context) {
     } else if (status.reason === 'mode_off') {
       note.textContent = `PuLIDがOFFのため、通常の Guidance (${normalG}) を送信します。`;
     } else {
-      note.textContent = `キャラ固定が指定されていないため、通常の Guidance (${normalG}) を送信します。`;
+      note.textContent = `キャラ固定・顔参照が指定されていないため、通常の Guidance (${normalG}) を送信します。`;
     }
   }
 }
@@ -28079,6 +28254,19 @@ function resolvePromptForActiveProvider(variants, fallbackPromptEn = '') {
   };
 }
 
+function sanitizeVaultRunpodPulid(rawPulid) {
+  if (!rawPulid || typeof rawPulid !== 'object') return null;
+  const wRaw = Number(rawPulid.weight);
+  const weight = Number.isFinite(wRaw) ? Math.round(Math.max(0.0, Math.min(1.5, wRaw)) * 100) / 100 : 0.85;
+  const sRaw = Number(rawPulid.startAt);
+  const startAt = Number.isFinite(sRaw) ? Math.round(Math.max(0.0, Math.min(0.5, sRaw)) * 100) / 100 : 0.0;
+  const eRaw = Number(rawPulid.endAt);
+  const endAt = Number.isFinite(eRaw) ? Math.round(Math.max(0.5, Math.min(1.0, eRaw)) * 100) / 100 : 1.0;
+  const gRaw = Number(rawPulid.guidance);
+  const guidance = Number.isFinite(gRaw) ? Math.round(Math.max(1.0, Math.min(5.0, gRaw)) * 10) / 10 : 2.2;
+  return { weight, startAt, endAt, guidance };
+}
+
 function sanitizeVaultRunpodParams(raw) {
   if (!raw || typeof raw !== 'object') return null;
   const stepsRaw = Number(raw.steps);
@@ -28109,12 +28297,14 @@ function sanitizeVaultRunpodParams(raw) {
     };
   });
   const lora1AutoTrigger = typeof raw.lora1AutoTrigger === 'boolean' ? raw.lora1AutoTrigger : true;
+  const pulid = sanitizeVaultRunpodPulid(raw.pulid);
   return {
     steps,
     guidance,
     denoise,
     loras,
-    lora1AutoTrigger
+    lora1AutoTrigger,
+    pulid
   };
 }
 
@@ -28133,7 +28323,13 @@ function captureCurrentRunpodParams(sourceScreen = 'studio') {
       enabled: !!appState[`runpodLora${i}Enabled`],
       weight: clampLoraStrength(appState[`runpodLora${i}Strength`], 0.0)
     })),
-    lora1AutoTrigger: appState.runpodLora1TriggerEnabled === true
+    lora1AutoTrigger: appState.runpodLora1TriggerEnabled === true,
+    pulid: {
+      weight: myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85),
+      startAt: Number(appState.runpodPulidStartAt ?? 0.0),
+      endAt: Number(appState.runpodPulidEndAt ?? 1.0),
+      guidance: myChar_clampPulidGuidance(appState.runpodPulidGuidance, 2.2)
+    }
   });
 }
 
@@ -28145,6 +28341,9 @@ function formatVaultRunpodParamsSummary(rp) {
   if (typeof clean.denoise === 'number') parts.push(`D:${clean.denoise.toFixed(2)}`);
   parts.push(`LoRA: ${loraStr}`);
   parts.push(`1段トリガー:${clean.lora1AutoTrigger ? 'ON' : 'OFF'}`);
+  if (clean.pulid) {
+    parts.push(`PuLID W:${clean.pulid.weight.toFixed(2)} (${clean.pulid.startAt.toFixed(2)}-${clean.pulid.endAt.toFixed(2)}) PG:${clean.pulid.guidance.toFixed(1)}`);
+  }
   return parts.join(' / ');
 }
 
@@ -28158,6 +28357,10 @@ function formatVaultRunpodCardBadges(rp) {
   if (typeof clean.denoise === 'number') {
     badges.push(`<span class="vault-rp-badge is-denoise">D:${clean.denoise.toFixed(2)}</span>`);
   }
+  if (clean.pulid) {
+    const pTitle = `PuLID顔固定: Weight ${clean.pulid.weight.toFixed(2)} / start ${clean.pulid.startAt.toFixed(2)} / end ${clean.pulid.endAt.toFixed(2)} / 専用Guidance ${clean.pulid.guidance.toFixed(1)}`;
+    badges.push(`<span class="vault-rp-badge is-pulid" title="${escapeAttr(pTitle)}">👤 W:${clean.pulid.weight.toFixed(2)} / ${clean.pulid.startAt.toFixed(2)}-${clean.pulid.endAt.toFixed(2)} / PG:${clean.pulid.guidance.toFixed(1)}</span>`);
+  }
   if (clean.steps !== 25) {
     badges.push(`<span class="vault-rp-badge">${clean.steps}step</span>`);
   }
@@ -28169,7 +28372,7 @@ function formatVaultRunpodCardBadges(rp) {
 
 function applyVaultRunpodParams(rp, targetContext = 'studio') {
   const clean = sanitizeVaultRunpodParams(rp);
-  if (!clean) return { applied: false, denoiseApplied: false, summaryText: '' };
+  if (!clean) return { applied: false, denoiseApplied: false, pulidApplied: false, summaryText: '' };
   // Explicitly permitted even when param-lock-box is locked (lock state itself is preserved)
   appState.runpodSteps = clean.steps;
   appState.runpodGuidance = clean.guidance;
@@ -28179,6 +28382,16 @@ function applyVaultRunpodParams(rp, targetContext = 'studio') {
     appState[`runpodLora${num}Strength`] = clampLoraStrength(l.weight, 0.0);
   });
   appState.runpodLora1TriggerEnabled = !!clean.lora1AutoTrigger;
+
+  // Apply PuLID numerical params when saved; NEVER overwrite appState.runpodPulidMode
+  let pulidApplied = false;
+  if (clean.pulid) {
+    appState.runpodPulidWeight = clean.pulid.weight;
+    appState.runpodPulidStartAt = clean.pulid.startAt;
+    appState.runpodPulidEndAt = clean.pulid.endAt;
+    appState.runpodPulidGuidance = clean.pulid.guidance;
+    pulidApplied = true;
+  }
 
   let denoiseApplied = false;
   if (typeof clean.denoise === 'number') {
@@ -28200,15 +28413,18 @@ function applyVaultRunpodParams(rp, targetContext = 'studio') {
 
   if (typeof syncOptimizedEnglishPromptForRunpodLora === 'function') syncOptimizedEnglishPromptForRunpodLora();
   if (typeof syncRunpodParamInputsUI === 'function') syncRunpodParamInputsUI();
+  if (typeof myChar_syncRunpodPulidUI === 'function') myChar_syncRunpodPulidUI();
   if (typeof updatePromptPreview === 'function') updatePromptPreview();
   if (typeof saveMeta === 'function') saveMeta();
 
   const loraCompact = clean.loras.map(l => (l.enabled ? l.weight.toFixed(2) : 'OFF')).join('·');
   const dSeg = denoiseApplied ? ` / D:${clean.denoise.toFixed(2)}` : '';
+  const pSeg = pulidApplied ? ` / PuLID W:${clean.pulid.weight.toFixed(2)} (${clean.pulid.startAt.toFixed(2)}-${clean.pulid.endAt.toFixed(2)}) PG:${clean.pulid.guidance.toFixed(1)}` : '';
   return {
     applied: true,
     denoiseApplied,
-    summaryText: `G:${clean.guidance.toFixed(1)} / LoRA ${loraCompact}${dSeg}`
+    pulidApplied,
+    summaryText: `G:${clean.guidance.toFixed(1)} / LoRA ${loraCompact}${dSeg}${pSeg}`
   };
 }
 
@@ -28856,6 +29072,7 @@ function openPromptVaultModal(editId = null, prefill = null) {
 }
 
 function populateVaultModalRunpodEditor(rp, enabled) {
+  const hasExistingRp = !!(rp && typeof rp === 'object');
   const clean = sanitizeVaultRunpodParams(rp) || captureCurrentRunpodParams('studio');
   const tog = document.getElementById('vaultSaveRunpodParamsToggle');
   const wrap = document.getElementById('vaultRunpodParamsEditorWrap');
@@ -28876,6 +29093,28 @@ function populateVaultModalRunpodEditor(rp, enabled) {
   });
   const t1 = document.getElementById('vaultRpLora1TriggerToggle');
   if (t1) t1.checked = !!clean.lora1AutoTrigger;
+
+  const fallbackPulid = {
+    weight: myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85),
+    startAt: Number(appState.runpodPulidStartAt ?? 0.0),
+    endAt: Number(appState.runpodPulidEndAt ?? 1.0),
+    guidance: myChar_clampPulidGuidance(appState.runpodPulidGuidance, 2.2)
+  };
+  const pulidEnabled = hasExistingRp ? !!clean.pulid : true;
+  const pVals = clean.pulid || fallbackPulid;
+  const pTog = document.getElementById('vaultRpSavePulidToggle');
+  const pWrap = document.getElementById('vaultRpPulidFieldsWrap');
+  if (pTog) pTog.checked = pulidEnabled;
+  if (pWrap) pWrap.style.display = pulidEnabled ? 'grid' : 'none';
+  const pwEl = document.getElementById('vaultRpPulidWeight');
+  const psEl = document.getElementById('vaultRpPulidStartAt');
+  const peEl = document.getElementById('vaultRpPulidEndAt');
+  const pgEl = document.getElementById('vaultRpPulidGuidance');
+  if (pwEl) pwEl.value = pVals.weight.toFixed(2);
+  if (psEl) psEl.value = pVals.startAt.toFixed(2);
+  if (peEl) peEl.value = pVals.endAt.toFixed(2);
+  if (pgEl) pgEl.value = pVals.guidance.toFixed(1);
+
   updateVaultModalRunpodSummary();
 }
 
@@ -28885,10 +29124,27 @@ function onVaultSaveRunpodParamsToggle(checked) {
   if (checked) updateVaultModalRunpodSummary();
 }
 
+function onVaultRpSavePulidToggle(checked) {
+  const pWrap = document.getElementById('vaultRpPulidFieldsWrap');
+  if (pWrap) pWrap.style.display = checked ? 'grid' : 'none';
+  updateVaultModalRunpodSummary();
+}
+
 function clearVaultModalDenoise() {
   const dEl = document.getElementById('vaultRpDenoiseInput');
   if (dEl) dEl.value = '';
   updateVaultModalRunpodSummary();
+}
+
+function readVaultModalPulidDraft() {
+  const pTog = document.getElementById('vaultRpSavePulidToggle');
+  if (!pTog || !pTog.checked) return null;
+  return sanitizeVaultRunpodPulid({
+    weight: Number(document.getElementById('vaultRpPulidWeight')?.value ?? 0.85),
+    startAt: Number(document.getElementById('vaultRpPulidStartAt')?.value ?? 0.0),
+    endAt: Number(document.getElementById('vaultRpPulidEndAt')?.value ?? 1.0),
+    guidance: Number(document.getElementById('vaultRpPulidGuidance')?.value ?? 2.2)
+  });
 }
 
 function readVaultModalRunpodParams() {
@@ -28903,7 +29159,8 @@ function readVaultModalRunpodParams() {
       enabled: !!document.getElementById(`vaultRpLora${i}Toggle`)?.checked,
       weight: Number(document.getElementById(`vaultRpLora${i}Weight`)?.value || 0)
     })),
-    lora1AutoTrigger: !!document.getElementById('vaultRpLora1TriggerToggle')?.checked
+    lora1AutoTrigger: !!document.getElementById('vaultRpLora1TriggerToggle')?.checked,
+    pulid: readVaultModalPulidDraft()
   });
 }
 
@@ -28919,7 +29176,8 @@ function updateVaultModalRunpodSummary() {
       enabled: !!document.getElementById(`vaultRpLora${i}Toggle`)?.checked,
       weight: Number(document.getElementById(`vaultRpLora${i}Weight`)?.value || 0)
     })),
-    lora1AutoTrigger: !!document.getElementById('vaultRpLora1TriggerToggle')?.checked
+    lora1AutoTrigger: !!document.getElementById('vaultRpLora1TriggerToggle')?.checked,
+    pulid: readVaultModalPulidDraft()
   });
   sumEl.textContent = formatVaultRunpodParamsSummary(rp);
 }
@@ -29177,6 +29435,7 @@ function exportBackupJson() {
     runpodLora2Strength: appState.runpodLora2Strength,
     runpodLora3Strength: appState.runpodLora3Strength,
     runpodPulidMode: appState.runpodPulidMode || 'auto',
+    refinePulidSource: appState.refinePulidSource || 'mychar',
     runpodPulidWeight: appState.runpodPulidWeight ?? 0.85,
     runpodPulidStartAt: appState.runpodPulidStartAt ?? 0.0,
     runpodPulidEndAt: appState.runpodPulidEndAt ?? 1.0,
@@ -29307,6 +29566,9 @@ async function importBackupJson(event) {
     else if (data.runpodLora3Strength !== undefined) appState.runpodLora3Enabled = appState.runpodLora3Strength > 0;
     if (['auto', 'on', 'off'].includes(data.runpodPulidMode)) {
       appState.runpodPulidMode = data.runpodPulidMode;
+    }
+    if (['none', 'self', 'mychar'].includes(data.refinePulidSource)) {
+      appState.refinePulidSource = data.refinePulidSource;
     }
     if (data.runpodPulidWeight !== undefined) {
       appState.runpodPulidWeight = myChar_clampPulidWeight(data.runpodPulidWeight, 0.85);
@@ -33870,7 +34132,7 @@ function updateStudioPreviewTabsUI() {
   }
 }
 
-async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, strength, applyMyChar = true, overrideImageSize = null, overrideAlibabaSize = null, overrideFalDims = null, overrideRunpodDims = null, timeoutMs = null, onStatus, signal = null }) {
+async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, strength, applyMyChar = true, pulidFaceDataUrlOverride = undefined, overrideImageSize = null, overrideAlibabaSize = null, overrideFalDims = null, overrideRunpodDims = null, timeoutMs = null, onStatus, signal = null }) {
   try {
     const myCharApplied = applyMyChar
       ? myChar_applyToStudioRequest({
@@ -33906,6 +34168,9 @@ async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativeP
       });
     }
     if (pid === 'runpod') {
+      const resolvedRunpodFace = (pulidFaceDataUrlOverride !== undefined)
+        ? (pulidFaceDataUrlOverride || null)
+        : (myCharApplied.runpodFaceDataUrl || null);
       return await callRunPodApi({
         modelId,
         prompt: effectivePrompt,
@@ -33913,7 +34178,7 @@ async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativeP
         aspect,
         refImageDataUrl,
         strength,
-        myCharFaceDataUrl: myCharApplied.runpodFaceDataUrl || null,
+        myCharFaceDataUrl: resolvedRunpodFace,
         overrideDims: overrideRunpodDims,
         onStatus,
         signal
@@ -35738,6 +36003,9 @@ async function executeRefine() {
         step1Cost = getNb3ResolutionCost('2K');
       }
     } else {
+      const refinePulidFaceOverride = (pid === 'runpod')
+        ? (resolveRunpodPulidFaceSource('refine', { refineSourceInfo: src }).dataUrl || null)
+        : undefined;
       step1DataUrl = await callSingleProviderImage({
         pid,
         modelId: resolved.model.id,
@@ -35750,6 +36018,7 @@ async function executeRefine() {
         aspect,
         strength: useStrength,
         applyMyChar,
+        pulidFaceDataUrlOverride: refinePulidFaceOverride,
         overrideImageSize: isNb3 ? plan.step1Tier : null,
         overrideAlibabaSize,
         overrideFalDims,
@@ -41999,7 +42268,8 @@ function myChar_buildTextInpaintPrompt(character, mode = 'replace', userInstruct
 function myChar_applyToStudioRequest({ pid, modelId, prompt, ref1, ref2 }) {
   const char = myChar_getSelected('studio');
   if (!char) {
-    return { prompt, extraRefImages: [], runpodFaceDataUrl: null };
+    const spotFace = (pid === 'runpod' && appState.refImageDataUrl) ? appState.refImageDataUrl : null;
+    return { prompt, extraRefImages: [], runpodFaceDataUrl: spotFace };
   }
   const cleanName = String(char.name || 'Character').trim();
   const profile = String(char.identityProfile || '').trim();
@@ -42053,7 +42323,7 @@ function myChar_applyToStudioRequest({ pid, modelId, prompt, ref1, ref2 }) {
     }
   }
 
-  // RunPod (FLUX.1 [dev] + PuLID-Flux): pass #1 face photo + concise identity anchor text (deduplicated)
+  // RunPod (FLUX.1 [dev] + PuLID-Flux): pass #1 face photo (fallback to temporary spot ref) + concise identity anchor text
   if (pid === 'runpod') {
     const rpParts = [];
     if (profile && !hasSeg(profile)) rpParts.push(profile);
@@ -42062,7 +42332,7 @@ function myChar_applyToStudioRequest({ pid, modelId, prompt, ref1, ref2 }) {
     return {
       prompt: `${rpPrefix}${rawPromptStr}`,
       extraRefImages: [],
-      runpodFaceDataUrl: firstFaceUrl
+      runpodFaceDataUrl: firstFaceUrl || appState.refImageDataUrl || null
     };
   }
 
