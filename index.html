@@ -10234,6 +10234,108 @@ textarea.input-field {
     }
     .studio-vault-badge .svb-clear:hover { color: #ffffff; }
 
+
+/* === Prompt Vault Picker Overlay (Inpaint / Refine) === */
+.vault-picker-card {
+  width: min(560px, 94vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.vault-picker-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vault-picker-tag-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.vault-picker-tag-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,184,0.28);
+  background: rgba(15,23,42,0.55);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.vault-picker-tag-chip.active {
+  background: rgba(99,102,241,0.22);
+  border-color: rgba(129,140,248,0.65);
+  color: #e0e7ff;
+}
+.vault-picker-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 2px;
+  min-height: 160px;
+}
+.vault-picker-item {
+  border: 1px solid rgba(148,163,184,0.2);
+  border-radius: 12px;
+  background: rgba(15,23,42,0.62);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vault-picker-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.vault-picker-item-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+  word-break: break-word;
+}
+.vault-picker-item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.vault-picker-item-tag {
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(99,102,241,0.16);
+  color: #c7d2fe;
+}
+.vault-picker-item-preview {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+.vault-picker-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.vault-picker-item-actions .btn {
+  flex: 1 1 130px;
+  min-width: 0;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  justify-content: center;
+}
+
 </style>
 </head>
 <body>
@@ -11480,11 +11582,12 @@ textarea.input-field {
             <div class="refine-prompt-head">
               <label for="refinePromptInput">プロンプト微調整（任意・清書時のみ適用）</label>
               <div class="refine-prompt-tools">
+                <button type="button" id="refineVaultPickerBtn" class="btn btn-outline btn-xs" onclick="openVaultPickerModal('refine')" title="保管庫からプロンプト・RunPod設定を読み込む">📚 保管庫</button>
                 <button type="button" id="refineEnhanceBtn" class="btn btn-secondary btn-xs" onclick="enhanceRefinePromptWithGemini()" title="日本語の追加指示を清書モデル向けの自然な英語＋ディテール補完へ変換">✨ 英語化＆詳細補完 (Gemini)</button>
                 <button type="button" id="refineUndoBtn" class="btn btn-outline btn-xs auto-chip-undo-btn" style="display:none;" onclick="undoRefinePromptEnhancement()" title="変換前の入力テキストに戻す">↩️ 元に戻す</button>
               </div>
             </div>
-            <textarea id="refinePromptInput" class="refine-prompt-input" placeholder="ディテール追加や質感の微調整があれば入力（日本語OK・英語化ボタンで清書向け補完）…"></textarea>
+            <textarea id="refinePromptInput" class="refine-prompt-input" oninput="onRefinePromptManualEdit()" placeholder="ディテール追加や質感の微調整があれば入力（日本語OK・英語化ボタンで清書向け補完）…"></textarea>
           </div>
 
           <div id="refinePipelineInfo" class="refine-pipeline-box">
@@ -13404,7 +13507,7 @@ textarea.input-field {
           </div>
         </div>
         <label style="display:flex; align-items:center; gap:6px; margin-top:7px; font-size:0.71rem; color:#cbd5e1; cursor:pointer;">
-          <input type="checkbox" id="vaultRpLora1TriggerToggle" checked onchange="updateVaultModalRunpodSummary()">
+          <input type="checkbox" id="vaultRpLora1TriggerToggle" onchange="updateVaultModalRunpodSummary()">
           <span>1段LoRA 自動トリガー（NSFW）を有効にする</span>
         </label>
       </div>
@@ -13413,6 +13516,21 @@ textarea.input-field {
       <button type="button" class="btn btn-outline" onclick="closePromptVaultModal()">キャンセル</button>
       <button type="button" class="btn btn-primary" onclick="savePromptVaultFromModal()">保存する</button>
     </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: PROMPT VAULT PICKER (INPAINT / REFINE OVERLAY) ==================== -->
+<div id="vaultPickerModal" class="modal-backdrop" style="z-index: 254;" onclick="if(event.target===this) closeVaultPickerModal()">
+  <div class="modal-card vault-picker-card">
+    <div class="modal-header">
+      <div class="modal-title" id="vaultPickerModalTitle">📚 保管庫から読み込み</div>
+      <button type="button" class="modal-close-btn" onclick="closeVaultPickerModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
+    </div>
+    <div class="vault-picker-controls">
+      <input type="search" id="vaultPickerSearchInput" class="input-field" placeholder="タイトル・タグ・プロンプトで検索…" oninput="renderVaultPickerList()" style="font-size:0.8rem; padding:7px 10px;">
+      <div id="vaultPickerTagBar" class="vault-picker-tag-bar"></div>
+    </div>
+    <div id="vaultPickerList" class="vault-picker-list"></div>
   </div>
 </div>
 
@@ -13583,10 +13701,13 @@ textarea.input-field {
       <div>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
           <label for="inpaintPromptInput" style="font-size:0.78rem; font-weight:700; color:var(--text);">修正指示プロンプト（日本語・英語どちらも可）</label>
-          <button type="button" id="inpaintTranslateBtn" class="btn btn-outline btn-sm" onclick="translateInpaintPromptWithGemini()" style="padding:4px 10px; font-size:0.74rem;">✨ 英語最適化</button>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="inpaintVaultPickerBtn" class="btn btn-outline btn-sm" onclick="openVaultPickerModal('inpaint')" style="padding:4px 10px; font-size:0.74rem;" title="保管庫からプロンプト・RunPod設定を読み込む">📚 保管庫</button>
+            <button type="button" id="inpaintTranslateBtn" class="btn btn-outline btn-sm" onclick="translateInpaintPromptWithGemini()" style="padding:4px 10px; font-size:0.74rem;">✨ 英語最適化</button>
+          </div>
         </div>
         <div class="inpaint-prompt-row">
-          <textarea id="inpaintPromptInput" class="input-field" placeholder="例：柔らかな自然光で自然な笑顔に / 背景の電柱を自然に消去 / モノトーンのトレンチコートに変更"></textarea>
+          <textarea id="inpaintPromptInput" class="input-field" oninput="onInpaintPromptManualEdit()" placeholder="例：柔らかな自然光で自然な笑顔に / 背景の電柱を自然に消去 / モノトーンのトレンチコートに変更"></textarea>
         </div>
         <div class="dismissible-tip" data-tip-id="tip_inpaint_translate" style="font-size:0.71rem; color:var(--text-muted); margin-top:4px;">
           <span class="dismissible-tip-text">※ RunPod / fal.ai 選択時に日本語のまま実行すると、自動で英語翻訳してから送信します（Gemini / Alibaba は日本語のまま直接理解します）。</span>
@@ -15118,7 +15239,7 @@ let appState = {
   runpodSteps: 25,
   runpodGuidance: 2.5,
   runpodLora1Enabled: true,
-  runpodLora1TriggerEnabled: true,
+  runpodLora1TriggerEnabled: false,
   runpodLora2Enabled: false,
   runpodLora3Enabled: false,
   runpodLora1Strength: 0.80,
@@ -15512,7 +15633,7 @@ function loadSettings() {
     return !!fallbackVal;
   };
   appState.runpodLora1Enabled = parseLoraEnabled('sc_runpodLora1Enabled', appState.runpodLora1Strength > 0);
-  appState.runpodLora1TriggerEnabled = safeGetLS('sc_runpodLora1TriggerEnabled', 'true') !== 'false';
+  appState.runpodLora1TriggerEnabled = safeGetLS('sc_runpodLora1TriggerEnabled', 'false') === 'true';
   appState.runpodLora2Enabled = parseLoraEnabled('sc_runpodLora2Enabled', appState.runpodLora2Strength > 0);
   appState.runpodLora3Enabled = parseLoraEnabled('sc_runpodLora3Enabled', appState.runpodLora3Strength > 0);
   const savedPulidMode = safeGetLS('sc_runpodPulidMode', 'auto');
@@ -15670,7 +15791,7 @@ function saveMeta() {
   safeSetLS('sc_runpodSteps', String(appState.runpodSteps || 25));
   safeSetLS('sc_runpodGuidance', String(appState.runpodGuidance || 2.5));
   safeSetLS('sc_runpodLora1Enabled', String(!!appState.runpodLora1Enabled));
-  safeSetLS('sc_runpodLora1TriggerEnabled', String(appState.runpodLora1TriggerEnabled !== false));
+  safeSetLS('sc_runpodLora1TriggerEnabled', String(appState.runpodLora1TriggerEnabled === true));
   safeSetLS('sc_runpodLora2Enabled', String(!!appState.runpodLora2Enabled));
   safeSetLS('sc_runpodLora3Enabled', String(!!appState.runpodLora3Enabled));
   safeSetLS('sc_runpodLora1Strength', String(appState.runpodLora1Strength ?? 0.80));
@@ -17509,7 +17630,7 @@ function isRunpodLoraTriggerAllowed(idx, enabledFlags = null) {
   if (!flags[idx]) return false;
   const effStr = getEffectiveRunpodLoraStrength(idx + 1, true);
   if (effStr <= 0) return false;
-  if (idx === 0 && appState.runpodLora1TriggerEnabled === false) return false;
+  if (idx === 0 && appState.runpodLora1TriggerEnabled !== true) return false;
   return true;
 }
 
@@ -17653,7 +17774,11 @@ function syncRunpodLoraTriggersToText(promptText, enabledFlags = null, lora1Trig
   const flags = hasExplicitFlags ? enabledFlags : getRunpodLoraEnabledFlags(true);
   const allowTriggerForIdx = (idx) => {
     if (!flags[idx]) return false;
-    if (idx === 0 && typeof lora1TrigAllowedOverride === 'boolean') return lora1TrigAllowedOverride;
+    if (idx === 0) {
+      if (typeof lora1TrigAllowedOverride === 'boolean') return lora1TrigAllowedOverride;
+      if (hasExplicitFlags) return appState.runpodLora1TriggerEnabled === true;
+      return isRunpodLoraTriggerAllowed(0, flags);
+    }
     if (hasExplicitFlags) return true;
     return isRunpodLoraTriggerAllowed(idx, flags);
   };
@@ -17773,7 +17898,7 @@ function applyRunpodLoraPreset(presetId, context = 'studio') {
   } else {
     appState.runpodLora1Enabled = true;
     appState.runpodLora1Strength = 0.80;
-    appState.runpodLora1TriggerEnabled = true;
+    appState.runpodLora1TriggerEnabled = false;
     appState.runpodLora2Enabled = false;
     appState.runpodLora2Strength = 0.00;
     appState.runpodLora3Enabled = false;
@@ -17810,24 +17935,45 @@ function applyRunpodPulidPreset(presetId) {
   if (typeof saveMeta === 'function') saveMeta();
 }
 
+function stripLeadingAutoRunpodTrigger(text, trigger) {
+  if (!text || !trigger) return String(text || '');
+  const pat = escapeRunpodTriggerRegex(trigger).replace(/\s+/g, '\\s+');
+  const leadRe = new RegExp(`^${pat}(?:\\s*[,;]+\\s*|\\s+$|$)`, 'i');
+  let out = String(text);
+  if (leadRe.test(out)) {
+    out = out.replace(leadRe, '');
+    return cleanRunpodPromptCommas(out);
+  }
+  return out;
+}
+
 function syncOptimizedEnglishPromptForRunpodLora() {
-  if (getActiveProviderId() !== 'runpod') return;
+  // Never auto-write NSFW or other LoRA triggers into #optimizedEnglishPromptInput.
+  // Trigger injection happens strictly at ComfyUI send/preview time when LoRA is ON (w>0) AND toggle is ON.
   const ta = document.getElementById('optimizedEnglishPromptInput');
   const cur = ta ? String(ta.value || '').trim() : String(appState.optimizedEnglishPrompt || '').trim();
-  if (!cur) return;
   const flags = getRunpodLoraEnabledFlags(true);
-  const autoAdded = Array.isArray(appState.runpodAutoAddedTriggers) ? new Set(appState.runpodAutoAddedTriggers) : new Set();
+  const prevAuto = Array.isArray(appState.runpodAutoAddedTriggers) ? new Set(appState.runpodAutoAddedTriggers) : new Set();
+  if (!cur) {
+    appState.runpodAutoAddedTriggers = [];
+    return;
+  }
+  let next = cur;
   RUNPOD_LORA_DEFS.forEach((def, idx) => {
     if (!def.trigger) return;
     const allowed = isRunpodLoraTriggerAllowed(idx, flags);
-    if (allowed && !hasRunpodTriggerInText(cur, def.trigger)) {
-      autoAdded.add(def.trigger);
-    } else if (!allowed) {
-      autoAdded.delete(def.trigger);
+    if (!allowed) {
+      if (prevAuto.has(def.trigger)) {
+        next = removeRunpodTriggerFromText(next, def.trigger);
+        prevAuto.delete(def.trigger);
+      } else if (idx === 0) {
+        // Also clean up any legacy auto-prepended leading NSFW without touching user body text
+        next = stripLeadingAutoRunpodTrigger(next, def.trigger);
+      }
     }
   });
-  appState.runpodAutoAddedTriggers = Array.from(autoAdded);
-  const next = syncRunpodLoraTriggersToText(cur, flags);
+  next = cleanRunpodPromptCommas(next);
+  appState.runpodAutoAddedTriggers = Array.from(prevAuto);
   if (next !== cur) {
     appState.optimizedEnglishPrompt = next;
     if (ta) ta.value = next;
@@ -17893,8 +18039,11 @@ function setRunpodLoraEnabled(idx, checked, { silent = false } = {}) {
   if (!silent && typeof showToast === 'function') {
     const def = RUNPOD_LORA_DEFS[idx - 1];
     const eff = getEffectiveRunpodLoraStrength(idx);
+    const trigNote = idx === 1
+      ? (appState.runpodLora1TriggerEnabled === true ? `トリガー: ${def.trigger}` : 'NSFW自動トリガー: OFF')
+      : (def.trigger ? `トリガー: ${def.trigger}` : 'トリガーなし');
     showToast(enabled
-      ? `${def.label} ON（強度 ${eff.toFixed(2)} / トリガー: ${def.trigger}）`
+      ? `${def.label} ON（強度 ${eff.toFixed(2)} / ${trigNote}）`
       : `${def.label} OFF（送信時 0.00 / トリガー解除）`);
   }
 }
@@ -17913,7 +18062,7 @@ function renderRunpodLoraAuxUI() {
   });
 
   const lora1On = !!appState.runpodLora1Enabled && getEffectiveRunpodLoraStrength(1, true) > 0;
-  const lora1TrigOn = appState.runpodLora1TriggerEnabled !== false;
+  const lora1TrigOn = appState.runpodLora1TriggerEnabled === true;
   const trigEffective = lora1On && lora1TrigOn;
   ['runpod', 'studioRp', 'refineRp', 'inpaintRp'].forEach(p => {
     const chk = document.getElementById(`${p}Lora1TriggerToggle`);
@@ -19823,7 +19972,7 @@ function applyFluxRealismPostProcess(englishPrompt, context = {}) {
     out = cleanBase ? `${cleanBase}, ${tail.join(', ')}` : tail.join(', ');
   }
 
-  if ((context.providerId || '') === 'runpod' && typeof syncRunpodLoraTriggersToText === 'function') {
+  if ((context.providerId || '') === 'runpod' && context.applyRunpodTriggers === true && typeof syncRunpodLoraTriggersToText === 'function') {
     out = syncRunpodLoraTriggersToText(out, context.runpodEnabledFlags || null, context.lora1TrigAllowedOverride ?? null);
   }
 
@@ -19940,9 +20089,6 @@ function reapplyUnprotectedOptimizedPromptForCurrentEnhancement() {
       isLogo
     });
     nextEn = res.prompt;
-    if (pid === 'runpod' && typeof syncRunpodLoraTriggersToText === 'function') {
-      nextEn = syncRunpodLoraTriggersToText(nextEn);
-    }
   }
 
   appState.optimizedEnglishPrompt = nextEn;
@@ -20341,9 +20487,7 @@ async function optimizePromptToEnglish() {
       });
       enhancedOptPrompt = fluxRes.prompt;
     }
-    const finalOptPrompt = (pid === 'runpod' && typeof syncRunpodLoraTriggersToText === 'function')
-      ? syncRunpodLoraTriggersToText(enhancedOptPrompt)
-      : enhancedOptPrompt;
+    const finalOptPrompt = enhancedOptPrompt;
     appState.optimizedEnglishPrompt = finalOptPrompt;
     appState.optimizedEnglishPromptProtected = false;
     appState.generatedFilenameBase = parsed.filename || deriveEnglishFilenameBase(finalOptPrompt, rawPrompt, 40);
@@ -27989,7 +28133,7 @@ function captureCurrentRunpodParams(sourceScreen = 'studio') {
       enabled: !!appState[`runpodLora${i}Enabled`],
       weight: clampLoraStrength(appState[`runpodLora${i}Strength`], 0.0)
     })),
-    lora1AutoTrigger: appState.runpodLora1TriggerEnabled !== false
+    lora1AutoTrigger: appState.runpodLora1TriggerEnabled === true
   });
 }
 
@@ -28383,6 +28527,198 @@ async function copyVaultPrompt(id) {
     showToast('コピーに失敗しました', true);
   }
 }
+
+// ==================== PROMPT VAULT PICKER OVERLAY (INPAINT / REFINE) ====================
+let vaultPickerState = {
+  targetContext: 'inpaint', // 'inpaint' | 'refine'
+  activeTag: ''
+};
+
+function onInpaintPromptManualEdit() {
+  const val = (document.getElementById('inpaintPromptInput')?.value || '').trim();
+  if (appState.inpaintPromptProtected && val !== appState.inpaintProtectedPromptValue) {
+    appState.inpaintPromptProtected = false;
+    appState.inpaintProtectedPromptValue = '';
+  }
+}
+
+function onRefinePromptManualEdit() {
+  const val = (document.getElementById('refinePromptInput')?.value || '').trim();
+  if (appState.refinePromptProtected && val !== appState.refineProtectedPromptValue) {
+    appState.refinePromptProtected = false;
+    appState.refineProtectedPromptValue = '';
+  }
+}
+
+function resolveVaultPromptForTargetContext(item, targetContext) {
+  let pid = 'gemini';
+  if (targetContext === 'inpaint') {
+    pid = appState.inpaintEngine || 'gemini';
+  } else if (targetContext === 'refine') {
+    const resolved = (typeof resolveCuratedModelByKey === 'function')
+      ? (resolveCuratedModelByKey('refine', appState.refineModelKey) || resolveCuratedModelByKey('refine', pickDefaultRefineModelKey()))
+      : null;
+    pid = resolved?.pid || getActiveProviderId();
+  } else {
+    pid = getActiveProviderId();
+  }
+  const mapKey = (pid === 'runpod' || pid === 'fal') ? 'flux'
+    : (pid === 'gemini' ? 'gemini'
+      : (pid === 'alibaba' ? 'alibaba' : 'general'));
+  const variants = item && item.variants;
+  if (variants && typeof variants === 'object') {
+    if (variants[mapKey]) {
+      return { promptEn: variants[mapKey], variantKey: mapKey, variantLabel: (typeof VAULT_VARIANT_LABELS !== 'undefined' && VAULT_VARIANT_LABELS[mapKey]) || mapKey, pid };
+    }
+    const fallbackOrder = ['flux', 'general', 'gemini', 'alibaba'];
+    for (const k of fallbackOrder) {
+      if (variants[k]) {
+        return { promptEn: variants[k], variantKey: k, variantLabel: (typeof VAULT_VARIANT_LABELS !== 'undefined' && VAULT_VARIANT_LABELS[k]) || k, pid };
+      }
+    }
+  }
+  return { promptEn: String(item?.promptEn || '').trim(), variantKey: '', variantLabel: '', pid };
+}
+
+function openVaultPickerModal(targetContext = 'inpaint') {
+  vaultPickerState.targetContext = (targetContext === 'refine') ? 'refine' : 'inpaint';
+  vaultPickerState.activeTag = '';
+  const modal = document.getElementById('vaultPickerModal');
+  const titleEl = document.getElementById('vaultPickerModalTitle');
+  const searchEl = document.getElementById('vaultPickerSearchInput');
+  if (titleEl) {
+    titleEl.textContent = vaultPickerState.targetContext === 'inpaint'
+      ? '📚 保管庫から読み込み（部分修正）'
+      : '📚 保管庫から読み込み（清書・Img2Img）';
+  }
+  if (searchEl) searchEl.value = '';
+  renderVaultPickerList();
+  if (modal) modal.classList.add('open');
+}
+
+function closeVaultPickerModal() {
+  const modal = document.getElementById('vaultPickerModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function setVaultPickerTag(tag) {
+  vaultPickerState.activeTag = (vaultPickerState.activeTag === tag) ? '' : String(tag || '');
+  renderVaultPickerList();
+}
+
+function renderVaultPickerList() {
+  const listEl = document.getElementById('vaultPickerList');
+  const tagBarEl = document.getElementById('vaultPickerTagBar');
+  if (!listEl) return;
+
+  const items = Array.isArray(appState.promptVault) ? appState.promptVault : [];
+  // Build tag bar
+  if (tagBarEl) {
+    const tagSet = new Set();
+    items.forEach(it => {
+      if (Array.isArray(it.tags)) it.tags.forEach(t => { if (t) tagSet.add(t); });
+    });
+    const tags = Array.from(tagSet).slice(0, 16);
+    if (tags.length === 0) {
+      tagBarEl.innerHTML = '';
+    } else {
+      const allBtn = `<button type="button" class="vault-picker-tag-chip ${!vaultPickerState.activeTag ? 'active' : ''}" onclick="setVaultPickerTag('')">すべて (${items.length})</button>`;
+      const tagBtns = tags.map(t => {
+        const active = vaultPickerState.activeTag === t ? 'active' : '';
+        return `<button type="button" class="vault-picker-tag-chip ${active}" onclick="setVaultPickerTag('${escapeAttr(t)}')">#${escapeHtml(t)}</button>`;
+      }).join('');
+      tagBarEl.innerHTML = allBtn + tagBtns;
+    }
+  }
+
+  const q = (document.getElementById('vaultPickerSearchInput')?.value || '').trim().toLowerCase();
+  const activeTag = vaultPickerState.activeTag;
+  const filtered = items.filter(it => {
+    if (activeTag && !(Array.isArray(it.tags) && it.tags.includes(activeTag))) return false;
+    if (!q) return true;
+    const hay = [
+      it.title || '',
+      it.promptEn || '',
+      it.memoJa || '',
+      Array.isArray(it.tags) ? it.tags.join(' ') : '',
+      it.variants ? Object.values(it.variants).join(' ') : ''
+    ].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div style="text-align:center; padding:26px 12px; color:var(--text-muted); font-size:0.8rem;">${items.length === 0 ? '保管庫にまだプロンプトが保存されていません。' : '条件に一致する保管庫アイテムがありません。'}</div>`;
+    return;
+  }
+
+  const ctx = vaultPickerState.targetContext;
+  listEl.innerHTML = filtered.map(item => {
+    const resolved = resolveVaultPromptForTargetContext(item, ctx);
+    const hasRp = !!sanitizeVaultRunpodParams(item.runpodParams);
+    const rpBadges = hasRp ? formatVaultRunpodCardBadges(item.runpodParams) : '';
+    const tagsHtml = (Array.isArray(item.tags) && item.tags.length > 0)
+      ? `<div class="vault-picker-item-tags">${item.tags.slice(0, 5).map(t => `<span class="vault-picker-item-tag">#${escapeHtml(t)}</span>`).join('')}</div>`
+      : '';
+    const actionsHtml = hasRp
+      ? `<button type="button" class="btn btn-primary btn-sm" onclick="applyVaultPickerItem('${escapeAttr(item.id)}', true)">✨ 適用＋設定</button>
+         <button type="button" class="btn btn-outline btn-sm" onclick="applyVaultPickerItem('${escapeAttr(item.id)}', false)">文章のみ</button>`
+      : `<button type="button" class="btn btn-primary btn-sm" onclick="applyVaultPickerItem('${escapeAttr(item.id)}', false)">✨ プロンプトを適用</button>`;
+
+    return `
+      <div class="vault-picker-item">
+        <div class="vault-picker-item-head">
+          <div class="vault-picker-item-title">${escapeHtml(item.title || '無題プロンプト')}</div>
+          ${tagsHtml}
+        </div>
+        ${rpBadges}
+        <div class="vault-picker-item-preview">${escapeHtml(resolved.promptEn || '')}</div>
+        <div class="vault-picker-item-actions">${actionsHtml}</div>
+      </div>`;
+  }).join('');
+}
+
+function applyVaultPickerItem(id, applyRunpodSettings = true) {
+  const item = (appState.promptVault || []).find(x => x.id === id);
+  if (!item) return;
+  const ctx = vaultPickerState.targetContext === 'refine' ? 'refine' : 'inpaint';
+  const resolved = resolveVaultPromptForTargetContext(item, ctx);
+  const chosenEn = String(resolved.promptEn || '').trim();
+  if (!chosenEn) {
+    showToast('適用できる英語プロンプトが空です', true);
+    return;
+  }
+
+  if (ctx === 'inpaint') {
+    const ta = document.getElementById('inpaintPromptInput');
+    if (ta) ta.value = chosenEn;
+    appState.inpaintPromptProtected = true;
+    appState.inpaintProtectedPromptValue = chosenEn;
+  } else {
+    const ta = document.getElementById('refinePromptInput');
+    if (ta) ta.value = chosenEn;
+    appState.refinePromptProtected = true;
+    appState.refineProtectedPromptValue = chosenEn;
+  }
+
+  let rpRes = null;
+  if (applyRunpodSettings && item.runpodParams) {
+    rpRes = applyVaultRunpodParams(item.runpodParams, ctx);
+  }
+
+  // Close ONLY the vault picker overlay — never clear inpaint image, painted mask, zoom/pan, or refine source
+  closeVaultPickerModal();
+
+  const ctxLabel = ctx === 'inpaint' ? '部分修正' : '清書';
+  const prefix = resolved.variantLabel ? `[${resolved.variantLabel}] ` : '';
+  if (rpRes && rpRes.applied) {
+    showToast(`${prefix}${ctxLabel}へプロンプト＋RunPod設定（${rpRes.summaryText}）を適用しました`);
+  } else if (!applyRunpodSettings && item.runpodParams) {
+    showToast(`${prefix}${ctxLabel}へプロンプトのみ適用しました（RunPod設定は維持）`);
+  } else {
+    showToast(`${prefix}${ctxLabel}へ「${item.title || '保管庫プロンプト'}」を適用しました`);
+  }
+}
+
 
 function renderVaultQuickTagButtons() {
   const wrap = document.getElementById('vaultQuickTagBtns');
@@ -28834,7 +29170,7 @@ function exportBackupJson() {
     runpodSteps: appState.runpodSteps,
     runpodGuidance: appState.runpodGuidance,
     runpodLora1Enabled: !!appState.runpodLora1Enabled,
-    runpodLora1TriggerEnabled: appState.runpodLora1TriggerEnabled !== false,
+    runpodLora1TriggerEnabled: appState.runpodLora1TriggerEnabled === true,
     runpodLora2Enabled: !!appState.runpodLora2Enabled,
     runpodLora3Enabled: !!appState.runpodLora3Enabled,
     runpodLora1Strength: appState.runpodLora1Strength,
@@ -30329,39 +30665,98 @@ class InpaintMaskPainter {
   }
 }
 
+function blendInpaintPixelsLinear(origData, genData, maskData, outData) {
+  const len = origData.length;
+  for (let i = 0; i < len; i += 4) {
+    const mByte = maskData[i + 3];
+    if (mByte === 0) {
+      outData[i] = origData[i];
+      outData[i + 1] = origData[i + 1];
+      outData[i + 2] = origData[i + 2];
+      outData[i + 3] = origData[i + 3];
+    } else if (mByte === 255) {
+      outData[i] = genData[i];
+      outData[i + 1] = genData[i + 1];
+      outData[i + 2] = genData[i + 2];
+      outData[i + 3] = genData[i + 3];
+    } else {
+      const m = mByte / 255;
+      const inv = 1 - m;
+      const origA = origData[i + 3];
+      const genA = genData[i + 3];
+      if (origA === 255 && genA === 255) {
+        // Exact linear RGB blend with guaranteed opaque alpha=255 (eliminates Porter-Duff double-alpha black fringe)
+        outData[i] = Math.round(origData[i] * inv + genData[i] * m);
+        outData[i + 1] = Math.round(origData[i + 1] * inv + genData[i + 1] * m);
+        outData[i + 2] = Math.round(origData[i + 2] * inv + genData[i + 2] * m);
+        outData[i + 3] = 255;
+      } else {
+        const outAf = origA * inv + genA * m;
+        if (outAf <= 0.0001) {
+          outData[i] = 0;
+          outData[i + 1] = 0;
+          outData[i + 2] = 0;
+          outData[i + 3] = 0;
+        } else {
+          outData[i] = Math.round((origData[i] * origA * inv + genData[i] * genA * m) / outAf);
+          outData[i + 1] = Math.round((origData[i + 1] * origA * inv + genData[i + 1] * genA * m) / outAf);
+          outData[i + 2] = Math.round((origData[i + 2] * origA * inv + genData[i + 2] * genA * m) / outAf);
+          outData[i + 3] = Math.round(outAf);
+        }
+      }
+    }
+  }
+}
+
 async function compositeInpaintStrictMask(origDataUrl, genDataUrl, painter) {
   const [origImg, genImg] = await Promise.all([loadImage(origDataUrl), loadImage(genDataUrl)]);
   const w = origImg.naturalWidth || origImg.width;
   const h = origImg.naturalHeight || origImg.height;
   const featherPx = Math.max(2, Math.min(6, Math.round(Math.min(w, h) * 0.0035)));
   const maskCanvas = painter.exportFeatheredAlphaMaskCanvas(featherPx);
-  const patchCanvas = document.createElement('canvas');
+  const origCanvas = document.createElement('canvas');
+  const genCanvas = document.createElement('canvas');
+  const scaledMaskCanvas = document.createElement('canvas');
   const finalCanvas = document.createElement('canvas');
   try {
-    patchCanvas.width = w;
-    patchCanvas.height = h;
-    const patchCtx = patchCanvas.getContext('2d');
-    patchCtx.imageSmoothingEnabled = true;
-    patchCtx.imageSmoothingQuality = 'high';
-    drawImageCenterCover(patchCtx, genImg, w, h);
-    patchCtx.globalCompositeOperation = 'destination-in';
-    patchCtx.drawImage(maskCanvas, 0, 0, w, h);
-    patchCtx.globalCompositeOperation = 'source-over';
+    origCanvas.width = w;
+    origCanvas.height = h;
+    const origCtx = origCanvas.getContext('2d', { willReadFrequently: true });
+    origCtx.clearRect(0, 0, w, h);
+    origCtx.drawImage(origImg, 0, 0, w, h);
+
+    genCanvas.width = w;
+    genCanvas.height = h;
+    const genCtx = genCanvas.getContext('2d', { willReadFrequently: true });
+    genCtx.imageSmoothingEnabled = true;
+    genCtx.imageSmoothingQuality = 'high';
+    genCtx.clearRect(0, 0, w, h);
+    drawImageCenterCover(genCtx, genImg, w, h);
+
+    scaledMaskCanvas.width = w;
+    scaledMaskCanvas.height = h;
+    const maskCtx = scaledMaskCanvas.getContext('2d', { willReadFrequently: true });
+    maskCtx.imageSmoothingEnabled = true;
+    maskCtx.imageSmoothingQuality = 'high';
+    maskCtx.clearRect(0, 0, w, h);
+    maskCtx.drawImage(maskCanvas, 0, 0, w, h);
 
     finalCanvas.width = w;
     finalCanvas.height = h;
     const finalCtx = finalCanvas.getContext('2d');
-    finalCtx.clearRect(0, 0, w, h);
-    finalCtx.drawImage(origImg, 0, 0, w, h);
-    // Punch out masked area before drawing patch so transparent PNGs don't retain ghost under-pixels
-    finalCtx.globalCompositeOperation = 'destination-out';
-    finalCtx.drawImage(maskCanvas, 0, 0, w, h);
-    finalCtx.globalCompositeOperation = 'source-over';
-    finalCtx.drawImage(patchCanvas, 0, 0, w, h);
+    const origImgData = origCtx.getImageData(0, 0, w, h);
+    const genImgData = genCtx.getImageData(0, 0, w, h);
+    const maskImgData = maskCtx.getImageData(0, 0, w, h);
+    const outImgData = finalCtx.createImageData(w, h);
+
+    blendInpaintPixelsLinear(origImgData.data, genImgData.data, maskImgData.data, outImgData.data);
+    finalCtx.putImageData(outImgData, 0, 0);
     return finalCanvas.toDataURL('image/png');
   } finally {
     releaseCanvas(maskCanvas);
-    releaseCanvas(patchCanvas);
+    releaseCanvas(origCanvas);
+    releaseCanvas(genCanvas);
+    releaseCanvas(scaledMaskCanvas);
     releaseCanvas(finalCanvas);
   }
 }
@@ -31076,6 +31471,7 @@ async function runGeminiInpaint(sourceDataUrl, maskDataUrl, promptText, onStatus
       if (onStatus) onStatus(`Gemini (${modelId}) 公式ハードマスクで部分修正中…${scaleNote}`);
       const hardMaskInstruction = [
         'Inside the white masked area only, apply the following edit seamlessly while keeping lighting, perspective, texture, and color tone completely consistent with the base image.',
+        'SYSTEM RULE (MANDATORY): The mask boundary is strictly an invisible editing region guide and is NOT part of the image. Output ZERO outline, border, dark gray/black edge, halo, stroke, or seam along the mask boundary. Blend skin, fabric, hair, shadows, lighting, and surface texture seamlessly into the surrounding unmasked area so the edit boundary is completely invisible.',
         'Do not alter any pixels outside the white mask.',
         `Edit instruction: ${promptText}`
       ].join('\n');
@@ -31123,7 +31519,7 @@ async function runGeminiInpaint(sourceDataUrl, maskDataUrl, promptText, onStatus
       '・2枚目のマスク画像で「白く塗られた領域の内側のみ」を、以下の修正指示に従って自然に描き変えてください。',
       '・マスクの「黒い領域（背景・人物の顔立ち・髪・服装・構図・画角・照明・色調・解像度）」は1ピクセルも変更せず、元画像と完全に一致させて厳密に維持してください。',
       '・修正指示が全体に関わるように見えても、適用範囲は必ず白いマスク領域内に厳密に限定してください。',
-      '・境界部分は元画像の質感・光・影に自然に馴染ませてください。',
+      '・マスクの輪郭・境界線・暗い縁取り・ハロー・継ぎ目は1ピクセルも描画せず、周囲の肌・布地・光・影へ完全にシームレスに馴染ませてください。',
       `修正指示：${promptText}`
     ].join('\n');
     reqBody = {
@@ -31757,7 +32153,8 @@ async function executeInpaint() {
 
   try {
     let promptForEngine = rawPrompt;
-    if ((engine === 'runpod' || engine === 'fal') && typeof needsEnglishTranslation === 'function' && needsEnglishTranslation(rawPrompt)) {
+    const isProtectedInpaintEn = !!(appState.inpaintPromptProtected && appState.inpaintProtectedPromptValue && rawPrompt === appState.inpaintProtectedPromptValue);
+    if (!isProtectedInpaintEn && (engine === 'runpod' || engine === 'fal') && typeof needsEnglishTranslation === 'function' && needsEnglishTranslation(rawPrompt)) {
       setInpaintStatus('修正指示を英語へ自動翻訳中…', true);
       promptForEngine = await translateInpaintPromptToEnglishRaw(rawPrompt, engine);
     }
@@ -35204,7 +35601,10 @@ async function executeRefine() {
   try {
     let basePrompt = src.prompt || tweakText;
     const isEnglishRequiredRefine = (pid === 'runpod' || pid === 'fal');
-    if (tweakText && (tweakText !== src.userPrompt && tweakText !== src.prompt || (isEnglishRequiredRefine && needsEnglishTranslation(tweakText)))) {
+    const isProtectedRefineEn = !!(appState.refinePromptProtected && appState.refineProtectedPromptValue && tweakText && tweakText === appState.refineProtectedPromptValue);
+    if (isProtectedRefineEn) {
+      basePrompt = tweakText;
+    } else if (tweakText && (tweakText !== src.userPrompt && tweakText !== src.prompt || (isEnglishRequiredRefine && needsEnglishTranslation(tweakText)))) {
       let translatedTweak = tweakText;
       if (needsEnglishTranslation(tweakText)) {
         try {
@@ -41723,10 +42123,11 @@ function myChar_buildEditPayloadParts({ baseB64, baseMime = 'image/png', maskB64
 
   let promptText = '';
   if (maskB64) {
+    const maskEdgeRule = ' SYSTEM RULE: The mask boundary is strictly an invisible editing guide and NOT part of the image—render ZERO outline, border, dark edge, halo, or seam along the mask boundary, blending skin, fabric, hair, lighting, and texture seamlessly into the surrounding unmasked pixels.';
     if (mode === 'insert') {
-      promptText = `Image 1 is the BASE PHOTO. Image 2 is the BINARY MASK (white/painted area = insertion zone, black/unpainted area = strictly preserve unchanged). ${refLabel} of the character "${cleanName}"${profileParens}. Naturally insert "${cleanName}" ONLY within the masked area of Image 1, strictly preserving the exact facial identity from ${refSpan} while matching the perspective, scale, lighting, and shadows of Image 1. Do not alter anything outside the masked area.${noteLine}`;
+      promptText = `Image 1 is the BASE PHOTO. Image 2 is the BINARY MASK (white/painted area = insertion zone, black/unpainted area = strictly preserve unchanged). ${refLabel} of the character "${cleanName}"${profileParens}. Naturally insert "${cleanName}" ONLY within the masked area of Image 1, strictly preserving the exact facial identity from ${refSpan} while matching the perspective, scale, lighting, and shadows of Image 1. Do not alter anything outside the masked area.${maskEdgeRule}${noteLine}`;
     } else {
-      promptText = `Image 1 is the BASE PHOTO. Image 2 is the BINARY MASK (white/painted area = edit target, black/unpainted area = strictly preserve unchanged). ${refLabel} of the character "${cleanName}"${profileParens}. Replace ONLY the person/subject inside the masked area of Image 1 with "${cleanName}", strictly preserving the exact facial identity from ${refSpan}. Keep every pixel outside the mask—including other people, background, and composition—completely unchanged. Match the lighting, color tone, shadows, and camera angle of Image 1 naturally.${noteLine}`;
+      promptText = `Image 1 is the BASE PHOTO. Image 2 is the BINARY MASK (white/painted area = edit target, black/unpainted area = strictly preserve unchanged). ${refLabel} of the character "${cleanName}"${profileParens}. Replace ONLY the person/subject inside the masked area of Image 1 with "${cleanName}", strictly preserving the exact facial identity from ${refSpan}. Keep every pixel outside the mask—including other people, background, and composition—completely unchanged. Match the lighting, color tone, shadows, and camera angle of Image 1 naturally.${maskEdgeRule}${noteLine}`;
     }
   } else if (mode === 'insert') {
     promptText = `Image 1 is the BASE PHOTO to edit. ${refLabel} of the character "${cleanName}"${profileParens}. Naturally insert "${cleanName}" into the scene of Image 1, strictly preserving the exact facial identity from ${refSpan} while matching the lighting, perspective, shadows, and atmosphere of Image 1.${noteLine}`;
@@ -44539,7 +44940,7 @@ function beauty_copyRunpodParamsFromStudio(force = false) {
     beauty_state[`rpLora${i}Strength`] = v;
     if (v > 0) beauty_state.rpLoraPrevStrengths[i] = v;
   });
-  beauty_state.rpLora1TriggerEnabled = appState.runpodLora1TriggerEnabled !== false;
+  beauty_state.rpLora1TriggerEnabled = appState.runpodLora1TriggerEnabled === true;
   beauty_state.rpPulidWeight = typeof myChar_clampPulidWeight === 'function'
     ? myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85)
     : Math.max(0.2, Math.min(1.5, Number(appState.runpodPulidWeight) || 0.85));
@@ -45652,7 +46053,7 @@ async function beauty_runRetouchRunPod(baseDataUrl, selectedIds, activeCount, si
   beauty_copyRunpodParamsFromStudio(false);
   const beautyEnabledFlags = beauty_getEffectiveLoraFlags();
   const promptText = typeof syncRunpodLoraTriggersToText === 'function'
-    ? syncRunpodLoraTriggersToText(rawBeautyPrompt, beautyEnabledFlags, beauty_state.rpLora1TriggerEnabled !== false)
+    ? syncRunpodLoraTriggersToText(rawBeautyPrompt, beautyEnabledFlags, beauty_state.rpLora1TriggerEnabled === true)
     : rawBeautyPrompt;
 
   const debugText = document.getElementById('beauty_debugPromptText');
