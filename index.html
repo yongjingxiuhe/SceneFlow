@@ -11091,13 +11091,51 @@ body.modal-scroll-locked {
   font-weight: 700;
   color: #e2e8f0;
 }
+.vault-var-slide-hint {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.vault-var-chips-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.vault-var-chips-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 4px;
+  width: 24px;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(15, 23, 42, 0), rgba(15, 23, 42, 0.92));
+}
 .vault-var-chips {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-columns: max-content;
   gap: 5px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 24px 6px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+.vault-var-chips::-webkit-scrollbar {
+  height: 4px;
+}
+.vault-var-chips::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
 }
 .vault-var-chip {
-  padding: 5px 9px;
+  padding: 5px 10px;
   border-radius: 999px;
   border: 1px solid rgba(148,163,184,0.24);
   background: rgba(30,41,59,0.58);
@@ -11107,6 +11145,188 @@ body.modal-scroll-locked {
   cursor: pointer;
   transition: all 0.14s ease;
   line-height: 1.25;
+  white-space: nowrap;
+}
+.vault-var-free-input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.65);
+  color: #e2e8f0;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.vault-var-free-input:focus {
+  border-color: rgba(167, 139, 250, 0.75);
+  background: rgba(15, 23, 42, 0.88);
+}
+.vault-var-free-input::placeholder {
+  color: #64748b;
+}
+.vault-var-global-ta {
+  width: 100%;
+  min-height: 62px;
+  height: 68px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.68);
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  box-sizing: border-box;
+  resize: none;
+  outline: none;
+  overscroll-behavior: contain;
+}
+.vault-var-global-ta:focus {
+  border-color: rgba(167, 139, 250, 0.75);
+}
+.vault-var-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.vault-var-status-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+.vault-var-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.7);
+  color: #cbd5e1;
+}
+.vault-var-status-pill.is-dirty {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #fde68a;
+}
+.vault-var-status-pill.is-clean {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #6ee7b7;
+}
+.vault-var-status-pill.is-busy {
+  background: rgba(139, 92, 246, 0.22);
+  border-color: rgba(167, 139, 250, 0.65);
+  color: #ddd6fe;
+}
+.vault-var-active-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.vault-var-active-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  background: rgba(124, 58, 237, 0.22);
+  border: 1px solid rgba(167, 139, 250, 0.42);
+  color: #ede9fe;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vault-var-preview-ta {
+  width: 100%;
+  min-height: 76px;
+  height: 92px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.72);
+  color: #f1f5f9;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.73rem;
+  line-height: 1.48;
+  box-sizing: border-box;
+  resize: none;
+  outline: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.vault-var-preview-ta:focus {
+  border-color: rgba(167, 139, 250, 0.75);
+}
+.vault-var-change-summary {
+  margin-top: 5px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  color: #a7f3d0;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  display: none;
+}
+.vault-var-change-summary.visible {
+  display: block;
+}
+.vault-var-ja-wrap {
+  margin-top: 6px;
+  display: none;
+}
+.vault-var-ja-wrap.visible {
+  display: block;
+}
+.vault-var-ja-label {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: #93c5fd;
+  margin-bottom: 3px;
+}
+.vault-var-ja-box {
+  width: 100%;
+  min-height: 56px;
+  height: 70px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  background: rgba(15, 23, 42, 0.56);
+  color: #dbeafe;
+  font-size: 0.72rem;
+  line-height: 1.48;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.prompt-part-modified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.63rem;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.22);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.52);
+  vertical-align: middle;
 }
 .vault-var-chip:hover {
   border-color: rgba(167,139,250,0.55);
@@ -11706,6 +11926,420 @@ body.modal-scroll-locked {
   flex: 1 1 200px;
   margin-top: 0;
 }
+
+/* ==================== UPGRADE: VAULT DECOMPOSED VIEW, PARTS LIBRARY & STUDIO WORKBENCH ==================== */
+.vault-mode-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+.vault-mode-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.vault-mode-seg-btn.active {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(16, 185, 129, 0.22));
+  color: #f8fafc;
+  border-color: rgba(129, 140, 248, 0.45);
+}
+.vault-mode-seg-count {
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.65);
+  color: #cbd5e1;
+}
+.vault-mode-pane { display: none; }
+.vault-mode-pane.active { display: block; }
+
+/* Vault card decomposed clickable badge & inline panel */
+.vault-decomposed-badge.is-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  font-family: inherit;
+  transition: background 0.15s, border-color 0.15s;
+}
+.vault-decomposed-badge.is-btn:hover,
+.vault-decomposed-badge.is-btn.is-open {
+  background: rgba(16, 185, 129, 0.28);
+  border-color: rgba(52, 211, 153, 0.7);
+}
+.vault-decompose-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  border: 1px solid rgba(129, 140, 248, 0.4);
+  background: rgba(99, 102, 241, 0.14);
+  color: #c7d2fe;
+  cursor: pointer;
+}
+.vault-decompose-inline-btn:hover { background: rgba(99, 102, 241, 0.28); }
+.vault-decompose-inline-btn:disabled { opacity: 0.55; cursor: wait; }
+
+.vault-card-dec-panel {
+  margin: 6px 0 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vault-card-dec-base {
+  padding: 8px 9px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+.vault-card-dec-base-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #93c5fd;
+  margin-bottom: 4px;
+}
+.vault-card-dec-base-en {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: #e2e8f0;
+  line-height: 1.45;
+  word-break: break-word;
+}
+.vault-card-dec-base-ja {
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+.vault-card-dec-parts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vault-card-dec-part {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+.vault-card-dec-part-main { flex: 1; min-width: 0; }
+.vault-card-dec-part-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 3px;
+}
+.vault-card-dec-part-cat {
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.22);
+  color: #c7d2fe;
+  border: 1px solid rgba(129, 140, 248, 0.35);
+}
+.vault-card-dec-part-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+.vault-card-dec-part-ja {
+  font-size: 0.71rem;
+  color: #94a3b8;
+  line-height: 1.4;
+  margin-bottom: 3px;
+}
+.vault-card-dec-part-en {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  color: #cbd5e1;
+  line-height: 1.4;
+  word-break: break-word;
+}
+.vault-save-part-btn {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.vault-save-part-btn:hover { background: rgba(16, 185, 129, 0.28); }
+.vault-save-part-btn.is-saved {
+  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(51, 65, 85, 0.5);
+  color: #94a3b8;
+  cursor: default;
+}
+
+/* Prompt Vault Modal: Decomposed Parts Editor */
+.vault-modal-dec-details {
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  background: rgba(15, 23, 42, 0.65);
+  overflow: hidden;
+}
+.vault-modal-dec-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  cursor: pointer;
+  font-size: 0.77rem;
+  font-weight: 800;
+  color: #a7f3d0;
+  user-select: none;
+}
+.vault-modal-dec-summary::-webkit-details-marker { display: none; }
+.vault-modal-dec-body {
+  padding: 0 11px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vault-modal-dec-item {
+  padding: 8px;
+  border-radius: 9px;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vault-modal-dec-item.is-off { opacity: 0.62; }
+.vault-modal-dec-item-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.vault-modal-dec-item-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.vault-modal-dec-mini-btn {
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.7);
+  color: #e2e8f0;
+  cursor: pointer;
+}
+.vault-modal-dec-mini-btn:hover { border-color: rgba(129, 140, 248, 0.55); }
+.vault-modal-dec-mini-btn.is-danger {
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #fca5a5;
+}
+.vault-modal-dec-sync-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  cursor: pointer;
+}
+
+/* Custom Category Pills (No OS <select>) */
+.parts-cat-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 0 4px;
+  scrollbar-width: thin;
+}
+.parts-cat-pill {
+  flex: 0 0 auto;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.parts-cat-pill.active {
+  background: rgba(99, 102, 241, 0.3);
+  border-color: rgba(129, 140, 248, 0.75);
+  color: #eef2ff;
+}
+
+/* Parts Library View (🧩 パーツ庫) */
+.parts-vault-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 10px;
+}
+.parts-vault-card {
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.parts-vault-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.parts-vault-card-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1.35;
+}
+.parts-vault-card-ja {
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+.parts-vault-card-en {
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: #e2e8f0;
+  line-height: 1.45;
+  word-break: break-word;
+}
+.parts-vault-card-src {
+  font-size: 0.69rem;
+  color: #94a3b8;
+}
+.parts-vault-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+/* Studio Subtraction Panel: Parts Vault badge & precision micro-actions */
+.prompt-part-from-pv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.63rem;
+  font-weight: 800;
+  background: rgba(14, 165, 233, 0.2);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+.prompt-part-mini-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.prompt-part-mini-btn {
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.75);
+  color: #cbd5e1;
+  cursor: pointer;
+}
+.prompt-part-mini-btn:hover {
+  border-color: rgba(129, 140, 248, 0.6);
+  color: #f8fafc;
+}
+.prompt-part-mini-btn.is-saved {
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+/* Parts Vault Picker Modal */
+.parts-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 52vh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding-right: 2px;
+}
+.parts-picker-item {
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.78);
+  color: #f8fafc;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.14s, background 0.14s;
+}
+.parts-picker-item:hover {
+  border-color: rgba(56, 189, 248, 0.65);
+  background: rgba(30, 41, 59, 0.9);
+}
+
 </style>
 </head>
 <body>
@@ -11752,6 +12386,18 @@ body.modal-scroll-locked {
 
     <!-- PANE 1: MY VAULT (EXISTING) -->
     <div id="vaultMyPane" class="vault-pane active">
+      <div id="vaultModeSeg" class="vault-mode-seg" role="tablist" aria-label="マイ保管庫モード切替">
+        <button type="button" class="vault-mode-seg-btn active" data-vmode="prompts" role="tab" aria-selected="true" onclick="switchVaultMyMode('prompts')">
+          <span>📄 プロンプト</span>
+          <span id="vaultModePromptCount" class="vault-mode-seg-count">0件</span>
+        </button>
+        <button type="button" class="vault-mode-seg-btn" data-vmode="parts" role="tab" aria-selected="false" onclick="switchVaultMyMode('parts')">
+          <span>🧩 パーツ庫</span>
+          <span id="vaultModePartsCount" class="vault-mode-seg-count">0件</span>
+        </button>
+      </div>
+
+      <div id="vaultPromptsSubPane" class="vault-mode-pane active">
       <div class="vault-header-row">
         <div style="display:flex; align-items:center; gap:8px; min-width:0;">
           <h2 style="margin:0; font-size:1.02rem; font-weight:800;">📚 プロンプト保管庫（ライブラリ）</h2>
@@ -11849,6 +12495,24 @@ body.modal-scroll-locked {
       </div>
 
       <div id="promptVaultList" class="vault-grid"></div>
+      </div>
+
+      <div id="vaultPartsSubPane" class="vault-mode-pane">
+        <div class="vault-header-row">
+          <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+            <h2 style="margin:0; font-size:1.02rem; font-weight:800;">🧩 パーツ庫（再利用パーツ）</h2>
+            <span id="partsVaultCountBadge" class="meta-badge">0件</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openPartsVaultEditModal(null)">＋ 新規パーツ登録</button>
+        </div>
+        <div class="vault-toolbar">
+          <div class="search-box">
+            <input type="text" id="partsVaultSearchInput" placeholder="タイトル・日本語解説・英語・タグ・出典で検索…" oninput="renderPartsVault()">
+          </div>
+          <div id="partsVaultCatBar" class="parts-cat-pills" role="tablist" aria-label="パーツカテゴリ"></div>
+        </div>
+        <div id="partsVaultList" class="parts-vault-grid"></div>
+      </div>
     </div>
 
     <!-- PANE 2: BUILT-IN TEMPLATES (60) -->
@@ -12417,6 +13081,8 @@ body.modal-scroll-locked {
                   <div class="prompt-sub-head">
                     <span class="prompt-sub-title">➖ 不要な要素を引き算（AI選択＆UIオプション）<span id="promptSubCountBadge" class="prompt-sub-count">0件</span></span>
                     <div class="prompt-sub-head-actions">
+                      <button type="button" id="addStudioPartFromVaultBtn" class="btn btn-secondary btn-xs" onclick="openPartsVaultPicker('add_to_studio')" title="パーツ庫から英語パーツを選んで即追加（API待機なし）">＋ 🧩 パーツ追加</button>
+                      <button type="button" id="reconcileStudioPartsBtn" class="btn btn-outline btn-xs" onclick="reconcileStudioPartsWithGemini(this)" style="display:none;" title="手動実行：ベース本文とONパーツ間の古い描写・矛盾をGemini 1回で自然に馴染ませる">✨ 矛盾を馴染ませる</button>
                       <button type="button" id="excludeAllUiOptionsBtn" class="btn btn-outline btn-xs" onclick="excludeAllUiOptionsFromSubtraction()" style="display:none;" title="チップ・表現モード・スタイルタグ・補正などのUIオプションをまとめて除外し、ベース本文（＋ONの分解パーツ）のみにする">🧹 UIオプションを全除外（ベースのみ）</button>
                       <button type="button" id="resetPromptSubtractionBtn" class="btn btn-outline btn-xs" onclick="resetPromptSubtraction()" style="display:none;" title="除外した要素をすべて元に戻す">↺ 引き算をリセット</button>
                     </div>
@@ -12499,14 +13165,18 @@ body.modal-scroll-locked {
                       <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_fullbody', 'studio')">🧍 水着・全身</button>
                       <button type="button" class="runpod-preset-chip is-reset" onclick="applyRunpodLoraPreset('standard_default', 'studio')">↺ 標準値に戻す</button>
                     </div>
-                    <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 写真集シーン別 LoRA＋PuLID プリセット（NSFW OFF・Steps 25・3段OFF／PuLIDモード維持）</div>
+                    <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 シーン別 LoRA＋PuLID プリセット（全10種・NSFW OFF・Steps 25／PuLIDモード維持）</div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="studio">
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'studio')">🏖️ 表紙・バストアップ</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'studio')">👤 顔アップ・超寄り</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'studio')">🛏️ 朝ベッド・シアー</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'studio')">🏊 プール・全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'studio')">🔥 グラビア攻め・体型</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'studio')">🌅 夕暮れ・濡れ髪</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'studio')">🌙 ナイトプール</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'studio')">👗 着衣・ワンピ全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'studio')">☕ 私服・街撮り中景</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'studio')">✨ 基準顔づくり(3段ON)</button>
 </div>
 
 
@@ -12900,14 +13570,18 @@ body.modal-scroll-locked {
                       <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('outfit_rewrite', 'refine')">✂️ 衣装書き換え</button>
                       <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('blend_finish', 'refine')">🪄 馴染ませ仕上げ</button>
                     </div>
-                    <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 写真集シーン別 LoRA＋PuLID プリセット（NSFW OFF・Steps 25・3段OFF／PuLIDモード維持）</div>
+                    <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 シーン別 LoRA＋PuLID プリセット（全10種・NSFW OFF・Steps 25／PuLIDモード維持）</div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="refine">
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'refine')">🏖️ 表紙・バストアップ</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'refine')">👤 顔アップ・超寄り</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'refine')">🛏️ 朝ベッド・シアー</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'refine')">🏊 プール・全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'refine')">🔥 グラビア攻め・体型</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'refine')">🌅 夕暮れ・濡れ髪</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'refine')">🌙 ナイトプール</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'refine')">👗 着衣・ワンピ全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'refine')">☕ 私服・街撮り中景</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'refine')">✨ 基準顔づくり(3段ON)</button>
 </div>
 
 
@@ -14237,14 +14911,18 @@ body.modal-scroll-locked {
                 <span class="param-lock-shield-badge">🔒 タップして編集（スクロール誤操作防止中）</span>
               </div>
               <div class="param-lock-body">
-            <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 写真集シーン別 LoRA＋PuLID プリセット（NSFW OFF・Steps 25・3段OFF／PuLIDモード維持）</div>
+            <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 シーン別 LoRA＋PuLID プリセット（全10種・NSFW OFF・Steps 25／PuLIDモード維持）</div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="settings">
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'settings')">🏖️ 表紙・バストアップ</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'settings')">👤 顔アップ・超寄り</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'settings')">🛏️ 朝ベッド・シアー</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'settings')">🏊 プール・全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'settings')">🔥 グラビア攻め・体型</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'settings')">🌅 夕暮れ・濡れ髪</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'settings')">🌙 ナイトプール</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'settings')">👗 着衣・ワンピ全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'settings')">☕ 私服・街撮り中景</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'settings')">✨ 基準顔づくり(3段ON)</button>
 </div>
 
             <div class="runpod-param-grid" style="margin-top:4px;">
@@ -14880,12 +15558,27 @@ body.modal-scroll-locked {
 
     <div class="vault-var-preview-box">
       <div class="vault-var-preview-head">
-        <span>✨ 合成プレビュー（元プロンプトは書き換えません）</span>
-        <button type="button" class="btn btn-outline btn-xs" onclick="resetVaultVariation()">↺ リセット</button>
+        <span>✨ 改変プレビュー（元プロンプトは非破壊）</span>
+        <div class="vault-var-preview-actions">
+          <button type="button" id="vaultVarRewriteBtn" class="btn btn-primary btn-xs" onclick="rewriteVaultVariationWithGemini()">✨ 矛盾なく書き換え</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="resetVaultVariation()">↺ リセット</button>
+        </div>
+      </div>
+      <div class="vault-var-status-row">
+        <span id="vaultVarStatusPill" class="vault-var-status-pill">変更なし</span>
+        <div id="vaultVarActiveBadges" class="vault-var-active-badges"></div>
       </div>
       <div class="resizable-prompt-wrap">
-        <div id="vaultVarPreviewText" class="vault-var-preview-text resizable-prompt-box" data-resize-key="variant_preview"></div>
-        <span class="prompt-resize-grip" role="separator" aria-label="合成プレビュー枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+        <textarea id="vaultVarPreviewText" class="vault-var-preview-ta resizable-prompt-box" data-resize-key="variant_preview" spellcheck="false" placeholder="改変後の英語プロンプトがここに表示されます（直接編集も可）" oninput="onVaultVarPreviewManualInput()"></textarea>
+        <span class="prompt-resize-grip" role="separator" aria-label="改変プレビュー枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+      </div>
+      <div id="vaultVarChangeSummary" class="vault-var-change-summary"></div>
+      <div id="vaultVarJaPreviewWrap" class="vault-var-ja-wrap">
+        <div class="vault-var-ja-label">🇯🇵 書き換え後の日本語訳</div>
+        <div class="resizable-prompt-wrap">
+          <div id="vaultVarJaPreviewBox" class="vault-var-ja-box resizable-prompt-box" data-resize-key="variant_ja"></div>
+          <span class="prompt-resize-grip" role="separator" aria-label="日本語訳枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+        </div>
       </div>
       <div id="vaultVarParamSummary" class="vault-var-param-pill"></div>
     </div>
@@ -14893,54 +15586,103 @@ body.modal-scroll-locked {
     <div class="vault-var-body">
       <div class="vault-var-group">
         <div class="vault-var-group-head">
-          <span>🎬 シーン別 LoRA＋PuLID プリセット（NSFW OFF・Steps 25・3段OFF）</span>
+          <span>🎬 シーン別 LoRA＋PuLID プリセット（全10種・NSFW OFF・Steps 25／PuLIDモード維持）</span>
+          <span class="vault-var-slide-hint">← スライド →</span>
         </div>
-        <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 写真集シーン別 LoRA＋PuLID プリセット（NSFW OFF・Steps 25・3段OFF／PuLIDモード維持）</div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="variation">
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'variation')">🏖️ 表紙・バストアップ</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'variation')">👤 顔アップ・超寄り</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'variation')">🛏️ 朝ベッド・シアー</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'variation')">🏊 プール・全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'variation')">🔥 グラビア攻め・体型</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'variation')">🌅 夕暮れ・濡れ髪</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'variation')">🌙 ナイトプール</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'variation')">👗 着衣・ワンピ全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'variation')">☕ 私服・街撮り中景</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'variation')">✨ 基準顔づくり(3段ON)</button>
 </div>
-
       </div>
 
       <div class="vault-var-group">
         <div class="vault-var-group-head">
-          <span>1. 距離・構図（単一選択）</span>
-          <label class="vault-var-autolink">
-            <input type="checkbox" id="vaultVarAutoLinkToggle" checked onchange="onVaultVarAutoLinkChange(this.checked)">
-            <span>PuLID/LoRA自動連動</span>
-          </label>
+          <span>1. 距離・構図（単一選択・20種）</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="vault-var-slide-hint">← スライド →</span>
+            <label class="vault-var-autolink">
+              <input type="checkbox" id="vaultVarAutoLinkToggle" checked onchange="onVaultVarAutoLinkChange(this.checked)">
+              <span>PuLID/LoRA自動連動</span>
+            </label>
+          </div>
         </div>
-        <div id="vaultVarChips_distance" class="vault-var-chips"></div>
+        <div class="vault-var-chips-wrap">
+          <div id="vaultVarChips_distance" class="vault-var-chips"></div>
+        </div>
+        <input type="text" id="vaultVarFree_distance" class="vault-var-free-input" placeholder="✏️ 自由指定（任意・日本語OK）例：引きの全身・斜め後ろから見上げる" oninput="onVaultVarFreeInput('distance', this.value)">
       </div>
 
       <div class="vault-var-group">
-        <div class="vault-var-group-head"><span>2. 目線・表情（単一選択）</span></div>
-        <div id="vaultVarChips_expression" class="vault-var-chips"></div>
+        <div class="vault-var-group-head">
+          <span>2. 目線・表情（単一選択・20種）</span>
+          <span class="vault-var-slide-hint">← スライド →</span>
+        </div>
+        <div class="vault-var-chips-wrap">
+          <div id="vaultVarChips_expression" class="vault-var-chips"></div>
+        </div>
+        <input type="text" id="vaultVarFree_expression" class="vault-var-free-input" placeholder="✏️ 自由指定（任意・日本語OK）例：少し驚いたような柔らかい笑顔" oninput="onVaultVarFreeInput('expression', this.value)">
       </div>
 
       <div class="vault-var-group">
-        <div class="vault-var-group-head"><span>3. ポーズ・体の向き（単一選択）</span></div>
-        <div id="vaultVarChips_pose" class="vault-var-chips"></div>
+        <div class="vault-var-group-head">
+          <span>3. ポーズ・体の向き（単一選択・20種）</span>
+          <span class="vault-var-slide-hint">← スライド →</span>
+        </div>
+        <div class="vault-var-chips-wrap">
+          <div id="vaultVarChips_pose" class="vault-var-chips"></div>
+        </div>
+        <input type="text" id="vaultVarFree_pose" class="vault-var-free-input" placeholder="✏️ 自由指定（任意・日本語OK）例：片手で麦わら帽子を押さえながら振り向く" oninput="onVaultVarFreeInput('pose', this.value)">
       </div>
 
       <div class="vault-var-group">
-        <div class="vault-var-group-head"><span>4. 時間帯・光（単一選択）</span></div>
-        <div id="vaultVarChips_lighting" class="vault-var-chips"></div>
+        <div class="vault-var-group-head">
+          <span>4. 時間帯・光（単一選択・20種）</span>
+          <span class="vault-var-slide-hint">← スライド →</span>
+        </div>
+        <div class="vault-var-chips-wrap">
+          <div id="vaultVarChips_lighting" class="vault-var-chips"></div>
+        </div>
+        <input type="text" id="vaultVarFree_lighting" class="vault-var-free-input" placeholder="✏️ 自由指定（任意・日本語OK）例：雨上がりの柔らかい曇り空の光" oninput="onVaultVarFreeInput('lighting', this.value)">
       </div>
 
       <div class="vault-var-group">
-        <div class="vault-var-group-head"><span>5. 衣装・生地感（単一選択）</span></div>
-        <div id="vaultVarChips_outfit" class="vault-var-chips"></div>
+        <div class="vault-var-group-head">
+          <span>5. 衣装・生地感（単一選択・20種）</span>
+          <span class="vault-var-slide-hint">← スライド →</span>
+        </div>
+        <div class="vault-var-chips-wrap">
+          <div id="vaultVarChips_outfit" class="vault-var-chips"></div>
+        </div>
+        <input type="text" id="vaultVarFree_outfit" class="vault-var-free-input" placeholder="✏️ 自由指定（任意・日本語OK）例：薄いベージュのリネンシャツを羽織る" oninput="onVaultVarFreeInput('outfit', this.value)">
       </div>
 
       <div class="vault-var-group">
-        <div class="vault-var-group-head"><span>6. 質感・エフェクト（複数選択可）</span></div>
-        <div id="vaultVarChips_effects" class="vault-var-chips"></div>
+        <div class="vault-var-group-head">
+          <span>6. 質感・エフェクト（複数選択可・20種）</span>
+          <span class="vault-var-slide-hint">← スライド →</span>
+        </div>
+        <div class="vault-var-chips-wrap">
+          <div id="vaultVarChips_effects" class="vault-var-chips"></div>
+        </div>
+        <input type="text" id="vaultVarFree_effects" class="vault-var-free-input" placeholder="✏️ 自由指定（任意・日本語OK）例：水面の反射光＋軽いレンズフレア" oninput="onVaultVarFreeInput('effects', this.value)">
+      </div>
+
+      <div class="vault-var-group">
+        <div class="vault-var-group-head">
+          <span>7. 場所・背景・髪型・その他の自由改変（日本語OK）</span>
+        </div>
+        <div class="resizable-prompt-wrap">
+          <textarea id="vaultVarFree_global" class="vault-var-global-ta resizable-prompt-box" data-resize-key="variant_free_global" placeholder="例：背景を沖縄の白い砂浜に変更、髪をポニーテールにする、手に冷たいグラスを持たせる など（元の矛盾箇所はAIが自動で置換・整理します）" oninput="onVaultVarFreeInput('global', this.value)"></textarea>
+          <span class="prompt-resize-grip" role="separator" aria-label="自由改変欄の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+        </div>
       </div>
     </div>
 
@@ -15224,6 +15966,13 @@ body.modal-scroll-locked {
       <input type="text" id="vaultTagsInput" class="form-input" placeholder="例：ポートレート, 逆算, RunPod向け">
       <div id="vaultQuickTagBtns" class="vault-quick-tags"></div>
     </div>
+    <details id="vaultModalDecomposedDetails" class="vault-modal-dec-details">
+      <summary class="vault-modal-dec-summary">
+        <span>🧩 分解パーツ編集（ベース本文＋パーツ一覧）</span>
+        <span id="vaultModalDecomposedCountBadge" class="meta-badge">未分解</span>
+      </summary>
+      <div id="vaultModalDecomposedBody" class="vault-modal-dec-body"></div>
+    </details>
     <div class="vault-rp-box">
       <label class="vault-rp-toggle-label">
         <input type="checkbox" id="vaultSaveRunpodParamsToggle" onchange="onVaultSaveRunpodParamsToggle(this.checked)">
@@ -15231,14 +15980,18 @@ body.modal-scroll-locked {
       </label>
       <div id="vaultRunpodParamsEditorWrap" style="display:none;">
         <div id="vaultRunpodParamsSummary" class="vault-rp-summary">Steps:25 / G:2.5 / LoRA: 0.80, OFF, OFF / 1段トリガー:ON</div>
-        <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 写真集シーン別 LoRA＋PuLID プリセット（NSFW OFF・Steps 25・3段OFF／PuLIDモード維持）</div>
+        <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 シーン別 LoRA＋PuLID プリセット（全10種・NSFW OFF・Steps 25／PuLIDモード維持）</div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="vault_modal">
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'vault_modal')">🏖️ 表紙・バストアップ</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'vault_modal')">👤 顔アップ・超寄り</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'vault_modal')">🛏️ 朝ベッド・シアー</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'vault_modal')">🏊 プール・全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'vault_modal')">🔥 グラビア攻め・体型</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'vault_modal')">🌅 夕暮れ・濡れ髪</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'vault_modal')">🌙 ナイトプール</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'vault_modal')">👗 着衣・ワンピ全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'vault_modal')">☕ 私服・街撮り中景</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'vault_modal')">✨ 基準顔づくり(3段ON)</button>
 </div>
 
         <div class="vault-rp-editor-grid">
@@ -15306,6 +16059,101 @@ body.modal-scroll-locked {
       <button type="button" class="btn btn-outline" onclick="closePromptVaultModal()">キャンセル</button>
       <button type="button" class="btn btn-primary" onclick="savePromptVaultFromModal()">保存する</button>
     </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: PARTS VAULT CREATE/EDIT ==================== -->
+<div id="partsVaultEditModal" class="modal-backdrop" style="z-index:266;" onclick="if(event.target===this) closePartsVaultEditModal()">
+  <div class="modal-box" style="max-width:480px;">
+    <div class="modal-header">
+      <h3 id="partsVaultEditModalTitle">🧩 新規パーツをパーツ庫へ登録</h3>
+      <button type="button" class="modal-close-btn" onclick="closePartsVaultEditModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
+    </div>
+    <div style="margin-bottom:9px;">
+      <label style="font-size:0.74rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">カテゴリ（9分類）</label>
+      <div id="partsEditCatPills" class="parts-cat-pills"></div>
+    </div>
+    <div style="margin-bottom:9px;">
+      <label for="partsEditSummaryJa" style="font-size:0.74rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">日本語タイトル（任意・検索用）</label>
+      <input type="text" id="partsEditSummaryJa" class="form-input" placeholder="例：夕暮れの黄金逆光リムライト">
+    </div>
+    <div style="margin-bottom:9px;">
+      <label for="partsEditDetailJa" style="font-size:0.74rem; font-weight:700; color:#93c5fd; display:block; margin-bottom:4px;">日本語解説・イメージメモ（任意）</label>
+      <textarea id="partsEditDetailJa" class="form-textarea" style="min-height:54px;" placeholder="例：夕日が髪と肩の輪郭を縁取り、温かな逆光で立体感を強調する"></textarea>
+    </div>
+    <div style="margin-bottom:9px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:4px; flex-wrap:wrap;">
+        <label for="partsEditTextEn" style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">英語パーツ本文（必須）</label>
+        <button type="button" class="btn btn-secondary btn-xs" onclick="generatePartEnWithGemini(this)">✨ 日本語から英語パーツを自動生成</button>
+      </div>
+      <div class="resizable-prompt-wrap">
+        <textarea id="partsEditTextEn" class="form-textarea" data-resize-key="parts_edit_en" style="min-height:66px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" placeholder="warm golden hour rim lighting catching hair edges and shoulders, soft lens flare"></textarea>
+        <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+      <div>
+        <label for="partsEditTags" style="font-size:0.72rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:3px;">タグ（カンマ区切り）</label>
+        <input type="text" id="partsEditTags" class="form-input" placeholder="例：逆光, 屋外, 夕暮れ">
+      </div>
+      <div>
+        <label for="partsEditSourceTitle" style="font-size:0.72rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:3px;">出典メモ（任意）</label>
+        <input type="text" id="partsEditSourceTitle" class="form-input" placeholder="例：南国サンセット水着">
+      </div>
+    </div>
+    <div class="btn-grid-2">
+      <button type="button" class="btn btn-outline" onclick="closePartsVaultEditModal()">キャンセル</button>
+      <button type="button" class="btn btn-primary" onclick="savePartsVaultFromModal()">保存する</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: STUDIO PART QUICK EDIT ==================== -->
+<div id="studioPartEditModal" class="modal-backdrop" style="z-index:267;" onclick="if(event.target===this) closeStudioPartEditModal()">
+  <div class="modal-box" style="max-width:460px;">
+    <div class="modal-header">
+      <h3>✏️ スタジオのパーツを編集</h3>
+      <button type="button" class="modal-close-btn" onclick="closeStudioPartEditModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
+    </div>
+    <div style="margin-bottom:9px;">
+      <label style="font-size:0.74rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">カテゴリ</label>
+      <div id="studioPartEditCatPills" class="parts-cat-pills"></div>
+    </div>
+    <div style="margin-bottom:9px;">
+      <label for="studioPartEditTextEn" style="font-size:0.74rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">英語パーツ本文（必須）</label>
+      <textarea id="studioPartEditTextEn" class="form-textarea" style="min-height:66px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;"></textarea>
+    </div>
+    <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+      <button type="button" class="btn btn-outline btn-xs" onclick="regenStudioPartJa(this)">🔄 日本語訳を再生成 (Gemini)</button>
+    </div>
+    <div style="margin-bottom:9px;">
+      <label for="studioPartEditSummaryJa" style="font-size:0.74rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">日本語タイトル</label>
+      <input type="text" id="studioPartEditSummaryJa" class="form-input">
+    </div>
+    <div style="margin-bottom:12px;">
+      <label for="studioPartEditDetailJa" style="font-size:0.74rem; font-weight:700; color:#93c5fd; display:block; margin-bottom:4px;">日本語解説</label>
+      <textarea id="studioPartEditDetailJa" class="form-textarea" style="min-height:52px;"></textarea>
+    </div>
+    <div class="btn-grid-2">
+      <button type="button" class="btn btn-outline" onclick="closeStudioPartEditModal()">キャンセル</button>
+      <button type="button" class="btn btn-primary" onclick="saveStudioPartEdit()">反映する</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: PARTS VAULT PICKER OVERLAY ==================== -->
+<div id="partsVaultPickerModal" class="modal-backdrop" style="z-index:268;" onclick="if(event.target===this) closePartsVaultPicker()">
+  <div class="modal-box" style="max-width:500px;">
+    <div class="modal-header">
+      <h3 id="partsVaultPickerTitle">🧩 パーツ庫から選択</h3>
+      <button type="button" class="modal-close-btn" onclick="closePartsVaultPicker()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
+    </div>
+    <div id="partsVaultPickerSub" style="font-size:0.73rem; color:#94a3b8; margin-bottom:8px;"></div>
+    <div class="search-box" style="margin-bottom:8px;">
+      <input type="text" id="partsVaultPickerSearch" placeholder="パーツを検索…" oninput="renderPartsVaultPickerList()">
+    </div>
+    <div id="partsVaultPickerCatBar" class="parts-cat-pills" style="margin-bottom:8px;"></div>
+    <div id="partsVaultPickerList" class="parts-picker-list"></div>
   </div>
 </div>
 
@@ -15628,14 +16476,18 @@ body.modal-scroll-locked {
                   <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('outfit_rewrite', 'inpaint')">✂️ 衣装書き換え</button>
                   <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('blend_finish', 'inpaint')">🪄 馴染ませ仕上げ</button>
                 </div>
-                <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 写真集シーン別 LoRA＋PuLID プリセット（NSFW OFF・Steps 25・3段OFF／PuLIDモード維持）</div>
+                <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 シーン別 LoRA＋PuLID プリセット（全10種・NSFW OFF・Steps 25／PuLIDモード維持）</div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="inpaint">
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'inpaint')">🏖️ 表紙・バストアップ</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'inpaint')">👤 顔アップ・超寄り</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'inpaint')">🛏️ 朝ベッド・シアー</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'inpaint')">🏊 プール・全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'inpaint')">🔥 グラビア攻め・体型</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'inpaint')">🌅 夕暮れ・濡れ髪</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'inpaint')">🌙 ナイトプール</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'inpaint')">👗 着衣・ワンピ全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'inpaint')">☕ 私服・街撮り中景</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'inpaint')">✨ 基準顔づくり(3段ON)</button>
 </div>
 
 
@@ -17524,6 +18376,7 @@ function loadSettings() {
     const pv = JSON.parse(safeGetLS('sc_promptVault', '[]'));
     appState.promptVault = sanitizePromptVaultList(pv);
   } catch (e) { appState.promptVault = []; }
+  if (typeof loadPromptPartsVault === 'function') loadPromptPartsVault();
   appState.genCount = parseInt(safeGetLS('sc_genCount', '0'), 10) || 0;
   appState.estCost = parseFloat(safeGetLS('sc_estCost', '0')) || 0;
 
@@ -23428,7 +24281,9 @@ function buildPromptParts(options = {}) {
         enabled: on,
         removable: true,
         aiSuggested: !enh.fromVaultDecompose,
-        fromVaultDecompose: !!enh.fromVaultDecompose
+        fromVaultDecompose: !!enh.fromVaultDecompose,
+        fromPartsVault: !!enh.fromPartsVault,
+        isModified: !!enh.isModified
       });
     });
   }
@@ -24016,6 +24871,7 @@ function renderPromptSubtractionPanel(partsResult = null) {
   const countEl = document.getElementById('promptSubCountBadge');
   const resetBtn = document.getElementById('resetPromptSubtractionBtn');
   const exclUiBtn = document.getElementById('excludeAllUiOptionsBtn');
+  const reconcileBtn = document.getElementById('reconcileStudioPartsBtn');
   const finalTextEl = document.getElementById('finalComposedPromptText');
   const finalCharEl = document.getElementById('finalComposedCharCount');
   if (!listEl) return;
@@ -24045,6 +24901,7 @@ function renderPromptSubtractionPanel(partsResult = null) {
     if (countEl) countEl.textContent = 'スキップ中';
     if (resetBtn) resetBtn.style.display = 'none';
     if (exclUiBtn) exclUiBtn.style.display = 'none';
+    if (reconcileBtn) reconcileBtn.style.display = 'none';
     listEl.innerHTML = `<div class="prompt-sub-empty">📄「英語欄の本文のみ送信」モード中のため、AI補完パーツ・チップ・表現モード・補正はスキップされています。<br><button type="button" class="btn btn-outline btn-xs" style="margin-top:6px;" onclick="setEnglishPromptComposeMode('compose')">🎛️ パーツ＋UI合成モードへ切替</button></div>`;
     return;
   }
@@ -24063,6 +24920,10 @@ function renderPromptSubtractionPanel(partsResult = null) {
   if (exclUiBtn) {
     exclUiBtn.style.display = activeUiCount > 0 ? 'inline-flex' : 'none';
   }
+  const activeAiEnhCount = items.filter(p => p.enabled && p.category === 'ai_enh').length;
+  if (reconcileBtn) {
+    reconcileBtn.style.display = activeAiEnhCount > 0 ? 'inline-flex' : 'none';
+  }
 
   if (!items.length) {
     listEl.innerHTML = `<div class="prompt-sub-empty">「✨ 最適化して英語化」や「🧩 分解」を押すか、チップ・表現モード・補正を選ぶと、ここに最終送信パーツが日本語解説付きで並びます（不要な項目をワンタップで除外できます）</div>`;
@@ -24073,11 +24934,27 @@ function renderPromptSubtractionPanel(partsResult = null) {
   listEl.innerHTML = items.map(p => {
     const safeKey = escapeHtml(p.key).replace(/'/g, '&#39;');
     const isExp = expandedSet.has(p.key);
-    const badgeHtml = p.fromVaultDecompose
+    const modBadgeHtml = p.isModified
+      ? `<span class="prompt-part-modified-badge" title="バリエーション調整や手動編集で改変されたパーツ">✏️ 改変</span>`
+      : '';
+    const pvBadgeHtml = p.fromPartsVault
+      ? `<span class="prompt-part-from-pv-badge" title="パーツ庫から追加・差し替えされたパーツ">🧩 パーツ庫</span>`
+      : '';
+    const badgeHtml = (p.fromVaultDecompose
       ? `<span class="ai-suggest-tag" style="background:rgba(16,185,129,0.2);color:#6ee7b7;border-color:rgba(52,211,153,0.4);">🧩分解パーツ</span>`
-      : (p.aiSuggested ? `<span class="ai-suggest-tag">✨AI提案</span>` : '');
+      : (p.aiSuggested ? `<span class="ai-suggest-tag">✨AI提案</span>` : '')) + pvBadgeHtml + modBadgeHtml;
     const detailHtml = p.detailJa
       ? `<div class="prompt-part-ja">${escapeHtml(p.detailJa)}</div>`
+      : '';
+    const isAiEnhCard = p.category === 'ai_enh' && !!p.enhId;
+    const safeEnhId = isAiEnhCard ? escapeAttr(p.enhId) : '';
+    const alreadyInParts = isAiEnhCard && typeof isDuplicatePartInVault === 'function' && isDuplicatePartInVault(p.textEn);
+    const aiEnhMiniActionsHtml = isAiEnhCard
+      ? `<div class="prompt-part-mini-actions" onclick="event.stopPropagation();">
+          <button type="button" class="prompt-part-mini-btn" onclick="openStudioPartSwapPicker('${safeEnhId}')" title="同カテゴリのパーツ庫候補から即差し替え（API待機なし）">🔄 差替</button>
+          <button type="button" class="prompt-part-mini-btn ${alreadyInParts ? 'is-saved' : ''}" onclick="saveStudioPartToPartsVault('${safeEnhId}')" title="このパーツをパーツ庫へ保存">${alreadyInParts ? '✓ 保管済' : '💾 保管'}</button>
+          <button type="button" class="prompt-part-mini-btn" onclick="openStudioPartEditModal('${safeEnhId}')" title="英語本文・日本語タイトルを編集">✏️ 編集</button>
+        </div>`
       : '';
     const expandBtnHtml = p.textEn
       ? `<button type="button" class="prompt-part-expand-btn" onclick="event.stopPropagation(); togglePromptPartExpand('${safeKey}')" title="実際に送信される英語全文と日本語解説を展開">${isExp ? '▲ 閉じる' : '▼ 全文'}</button>`
@@ -24095,6 +24972,7 @@ function renderPromptSubtractionPanel(partsResult = null) {
           </div>
           ${detailHtml}
           <div class="prompt-part-en" onclick="event.stopPropagation(); togglePromptPartExpand('${safeKey}')" title="タップして英語全文を展開／折りたたみ">${escapeHtml(p.textEn)}</div>
+          ${aiEnhMiniActionsHtml}
         </div>
         <div class="prompt-part-actions-col">
           ${toggleHtml}
@@ -32885,7 +33763,9 @@ function sanitizeVaultDecomposed(raw) {
         detailJa: String(e.detailJa || e.summaryJa || '').trim().slice(0, 200),
         textEn,
         enabled: e.enabled !== false,
-        fromVaultDecompose: true
+        fromVaultDecompose: true,
+        fromPartsVault: !!e.fromPartsVault,
+        isModified: !!e.isModified
       };
     })
     .filter(Boolean);
@@ -32947,6 +33827,7 @@ function renderPromptVault() {
   const list = Array.isArray(appState.promptVault) ? appState.promptVault : [];
   const countEl = document.getElementById('vaultCountBadge');
   if (countEl) countEl.textContent = `${list.length}件`;
+  if (typeof updateVaultModeCounts === 'function') updateVaultModeCounts();
 
   const tagBar = document.getElementById('vaultTagFilterBar');
   if (tagBar) {
@@ -33003,8 +33884,36 @@ function renderPromptVault() {
       : null;
     const displayPrompt = hasVariants ? (item.variants[activeTab] || item.promptEn) : item.promptEn;
     const hasDecomposed = !!(item.decomposed && Array.isArray(item.decomposed.enhancements) && item.decomposed.enhancements.length > 0);
-    const decomposedBadgeHtml = hasDecomposed ? `<span class="vault-decomposed-badge" title="ベース本文＋装飾パーツに分解済み（適用時に即ON/OFF可）">🧩 分解済 (${item.decomposed.enhancements.length})</span>` : '';
+    const isDecOpen = hasDecomposed && typeof _expandedVaultDecomposedIds !== 'undefined' && _expandedVaultDecomposedIds.has(item.id);
+    const decomposedBadgeHtml = hasDecomposed
+      ? `<button type="button" class="vault-decomposed-badge is-btn ${isDecOpen ? 'is-open' : ''}" onclick="toggleVaultCardDecomposed('${escapeAttr(item.id)}')" title="タップして分解パーツ一覧を開閉・パーツ庫へ保存">🧩 分解済 (${item.decomposed.enhancements.length}) ${isDecOpen ? '▲' : '▼'}</button>`
+      : `<button type="button" class="vault-decompose-inline-btn" onclick="decomposeVaultItemInPlace('${escapeAttr(item.id)}', this)" title="保管庫内でベース本文＋装飾パーツへ分解・キャッシュ">🧩 分解</button>`;
     const variantBadgeHtml = (hasVariants ? '<span class="vault-4prov-badge">✨ 4種対応</span>' : '') + decomposedBadgeHtml;
+    const decPanelHtml = isDecOpen
+      ? `<div class="vault-card-dec-panel">
+          <div class="vault-card-dec-base">
+            <div class="vault-card-dec-base-label">📌 ベース本文（核となる被写体・基本シーン）</div>
+            <div class="vault-card-dec-base-en">${escapeHtml(item.decomposed.baseEnglish || '')}</div>
+            ${item.decomposed.baseJapanese ? `<div class="vault-card-dec-base-ja">🇯🇵 ${escapeHtml(item.decomposed.baseJapanese)}</div>` : ''}
+          </div>
+          <div class="vault-card-dec-parts-list">
+            ${(item.decomposed.enhancements || []).map((ep, pIdx) => {
+              const saved = typeof isDuplicatePartInVault === 'function' && isDuplicatePartInVault(ep.textEn);
+              return `<div class="vault-card-dec-part">
+                <div class="vault-card-dec-part-main">
+                  <div class="vault-card-dec-part-top">
+                    <span class="vault-card-dec-part-cat">${escapeHtml(typeof mapToStandardPartCategory === 'function' ? mapToStandardPartCategory(ep.categoryJa) : (ep.categoryJa || 'パーツ'))}</span>
+                    <span class="vault-card-dec-part-title">${escapeHtml(ep.summaryJa || '')}</span>
+                  </div>
+                  ${ep.detailJa ? `<div class="vault-card-dec-part-ja">${escapeHtml(ep.detailJa)}</div>` : ''}
+                  <div class="vault-card-dec-part-en">${escapeHtml(ep.textEn || '')}</div>
+                </div>
+                <button type="button" class="vault-save-part-btn ${saved ? 'is-saved' : ''}" onclick="saveVaultCardPartToPartsVault('${escapeAttr(item.id)}', ${pIdx})">${saved ? '✓ 保管済' : '💾 パーツ庫へ保存'}</button>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`
+      : '';
     const variantTabsHtml = hasVariants
       ? `<div class="vault-card-variant-tabs">${VAULT_VARIANT_KEYS.map(k => {
           const shortLbl = { flux: 'FLUX', gemini: 'Gemini', alibaba: 'Alibaba', general: '汎用' }[k];
@@ -33065,6 +33974,7 @@ function renderPromptVault() {
         </div>
         ${tagsHtml}
         ${rpBadgesHtml}
+        ${decPanelHtml}
         ${sourceMemoHtml}
         ${variantTabsHtml}
         <div class="resizable-prompt-wrap">
@@ -33628,6 +34538,18 @@ function openPromptVaultModal(editId = null, prefill = null) {
         ? sanitizeVaultRunpodParams(prefill.runpodParams)
         : captureCurrentRunpodParams((prefill && prefill.sourceScreen) || 'studio'));
   populateVaultModalRunpodEditor(initialRp, defaultRpEnabled);
+  const initialDecSrc = existing ? existing.decomposed : (prefill && prefill.decomposed ? prefill.decomposed : null);
+  const cleanInitialDec = initialDecSrc ? sanitizeVaultDecomposed(initialDecSrc) : null;
+  vaultModalDecomposedDraft = cleanInitialDec
+    ? {
+        ...cleanInitialDec,
+        enhancements: cleanInitialDec.enhancements.map(e => ({ ...e })),
+        _syncToBody: true
+      }
+    : null;
+  const decDetailsEl = document.getElementById('vaultModalDecomposedDetails');
+  if (decDetailsEl) decDetailsEl.open = false;
+  if (typeof renderVaultModalDecomposedEditor === 'function') renderVaultModalDecomposedEditor();
   renderVaultQuickTagButtons();
   const modalEl = document.getElementById('promptVaultModal');
   modalEl?.classList.add('open');
@@ -33750,6 +34672,7 @@ function closePromptVaultModal() {
   appState.editingVaultId = null;
   vaultModalVariantDraft = null;
   vaultModalJaVariantDraft = null;
+  vaultModalDecomposedDraft = null;
 }
 
 function savePromptVaultFromModal() {
@@ -33784,6 +34707,31 @@ function savePromptVaultFromModal() {
   const runpodParams = readVaultModalRunpodParams();
   const now = Date.now();
 
+  let finalDecomposed = null;
+  if (vaultModalDecomposedDraft) {
+    const syncToggleEl = document.getElementById('vaultModalSyncDecomposedToggle');
+    const shouldSyncBody = syncToggleEl ? !!syncToggleEl.checked : (vaultModalDecomposedDraft._syncToBody !== false);
+    const cleanedDraft = sanitizeVaultDecomposed({
+      ...vaultModalDecomposedDraft,
+      updatedAt: now
+    });
+    if (cleanedDraft) {
+      if (shouldSyncBody && typeof combineDecomposedPartsToPrompt === 'function') {
+        const combinedEn = combineDecomposedPartsToPrompt(cleanedDraft);
+        if (combinedEn) {
+          promptEn = combinedEn;
+          if (cleanVariants && vaultModalActiveTab) {
+            cleanVariants[vaultModalActiveTab] = combinedEn;
+          }
+          cleanedDraft.sourceHash = computePromptSourceHash(combinedEn);
+        }
+      } else {
+        cleanedDraft.sourceHash = computePromptSourceHash(promptEn);
+      }
+      finalDecomposed = cleanedDraft;
+    }
+  }
+
   if (appState.editingVaultId) {
     const target = (appState.promptVault || []).find(x => x.id === appState.editingVaultId);
     if (target) {
@@ -33795,6 +34743,7 @@ function savePromptVaultFromModal() {
       target.sourceMemo = sourceMemo;
       target.tags = tags;
       target.runpodParams = runpodParams || null;
+      target.decomposed = finalDecomposed;
       target.updatedAt = now;
     }
     showToast(`「${title}」を更新しました`);
@@ -33809,6 +34758,7 @@ function savePromptVaultFromModal() {
       sourceMemo,
       tags,
       runpodParams: runpodParams || null,
+      decomposed: finalDecomposed,
       createdAt: now,
       updatedAt: now
     };
@@ -33868,11 +34818,26 @@ function openPromptVaultFromStudio() {
     ? titleSeed.slice(0, 24) + (titleSeed.length > 24 ? '…' : '')
     : (appState.generatedFilenameBase || (composedEn || baseEn).slice(0, 28));
 
+  let studioDecomposed = null;
+  if (partsRes.mode === 'compose' && baseEn && Array.isArray(appState.aiEnhancements) && appState.aiEnhancements.length > 0) {
+    const activeEnhs = appState.aiEnhancements.filter(e => e && e.enabled !== false && e.textEn);
+    if (activeEnhs.length > 0) {
+      studioDecomposed = sanitizeVaultDecomposed({
+        sourceHash: computePromptSourceHash(composedEn || baseEn),
+        baseEnglish: baseEn,
+        baseJapanese: baseJa,
+        enhancements: activeEnhs.map(e => ({ ...e, enabled: true, fromVaultDecompose: true })),
+        updatedAt: Date.now()
+      });
+    }
+  }
+
   openPromptVaultModal(null, {
     title: autoTitle,
     promptEn: composedEn || baseEn || rawJa,
     memoJa: combinedMemoJa,
-    tags
+    tags,
+    decomposed: studioDecomposed
   });
 }
 
@@ -34032,6 +34997,7 @@ function exportBackupJson() {
     stampFlowUrl: appState.stampFlowUrl,
     lingoFlowUrl: appState.lingoFlowUrl || '',
     promptVault: appState.promptVault || [],
+    promptPartsVault: appState.promptPartsVault || [],
     devToolOrder: loadDevToolOrder(),
     dismissedTips: loadDismissedTips(),
     inpaintStrictMask: appState.inpaintStrictMask !== false,
@@ -34199,6 +35165,13 @@ async function importBackupJson(event) {
       const existingMap = new Map((appState.promptVault || []).map(x => [x.id, x]));
       incomingVault.forEach(item => existingMap.set(item.id, item));
       appState.promptVault = Array.from(existingMap.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    }
+    if (Array.isArray(data.promptPartsVault)) {
+      const incomingParts = sanitizePromptPartsVaultList(data.promptPartsVault);
+      const merged = sanitizePromptPartsVaultList([...(appState.promptPartsVault || []), ...incomingParts]);
+      appState.promptPartsVault = merged;
+      savePromptPartsVault();
+      if (typeof renderPartsVault === 'function') renderPartsVault();
     }
     if (Array.isArray(data.devToolOrder)) {
       const restoredOrder = saveDevToolOrder(data.devToolOrder);
@@ -49342,6 +50315,8 @@ const PROMPT_BOX_LS_KEY_MAP = {
   tpl_en: 'sf_tpl_en_height',
   tpl_ja: 'sf_tpl_ja_height',
   variant_preview: 'sf_variant_preview_height',
+  variant_ja: 'sf_variant_ja_height',
+  variant_free_global: 'sf_variant_free_global_height',
   tweak_en: 'sf_tweak_en_height',
   tweak_ja: 'sf_tweak_ja_height',
   inpaint_en: 'sf_inpaint_en_height',
@@ -49351,7 +50326,7 @@ const PROMPT_BOX_LS_KEY_MAP = {
 };
 
 function getPromptBoxMaxClampHeight(key) {
-  if (key === 'variant_preview' || key === 'tweak_ja' || key === 'inpaint_ja' || key === 'refine_ja' || key === 'studio_en_ja') {
+  if (key === 'variant_preview' || key === 'variant_ja' || key === 'variant_free_global' || key === 'tweak_ja' || key === 'inpaint_ja' || key === 'refine_ja' || key === 'studio_en_ja') {
     return 360;
   }
   return PROMPT_BOX_MAX_CLAMP_HEIGHT;
@@ -53754,7 +54729,7 @@ async function runPngRestoreImport() {
 }
 
 // ============================================================================
-// PART B: SCENE-SPECIFIC LORA/PULID PRESETS & PHOTOBOOK VARIATION SWITCHER
+// PART B: SCENE-SPECIFIC LORA/PULID PRESETS (10) & VARIATION REWRITE ENGINE
 // ============================================================================
 const SCENE_RUNPOD_PRESETS = {
   scene_cover_bust: {
@@ -53770,6 +54745,20 @@ const SCENE_RUNPOD_PRESETS = {
     pulidStartAt: 0.15,
     pulidEndAt: 0.65,
     pulidGuidance: 2.2
+  },
+  scene_face_closeup: {
+    id: 'scene_face_closeup',
+    label: '👤 顔アップ・超寄り',
+    steps: 25,
+    guidance: 2.1,
+    lora1: 0.45,
+    lora2: 0.40,
+    lora3: 0.00,
+    lora1AutoTrigger: false,
+    pulidWeight: 0.58,
+    pulidStartAt: 0.15,
+    pulidEndAt: 0.60,
+    pulidGuidance: 2.1
   },
   scene_morning_sheer: {
     id: 'scene_morning_sheer',
@@ -53795,6 +54784,20 @@ const SCENE_RUNPOD_PRESETS = {
     lora3: 0.00,
     lora1AutoTrigger: false,
     pulidWeight: 0.78,
+    pulidStartAt: 0.10,
+    pulidEndAt: 0.70,
+    pulidGuidance: 2.2
+  },
+  scene_gravure_body: {
+    id: 'scene_gravure_body',
+    label: '🔥 グラビア攻め・体型',
+    steps: 25,
+    guidance: 2.2,
+    lora1: 0.75,
+    lora2: 0.25,
+    lora3: 0.00,
+    lora1AutoTrigger: false,
+    pulidWeight: 0.75,
     pulidStartAt: 0.10,
     pulidEndAt: 0.70,
     pulidGuidance: 2.2
@@ -53840,6 +54843,31 @@ const SCENE_RUNPOD_PRESETS = {
     pulidStartAt: 0.10,
     pulidEndAt: 0.70,
     pulidGuidance: 2.3
+  },
+  scene_casual_street: {
+    id: 'scene_casual_street',
+    label: '☕ 私服・街撮り中景',
+    steps: 25,
+    guidance: 2.4,
+    lora1: 0.25,
+    lora2: 0.45,
+    lora3: 0.00,
+    lora1AutoTrigger: false,
+    pulidWeight: 0.65,
+    pulidStartAt: 0.15,
+    pulidEndAt: 0.65,
+    pulidGuidance: 2.2
+  },
+  scene_base_face_3rd: {
+    id: 'scene_base_face_3rd',
+    label: '✨ 基準顔づくり(3段ON)',
+    steps: 25,
+    guidance: 2.2,
+    lora1: 0.55,
+    lora2: 0.35,
+    lora3: 0.25,
+    lora1AutoTrigger: false,
+    keepPulid: true
   }
 };
 
@@ -53852,14 +54880,16 @@ function buildRunpodParamsFromScenePreset(p) {
     loras: [
       { enabled: p.lora1 > 0, weight: p.lora1 },
       { enabled: p.lora2 > 0, weight: p.lora2 },
-      { enabled: false, weight: 0.00 }
+      { enabled: p.lora3 > 0, weight: p.lora3 }
     ],
-    pulid: {
-      weight: p.pulidWeight,
-      startAt: p.pulidStartAt,
-      endAt: p.pulidEndAt,
-      guidance: p.pulidGuidance
-    }
+    pulid: p.keepPulid
+      ? null
+      : {
+          weight: p.pulidWeight,
+          startAt: p.pulidStartAt,
+          endAt: p.pulidEndAt,
+          guidance: p.pulidGuidance
+        }
   };
 }
 
@@ -53882,27 +54912,29 @@ function applySceneRunpodPreset(presetId, targetContext = 'studio') {
     setVal('vaultRpLora1Weight', p.lora1.toFixed(2));
     setChk('vaultRpLora2Toggle', p.lora2 > 0);
     setVal('vaultRpLora2Weight', p.lora2.toFixed(2));
-    setChk('vaultRpLora3Toggle', false);
-    setVal('vaultRpLora3Weight', '0.00');
+    setChk('vaultRpLora3Toggle', p.lora3 > 0);
+    setVal('vaultRpLora3Weight', p.lora3.toFixed(2));
     setChk('vaultRpLora1TriggerToggle', false);
-    setChk('vaultRpSavePulidToggle', true);
-    if (typeof onVaultRpSavePulidToggle === 'function') onVaultRpSavePulidToggle(true);
-    setVal('vaultRpPulidWeight', p.pulidWeight.toFixed(2));
-    setVal('vaultRpPulidStartAt', p.pulidStartAt.toFixed(2));
-    setVal('vaultRpPulidEndAt', p.pulidEndAt.toFixed(2));
-    setVal('vaultRpPulidGuidance', p.pulidGuidance.toFixed(1));
+    if (!p.keepPulid) {
+      setChk('vaultRpSavePulidToggle', true);
+      if (typeof onVaultRpSavePulidToggle === 'function') onVaultRpSavePulidToggle(true);
+      setVal('vaultRpPulidWeight', p.pulidWeight.toFixed(2));
+      setVal('vaultRpPulidStartAt', p.pulidStartAt.toFixed(2));
+      setVal('vaultRpPulidEndAt', p.pulidEndAt.toFixed(2));
+      setVal('vaultRpPulidGuidance', p.pulidGuidance.toFixed(1));
+    }
     if (typeof updateVaultModalRunpodSummary === 'function') updateVaultModalRunpodSummary();
-    showToast(`${p.label} を保管庫フォームにセットしました`);
+    showToast(`${p.label} を保管庫フォームにセットしました${p.keepPulid ? '（PuLID数値は維持）' : ''}`);
     return;
   }
 
-  // 2) Variation Sheet context: set override RunPod/PuLID params for live synthesis
+  // 2) Variation Sheet context: set override RunPod/PuLID params
   if (targetContext === 'variation') {
     vaultVarState.scenePresetId = presetId;
     vaultVarState.overrideRunpodParams = buildRunpodParamsFromScenePreset(p);
     renderVaultVariationPreviewAndSummary();
     highlightVariationScenePresetChip(presetId);
-    showToast(`${p.label} のLoRA＋PuLID設定をバリエーションにセットしました`);
+    showToast(`${p.label} のLoRA${p.keepPulid ? '（3段ON・PuLID維持）' : '＋PuLID'}設定をバリエーションにセットしました`);
     return;
   }
 
@@ -53914,12 +54946,14 @@ function applySceneRunpodPreset(presetId, targetContext = 'studio') {
   appState.runpodLora1TriggerEnabled = false;
   appState.runpodLora2Enabled = p.lora2 > 0;
   appState.runpodLora2Strength = p.lora2;
-  appState.runpodLora3Enabled = false;
-  appState.runpodLora3Strength = 0.00;
-  appState.runpodPulidWeight = p.pulidWeight;
-  appState.runpodPulidStartAt = p.pulidStartAt;
-  appState.runpodPulidEndAt = p.pulidEndAt;
-  appState.runpodPulidGuidance = p.pulidGuidance;
+  appState.runpodLora3Enabled = p.lora3 > 0;
+  appState.runpodLora3Strength = p.lora3;
+  if (!p.keepPulid) {
+    appState.runpodPulidWeight = p.pulidWeight;
+    appState.runpodPulidStartAt = p.pulidStartAt;
+    appState.runpodPulidEndAt = p.pulidEndAt;
+    appState.runpodPulidGuidance = p.pulidGuidance;
+  }
 
   if (typeof syncOptimizedEnglishPromptForRunpodLora === 'function') syncOptimizedEnglishPromptForRunpodLora();
   if (typeof syncRunpodParamInputsUI === 'function') syncRunpodParamInputsUI();
@@ -53927,151 +54961,179 @@ function applySceneRunpodPreset(presetId, targetContext = 'studio') {
   if (typeof updatePromptPreview === 'function') updatePromptPreview();
   if (typeof saveMeta === 'function') saveMeta();
 
-  showToast(`${p.label} を適用しました（1段 ${p.lora1.toFixed(2)} / 2段 ${p.lora2.toFixed(2)} / G ${p.guidance.toFixed(1)} / PuLID W:${p.pulidWeight.toFixed(2)} ${p.pulidStartAt.toFixed(2)}-${p.pulidEndAt.toFixed(2)} PG:${p.pulidGuidance.toFixed(1)}）`);
+  const l3Txt = p.lora3 > 0 ? p.lora3.toFixed(2) : 'OFF';
+  const pulidTxt = p.keepPulid
+    ? 'PuLID 維持'
+    : `PuLID W:${p.pulidWeight.toFixed(2)} ${p.pulidStartAt.toFixed(2)}-${p.pulidEndAt.toFixed(2)} PG:${p.pulidGuidance.toFixed(1)}`;
+  showToast(`${p.label} を適用しました（1段 ${p.lora1.toFixed(2)} / 2段 ${p.lora2.toFixed(2)} / 3段 ${l3Txt} / G ${p.guidance.toFixed(1)} / ${pulidTxt}）`);
 }
+
+const VAULT_VAR_DIST_LINKS = {
+  full: { pulidWeight: 0.78, pulidStartAt: 0.10, pulidEndAt: 0.70, lora1: 0.70, lora2: 0.25 },
+  mid_long: { pulidWeight: 0.70, pulidStartAt: 0.12, pulidEndAt: 0.68, lora1: 0.65, lora2: 0.30 },
+  mid: { pulidWeight: 0.65, pulidStartAt: 0.15, pulidEndAt: 0.65, lora1: 0.60, lora2: 0.35 },
+  close: { pulidWeight: 0.62, pulidStartAt: 0.15, pulidEndAt: 0.65, lora1: 0.55, lora2: 0.35 },
+  ultra_close: { pulidWeight: 0.58, pulidStartAt: 0.15, pulidEndAt: 0.60, lora1: 0.45, lora2: 0.40 }
+};
 
 const VAULT_VARIATION_SCHEMA = {
   distance: [
-    {
-      id: '',
-      label: '変更なし',
-      en: '',
-      link: null
-    },
-    {
-      id: 'full_body',
-      label: '全身（引き）',
-      en: 'full-body shot',
-      link: { pulidWeight: 0.78, pulidStartAt: 0.10, pulidEndAt: 0.70, lora1: 0.70, lora2: 0.25, lora3: 0.00 }
-    },
-    {
-      id: 'knees_up',
-      label: '膝上（中遠景）',
-      en: 'medium-full shot framed from the knees up',
-      link: { pulidWeight: 0.70, pulidStartAt: 0.12, pulidEndAt: 0.68, lora1: 0.65, lora2: 0.30, lora3: 0.00 }
-    },
-    {
-      id: 'waist_up',
-      label: '腰上（中景）',
-      en: 'waist-up framing',
-      link: { pulidWeight: 0.65, pulidStartAt: 0.15, pulidEndAt: 0.65, lora1: 0.60, lora2: 0.35, lora3: 0.00 }
-    },
-    {
-      id: 'chest_up',
-      label: '胸上（寄り）',
-      en: 'chest-up portrait',
-      link: { pulidWeight: 0.62, pulidStartAt: 0.15, pulidEndAt: 0.65, lora1: 0.55, lora2: 0.35, lora3: 0.00 }
-    },
-    {
-      id: 'close_up',
-      label: '顔アップ（超寄り）',
-      en: 'close-up portrait',
-      link: { pulidWeight: 0.60, pulidStartAt: 0.15, pulidEndAt: 0.60, lora1: 0.50, lora2: 0.40, lora3: 0.00 }
-    }
+    { id: '', label: '変更なし', phrase: '', group: '', link: null },
+    // full (5)
+    { id: 'full_front', label: '全身（正面引き）', phrase: 'full-body front shot', group: 'full', link: VAULT_VAR_DIST_LINKS.full },
+    { id: 'full_wide_env', label: '全身（風景広めワイド）', phrase: 'wide full-body environmental shot', group: 'full', link: VAULT_VAR_DIST_LINKS.full },
+    { id: 'full_standing', label: '全身（足元まで立ち姿）', phrase: 'head-to-toe standing full-body shot', group: 'full', link: VAULT_VAR_DIST_LINKS.full },
+    { id: 'full_seated', label: '全身（座り・しゃがみ）', phrase: 'full-body seated composition', group: 'full', link: VAULT_VAR_DIST_LINKS.full },
+    { id: 'full_low_angle', label: 'ローアングル（脚長見上げ）', phrase: 'low-angle full-body shot emphasizing long legs', group: 'full', link: VAULT_VAR_DIST_LINKS.full },
+    // mid_long (5)
+    { id: 'midlong_knee_up', label: '膝上（中遠景）', phrase: 'medium-full shot framed from the knees up', group: 'mid_long', link: VAULT_VAR_DIST_LINKS.mid_long },
+    { id: 'midlong_thigh_up', label: '腿上（ミディアムロング）', phrase: 'thigh-up medium shot', group: 'mid_long', link: VAULT_VAR_DIST_LINKS.mid_long },
+    { id: 'midlong_back_look', label: '背中越し振り返り', phrase: 'three-quarter back view looking over shoulder', group: 'mid_long', link: VAULT_VAR_DIST_LINKS.mid_long },
+    { id: 'midlong_rule_thirds', label: '三分割構図（余白あり）', phrase: 'rule-of-thirds composition with natural breathing space', group: 'mid_long', link: VAULT_VAR_DIST_LINKS.mid_long },
+    { id: 'midlong_frame_window', label: '窓枠・額縁構図', phrase: 'framed naturally through doorway or foreground window', group: 'mid_long', link: VAULT_VAR_DIST_LINKS.mid_long },
+    // mid (5)
+    { id: 'mid_waist_up', label: '腰上（中景）', phrase: 'waist-up framing', group: 'mid', link: VAULT_VAR_DIST_LINKS.mid },
+    { id: 'mid_high_angle', label: 'ハイアングル（俯瞰）', phrase: 'gentle high-angle shot looking slightly down', group: 'mid', link: VAULT_VAR_DIST_LINKS.mid },
+    { id: 'mid_mirror', label: '鏡越しショット', phrase: 'mirror reflection portrait composition', group: 'mid', link: VAULT_VAR_DIST_LINKS.mid },
+    { id: 'mid_centered', label: '日の丸構図（中央強調）', phrase: 'centered symmetrical portrait framing', group: 'mid', link: VAULT_VAR_DIST_LINKS.mid },
+    { id: 'mid_dutch', label: '斜め構図（ダイナミック）', phrase: 'subtle tilted dutch-angle editorial framing', group: 'mid', link: VAULT_VAR_DIST_LINKS.mid },
+    // close (3)
+    { id: 'close_chest_up', label: '胸上（寄り）', phrase: 'chest-up portrait', group: 'close', link: VAULT_VAR_DIST_LINKS.close },
+    { id: 'close_pov', label: '彼氏目線（至近距離POV）', phrase: 'intimate close POV eye-level perspective', group: 'close', link: VAULT_VAR_DIST_LINKS.close },
+    { id: 'close_fg_bokeh', label: '前ボケ入り構図', phrase: 'foreground bokeh framing with soft blurred leaves or fabric', group: 'close', link: VAULT_VAR_DIST_LINKS.close },
+    // ultra_close (2)
+    { id: 'uclose_shoulders', label: '肩上（クローズアップ）', phrase: 'head-and-shoulders close-up portrait', group: 'ultra_close', link: VAULT_VAR_DIST_LINKS.ultra_close },
+    { id: 'uclose_face', label: '顔アップ（超寄り）', phrase: 'tight close-up facial portrait', group: 'ultra_close', link: VAULT_VAR_DIST_LINKS.ultra_close }
   ],
   expression: [
-    { id: '', label: '変更なし', en: '' },
-    { id: 'royal_smile', label: '王道スマイル', en: 'looking toward the camera with a radiant natural smile' },
-    { id: 'innocent_laugh', label: '無邪気な笑い', en: 'laughing candidly with eyes slightly crinkled' },
-    { id: 'look_away', label: '目線外し', en: 'looking softly away toward the horizon with a serene natural expression' },
-    { id: 'alluring_gaze', label: '大人・吸い込まれる視線', en: 'gazing calmly and alluringly into the lens with softly parted lips' },
-    { id: 'wistful', label: 'アンニュイ', en: 'gentle dreamy wistful gaze toward the camera' },
-    { id: 'over_shoulder_smile', label: '振り返り微笑み', en: 'glancing back over her shoulder toward the camera with a charming smile' },
-    { id: 'shy_smile', label: 'はにかみ笑顔', en: 'shy gentle smile with a slight head tilt' },
-    { id: 'downcast_eyes', label: '伏し目', en: 'eyes gently lowered in a peaceful candid moment' }
+    { id: '', label: '変更なし', phrase: '' },
+    { id: 'exp_classic_smile', label: '王道スマイル', phrase: 'bright warm genuine smile looking directly into the camera' },
+    { id: 'exp_innocent_laugh', label: '無邪気な笑い', phrase: 'playful candid joyful laugh with crinkled happy eyes' },
+    { id: 'exp_shy_smile', label: 'はにかみ笑顔', phrase: 'shy bashful gentle smile with slight warmth' },
+    { id: 'exp_serene_smile', label: '穏やかな微笑み', phrase: 'serene calm subtle closed-mouth smile' },
+    { id: 'exp_gaze_away', label: '目線外し（遠くを見る）', phrase: 'candid off-camera gaze looking thoughtfully into the distance' },
+    { id: 'exp_alluring_gaze', label: '吸い込まれる視線（大人）', phrase: 'deep captivating mature direct gaze into the lens' },
+    { id: 'exp_ennui', label: 'アンニュイ・憂い', phrase: 'soft wistful ennui expression with quiet melancholic charm' },
+    { id: 'exp_glance_back_smile', label: '振り返り微笑み', phrase: 'glancing back over the shoulder with a soft inviting smile' },
+    { id: 'exp_upturned_eyes', label: '上目遣い', phrase: 'gentle upturned eyes gazing softly upward toward the camera' },
+    { id: 'exp_downcast', label: '伏し目', phrase: 'delicate downcast eyes with long eyelashes lowered gracefully' },
+    { id: 'exp_parted_lips', label: '唇を軽く開ける', phrase: 'relaxed expression with lips slightly parted naturally' },
+    { id: 'exp_cool', label: 'クール・澄まし顔', phrase: 'composed cool editorial expression with poised stillness' },
+    { id: 'exp_wink', label: 'ウインク', phrase: 'playful charming wink with a light teasing smile' },
+    { id: 'exp_candid_natural', label: '不意打ち・自然な素顔', phrase: 'unstaged candid natural expression caught mid-moment' },
+    { id: 'exp_sleepy', label: 'まどろみ・眠たげ', phrase: 'soft drowsy morning expression with relaxed heavy-lidded eyes' },
+    { id: 'exp_squint_sun', label: '眩しそうに目を細める', phrase: 'lightly squinting against bright sunlight with a natural smile' },
+    { id: 'exp_shy_sidelong', label: '照れた流し目', phrase: 'shy sidelong glance with a subtle affectionate smile' },
+    { id: 'exp_confident_model', label: '自信あるモデル表情', phrase: 'confident poised fashion-model expression with strong eye contact' },
+    { id: 'exp_affectionate_eyes', label: '甘える潤んだ瞳', phrase: 'soft affectionate glistening eyes looking warmly at the viewer' },
+    { id: 'exp_eyes_closed', label: '静かに目を閉じる', phrase: 'peacefully closed eyes savoring the breeze and warmth' }
   ],
   pose: [
-    { id: '', label: '変更なし', en: '' },
-    { id: 'front', label: '正面', en: 'facing the camera naturally' },
-    { id: 'three_quarter', label: '斜め3/4', en: 'posed in a graceful three-quarter angle' },
-    { id: 'back_glance', label: '見返り', en: 'standing in a three-quarter back view glancing over her shoulder' },
-    { id: 'brush_hair', label: '髪をかき上げる', en: 'gently brushing her long dark hair behind her ear with one hand' },
-    { id: 'hand_hip', label: '片手を腰に', en: 'posing naturally with one hand resting lightly on her hip' },
-    { id: 'knee_sit', label: '膝抱え座り', en: 'sitting gracefully with one knee drawn softly up' },
-    { id: 'reclining', label: '寝そべり・寄りかかり', en: 'reclining relaxed and leaning lightly on one arm' },
-    { id: 'walking', label: '歩きながら', en: 'captured mid-stride walking naturally' }
+    { id: '', label: '変更なし', phrase: '' },
+    { id: 'pose_front_stand', label: '正面立ち', phrase: 'standing naturally facing forward with relaxed posture' },
+    { id: 'pose_three_quarter', label: '斜め3/4（くびれ強調）', phrase: 'three-quarter angled standing pose accentuating a graceful waist curve' },
+    { id: 'pose_back_turn', label: '見返り（背中越し）', phrase: 'standing with back angled toward camera, turning head gracefully over shoulder' },
+    { id: 'pose_brush_hair', label: '髪をかき上げる', phrase: 'one hand gracefully lifting and brushing hair away from the neck' },
+    { id: 'pose_tie_hair', label: '両手で髪をまとめる', phrase: 'both hands raised gently gathering hair behind the head' },
+    { id: 'pose_hand_hip', label: '片手を腰に', phrase: 'relaxed confident stance with one hand resting lightly on the hip' },
+    { id: 'pose_hands_behind_head', label: '両手を頭の後ろに', phrase: 'both hands resting behind the head in an open relaxed stretch' },
+    { id: 'pose_touch_collarbone', label: '鎖骨・首元に手を添える', phrase: 'delicate fingertips resting gently near the collarbone and neck' },
+    { id: 'pose_touch_cheek', label: '頬・顎に手を添える', phrase: 'hand resting softly against cheek and chin in an intimate pose' },
+    { id: 'pose_arms_stretch', label: '腕を上げて背伸び', phrase: 'arms lifted upward in a natural sunlit morning stretch' },
+    { id: 'pose_walk_lookback', label: '歩きながら振り返る', phrase: 'caught mid-stride walking forward while glancing back toward camera' },
+    { id: 'pose_hug_knees', label: '膝抱え座り', phrase: 'seated softly with arms wrapped around drawn-up knees' },
+    { id: 'pose_side_sit', label: '横座り', phrase: 'seated gracefully sideways with legs tucked neatly to one side' },
+    { id: 'pose_crossed_legs', label: '脚を組んで座る', phrase: 'seated elegantly with legs crossed and relaxed upright posture' },
+    { id: 'pose_lean_railing', label: '手すりに寄りかかる', phrase: 'leaning casually against a balcony or poolside railing' },
+    { id: 'pose_lean_wall', label: '壁に背中を預ける', phrase: 'leaning back relaxed against a sunlit textured wall' },
+    { id: 'pose_prone_elbows', label: 'うつ伏せ・肘をつく', phrase: 'lying prone propped comfortably on elbows facing camera' },
+    { id: 'pose_recline_back', label: '仰向け・寝そべり', phrase: 'reclining gently on her back in a relaxed natural lounge pose' },
+    { id: 'pose_crouch_camera', label: 'しゃがんでカメラを見る', phrase: 'crouching down naturally while looking up into the camera' },
+    { id: 'pose_lean_forward', label: '少し前かがみ（デコルテ強調）', phrase: 'leaning slightly forward toward the lens emphasizing collarbone and neckline' }
   ],
   lighting: [
-    { id: '', label: '変更なし', en: '' },
-    { id: 'morning', label: '朝の光', en: 'warm soft early morning sunlight streaming gently' },
-    { id: 'midday', label: '真昼の南国光', en: 'bright crisp midday tropical sunlight' },
-    { id: 'dappled', label: '木陰のまだら光', en: 'soft dappled sunlight filtering through palm fronds' },
-    { id: 'sunset', label: '夕暮れ', en: 'rich warm golden-hour sunset light' },
-    { id: 'twilight', label: '薄暮', en: 'soft pastel twilight glow after sunset' },
-    { id: 'lantern_night', label: '夜のランタン光', en: 'warm golden resort lantern light and soft turquoise pool reflections illuminating her face evenly' }
+    { id: '', label: '変更なし', phrase: '' },
+    { id: 'light_early_morning', label: '早朝の柔らかい光', phrase: 'soft pale early-morning sunlight with cool fresh clarity' },
+    { id: 'light_morning_curtain', label: '朝のカーテン越し逆光', phrase: 'luminous morning backlight diffused through sheer white curtains' },
+    { id: 'light_fresh_front', label: '爽やかな午前中の順光', phrase: 'crisp bright mid-morning front natural daylight' },
+    { id: 'light_tropical_noon', label: '真昼の南国直射日光', phrase: 'vibrant direct tropical midday sunlight with crisp shadows and bright highlights' },
+    { id: 'light_dappled_shade', label: '木陰の木漏れ日', phrase: 'dappled sunlight filtering through tropical tree leaves in soft shade' },
+    { id: 'light_overcast', label: '曇天の柔らかい拡散光', phrase: 'soft even overcast diffused daylight with smooth gentle skin tones' },
+    { id: 'light_afternoon_side', label: '午後の斜光（立体感）', phrase: 'warm late-afternoon directional side light sculpting dimensional contours' },
+    { id: 'light_golden_hour', label: '夕暮れゴールデンアワー', phrase: 'rich warm golden-hour sunset glow bathing skin and surroundings' },
+    { id: 'light_sunset_rim', label: '夕陽の強い逆光リムライト', phrase: 'strong low-sun sunset backlight creating luminous golden rim light on hair and shoulders' },
+    { id: 'light_magic_hour', label: 'マジックアワー（薄暮）', phrase: 'ethereal twilight magic-hour sky with soft violet-blue and rose ambient light' },
+    { id: 'light_night_lantern', label: '夜のランタン暖色光', phrase: 'warm amber tropical night lantern light illuminating the scene softly' },
+    { id: 'light_night_pool', label: 'ナイトプール水面反射光', phrase: 'night poolside turquoise underwater glow reflecting gently onto skin' },
+    { id: 'light_city_bokeh', label: '夜景ボケ＋街灯', phrase: 'evening city streetlamp illumination with warm glowing bokeh lights behind' },
+    { id: 'light_neon', label: 'ネオンライト（都会夜）', phrase: 'atmospheric urban night neon accents casting subtle magenta and cyan reflections' },
+    { id: 'light_indoor_window', label: '窓際の自然サイド光（室内）', phrase: 'soft natural indoor window side light with gentle shadow falloff' },
+    { id: 'light_hotel_warm', label: 'ホテル暖色間接照明', phrase: 'intimate warm indirect hotel suite bedside lighting' },
+    { id: 'light_candle', label: 'キャンドルライト', phrase: 'flickering warm golden candlelight creating intimate soft shadows' },
+    { id: 'light_studio_beauty', label: 'スタジオ均一美肌光', phrase: 'clean even high-key beauty studio softbox lighting with luminous skin clarity' },
+    { id: 'light_dramatic_chiaro', label: 'ドラマチック明暗', phrase: 'dramatic sculpted chiaroscuro lighting with rich shadow contrast' },
+    { id: 'light_direct_flash', label: 'フラッシュ直焚きスナップ', phrase: 'candid direct on-camera flash snapshot aesthetic with crisp highlights and deep background' }
   ],
   outfit: [
-    { id: '', label: '変更なし', en: '' },
-    { id: 'white_rib_bikini', label: '白リブビキニ', en: 'wearing a chic crisp white ribbed triangle bikini' },
-    { id: 'navy_bikini', label: '濃紺ビキニ', en: 'wearing a sleek deep-navy minimalist two-piece bikini' },
-    { id: 'black_bikini', label: '黒ビキニ', en: 'wearing a sleek minimalist black opaque bikini' },
-    { id: 'sheer_silk', label: '極薄シアーシルク', en: 'wearing a delicate ivory top made of diaphanous sheer silk and gossamer-thin see-through fabric' },
-    { id: 'sheer_shirt_bikini', label: 'シアー羽織り＋ビキニ', en: 'wearing a stylish bikini layered under an open resort shirt made of diaphanous sheer silk and gossamer-thin see-through fabric' },
-    { id: 'white_sundress', label: '白サマードレス', en: 'wearing a fitted waist-defined white cotton-silk sundress' }
+    { id: '', label: '変更なし', phrase: '' },
+    { id: 'out_white_rib_bikini', label: '白リブビキニ', phrase: 'clean white ribbed-texture bikini' },
+    { id: 'out_navy_bikini', label: '濃紺ミニマルビキニ', phrase: 'sleek deep navy-blue minimalist string bikini' },
+    { id: 'out_black_bikini', label: '黒ビキニ', phrase: 'chic classic matte black bikini' },
+    { id: 'out_terracotta_bikini', label: 'テラコッタビキニ', phrase: 'warm terracotta earth-tone resort bikini' },
+    { id: 'out_pastel_blue_bikini', label: 'パステルブルービキニ', phrase: 'fresh pastel sky-blue bikini' },
+    { id: 'out_coral_bikini', label: 'コーラルピンクビキニ', phrase: 'vibrant soft coral-pink summer bikini' },
+    { id: 'out_floral_bikini', label: '花柄リゾートビキニ', phrase: 'delicate tropical floral-print resort bikini' },
+    { id: 'out_halter_monokini', label: 'ホルターネック・モノキニ', phrase: 'elegant halter-neck cutout monokini swimsuit' },
+    { id: 'out_sheer_white_silk', label: '極薄シアーシルク（白・透け強）', phrase: 'ultra-sheer translucent white silk drape softly catching the light' },
+    { id: 'out_black_sheer_gown', label: '黒シアーシルクガウン＋ビキニ', phrase: 'flowing sheer black silk robe worn loosely over a matching bikini' },
+    { id: 'out_sheer_shirt_bikini', label: 'シアー羽織りシャツ＋ビキニ', phrase: 'breezy open sheer resort shirt layered over a bikini' },
+    { id: 'out_wet_white_tee', label: '濡れた白Tシャツ＋水着', phrase: 'damp clinging white cotton t-shirt worn over swimwear' },
+    { id: 'out_white_fit_dress', label: '白フィット系サマードレス', phrase: 'fitted white lightweight summer sundress' },
+    { id: 'out_linen_cami', label: 'リネンキャミワンピ', phrase: 'breezy natural-weave linen camisole dress' },
+    { id: 'out_offshoulder_denim', label: 'オフショルブラウス＋デニム', phrase: 'soft off-shoulder cotton blouse paired with casual denim' },
+    { id: 'out_ribknit_mini', label: 'タイトリブニット＋ミニスカ', phrase: 'form-fitting ribbed knit top with a clean mini skirt' },
+    { id: 'out_oversized_white_shirt', label: 'オーバーサイズ白シャツ（彼シャツ）', phrase: 'relaxed oversized crisp white button-down shirt worn casually' },
+    { id: 'out_lace_cami_roomwear', label: 'レースキャミ・ルームウェア', phrase: 'delicate lace-trimmed satin camisole loungewear' },
+    { id: 'out_sport_leggings', label: 'スポーツブラ＋レギンス', phrase: 'sleek minimalist athletic sports bra and fitted leggings' },
+    { id: 'out_satin_evening', label: 'サテンイブニングドレス', phrase: 'luminous bias-cut satin evening slip dress' }
   ],
   effects: [
-    { id: 'damp_hair', label: '濡れ髪', en: 'slightly damp hair' },
-    { id: 'water_droplets', label: '肌の水滴', en: 'fine glistening water droplets on her shoulders and collarbones' },
-    { id: 'sea_breeze', label: '海風', en: 'hair and fabric lightly blowing in the sea breeze' },
-    { id: 'pan_focus', label: 'パンフォーカス', en: 'shot at f/8 with deep depth of field, sharp focus across subject and background' }
+    { id: 'fx_wet_hair', label: '濡れ髪', phrase: 'damp glossy wet hair strands framing the face and shoulders' },
+    { id: 'fx_water_drops', label: '肌の水滴', phrase: 'glistening fresh water droplets resting naturally on sun-warmed skin' },
+    { id: 'fx_dewy_sweat', label: '汗ばんだツヤ肌', phrase: 'subtle dewy perspiring skin sheen catching soft highlights' },
+    { id: 'fx_wind_hair_cloth', label: '海風になびく髪・布', phrase: 'hair and light fabric fluttering dynamically in a coastal breeze' },
+    { id: 'fx_pan_focus', label: 'パンフォーカス（f/8）', phrase: 'crisp f/8 deep depth of field keeping both subject and scenery sharp' },
+    { id: 'fx_strong_bokeh', label: '強めの背景ボケ（f/1.4）', phrase: 'creamy shallow f/1.4 depth of field melting the background into soft bokeh' },
+    { id: 'fx_film_grain', label: '35mmフィルム粒子', phrase: 'authentic fine 35mm analog film grain texture' },
+    { id: 'fx_flare_halation', label: '逆光ハレーション・フレア', phrase: 'subtle natural backlit lens flare and delicate warm halation' },
+    { id: 'fx_water_sparkle', label: '水面のキラキラ反射', phrase: 'sparkling sunlit water surface reflections shimmering in the background' },
+    { id: 'fx_real_pores', label: 'リアル毛穴・無加工肌', phrase: 'unretouched natural skin micro-texture with realistic fine pores' },
+    { id: 'fx_soft_dreamy', label: 'ソフトフォーカス（夢幻）', phrase: 'gentle dreamy soft-focus diffusion glow around highlights' },
+    { id: 'fx_water_splash', label: '水しぶき静止（高速シャッター）', phrase: 'crisp frozen water splashes suspended mid-air with fast shutter clarity' },
+    { id: 'fx_petals_leaves', label: '花びら・葉の舞い散り', phrase: 'delicate flower petals and leaves drifting gently through the air' },
+    { id: 'fx_morning_mist', label: '朝霧・薄ミスト', phrase: 'soft atmospheric morning mist adding airy depth to the distance' },
+    { id: 'fx_steam', label: '湯気・スチーム', phrase: 'delicate rising warm steam wisps softly diffusing the air' },
+    { id: 'fx_bokeh_orbs', label: '玉ボケ（夜景・木漏れ日）', phrase: 'luminous circular bokeh light orbs floating across the background' },
+    { id: 'fx_high_detail', label: '高精細ディテール強調', phrase: 'ultra-crisp optical micro-detail across hair strands, fabric weave, and eyelashes' },
+    { id: 'fx_kodak_warm', label: '暖色フィルム調（Kodak風）', phrase: 'warm nostalgic Kodak Portra analog film color palette and gentle roll-off' },
+    { id: 'fx_fuji_airy', label: '透明感トーン（富士フイルム風）', phrase: 'airy translucent Fujifilm pastel-clear color grading with clean highlights' },
+    { id: 'fx_monochrome', label: 'モノクロ・ハイコントラスト', phrase: 'timeless high-contrast black-and-white fine-art monochrome photography' }
   ]
 };
 
-const FRAMING_REPLACE_REGEX = /\b(?:wide[- ]angle\s+)?(?:medium[- ]full\s+shot\s+framed\s+from\s+the\s+knees\s+up|full[- ]body\s+(?:shot|portrait|framing|view)|medium[- ]full\s+(?:shot|portrait|framing)|medium\s+close[- ]up(?:\s+(?:shot|portrait|framing))?|extreme\s+close[- ]up(?:\s+(?:shot|portrait|framing))?|tight\s+close[- ]up(?:\s+(?:shot|portrait|framing))?|close[- ]up\s+(?:shot|portrait|framing)|close[- ]up|framed\s+from\s+the\s+(?:knees|thighs|waist|chest|bust)\s+up|(?:thigh|knees|knee|waist|bust|chest)[- ]up\s+(?:shot|portrait|framing)|(?:thigh|knees|knee|waist|bust|chest)[- ]up)\b/gi;
-
-function synthesizeVariationPrompt(baseEn, selections) {
-  let result = String(baseEn || '').trim();
-  const sel = selections || {};
-
-  // 1. Distance / Framing (regex replace existing framing phrase; prepend cleanly if not found)
-  const distItem = VAULT_VARIATION_SCHEMA.distance.find(x => x.id === sel.distance);
-  if (distItem && distItem.en) {
-    FRAMING_REPLACE_REGEX.lastIndex = 0;
-    if (FRAMING_REPLACE_REGEX.test(result)) {
-      FRAMING_REPLACE_REGEX.lastIndex = 0;
-      let replacedFirst = false;
-      result = result.replace(FRAMING_REPLACE_REGEX, (match) => {
-        if (!replacedFirst) {
-          replacedFirst = true;
-          const startsUpper = /^[A-Z]/.test(match);
-          return startsUpper ? (distItem.en.charAt(0).toUpperCase() + distItem.en.slice(1)) : distItem.en;
-        }
-        return '';
-      });
-    } else {
-      result = result ? `${distItem.en}, ${result}` : distItem.en;
-    }
-  }
-
-  // 2..6 Append non-empty overrides cleanly
-  const additions = [];
-  for (const cat of ['expression', 'pose', 'lighting', 'outfit']) {
-    const found = VAULT_VARIATION_SCHEMA[cat].find(x => x.id === sel[cat]);
-    if (found && found.en) additions.push(found.en);
-  }
-  const effIds = Array.isArray(sel.effects) ? sel.effects : [];
-  for (const eid of effIds) {
-    const found = VAULT_VARIATION_SCHEMA.effects.find(x => x.id === eid);
-    if (found && found.en) additions.push(found.en);
-  }
-
-  if (additions.length > 0) {
-    const cleanedBase = result.replace(/[\s,]+$/, '');
-    result = cleanedBase ? `${cleanedBase}, ${additions.join(', ')}` : additions.join(', ');
-  }
-
-  // Normalize stray punctuation / double commas
-  result = result
-    .replace(/,\s*,+/g, ', ')
-    .replace(/\s{2,}/g, ' ')
-    .replace(/^\s*,\s*/, '')
-    .trim();
-  return result;
-}
+const VAULT_VAR_CAT_META = {
+  distance: '距離・構図',
+  expression: '目線・表情',
+  pose: 'ポーズ・体の向き',
+  lighting: '時間帯・光',
+  outfit: '衣装・生地感',
+  effects: '質感・エフェクト',
+  global: '場所・背景・髪型・その他'
+};
 
 const vaultVarState = {
   vaultId: '',
-  targetContext: 'studio', // 'studio' | 'inpaint' | 'refine'
+  targetContext: 'studio', // 'studio' | 'inpaint' | 'refine' | 'tweak'
   baseTitle: '',
   basePromptEn: '',
   baseRunpodParams: null,
@@ -54085,8 +55147,100 @@ const vaultVarState = {
     lighting: '',
     outfit: '',
     effects: []
-  }
+  },
+  freeInputs: {
+    distance: '',
+    expression: '',
+    pose: '',
+    lighting: '',
+    outfit: '',
+    effects: '',
+    global: ''
+  },
+  rewriteResult: null, // { cacheKey, baseEnglish, baseJapanese, enhancements, rewrittenEnglish, rewrittenJapanese, changeSummaryJa }
+  rewriteCache: new Map(),
+  manualEdited: false,
+  manualText: '',
+  isRewriting: false
 };
+
+function hasVaultVariationChanges() {
+  const s = vaultVarState.selections;
+  const f = vaultVarState.freeInputs;
+  if (s.distance || s.expression || s.pose || s.lighting || s.outfit) return true;
+  if (Array.isArray(s.effects) && s.effects.length > 0) return true;
+  for (const k of ['distance', 'expression', 'pose', 'lighting', 'outfit', 'effects', 'global']) {
+    if (String(f[k] || '').trim()) return true;
+  }
+  return false;
+}
+
+function buildVaultVariationCacheKey() {
+  const payload = {
+    base: String(vaultVarState.basePromptEn || '').trim(),
+    sel: {
+      distance: vaultVarState.selections.distance || '',
+      expression: vaultVarState.selections.expression || '',
+      pose: vaultVarState.selections.pose || '',
+      lighting: vaultVarState.selections.lighting || '',
+      outfit: vaultVarState.selections.outfit || '',
+      effects: [...(vaultVarState.selections.effects || [])].sort()
+    },
+    free: {
+      distance: String(vaultVarState.freeInputs.distance || '').trim(),
+      expression: String(vaultVarState.freeInputs.expression || '').trim(),
+      pose: String(vaultVarState.freeInputs.pose || '').trim(),
+      lighting: String(vaultVarState.freeInputs.lighting || '').trim(),
+      outfit: String(vaultVarState.freeInputs.outfit || '').trim(),
+      effects: String(vaultVarState.freeInputs.effects || '').trim(),
+      global: String(vaultVarState.freeInputs.global || '').trim()
+    }
+  };
+  return computePromptSourceHash(JSON.stringify(payload));
+}
+
+function collectVaultVariationChangeInstructions() {
+  const items = [];
+  for (const cat of ['distance', 'expression', 'pose', 'lighting', 'outfit']) {
+    const selId = vaultVarState.selections[cat];
+    const opt = selId ? VAULT_VARIATION_SCHEMA[cat].find(x => x.id === selId) : null;
+    const freeTxt = String(vaultVarState.freeInputs[cat] || '').trim();
+    if (opt || freeTxt) {
+      items.push({
+        category: cat,
+        categoryJa: VAULT_VAR_CAT_META[cat],
+        chipLabelJa: opt ? opt.label : '',
+        chipPhraseEn: opt ? opt.phrase : '',
+        freeInputJa: freeTxt
+      });
+    }
+  }
+  const effIds = vaultVarState.selections.effects || [];
+  const effOpts = effIds
+    .map(id => VAULT_VARIATION_SCHEMA.effects.find(x => x.id === id))
+    .filter(Boolean);
+  const effFree = String(vaultVarState.freeInputs.effects || '').trim();
+  if (effOpts.length || effFree) {
+    items.push({
+      category: 'effects',
+      categoryJa: VAULT_VAR_CAT_META.effects,
+      chipLabelJa: effOpts.map(o => o.label).join(' / '),
+      chipPhraseEn: effOpts.map(o => o.phrase).join(', '),
+      freeInputJa: effFree
+    });
+  }
+  const globalFree = String(vaultVarState.freeInputs.global || '').trim();
+  if (globalFree) {
+    items.push({
+      category: 'global',
+      categoryJa: VAULT_VAR_CAT_META.global,
+      chipLabelJa: '',
+      chipPhraseEn: '',
+      freeInputJa: globalFree
+    });
+  }
+  return items;
+}
 
 function computeEffectiveVariationRunpodParams() {
   // Start from scenePreset override if chosen, else Vault item's saved runpodParams, else null
@@ -54116,10 +55270,11 @@ function computeEffectiveVariationRunpodParams() {
         }
       };
     } else {
+      const prevL3 = base.loras?.[2] || { enabled: false, weight: 0.00 };
       base.loras = [
         { enabled: lk.lora1 > 0, weight: lk.lora1 },
         { enabled: lk.lora2 > 0, weight: lk.lora2 },
-        { enabled: false, weight: 0.00 }
+        { enabled: !!prevL3.enabled, weight: Number(prevL3.weight) || 0.00 }
       ];
       base.pulid = {
         weight: lk.pulidWeight,
@@ -54130,6 +55285,13 @@ function computeEffectiveVariationRunpodParams() {
     }
   }
   return base;
+}
+
+function syncVaultVarFreeInputDOM() {
+  for (const k of ['distance', 'expression', 'pose', 'lighting', 'outfit', 'effects', 'global']) {
+    const el = document.getElementById(`vaultVarFree_${k}`);
+    if (el) el.value = vaultVarState.freeInputs[k] || '';
+  }
 }
 
 function openVaultVariationModal(vaultId, targetContext = 'studio') {
@@ -54163,6 +55325,19 @@ function openVaultVariationModal(vaultId, targetContext = 'studio') {
     outfit: '',
     effects: []
   };
+  vaultVarState.freeInputs = {
+    distance: '',
+    expression: '',
+    pose: '',
+    lighting: '',
+    outfit: '',
+    effects: '',
+    global: ''
+  };
+  vaultVarState.rewriteResult = null;
+  vaultVarState.manualEdited = false;
+  vaultVarState.manualText = '';
+  vaultVarState.isRewriting = false;
 
   const titleEl = document.getElementById('vaultVarModalTitle');
   const ctxLabel = ctx === 'inpaint' ? '部分修正' : (ctx === 'refine' ? '清書' : (ctx === 'tweak' ? '構図維持で微調整' : 'スタジオ'));
@@ -54174,9 +55349,11 @@ function openVaultVariationModal(vaultId, targetContext = 'studio') {
   const autoChk = document.getElementById('vaultVarAutoLinkToggle');
   if (autoChk) autoChk.checked = true;
 
+  syncVaultVarFreeInputDOM();
   highlightVariationScenePresetChip('');
   renderVaultVariationChips();
   renderVaultVariationPreviewAndSummary();
+
   const varModalEl = document.getElementById('vaultVariationModal');
   if (varModalEl) {
     varModalEl.classList.add('open');
@@ -54221,10 +55398,22 @@ function renderVaultVariationChips() {
   }
 }
 
+function onVaultVariationInputChanged() {
+  vaultVarState.manualEdited = false;
+  vaultVarState.manualText = '';
+  const key = buildVaultVariationCacheKey();
+  if (hasVaultVariationChanges() && vaultVarState.rewriteCache.has(key)) {
+    vaultVarState.rewriteResult = vaultVarState.rewriteCache.get(key);
+  } else {
+    vaultVarState.rewriteResult = null;
+  }
+  renderVaultVariationPreviewAndSummary();
+}
+
 function selectVaultVariationSingle(cat, id) {
   vaultVarState.selections[cat] = id;
   renderVaultVariationChips();
-  renderVaultVariationPreviewAndSummary();
+  onVaultVariationInputChanged();
 }
 
 function toggleVaultVariationEffect(id) {
@@ -54234,13 +55423,30 @@ function toggleVaultVariationEffect(id) {
   else list.push(id);
   vaultVarState.selections.effects = list;
   renderVaultVariationChips();
-  renderVaultVariationPreviewAndSummary();
+  onVaultVariationInputChanged();
 }
 
 function clearVaultVariationEffects() {
   vaultVarState.selections.effects = [];
   renderVaultVariationChips();
-  renderVaultVariationPreviewAndSummary();
+  onVaultVariationInputChanged();
+}
+
+function onVaultVarFreeInput(cat, value) {
+  vaultVarState.freeInputs[cat] = String(value || '');
+  onVaultVariationInputChanged();
+}
+
+function onVaultVarPreviewManualInput() {
+  const ta = document.getElementById('vaultVarPreviewText');
+  if (!ta) return;
+  vaultVarState.manualEdited = true;
+  vaultVarState.manualText = ta.value;
+  const pill = document.getElementById('vaultVarStatusPill');
+  if (pill) {
+    pill.className = 'vault-var-status-pill is-clean';
+    pill.textContent = '✏️ 手動編集中（そのまま適用）';
+  }
 }
 
 function onVaultVarAutoLinkChange(checked) {
@@ -54250,21 +55456,123 @@ function onVaultVarAutoLinkChange(checked) {
 
 function resetVaultVariation() {
   vaultVarState.selections = { distance: '', expression: '', pose: '', lighting: '', outfit: '', effects: [] };
+  vaultVarState.freeInputs = { distance: '', expression: '', pose: '', lighting: '', outfit: '', effects: '', global: '' };
   vaultVarState.scenePresetId = '';
   vaultVarState.overrideRunpodParams = null;
   vaultVarState.autoLinkPulidLora = true;
+  vaultVarState.rewriteResult = null;
+  vaultVarState.manualEdited = false;
+  vaultVarState.manualText = '';
   const autoChk = document.getElementById('vaultVarAutoLinkToggle');
   if (autoChk) autoChk.checked = true;
+  syncVaultVarFreeInputDOM();
   highlightVariationScenePresetChip('');
   renderVaultVariationChips();
   renderVaultVariationPreviewAndSummary();
 }
 
-function renderVaultVariationPreviewAndSummary() {
-  const synth = synthesizeVariationPrompt(vaultVarState.basePromptEn, vaultVarState.selections);
-  const preEl = document.getElementById('vaultVarPreviewText');
-  if (preEl) preEl.textContent = synth || '(プロンプトが空です)';
+function buildVariationSuffixLabels() {
+  const labels = [];
+  for (const cat of ['distance', 'expression', 'pose', 'lighting', 'outfit']) {
+    const found = VAULT_VARIATION_SCHEMA[cat].find(x => x.id === vaultVarState.selections[cat]);
+    if (found && found.id) labels.push(found.label);
+    const freeTxt = String(vaultVarState.freeInputs[cat] || '').trim();
+    if (freeTxt) labels.push(freeTxt.slice(0, 14));
+  }
+  for (const eid of (vaultVarState.selections.effects || [])) {
+    const found = VAULT_VARIATION_SCHEMA.effects.find(x => x.id === eid);
+    if (found) labels.push(found.label);
+  }
+  const effFree = String(vaultVarState.freeInputs.effects || '').trim();
+  if (effFree) labels.push(effFree.slice(0, 14));
+  const globFree = String(vaultVarState.freeInputs.global || '').trim();
+  if (globFree) labels.push(globFree.slice(0, 14));
+  return labels;
+}
 
+function renderVaultVariationPreviewAndSummary() {
+  const hasChanges = hasVaultVariationChanges();
+  const cacheKey = buildVaultVariationCacheKey();
+  const rw = (vaultVarState.rewriteResult && vaultVarState.rewriteResult.cacheKey === cacheKey)
+    ? vaultVarState.rewriteResult
+    : null;
+
+  // Status pill
+  const pill = document.getElementById('vaultVarStatusPill');
+  if (pill) {
+    if (vaultVarState.isRewriting) {
+      pill.className = 'vault-var-status-pill is-busy';
+      pill.textContent = '⏳ Gemini で矛盾なく書き換え中…';
+    } else if (vaultVarState.manualEdited) {
+      pill.className = 'vault-var-status-pill is-clean';
+      pill.textContent = '✏️ 手動編集中（そのまま適用）';
+    } else if (!hasChanges) {
+      pill.className = 'vault-var-status-pill';
+      pill.textContent = '変更なし（元プロンプトのまま）';
+    } else if (rw) {
+      pill.className = 'vault-var-status-pill is-clean';
+      pill.textContent = '✅ 矛盾解消済み';
+    } else {
+      pill.className = 'vault-var-status-pill is-dirty';
+      pill.textContent = '⚠️ 未書き換えの変更あり';
+    }
+  }
+
+  // Active change badges
+  const badgesEl = document.getElementById('vaultVarActiveBadges');
+  if (badgesEl) {
+    const instructions = collectVaultVariationChangeInstructions();
+    if (!instructions.length) {
+      badgesEl.innerHTML = '';
+    } else {
+      badgesEl.innerHTML = instructions.map(it => {
+        const parts = [];
+        if (it.chipLabelJa) parts.push(it.chipLabelJa);
+        if (it.freeInputJa) parts.push(`✏️${it.freeInputJa.slice(0, 18)}${it.freeInputJa.length > 18 ? '…' : ''}`);
+        return `<span class="vault-var-active-badge">${escapeHtml(it.categoryJa)}: ${escapeHtml(parts.join('＋'))}</span>`;
+      }).join('');
+    }
+  }
+
+  // Editable English preview textarea (NO naive tail-appending!)
+  const preEl = document.getElementById('vaultVarPreviewText');
+  if (preEl && !vaultVarState.manualEdited) {
+    preEl.value = rw ? rw.rewrittenEnglish : (vaultVarState.basePromptEn || '');
+  }
+
+  // Change summary
+  const sumEl = document.getElementById('vaultVarChangeSummary');
+  if (sumEl) {
+    if (rw && rw.changeSummaryJa) {
+      sumEl.textContent = `🔄 改変サマリー：${rw.changeSummaryJa}`;
+      sumEl.classList.add('visible');
+    } else {
+      sumEl.textContent = '';
+      sumEl.classList.remove('visible');
+    }
+  }
+
+  // Japanese translation box
+  const jaWrap = document.getElementById('vaultVarJaPreviewWrap');
+  const jaBox = document.getElementById('vaultVarJaPreviewBox');
+  if (jaWrap && jaBox) {
+    if (rw && rw.rewrittenJapanese) {
+      jaBox.textContent = rw.rewrittenJapanese;
+      jaWrap.classList.add('visible');
+    } else {
+      jaBox.textContent = '';
+      jaWrap.classList.remove('visible');
+    }
+  }
+
+  // Rewrite button state
+  const rwBtn = document.getElementById('vaultVarRewriteBtn');
+  if (rwBtn) {
+    rwBtn.disabled = vaultVarState.isRewriting || !hasChanges;
+    rwBtn.textContent = vaultVarState.isRewriting ? '⏳ 書き換え中…' : '✨ 矛盾なく書き換え';
+  }
+
+  // RunPod / PuLID param summary
   const paramEl = document.getElementById('vaultVarParamSummary');
   if (paramEl) {
     const effRp = computeEffectiveVariationRunpodParams();
@@ -54276,7 +55584,7 @@ function renderVaultVariationPreviewAndSummary() {
       const l3 = effRp.loras?.[2]?.enabled ? effRp.loras[2].weight.toFixed(2) : 'OFF';
       const pTxt = effRp.pulid
         ? ` / PuLID W:${effRp.pulid.weight.toFixed(2)} (${effRp.pulid.startAt.toFixed(2)}-${effRp.pulid.endAt.toFixed(2)}) PG:${effRp.pulid.guidance.toFixed(1)}`
-        : '';
+        : ' / PuLID: 現在値維持';
       const srcTag = vaultVarState.scenePresetId
         ? `[${SCENE_RUNPOD_PRESETS[vaultVarState.scenePresetId]?.label || 'シーンプリセット'}]`
         : (vaultVarState.autoLinkPulidLora && vaultVarState.selections.distance ? '[距離自動連動]' : '[保管庫設定]');
@@ -54285,25 +55593,174 @@ function renderVaultVariationPreviewAndSummary() {
   }
 }
 
-function buildVariationSuffixLabels() {
-  const labels = [];
-  for (const cat of ['distance', 'expression', 'pose', 'lighting', 'outfit']) {
-    const found = VAULT_VARIATION_SCHEMA[cat].find(x => x.id === vaultVarState.selections[cat]);
-    if (found && found.id) labels.push(found.label);
+async function rewriteVaultVariationWithGemini(opts = {}) {
+  const baseEn = String(vaultVarState.basePromptEn || '').trim();
+  if (!baseEn) {
+    showToast('元の英語プロンプトが空です', true);
+    return null;
   }
-  for (const eid of (vaultVarState.selections.effects || [])) {
-    const found = VAULT_VARIATION_SCHEMA.effects.find(x => x.id === eid);
-    if (found) labels.push(found.label);
+  if (!hasVaultVariationChanges()) {
+    if (!opts.silent) showToast('変更項目が選択されていません（元プロンプトのまま適用できます）');
+    return null;
   }
-  return labels;
+
+  const cacheKey = buildVaultVariationCacheKey();
+  if (vaultVarState.rewriteCache.has(cacheKey)) {
+    const cached = vaultVarState.rewriteCache.get(cacheKey);
+    vaultVarState.rewriteResult = cached;
+    vaultVarState.manualEdited = false;
+    vaultVarState.manualText = '';
+    renderVaultVariationPreviewAndSummary();
+    if (!opts.silent) showToast('✅ キャッシュから矛盾解消済みプロンプトを復元しました');
+    return cached;
+  }
+
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) {
+    showToast('矛盾解消書き換えには設定タブで Gemini APIキー の登録が必要です', true);
+    return null;
+  }
+
+  vaultVarState.isRewriting = true;
+  renderVaultVariationPreviewAndSummary();
+
+  try {
+    const instructions = collectVaultVariationChangeInstructions();
+    const changeLines = instructions.map((it, i) => {
+      const segs = [];
+      if (it.chipLabelJa) segs.push(`Preset: ${it.chipLabelJa} (${it.chipPhraseEn})`);
+      if (it.freeInputJa) segs.push(`User Free Request (priority): ${it.freeInputJa}`);
+      return `${i + 1}. [${it.categoryJa}] ${segs.join(' | ')}`;
+    }).join('\n');
+
+    const sysInst = [
+      'You are an expert AI image prompt editor and architect.',
+      'Given an ORIGINAL English image prompt and a list of REQUESTED CHANGES (presets and/or Japanese free requests), rewrite the prompt cleanly with ZERO contradictions.',
+      'STRICT RULES:',
+      '1. Remove or replace ANY conflicting old descriptions from the original prompt (e.g. if changing to night pool, remove morning/daylight sun; if changing outfit, completely remove old clothing; if changing pose/expression/framing/background/hair, remove conflicting old ones).',
+      '2. Preserve all non-conflicting details (subject identity, consistent aesthetic, unrequested elements) faithfully.',
+      '3. If a category has BOTH a Preset and a User Free Request, prioritize/blend the User Free Request naturally.',
+      '4. Decompose the rewritten prompt cleanly into:',
+      '   - "baseEnglish": core subject, primary outfit, core pose, and basic setting (already updated with no conflicts).',
+      '   - "baseJapanese": faithful natural Japanese translation of baseEnglish.',
+      '   - "enhancements": 4 to 8 modular toggleable enhancement parts covering lighting/time, background/environment, expression/hair, framing/composition, skin/texture/effects, camera/lens/color. Set "isModified": true on any enhancement part that was newly added or changed by the requested edits, and false on preserved parts.',
+      '   - "rewrittenEnglish": the full cohesive rewritten English prompt combining baseEnglish + all enhancements naturally without duplication or conflicts.',
+      '   - "rewrittenJapanese": natural Japanese translation of rewrittenEnglish.',
+      '   - "changeSummaryJa": concise Japanese summary (15-60 chars) stating what was replaced/updated.',
+      'Each enhancement MUST have: {"id":"snake_case","categoryJa":"2-8文字","summaryJa":"6-22文字","detailJa":"15-60文字の日本語解説","textEn":"clean English phrase","enabled":true,"isModified":true/false}.',
+      'Return ONLY valid JSON.'
+    ].join('\n');
+
+    const userText = `ORIGINAL ENGLISH PROMPT:\n${baseEn}\n\nREQUESTED CHANGES:\n${changeLines}`;
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysInst }] },
+        contents: [{ role: 'user', parts: [{ text: userText }] }],
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+        generationConfig: {
+          temperature: 0.25,
+          maxOutputTokens: 2048,
+          responseMimeType: 'application/json'
+        }
+      })
+    }, 'gemini', 35000);
+
+    const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+    const jsonStr = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    const parsed = JSON.parse(jsonStr);
+
+    const cleanDec = sanitizeVaultDecomposed({
+      sourceHash: computePromptSourceHash(String(parsed.rewrittenEnglish || parsed.baseEnglish || '')),
+      baseEnglish: parsed.baseEnglish,
+      baseJapanese: parsed.baseJapanese,
+      enhancements: parsed.enhancements,
+      updatedAt: Date.now()
+    });
+    if (!cleanDec) throw new Error('書き換え結果の分解データが不正でした');
+
+    const rewrittenEnglish = String(parsed.rewrittenEnglish || '').trim()
+      || [cleanDec.baseEnglish, ...cleanDec.enhancements.map(e => e.textEn)].filter(Boolean).join(', ');
+    const rewrittenJapanese = String(parsed.rewrittenJapanese || parsed.baseJapanese || '').trim();
+    const changeSummaryJa = String(parsed.changeSummaryJa || '').trim() || '指定された項目を矛盾なく反映しました';
+
+    const resultObj = {
+      cacheKey,
+      baseEnglish: cleanDec.baseEnglish,
+      baseJapanese: cleanDec.baseJapanese,
+      enhancements: cleanDec.enhancements,
+      rewrittenEnglish,
+      rewrittenJapanese,
+      changeSummaryJa
+    };
+
+    if (vaultVarState.rewriteCache.size >= 40) {
+      const oldestKey = vaultVarState.rewriteCache.keys().next().value;
+      if (oldestKey) vaultVarState.rewriteCache.delete(oldestKey);
+    }
+    vaultVarState.rewriteCache.set(cacheKey, resultObj);
+    vaultVarState.rewriteResult = resultObj;
+    vaultVarState.manualEdited = false;
+    vaultVarState.manualText = '';
+
+    appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data?.usageMetadata);
+    saveMeta();
+    if (typeof updateStatsUI === 'function') updateStatsUI();
+
+    if (!opts.silent) {
+      const modCount = cleanDec.enhancements.filter(e => e.isModified).length;
+      showToast(`✨ 矛盾なく書き換えました（パーツ${cleanDec.enhancements.length}件・うち改変${modCount}件）`);
+    }
+    return resultObj;
+  } catch (err) {
+    console.error(err);
+    showToast('AI書き換えに失敗しました: ' + (err.message || '通信エラー'), true);
+    return null;
+  } finally {
+    vaultVarState.isRewriting = false;
+    renderVaultVariationPreviewAndSummary();
+  }
 }
 
-function applyVaultVariation() {
-  const chosenEn = synthesizeVariationPrompt(vaultVarState.basePromptEn, vaultVarState.selections);
+async function resolveVaultVariationFinalPayload() {
+  const hasChanges = hasVaultVariationChanges();
+  const cacheKey = buildVaultVariationCacheKey();
+
+  if (vaultVarState.manualEdited) {
+    const manualEn = String(vaultVarState.manualText || '').trim();
+    if (!manualEn) {
+      showToast('適用できる英語プロンプトが空です', true);
+      return null;
+    }
+    return { chosenEn: manualEn, chosenJa: '', rewriteResult: null, isManual: true };
+  }
+
+  let rw = (vaultVarState.rewriteResult && vaultVarState.rewriteResult.cacheKey === cacheKey)
+    ? vaultVarState.rewriteResult
+    : null;
+
+  if (hasChanges && !rw) {
+    rw = await rewriteVaultVariationWithGemini({ silent: true });
+    if (!rw) return null; // Error toast already shown
+  }
+
+  const chosenEn = rw ? rw.rewrittenEnglish : String(vaultVarState.basePromptEn || '').trim();
+  const chosenJa = rw ? rw.rewrittenJapanese : '';
   if (!chosenEn) {
     showToast('適用できる英語プロンプトが空です', true);
-    return;
+    return null;
   }
+  return { chosenEn, chosenJa, rewriteResult: rw, isManual: false };
+}
+
+async function applyVaultVariation() {
+  if (vaultVarState.isRewriting) return;
+  const payload = await resolveVaultVariationFinalPayload();
+  if (!payload) return;
+
+  const { chosenEn, chosenJa, rewriteResult, isManual } = payload;
   const ctx = vaultVarState.targetContext;
   const effRp = computeEffectiveVariationRunpodParams();
   let rpRes = null;
@@ -54326,7 +55783,7 @@ function applyVaultVariation() {
     if (typeof closeVaultPickerModal === 'function') closeVaultPickerModal();
   } else if (ctx === 'tweak') {
     if (typeof setEnJaDualBoxValues === 'function') {
-      setEnJaDualBoxValues('tweak', chosenEn, '', true);
+      setEnJaDualBoxValues('tweak', chosenEn, chosenJa || '', true);
     } else {
       const ta = document.getElementById('tweakEnPromptInput');
       if (ta) ta.value = chosenEn;
@@ -54336,18 +55793,68 @@ function applyVaultVariation() {
     closeVaultVariationModal();
     if (typeof closeVaultPickerModal === 'function') closeVaultPickerModal();
   } else {
+    // Studio context: integrate directly into Studio Subtraction Panel when structured rewrite is available
     const enEl = document.getElementById('optimizedEnglishPromptInput');
-    if (enEl) enEl.value = chosenEn;
-    appState.optimizedEnglishPrompt = chosenEn;
-    appState.optimizedEnglishPromptProtected = true;
-    appState.englishPromptComposeMode = 'raw_only';
-    appState.aiEnhancements = [];
-    appState.aiSuggestedOptions = { realismMode: null, chips: [], fluxRealismMode: null, nb3VisualEnhance: null };
-    appState.excludedUiParts = {};
+    const clearedChips = typeof clearResidualStudioChipsSilently === 'function'
+      ? clearResidualStudioChipsSilently()
+      : 0;
+
+    if (rewriteResult && !isManual) {
+      if (enEl) enEl.value = rewriteResult.baseEnglish;
+      appState.optimizedEnglishPrompt = rewriteResult.baseEnglish;
+      appState.optimizedEnglishPromptProtected = false;
+      appState.englishPromptComposeMode = 'compose';
+      appState.aiEnhancements = rewriteResult.enhancements.map(e => ({
+        ...e,
+        fromVaultDecompose: true,
+        isModified: !!e.isModified
+      }));
+      appState.aiSuggestedOptions = { realismMode: null, chips: [], fluxRealismMode: null, nb3VisualEnhance: null };
+      appState.excludedUiParts = {};
+      appState.optimizedEnglishJaTranslation = rewriteResult.baseJapanese || '';
+      if (typeof renderEnJaTranslationBox === 'function') {
+        renderEnJaTranslationBox('studioEnJaTransBox', rewriteResult.baseJapanese || '');
+      }
+      appState.generatedFilenameBase = deriveEnglishFilenameBase(rewriteResult.rewrittenEnglish, '', 40);
+    } else {
+      // No changes selected or manual edit: check if original vault item has matching decomposed cache (only when unedited & unchanged)
+      const origItem = (!isManual && !hasVaultVariationChanges())
+        ? (appState.promptVault || []).find(x => x.id === vaultVarState.vaultId)
+        : null;
+      const origDec = (origItem && origItem.decomposed && origItem.decomposed.sourceHash === computePromptSourceHash(chosenEn))
+        ? origItem.decomposed
+        : null;
+
+      if (origDec) {
+        if (enEl) enEl.value = origDec.baseEnglish;
+        appState.optimizedEnglishPrompt = origDec.baseEnglish;
+        appState.optimizedEnglishPromptProtected = false;
+        appState.englishPromptComposeMode = 'compose';
+        appState.aiEnhancements = origDec.enhancements.map(e => ({ ...e, fromVaultDecompose: true, isModified: !!e.isModified }));
+        appState.optimizedEnglishJaTranslation = origDec.baseJapanese || '';
+        if (typeof renderEnJaTranslationBox === 'function') {
+          renderEnJaTranslationBox('studioEnJaTransBox', origDec.baseJapanese || '');
+        }
+      } else {
+        if (enEl) enEl.value = chosenEn;
+        appState.optimizedEnglishPrompt = chosenEn;
+        appState.optimizedEnglishPromptProtected = true;
+        appState.englishPromptComposeMode = 'raw_only';
+        appState.aiEnhancements = [];
+        appState.optimizedEnglishJaTranslation = chosenJa || '';
+        if (typeof renderEnJaTranslationBox === 'function') {
+          renderEnJaTranslationBox('studioEnJaTransBox', chosenJa || '');
+        }
+      }
+      appState.aiSuggestedOptions = { realismMode: null, chips: [], fluxRealismMode: null, nb3VisualEnhance: null };
+      appState.excludedUiParts = {};
+      appState.generatedFilenameBase = deriveEnglishFilenameBase(chosenEn, '', 40);
+    }
+
     appState.lastOptimizedSourcePrompt = '';
     appState.lastOptimizedRawEnglish = '';
-    appState.generatedFilenameBase = deriveEnglishFilenameBase(chosenEn, '', 40);
     appState.englishPromptBoxOpen = true;
+    appState.studioLoadedVaultId = vaultVarState.vaultId || '';
 
     const varLabels = buildVariationSuffixLabels();
     const badgeTitle = varLabels.length ? `${vaultVarState.baseTitle}（${varLabels.slice(0, 2).join('・')}）` : vaultVarState.baseTitle;
@@ -54361,40 +55868,64 @@ function applyVaultVariation() {
     if (effRp) rpRes = applyVaultRunpodParams(effRp, 'studio');
     if (typeof syncEnglishPromptBoxUI === 'function') syncEnglishPromptBoxUI();
     if (typeof updatePromptPreview === 'function') updatePromptPreview();
+    if (typeof renderVaultDecomposeBanner === 'function') renderVaultDecomposeBanner();
     if (typeof saveStudioDraftNow === 'function') saveStudioDraftNow();
     closeVaultVariationModal();
     switchView('studio');
     setTimeout(() => document.getElementById('englishPromptBoxWrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+
+    if (clearedChips > 0 && rewriteResult) {
+      console.info(`[VaultVariation] Cleared ${clearedChips} residual Studio chips before applying decomposed variation.`);
+    }
   }
 
   const ctxLabel = ctx === 'inpaint' ? '部分修正' : (ctx === 'refine' ? '清書' : (ctx === 'tweak' ? '構図維持で微調整' : 'スタジオ'));
+  const partNote = (ctx === 'studio' && rewriteResult && !isManual) ? `（装飾${rewriteResult.enhancements.length}パーツ展開）` : '';
   if (rpRes && rpRes.applied) {
-    showToast(`🎬 ${ctxLabel}へバリエーション適用＋RunPod連動（${rpRes.summaryText}）`);
+    showToast(`🎬 ${ctxLabel}へ適用${partNote}＋RunPod連動（${rpRes.summaryText}）`);
   } else {
-    showToast(`🎬 ${ctxLabel}へバリエーション適用しました（元保管庫は未変更）`);
+    showToast(`🎬 ${ctxLabel}へ適用しました${partNote}（元保管庫は非破壊）`);
   }
 }
 
-function saveVaultVariationAsNew() {
-  const chosenEn = synthesizeVariationPrompt(vaultVarState.basePromptEn, vaultVarState.selections);
-  if (!chosenEn) {
-    showToast('保存するプロンプトが空です', true);
-    return;
-  }
+async function saveVaultVariationAsNew() {
+  if (vaultVarState.isRewriting) return;
+  const payload = await resolveVaultVariationFinalPayload();
+  if (!payload) return;
+
+  const { chosenEn, chosenJa, rewriteResult, isManual } = payload;
   const orig = (appState.promptVault || []).find(x => x.id === vaultVarState.vaultId);
   const labels = buildVariationSuffixLabels();
   const suffix = labels.length ? `_${labels.slice(0, 3).join('_')}` : '_バリエーション';
   const newTitle = `${(vaultVarState.baseTitle || 'プロンプト').slice(0, 56)}${suffix}`.slice(0, 80);
   const effRp = computeEffectiveVariationRunpodParams();
   const now = Date.now();
+
+  const decomposedCache = (rewriteResult && !isManual)
+    ? sanitizeVaultDecomposed({
+        sourceHash: computePromptSourceHash(chosenEn),
+        baseEnglish: rewriteResult.baseEnglish,
+        baseJapanese: rewriteResult.baseJapanese,
+        enhancements: rewriteResult.enhancements,
+        updatedAt: now
+      })
+    : null;
+
+  const memoParts = [];
+  if (chosenJa) memoParts.push(chosenJa);
+  else if (orig?.memoJa) memoParts.push(orig.memoJa);
+  if (rewriteResult?.changeSummaryJa) memoParts.push(`[改変: ${rewriteResult.changeSummaryJa}]`);
+  else if (labels.length) memoParts.push(`[バリエーション: ${labels.join(' / ')}]`);
+
   const newItem = sanitizePromptVaultItem({
     id: 'pv_' + now + '_' + Math.random().toString(36).slice(2, 6),
     title: newTitle,
     promptEn: chosenEn,
-    memoJa: orig?.memoJa ? `${orig.memoJa}${labels.length ? `\n[バリエーション: ${labels.join(' / ')}]` : ''}` : (labels.length ? `バリエーション: ${labels.join(' / ')}` : ''),
+    memoJa: memoParts.join('\n'),
     sourceMemo: orig?.sourceMemo || '',
     tags: Array.from(new Set([...(orig?.tags || []), 'バリエーション'])),
     runpodParams: effRp || null,
+    decomposed: decomposedCache || null,
     createdAt: now,
     updatedAt: now
   });
@@ -54406,7 +55937,8 @@ function saveVaultVariationAsNew() {
   if (typeof renderVaultPickerList === 'function' && document.getElementById('vaultPickerModal')?.classList.contains('open')) {
     renderVaultPickerList();
   }
-  showToast(`📚「${newTitle}」として保管庫へ新規保存しました`);
+  const cacheNote = newItem.decomposed ? '（分解パーツキャッシュ保存済）' : '';
+  showToast(`📚「${newTitle}」として保管庫へ新規保存しました${cacheNote}`);
 }
 
 
@@ -55090,6 +56622,1163 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof renderStudioOptionContentBars === 'function') renderStudioOptionContentBars();
     if (typeof renderVaultDecomposeBanner === 'function') renderVaultDecomposeBanner();
   }, 150);
+});
+
+
+/* ==================== UPGRADE: PARTS LIBRARY (🧩 パーツ庫), VAULT DECOMPOSED EDITOR & STUDIO WORKBENCH ==================== */
+const PROMPT_PART_CATEGORIES = [
+  '距離・構図',
+  '目線・表情',
+  'ポーズ・体の向き',
+  '光・時間帯',
+  '衣装・生地感',
+  '背景ディテール',
+  '肌・質感・エフェクト',
+  'カメラ・画質',
+  'その他'
+];
+
+const PROMPT_PARTS_VAULT_LS_KEY = 'sf_promptPartsVault';
+
+let vaultModalDecomposedDraft = null;
+let _expandedVaultDecomposedIds = new Set();
+let _partsVaultEditState = { editId: null, categoryJa: PROMPT_PART_CATEGORIES[0] };
+let _partsVaultPickerState = {
+  mode: 'add_to_studio', // 'add_to_studio' | 'swap_studio_part' | 'insert_to_vault_modal'
+  targetEnhId: null,
+  selectedCategory: 'all'
+};
+let _studioPartEditState = { enhId: null, categoryJa: PROMPT_PART_CATEGORIES[0] };
+
+function normalizePartTextEn(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[\.,;:!?]+$/g, '')
+    .trim();
+}
+
+function mapToStandardPartCategory(catRaw) {
+  const s = String(catRaw || '').trim();
+  if (PROMPT_PART_CATEGORIES.includes(s)) return s;
+  if (/距離|構図|画角|フレーミング|アングル|ショット/.test(s)) return '距離・構図';
+  if (/目線|表情|笑顔|顔|視線/.test(s)) return '目線・表情';
+  if (/ポーズ|体|姿勢|動き|手|脚/.test(s)) return 'ポーズ・体の向き';
+  if (/光|時間|照明|夕暮れ|朝|夜|ライティング/.test(s)) return '光・時間帯';
+  if (/衣装|服|生地|ドレス|水着|ファッション|髪/.test(s)) return '衣装・生地感';
+  if (/背景|場所|環境|ロケーション|空間|風景/.test(s)) return '背景ディテール';
+  if (/肌|質感|エフェクト|雰囲気|色調|トーン|ボケ/.test(s)) return '肌・質感・エフェクト';
+  if (/カメラ|レンズ|画質|フィルム|解像|写実/.test(s)) return 'カメラ・画質';
+  return 'その他';
+}
+
+function sanitizePromptPartItem(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const textEn = String(raw.textEn || '').trim();
+  if (!textEn) return null;
+  const now = Date.now();
+  const categoryJa = mapToStandardPartCategory(raw.categoryJa || 'その他');
+  const summaryJa = String(raw.summaryJa || textEn.slice(0, 28)).trim().slice(0, 60);
+  const detailJa = String(raw.detailJa || summaryJa).trim().slice(0, 240);
+  const tags = Array.isArray(raw.tags)
+    ? raw.tags.map(t => String(t || '').trim()).filter(Boolean).slice(0, 10)
+    : parseVaultTagsInput(raw.tags || '');
+  return {
+    id: String(raw.id || ('pp_' + now + '_' + Math.random().toString(36).slice(2, 6))),
+    categoryJa,
+    summaryJa,
+    detailJa,
+    textEn,
+    tags,
+    sourceTitle: String(raw.sourceTitle || '').trim().slice(0, 80),
+    createdAt: Number(raw.createdAt) || now,
+    updatedAt: Number(raw.updatedAt) || Number(raw.createdAt) || now
+  };
+}
+
+function sanitizePromptPartsVaultList(arr) {
+  if (!Array.isArray(arr)) return [];
+  const seenIds = new Set();
+  const seenNorm = new Set();
+  const out = [];
+  for (const raw of arr) {
+    const clean = sanitizePromptPartItem(raw);
+    if (!clean) continue;
+    const norm = normalizePartTextEn(clean.textEn);
+    if (!norm || seenIds.has(clean.id) || seenNorm.has(norm)) continue;
+    seenIds.add(clean.id);
+    seenNorm.add(norm);
+    out.push(clean);
+  }
+  return out.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+}
+
+function loadPromptPartsVault() {
+  try {
+    const raw = JSON.parse(safeGetLS(PROMPT_PARTS_VAULT_LS_KEY, '[]'));
+    appState.promptPartsVault = sanitizePromptPartsVaultList(raw);
+  } catch (e) {
+    appState.promptPartsVault = [];
+  }
+  return appState.promptPartsVault;
+}
+
+function savePromptPartsVault() {
+  if (!Array.isArray(appState.promptPartsVault)) appState.promptPartsVault = [];
+  safeSetLS(PROMPT_PARTS_VAULT_LS_KEY, JSON.stringify(appState.promptPartsVault));
+  updateVaultModeCounts();
+}
+
+function isDuplicatePartInVault(textEn, excludeId = null) {
+  const norm = normalizePartTextEn(textEn);
+  if (!norm) return false;
+  const list = Array.isArray(appState.promptPartsVault) ? appState.promptPartsVault : [];
+  return list.some(item => item && item.id !== excludeId && normalizePartTextEn(item.textEn) === norm);
+}
+
+function updateVaultModeCounts() {
+  const pCount = (appState.promptVault || []).length;
+  const partsCount = (appState.promptPartsVault || []).length;
+  const pEl = document.getElementById('vaultModePromptCount');
+  const mEl = document.getElementById('vaultModePartsCount');
+  const pbEl = document.getElementById('partsVaultCountBadge');
+  if (pEl) pEl.textContent = `${pCount}件`;
+  if (mEl) mEl.textContent = `${partsCount}件`;
+  if (pbEl) pbEl.textContent = `${partsCount}件`;
+}
+
+function switchVaultMyMode(mode) {
+  const target = mode === 'parts' ? 'parts' : 'prompts';
+  appState.vaultMyMode = target;
+  document.querySelectorAll('#vaultModeSeg .vault-mode-seg-btn').forEach(btn => {
+    const active = btn.dataset.vmode === target;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  const pPane = document.getElementById('vaultPromptsSubPane');
+  const mPane = document.getElementById('vaultPartsSubPane');
+  if (pPane) pPane.classList.toggle('active', target === 'prompts');
+  if (mPane) mPane.classList.toggle('active', target === 'parts');
+  updateVaultModeCounts();
+  if (target === 'parts') {
+    renderPartsVault();
+  } else {
+    renderPromptVault();
+  }
+}
+
+function setPartsVaultCategoryFilter(cat) {
+  appState.partsVaultSelectedCat = cat || 'all';
+  renderPartsVault();
+}
+
+function renderPartsVault() {
+  if (!Array.isArray(appState.promptPartsVault)) loadPromptPartsVault();
+  const list = appState.promptPartsVault || [];
+  updateVaultModeCounts();
+
+  const catBar = document.getElementById('partsVaultCatBar');
+  const selCat = appState.partsVaultSelectedCat || 'all';
+  if (catBar) {
+    const catCounts = {};
+    list.forEach(item => {
+      const c = mapToStandardPartCategory(item.categoryJa);
+      catCounts[c] = (catCounts[c] || 0) + 1;
+    });
+    const pills = [
+      `<button type="button" class="parts-cat-pill ${selCat === 'all' ? 'active' : ''}" onclick="setPartsVaultCategoryFilter('all')">すべて (${list.length})</button>`,
+      ...PROMPT_PART_CATEGORIES.map(c => {
+        const cnt = catCounts[c] || 0;
+        return `<button type="button" class="parts-cat-pill ${selCat === c ? 'active' : ''}" onclick="setPartsVaultCategoryFilter('${escapeAttr(c)}')">${escapeHtml(c)}${cnt ? ` (${cnt})` : ''}</button>`;
+      })
+    ];
+    catBar.innerHTML = pills.join('');
+  }
+
+  const container = document.getElementById('partsVaultList');
+  if (!container) return;
+
+  const q = (document.getElementById('partsVaultSearchInput')?.value || '').trim().toLowerCase();
+  const filtered = list.filter(item => {
+    const cat = mapToStandardPartCategory(item.categoryJa);
+    if (selCat !== 'all' && cat !== selCat) return false;
+    if (q) {
+      const hay = `${item.summaryJa || ''} ${item.detailJa || ''} ${item.textEn || ''} ${item.categoryJa || ''} ${item.sourceTitle || ''} ${(item.tags || []).join(' ')}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = `
+      <div style="grid-column:1/-1; text-align:center; padding:42px 16px; color:var(--text-muted); font-size:0.82rem; line-height:1.7;">
+        ${list.length ? '条件に一致するパーツがありません。' : '🧩 パーツ庫はまだ空です。<br>保管庫カードの「🧩 分解済」一覧やスタジオ引き算パネルの「💾 保管」から、お気に入りの光・表情・衣装・カメラパーツを1タップで保存できます。'}<br>
+        <button type="button" class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="openPartsVaultEditModal(null)">＋ 新規パーツ登録</button>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(item => {
+    const tagsHtml = (item.tags && item.tags.length)
+      ? `<div class="vault-tag-row">${item.tags.map(t => `<span class="vault-tag-chip">#${escapeHtml(t)}</span>`).join('')}</div>`
+      : '';
+    const srcHtml = item.sourceTitle
+      ? `<div class="parts-vault-card-src">📎 出典: ${escapeHtml(item.sourceTitle)}</div>`
+      : '';
+    return `
+      <div class="parts-vault-card">
+        <div class="parts-vault-card-head">
+          <div style="display:flex; flex-direction:column; gap:4px; min-width:0;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span class="vault-card-dec-part-cat">${escapeHtml(mapToStandardPartCategory(item.categoryJa))}</span>
+              <span class="parts-vault-card-title">${escapeHtml(item.summaryJa)}</span>
+            </div>
+          </div>
+          <span class="vault-card-date">${escapeHtml(formatSceneDate(item.updatedAt || item.createdAt, true))}</span>
+        </div>
+        ${item.detailJa ? `<div class="parts-vault-card-ja">${escapeHtml(item.detailJa)}</div>` : ''}
+        <div class="parts-vault-card-en">${escapeHtml(item.textEn)}</div>
+        ${srcHtml}
+        ${tagsHtml}
+        <div class="parts-vault-card-actions">
+          <button type="button" class="btn btn-primary btn-xs" onclick="addPartsVaultItemToStudio('${escapeAttr(item.id)}', { switchToStudio: true })">🚀 スタジオへ追加</button>
+          <button type="button" class="btn btn-secondary btn-xs" onclick="copyPartsVaultItem('${escapeAttr(item.id)}')">📋 コピー</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="openPartsVaultEditModal('${escapeAttr(item.id)}')">編集</button>
+          <button type="button" class="btn btn-danger btn-xs" onclick="deletePartsVaultItem('${escapeAttr(item.id)}')">削除</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function savePartToPartsVault(partObj, opts = {}) {
+  if (!Array.isArray(appState.promptPartsVault)) loadPromptPartsVault();
+  const clean = sanitizePromptPartItem({
+    categoryJa: partObj?.categoryJa || 'その他',
+    summaryJa: partObj?.summaryJa || partObj?.labelJa || '',
+    detailJa: partObj?.detailJa || partObj?.summaryJa || '',
+    textEn: partObj?.textEn || '',
+    tags: partObj?.tags || [],
+    sourceTitle: partObj?.sourceTitle || ''
+  });
+  if (!clean) {
+    showToast('英語テキストが空のため保存できません', true);
+    return { saved: false, reason: 'empty' };
+  }
+  if (isDuplicatePartInVault(clean.textEn)) {
+    if (!opts.silent) showToast('同じ英語内容のパーツが既にパーツ庫にあります');
+    return { saved: false, reason: 'duplicate' };
+  }
+  appState.promptPartsVault = [clean, ...(appState.promptPartsVault || [])];
+  savePromptPartsVault();
+  if (!opts.silent) showToast(`🧩「${clean.summaryJa}」をパーツ庫へ保存しました`);
+  if (typeof renderPromptVault === 'function') renderPromptVault();
+  if (typeof renderPartsVault === 'function') renderPartsVault();
+  if (typeof renderPromptSubtractionPanel === 'function') renderPromptSubtractionPanel();
+  if (vaultModalDecomposedDraft && typeof renderVaultModalDecomposedEditor === 'function') {
+    renderVaultModalDecomposedEditor();
+  }
+  return { saved: true, item: clean };
+}
+
+function saveVaultCardPartToPartsVault(vaultId, partIdx) {
+  const vItem = (appState.promptVault || []).find(x => x.id === vaultId);
+  const part = vItem?.decomposed?.enhancements?.[partIdx];
+  if (!vItem || !part) return;
+  savePartToPartsVault({
+    categoryJa: part.categoryJa,
+    summaryJa: part.summaryJa,
+    detailJa: part.detailJa,
+    textEn: part.textEn,
+    sourceTitle: vItem.title || ''
+  });
+}
+
+function toggleVaultCardDecomposed(vaultId) {
+  if (_expandedVaultDecomposedIds.has(vaultId)) {
+    _expandedVaultDecomposedIds.delete(vaultId);
+  } else {
+    _expandedVaultDecomposedIds.add(vaultId);
+  }
+  renderPromptVault();
+}
+
+async function runGeminiDecomposePromptText(rawEn) {
+  const text = String(rawEn || '').trim();
+  if (!text) throw new Error('分解する英語プロンプトが空です');
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) throw new Error('プロンプト分解には設定タブで Gemini APIキー の登録が必要です');
+
+  const sourceHash = computePromptSourceHash(text);
+  const sysInst = [
+    'You are an expert AI image prompt architect.',
+    'Decompose the given English image generation prompt into:',
+    '1. "baseEnglish": a concise core prompt keeping ONLY the essential subject, primary outfit/appearance, core pose/action, and basic setting/location.',
+    '2. "baseJapanese": a faithful, natural Japanese translation of baseEnglish.',
+    '3. "enhancements": an array of 4 to 8 modular toggleable enhancement parts extracted from the original prompt so that combining baseEnglish + all enhancements preserves the full meaning and richness of the original prompt without dropping details.',
+    'Use ONLY these Japanese category labels for "categoryJa": "距離・構図", "目線・表情", "ポーズ・体の向き", "光・時間帯", "衣装・生地感", "背景ディテール", "肌・質感・エフェクト", "カメラ・画質", "その他".',
+    'Each item in "enhancements" MUST have:',
+    '  - "id": short snake_case id (e.g. "lighting", "camera_lens", "skin_texture")',
+    '  - "categoryJa": one of the exact 9 Japanese category labels above',
+    '  - "summaryJa": concise Japanese title (6-22 chars)',
+    '  - "detailJa": clear Japanese explanation of what this English phrase adds visually (15-60 chars)',
+    '  - "textEn": standalone clean English phrase/sentence from the prompt (no leading/trailing broken commas)',
+    'Return ONLY valid JSON matching: {"baseEnglish":"...","baseJapanese":"...","enhancements":[{"id":"...","categoryJa":"...","summaryJa":"...","detailJa":"...","textEn":"..."}]}'
+  ].join('\n');
+
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+  const data = await safeFetchJson(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: sysInst }] },
+      contents: [{ role: 'user', parts: [{ text }] }],
+      safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+      generationConfig: {
+        temperature: 0.2,
+        maxOutputTokens: 1600,
+        responseMimeType: 'application/json'
+      }
+    })
+  }, 'gemini', 30000);
+
+  const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+  const jsonStr = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+  const parsed = JSON.parse(jsonStr);
+  const cleanDec = sanitizeVaultDecomposed({
+    sourceHash,
+    baseEnglish: parsed.baseEnglish,
+    baseJapanese: parsed.baseJapanese,
+    enhancements: (parsed.enhancements || []).map(e => ({
+      ...e,
+      categoryJa: mapToStandardPartCategory(e?.categoryJa)
+    })),
+    updatedAt: Date.now()
+  });
+  if (!cleanDec) throw new Error('分解結果が空でした');
+  appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data?.usageMetadata);
+  return cleanDec;
+}
+
+async function decomposeVaultItemInPlace(vaultId, btnEl) {
+  const item = (appState.promptVault || []).find(x => x.id === vaultId);
+  if (!item) return;
+  const activeTab = appState.vaultCardActiveTabs?.[item.id];
+  const rawEn = (item.variants && activeTab && item.variants[activeTab])
+    ? item.variants[activeTab]
+    : item.promptEn;
+  const origHtml = btnEl ? btnEl.innerHTML : '🧩 分解';
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = '⏳ 分解中…';
+  }
+  try {
+    const cleanDec = await runGeminiDecomposePromptText(rawEn);
+    item.decomposed = cleanDec;
+    item.updatedAt = Date.now();
+    _expandedVaultDecomposedIds.add(item.id);
+    saveMeta();
+    updateStatsUI();
+    renderPromptVault();
+    showToast(`🧩「${item.title}」を ${cleanDec.enhancements.length}個のパーツへ分解・保存しました`);
+  } catch (err) {
+    console.error(err);
+    showToast(err.message || 'プロンプト分解に失敗しました', true);
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = origHtml;
+    }
+  }
+}
+
+/* ==================== PROMPT VAULT MODAL: DECOMPOSED PARTS EDITOR ==================== */
+function combineDecomposedPartsToPrompt(dec) {
+  if (!dec) return '';
+  const segs = [];
+  const base = String(dec.baseEnglish || '').trim();
+  if (base) segs.push(ensurePromptSentenceEnd(base));
+  (dec.enhancements || []).forEach(e => {
+    if (!e || e.enabled === false) return;
+    const t = String(e.textEn || '').trim();
+    if (t) segs.push(ensurePromptSentenceEnd(t));
+  });
+  return segs.join(' ').replace(/\s+/g, ' ').trim();
+}
+
+function renderVaultModalDecomposedEditor() {
+  const bodyEl = document.getElementById('vaultModalDecomposedBody');
+  const badgeEl = document.getElementById('vaultModalDecomposedCountBadge');
+  if (!bodyEl) return;
+
+  const dec = vaultModalDecomposedDraft;
+  const enhs = (dec && Array.isArray(dec.enhancements)) ? dec.enhancements : [];
+  if (badgeEl) {
+    badgeEl.textContent = dec ? `${enhs.length}パーツ` : '未分解';
+  }
+
+  if (!dec) {
+    bodyEl.innerHTML = `
+      <div style="font-size:0.74rem; color:#94a3b8; line-height:1.5;">
+        まだ分解パーツが登録されていません。「🧩 今すぐ分解する」で現在の英語プロンプトをベース本文＋パーツへ自動分解するか、手動／パーツ庫からパーツを組み立てられます。
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" id="vaultModalDecomposeNowBtn" class="btn btn-secondary btn-xs" onclick="decomposeInsideVaultModal(this)">🧩 今すぐ分解する (Gemini)</button>
+        <button type="button" class="btn btn-outline btn-xs" onclick="addManualPartInVaultModal()">＋ 新規パーツを手動追加</button>
+        <button type="button" class="btn btn-outline btn-xs" onclick="openPartsVaultPicker('insert_to_vault_modal')">＋ 🧩 パーツ庫から差し込む</button>
+      </div>
+    `;
+    return;
+  }
+
+  const partsHtml = enhs.map((e, idx) => {
+    const isSaved = isDuplicatePartInVault(e.textEn);
+    const cat = mapToStandardPartCategory(e.categoryJa);
+    const catPillsHtml = PROMPT_PART_CATEGORIES.map(c =>
+      `<button type="button" class="parts-cat-pill ${cat === c ? 'active' : ''}" onclick="updateVaultModalDecPartField(${idx}, 'categoryJa', '${escapeAttr(c)}', true)">${escapeHtml(c)}</button>`
+    ).join('');
+    return `
+      <div class="vault-modal-dec-item ${e.enabled === false ? 'is-off' : ''}">
+        <div class="vault-modal-dec-item-bar">
+          <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.72rem; font-weight:700; color:#e2e8f0; cursor:pointer;">
+            <input type="checkbox" ${e.enabled !== false ? 'checked' : ''} onchange="updateVaultModalDecPartField(${idx}, 'enabled', this.checked, true)">
+            <span>パーツ #${idx + 1}（初期ON）</span>
+          </label>
+          <div class="vault-modal-dec-item-controls">
+            <button type="button" class="vault-modal-dec-mini-btn" ${idx === 0 ? 'disabled style="opacity:0.4;"' : ''} onclick="moveVaultModalDecPart(${idx}, -1)" title="上へ移動">↑</button>
+            <button type="button" class="vault-modal-dec-mini-btn" ${idx === enhs.length - 1 ? 'disabled style="opacity:0.4;"' : ''} onclick="moveVaultModalDecPart(${idx}, 1)" title="下へ移動">↓</button>
+            <button type="button" class="vault-modal-dec-mini-btn ${isSaved ? 'is-saved' : ''}" onclick="saveVaultModalDecPartToLibrary(${idx})" title="パーツ庫へ保存">${isSaved ? '✓ 保管済' : '💾 パーツ庫'}</button>
+            <button type="button" class="vault-modal-dec-mini-btn is-danger" onclick="removeVaultModalDecPart(${idx})" title="削除">×</button>
+          </div>
+        </div>
+        <div class="parts-cat-pills">${catPillsHtml}</div>
+        <div style="display:grid; grid-template-columns:1fr; gap:5px;">
+          <input type="text" class="form-input" style="font-size:0.74rem; padding:6px 8px;" value="${escapeAttr(e.summaryJa || '')}" placeholder="日本語タイトル（例：夕暮れの逆光リムライト）" oninput="updateVaultModalDecPartField(${idx}, 'summaryJa', this.value, false)">
+          <input type="text" class="form-input" style="font-size:0.72rem; padding:6px 8px;" value="${escapeAttr(e.detailJa || '')}" placeholder="日本語解説（視覚的な効果）" oninput="updateVaultModalDecPartField(${idx}, 'detailJa', this.value, false)">
+          <textarea class="form-textarea" style="min-height:44px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.73rem; padding:6px 8px;" placeholder="英語パーツ本文" oninput="updateVaultModalDecPartField(${idx}, 'textEn', this.value, false)">${escapeHtml(e.textEn || '')}</textarea>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  bodyEl.innerHTML = `
+    <div>
+      <label style="font-size:0.72rem; font-weight:700; color:#93c5fd; display:block; margin-bottom:3px;">ベース本文（英語）</label>
+      <textarea class="form-textarea" style="min-height:54px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.74rem;" placeholder="核となる被写体・ポーズ・基本場所の英語本文" oninput="updateVaultModalDecBaseField('baseEnglish', this.value)">${escapeHtml(dec.baseEnglish || '')}</textarea>
+    </div>
+    <div>
+      <label style="font-size:0.72rem; font-weight:700; color:#cbd5e1; display:block; margin-bottom:3px;">ベース本文（日本語訳）</label>
+      <textarea class="form-textarea" style="min-height:44px; font-size:0.74rem;" placeholder="ベース本文の日本語訳" oninput="updateVaultModalDecBaseField('baseJapanese', this.value)">${escapeHtml(dec.baseJapanese || '')}</textarea>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:7px;">
+      ${partsHtml}
+    </div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-outline btn-xs" onclick="addManualPartInVaultModal()">＋ 新規パーツを手動追加</button>
+      <button type="button" class="btn btn-outline btn-xs" onclick="openPartsVaultPicker('insert_to_vault_modal')">＋ 🧩 パーツ庫から差し込む</button>
+      <button type="button" class="btn btn-secondary btn-xs" onclick="decomposeInsideVaultModal(this)">🔄 本文から再分解</button>
+    </div>
+    <label class="vault-modal-dec-sync-label">
+      <input type="checkbox" id="vaultModalSyncDecomposedToggle" ${dec._syncToBody !== false ? 'checked' : ''} onchange="if(vaultModalDecomposedDraft) vaultModalDecomposedDraft._syncToBody = this.checked;">
+      <span>分解パーツの結合結果を「英語プロンプト（本体）」にも反映する</span>
+    </label>
+  `;
+}
+
+function updateVaultModalDecBaseField(field, val) {
+  if (!vaultModalDecomposedDraft) return;
+  vaultModalDecomposedDraft[field] = val;
+}
+
+function updateVaultModalDecPartField(idx, field, val, rerender) {
+  if (!vaultModalDecomposedDraft || !vaultModalDecomposedDraft.enhancements?.[idx]) return;
+  vaultModalDecomposedDraft.enhancements[idx][field] = val;
+  if (rerender) renderVaultModalDecomposedEditor();
+}
+
+function moveVaultModalDecPart(idx, dir) {
+  if (!vaultModalDecomposedDraft || !Array.isArray(vaultModalDecomposedDraft.enhancements)) return;
+  const arr = vaultModalDecomposedDraft.enhancements;
+  const next = idx + dir;
+  if (next < 0 || next >= arr.length) return;
+  const tmp = arr[idx];
+  arr[idx] = arr[next];
+  arr[next] = tmp;
+  renderVaultModalDecomposedEditor();
+}
+
+function removeVaultModalDecPart(idx) {
+  if (!vaultModalDecomposedDraft || !Array.isArray(vaultModalDecomposedDraft.enhancements)) return;
+  vaultModalDecomposedDraft.enhancements.splice(idx, 1);
+  renderVaultModalDecomposedEditor();
+}
+
+function ensureVaultModalDecDraftBase() {
+  if (!vaultModalDecomposedDraft) {
+    const enVal = (document.getElementById('vaultPromptEnInput')?.value || '').trim();
+    const jaVal = (document.getElementById('vaultMemoJaInput')?.value || '').trim();
+    vaultModalDecomposedDraft = {
+      sourceHash: computePromptSourceHash(enVal),
+      baseEnglish: enVal,
+      baseJapanese: jaVal,
+      enhancements: [],
+      updatedAt: Date.now(),
+      _syncToBody: true
+    };
+  }
+}
+
+function addManualPartInVaultModal() {
+  ensureVaultModalDecDraftBase();
+  vaultModalDecomposedDraft.enhancements.push({
+    id: 'vd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    categoryJa: '光・時間帯',
+    summaryJa: '',
+    detailJa: '',
+    textEn: '',
+    enabled: true,
+    fromVaultDecompose: true
+  });
+  const det = document.getElementById('vaultModalDecomposedDetails');
+  if (det) det.open = true;
+  renderVaultModalDecomposedEditor();
+}
+
+function saveVaultModalDecPartToLibrary(idx) {
+  const part = vaultModalDecomposedDraft?.enhancements?.[idx];
+  if (!part) return;
+  const titleVal = (document.getElementById('vaultTitleInput')?.value || '').trim();
+  savePartToPartsVault({
+    categoryJa: part.categoryJa,
+    summaryJa: part.summaryJa,
+    detailJa: part.detailJa,
+    textEn: part.textEn,
+    sourceTitle: titleVal
+  });
+}
+
+async function decomposeInsideVaultModal(btnEl) {
+  const enVal = (document.getElementById('vaultPromptEnInput')?.value || '').trim();
+  if (!enVal) {
+    showToast('先に「英語プロンプト（本体）」を入力してください', true);
+    return;
+  }
+  const origText = btnEl ? btnEl.textContent : '';
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = '⏳ 分解中…';
+  }
+  try {
+    const cleanDec = await runGeminiDecomposePromptText(enVal);
+    vaultModalDecomposedDraft = {
+      ...cleanDec,
+      enhancements: cleanDec.enhancements.map(e => ({ ...e })),
+      _syncToBody: true
+    };
+    const det = document.getElementById('vaultModalDecomposedDetails');
+    if (det) det.open = true;
+    renderVaultModalDecomposedEditor();
+    updateStatsUI();
+    showToast(`🧩 ${cleanDec.enhancements.length}個のパーツへ分解しました`);
+  } catch (err) {
+    console.error(err);
+    showToast(err.message || '分解に失敗しました', true);
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.textContent = origText;
+    }
+  }
+}
+
+/* ==================== PARTS LIBRARY CREATE / EDIT MODAL ==================== */
+function renderPartsVaultEditCatPills() {
+  const wrap = document.getElementById('partsEditCatPills');
+  if (!wrap) return;
+  const sel = _partsVaultEditState.categoryJa || PROMPT_PART_CATEGORIES[0];
+  wrap.innerHTML = PROMPT_PART_CATEGORIES.map(c =>
+    `<button type="button" class="parts-cat-pill ${sel === c ? 'active' : ''}" onclick="selectPartsEditCategory('${escapeAttr(c)}')">${escapeHtml(c)}</button>`
+  ).join('');
+}
+
+function selectPartsEditCategory(cat) {
+  _partsVaultEditState.categoryJa = mapToStandardPartCategory(cat);
+  renderPartsVaultEditCatPills();
+}
+
+function openPartsVaultEditModal(editId = null) {
+  const existing = editId ? (appState.promptPartsVault || []).find(x => x.id === editId) : null;
+  _partsVaultEditState.editId = existing ? existing.id : null;
+  _partsVaultEditState.categoryJa = existing ? mapToStandardPartCategory(existing.categoryJa) : PROMPT_PART_CATEGORIES[0];
+
+  const titleEl = document.getElementById('partsVaultEditModalTitle');
+  if (titleEl) titleEl.textContent = existing ? '✎ パーツを編集' : '🧩 新規パーツをパーツ庫へ登録';
+  const sumEl = document.getElementById('partsEditSummaryJa');
+  const detEl = document.getElementById('partsEditDetailJa');
+  const enEl = document.getElementById('partsEditTextEn');
+  const tagEl = document.getElementById('partsEditTags');
+  const srcEl = document.getElementById('partsEditSourceTitle');
+  if (sumEl) sumEl.value = existing?.summaryJa || '';
+  if (detEl) detEl.value = existing?.detailJa || '';
+  if (enEl) enEl.value = existing?.textEn || '';
+  if (tagEl) tagEl.value = (existing?.tags || []).join(', ');
+  if (srcEl) srcEl.value = existing?.sourceTitle || '';
+
+  renderPartsVaultEditCatPills();
+  const modal = document.getElementById('partsVaultEditModal');
+  modal?.classList.add('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+  if (typeof applySavedPromptBoxHeights === 'function') applySavedPromptBoxHeights(modal || document);
+}
+
+function closePartsVaultEditModal() {
+  document.getElementById('partsVaultEditModal')?.classList.remove('open');
+  _partsVaultEditState.editId = null;
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+async function generatePartEnWithGemini(btnEl) {
+  const sumVal = (document.getElementById('partsEditSummaryJa')?.value || '').trim();
+  const detVal = (document.getElementById('partsEditDetailJa')?.value || '').trim();
+  const catVal = _partsVaultEditState.categoryJa || 'その他';
+  const seed = [sumVal, detVal].filter(Boolean).join(' / ');
+  if (!seed) {
+    showToast('先に日本語タイトルまたは日本語メモを入力してください', true);
+    return;
+  }
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) {
+    showToast('設定タブで Gemini APIキー の登録が必要です', true);
+    return;
+  }
+  const orig = btnEl ? btnEl.textContent : '';
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = '⏳ 生成中…';
+  }
+  try {
+    const sysInst = [
+      'You are an expert AI image prompt writer (FLUX / Imagen / photorealistic photography).',
+      'Convert the user Japanese part idea into a clean, reusable standalone English prompt phrase.',
+      'Return ONLY valid JSON: {"summaryJa":"concise Japanese title 6-20 chars","detailJa":"clear Japanese visual explanation 15-55 chars","textEn":"clean standalone English prompt phrase/sentence"}'
+    ].join('\n');
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysInst }] },
+        contents: [{ role: 'user', parts: [{ text: `Category: ${catVal}\nMemo: ${seed}` }] }],
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+        generationConfig: { temperature: 0.35, maxOutputTokens: 512, responseMimeType: 'application/json' }
+      })
+    }, 'gemini', 25000);
+    const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+    const parsed = JSON.parse(rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim());
+    if (parsed.textEn) {
+      const enEl = document.getElementById('partsEditTextEn');
+      if (enEl) enEl.value = String(parsed.textEn).trim();
+    }
+    if (parsed.summaryJa && !sumVal) {
+      const sumEl = document.getElementById('partsEditSummaryJa');
+      if (sumEl) sumEl.value = String(parsed.summaryJa).trim();
+    }
+    if (parsed.detailJa) {
+      const detEl = document.getElementById('partsEditDetailJa');
+      if (detEl && !detVal) detEl.value = String(parsed.detailJa).trim();
+    }
+    appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data?.usageMetadata);
+    updateStatsUI();
+    showToast('✨ 日本語メモから英語パーツを生成しました');
+  } catch (err) {
+    console.error(err);
+    showToast('英語パーツの生成に失敗しました: ' + (err.message || ''), true);
+  } finally {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.textContent = orig;
+    }
+  }
+}
+
+function savePartsVaultFromModal() {
+  const summaryJa = (document.getElementById('partsEditSummaryJa')?.value || '').trim();
+  const detailJa = (document.getElementById('partsEditDetailJa')?.value || '').trim();
+  const textEn = (document.getElementById('partsEditTextEn')?.value || '').trim();
+  const tags = parseVaultTagsInput(document.getElementById('partsEditTags')?.value || '');
+  const sourceTitle = (document.getElementById('partsEditSourceTitle')?.value || '').trim();
+  const categoryJa = _partsVaultEditState.categoryJa || 'その他';
+
+  if (!textEn) {
+    showToast('英語パーツ本文を入力してください', true);
+    document.getElementById('partsEditTextEn')?.focus();
+    return;
+  }
+  const editId = _partsVaultEditState.editId;
+  if (isDuplicatePartInVault(textEn, editId)) {
+    showToast('同じ英語内容のパーツが既にパーツ庫にあります', true);
+    return;
+  }
+  const now = Date.now();
+  if (editId) {
+    const target = (appState.promptPartsVault || []).find(x => x.id === editId);
+    if (target) {
+      target.categoryJa = mapToStandardPartCategory(categoryJa);
+      target.summaryJa = (summaryJa || textEn.slice(0, 28)).slice(0, 60);
+      target.detailJa = (detailJa || target.summaryJa).slice(0, 240);
+      target.textEn = textEn;
+      target.tags = tags;
+      target.sourceTitle = sourceTitle.slice(0, 80);
+      target.updatedAt = now;
+    }
+    showToast('パーツを更新しました');
+  } else {
+    const clean = sanitizePromptPartItem({
+      categoryJa,
+      summaryJa: summaryJa || textEn.slice(0, 28),
+      detailJa: detailJa || summaryJa || textEn.slice(0, 28),
+      textEn,
+      tags,
+      sourceTitle,
+      createdAt: now,
+      updatedAt: now
+    });
+    appState.promptPartsVault = [clean, ...(appState.promptPartsVault || [])];
+    showToast(`🧩「${clean.summaryJa}」をパーツ庫へ登録しました`);
+  }
+  savePromptPartsVault();
+  renderPartsVault();
+  renderPromptVault();
+  if (typeof renderPromptSubtractionPanel === 'function') renderPromptSubtractionPanel();
+  closePartsVaultEditModal();
+}
+
+async function copyPartsVaultItem(id) {
+  const item = (appState.promptPartsVault || []).find(x => x.id === id);
+  if (!item || !item.textEn) return;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(item.textEn);
+      showToast(`📋「${item.summaryJa}」の英語をコピーしました`);
+    }
+  } catch (_) {
+    showToast('コピーに失敗しました', true);
+  }
+}
+
+function deletePartsVaultItem(id) {
+  const item = (appState.promptPartsVault || []).find(x => x.id === id);
+  if (!item) return;
+  confirmAction(`パーツ庫から「${item.summaryJa}」を削除しますか？`, () => {
+    appState.promptPartsVault = (appState.promptPartsVault || []).filter(x => x.id !== id);
+    savePromptPartsVault();
+    renderPartsVault();
+    renderPromptVault();
+    if (typeof renderPromptSubtractionPanel === 'function') renderPromptSubtractionPanel();
+    showToast(`「${item.summaryJa}」を削除しました`);
+  });
+}
+
+function addPartsVaultItemToStudio(id, opts = {}) {
+  const item = (appState.promptPartsVault || []).find(x => x.id === id);
+  if (!item) return;
+  if (!Array.isArray(appState.aiEnhancements)) appState.aiEnhancements = [];
+  appState.aiEnhancements.push({
+    id: 'pvpart_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    categoryJa: mapToStandardPartCategory(item.categoryJa),
+    summaryJa: item.summaryJa,
+    detailJa: item.detailJa,
+    textEn: item.textEn,
+    enabled: true,
+    fromVaultDecompose: true,
+    fromPartsVault: true
+  });
+  appState.englishPromptComposeMode = 'compose';
+  syncEnglishPromptBoxUI();
+  renderPromptSubtractionPanel();
+  saveStudioDraftNow();
+  if (opts.switchToStudio && typeof switchView === 'function') {
+    switchView('studio');
+  }
+  showToast(`🧩「${item.summaryJa}」をスタジオのパーツへ追加しました（API待機なし）`);
+}
+
+/* ==================== PARTS LIBRARY PICKER MODAL (STUDIO SWAP / ADD / VAULT MODAL INSERT) ==================== */
+function openPartsVaultPicker(mode = 'add_to_studio', opts = {}) {
+  if (!Array.isArray(appState.promptPartsVault)) loadPromptPartsVault();
+  _partsVaultPickerState.mode = mode;
+  _partsVaultPickerState.targetEnhId = opts.targetEnhId || null;
+
+  let initialCat = 'all';
+  if (opts.defaultCategory) {
+    const mapped = mapToStandardPartCategory(opts.defaultCategory);
+    const hasInCat = (appState.promptPartsVault || []).some(p => mapToStandardPartCategory(p.categoryJa) === mapped);
+    if (hasInCat) initialCat = mapped;
+  }
+  _partsVaultPickerState.selectedCategory = initialCat;
+
+  const titleEl = document.getElementById('partsVaultPickerTitle');
+  const subEl = document.getElementById('partsVaultPickerSub');
+  if (titleEl) {
+    titleEl.textContent = mode === 'swap_studio_part'
+      ? '🔄 パーツ庫から差し替え'
+      : (mode === 'insert_to_vault_modal' ? '🧩 パーツ庫から差し込む' : '＋ 🧩 パーツ庫からスタジオへ追加');
+  }
+  if (subEl) {
+    subEl.textContent = mode === 'swap_studio_part'
+      ? '選んだパーツで即座に差し替えます（API待機なし・既存チップ非干渉）'
+      : (mode === 'insert_to_vault_modal'
+          ? '選んだパーツをこの保管庫アイテムの分解パーツ一覧へ追加します'
+          : '選んだパーツをスタジオの分解パーツ層へ即追加します（API待機なし）');
+  }
+  const searchEl = document.getElementById('partsVaultPickerSearch');
+  if (searchEl) searchEl.value = '';
+
+  renderPartsVaultPickerList();
+  const modal = document.getElementById('partsVaultPickerModal');
+  modal?.classList.add('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+function closePartsVaultPicker() {
+  document.getElementById('partsVaultPickerModal')?.classList.remove('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+function setPartsVaultPickerCategory(cat) {
+  _partsVaultPickerState.selectedCategory = cat || 'all';
+  renderPartsVaultPickerList();
+}
+
+function renderPartsVaultPickerList() {
+  const list = appState.promptPartsVault || [];
+  const catBar = document.getElementById('partsVaultPickerCatBar');
+  const listEl = document.getElementById('partsVaultPickerList');
+  if (!listEl) return;
+
+  const selCat = _partsVaultPickerState.selectedCategory || 'all';
+  if (catBar) {
+    const counts = {};
+    list.forEach(item => {
+      const c = mapToStandardPartCategory(item.categoryJa);
+      counts[c] = (counts[c] || 0) + 1;
+    });
+    catBar.innerHTML = [
+      `<button type="button" class="parts-cat-pill ${selCat === 'all' ? 'active' : ''}" onclick="setPartsVaultPickerCategory('all')">すべて (${list.length})</button>`,
+      ...PROMPT_PART_CATEGORIES.map(c =>
+        `<button type="button" class="parts-cat-pill ${selCat === c ? 'active' : ''}" onclick="setPartsVaultPickerCategory('${escapeAttr(c)}')">${escapeHtml(c)}${counts[c] ? ` (${counts[c]})` : ''}</button>`
+      )
+    ].join('');
+  }
+
+  const q = (document.getElementById('partsVaultPickerSearch')?.value || '').trim().toLowerCase();
+  const filtered = list.filter(item => {
+    const cat = mapToStandardPartCategory(item.categoryJa);
+    if (selCat !== 'all' && cat !== selCat) return false;
+    if (q) {
+      const hay = `${item.summaryJa || ''} ${item.detailJa || ''} ${item.textEn || ''} ${item.categoryJa || ''} ${item.sourceTitle || ''} ${(item.tags || []).join(' ')}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    listEl.innerHTML = `
+      <div style="text-align:center; padding:28px 12px; color:#94a3b8; font-size:0.78rem; line-height:1.6;">
+        ${list.length ? 'このカテゴリ／検索条件に一致するパーツがありません。「すべて」へ切り替えてみてください。' : 'パーツ庫にまだパーツが登録されていません。<br>保管庫タブの「🧩 パーツ庫」や引き算パネルの「💾 保管」から追加できます。'}
+      </div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(item => `
+    <button type="button" class="parts-picker-item" onclick="selectPartsVaultPickerItem('${escapeAttr(item.id)}')">
+      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+        <span class="vault-card-dec-part-cat">${escapeHtml(mapToStandardPartCategory(item.categoryJa))}</span>
+        <span style="font-size:0.8rem; font-weight:800;">${escapeHtml(item.summaryJa)}</span>
+      </div>
+      ${item.detailJa ? `<div style="font-size:0.72rem; color:#cbd5e1; line-height:1.4;">${escapeHtml(item.detailJa)}</div>` : ''}
+      <div style="font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.7rem; color:#94a3b8; line-height:1.35; word-break:break-word;">${escapeHtml(item.textEn)}</div>
+    </button>
+  `).join('');
+}
+
+function selectPartsVaultPickerItem(partId) {
+  const item = (appState.promptPartsVault || []).find(x => x.id === partId);
+  if (!item) return;
+
+  if (_partsVaultPickerState.mode === 'swap_studio_part') {
+    const idx = (appState.aiEnhancements || []).findIndex(e => e && e.id === _partsVaultPickerState.targetEnhId);
+    if (idx >= 0) {
+      const prev = appState.aiEnhancements[idx];
+      appState.aiEnhancements[idx] = {
+        ...prev,
+        categoryJa: mapToStandardPartCategory(item.categoryJa),
+        summaryJa: item.summaryJa,
+        detailJa: item.detailJa,
+        textEn: item.textEn,
+        enabled: true,
+        fromVaultDecompose: true,
+        fromPartsVault: true,
+        isModified: true
+      };
+      appState.englishPromptComposeMode = 'compose';
+      syncEnglishPromptBoxUI();
+      renderPromptSubtractionPanel();
+      saveStudioDraftNow();
+      showToast(`🔄「${item.summaryJa}」へ差し替えました（API待機なし）`);
+    }
+  } else if (_partsVaultPickerState.mode === 'insert_to_vault_modal') {
+    ensureVaultModalDecDraftBase();
+    vaultModalDecomposedDraft.enhancements.push({
+      id: 'vd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+      categoryJa: mapToStandardPartCategory(item.categoryJa),
+      summaryJa: item.summaryJa,
+      detailJa: item.detailJa,
+      textEn: item.textEn,
+      enabled: true,
+      fromVaultDecompose: true,
+      fromPartsVault: true
+    });
+    const det = document.getElementById('vaultModalDecomposedDetails');
+    if (det) det.open = true;
+    renderVaultModalDecomposedEditor();
+    showToast(`🧩「${item.summaryJa}」を分解パーツ一覧へ差し込みました`);
+  } else {
+    addPartsVaultItemToStudio(item.id, { switchToStudio: false });
+  }
+  closePartsVaultPicker();
+}
+
+/* ==================== STUDIO SUBTRACTION PANEL: CARD ACTIONS & MANUAL RECONCILE ==================== */
+function saveStudioPartToPartsVault(enhId) {
+  const enh = (appState.aiEnhancements || []).find(e => e && e.id === enhId);
+  if (!enh) return;
+  const linkedVault = appState.studioLoadedVaultId
+    ? (appState.promptVault || []).find(x => x.id === appState.studioLoadedVaultId)
+    : null;
+  savePartToPartsVault({
+    categoryJa: enh.categoryJa,
+    summaryJa: enh.summaryJa,
+    detailJa: enh.detailJa,
+    textEn: enh.textEn,
+    sourceTitle: linkedVault?.title || 'スタジオ'
+  });
+}
+
+function openStudioPartSwapPicker(enhId) {
+  const enh = (appState.aiEnhancements || []).find(e => e && e.id === enhId);
+  if (!enh) return;
+  openPartsVaultPicker('swap_studio_part', {
+    targetEnhId: enhId,
+    defaultCategory: enh.categoryJa || 'その他'
+  });
+}
+
+function renderStudioPartEditCatPills() {
+  const wrap = document.getElementById('studioPartEditCatPills');
+  if (!wrap) return;
+  const sel = _studioPartEditState.categoryJa || PROMPT_PART_CATEGORIES[0];
+  wrap.innerHTML = PROMPT_PART_CATEGORIES.map(c =>
+    `<button type="button" class="parts-cat-pill ${sel === c ? 'active' : ''}" onclick="selectStudioPartEditCategory('${escapeAttr(c)}')">${escapeHtml(c)}</button>`
+  ).join('');
+}
+
+function selectStudioPartEditCategory(cat) {
+  _studioPartEditState.categoryJa = mapToStandardPartCategory(cat);
+  renderStudioPartEditCatPills();
+}
+
+function openStudioPartEditModal(enhId) {
+  const enh = (appState.aiEnhancements || []).find(e => e && e.id === enhId);
+  if (!enh) return;
+  _studioPartEditState.enhId = enhId;
+  _studioPartEditState.categoryJa = mapToStandardPartCategory(enh.categoryJa);
+  const sumEl = document.getElementById('studioPartEditSummaryJa');
+  const detEl = document.getElementById('studioPartEditDetailJa');
+  const enEl = document.getElementById('studioPartEditTextEn');
+  if (sumEl) sumEl.value = enh.summaryJa || '';
+  if (detEl) detEl.value = enh.detailJa || '';
+  if (enEl) enEl.value = enh.textEn || '';
+  renderStudioPartEditCatPills();
+  const modal = document.getElementById('studioPartEditModal');
+  modal?.classList.add('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+function closeStudioPartEditModal() {
+  document.getElementById('studioPartEditModal')?.classList.remove('open');
+  _studioPartEditState.enhId = null;
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+async function regenStudioPartJa(btnEl) {
+  const enVal = (document.getElementById('studioPartEditTextEn')?.value || '').trim();
+  if (!enVal) {
+    showToast('英語パーツ本文を入力してください', true);
+    return;
+  }
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) {
+    showToast('設定タブで Gemini APIキー の登録が必要です', true);
+    return;
+  }
+  const orig = btnEl ? btnEl.textContent : '';
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = '⏳ 翻訳中…';
+  }
+  try {
+    const sysInst = 'Translate the given English image prompt part into natural Japanese. Return ONLY valid JSON: {"summaryJa":"concise Japanese title 6-22 chars","detailJa":"clear Japanese explanation 15-60 chars"}';
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysInst }] },
+        contents: [{ role: 'user', parts: [{ text: enVal }] }],
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+        generationConfig: { temperature: 0.2, maxOutputTokens: 320, responseMimeType: 'application/json' }
+      })
+    }, 'gemini', 20000);
+    const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+    const parsed = JSON.parse(rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim());
+    if (parsed.summaryJa) {
+      const sumEl = document.getElementById('studioPartEditSummaryJa');
+      if (sumEl) sumEl.value = String(parsed.summaryJa).trim();
+    }
+    if (parsed.detailJa) {
+      const detEl = document.getElementById('studioPartEditDetailJa');
+      if (detEl) detEl.value = String(parsed.detailJa).trim();
+    }
+    appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data?.usageMetadata);
+    updateStatsUI();
+    showToast('🇯🇵 日本語タイトル・解説を再生成しました');
+  } catch (err) {
+    console.error(err);
+    showToast('日本語訳の再生成に失敗しました: ' + (err.message || ''), true);
+  } finally {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.textContent = orig;
+    }
+  }
+}
+
+function saveStudioPartEdit() {
+  const enhId = _studioPartEditState.enhId;
+  const enh = (appState.aiEnhancements || []).find(e => e && e.id === enhId);
+  if (!enh) return;
+  const textEn = (document.getElementById('studioPartEditTextEn')?.value || '').trim();
+  if (!textEn) {
+    showToast('英語パーツ本文を入力してください', true);
+    return;
+  }
+  const summaryJa = (document.getElementById('studioPartEditSummaryJa')?.value || '').trim();
+  const detailJa = (document.getElementById('studioPartEditDetailJa')?.value || '').trim();
+  enh.categoryJa = mapToStandardPartCategory(_studioPartEditState.categoryJa);
+  enh.summaryJa = (summaryJa || textEn.slice(0, 28)).slice(0, 60);
+  enh.detailJa = (detailJa || enh.summaryJa).slice(0, 240);
+  enh.textEn = textEn;
+  enh.isModified = true;
+  renderPromptSubtractionPanel();
+  saveStudioDraftNow();
+  closeStudioPartEditModal();
+  showToast('✏️ パーツを更新しました（API待機なし）');
+}
+
+async function reconcileStudioPartsWithGemini(btnEl) {
+  const enEl = document.getElementById('optimizedEnglishPromptInput');
+  const baseEn = (enEl?.value || '').trim();
+  const activeEnhs = (appState.aiEnhancements || []).filter(e => e && e.enabled !== false && e.textEn);
+  if (!baseEn && !activeEnhs.length) {
+    showToast('馴染ませるベース本文またはONパーツがありません', true);
+    return;
+  }
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) {
+    showToast('設定タブで Gemini APIキー の登録が必要です', true);
+    return;
+  }
+  const orig = btnEl ? btnEl.textContent : '✨ 矛盾を馴染ませる';
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = '⏳ 調整中…';
+  }
+  try {
+    const sysInst = [
+      'You are an expert AI image prompt architect.',
+      'The user has a base English prompt and a list of active modular enhancement parts (some may have been swapped or added from a parts library).',
+      'Task: Remove any conflicting or redundant old descriptions inside baseEnglish or across parts (e.g., old lighting/time/outfit/camera conflicting with a newly swapped part), while preserving the user\'s subject identity and every intended active part.',
+      'Use ONLY these Japanese category labels for "categoryJa": "距離・構図", "目線・表情", "ポーズ・体の向き", "光・時間帯", "衣装・生地感", "背景ディテール", "肌・質感・エフェクト", "カメラ・画質", "その他".',
+      'Return ONLY valid JSON: {"baseEnglish":"...","baseJapanese":"natural Japanese translation of baseEnglish","enhancements":[{"id":"...","categoryJa":"...","summaryJa":"...","detailJa":"...","textEn":"..."}]}'
+    ].join('\n');
+    const userPayload = JSON.stringify({
+      baseEnglish: baseEn,
+      activeParts: activeEnhs.map(e => ({
+        id: e.id,
+        categoryJa: e.categoryJa,
+        summaryJa: e.summaryJa,
+        textEn: e.textEn
+      }))
+    });
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysInst }] },
+        contents: [{ role: 'user', parts: [{ text: userPayload }] }],
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+        generationConfig: { temperature: 0.25, maxOutputTokens: 1600, responseMimeType: 'application/json' }
+      })
+    }, 'gemini', 30000);
+    const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+    const parsed = JSON.parse(rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim());
+    const newBaseEn = String(parsed.baseEnglish || '').trim();
+    if (!newBaseEn) throw new Error('調整後のベース本文が空でした');
+    const newBaseJa = String(parsed.baseJapanese || '').trim();
+    const newEnhs = Array.isArray(parsed.enhancements)
+      ? parsed.enhancements.map((e, idx) => ({
+          id: String(e.id || ('rc_' + (idx + 1))),
+          categoryJa: mapToStandardPartCategory(e.categoryJa),
+          summaryJa: String(e.summaryJa || e.textEn?.slice(0, 28) || '').trim().slice(0, 60),
+          detailJa: String(e.detailJa || e.summaryJa || '').trim().slice(0, 200),
+          textEn: String(e.textEn || '').trim(),
+          enabled: true,
+          fromVaultDecompose: true,
+          isModified: true
+        })).filter(e => e.textEn)
+      : activeEnhs;
+
+    if (enEl) enEl.value = newBaseEn;
+    appState.optimizedEnglishPrompt = newBaseEn;
+    appState.optimizedEnglishJaTranslation = newBaseJa;
+    if (typeof renderEnJaTranslationBox === 'function') {
+      renderEnJaTranslationBox('studioEnJaTransBox', newBaseJa);
+    }
+    const disabledEnhs = (appState.aiEnhancements || []).filter(e => e && e.enabled === false);
+    appState.aiEnhancements = [...newEnhs, ...disabledEnhs];
+    appState.englishPromptComposeMode = 'compose';
+    appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data?.usageMetadata);
+    saveMeta();
+    updateStatsUI();
+    syncEnglishPromptBoxUI();
+    renderPromptSubtractionPanel();
+    saveStudioDraftNow();
+    showToast('✨ ベース本文とパーツの矛盾を解消し、自然に馴染ませました');
+  } catch (err) {
+    console.error(err);
+    showToast('矛盾調整に失敗しました: ' + (err.message || ''), true);
+  } finally {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.textContent = orig;
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadPromptPartsVault();
+  updateVaultModeCounts();
 });
 
 </script>
