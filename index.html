@@ -154,7 +154,7 @@
   .scene-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--primary); }
   .scene-card:active { transform: scale(0.98); }
   .scene-thumb-wrap {
-    width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden;
+    width: 100%; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden;
     display: flex; align-items: center; justify-content: center; position: relative;
     background: #090d16; border: 1px solid rgba(38, 49, 72, 0.7);
   }
@@ -949,25 +949,35 @@
   }
 
   .model-item {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm);
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 8px; padding: 10px 12px; border-radius: var(--radius-sm);
     border: 1px solid var(--border); margin-bottom: 8px;
     background: var(--bg); cursor: pointer; transition: 0.15s;
+    min-width: 0; max-width: 100%; overflow: hidden; box-sizing: border-box;
   }
   .model-item:hover { border-color: var(--border-light); }
   .model-item.selected { border-color: var(--primary); background: var(--primary-soft); }
-  .model-info { flex: 1; min-width: 0; }
-  .model-name { font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .model-info {
+    flex: 1 1 auto; min-width: 0; max-width: 100%; overflow: hidden; box-sizing: border-box;
+  }
+  .model-name {
+    font-weight: 700; font-size: 0.85rem; display: flex; align-items: center;
+    gap: 5px; flex-wrap: wrap; min-width: 0; max-width: 100%;
+  }
   .model-id {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.73rem; color: var(--secondary); margin-top: 2px;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    max-width: 100%;
   }
-  .model-desc { font-size: 0.73rem; color: var(--text-muted); margin-top: 2px; }
+  .model-desc {
+    font-size: 0.73rem; color: var(--text-muted); margin-top: 2px;
+    overflow-wrap: anywhere; word-break: break-word;
+  }
   .rec-badge {
     font-size: 0.61rem; background: rgba(6, 182, 212, 0.2); color: #22d3ee;
     border: 1px solid rgba(6, 182, 212, 0.35); padding: 1px 6px; border-radius: 4px; font-weight: 700;
-    white-space: nowrap;
+    white-space: normal; overflow-wrap: anywhere; max-width: 100%; line-height: 1.35;
   }
   .custom-model-inputs { display: flex; gap: 6px; flex-wrap: wrap; }
   .custom-model-inputs .form-input { flex: 1; min-width: 130px; }
@@ -2347,11 +2357,27 @@
     background: rgba(16, 185, 129, 0.16);
     color: #34d399;
     border: 1px solid rgba(16, 185, 129, 0.35);
-    padding: 1px 6px;
+    padding: 2px 6px;
     border-radius: 4px;
     font-weight: 700;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    line-height: 1.35;
+    box-sizing: border-box;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .cost-badge-detail {
+    background: rgba(16, 185, 129, 0.09);
+    color: #6ee7b7;
+    border-color: rgba(16, 185, 129, 0.28);
+    font-size: 0.61rem;
+  }
+  .usecase-badge {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    line-height: 1.35;
   }
   .gen-cost-bar {
     display: flex;
@@ -10018,9 +10044,34 @@ textarea.input-field {
     }
     .vault-rp-lora-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       gap: 6px;
       margin-top: 8px;
+    }
+    .vault-rp-lora-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      min-width: 0;
+    }
+    .vault-rp-lora-cell.is-off {
+      opacity: 0.68;
+    }
+    .vault-rp-lora-cell > label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      cursor: pointer;
     }
     .vault-rp-pulid-wrap {
       margin-top: 8px;
@@ -10581,18 +10632,33 @@ textarea.input-field {
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px 12px;
-      margin: 12px 0;
-      padding: 8px 12px;
-      border-radius: 10px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      gap: 6px;
+      margin: 6px 0 8px;
+      padding: 5px 8px;
+      border-radius: 9px;
       background: rgba(19, 25, 38, 0.68);
       border: 1px solid rgba(255, 255, 255, 0.07);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .gallery-pagination-bar::-webkit-scrollbar { display: none; }
+    .gallery-pagination-bar .btn {
+      flex-shrink: 0;
+      min-width: 30px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      line-height: 1.1;
     }
     .gallery-page-info {
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      padding: 0 4px;
     }
     .offload-summary-box {
       padding: 10px 12px;
@@ -13119,13 +13185,24 @@ body.modal-scroll-locked {
   flex: 1 1 auto;
   min-width: 72px;
 }
-.runpod-lora-ctrl input[type="number"] {
-  width: 62px !important;
-  flex: 0 0 62px;
+.runpod-lora-ctrl input[type="number"],
+.vault-rp-lora-input-wrap input[type="number"] {
+  min-width: 64px !important;
+  width: 68px !important;
+  flex: 0 0 68px !important;
   text-align: center;
-  padding-left: 4px;
-  padding-right: 4px;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
   font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+  box-sizing: border-box;
+}
+.runpod-lora-ctrl input[type="number"]::-webkit-inner-spin-button,
+.runpod-lora-ctrl input[type="number"]::-webkit-outer-spin-button,
+.vault-rp-lora-input-wrap input[type="number"]::-webkit-inner-spin-button,
+.vault-rp-lora-input-wrap input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 .runpod-lora-step-btn {
   display: inline-flex;
@@ -13161,21 +13238,14 @@ body.modal-scroll-locked {
 .vault-rp-lora-input-wrap {
   display: flex;
   align-items: center;
-  gap: 3px;
-}
-.vault-rp-lora-input-wrap input[type="number"] {
-  flex: 1 1 auto;
-  min-width: 0;
-  text-align: center;
-  padding-left: 3px;
-  padding-right: 3px;
-  font-variant-numeric: tabular-nums;
+  gap: 4px;
+  flex-shrink: 0;
 }
 .vault-rp-lora-input-wrap .runpod-lora-step-btn {
-  width: 24px;
-  height: 26px;
-  flex: 0 0 24px;
-  font-size: 0.85rem;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  font-size: 0.9rem;
 }
 
 .gen-params-card {
@@ -13240,9 +13310,11 @@ body.modal-scroll-locked {
   .runpod-lora-ctrl {
     gap: 4px;
   }
-  .runpod-lora-ctrl input[type="number"] {
-    width: 56px !important;
-    flex: 0 0 56px;
+  .runpod-lora-ctrl input[type="number"],
+  .vault-rp-lora-input-wrap input[type="number"] {
+    min-width: 64px !important;
+    width: 64px !important;
+    flex: 0 0 64px !important;
     font-size: 0.78rem;
   }
   .runpod-lora-step-btn {
@@ -13250,6 +13322,153 @@ body.modal-scroll-locked {
     height: 26px;
     flex: 0 0 26px;
   }
+}
+
+/* ===== v4: Prompt Vault Decomposed Count Badge Nowrap ===== */
+.vault-modal-dec-summary .meta-badge,
+#vaultModalDecomposedCountBadge {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+/* ===== v4: Slim 4-Row Gallery Header ===== */
+#view-gallery .photobook-folder-bar {
+  margin-bottom: 6px;
+  padding: 2px 0;
+  gap: 5px;
+}
+#view-gallery .pb-folder-chip {
+  padding: 4px 9px;
+  font-size: 0.74rem;
+}
+.gallery-slim-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  margin-bottom: 6px;
+  border-radius: 9px;
+  background: rgba(19, 25, 38, 0.76);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  min-height: 32px;
+  box-sizing: border-box;
+}
+.gallery-slim-status-text {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.gallery-slim-status-text strong {
+  color: var(--text);
+}
+.gallery-manage-toggle-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 3px 8px !important;
+  font-size: 0.7rem !important;
+}
+.gallery-manage-toggle-btn.is-open {
+  border-color: var(--primary);
+  color: #c7d2fe;
+  background: rgba(99, 102, 241, 0.16);
+}
+.gallery-manage-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.84);
+  border: 1px solid rgba(99, 102, 241, 0.28);
+}
+.gallery-manage-drawer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.gallery-manage-drawer-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gallery-toolbar-v4 {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.gallery-search-sort-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.gallery-search-sort-row .search-box {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+}
+.gallery-search-sort-row .search-box input {
+  width: 100%;
+  padding: 6px 10px 6px 28px;
+  font-size: 0.78rem;
+}
+.gallery-search-sort-row .trigger-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 6px 9px;
+  font-size: 0.74rem;
+}
+.gallery-chips-tools-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.gallery-chips-tools-row .tab-group {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 1px;
+}
+.gallery-chips-tools-row .tab-group::-webkit-scrollbar { display: none; }
+.gallery-chips-tools-row .tab-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 4px 8px;
+  font-size: 0.72rem;
+}
+.gallery-compact-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.gallery-compact-tools .trigger-btn {
+  padding: 4px 8px;
+  font-size: 0.71rem;
+  white-space: nowrap;
+}
+.scene-card button {
+  touch-action: manipulation;
 }
 </style>
 </head>
@@ -13456,41 +13675,49 @@ body.modal-scroll-locked {
 
   <!-- ==================== VIEW 1: GALLERY ==================== -->
   <section id="view-gallery" class="view">
-    <div id="galleryStorageBar" class="gallery-storage-bar">
-      <div class="gallery-storage-stats" id="galleryStorageStatsText">
-        <span>💾 全0枚 / うち退避済 0枚 / 使用量 約0MB</span>
-      </div>
-      <div class="pb-action-btns" id="galleryStorageQuickActions"></div>
-    </div>
-
+    <!-- Row 1: Folder Tabs -->
     <div id="photobookFolderBar" class="photobook-folder-bar" aria-label="写真集フォルダ一覧"></div>
 
-    <div id="photobookFolderActionBar" class="photobook-folder-actions" style="display:none;"></div>
-
-    <div class="toolbar">
-      <div class="tab-group" id="galleryCatTabs">
-        <button type="button" class="tab-btn active" data-cat="all" onclick="setGalleryCategory('all')">すべて <span id="galleryCountAll"></span></button>
-        <button type="button" class="tab-btn" data-cat="fav" onclick="setGalleryCategory('fav')">★ お気に入り</button>
-        <button type="button" class="tab-btn" data-cat="portrait" onclick="setGalleryCategory('portrait')">人物</button>
-        <button type="button" class="tab-btn" data-cat="landscape" onclick="setGalleryCategory('landscape')">風景</button>
-        <button type="button" class="tab-btn" data-cat="pc_wall" onclick="setGalleryCategory('pc_wall')">PC壁紙</button>
-        <button type="button" class="tab-btn" data-cat="mobile_wall" onclick="setGalleryCategory('mobile_wall')">スマホ待受</button>
-        <button type="button" class="tab-btn" data-cat="logo" onclick="setGalleryCategory('logo')">ロゴ・素材</button>
+    <!-- Row 2: Slim 1-Line Status + Collapsible Manage Drawer -->
+    <div id="galleryStorageBar" class="gallery-slim-status-bar">
+      <div class="gallery-slim-status-text" id="galleryStorageStatsText">
+        <span>💾 0枚・約0MB</span>
       </div>
-      <div class="filter-right">
+      <button type="button" id="galleryManageDrawerToggle" class="btn btn-outline btn-xs gallery-manage-toggle-btn" onclick="toggleGalleryManageDrawer()" aria-expanded="false" title="PNG一括退避・復元・退避済み解放・フォルダ管理を開く">
+        📦 退避・管理 <span class="caret">▾</span>
+      </button>
+    </div>
+    <div id="photobookFolderActionBar" class="gallery-manage-drawer" style="display:none;"></div>
+
+    <!-- Row 3: Search/Sort (Line 1) + Filter Chips & Compact Tools (Line 2) -->
+    <div class="gallery-toolbar-v4">
+      <div class="gallery-search-sort-row">
         <div class="search-box">
-          <input type="text" id="gallerySearchInput" placeholder="プロンプト・名前で検索…" oninput="onGalleryFilterChanged()">
+          <input type="text" id="gallerySearchInput" placeholder="プロンプト・タグで検索…" oninput="onGalleryFilterChanged()">
         </div>
         <button type="button" class="trigger-btn" onclick="openSortModal()" title="並び順を変更">
           <span id="sortTriggerLabel">新しい順</span>
           <span class="caret">▾</span>
         </button>
-        <button type="button" id="galleryMultiSelectToggleBtn" class="trigger-btn" onclick="toggleGalleryMultiSelectMode()" title="複数画像を選択してフォルダ移動やPNG一括退避">
-          <span id="galleryMultiSelectToggleLabel">☑ 複数選択</span>
-        </button>
-        <button type="button" id="galleryCompareToggleBtn" class="trigger-btn gallery-compare-toggle-btn" onclick="toggleGalleryCompareMode()" title="2枚の画像をA/Bスライダーで比較">
-          <span id="galleryCompareToggleLabel">⇄ 2枚比較</span>
-        </button>
+      </div>
+      <div class="gallery-chips-tools-row">
+        <div class="tab-group" id="galleryCatTabs">
+          <button type="button" class="tab-btn active" data-cat="all" onclick="setGalleryCategory('all')">すべて <span id="galleryCountAll"></span></button>
+          <button type="button" class="tab-btn" data-cat="fav" onclick="setGalleryCategory('fav')">★ お気に入り</button>
+          <button type="button" class="tab-btn" data-cat="portrait" onclick="setGalleryCategory('portrait')">人物</button>
+          <button type="button" class="tab-btn" data-cat="landscape" onclick="setGalleryCategory('landscape')">風景</button>
+          <button type="button" class="tab-btn" data-cat="pc_wall" onclick="setGalleryCategory('pc_wall')">PC壁紙</button>
+          <button type="button" class="tab-btn" data-cat="mobile_wall" onclick="setGalleryCategory('mobile_wall')">スマホ待受</button>
+          <button type="button" class="tab-btn" data-cat="logo" onclick="setGalleryCategory('logo')">ロゴ・素材</button>
+        </div>
+        <div class="gallery-compact-tools">
+          <button type="button" id="galleryMultiSelectToggleBtn" class="trigger-btn" onclick="toggleGalleryMultiSelectMode()" title="複数画像を選択してフォルダ移動やPNG一括退避">
+            <span id="galleryMultiSelectToggleLabel">☑ 選択</span>
+          </button>
+          <button type="button" id="galleryCompareToggleBtn" class="trigger-btn gallery-compare-toggle-btn" onclick="toggleGalleryCompareMode()" title="2枚の画像をA/Bスライダーで比較">
+            <span id="galleryCompareToggleLabel">⇄ 比較</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -16069,7 +16296,7 @@ body.modal-scroll-locked {
 </nav>
 
 <!-- ==================== MODAL: GALLERY DETAIL ==================== -->
-<div id="detailModal" class="modal-backdrop" onclick="if(event.target===this) closeDetailModal()">
+<div id="detailModal" class="modal-backdrop" onclick="if(event.target===this && (!_detailModalOpenedAt || Date.now()-_detailModalOpenedAt>=250)) closeDetailModal()">
   <div class="modal-box">
     <div class="modal-header">
       <h3 id="detailTitle" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">画像詳細</h3>
@@ -31692,16 +31919,22 @@ function getScenesInFolder(folderId) {
 }
 
 let storageEstimateCache = { text: '', ts: 0 };
+function toggleGalleryManageDrawer(forceState) {
+  const next = typeof forceState === 'boolean' ? forceState : !appState.galleryManageDrawerOpen;
+  appState.galleryManageDrawerOpen = next;
+  renderPhotobookFolderActionBar();
+}
+
 async function refreshGalleryStorageMonitor(forceEstimate = false) {
   const statsEl = document.getElementById('galleryStorageStatsText');
-  const actionsEl = document.getElementById('galleryStorageQuickActions');
   if (!statsEl) return;
 
-  const all = appState.scenes || [];
-  const totalCount = all.length;
-  const exportedCount = all.filter(s => !!s.exportedAt).length;
-  const totalBytes = all.reduce((sum, s) => sum + getSceneByteSize(s), 0);
-  const totalMb = (totalBytes / (1024 * 1024)).toFixed(totalBytes >= 10 * 1024 * 1024 ? 0 : 1);
+  const activeId = getValidFolderId(appState.activeFolderId);
+  const folderScenes = getScenesInFolder(activeId);
+  const folderCount = folderScenes.length;
+  const folderExported = folderScenes.filter(s => !!s.exportedAt).length;
+  const folderBytes = folderScenes.reduce((sum, s) => sum + getSceneByteSize(s), 0);
+  const folderMb = (folderBytes / (1024 * 1024)).toFixed(folderBytes >= 10 * 1024 * 1024 ? 0 : 1);
 
   const now = Date.now();
   if ((forceEstimate || now - storageEstimateCache.ts > 15000) && navigator.storage && typeof navigator.storage.estimate === 'function') {
@@ -31725,23 +31958,9 @@ async function refreshGalleryStorageMonitor(forceEstimate = false) {
     }).catch(() => {});
   }
 
-  const remainHtml = storageEstimateCache.text
-    ? `<span id="galleryQuotaRemainPill" class="gallery-storage-pill${storageEstimateCache.warn ? ' is-warn' : ''}">残容量目安 約${escapeHtml(storageEstimateCache.text)}</span>`
-    : `<span id="galleryQuotaRemainPill" class="gallery-storage-pill" style="display:none;"></span>`;
-
-  statsEl.innerHTML = `
-    <span>💾 全<strong>${totalCount}</strong>枚 / うち退避済 <strong>${exportedCount}</strong>枚 / 使用量 <strong>約${totalMb}MB</strong></span>
-    ${exportedCount > 0 ? `<span class="gallery-storage-pill is-exported">✓ 退避済 ${exportedCount}枚</span>` : ''}
-    ${remainHtml}
-  `;
-
-  if (actionsEl) {
-    if (exportedCount > 0) {
-      actionsEl.innerHTML = `<button type="button" class="btn btn-outline btn-xs" onclick="cleanupExportedScenes('all')" title="退避済みの画像をアプリから削除して容量を空ける">🧹 退避済みを一括解放 (${exportedCount}枚)</button>`;
-    } else {
-      actionsEl.innerHTML = '';
-    }
-  }
+  // Always single-line compact status (never wraps or jumps vertically on async quota update)
+  const exportedSuffix = folderExported > 0 ? `（退避済${folderExported}）` : '';
+  statsEl.innerHTML = `<span>💾 <strong>${folderCount}</strong>枚・約<strong>${folderMb}MB</strong>${exportedSuffix}</span>`;
 }
 
 function renderPhotobookFolderBar() {
@@ -31764,34 +31983,55 @@ function renderPhotobookFolderBar() {
       const cnt = counts.get(f.id) || 0;
       return `<button type="button" class="pb-folder-chip ${activeId === f.id ? 'active' : ''}" onclick="selectPhotobookFolder('${escapeAttr(f.id)}')">📚 ${escapeHtml(f.name)} <span class="pb-count">${cnt}</span></button>`;
     }),
-    `<button type="button" class="pb-folder-chip pb-folder-add-btn" onclick="openPhotobookFolderEditModal('create')">＋ 写真集フォルダ作成</button>`
+    `<button type="button" class="pb-folder-chip pb-folder-add-btn" onclick="openPhotobookFolderEditModal('create')">＋ 作成</button>`
   ];
   bar.innerHTML = chips.join('');
 }
 
 function renderPhotobookFolderActionBar() {
   const bar = document.getElementById('photobookFolderActionBar');
+  const toggleBtn = document.getElementById('galleryManageDrawerToggle');
   if (!bar) return;
+  const isOpen = !!appState.galleryManageDrawerOpen;
+  if (toggleBtn) {
+    toggleBtn.classList.toggle('is-open', isOpen);
+    toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    toggleBtn.innerHTML = `📦 退避・管理 <span class="caret">${isOpen ? '▴' : '▾'}</span>`;
+  }
+  if (!isOpen) {
+    bar.style.display = 'none';
+    return;
+  }
+
   const activeId = getValidFolderId(appState.activeFolderId);
+  const allScenes = appState.scenes || [];
+  const totalCount = allScenes.length;
+  const totalExported = allScenes.filter(s => !!s.exportedAt).length;
+  const totalBytes = allScenes.reduce((sum, s) => sum + getSceneByteSize(s), 0);
+  const totalMb = (totalBytes / (1024 * 1024)).toFixed(totalBytes >= 10 * 1024 * 1024 ? 0 : 1);
+
   const folderScenes = getScenesInFolder(activeId);
   const count = folderScenes.length;
   const exportedCount = folderScenes.filter(s => !!s.exportedAt).length;
-  const bytes = folderScenes.reduce((sum, s) => sum + getSceneByteSize(s), 0);
-  const mbText = (bytes / (1024 * 1024)).toFixed(bytes >= 10 * 1024 * 1024 ? 0 : 1);
   const supportsDirPicker = typeof window.showDirectoryPicker === 'function';
-
   const folderName = getPhotobookFolderName(activeId);
+
+  const remainHtml = storageEstimateCache.text
+    ? `<span id="galleryQuotaRemainPill" class="gallery-storage-pill${storageEstimateCache.warn ? ' is-warn' : ''}">残容量目安 約${escapeHtml(storageEstimateCache.text)}</span>`
+    : `<span id="galleryQuotaRemainPill" class="gallery-storage-pill" style="display:none;"></span>`;
+
   bar.style.display = 'flex';
   bar.innerHTML = `
-    <div class="pb-action-meta">
-      <div class="pb-action-title">${activeId ? '📚' : '🖼'} ${escapeHtml(folderName)} <span class="gallery-storage-pill">${count}枚 / 約${mbText}MB</span></div>
-      <div class="pb-action-sub">${activeId ? '隔離アーカイブ（選択時のみ現在ページを読み込み）' : '通常ギャラリー（写真集フォルダ内の画像はここには読み込まれません）'}${exportedCount > 0 ? ` ・ 退避済 ${exportedCount}枚` : ''}</div>
+    <div class="gallery-manage-drawer-meta">
+      <span>${activeId ? '📚' : '🖼'} <strong>${escapeHtml(folderName)}</strong>（全アプリ合計 ${totalCount}枚 / 約${totalMb}MB）</span>
+      ${remainHtml}
+      <span style="width:100%; font-size:0.67rem;">${activeId ? '隔離アーカイブ（選択時のみ現在ページを読み込み）' : '通常ギャラリー（写真集フォルダ内の画像はここには読み込まれません）'}</span>
     </div>
-    <div class="pb-action-btns">
-      <button type="button" class="btn btn-outline btn-xs" onclick="openPngRestoreModal()">📥 スマホから戻す</button>
+    <div class="gallery-manage-drawer-btns">
       <button type="button" class="btn btn-primary btn-xs" onclick="openPngOffloadModal('folder')" ${count === 0 ? 'disabled' : ''}>📦 PNG一括退避 (ZIP)</button>
+      <button type="button" class="btn btn-outline btn-xs" onclick="openPngRestoreModal()">📥 スマホから戻す</button>
+      ${exportedCount > 0 ? `<button type="button" class="btn btn-danger btn-xs" onclick="cleanupExportedScenes('folder')" title="このフォルダの退避済み画像をアプリから削除して容量を空ける">🧹 退避済みを一括解放 (${exportedCount}枚)</button>` : (totalExported > 0 ? `<button type="button" class="btn btn-danger btn-xs" onclick="cleanupExportedScenes('all')" title="全フォルダの退避済み画像をアプリから削除して容量を空ける">🧹 全退避済みを一括解放 (${totalExported}枚)</button>` : '')}
       ${supportsDirPicker ? `<button type="button" class="btn btn-accent btn-xs" onclick="openPngOffloadModal('folder', true)" ${count === 0 ? 'disabled' : ''}>📁 フォルダへ直接PNG書き出し</button>` : ''}
-      ${exportedCount > 0 ? `<button type="button" class="btn btn-danger btn-xs" onclick="cleanupExportedScenes('folder')">🧹 退避済みの画像をアプリから削除して容量を空ける</button>` : ''}
       ${activeId ? `<button type="button" class="btn btn-outline btn-xs" onclick="openPhotobookFolderEditModal('rename', '${escapeAttr(activeId)}')">✏ 名前変更</button>` : ''}
       ${activeId ? `<button type="button" class="btn btn-outline btn-xs" onclick="confirmDeletePhotobookFolder('${escapeAttr(activeId)}')">🗑 フォルダ削除</button>` : ''}
     </div>
@@ -31892,11 +32132,11 @@ function renderGalleryPaginationBars(totalItems, page, totalPages, startIdx, end
     return;
   }
   const htmlStr = `
-    <button type="button" class="btn btn-outline btn-xs" onclick="goToGalleryPage(1)" ${page <= 1 ? 'disabled' : ''}>« 最初</button>
-    <button type="button" class="btn btn-secondary btn-xs" onclick="goToGalleryPage(${page - 1})" ${page <= 1 ? 'disabled' : ''}>← 前へ</button>
-    <span class="gallery-page-info">${page} / ${totalPages} ページ（全${totalItems}枚中 ${startIdx + 1}〜${endIdx}件表示）</span>
-    <button type="button" class="btn btn-secondary btn-xs" onclick="goToGalleryPage(${page + 1})" ${page >= totalPages ? 'disabled' : ''}>次へ →</button>
-    <button type="button" class="btn btn-outline btn-xs" onclick="goToGalleryPage(${totalPages})" ${page >= totalPages ? 'disabled' : ''}>最後 »</button>
+    <button type="button" class="btn btn-outline btn-xs" onclick="goToGalleryPage(1)" ${page <= 1 ? 'disabled' : ''} aria-label="最初のページ">«</button>
+    <button type="button" class="btn btn-secondary btn-xs" onclick="goToGalleryPage(${page - 1})" ${page <= 1 ? 'disabled' : ''} aria-label="前のページ">‹</button>
+    <span class="gallery-page-info">${page} / ${totalPages} (${totalItems}件)</span>
+    <button type="button" class="btn btn-secondary btn-xs" onclick="goToGalleryPage(${page + 1})" ${page >= totalPages ? 'disabled' : ''} aria-label="次のページ">›</button>
+    <button type="button" class="btn btn-outline btn-xs" onclick="goToGalleryPage(${totalPages})" ${page >= totalPages ? 'disabled' : ''} aria-label="最後のページ">»</button>
   `;
   topEl.style.display = 'flex';
   botEl.style.display = 'flex';
@@ -31909,7 +32149,7 @@ function renderGalleryMultiSelectBar() {
   const btn = document.getElementById('galleryMultiSelectToggleBtn');
   const lbl = document.getElementById('galleryMultiSelectToggleLabel');
   if (btn) btn.classList.toggle('active', !!appState.galleryMultiSelectMode);
-  if (lbl) lbl.textContent = appState.galleryMultiSelectMode ? '✓ 複数選択中' : '☑ 複数選択';
+  if (lbl) lbl.textContent = appState.galleryMultiSelectMode ? '✓ 選択中' : '☑ 選択';
   if (!bar) return;
   if (!appState.galleryMultiSelectMode) {
     bar.style.display = 'none';
@@ -32122,11 +32362,7 @@ function renderGallery() {
           <span>${escapeHtml(dateText || '—')}</span>
         </div>
         <div class="card-actions">
-          <button type="button" class="mini-btn" style="grid-column:1/-1;" onclick="openDetailModal(event, '${escapeAttr(s.id)}')">詳細・保存</button>
-        </div>
-        <div class="card-actions-ref-row">
-          <button type="button" class="mini-btn ref-style-btn" title="この画像を画風参照（--sref）にセット" onclick="setSceneAsStyleRef(event, '${escapeAttr(s.id)}')">🎨 画風</button>
-          <button type="button" class="mini-btn ref-subject-btn" title="この画像をキャラ・被写体固定（--cref）にセット" onclick="setSceneAsSubjectRef(event, '${escapeAttr(s.id)}')">👤 キャラ</button>
+          <button type="button" class="mini-btn" style="grid-column:1/-1;" onclick="event.stopPropagation(); openDetailModal(event, '${escapeAttr(s.id)}')">詳細・保存</button>
         </div>
       </div>`;
   }).join('');
@@ -32169,8 +32405,9 @@ async function setSceneAsStyleRef(e, id) {
   if (!scene) return;
   const fullDataUrl = await getSceneFullDataUrl(scene.id);
   if (!fullDataUrl) { showToast('画像の読み込みに失敗しました', true); return; }
+  if (typeof forceCloseAllModalsAndUnlock === 'function') forceCloseAllModalsAndUnlock();
   setStyleRefImage(fullDataUrl, `🎨 画風: ${scene.title || 'ギャラリー画像'}`);
-  ensureRefSectionExpanded();
+  if (typeof ensureRefSectionExpanded === 'function') ensureRefSectionExpanded();
   switchView('studio');
   showToast('画風・トーン参照（--sref）にセットしました');
 }
@@ -32181,16 +32418,20 @@ async function setSceneAsSubjectRef(e, id) {
   if (!scene) return;
   const fullDataUrl = await getSceneFullDataUrl(scene.id);
   if (!fullDataUrl) { showToast('画像の読み込みに失敗しました', true); return; }
+  if (typeof forceCloseAllModalsAndUnlock === 'function') forceCloseAllModalsAndUnlock();
   setSubjectRefImage(fullDataUrl, `👤 キャラ: ${scene.title || 'ギャラリー画像'}`);
-  ensureRefSectionExpanded();
+  if (typeof ensureRefSectionExpanded === 'function') ensureRefSectionExpanded();
   switchView('studio');
   showToast('キャラ・被写体固定（--cref）にセットしました');
 }
+
+let _detailModalOpenedAt = 0;
 
 async function openDetailModal(e, id) {
   if (e) e.stopPropagation();
   const scene = appState.scenes.find(x => x.id === id);
   if (!scene) return;
+  _detailModalOpenedAt = Date.now();
   revokeDetailModalObjectUrl();
   appState.detailSceneId = scene.id;
   document.getElementById('detailTitle').textContent = scene.title || '画像詳細';
@@ -32238,8 +32479,15 @@ async function openDetailModal(e, id) {
     const canRestore = !!(scene.genParams && scene.genParams.provider === 'runpod');
     restoreBtn.style.display = canRestore ? 'inline-flex' : 'none';
   }
-  document.getElementById('detailPromptText').textContent = scene.prompt || '（プロンプト情報なし）';
-  document.getElementById('detailModal').classList.add('open');
+  const detailPromptEl = document.getElementById('detailPromptText');
+  if (detailPromptEl) detailPromptEl.textContent = scene.prompt || '（プロンプト情報なし）';
+  const detailModalEl = document.getElementById('detailModal');
+  if (detailModalEl) {
+    detailModalEl.classList.add('open');
+    const box = detailModalEl.querySelector('.modal-box');
+    if (box) box.scrollTop = 0;
+  }
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
 
   // Load full-res image from IndexedDB only when detail modal is opened
   try {
@@ -32253,11 +32501,18 @@ async function openDetailModal(e, id) {
 }
 
 function closeDetailModal() {
-  document.getElementById('detailModal').classList.remove('open');
-  const detailImgEl = document.getElementById('detailImg');
-  if (detailImgEl) detailImgEl.src = '';
-  revokeDetailModalObjectUrl();
-  appState.detailSceneId = null;
+  try {
+    const detailImgEl = document.getElementById('detailImg');
+    if (detailImgEl) detailImgEl.src = '';
+    revokeDetailModalObjectUrl();
+    appState.detailSceneId = null;
+  } catch (err) {
+    console.warn('closeDetailModal cleanup warning:', err);
+  } finally {
+    const modal = document.getElementById('detailModal');
+    if (modal) modal.classList.remove('open');
+    if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+  }
 }
 
 async function renameDetailScene() {
@@ -32273,6 +32528,10 @@ async function renameDetailScene() {
 }
 
 async function detailAction(act) {
+  // 350ms ghost-click guard immediately after opening detail modal (prevents accidental mis-tap)
+  if (_detailModalOpenedAt && (Date.now() - _detailModalOpenedAt) < 350) {
+    return;
+  }
   const scene = appState.scenes.find(x => x.id === appState.detailSceneId);
   if (!scene) return;
   if (act === 'open_adjust') {
@@ -34555,9 +34814,9 @@ function renderModelListFor(pid) {
     const isNb3Fixed = pid === 'gemini' && typeof isNanoBanana3Model === 'function' && isNanoBanana3Model(m.id);
     const unitCostVal = getModelUnitCost(m);
     const costBadgeHtml = isNb3Fixed
-      ? '<span class="cost-badge" title="解像度別の固定単価が適用されます">🔒 解像度別固定 (1K $0.0336 / 2K $0.0504 / 4K $0.113 / 8K $0.3402)</span>'
+      ? '<span class="cost-badge" title="解像度別の固定単価が適用されます">🔒 解像度別固定</span><span class="cost-badge cost-badge-detail">1K $0.034 / 2K $0.050 / 4K $0.113 / 8K $0.340</span>'
       : (pid === 'runpod' && unitCostVal === 0
-        ? '<span class="cost-badge">自前GPU ($0 / 追加API課金なし)</span>'
+        ? '<span class="cost-badge">自前GPU ($0 / API課金なし)</span>'
         : `<span class="cost-badge">約${formatUnitCost(unitCostVal)}/枚</span>`);
     const costEditBtnHtml = isNb3Fixed
       ? '<button type="button" class="btn btn-outline btn-xs model-cost-edit-btn" disabled title="Nano Banana 3 は解像度別固定単価のため編集できません" style="opacity:0.55; cursor:not-allowed;">🔒 固定</button>'
@@ -36254,6 +36513,11 @@ function readVaultModalRunpodParams() {
 }
 
 function updateVaultModalRunpodSummary() {
+  [1, 2, 3].forEach(i => {
+    const cb = document.getElementById(`vaultRpLora${i}Toggle`);
+    const cell = cb ? cb.closest('.vault-rp-lora-cell') : null;
+    if (cell) cell.classList.toggle('is-off', !cb.checked);
+  });
   const sumEl = document.getElementById('vaultRunpodParamsSummary');
   if (!sumEl) return;
   const dRaw = (document.getElementById('vaultRpDenoiseInput')?.value || '').trim();
@@ -37024,6 +37288,7 @@ function pushNavHistoryEntry(entry) {
 }
 
 function navigateBackGlobal() {
+  if (typeof forceCloseAllModalsAndUnlock === 'function') forceCloseAllModalsAndUnlock();
   if (!navHistoryStack.length) return;
   const prev = navHistoryStack.pop();
   updateGlobalBackButtonUI();
@@ -37035,6 +37300,7 @@ function navigateBackGlobal() {
 }
 
 function switchView(viewName, opts = {}) {
+  if (typeof forceCloseAllModalsAndUnlock === 'function') forceCloseAllModalsAndUnlock();
   if (typeof lockAllSettingsParamPanels === 'function') lockAllSettingsParamPanels();
   if (!['studio', 'editor', 'vault', 'gallery', 'settings'].includes(viewName)) viewName = 'studio';
   const prevView = appState.view;
@@ -37510,7 +37776,7 @@ function toggleGalleryCompareMode(forceState) {
   const btn = document.getElementById('galleryCompareToggleBtn');
   const lbl = document.getElementById('galleryCompareToggleLabel');
   if (btn) btn.classList.toggle('active', next);
-  if (lbl) lbl.textContent = next ? '⇄ 比較モード中' : '⇄ 2枚比較';
+  if (lbl) lbl.textContent = next ? '⇄ 比較中' : '⇄ 比較';
   renderGalleryCompareBar();
   renderGallery();
   if (next) {
@@ -57845,50 +58111,62 @@ const _modalScrollLockState = {
   openCount: 0
 };
 
+function resetBodyModalLockStyles() {
+  document.documentElement.classList.remove('modal-scroll-locked');
+  document.body.classList.remove('modal-scroll-locked');
+  document.documentElement.style.overflow = '';
+  document.body.style.position = '';
+  document.body.style.top = '';
+  document.body.style.left = '';
+  document.body.style.right = '';
+  document.body.style.width = '';
+  document.body.style.height = '';
+  document.body.style.transform = '';
+  document.body.style.overflow = '';
+  document.body.style.pointerEvents = '';
+}
+
+function forceCloseAllModalsAndUnlock() {
+  try {
+    document.querySelectorAll(MODAL_SCROLL_LOCK_SELECTOR).forEach(el => {
+      el.classList.remove('open');
+    });
+    if (typeof revokeDetailModalObjectUrl === 'function') revokeDetailModalObjectUrl();
+    const detailImgEl = document.getElementById('detailImg');
+    if (detailImgEl) detailImgEl.src = '';
+    if (typeof appState !== 'undefined' && appState) {
+      appState.detailSceneId = null;
+    }
+  } catch (err) {
+    console.warn('forceCloseAllModalsAndUnlock warning:', err);
+  } finally {
+    _modalScrollLockState.locked = false;
+    _modalScrollLockState.openCount = 0;
+    _modalScrollLockState.savedScrollY = 0;
+    resetBodyModalLockStyles();
+  }
+}
+
 function syncModalScrollLock() {
   const openCount = document.querySelectorAll(MODAL_SCROLL_LOCK_SELECTOR).length;
   _modalScrollLockState.openCount = openCount;
 
   if (openCount > 0) {
     if (!_modalScrollLockState.locked) {
-      const currentY = Math.max(
-        0,
-        Math.round(window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0)
-      );
-      _modalScrollLockState.savedScrollY = currentY;
       _modalScrollLockState.locked = true;
-
+      // Safe scroll lock without body position:fixed/top:-Ypx (prevents Android Chrome touch hit-test coordinate desync)
       document.documentElement.classList.add('modal-scroll-locked');
       document.body.classList.add('modal-scroll-locked');
       document.documentElement.style.overflow = 'hidden';
-      document.body.style.position = 'fixed';
-      document.body.style.top = `-${currentY}px`;
-      document.body.style.left = '0';
-      document.body.style.right = '0';
-      document.body.style.width = '100%';
       document.body.style.overflow = 'hidden';
+      document.body.style.position = '';
+      document.body.style.top = '';
     }
     return openCount;
   }
 
-  if (_modalScrollLockState.locked) {
-    const restoreY = _modalScrollLockState.savedScrollY || 0;
-    _modalScrollLockState.locked = false;
-
-    document.documentElement.classList.remove('modal-scroll-locked');
-    document.body.classList.remove('modal-scroll-locked');
-    document.documentElement.style.overflow = '';
-    document.body.style.position = '';
-    document.body.style.top = '';
-    document.body.style.left = '';
-    document.body.style.right = '';
-    document.body.style.width = '';
-    document.body.style.overflow = '';
-
-    try {
-      window.scrollTo(0, restoreY);
-    } catch (_) {}
-  }
+  _modalScrollLockState.locked = false;
+  resetBodyModalLockStyles();
   return 0;
 }
 
