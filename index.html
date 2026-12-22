@@ -609,10 +609,6 @@
     border-color: var(--primary);
     color: #dbeafe;
   }
-  .recipe-tag-style {
-    font-weight: 700;
-  }
-
   .runpod-param-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px;
   }
@@ -2813,7 +2809,7 @@
       word-break: break-all;
     }
 
-    /* --- Prompt Clear Toolbar & Preset Recipes --- */
+    /* --- Prompt Clear Toolbar --- */
     .prompt-input-toolbar {
       display: flex;
       align-items: center;
@@ -2835,115 +2831,6 @@
       background: rgba(239, 68, 68, 0.16);
       border-color: rgba(239, 68, 68, 0.6);
       color: #fecaca;
-    }
-    .recipe-subhead {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin: 2px 0 6px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      flex-wrap: wrap;
-    }
-    .recipe-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-    }
-    .recipe-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 8px 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      text-align: left;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-      min-width: 0;
-    }
-    .recipe-card:hover {
-      border-color: var(--primary);
-      background: var(--surface-2);
-    }
-    .recipe-card.active {
-      border-color: var(--secondary);
-      background: rgba(6, 182, 212, 0.12);
-      box-shadow: 0 0 0 1px var(--secondary) inset;
-    }
-    .recipe-card-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .recipe-card-title {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.3;
-      min-width: 0;
-    }
-    .recipe-card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-    .recipe-tag {
-      font-size: 0.61rem;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--secondary);
-      white-space: nowrap;
-    }
-    .recipe-card-del {
-      flex-shrink: 0;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      background: rgba(239, 68, 68, 0.14);
-      color: #fca5a5;
-      border-radius: 5px;
-      width: 22px;
-      height: 22px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-      padding: 0;
-      line-height: 1;
-    }
-    .recipe-card-del:hover {
-      background: rgba(239, 68, 68, 0.32);
-      color: #fff;
-    }
-    .recipe-divider {
-      margin-top: 10px;
-      padding-top: 9px;
-      border-top: 1px dashed rgba(148, 163, 184, 0.25);
-    }
-    .custom-preset-summary-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 12px;
-    }
-    @media (max-width: 430px) {
-      .recipe-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
     }
 
     /* === 2-Stage Draft Grid (2x2) & Refine Workflow === */
@@ -4898,8 +4785,7 @@
     flex-shrink: 0;
   }
   #studioSec-aspect .studio-acc-head,
-  #studioSec-ref .studio-acc-head,
-  #studioSec-recipe .studio-acc-head {
+  #studioSec-ref .studio-acc-head {
     gap: 6px;
   }
 
@@ -12478,6 +12364,351 @@ body.modal-scroll-locked {
   color: var(--text-muted);
   line-height: 1.35;
 }
+
+/* ==================== UPGRADE: RE-DECOMPOSE PREVIEW & PARTS VAULT AI CLEANUP / BULK / SIMILAR GUARD ==================== */
+.redec-preview-panel {
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.11), rgba(15, 23, 42, 0.92));
+  border-radius: 12px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.redec-preview-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.redec-preview-heading {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #7dd3fc;
+}
+.redec-preview-summary {
+  font-size: 0.71rem;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 7px;
+  padding: 5px 8px;
+}
+.redec-preview-base {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+.redec-preview-base-lbl {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: #93c5fd;
+  margin-bottom: 3px;
+}
+.redec-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.redec-preview-item {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 8px;
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.redec-preview-item-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.redec-status-badge {
+  font-size: 0.63rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.redec-status-badge.is-kept {
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #86efac;
+}
+.redec-status-badge.is-added {
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+}
+.redec-preview-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+.redec-preview-en {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.69rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+  word-break: break-word;
+}
+.redec-match-box {
+  margin-top: 3px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.redec-match-head {
+  font-size: 0.68rem;
+  color: #c7d2fe;
+}
+.redec-match-en {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.66rem;
+  color: #a5b4fc;
+  line-height: 1.4;
+  word-break: break-word;
+}
+.redec-match-chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: #e0e7ff;
+  cursor: pointer;
+}
+.redec-preview-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.parts-vault-header-row {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.parts-vault-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.parts-vault-header-actions .btn {
+  white-space: nowrap;
+}
+#partsVaultSelectModeBtn.is-active {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #7dd3fc;
+}
+.parts-undo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 11px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  font-size: 0.74rem;
+  color: #fde68a;
+}
+.parts-undo-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.parts-vault-card.is-select-mode {
+  cursor: pointer;
+  user-select: none;
+}
+.parts-vault-card.is-selected {
+  border-color: rgba(56, 189, 248, 0.78);
+  background: rgba(14, 165, 233, 0.13);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45) inset;
+}
+.parts-card-select-chk {
+  width: 17px;
+  height: 17px;
+  accent-color: #38bdf8;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.parts-bulk-bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 195;
+  width: min(calc(100vw - 24px), 560px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(56, 189, 248, 0.48);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+}
+.parts-bulk-count {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #e0f2fe;
+  white-space: nowrap;
+}
+.parts-bulk-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#vaultPartsSubPane.select-mode-open #partsVaultList {
+  padding-bottom: 72px;
+}
+
+.parts-ai-cleanup-box {
+  max-width: 640px;
+  width: min(94vw, 640px);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+}
+#partsAiCleanupBody {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 2px;
+}
+.ai-clean-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+}
+.ai-clean-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  transition: width 0.25s ease;
+}
+.ai-clean-group-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+.ai-clean-card {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.76);
+  border-radius: 10px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ai-clean-card.is-unchecked {
+  opacity: 0.55;
+}
+.ai-clean-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+.ai-clean-card-head input[type="checkbox"] {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  accent-color: #38bdf8;
+  flex-shrink: 0;
+}
+.ai-clean-reason {
+  font-size: 0.71rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+.ai-clean-del-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.26);
+}
+.ai-clean-del-item {
+  font-size: 0.68rem;
+  color: #fecaca;
+  line-height: 1.4;
+  word-break: break-word;
+}
+.ai-clean-sticky-footer {
+  position: sticky;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.96);
+  border-top: 1px solid var(--border);
+  padding: 10px 0 2px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.similar-guard-box {
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  background: rgba(245, 158, 11, 0.08);
+  border-radius: 10px;
+  padding: 9px 10px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.similar-guard-new-box {
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 10px;
+  padding: 9px 10px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.similar-guard-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+@media (max-width: 430px) {
+  .parts-vault-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .parts-bulk-bar {
+    padding: 9px 10px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -12636,15 +12867,18 @@ body.modal-scroll-locked {
       </div>
 
       <div id="vaultPartsSubPane" class="vault-mode-pane">
-        <div class="vault-header-row">
+        <div class="vault-header-row parts-vault-header-row">
           <div style="display:flex; align-items:center; gap:8px; min-width:0;">
             <h2 style="margin:0; font-size:1.02rem; font-weight:800;">🧩 パーツ庫（再利用パーツ）</h2>
             <span id="partsVaultCountBadge" class="meta-badge">0件</span>
           </div>
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="openPartsVaultEditModal(null)">＋ 新規パーツ登録</button>
+          <div class="parts-vault-header-actions">
+            <button type="button" class="btn btn-outline btn-xs" onclick="openPartsAiCleanupModal()">🧹 AI整理</button>
+            <button type="button" id="partsVaultSelectModeBtn" class="btn btn-outline btn-xs" onclick="togglePartsVaultSelectMode()">☑️ 選択削除</button>
+            <button type="button" class="btn btn-primary btn-xs" onclick="openPartsVaultEditModal(null)">＋ 新規パーツ登録</button>
           </div>
         </div>
+        <div id="partsVaultUndoBanner" class="parts-undo-banner" style="display:none;"></div>
         <div class="vault-toolbar">
           <div class="search-box">
             <input type="text" id="partsVaultSearchInput" placeholder="タイトル・日本語解説・英語・タグ・出典で検索…" oninput="renderPartsVault()">
@@ -12652,6 +12886,13 @@ body.modal-scroll-locked {
           <div id="partsVaultCatBar" class="parts-cat-pills" role="tablist" aria-label="パーツカテゴリ"></div>
         </div>
         <div id="partsVaultList" class="parts-vault-grid"></div>
+        <div id="partsVaultBulkBar" class="parts-bulk-bar" style="display:none;" role="region" aria-label="パーツ一括削除バー">
+          <span id="partsVaultBulkCount" class="parts-bulk-count">0件選択中</span>
+          <div class="parts-bulk-btns">
+            <button type="button" class="btn btn-outline btn-xs" onclick="clearPartsVaultSelection()">すべて解除</button>
+            <button type="button" id="partsVaultBulkDeleteBtn" class="btn btn-danger btn-xs" onclick="confirmBulkDeletePartsVault()">選択を削除</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -13020,32 +13261,6 @@ body.modal-scroll-locked {
           <div id="myChar_studioNotice" class="myChar_notice">※複数枚顔参照はNano Banana 3選択時に有効です（他モデルでは外見プロファイルのみ反映）</div>
         </div>
 
-
-        <!-- Section 5.5: プリセット・レシピ（プロンプト＋設定一括適用） -->
-        <div id="studioSec-recipe" class="studio-acc-sec">
-          <div class="studio-acc-head" onclick="toggleStudioSection('recipe')">
-            <div class="studio-acc-left">
-              <span class="studio-acc-caret">▾</span>
-              <span class="studio-acc-title">プリセット・レシピ</span>
-            </div>
-            <button type="button" class="btn btn-secondary btn-xs" onclick="event.stopPropagation(); openSaveCustomPresetModal()">＋ 現在設定を保存</button>
-          </div>
-          <div class="studio-acc-body">
-            <div class="tier-role-subtitle">モード・比率・タグ・文章をまとめて切替（一括マクロ）</div>
-            <div class="recipe-subhead">
-              <span>✨ おすすめプリセット（プロンプト＋カメラ・照明・比率を一括反映）</span>
-            </div>
-            <div id="builtinRecipeGrid" class="recipe-grid"></div>
-
-            <div class="recipe-divider">
-              <div class="recipe-subhead">
-                <span>⭐ マイプリセット（保存済みレシピ）</span>
-                <button type="button" class="btn btn-outline btn-xs" onclick="openSaveCustomPresetModal()">＋ 現在の設定を保存</button>
-              </div>
-              <div id="customRecipeGrid" class="recipe-grid"></div>
-            </div>
-          </div>
-        </div>
 
         <!-- Section 6: プロンプト入力 -->
         <div id="studioSec-prompt" class="studio-acc-sec">
@@ -16145,6 +16360,29 @@ body.modal-scroll-locked {
   </div>
 </div>
 
+
+<!-- ==================== MODAL: PARTS VAULT AI CLEANUP (🧹 AI整理) ==================== -->
+<div id="partsAiCleanupModal" class="modal-backdrop" style="z-index:270;" onclick="if(event.target===this && !_partsAiCleanupState.running) closePartsAiCleanupModal()">
+  <div class="modal-box parts-ai-cleanup-box">
+    <div class="modal-header">
+      <h3>🧹 パーツ庫 AI重複・整理</h3>
+      <button type="button" class="modal-close-btn" onclick="closePartsAiCleanupModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
+    </div>
+    <div id="partsAiCleanupBody"></div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: SIMILAR PART GUARD ==================== -->
+<div id="partsSimilarGuardModal" class="modal-backdrop" style="z-index:274;" onclick="if(event.target===this) closePartsSimilarGuardModal()">
+  <div class="modal-box" style="max-width:480px;">
+    <div class="modal-header">
+      <h3>⚠️ 類似パーツが見つかりました</h3>
+      <button type="button" class="modal-close-btn" onclick="closePartsSimilarGuardModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
+    </div>
+    <div id="partsSimilarGuardBody"></div>
+  </div>
+</div>
+
 <!-- ==================== MODAL: STUDIO PART QUICK EDIT ==================== -->
 <div id="studioPartEditModal" class="modal-backdrop" style="z-index:267;" onclick="if(event.target===this) closeStudioPartEditModal()">
   <div class="modal-box" style="max-width:460px;">
@@ -16305,24 +16543,6 @@ body.modal-scroll-locked {
     <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:8px; padding:12px 16px; border-top:1px solid var(--border);">
       <button type="button" class="btn btn-secondary" onclick="closeTweakModal()">キャンセル</button>
       <button type="button" id="tweakExecuteBtn" class="btn btn-accent" onclick="executeTweakGeneration()">🎯 微調整を実行</button>
-    </div>
-  </div>
-</div>
-
-<div id="saveCustomPresetModal" class="modal-backdrop" style="z-index:245;" onclick="if(event.target===this) closeSaveCustomPresetModal()">
-  <div class="modal-box" style="max-width:440px;">
-    <div class="modal-header">
-      <h3>⭐ マイプリセットを保存</h3>
-      <button type="button" class="modal-close-btn" onclick="closeSaveCustomPresetModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
-    </div>
-    <div style="margin-bottom:10px;">
-      <label for="customPresetTitleInput" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">プリセット名</label>
-      <input type="text" id="customPresetTitleInput" class="form-input" placeholder="例：夕暮れポートレート 85mm" onkeydown="if(event.key==='Enter'){saveCustomPresetFromModal();}">
-    </div>
-    <div id="customPresetSummaryBox" class="custom-preset-summary-box"></div>
-    <div class="btn-grid-2">
-      <button type="button" class="btn btn-outline" onclick="closeSaveCustomPresetModal()">キャンセル</button>
-      <button type="button" class="btn btn-primary" onclick="saveCustomPresetFromModal()">保存する</button>
     </div>
   </div>
 </div>
@@ -17467,74 +17687,6 @@ const SMART_ROUTE_PRESETS = [
   { id: 'runpod_free', tag: '🚀 無料・LoRA / 自由生成', provider: 'runpod',  modelId: 'flux1-dev-comfyui',    shortModel: 'RunPod FLUX.1 [dev]', modeTab: 'real', realismMode: 'photo_hd' }
 ];
 
-const BUILTIN_RECIPE_PRESETS = [
-  {
-    id: 'recipe_natural_portrait',
-    title: '自然な人物スナップ（一眼レフ風）',
-    tags: ['85mm', '自然光・窓際', '3:4'],
-    modeTab: 'real',
-    realismMode: 'photo_hd',
-    logoMode: 'logo_minimal',
-    logoBg: 'white',
-    aspectId: '3:4',
-    styleTagId: 'studio_portrait',
-    cameraLabels: ['85mm単焦点・背景ボケ', '窓際のゴッドレイ（光条）'],
-    prompt: 'Candid natural portrait of a young woman standing near a sunlit window indoors, authentic unretouched skin texture with subtle natural pores and fine facial details, tactile woven knit sweater fabric texture, soft diffused natural window light, relaxed genuine expression, shot on full-frame DSLR with 85mm f/1.4 lens, creamy shallow depth of field, true-to-life natural color rendering without artificial beauty smoothing.'
-  },
-  {
-    id: 'recipe_leica_street',
-    title: '街角フィルムスナップ（Leica風）',
-    tags: ['35mm', '曇天・自然光', '16:9'],
-    modeTab: 'real',
-    realismMode: 'film_photo',
-    logoMode: 'logo_minimal',
-    logoBg: 'white',
-    aspectId: '16:9',
-    styleTagId: '35mm_film',
-    cameraLabels: ['35mmスナップ・標準画角', '曇天のやわらかい拡散光'],
-    prompt: 'Candid everyday Tokyo street snapshot captured on a Leica rangefinder with a 35mm lens, authentic Kodak Portra 400 analog color film aesthetic, subtle organic film grain, soft overcast natural daylight, quiet neighborhood storefront and passing pedestrian in natural unposed motion, understated nostalgic palette and gentle highlight roll-off.'
-  },
-  {
-    id: 'recipe_rainy_night',
-    title: '夜の雨上がりストリート（スマホ実写風）',
-    tags: ['24mm広角', '夜景・環境光', '9:16'],
-    modeTab: 'real',
-    realismMode: 'night_neon',
-    logoMode: 'logo_minimal',
-    logoBg: 'white',
-    aspectId: '9:16',
-    styleTagId: 'cyberpunk_neon',
-    cameraLabels: ['24mm広角・ダイナミック構図', 'ブルーアワー・蒼い薄暮'],
-    prompt: 'Authentic handheld smartphone night photograph of a narrow Japanese city backstreet right after rain, glistening dark wet asphalt reflecting warm shopfront signs and distant neon lights, realistic low-light ambient street illumination, natural candid urban depth, subtle organic low-light sensor grain, unedited real-world street atmosphere.'
-  },
-  {
-    id: 'recipe_cafe_food',
-    title: 'カフェ・料理の自然光撮影',
-    tags: ['50mm', 'サイド光', '1:1'],
-    modeTab: 'real',
-    realismMode: 'macro_still',
-    logoMode: 'logo_minimal',
-    logoBg: 'white',
-    aspectId: '1:1',
-    styleTagId: 'golden_hour',
-    cameraLabels: ['50mm標準・自然な遠近感', '窓際のゴッドレイ（光条）'],
-    prompt: 'Natural-light cafe tabletop food photography of a freshly poured hot cafe latte with delicate rising steam beside a flaky golden croissant on a handmade ceramic plate and a chilled water glass catching soft window reflections, directional side natural light from a nearby window, rich appetizing textures and fresh sizzle, rustic wooden table, shallow depth of field.'
-  },
-  {
-    id: 'recipe_modern_logo',
-    title: 'モダン・ベクターロゴデザイン',
-    tags: ['カメラ・照明なし', '1:1', '白背景'],
-    modeTab: 'logo',
-    realismMode: 'photo_hd',
-    logoMode: 'logo_minimal',
-    logoBg: 'white',
-    aspectId: '1:1',
-    styleTagId: 'flat_vector',
-    cameraLabels: [],
-    prompt: 'Modern minimalist flat vector brand logo mark featuring a clean geometric mountain and wave emblem, bold balanced negative space, crisp razor-sharp vector curves, refined two-tone deep navy and cyan color palette, centered on a pure solid white background, high legibility and iconic simplicity.'
-  }
-];
-
 const DEFAULT_COMPOSITION_CHIPS = [
   { label: '三分割構図',             prompt: 'balanced rule-of-thirds composition with natural visual flow' },
   { label: '日の丸・シンメトリー',   prompt: 'centered symmetrical composition with strong focal impact' },
@@ -18021,9 +18173,7 @@ let appState = {
   safeMargin: true,
   autoEnhance: true,
   saveCategory: 'pc_wall',
-  studioSectionsCollapsed: { mode: false, aspect: false, ref: false, chips: false, recipe: false, prompt: false },
-  customPresets: [],
-  activeRecipeId: null,
+  studioSectionsCollapsed: { mode: false, aspect: false, ref: false, chips: false, prompt: false },
   seedValue: '',
   seedLocked: false,
   batchCount: 1,
@@ -18447,10 +18597,6 @@ function loadSettings() {
     appState.stylePresets = Array.isArray(sp) ? sp.filter(x => x && x.id && x.name) : [];
   } catch (e) { appState.stylePresets = []; }
   try {
-    const cp = JSON.parse(safeGetLS('sc_custom_presets', '[]'));
-    appState.customPresets = Array.isArray(cp) ? cp.filter(x => x && x.id && x.title) : [];
-  } catch (e) { appState.customPresets = []; }
-  try {
     const cc = JSON.parse(safeGetLS('sc_chipCollapsed', 'null'));
     if (cc && typeof cc === 'object') appState.chipCollapsed = { portraits: !!cc.portraits, landscapes: !!cc.landscapes, objects: !!cc.objects, cameras: !!cc.cameras, compositions: !!cc.compositions };
   } catch (e) {}
@@ -18459,7 +18605,7 @@ function loadSettings() {
     if (sc && typeof sc === 'object') {
       appState.studioSectionsCollapsed = {
         mode: !!sc.mode, aspect: !!sc.aspect,
-        ref: !!sc.ref, chips: !!sc.chips, recipe: !!sc.recipe, prompt: !!sc.prompt
+        ref: !!sc.ref, chips: !!sc.chips, prompt: !!sc.prompt
       };
     }
   } catch (e) {}
@@ -18590,7 +18736,6 @@ function saveMeta() {
   safeSetLS('sc_cameraChips', JSON.stringify(appState.cameraChips));
   safeSetLS('sc_compositionChips', JSON.stringify(appState.compositionChips));
   safeSetLS('sc_stylePresets', JSON.stringify(appState.stylePresets));
-  safeSetLS('sc_custom_presets', JSON.stringify(appState.customPresets));
   safeSetLS('sc_chipCollapsed', JSON.stringify(appState.chipCollapsed));
   safeSetLS('sc_studioSectionsCollapsed', JSON.stringify(appState.studioSectionsCollapsed));
   safeSetLS('sc_modeTab', appState.modeTab);
@@ -24207,9 +24352,16 @@ function buildPromptParts(options = {}) {
     });
   }
 
-  // 2. Base user prompt
-  if (primaryUserText) {
-    const baseSent = ensurePromptSentenceEnd(primaryUserText);
+  // 2. Base user prompt (with duplication sanitize guard against enabled AI enhancements)
+  const activeEnhForDedup = (!isRawOnly && Array.isArray(appState.aiEnhancements))
+    ? appState.aiEnhancements.filter(e => e && e.enabled !== false && String(e.textEn || '').trim())
+    : [];
+  const effectiveBaseUserText = (primaryUserText && activeEnhForDedup.length > 0 && typeof stripDuplicatedClausesFromBase === 'function')
+    ? stripDuplicatedClausesFromBase(primaryUserText, activeEnhForDedup)
+    : primaryUserText;
+
+  if (effectiveBaseUserText) {
+    const baseSent = ensurePromptSentenceEnd(effectiveBaseUserText);
     segments.push(baseSent);
     parts.push({
       key: 'base',
@@ -24223,13 +24375,23 @@ function buildPromptParts(options = {}) {
     });
   }
 
-  // 3. AI Enhancement parts (ONLY in compose mode)
+  // 3. AI Enhancement parts (ONLY in compose mode, with inter-part deduplication guard for final assembly)
   if (!isRawOnly && Array.isArray(appState.aiEnhancements) && appState.aiEnhancements.length > 0) {
+    const pushedEnhTexts = [];
     appState.aiEnhancements.forEach((enh, idx) => {
       if (!enh || !enh.textEn) return;
       const on = enh.enabled !== false;
       const sent = ensurePromptSentenceEnd(enh.textEn);
-      if (on) segments.push(sent);
+      if (on) {
+        const isDupEnh = pushedEnhTexts.some(prev =>
+          normalizePromptTextForDedup(prev) === normalizePromptTextForDedup(sent) ||
+          computePromptTokenJaccard(prev, sent) >= 0.80
+        );
+        if (!isDupEnh) {
+          segments.push(sent);
+          pushedEnhTexts.push(sent);
+        }
+      }
       parts.push({
         key: `ai_enh:${enh.id || ('enh_' + (idx + 1))}`,
         enhId: enh.id || ('enh_' + (idx + 1)),
@@ -25076,10 +25238,8 @@ function clearPromptField(inputId) {
   updatePromptCharCounts();
   if (inputId === 'scenePromptInput' || inputId === 'negativePromptInput') {
     if (inputId === 'scenePromptInput') {
-      appState.activeRecipeId = null;
       if (typeof clearLoadedVaultBadge === 'function') clearLoadedVaultBadge(true);
     }
-    renderRecipePresets();
     updatePromptPreview();
     saveStudioDraftNow();
     if (inputId === 'scenePromptInput') {
@@ -25100,215 +25260,6 @@ function resolveStyleTagById(styleTagId) {
     return { ...custom, category: 'mystyle', isMyStyle: true, icon: '⭐', accent: getStyleKitCategoryColor('mystyle') };
   }
   return BUILTIN_STYLE_TAGS.find(t => t.id === styleTagId) || null;
-}
-
-function renderRecipeStyleBadgeHtml(styleTagId) {
-  const tag = resolveStyleTagById(styleTagId);
-  if (!tag) return '';
-  const color = getStyleKitCategoryColor(tag.category);
-  const label = tag.isMyStyle ? `⭐ ${tag.name}` : `🎨 @${tag.id}`;
-  return `<span class="recipe-tag recipe-tag-style" style="border-color:${color}66; color:${color}; background:${color}18;">${escapeHtml(label)}</span>`;
-}
-
-function renderRecipePresets() {
-  const builtinEl = document.getElementById('builtinRecipeGrid');
-  if (builtinEl) {
-    builtinEl.innerHTML = BUILTIN_RECIPE_PRESETS.map(r => `
-      <div class="recipe-card ${appState.activeRecipeId === r.id ? 'active' : ''}" onclick="applyRecipePreset('${escapeAttr(r.id)}', false)">
-        <div class="recipe-card-head">
-          <div class="recipe-card-title">${escapeHtml(r.title)}</div>
-        </div>
-        <div class="recipe-card-tags">
-          ${renderRecipeStyleBadgeHtml(r.styleTagId)}
-          ${(r.tags || []).map(t => `<span class="recipe-tag">${escapeHtml(t)}</span>`).join('')}
-        </div>
-      </div>
-    `).join('');
-  }
-
-  const customEl = document.getElementById('customRecipeGrid');
-  if (customEl) {
-    const list = appState.customPresets || [];
-    if (!list.length) {
-      customEl.innerHTML = `<div style="grid-column:1/-1; font-size:0.71rem; color:var(--text-muted); padding:4px 2px;">未保存（現在のプロンプト＋スタイルタグ・カメラ・照明・比率を名前付きで保存できます）</div>`;
-    } else {
-      customEl.innerHTML = list.map(r => {
-        const camCount = Array.isArray(r.cameraLabels) ? r.cameraLabels.length : 0;
-        const modeTag = r.modeTab === 'logo' ? 'ロゴ' : (r.realismMode === 'anime_style' ? 'アニメ' : '写真');
-        return `
-          <div class="recipe-card ${appState.activeRecipeId === r.id ? 'active' : ''}" onclick="applyRecipePreset('${escapeAttr(r.id)}', true)">
-            <div class="recipe-card-head">
-              <div class="recipe-card-title">${escapeHtml(r.title)}</div>
-              <button type="button" class="recipe-card-del" onclick="requestDeleteCustomPreset(event, '${escapeAttr(r.id)}')" title="このマイプリセットを削除" aria-label="削除">×</button>
-            </div>
-            <div class="recipe-card-tags">
-              ${renderRecipeStyleBadgeHtml(r.styleTagId)}
-              <span class="recipe-tag">${escapeHtml(r.aspectId || '16:9')}</span>
-              <span class="recipe-tag">${escapeHtml(modeTag)}</span>
-              <span class="recipe-tag">${camCount > 0 ? `カメラ・光 ${camCount}件` : 'カメラ・光なし'}</span>
-            </div>
-          </div>`;
-      }).join('');
-    }
-  }
-
-}
-
-function applyRecipePreset(id, isCustom = false) {
-  const list = isCustom ? (appState.customPresets || []) : BUILTIN_RECIPE_PRESETS;
-  const r = list.find(x => x.id === id);
-  if (!r) return;
-
-  appState.activeRecipeId = r.id;
-  appState.modeTab = r.modeTab === 'logo' ? 'logo' : 'real';
-  if (r.realismMode && REALISM_MODES.some(m => m.id === r.realismMode)) appState.realismMode = r.realismMode;
-  if (r.logoMode && LOGO_MODES.some(m => m.id === r.logoMode)) appState.logoMode = r.logoMode;
-  if (r.logoBg === 'white' || r.logoBg === 'black') appState.logoBg = r.logoBg;
-  if (r.aspectId && ASPECT_PRESETS.some(a => a.id === r.aspectId)) appState.aspectId = r.aspectId;
-
-  // Reset conflicting situation chips and apply recipe's camera/lighting chips
-  appState.selectedPortraitIdx = null;
-  appState.selectedLandscapeIdx = null;
-  appState.selectedObjectIdxs = [];
-  appState.selectedCompositionIdxs = [];
-  if (typeof r.styleTagId === 'string' && r.styleTagId) {
-    const tagExists = !!resolveStyleTagById(r.styleTagId);
-    appState.selectedStyleTagId = tagExists ? r.styleTagId : null;
-  } else {
-    appState.selectedStyleTagId = null;
-  }
-  appState.styleTagUseSampleImg = (typeof r.styleTagUseSampleImg === 'boolean') ? r.styleTagUseSampleImg : true;
-
-  // Legacy recipe chip labels (cameraLabels/objectLabels/compLabels) are safely ignored after preset-chip retirement
-  appState.selectedCameraIdxs = [];
-  appState.selectedObjectIdxs = [];
-  appState.selectedCompositionIdxs = [];
-
-  const promptEl = document.getElementById('scenePromptInput');
-  if (promptEl && typeof r.prompt === 'string') {
-    promptEl.value = r.prompt;
-    const enEl = document.getElementById('optimizedEnglishPromptInput');
-    if (enEl) enEl.value = '';
-    appState.optimizedEnglishPrompt = '';
-    appState.generatedFilenameBase = '';
-    if (typeof clearLoadedVaultBadge === 'function') clearLoadedVaultBadge(true);
-    if (typeof syncEnglishPromptBoxUI === 'function') syncEnglishPromptBoxUI();
-  }
-  if (typeof r.negativePrompt === 'string') {
-    const negEl = document.getElementById('negativePromptInput');
-    if (negEl) negEl.value = r.negativePrompt;
-  }
-
-  if (appState.studioSectionsCollapsed.prompt) {
-    appState.studioSectionsCollapsed.prompt = false;
-    applyStudioSectionsUI();
-  }
-
-  autoSuggestSaveCategory();
-  saveMeta();
-  renderStudioStyleKitBar();
-  renderRealismModes();
-  updateRefSingleModelNotice();
-  renderAspectPresets();
-  updateSafeMarginUI();
-  renderAllChips();
-  renderRecipePresets();
-  updatePromptPreview();
-  saveStudioDraftNow();
-  const appliedTag = getSelectedStyleTag();
-  const tagNote = appliedTag ? `（スタイル: ${appliedTag.isMyStyle ? '⭐ ' + appliedTag.name : '@' + appliedTag.id}）` : '';
-  showToast(`プリセット「${r.title}」を適用しました${tagNote}`);
-}
-
-function openSaveCustomPresetModal() {
-  const promptText = (document.getElementById('scenePromptInput')?.value || '').trim();
-  const camLabels = appState.selectedCameraIdxs.map(i => appState.cameraChips[i]?.label).filter(Boolean);
-  const asp = getActiveAspect();
-  const mode = getActiveExpressionMode();
-
-  const titleEl = document.getElementById('customPresetTitleInput');
-  if (titleEl) {
-    const defTitle = promptText
-      ? promptText.slice(0, 18) + (promptText.length > 18 ? '…' : '')
-      : `マイプリセット ${(appState.customPresets || []).length + 1}`;
-    titleEl.value = defTitle;
-  }
-  const sumBox = document.getElementById('customPresetSummaryBox');
-  const curStyleTag = getSelectedStyleTag();
-  if (sumBox) {
-    sumBox.innerHTML = [
-      `<div><strong>比率・モード:</strong> ${escapeHtml(asp.ratio)} / ${escapeHtml(mode.label)}</div>`,
-      `<div><strong>スタイルタグ:</strong> ${curStyleTag ? escapeHtml((curStyleTag.isMyStyle ? '⭐ ' : '@' + curStyleTag.id + ' ') + curStyleTag.name) + ` <span style="opacity:0.8;">（見本画像連動: ${appState.styleTagUseSampleImg !== false ? 'ON' : 'OFF'}）</span>` : 'なし'}</div>`,
-      `<div><strong>カメラ・照明:</strong> ${camLabels.length ? escapeHtml(camLabels.join(' / ')) : 'なし（リセット）'}</div>`,
-      `<div><strong>プロンプト:</strong> ${promptText ? escapeHtml(promptText.slice(0, 90) + (promptText.length > 90 ? '…' : '')) : '（空欄）'}</div>`
-    ].join('');
-  }
-  document.getElementById('saveCustomPresetModal').classList.add('open');
-  if (titleEl) {
-    setTimeout(() => { titleEl.focus(); titleEl.select(); }, 40);
-  }
-}
-
-function closeSaveCustomPresetModal() {
-  document.getElementById('saveCustomPresetModal').classList.remove('open');
-}
-
-function saveCustomPresetFromModal() {
-  const titleEl = document.getElementById('customPresetTitleInput');
-  const title = (titleEl ? titleEl.value : '').trim();
-  if (!title) {
-    showToast('プリセット名を入力してください', true);
-    if (titleEl) titleEl.focus();
-    return;
-  }
-  const promptText = (document.getElementById('scenePromptInput')?.value || '').trim();
-  const negativePrompt = (document.getElementById('negativePromptInput')?.value || '').trim();
-  const cameraLabels = appState.selectedCameraIdxs.map(i => appState.cameraChips[i]?.label).filter(Boolean);
-  const objectLabels = appState.selectedObjectIdxs.map(i => appState.objectChips[i]?.label).filter(Boolean);
-  const compLabels = appState.selectedCompositionIdxs.map(i => appState.compositionChips[i]?.label).filter(Boolean);
-
-  if (!promptText && !cameraLabels.length && !objectLabels.length && !compLabels.length && !appState.selectedStyleTagId) {
-    showToast('プロンプトまたはカメラ・照明設定を入力してから保存してください', true);
-    return;
-  }
-
-  const item = {
-    id: 'cp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-    title: title.slice(0, 48),
-    prompt: promptText,
-    negativePrompt,
-    modeTab: appState.modeTab,
-    realismMode: appState.realismMode,
-    logoMode: appState.logoMode,
-    logoBg: appState.logoBg,
-    aspectId: appState.aspectId,
-    cameraLabels,
-    objectLabels,
-    compLabels,
-    styleTagId: appState.selectedStyleTagId || null,
-    styleTagUseSampleImg: appState.styleTagUseSampleImg !== false,
-    createdAt: Date.now()
-  };
-  appState.customPresets.unshift(item);
-  if (appState.customPresets.length > 40) appState.customPresets.length = 40;
-  appState.activeRecipeId = item.id;
-  saveMeta();
-  renderRecipePresets();
-  closeSaveCustomPresetModal();
-  showToast(`マイプリセット「${item.title}」を保存しました！`);
-}
-
-function requestDeleteCustomPreset(e, id) {
-  if (e) e.stopPropagation();
-  const target = (appState.customPresets || []).find(x => x.id === id);
-  if (!target) return;
-  confirmAction(`マイプリセット「${target.title}」を削除しますか？`, () => {
-    appState.customPresets = (appState.customPresets || []).filter(x => x.id !== id);
-    if (appState.activeRecipeId === id) appState.activeRecipeId = null;
-    saveMeta();
-    renderRecipePresets();
-    showToast(`マイプリセット「${target.title}」を削除しました`);
-  });
 }
 
 function updatePromptPreview() {
@@ -27294,54 +27245,6 @@ function applyRefEditTemplate(tplId) {
   showToast(`「${tpl.label}」の指示テンプレートを挿入しました`);
 }
 
-/* --- Legacy Style & Mood Presets -> Custom Recipes Auto-Migration --- */
-function migrateLegacyStylePresetsToRecipes(forceCheck = false) {
-  const legacy = Array.isArray(appState.stylePresets) ? appState.stylePresets : [];
-  if (!legacy.length) return 0;
-  if (!forceCheck && safeGetLS('sc_stylePresetsMigratedToRecipes', '') === 'true') return 0;
-  if (!Array.isArray(appState.customPresets)) appState.customPresets = [];
-
-  let added = 0;
-  legacy.forEach(sp => {
-    if (!sp || !sp.name) return;
-    const dup = appState.customPresets.some(cp =>
-      cp && (
-        (cp.migratedFromStylePresetId && cp.migratedFromStylePresetId === sp.id) ||
-        (cp.title === sp.name && cp.createdAt === sp.createdAt)
-      )
-    );
-    if (dup) return;
-    appState.customPresets.push({
-      id: 'cp_mig_' + (sp.id || (Date.now() + '_' + Math.random().toString(36).slice(2, 5))),
-      migratedFromStylePresetId: sp.id || '',
-      title: String(sp.name).slice(0, 48),
-      prompt: '',
-      negativePrompt: typeof sp.negativePrompt === 'string' ? sp.negativePrompt : '',
-      modeTab: sp.modeTab === 'logo' ? 'logo' : 'real',
-      realismMode: sp.realismMode || appState.realismMode,
-      logoMode: sp.logoMode || appState.logoMode,
-      logoBg: sp.logoBg === 'black' ? 'black' : 'white',
-      aspectId: sp.aspectId || appState.aspectId,
-      cameraLabels: Array.isArray(sp.cameraLabels) ? sp.cameraLabels.slice() : [],
-      objectLabels: Array.isArray(sp.objectLabels) ? sp.objectLabels.slice() : [],
-      compLabels: Array.isArray(sp.compLabels) ? sp.compLabels.slice() : [],
-      styleTagId: null,
-      styleTagUseSampleImg: true,
-      createdAt: Number(sp.createdAt) || Date.now()
-    });
-    added++;
-  });
-  safeSetLS('sc_stylePresetsMigratedToRecipes', 'true');
-  if (added > 0) {
-    saveMeta();
-  }
-  return added;
-}
-
-function renderStylePresets() {
-  // Retired UI: legacy stylePresets are auto-migrated into customPresets (プリセット・レシピ)
-}
-
 function createSmallThumbDataUrl(dataUrl, maxDim = 96) {
   return new Promise((resolve) => {
     if (!dataUrl) { resolve(''); return; }
@@ -27357,48 +27260,6 @@ function createSmallThumbDataUrl(dataUrl, maxDim = 96) {
       resolve(c.toDataURL('image/jpeg', 0.72));
     }).catch(() => resolve(''));
   });
-}
-
-function saveCurrentStylePreset() {
-  if (typeof openSaveCustomPresetModal === 'function') openSaveCustomPresetModal();
-}
-
-function applyStylePreset(id) {
-  const sp = (appState.stylePresets || []).find(x => x.id === id);
-  if (!sp) return;
-  if (sp.modeTab === 'logo' || sp.modeTab === 'real') appState.modeTab = sp.modeTab;
-  if (sp.realismMode && REALISM_MODES.some(m => m.id === sp.realismMode)) appState.realismMode = sp.realismMode;
-  if (sp.logoMode && LOGO_MODES.some(m => m.id === sp.logoMode)) appState.logoMode = sp.logoMode;
-  if (sp.logoBg === 'white' || sp.logoBg === 'black') appState.logoBg = sp.logoBg;
-  if (sp.aspectId && ASPECT_PRESETS.some(a => a.id === sp.aspectId)) appState.aspectId = sp.aspectId;
-  // Legacy sp.autoEnhance is safely ignored (Expression Mode / Realism / Visual Enhance operate independently)
-  const mapLabelsToIdxs = (chips, labels) => {
-    if (!Array.isArray(labels)) return [];
-    const set = new Set(labels);
-    const out = [];
-    chips.forEach((c, idx) => { if (c && set.has(c.label)) out.push(idx); });
-    return out;
-  };
-  appState.selectedCameraIdxs = mapLabelsToIdxs(appState.cameraChips, sp.cameraLabels);
-  appState.selectedObjectIdxs = mapLabelsToIdxs(appState.objectChips, sp.objectLabels);
-  appState.selectedCompositionIdxs = mapLabelsToIdxs(appState.compositionChips, sp.compLabels);
-  const negEl = document.getElementById('negativePromptInput');
-  if (negEl && typeof sp.negativePrompt === 'string') negEl.value = sp.negativePrompt;
-
-  saveMeta();
-  renderRealismModes();
-  renderAspectPresets();
-  renderAllChips();
-  updatePromptPreview();
-  showToast(`スタイル「${sp.name}」を適用しました（主プロンプトは維持）`);
-}
-
-function deleteStylePreset(e, id) {
-  if (e) e.stopPropagation();
-  appState.stylePresets = (appState.stylePresets || []).filter(x => x.id !== id);
-  saveMeta();
-  renderStylePresets();
-  showToast('スタイルプリセットを削除しました');
 }
 
 function selectCompositeMode(modeId) {
@@ -33630,6 +33491,156 @@ function computePromptSourceHash(text) {
   return `h_${h.toString(16).padStart(8, '0')}_${norm.length}`;
 }
 
+
+/* ==================== PROMPT DEDUPLICATION & SIMILARITY UTILITIES ==================== */
+const PROMPT_DEDUP_STOPWORDS = new Set([
+  'a', 'an', 'the', 'of', 'in', 'on', 'at', 'to', 'for', 'with', 'and', 'or', 'by',
+  'from', 'as', 'is', 'are', 'was', 'were', 'be', 'been', 'being', 'that', 'this',
+  'these', 'those', 'it', 'its', 'her', 'his', 'their', 'into', 'onto', 'over',
+  'under', 'through', 'while', 'near', 'around', 'across', 'against', 'using', 'having'
+]);
+
+function normalizePromptTextForDedup(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extractPromptContentTokens(text) {
+  const norm = normalizePromptTextForDedup(text);
+  if (!norm) return new Set();
+  const out = new Set();
+  for (const tok of norm.split(' ')) {
+    if (tok.length <= 1 || PROMPT_DEDUP_STOPWORDS.has(tok)) continue;
+    out.add(tok);
+  }
+  return out;
+}
+
+function computePromptTokenJaccard(textA, textB) {
+  const a = extractPromptContentTokens(textA);
+  const b = extractPromptContentTokens(textB);
+  if (!a.size || !b.size) return 0;
+  let inter = 0;
+  for (const t of a) {
+    if (b.has(t)) inter++;
+  }
+  const union = a.size + b.size - inter;
+  return union > 0 ? inter / union : 0;
+}
+
+function computeClausePartOverlapRatio(clauseText, partText) {
+  const cTokens = extractPromptContentTokens(clauseText);
+  const pTokens = extractPromptContentTokens(partText);
+  if (cTokens.size < 2 || pTokens.size < 2) return 0;
+  let inter = 0;
+  for (const t of cTokens) {
+    if (pTokens.has(t)) inter++;
+  }
+  return inter / cTokens.size;
+}
+
+function isClauseDuplicatedByPart(clauseText, partText) {
+  const normC = normalizePromptTextForDedup(clauseText);
+  const normP = normalizePromptTextForDedup(partText);
+  if (!normC || !normP) return false;
+  if (normC === normP) return true;
+  if (normC.length >= 12 && normP.includes(normC)) return true;
+  if (normP.length >= 14 && normC.includes(normP)) {
+    const cTok = extractPromptContentTokens(clauseText);
+    const pTok = extractPromptContentTokens(partText);
+    if (cTok.size > 0 && pTok.size / cTok.size >= 0.7) return true;
+  }
+  const cTokens = extractPromptContentTokens(clauseText);
+  if (cTokens.size >= 3 && computeClausePartOverlapRatio(clauseText, partText) >= 0.70) return true;
+  return false;
+}
+
+function deduplicateEnhancementsList(enhancements) {
+  if (!Array.isArray(enhancements) || enhancements.length <= 1) {
+    return Array.isArray(enhancements) ? enhancements : [];
+  }
+  const kept = [];
+  for (const enh of enhancements) {
+    if (!enh || !String(enh.textEn || '').trim()) continue;
+    const normCur = normalizePromptTextForDedup(enh.textEn);
+    if (!normCur) continue;
+    let isDup = false;
+    for (let i = 0; i < kept.length; i++) {
+      const prev = kept[i];
+      const normPrev = normalizePromptTextForDedup(prev.textEn);
+      if (
+        normCur === normPrev ||
+        (normCur.length >= 14 && normPrev.includes(normCur)) ||
+        (normPrev.length >= 14 && normCur.includes(normPrev)) ||
+        computePromptTokenJaccard(enh.textEn, prev.textEn) >= 0.78
+      ) {
+        // Prefer modified / longer / enabled item if duplicate collides
+        if ((enh.isModified && !prev.isModified) || (enh.enabled !== false && prev.enabled === false)) {
+          kept[i] = enh;
+        }
+        isDup = true;
+        break;
+      }
+    }
+    if (!isDup) kept.push(enh);
+  }
+  return kept;
+}
+
+function stripDuplicatedClausesFromBase(baseText, activeEnhancements) {
+  const rawBase = String(baseText || '').trim();
+  if (!rawBase || !Array.isArray(activeEnhancements) || !activeEnhancements.length) return rawBase;
+  const enabledParts = activeEnhancements
+    .filter(e => e && e.enabled !== false && String(e.textEn || '').trim())
+    .map(e => String(e.textEn).trim());
+  if (!enabledParts.length) return rawBase;
+
+  const sentences = rawBase
+    .split(/(?<=[.!?])\s+|\n+/)
+    .map(s => s.trim())
+    .filter(Boolean);
+
+  const keptSentences = [];
+  for (const sent of sentences) {
+    // 1. Check whole-sentence duplication
+    if (enabledParts.some(p => isClauseDuplicatedByPart(sent, p))) {
+      continue;
+    }
+    // 2. Check comma-separated clauses within sentence
+    if (sent.includes(',')) {
+      const trailingPunct = (sent.match(/[.!?]+$/) || [''])[0];
+      const body = trailingPunct ? sent.slice(0, -trailingPunct.length) : sent;
+      const clauses = body.split(/,\s*/).map(c => c.trim()).filter(Boolean);
+      const keptClauses = clauses.filter(cl => !enabledParts.some(p => isClauseDuplicatedByPart(cl, p)));
+      if (!keptClauses.length) continue;
+      let rebuilt = keptClauses.join(', ').replace(/^[\s,;:]+|[\s,;:]+$/g, '').replace(/\s+and\s*$/i, '').trim();
+      if (!rebuilt) continue;
+      if (trailingPunct && !/[.!?]$/.test(rebuilt)) rebuilt += trailingPunct;
+      keptSentences.push(rebuilt);
+    } else {
+      keptSentences.push(sent);
+    }
+  }
+
+  const cleaned = keptSentences.join(' ').replace(/\s+/g, ' ').trim();
+  // Safety: never wipe baseEnglish completely if everything would vanish
+  return cleaned || rawBase;
+}
+
+function deduplicateDecomposedResult(dec) {
+  if (!dec || typeof dec !== 'object') return dec;
+  const dedupEnhs = deduplicateEnhancementsList(dec.enhancements || []);
+  const cleanBase = stripDuplicatedClausesFromBase(dec.baseEnglish || '', dedupEnhs);
+  return {
+    ...dec,
+    baseEnglish: cleanBase,
+    enhancements: dedupEnhs
+  };
+}
+
 function sanitizeVaultDecomposed(raw) {
   if (!raw || typeof raw !== 'object') return null;
   const baseEnglish = String(raw.baseEnglish || '').trim();
@@ -34424,6 +34435,7 @@ function onVaultModalMemoJaInput() {
 function openPromptVaultModal(editId = null, prefill = null) {
   const existing = editId ? (appState.promptVault || []).find(x => x.id === editId) : null;
   appState.editingVaultId = existing ? existing.id : null;
+  vaultModalReDecomposePreview = null;
 
   const titleEl = document.getElementById('vaultTitleInput');
   const enEl = document.getElementById('vaultPromptEnInput');
@@ -34627,6 +34639,7 @@ function closePromptVaultModal() {
   vaultModalVariantDraft = null;
   vaultModalJaVariantDraft = null;
   vaultModalDecomposedDraft = null;
+  vaultModalReDecomposePreview = null;
 }
 
 function savePromptVaultFromModal() {
@@ -34964,7 +34977,6 @@ function exportBackupJson() {
     cameraChips: appState.cameraChips,
     compositionChips: appState.compositionChips,
     stylePresets: appState.stylePresets,
-    customPresets: appState.customPresets,
     draftModelKey: appState.draftModelKey || '',
     refineModelKey: appState.refineModelKey || '',
     refineMode: appState.refineMode || 'img2img',
@@ -35152,8 +35164,6 @@ async function importBackupJson(event) {
     if (Array.isArray(data.cameraChips)) appState.cameraChips = data.cameraChips;
     if (Array.isArray(data.compositionChips)) appState.compositionChips = data.compositionChips;
     if (Array.isArray(data.stylePresets)) appState.stylePresets = data.stylePresets.filter(x => x && x.id && x.name);
-    if (Array.isArray(data.customPresets)) appState.customPresets = data.customPresets.filter(x => x && x.id && x.title);
-    migrateLegacyStylePresetsToRecipes(true);
     if (['1K', '2K', '4K', '8K'].includes(String(data.refineResolution || '').toUpperCase())) {
       appState.refineResolution = String(data.refineResolution).toUpperCase();
     }
@@ -35291,9 +35301,7 @@ async function importBackupJson(event) {
     if (typeof myChar_refreshAllUI === 'function') myChar_refreshAllUI();
     if (typeof beauty_renderPresets === 'function') beauty_renderPresets();
     renderMySubjects();
-    renderStylePresets();
     renderStudioStyleKitBar();
-    renderRecipePresets();
     renderAllChips();
     updateSaveCategoryLabel();
     updateStatsUI();
@@ -35376,6 +35384,7 @@ function switchView(viewName, opts = {}) {
     if (typeof applySavedPromptBoxHeights === 'function') applySavedPromptBoxHeights(document.getElementById('view-studio') || document);
   }
   if (viewName === 'editor') renderEditorPreviewStage();
+  if (typeof syncPartsVaultBulkBarUI === 'function') setTimeout(syncPartsVaultBulkBarUI, 0);
   if (viewName === 'vault') {
     renderPromptVault();
     renderTemplateLibrary();
@@ -39180,7 +39189,6 @@ window.addEventListener('keydown', (e) => {
     styleKitPickerModal: closeStyleKitPickerModal,
     myStyleModal: closeMyStyleModal,
     builtinStyleSampleModal: closeBuiltinStyleSampleModal,
-    saveCustomPresetModal: closeSaveCustomPresetModal,
     img2PromptModal: closeImg2PromptModal,
     aiErrorModal: closeAiErrorModal,
     modelPickerModal: closeModelPickerModal,
@@ -41738,8 +41746,6 @@ async function initApp() {
   if (typeof myChar_initUI === 'function') myChar_initUI();
   if (typeof beauty_initUI === 'function') beauty_initUI();
   renderRealismModes();
-  migrateLegacyStylePresetsToRecipes(false);
-  renderRecipePresets();
   renderAspectPresets();
   renderMySubjects();
   renderCompositeModeUI();
@@ -50063,7 +50069,6 @@ function clearStudioNonPromptSelections() {
   appState.selectedObjectIdxs = [];
   appState.selectedCameraIdxs = [];
   appState.selectedCompositionIdxs = [];
-  appState.activeRecipeId = null;
   appState.selectedStyleTagId = null;
   appState.activeSubjectId = null;
 
@@ -50073,7 +50078,6 @@ function clearStudioNonPromptSelections() {
 
   saveMeta();
   try { if (typeof renderStudioStyleKitBar === 'function') renderStudioStyleKitBar(); } catch (_) {}
-  try { if (typeof renderRecipePresets === 'function') renderRecipePresets(); } catch (_) {}
   try { if (typeof renderMySubjects === 'function') renderMySubjects(); } catch (_) {}
   try { if (typeof renderAllChips === 'function') renderAllChips(); } catch (_) {}
   try { if (typeof updateStudioSectionSummaries === 'function') updateStudioSectionSummaries(); } catch (_) {}
@@ -53952,6 +53956,16 @@ function liquify_bindEvents() {
         if (!pngRestoreState.busy) closePngRestoreModal();
         return;
       }
+      const simGuardM = document.getElementById('partsSimilarGuardModal');
+      if (simGuardM && simGuardM.classList.contains('open')) {
+        closePartsSimilarGuardModal();
+        return;
+      }
+      const aiCleanM = document.getElementById('partsAiCleanupModal');
+      if (aiCleanM && aiCleanM.classList.contains('open')) {
+        closePartsAiCleanupModal();
+        return;
+      }
       const varM = document.getElementById('vaultVariationModal');
       if (varM && varM.classList.contains('open')) {
         closeVaultVariationModal();
@@ -55313,6 +55327,7 @@ function openVaultVariationModal(vaultId, targetContext = 'studio') {
   vaultVarState.targetContext = ctx;
   vaultVarState.baseTitle = item.title || '無題のプロンプト';
   vaultVarState.basePromptEn = String(baseEn || item.promptEn || '').trim();
+  vaultVarState.baseDecomposed = item.decomposed ? sanitizeVaultDecomposed(item.decomposed) : null;
   vaultVarState.baseRunpodParams = sanitizeVaultRunpodParams(item.runpodParams);
   vaultVarState.autoLinkPulidLora = true;
   vaultVarState.scenePresetId = '';
@@ -55633,25 +55648,62 @@ async function rewriteVaultVariationWithGemini(opts = {}) {
       return `${i + 1}. [${it.categoryJa}] ${segs.join(' | ')}`;
     }).join('\n');
 
-    const sysInst = [
-      'You are an expert AI image prompt editor and architect.',
-      'Given an ORIGINAL English image prompt and a list of REQUESTED CHANGES (presets and/or Japanese free requests), rewrite the prompt cleanly with ZERO contradictions.',
-      'STRICT RULES:',
-      '1. Remove or replace ANY conflicting old descriptions from the original prompt (e.g. if changing to night pool, remove morning/daylight sun; if changing outfit, completely remove old clothing; if changing pose/expression/framing/background/hair, remove conflicting old ones).',
-      '2. Preserve all non-conflicting details (subject identity, consistent aesthetic, unrequested elements) faithfully.',
-      '3. If a category has BOTH a Preset and a User Free Request, prioritize/blend the User Free Request naturally.',
-      '4. Decompose the rewritten prompt cleanly into:',
-      '   - "baseEnglish": core subject, primary outfit, core pose, and basic setting (already updated with no conflicts).',
+    const existingDec = (vaultVarState.baseDecomposed && Array.isArray(vaultVarState.baseDecomposed.enhancements) && vaultVarState.baseDecomposed.enhancements.length > 0)
+      ? vaultVarState.baseDecomposed
+      : null;
+
+    const stdCatStr = (typeof PROMPT_PART_CATEGORIES !== 'undefined' && Array.isArray(PROMPT_PART_CATEGORIES))
+      ? PROMPT_PART_CATEGORIES.map(c => `"${c}"`).join(', ')
+      : '"距離・構図", "目線・表情", "ポーズ・体の向き", "光・時間帯", "衣装・生地感", "背景ディテール", "肌・質感・エフェクト", "カメラ・画質", "その他"';
+
+    const sysInst = existingDec ? [
+      'You are an expert AI image prompt differential-patch architect.',
+      'You are given an EXISTING STRUCTURED PROMPT (baseEnglish + enhancements array) and a list of REQUESTED CHANGES.',
+      'Your job is to apply a SURGICAL DIFFERENTIAL PATCH while strictly preserving the existing modular structure with ZERO duplication.',
+      'MANDATORY STRICT RULES:',
+      '1. DIFFERENTIAL PATCH ONLY: Update or add ONLY the categories/elements explicitly requested in REQUESTED CHANGES. Keep ALL untouched existing enhancement parts with their EXACT original granularity, count, id, categoryJa, summaryJa, detailJa, and textEn. NEVER absorb, merge, or collapse untouched enhancement parts into baseEnglish.',
+      '2. REMOVE OLD CONFLICTING TEXT FROM baseEnglish: If an element being changed (for example, an old outfit/clothing, old lighting, or old pose) was previously inside baseEnglish, DELETE the old description from baseEnglish and consolidate the updated description ONLY inside the matching category part in enhancements.',
+      '3. ZERO DUPLICATION (CRITICAL): Restrict "baseEnglish" strictly to the minimal core subject attributes, basic composition, and core setting (1 to 2 concise sentences). NEVER repeat or duplicate any description placed in enhancements (outfit, lighting, background details, camera/lens, skin/effects, etc.) inside baseEnglish.',
+      '4. MODIFICATION FLAGS: Set "isModified": true ONLY on enhancement parts that were actually modified or newly added. Set "isModified": false on ALL preserved untouched parts.',
+      '5. If a category has BOTH a Preset and a User Free Request, prioritize/blend the User Free Request naturally.',
+      `6. Use ONLY these 9 standard Japanese labels for "categoryJa": ${stdCatStr}.`,
+      '7. Output JSON fields:',
+      '   - "baseEnglish": minimal core prompt (1-2 sentences, zero overlap with enhancements).',
       '   - "baseJapanese": faithful natural Japanese translation of baseEnglish.',
-      '   - "enhancements": 4 to 8 modular toggleable enhancement parts covering lighting/time, background/environment, expression/hair, framing/composition, skin/texture/effects, camera/lens/color. Set "isModified": true on any enhancement part that was newly added or changed by the requested edits, and false on preserved parts.',
-      '   - "rewrittenEnglish": the full cohesive rewritten English prompt combining baseEnglish + all enhancements naturally without duplication or conflicts.',
+      '   - "enhancements": array preserving all untouched parts + updated/added parts. Each item: {"id":"snake_case","categoryJa":"...","summaryJa":"6-22文字","detailJa":"15-60文字の日本語解説","textEn":"clean English phrase","enabled":true,"isModified":true/false}.',
+      '   - "rewrittenEnglish": full prompt combining baseEnglish + all enhancements cleanly with zero duplication.',
       '   - "rewrittenJapanese": natural Japanese translation of rewrittenEnglish.',
-      '   - "changeSummaryJa": concise Japanese summary (15-60 chars) stating what was replaced/updated.',
-      'Each enhancement MUST have: {"id":"snake_case","categoryJa":"2-8文字","summaryJa":"6-22文字","detailJa":"15-60文字の日本語解説","textEn":"clean English phrase","enabled":true,"isModified":true/false}.',
+      '   - "changeSummaryJa": concise Japanese summary (15-60 chars) stating what was updated.',
+      'Return ONLY valid JSON.'
+    ].join('\n') : [
+      'You are an expert AI image prompt editor and architect.',
+      'Given an ORIGINAL English image prompt and a list of REQUESTED CHANGES, rewrite the prompt cleanly with ZERO contradictions and ZERO duplication between baseEnglish and enhancements.',
+      'MANDATORY STRICT RULES:',
+      '1. Remove or replace ANY conflicting old descriptions from the original prompt.',
+      '2. Preserve all non-conflicting details faithfully.',
+      '3. If a category has BOTH a Preset and a User Free Request, prioritize/blend the User Free Request naturally.',
+      '4. ZERO DUPLICATION (CRITICAL): Restrict "baseEnglish" strictly to the minimal core subject attributes, basic composition, and core setting (1 to 2 concise sentences). Place outfit, lighting/time, background details, expression, pose, skin/effects, and camera/lens into modular "enhancements" parts and NEVER duplicate them in baseEnglish.',
+      '5. Set "isModified": true ONLY on enhancement parts changed or added by REQUESTED CHANGES, and "isModified": false on preserved parts.',
+      `6. Use ONLY these 9 standard Japanese labels for "categoryJa": ${stdCatStr}.`,
+      '7. Output JSON fields:',
+      '   - "baseEnglish", "baseJapanese", "enhancements" (4 to 8 modular items), "rewrittenEnglish", "rewrittenJapanese", "changeSummaryJa".',
+      'Each enhancement MUST have: {"id":"snake_case","categoryJa":"...","summaryJa":"6-22文字","detailJa":"15-60文字の日本語解説","textEn":"clean English phrase","enabled":true,"isModified":true/false}.',
       'Return ONLY valid JSON.'
     ].join('\n');
 
-    const userText = `ORIGINAL ENGLISH PROMPT:\n${baseEn}\n\nREQUESTED CHANGES:\n${changeLines}`;
+    const userText = existingDec
+      ? `EXISTING STRUCTURED PROMPT (JSON):\n${JSON.stringify({
+          baseEnglish: existingDec.baseEnglish,
+          enhancements: existingDec.enhancements.map(e => ({
+            id: e.id,
+            categoryJa: mapToStandardPartCategory(e.categoryJa),
+            summaryJa: e.summaryJa,
+            detailJa: e.detailJa || '',
+            textEn: e.textEn,
+            enabled: e.enabled !== false
+          }))
+        }, null, 2)}\n\nORIGINAL FULL PROMPT (REFERENCE):\n${baseEn}\n\nREQUESTED CHANGES:\n${changeLines}`
+      : `ORIGINAL ENGLISH PROMPT:\n${baseEn}\n\nREQUESTED CHANGES:\n${changeLines}`;
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
     const data = await safeFetchJson(endpoint, {
       method: 'POST',
@@ -55672,17 +55724,23 @@ async function rewriteVaultVariationWithGemini(opts = {}) {
     const jsonStr = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
     const parsed = JSON.parse(jsonStr);
 
-    const cleanDec = sanitizeVaultDecomposed({
+    const rawCleanDec = sanitizeVaultDecomposed({
       sourceHash: computePromptSourceHash(String(parsed.rewrittenEnglish || parsed.baseEnglish || '')),
       baseEnglish: parsed.baseEnglish,
       baseJapanese: parsed.baseJapanese,
-      enhancements: parsed.enhancements,
+      enhancements: (parsed.enhancements || []).map(e => ({
+        ...e,
+        categoryJa: mapToStandardPartCategory(e?.categoryJa)
+      })),
       updatedAt: Date.now()
     });
-    if (!cleanDec) throw new Error('書き換え結果の分解データが不正でした');
+    if (!rawCleanDec) throw new Error('書き換え結果の分解データが不正でした');
+    const cleanDec = deduplicateDecomposedResult(rawCleanDec);
 
-    const rewrittenEnglish = String(parsed.rewrittenEnglish || '').trim()
-      || [cleanDec.baseEnglish, ...cleanDec.enhancements.map(e => e.textEn)].filter(Boolean).join(', ');
+    const rewrittenEnglish = (typeof combineDecomposedPartsToPrompt === 'function'
+      ? combineDecomposedPartsToPrompt(cleanDec)
+      : '') || String(parsed.rewrittenEnglish || '').trim()
+      || [cleanDec.baseEnglish, ...cleanDec.enhancements.map(e => e.textEn)].filter(Boolean).join(' ');
     const rewrittenJapanese = String(parsed.rewrittenJapanese || parsed.baseJapanese || '').trim();
     const changeSummaryJa = String(parsed.changeSummaryJa || '').trim() || '指定された項目を矛盾なく反映しました';
 
@@ -56615,6 +56673,7 @@ const PROMPT_PART_CATEGORIES = [
 const PROMPT_PARTS_VAULT_LS_KEY = 'sf_promptPartsVault';
 
 let vaultModalDecomposedDraft = null;
+let vaultModalReDecomposePreview = null;
 let _expandedVaultDecomposedIds = new Set();
 let _partsVaultEditState = { editId: null, categoryJa: PROMPT_PART_CATEGORIES[0] };
 let _partsVaultPickerState = {
@@ -56725,6 +56784,10 @@ function updateVaultModeCounts() {
 function switchVaultMyMode(mode) {
   const target = mode === 'parts' ? 'parts' : 'prompts';
   appState.vaultMyMode = target;
+  if (target !== 'parts' && _partsVaultSelectMode) {
+    _partsVaultSelectMode = false;
+    _partsVaultSelectedIds.clear();
+  }
   document.querySelectorAll('#vaultModeSeg .vault-mode-seg-btn').forEach(btn => {
     const active = btn.dataset.vmode === target;
     btn.classList.toggle('active', active);
@@ -56738,6 +56801,7 @@ function switchVaultMyMode(mode) {
   if (target === 'parts') {
     renderPartsVault();
   } else {
+    syncPartsVaultBulkBarUI();
     renderPromptVault();
   }
 }
@@ -56751,6 +56815,8 @@ function renderPartsVault() {
   if (!Array.isArray(appState.promptPartsVault)) loadPromptPartsVault();
   const list = appState.promptPartsVault || [];
   updateVaultModeCounts();
+  renderPartsVaultUndoBanner();
+  syncPartsVaultBulkBarUI();
 
   const catBar = document.getElementById('partsVaultCatBar');
   const selCat = appState.partsVaultSelectedCat || 'all';
@@ -56800,13 +56866,23 @@ function renderPartsVault() {
     const srcHtml = item.sourceTitle
       ? `<div class="parts-vault-card-src">📎 出典: ${escapeHtml(item.sourceTitle)}</div>`
       : '';
+    const isSel = _partsVaultSelectMode && _partsVaultSelectedIds.has(item.id);
+    const selectChkHtml = _partsVaultSelectMode
+      ? `<input type="checkbox" class="parts-card-select-chk" ${isSel ? 'checked' : ''} onclick="event.stopPropagation(); togglePartsVaultItemSelect('${escapeAttr(item.id)}')" aria-label="選択">`
+      : '';
+    const cardClickAttr = _partsVaultSelectMode
+      ? ` onclick="togglePartsVaultItemSelect('${escapeAttr(item.id)}')"`
+      : '';
     return `
-      <div class="parts-vault-card">
+      <div class="parts-vault-card ${_partsVaultSelectMode ? 'is-select-mode' : ''} ${isSel ? 'is-selected' : ''}"${cardClickAttr}>
         <div class="parts-vault-card-head">
-          <div style="display:flex; flex-direction:column; gap:4px; min-width:0;">
-            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <span class="vault-card-dec-part-cat">${escapeHtml(mapToStandardPartCategory(item.categoryJa))}</span>
-              <span class="parts-vault-card-title">${escapeHtml(item.summaryJa)}</span>
+          <div style="display:flex; align-items:flex-start; gap:7px; min-width:0;">
+            ${selectChkHtml}
+            <div style="display:flex; flex-direction:column; gap:4px; min-width:0;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="vault-card-dec-part-cat">${escapeHtml(mapToStandardPartCategory(item.categoryJa))}</span>
+                <span class="parts-vault-card-title">${escapeHtml(item.summaryJa)}</span>
+              </div>
             </div>
           </div>
           <span class="vault-card-date">${escapeHtml(formatSceneDate(item.updatedAt || item.createdAt, true))}</span>
@@ -56815,12 +56891,13 @@ function renderPartsVault() {
         <div class="parts-vault-card-en">${escapeHtml(item.textEn)}</div>
         ${srcHtml}
         ${tagsHtml}
+        ${_partsVaultSelectMode ? '' : `
         <div class="parts-vault-card-actions">
           <button type="button" class="btn btn-primary btn-xs" onclick="addPartsVaultItemToStudio('${escapeAttr(item.id)}', { switchToStudio: true })">🚀 スタジオへ追加</button>
           <button type="button" class="btn btn-secondary btn-xs" onclick="copyPartsVaultItem('${escapeAttr(item.id)}')">📋 コピー</button>
           <button type="button" class="btn btn-outline btn-xs" onclick="openPartsVaultEditModal('${escapeAttr(item.id)}')">編集</button>
           <button type="button" class="btn btn-danger btn-xs" onclick="deletePartsVaultItem('${escapeAttr(item.id)}')">削除</button>
-        </div>
+        </div>`}
       </div>
     `;
   }).join('');
@@ -56843,6 +56920,20 @@ function savePartToPartsVault(partObj, opts = {}) {
   if (isDuplicatePartInVault(clean.textEn)) {
     if (!opts.silent) showToast('同じ英語内容のパーツが既にパーツ庫にあります');
     return { saved: false, reason: 'duplicate' };
+  }
+  if (!opts.skipSimilarCheck && !opts.silent) {
+    const sim = findSimilarPartInVault(clean.textEn, null, 0.70);
+    if (sim) {
+      openPartsSimilarGuardModal(sim, clean, {
+        onOverwrite: () => {
+          overwriteExistingPartInVault(sim.item.id, clean);
+        },
+        onSaveNew: () => {
+          savePartToPartsVault(partObj, { ...opts, skipSimilarCheck: true });
+        }
+      });
+      return { saved: false, reason: 'similar_pending' };
+    }
   }
   appState.promptPartsVault = [clean, ...(appState.promptPartsVault || [])];
   savePromptPartsVault();
@@ -56920,7 +57011,7 @@ async function runGeminiDecomposePromptText(rawEn) {
   const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
   const jsonStr = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
   const parsed = JSON.parse(jsonStr);
-  const cleanDec = sanitizeVaultDecomposed({
+  const rawCleanDec = sanitizeVaultDecomposed({
     sourceHash,
     baseEnglish: parsed.baseEnglish,
     baseJapanese: parsed.baseJapanese,
@@ -56931,7 +57022,8 @@ async function runGeminiDecomposePromptText(rawEn) {
     })),
     updatedAt: Date.now()
   });
-  if (!cleanDec) throw new Error('分解結果が空でした');
+  if (!rawCleanDec) throw new Error('分解結果が空でした');
+  const cleanDec = deduplicateDecomposedResult(rawCleanDec);
   appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data?.usageMetadata);
   return cleanDec;
 }
@@ -56981,6 +57073,251 @@ function combineDecomposedPartsToPrompt(dec) {
   return segs.join(' ').replace(/\s+/g, ' ').trim();
 }
 
+
+function buildCompactPartsVaultCatalogForPrompt(maxItems = 180) {
+  const list = Array.isArray(appState.promptPartsVault) ? appState.promptPartsVault : [];
+  return list.slice(0, maxItems).map(p => {
+    const shortEn = String(p.textEn || '').replace(/\s+/g, ' ').trim().slice(0, 72);
+    return `${p.id}|${mapToStandardPartCategory(p.categoryJa)}|${String(p.summaryJa || '').slice(0, 28)}|${shortEn}`;
+  });
+}
+
+async function runGeminiDiffDecomposePromptText(rawEn, existingDec) {
+  const text = String(rawEn || '').trim();
+  if (!text) throw new Error('分解する英語プロンプトが空です');
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) throw new Error('プロンプト分解には設定タブで Gemini APIキー の登録が必要です');
+
+  const sourceHash = computePromptSourceHash(text);
+  const partsCatalog = buildCompactPartsVaultCatalogForPrompt(180);
+  const hasExisting = !!(existingDec && Array.isArray(existingDec.enhancements) && existingDec.enhancements.length > 0);
+  const stdCatStr = PROMPT_PART_CATEGORIES.map(c => `"${c}"`).join(', ');
+
+  const sysInst = [
+    'You are an expert AI image prompt architect performing incremental diff-decomposition and library matching.',
+    'Given a FULL ENGLISH PROMPT, an optional EXISTING DECOMPOSED STRUCTURE (baseEnglish + enhancements), and a PARTS VAULT CATALOG (format: id|category|title|english_head):',
+    'STRICT RULES:',
+    '1. PRESERVE EXISTING PARTS: For any part in EXISTING DECOMPOSED STRUCTURE whose meaning still appears in FULL ENGLISH PROMPT, KEEP it intact (same id, categoryJa, summaryJa, detailJa, textEn) and set "status": "kept".',
+    '2. EXTRACT DIFF ONLY: Extract ONLY newly added elements in FULL ENGLISH PROMPT or unseparated elements buried inside baseEnglish (outfit, lighting, background details, camera/lens, pose, expression, effects) as new modular parts with "status": "added".',
+    '3. MINIMAL baseEnglish & ZERO DUPLICATION: Keep "baseEnglish" strictly to 1-2 concise sentences (core subject attributes, basic composition, core location). NEVER repeat any description placed in enhancements inside baseEnglish.',
+    '4. PARTS VAULT MATCHING: For EVERY part in enhancements (kept or added), check PARTS VAULT CATALOG. If an existing catalog item has essentially the same meaning/effect, set "matchedVaultPartId" to that exact catalog id; otherwise set "".',
+    `5. Use ONLY these 9 standard Japanese labels for "categoryJa": ${stdCatStr}.`,
+    '6. Return ONLY valid JSON:',
+    '{"baseEnglish":"...","baseJapanese":"...","enhancements":[{"id":"...","categoryJa":"...","summaryJa":"6-22文字","detailJa":"15-60文字","textEn":"clean English phrase","status":"kept|added","matchedVaultPartId":""}]}'
+  ].join('\n');
+
+  const userSections = [`FULL ENGLISH PROMPT:\n${text}`];
+  if (hasExisting) {
+    userSections.push(
+      `EXISTING DECOMPOSED STRUCTURE (JSON):\n${JSON.stringify({
+        baseEnglish: existingDec.baseEnglish || '',
+        enhancements: existingDec.enhancements.map(e => ({
+          id: e.id,
+          categoryJa: mapToStandardPartCategory(e.categoryJa),
+          summaryJa: e.summaryJa || '',
+          detailJa: e.detailJa || '',
+          textEn: e.textEn || ''
+        }))
+      }, null, 2)}`
+    );
+  }
+  if (partsCatalog.length > 0) {
+    userSections.push(`PARTS VAULT CATALOG (id|category|title|english_head):\n${partsCatalog.join('\n')}`);
+  }
+
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+  const data = await safeFetchJson(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: sysInst }] },
+      contents: [{ role: 'user', parts: [{ text: userSections.join('\n\n') }] }],
+      safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+      generationConfig: {
+        temperature: 0.2,
+        maxOutputTokens: 2048,
+        responseMimeType: 'application/json'
+      }
+    })
+  }, 'gemini', 35000);
+
+  const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+  const jsonStr = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+  const parsed = JSON.parse(jsonStr);
+
+  const vaultList = Array.isArray(appState.promptPartsVault) ? appState.promptPartsVault : [];
+  const vaultMap = new Map(vaultList.map(v => [v.id, v]));
+
+  const rawEnhs = Array.isArray(parsed.enhancements) ? parsed.enhancements : [];
+  const enrichedEnhs = rawEnhs
+    .map((e, idx) => {
+      if (!e || typeof e !== 'object') return null;
+      const textEn = String(e.textEn || '').trim();
+      if (!textEn) return null;
+      let matchedId = String(e.matchedVaultPartId || '').trim();
+      if (matchedId && !vaultMap.has(matchedId)) matchedId = '';
+      if (!matchedId && vaultList.length > 0) {
+        // Local fallback match (exact normalized or Jaccard >= 0.70)
+        const norm = normalizePartTextEn(textEn);
+        let bestId = '';
+        let bestScore = 0;
+        for (const vp of vaultList) {
+          if (normalizePartTextEn(vp.textEn) === norm) {
+            bestId = vp.id;
+            bestScore = 1.0;
+            break;
+          }
+          const score = computePromptTokenJaccard(textEn, vp.textEn);
+          if (score >= 0.70 && score > bestScore) {
+            bestScore = score;
+            bestId = vp.id;
+          }
+        }
+        matchedId = bestId;
+      }
+      return {
+        id: String(e.id || ('vd_' + (idx + 1))).trim(),
+        categoryJa: mapToStandardPartCategory(e.categoryJa),
+        summaryJa: String(e.summaryJa || textEn.slice(0, 28)).trim().slice(0, 60),
+        detailJa: String(e.detailJa || e.summaryJa || '').trim().slice(0, 200),
+        textEn,
+        enabled: true,
+        fromVaultDecompose: true,
+        isModified: e.status === 'added',
+        status: (hasExisting && e.status === 'kept') ? 'kept' : 'added',
+        matchedVaultPartId: matchedId,
+        useVaultPart: false
+      };
+    })
+    .filter(Boolean);
+
+  if (!enrichedEnhs.length) throw new Error('分解結果が空でした');
+
+  const deduped = deduplicateDecomposedResult({
+    sourceHash,
+    baseEnglish: String(parsed.baseEnglish || '').trim(),
+    baseJapanese: String(parsed.baseJapanese || '').trim(),
+    enhancements: enrichedEnhs,
+    updatedAt: Date.now()
+  });
+
+  appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data?.usageMetadata);
+  return deduped;
+}
+
+function toggleVaultReDecomposeUseVaultPart(idx, checked) {
+  if (!vaultModalReDecomposePreview || !vaultModalReDecomposePreview.enhancements?.[idx]) return;
+  vaultModalReDecomposePreview.enhancements[idx].useVaultPart = !!checked;
+}
+
+function applyVaultModalReDecomposePreview() {
+  if (!vaultModalReDecomposePreview) return;
+  const pv = vaultModalReDecomposePreview;
+  const vaultMap = new Map((appState.promptPartsVault || []).map(v => [v.id, v]));
+  let replacedCount = 0;
+  const finalEnhs = (pv.enhancements || []).map(e => {
+    if (e.useVaultPart && e.matchedVaultPartId && vaultMap.has(e.matchedVaultPartId)) {
+      const vp = vaultMap.get(e.matchedVaultPartId);
+      replacedCount++;
+      return {
+        id: e.id || ('vd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5)),
+        categoryJa: mapToStandardPartCategory(vp.categoryJa),
+        summaryJa: vp.summaryJa,
+        detailJa: vp.detailJa || vp.summaryJa,
+        textEn: vp.textEn,
+        enabled: true,
+        fromVaultDecompose: true,
+        fromPartsVault: true,
+        isModified: false
+      };
+    }
+    return {
+      id: e.id,
+      categoryJa: mapToStandardPartCategory(e.categoryJa),
+      summaryJa: e.summaryJa,
+      detailJa: e.detailJa || e.summaryJa,
+      textEn: e.textEn,
+      enabled: e.enabled !== false,
+      fromVaultDecompose: true,
+      fromPartsVault: !!e.fromPartsVault,
+      isModified: false
+    };
+  });
+
+  const cleanFinal = deduplicateDecomposedResult({
+    sourceHash: pv.sourceHash,
+    baseEnglish: pv.baseEnglish,
+    baseJapanese: pv.baseJapanese,
+    enhancements: finalEnhs,
+    updatedAt: Date.now()
+  });
+
+  vaultModalDecomposedDraft = {
+    ...cleanFinal,
+    _syncToBody: vaultModalDecomposedDraft ? (vaultModalDecomposedDraft._syncToBody !== false) : true
+  };
+  vaultModalReDecomposePreview = null;
+  renderVaultModalDecomposedEditor();
+  showToast(`🧩 再分解構成を反映しました（${cleanFinal.enhancements.length}件${replacedCount ? `・パーツ庫置換${replacedCount}件` : ''}）`);
+}
+
+function cancelVaultModalReDecomposePreview() {
+  vaultModalReDecomposePreview = null;
+  renderVaultModalDecomposedEditor();
+  showToast('再分解プレビューをキャンセルしました（既存構成を維持）');
+}
+
+function renderVaultModalReDecomposePreviewHtml() {
+  const pv = vaultModalReDecomposePreview;
+  if (!pv) return '';
+  const enhs = pv.enhancements || [];
+  const vaultMap = new Map((appState.promptPartsVault || []).map(v => [v.id, v]));
+  const keptCount = enhs.filter(e => e.status === 'kept').length;
+  const addedCount = enhs.filter(e => e.status !== 'kept').length;
+  const matchedCount = enhs.filter(e => e.matchedVaultPartId && vaultMap.has(e.matchedVaultPartId)).length;
+
+  const listHtml = enhs.map((e, idx) => {
+    const isKept = e.status === 'kept';
+    const vp = (e.matchedVaultPartId && vaultMap.has(e.matchedVaultPartId)) ? vaultMap.get(e.matchedVaultPartId) : null;
+    const matchBoxHtml = vp ? `
+      <div class="redec-match-box">
+        <div class="redec-match-head">🧩 パーツ庫と一致：<strong>${escapeHtml(vp.summaryJa)}</strong></div>
+        <div class="redec-match-en">${escapeHtml(vp.textEn)}</div>
+        <label class="redec-match-chk">
+          <input type="checkbox" ${e.useVaultPart ? 'checked' : ''} onchange="toggleVaultReDecomposeUseVaultPart(${idx}, this.checked)">
+          <span>🧩 パーツ庫の表現に揃える（置換）</span>
+        </label>
+      </div>` : '';
+    return `
+      <div class="redec-preview-item">
+        <div class="redec-preview-item-head">
+          <span class="redec-status-badge ${isKept ? 'is-kept' : 'is-added'}">${isKept ? '維持' : '新規抽出'}</span>
+          <span class="vault-card-dec-part-cat">${escapeHtml(mapToStandardPartCategory(e.categoryJa))}</span>
+          <span class="redec-preview-title">${escapeHtml(e.summaryJa)}</span>
+        </div>
+        <div class="redec-preview-en">${escapeHtml(e.textEn)}</div>
+        ${matchBoxHtml}
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="redec-preview-panel">
+      <div class="redec-preview-header">
+        <div class="redec-preview-heading">🔍 再分解プレビュー（反映前の確認）</div>
+        <div class="redec-preview-summary">維持 <strong>${keptCount}</strong>件 ／ 新規抽出 <strong>${addedCount}</strong>件 ／ パーツ庫と一致 <strong>${matchedCount}</strong>件</div>
+      </div>
+      <div class="redec-preview-base">
+        <div class="redec-preview-base-lbl">ベース本文（英語）</div>
+        <div class="redec-preview-en">${escapeHtml(pv.baseEnglish || '')}</div>
+      </div>
+      <div class="redec-preview-list">${listHtml}</div>
+      <div class="redec-preview-actions">
+        <button type="button" class="btn btn-outline btn-xs" onclick="cancelVaultModalReDecomposePreview()">キャンセル</button>
+        <button type="button" class="btn btn-primary btn-xs" onclick="applyVaultModalReDecomposePreview()">✓ この構成を反映</button>
+      </div>
+    </div>`;
+}
+
 function renderVaultModalDecomposedEditor() {
   const bodyEl = document.getElementById('vaultModalDecomposedBody');
   const badgeEl = document.getElementById('vaultModalDecomposedCountBadge');
@@ -56992,8 +57329,9 @@ function renderVaultModalDecomposedEditor() {
     badgeEl.textContent = dec ? `${enhs.length}パーツ` : '未分解';
   }
 
+  const previewPanelHtml = renderVaultModalReDecomposePreviewHtml();
   if (!dec) {
-    bodyEl.innerHTML = `
+    bodyEl.innerHTML = `${previewPanelHtml}
       <div style="font-size:0.74rem; color:#94a3b8; line-height:1.5;">
         まだ分解パーツが登録されていません。「🧩 今すぐ分解する」で現在の英語プロンプトをベース本文＋パーツへ自動分解するか、手動／パーツ庫からパーツを組み立てられます。
       </div>
@@ -57036,7 +57374,7 @@ function renderVaultModalDecomposedEditor() {
     `;
   }).join('');
 
-  bodyEl.innerHTML = `
+  bodyEl.innerHTML = `${previewPanelHtml}
     <div>
       <label style="font-size:0.72rem; font-weight:700; color:#93c5fd; display:block; margin-bottom:3px;">ベース本文（英語）</label>
       <textarea class="form-textarea" style="min-height:54px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.74rem;" placeholder="核となる被写体・ポーズ・基本場所の英語本文" oninput="updateVaultModalDecBaseField('baseEnglish', this.value)">${escapeHtml(dec.baseEnglish || '')}</textarea>
@@ -57141,24 +57479,21 @@ async function decomposeInsideVaultModal(btnEl) {
   const origText = btnEl ? btnEl.textContent : '';
   if (btnEl) {
     btnEl.disabled = true;
-    btnEl.textContent = '⏳ 分解中…';
+    btnEl.textContent = '⏳ 差分分析・照合中…';
   }
   try {
-    const cleanDec = await runGeminiDecomposePromptText(enVal);
-    vaultModalDecomposedDraft = {
-      ...cleanDec,
-      enhancements: cleanDec.enhancements.map(e => ({ ...e })),
-      _syncToBody: true
-    };
+    const previewDec = await runGeminiDiffDecomposePromptText(enVal, vaultModalDecomposedDraft);
+    vaultModalReDecomposePreview = previewDec;
     const det = document.getElementById('vaultModalDecomposedDetails');
     if (det) det.open = true;
     renderVaultModalDecomposedEditor();
     updateStatsUI();
-    showToast(`🧩 ${cleanDec.enhancements.length}個のパーツへ分解しました`);
+    showToast(`🔍 再分解プレビューを作成しました（内容を確認して反映してください）`);
   } catch (err) {
     console.error(err);
     showToast(err.message || '分解に失敗しました', true);
-    if (btnEl) {
+  } finally {
+    if (btnEl && btnEl.isConnected) {
       btnEl.disabled = false;
       btnEl.textContent = origText;
     }
@@ -57293,6 +57628,37 @@ function savePartsVaultFromModal() {
     showToast('同じ英語内容のパーツが既にパーツ庫にあります', true);
     return;
   }
+  const sim = findSimilarPartInVault(textEn, editId, 0.70);
+  if (sim) {
+    const incomingObj = sanitizePromptPartItem({
+      categoryJa,
+      summaryJa: summaryJa || textEn.slice(0, 28),
+      detailJa: detailJa || summaryJa || textEn.slice(0, 28),
+      textEn,
+      tags,
+      sourceTitle
+    });
+    openPartsSimilarGuardModal(sim, incomingObj, {
+      onOverwrite: () => {
+        overwriteExistingPartInVault(sim.item.id, incomingObj);
+        if (editId && editId !== sim.item.id) {
+          appState.promptPartsVault = (appState.promptPartsVault || []).filter(x => x.id !== editId);
+          savePromptPartsVault();
+          renderPartsVault();
+        }
+        closePartsVaultEditModal();
+      },
+      onSaveNew: () => {
+        commitPartsVaultModalSave(editId, { categoryJa, summaryJa, detailJa, textEn, tags, sourceTitle });
+      }
+    });
+    return;
+  }
+  commitPartsVaultModalSave(editId, { categoryJa, summaryJa, detailJa, textEn, tags, sourceTitle });
+}
+
+function commitPartsVaultModalSave(editId, fields) {
+  const { categoryJa, summaryJa, detailJa, textEn, tags, sourceTitle } = fields;
   const now = Date.now();
   if (editId) {
     const target = (appState.promptPartsVault || []).find(x => x.id === editId);
@@ -57807,6 +58173,737 @@ document.addEventListener('DOMContentLoaded', () => {
   loadPromptPartsVault();
   updateVaultModeCounts();
 });
+
+
+/* ==================== UPGRADE: PARTS VAULT AI CLEANUP, BULK DELETE & SIMILAR GUARD ==================== */
+const PARTS_VAULT_UNDO_LS_KEY = 'sf_promptPartsVault_undoSnapshot';
+
+let _partsVaultSelectMode = false;
+let _partsVaultSelectedIds = new Set();
+let _partsSimilarGuardCallbacks = null;
+let _partsAiCleanupState = {
+  phase: 'setup', // 'setup' | 'running' | 'review'
+  scope: 'all',   // 'all' | specific categoryJa
+  running: false,
+  cancelled: false,
+  abortController: null,
+  progressCurrent: 0,
+  progressTotal: 0,
+  progressCat: '',
+  proposals: {
+    merges: [],
+    junks: [],
+    reclassifies: []
+  }
+};
+
+function findSimilarPartInVault(textEn, excludeId = null, threshold = 0.70) {
+  const normTarget = normalizePartTextEn(textEn);
+  if (!normTarget) return null;
+  const list = Array.isArray(appState.promptPartsVault) ? appState.promptPartsVault : [];
+  let best = null;
+  for (const item of list) {
+    if (!item || item.id === excludeId) continue;
+    const normItem = normalizePartTextEn(item.textEn);
+    if (!normItem || normItem === normTarget) continue;
+    const score = computePromptTokenJaccard(textEn, item.textEn);
+    if (score >= threshold && (!best || score > best.score)) {
+      best = { item, score };
+    }
+  }
+  return best;
+}
+
+function overwriteExistingPartInVault(targetId, incoming) {
+  const target = (appState.promptPartsVault || []).find(x => x.id === targetId);
+  if (!target || !incoming) return;
+  target.categoryJa = mapToStandardPartCategory(incoming.categoryJa || target.categoryJa);
+  target.summaryJa = (incoming.summaryJa || target.summaryJa).slice(0, 60);
+  target.detailJa = (incoming.detailJa || target.detailJa).slice(0, 240);
+  target.textEn = incoming.textEn;
+  const mergedTags = Array.from(new Set([...(target.tags || []), ...(incoming.tags || [])])).slice(0, 10);
+  target.tags = mergedTags;
+  if (incoming.sourceTitle) target.sourceTitle = incoming.sourceTitle.slice(0, 80);
+  target.updatedAt = Date.now();
+  savePromptPartsVault();
+  if (typeof renderPartsVault === 'function') renderPartsVault();
+  if (typeof renderPromptVault === 'function') renderPromptVault();
+  if (typeof renderPromptSubtractionPanel === 'function') renderPromptSubtractionPanel();
+  if (vaultModalDecomposedDraft && typeof renderVaultModalDecomposedEditor === 'function') {
+    renderVaultModalDecomposedEditor();
+  }
+  showToast(`🧩 既存パーツ「${target.summaryJa}」を上書き更新しました`);
+}
+
+function openPartsSimilarGuardModal(simMatch, incomingPart, callbacks) {
+  _partsSimilarGuardCallbacks = callbacks || {};
+  const body = document.getElementById('partsSimilarGuardBody');
+  const modal = document.getElementById('partsSimilarGuardModal');
+  if (!body || !modal) return;
+  const pct = Math.round((simMatch.score || 0) * 100);
+  const ex = simMatch.item;
+  body.innerHTML = `
+    <div style="font-size:0.75rem; color:#cbd5e1; line-height:1.5; margin-bottom:10px;">
+      パーツ庫に内容がよく似た既存パーツ（類似度 <strong style="color:#fcd34d;">${pct}%</strong>）が見つかりました。重複増殖を防ぐため処理方法を選んでください。
+    </div>
+    <div class="similar-guard-box">
+      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+        <span class="meta-badge" style="background:rgba(245,158,11,0.2); color:#fde68a;">既存パーツ</span>
+        <span class="vault-card-dec-part-cat">${escapeHtml(mapToStandardPartCategory(ex.categoryJa))}</span>
+        <strong style="font-size:0.77rem; color:#f8fafc;">${escapeHtml(ex.summaryJa)}</strong>
+      </div>
+      <div class="redec-preview-en">${escapeHtml(ex.textEn)}</div>
+    </div>
+    <div class="similar-guard-new-box">
+      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+        <span class="meta-badge" style="background:rgba(56,189,248,0.18); color:#7dd3fc;">登録しようとしている内容</span>
+        <strong style="font-size:0.77rem; color:#f8fafc;">${escapeHtml(incomingPart?.summaryJa || '')}</strong>
+      </div>
+      <div class="redec-preview-en">${escapeHtml(incomingPart?.textEn || '')}</div>
+    </div>
+    <div class="similar-guard-actions">
+      <button type="button" class="btn btn-primary btn-sm" onclick="handlePartsSimilarGuardChoice('overwrite')">🔄 既存パーツを上書き更新</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="handlePartsSimilarGuardChoice('new')">＋ 別パーツとしてそのまま登録</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closePartsSimilarGuardModal()">キャンセル</button>
+    </div>
+  `;
+  modal.classList.add('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+function handlePartsSimilarGuardChoice(choice) {
+  const cbs = _partsSimilarGuardCallbacks || {};
+  closePartsSimilarGuardModal();
+  if (choice === 'overwrite' && typeof cbs.onOverwrite === 'function') {
+    cbs.onOverwrite();
+  } else if (choice === 'new' && typeof cbs.onSaveNew === 'function') {
+    cbs.onSaveNew();
+  }
+}
+
+function closePartsSimilarGuardModal() {
+  document.getElementById('partsSimilarGuardModal')?.classList.remove('open');
+  _partsSimilarGuardCallbacks = null;
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+/* --- Multi-Select Bulk Delete Mode --- */
+function togglePartsVaultSelectMode(forceVal) {
+  const next = typeof forceVal === 'boolean' ? forceVal : !_partsVaultSelectMode;
+  _partsVaultSelectMode = next;
+  if (!next) _partsVaultSelectedIds.clear();
+  renderPartsVault();
+}
+
+function togglePartsVaultItemSelect(id) {
+  if (!_partsVaultSelectMode || !id) return;
+  if (_partsVaultSelectedIds.has(id)) {
+    _partsVaultSelectedIds.delete(id);
+  } else {
+    _partsVaultSelectedIds.add(id);
+  }
+  renderPartsVault();
+}
+
+function clearPartsVaultSelection() {
+  _partsVaultSelectedIds.clear();
+  renderPartsVault();
+}
+
+function syncPartsVaultBulkBarUI() {
+  const btn = document.getElementById('partsVaultSelectModeBtn');
+  const pane = document.getElementById('vaultPartsSubPane');
+  const bar = document.getElementById('partsVaultBulkBar');
+  const cntEl = document.getElementById('partsVaultBulkCount');
+  const delBtn = document.getElementById('partsVaultBulkDeleteBtn');
+  const isPartsActive = !!(pane && pane.classList.contains('active') && document.getElementById('view-vault')?.classList.contains('active'));
+  const showBar = _partsVaultSelectMode && isPartsActive;
+
+  if (btn) {
+    btn.classList.toggle('is-active', _partsVaultSelectMode);
+    btn.textContent = _partsVaultSelectMode ? '✓ 選択終了' : '☑️ 選択削除';
+  }
+  if (pane) pane.classList.toggle('select-mode-open', showBar);
+  if (bar) bar.style.display = showBar ? 'flex' : 'none';
+  const count = _partsVaultSelectedIds.size;
+  if (cntEl) cntEl.textContent = `${count}件選択中`;
+  if (delBtn) delBtn.disabled = count === 0;
+}
+
+function confirmBulkDeletePartsVault() {
+  const ids = Array.from(_partsVaultSelectedIds);
+  if (!ids.length) return;
+  confirmAction(`選択した ${ids.length}件のパーツをパーツ庫から削除しますか？`, () => {
+    const delSet = new Set(ids);
+    appState.promptPartsVault = (appState.promptPartsVault || []).filter(item => !delSet.has(item.id));
+    _partsVaultSelectedIds.clear();
+    _partsVaultSelectMode = false;
+    savePromptPartsVault();
+    renderPartsVault();
+    renderPromptVault();
+    if (typeof renderPromptSubtractionPanel === 'function') renderPromptSubtractionPanel();
+    showToast(`🗑️ ${ids.length}件のパーツを一括削除しました`);
+  });
+}
+
+/* --- Undo Snapshot Banner --- */
+function loadPartsVaultUndoSnapshot() {
+  try {
+    const raw = safeGetLS(PARTS_VAULT_UNDO_LS_KEY, '');
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.items)) return null;
+    return parsed;
+  } catch (_) {
+    return null;
+  }
+}
+
+function renderPartsVaultUndoBanner() {
+  const el = document.getElementById('partsVaultUndoBanner');
+  if (!el) return;
+  const snap = loadPartsVaultUndoSnapshot();
+  if (!snap) {
+    el.style.display = 'none';
+    el.innerHTML = '';
+    return;
+  }
+  el.style.display = 'flex';
+  el.innerHTML = `
+    <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:180px;">
+      <span>↩️ 直前のAI整理を実行しました（整理前：<strong>${snap.items.length}</strong>件）</span>
+    </div>
+    <div class="parts-undo-banner-actions">
+      <button type="button" class="btn btn-secondary btn-xs" onclick="undoLastPartsAiCleanup()">↩️ 直前のAI整理を元に戻す</button>
+      <button type="button" class="btn btn-outline btn-xs" onclick="dismissPartsVaultUndoBanner()" title="バナーを閉じる" aria-label="閉じる">×</button>
+    </div>
+  `;
+}
+
+function undoLastPartsAiCleanup() {
+  const snap = loadPartsVaultUndoSnapshot();
+  if (!snap || !Array.isArray(snap.items)) {
+    showToast('復元できるスナップショットがありません', true);
+    return;
+  }
+  appState.promptPartsVault = sanitizePromptPartsVaultList(snap.items);
+  safeSetLS(PARTS_VAULT_UNDO_LS_KEY, '');
+  savePromptPartsVault();
+  renderPartsVault();
+  renderPromptVault();
+  if (typeof renderPromptSubtractionPanel === 'function') renderPromptSubtractionPanel();
+  showToast(`↩️ 直前のAI整理を元に戻しました（${appState.promptPartsVault.length}件復元）`);
+}
+
+function dismissPartsVaultUndoBanner() {
+  safeSetLS(PARTS_VAULT_UNDO_LS_KEY, '');
+  renderPartsVaultUndoBanner();
+}
+
+/* --- AI Cleanup Modal (🧹 AI整理) --- */
+function openPartsAiCleanupModal() {
+  if (!Array.isArray(appState.promptPartsVault)) loadPromptPartsVault();
+  if ((appState.promptPartsVault || []).length < 2) {
+    showToast('AI整理を行うにはパーツ庫に2件以上のパーツが必要です', true);
+    return;
+  }
+  _partsAiCleanupState.phase = 'setup';
+  _partsAiCleanupState.scope = 'all';
+  _partsAiCleanupState.running = false;
+  _partsAiCleanupState.cancelled = false;
+  _partsAiCleanupState.abortController = null;
+  _partsAiCleanupState.proposals = { merges: [], junks: [], reclassifies: [] };
+  renderPartsAiCleanupModal();
+  const modal = document.getElementById('partsAiCleanupModal');
+  modal?.classList.add('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+function closePartsAiCleanupModal() {
+  if (_partsAiCleanupState.running) {
+    cancelPartsAiCleanup();
+  }
+  document.getElementById('partsAiCleanupModal')?.classList.remove('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+function selectPartsAiCleanupScope(scope) {
+  _partsAiCleanupState.scope = scope || 'all';
+  renderPartsAiCleanupModal();
+}
+
+function cancelPartsAiCleanup() {
+  _partsAiCleanupState.cancelled = true;
+  if (_partsAiCleanupState.abortController) {
+    try { _partsAiCleanupState.abortController.abort(); } catch (_) {}
+  }
+  _partsAiCleanupState.running = false;
+  showToast('AI整理スキャンをキャンセルしました');
+  if (
+    _partsAiCleanupState.proposals.merges.length ||
+    _partsAiCleanupState.proposals.junks.length ||
+    _partsAiCleanupState.proposals.reclassifies.length
+  ) {
+    _partsAiCleanupState.phase = 'review';
+  } else {
+    _partsAiCleanupState.phase = 'setup';
+  }
+  renderPartsAiCleanupModal();
+}
+
+function renderPartsAiCleanupModal() {
+  const body = document.getElementById('partsAiCleanupBody');
+  if (!body) return;
+  const st = _partsAiCleanupState;
+  const allParts = appState.promptPartsVault || [];
+
+  if (st.phase === 'setup') {
+    const catCounts = {};
+    allParts.forEach(p => {
+      const c = mapToStandardPartCategory(p.categoryJa);
+      catCounts[c] = (catCounts[c] || 0) + 1;
+    });
+    const scannableCats = PROMPT_PART_CATEGORIES.filter(c => (catCounts[c] || 0) >= 2);
+    const catPillsHtml = [
+      `<button type="button" class="parts-cat-pill ${st.scope === 'all' ? 'active' : ''}" onclick="selectPartsAiCleanupScope('all')">✨ 全カテゴリを順番にスキャン（推奨・${scannableCats.length}カテゴリ）</button>`,
+      ...PROMPT_PART_CATEGORIES.map(c => {
+        const cnt = catCounts[c] || 0;
+        const dis = cnt < 1 ? 'disabled style="opacity:0.4;"' : '';
+        return `<button type="button" class="parts-cat-pill ${st.scope === c ? 'active' : ''}" ${dis} onclick="selectPartsAiCleanupScope('${escapeAttr(c)}')">${escapeHtml(c)} (${cnt})</button>`;
+      })
+    ].join('');
+
+    body.innerHTML = `
+      <div style="font-size:0.76rem; color:#cbd5e1; line-height:1.55;">
+        パーツ庫（全 <strong>${allParts.length}</strong>件）をカテゴリごとに分割してGeminiで分析し、<strong>①重複・類似の統合</strong>、<strong>②低再利用・断片パーツの整理</strong>、<strong>③カテゴリ誤分類の補正</strong>を提案します。<br>
+        実行前には必ずプレビュー確認ができ、適用直前のデータは自動退避（1タップ復元可）されます。
+      </div>
+      <div>
+        <div style="font-size:0.72rem; font-weight:700; color:#93c5fd; margin-bottom:6px;">スキャン対象を選択</div>
+        <div class="parts-cat-pills">${catPillsHtml}</div>
+      </div>
+      <div class="btn-grid-2" style="margin-top:6px;">
+        <button type="button" class="btn btn-outline" onclick="closePartsAiCleanupModal()">キャンセル</button>
+        <button type="button" class="btn btn-primary" onclick="startPartsAiCleanupScan()">🧹 AI分析を開始する</button>
+      </div>
+    `;
+    return;
+  }
+
+  if (st.phase === 'running') {
+    const pct = st.progressTotal > 0 ? Math.min(100, Math.round((st.progressCurrent / st.progressTotal) * 100)) : 0;
+    body.innerHTML = `
+      <div style="padding:18px 8px; display:flex; flex-direction:column; gap:12px; align-items:center; text-align:center;">
+        <div style="font-size:0.86rem; font-weight:800; color:#e0f2fe;">
+          ⏳ ${escapeHtml(st.progressCat || '準備中')}を分析中 ${st.progressCurrent}/${st.progressTotal}...
+        </div>
+        <div class="ai-clean-progress-track">
+          <div class="ai-clean-progress-fill" style="width:${pct}%;"></div>
+        </div>
+        <div style="font-size:0.71rem; color:#94a3b8;">
+          カテゴリごとに分割して順番に分析しています（途中キャンセル可）
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="cancelPartsAiCleanup()">スキャンを中止する</button>
+      </div>
+    `;
+    return;
+  }
+
+  // Review phase
+  const vaultMap = new Map(allParts.map(p => [p.id, p]));
+  const { merges, junks, reclassifies } = st.proposals;
+  const totalProposals = merges.length + junks.length + reclassifies.length;
+
+  if (totalProposals === 0) {
+    body.innerHTML = `
+      <div style="padding:24px 12px; text-align:center; color:#86efac; font-size:0.82rem; line-height:1.6;">
+        ✨ 重複・ジャンク・カテゴリ誤分類は見つかりませんでした！<br>パーツ庫はきれいに整理されています。
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="closePartsAiCleanupModal()">閉じる</button>
+      </div>
+    `;
+    return;
+  }
+
+  const counts = computePartsAiCleanupApplyCounts();
+  let html = `
+    <div style="font-size:0.74rem; color:#cbd5e1; line-height:1.45;">
+      提案ごとにチェックON/OFFや統合後テキストの微調整が可能です。不要な提案はチェックを外してください。
+    </div>
+  `;
+
+  if (merges.length > 0) {
+    html += `<div class="ai-clean-group-title">A. 重複・類似グループの統合提案（${merges.length}件）</div>`;
+    merges.forEach((m, idx) => {
+      const delItemsHtml = (m.deleteIds || []).map(did => {
+        const dp = vaultMap.get(did);
+        return dp
+          ? `<div class="ai-clean-del-item">🗑️ 削除：<strong>${escapeHtml(dp.summaryJa)}</strong> — ${escapeHtml(dp.textEn)}</div>`
+          : '';
+      }).join('');
+      html += `
+        <div class="ai-clean-card ${m.checked ? '' : 'is-unchecked'}">
+          <label class="ai-clean-card-head">
+            <input type="checkbox" ${m.checked ? 'checked' : ''} onchange="togglePartsAiProposal('merges', ${idx}, this.checked)">
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:2px;">
+                <span class="vault-card-dec-part-cat">${escapeHtml(m.categoryJa)}</span>
+                <strong style="font-size:0.75rem; color:#7dd3fc;">${(m.deleteIds || []).length + 1}件を1件へ統合</strong>
+              </div>
+              <div class="ai-clean-reason">${escapeHtml(m.reasonJa || '意味・用途が重複しているため統合')}</div>
+            </div>
+          </label>
+          <div style="display:grid; grid-template-columns:1fr; gap:5px;">
+            <input type="text" class="form-input" style="font-size:0.73rem; padding:5px 8px;" value="${escapeAttr(m.keepSummaryJa || '')}" placeholder="統合後のタイトル" oninput="updatePartsAiProposalField('merges', ${idx}, 'keepSummaryJa', this.value)">
+            <textarea class="form-textarea" style="min-height:42px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.71rem; padding:5px 8px;" placeholder="統合後に残す英語テキスト" oninput="updatePartsAiProposalField('merges', ${idx}, 'keepTextEn', this.value)">${escapeHtml(m.keepTextEn || '')}</textarea>
+          </div>
+          <div class="ai-clean-del-list">${delItemsHtml}</div>
+        </div>
+      `;
+    });
+  }
+
+  if (junks.length > 0) {
+    html += `<div class="ai-clean-group-title">B. 低再利用・断片パーツの整理提案（${junks.length}件）</div>`;
+    junks.forEach((j, idx) => {
+      const orig = vaultMap.get(j.id);
+      if (!orig) return;
+      const isDel = j.action === 'delete';
+      html += `
+        <div class="ai-clean-card ${j.checked ? '' : 'is-unchecked'}">
+          <label class="ai-clean-card-head">
+            <input type="checkbox" ${j.checked ? 'checked' : ''} onchange="togglePartsAiProposal('junks', ${idx}, this.checked)">
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:2px;">
+                <span class="vault-card-dec-part-cat">${escapeHtml(mapToStandardPartCategory(orig.categoryJa))}</span>
+                <span class="meta-badge" style="${isDel ? 'background:rgba(239,68,68,0.2);color:#fca5a5;' : 'background:rgba(56,189,248,0.2);color:#7dd3fc;'}">${isDel ? '削除候補' : '汎用リライト案'}</span>
+                <strong style="font-size:0.74rem; color:#f1f5f9;">${escapeHtml(orig.summaryJa)}</strong>
+              </div>
+              <div class="ai-clean-reason">${escapeHtml(j.reasonJa || '')}</div>
+              <div class="redec-preview-en" style="margin-top:2px; opacity:0.85;">元：${escapeHtml(orig.textEn)}</div>
+            </div>
+          </label>
+          ${isDel ? '' : `
+          <div style="display:grid; grid-template-columns:1fr; gap:5px;">
+            <input type="text" class="form-input" style="font-size:0.73rem; padding:5px 8px;" value="${escapeAttr(j.newSummaryJa || orig.summaryJa)}" placeholder="書き換え後タイトル" oninput="updatePartsAiProposalField('junks', ${idx}, 'newSummaryJa', this.value)">
+            <textarea class="form-textarea" style="min-height:42px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.71rem; padding:5px 8px;" placeholder="汎用化された英語テキスト" oninput="updatePartsAiProposalField('junks', ${idx}, 'newTextEn', this.value)">${escapeHtml(j.newTextEn || '')}</textarea>
+          </div>`}
+        </div>
+      `;
+    });
+  }
+
+  if (reclassifies.length > 0) {
+    html += `<div class="ai-clean-group-title">C. カテゴリ誤分類の補正提案（${reclassifies.length}件）</div>`;
+    reclassifies.forEach((r, idx) => {
+      const orig = vaultMap.get(r.id);
+      if (!orig) return;
+      html += `
+        <div class="ai-clean-card ${r.checked ? '' : 'is-unchecked'}">
+          <label class="ai-clean-card-head">
+            <input type="checkbox" ${r.checked ? 'checked' : ''} onchange="togglePartsAiProposal('reclassifies', ${idx}, this.checked)">
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:2px;">
+                <span class="vault-card-dec-part-cat">${escapeHtml(mapToStandardPartCategory(orig.categoryJa))}</span>
+                <span style="color:#94a3b8; font-size:0.72rem;">→</span>
+                <span class="vault-card-dec-part-cat" style="border-color:rgba(56,189,248,0.55); color:#7dd3fc;">${escapeHtml(r.suggestedCategoryJa)}</span>
+                <strong style="font-size:0.74rem; color:#f1f5f9;">${escapeHtml(orig.summaryJa)}</strong>
+              </div>
+              <div class="ai-clean-reason">${escapeHtml(r.reasonJa || '')}</div>
+              <div class="redec-preview-en" style="margin-top:2px;">${escapeHtml(orig.textEn)}</div>
+            </div>
+          </label>
+        </div>
+      `;
+    });
+  }
+
+  const totalActions = counts.deleteCount + counts.mergeCount + counts.modifyCount;
+  html += `
+    <div class="ai-clean-sticky-footer">
+      <button type="button" class="btn btn-outline btn-xs" onclick="closePartsAiCleanupModal()">閉じる</button>
+      <button type="button" id="partsAiApplyBtn" class="btn btn-primary btn-xs" ${totalActions === 0 ? 'disabled' : ''} onclick="applyPartsAiCleanupProposals()">
+        ✓ 選択した整理を実行（削除${counts.deleteCount}件・統合${counts.mergeCount}件・修正${counts.modifyCount}件）
+      </button>
+    </div>
+  `;
+
+  body.innerHTML = html;
+}
+
+function computePartsAiCleanupApplyCounts() {
+  const { merges, junks, reclassifies } = _partsAiCleanupState.proposals;
+  let deleteCount = 0;
+  let mergeCount = 0;
+  let modifyCount = 0;
+  merges.forEach(m => {
+    if (!m.checked) return;
+    mergeCount++;
+    deleteCount += (m.deleteIds || []).length;
+  });
+  junks.forEach(j => {
+    if (!j.checked) return;
+    if (j.action === 'delete') deleteCount++;
+    else modifyCount++;
+  });
+  reclassifies.forEach(r => {
+    if (r.checked) modifyCount++;
+  });
+  return { deleteCount, mergeCount, modifyCount };
+}
+
+function togglePartsAiProposal(groupKey, idx, checked) {
+  const arr = _partsAiCleanupState.proposals?.[groupKey];
+  if (!arr || !arr[idx]) return;
+  arr[idx].checked = !!checked;
+  renderPartsAiCleanupModal();
+}
+
+function updatePartsAiProposalField(groupKey, idx, field, value) {
+  const arr = _partsAiCleanupState.proposals?.[groupKey];
+  if (!arr || !arr[idx]) return;
+  arr[idx][field] = value;
+}
+
+async function startPartsAiCleanupScan() {
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) {
+    showToast('AI整理には設定タブで Gemini APIキー の登録が必要です', true);
+    return;
+  }
+  const allParts = appState.promptPartsVault || [];
+  const byCat = new Map();
+  PROMPT_PART_CATEGORIES.forEach(c => byCat.set(c, []));
+  allParts.forEach(p => {
+    const c = mapToStandardPartCategory(p.categoryJa);
+    byCat.get(c).push(p);
+  });
+
+  const targetCats = _partsAiCleanupState.scope === 'all'
+    ? PROMPT_PART_CATEGORIES.filter(c => (byCat.get(c) || []).length >= 2)
+    : ((byCat.get(_partsAiCleanupState.scope) || []).length >= 1 ? [_partsAiCleanupState.scope] : []);
+
+  if (!targetCats.length) {
+    showToast('分析対象のパーツが2件以上あるカテゴリがありません', true);
+    return;
+  }
+
+  _partsAiCleanupState.phase = 'running';
+  _partsAiCleanupState.running = true;
+  _partsAiCleanupState.cancelled = false;
+  _partsAiCleanupState.proposals = { merges: [], junks: [], reclassifies: [] };
+  _partsAiCleanupState.progressTotal = targetCats.length;
+  _partsAiCleanupState.progressCurrent = 0;
+
+  const vaultMap = new Map(allParts.map(p => [p.id, p]));
+  const claimedIds = new Set();
+  const stdCatStr = PROMPT_PART_CATEGORIES.map(c => `"${c}"`).join(', ');
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+
+  try {
+    for (let i = 0; i < targetCats.length; i++) {
+      if (_partsAiCleanupState.cancelled) break;
+      const cat = targetCats[i];
+      const items = byCat.get(cat) || [];
+      _partsAiCleanupState.progressCurrent = i + 1;
+      _partsAiCleanupState.progressCat = cat;
+      renderPartsAiCleanupModal();
+
+      const sysInst = [
+        'You are an expert prompt library curator cleaning a reusable English prompt-parts database.',
+        `Analyze the parts in category "${cat}" and identify ONLY high-confidence cleanup proposals:`,
+        'A. "mergeGroups": Groups of 2+ parts with nearly identical meaning/visual effect. Return the best representative (keepId from the group, plus refined reusable keepSummaryJa/keepDetailJa/keepTextEn) and deleteIds (the other duplicate IDs in the group) + concise reasonJa (10-40 chars).',
+        'B. "junkItems": Parts that are broken fragments, too short/meaningless alone, or overly locked to a single specific scene/character. Set action="delete" if useless, or action="rewrite" with generalized reusable newSummaryJa/newDetailJa/newTextEn + concise reasonJa.',
+        `C. "reclassifyItems": Parts that clearly belong in a different standard category among: ${stdCatStr}. Set suggestedCategoryJa (must differ from "${cat}") + concise reasonJa.`,
+        'Rules: Do NOT force proposals if parts are distinct and useful. Never put the same part ID in multiple proposals. Return ONLY valid JSON:',
+        '{"mergeGroups":[{"keepId":"...","keepSummaryJa":"...","keepDetailJa":"...","keepTextEn":"...","deleteIds":["..."],"reasonJa":"..."}],"junkItems":[{"id":"...","action":"delete|rewrite","newSummaryJa":"...","newDetailJa":"...","newTextEn":"...","reasonJa":"..."}],"reclassifyItems":[{"id":"...","suggestedCategoryJa":"...","reasonJa":"..."}]}'
+      ].join('\n');
+
+      const payloadItems = items.map(p => ({
+        id: p.id,
+        summaryJa: p.summaryJa,
+        detailJa: p.detailJa || '',
+        textEn: p.textEn
+      }));
+
+      const ctrl = new AbortController();
+      _partsAiCleanupState.abortController = ctrl;
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: ctrl.signal,
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: sysInst }] },
+          contents: [{ role: 'user', parts: [{ text: `CATEGORY: ${cat}\nPARTS (${items.length}):\n${JSON.stringify(payloadItems)}` }] }],
+          safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+          generationConfig: {
+            temperature: 0.2,
+            maxOutputTokens: 2048,
+            responseMimeType: 'application/json'
+          }
+        })
+      });
+      if (!resp.ok) {
+        const errTxt = await resp.text().catch(() => '');
+        throw new Error(`Gemini APIエラー (${resp.status}): ${errTxt.slice(0, 120)}`);
+      }
+      const data = await resp.json();
+      appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data?.usageMetadata);
+
+      const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+      const jsonStr = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      let parsed = {};
+      try { parsed = JSON.parse(jsonStr); } catch (_) { parsed = {}; }
+
+      // Validate & collect A. mergeGroups
+      if (Array.isArray(parsed.mergeGroups)) {
+        parsed.mergeGroups.forEach(g => {
+          if (!g || !g.keepId || !vaultMap.has(g.keepId) || claimedIds.has(g.keepId)) return;
+          const validDels = (Array.isArray(g.deleteIds) ? g.deleteIds : [])
+            .filter(did => did && did !== g.keepId && vaultMap.has(did) && !claimedIds.has(did));
+          if (!validDels.length) return;
+          claimedIds.add(g.keepId);
+          validDels.forEach(did => claimedIds.add(did));
+          const keepOrig = vaultMap.get(g.keepId);
+          _partsAiCleanupState.proposals.merges.push({
+            checked: true,
+            categoryJa: cat,
+            keepId: g.keepId,
+            keepSummaryJa: String(g.keepSummaryJa || keepOrig.summaryJa).trim().slice(0, 60),
+            keepDetailJa: String(g.keepDetailJa || keepOrig.detailJa || keepOrig.summaryJa).trim().slice(0, 240),
+            keepTextEn: String(g.keepTextEn || keepOrig.textEn).trim(),
+            deleteIds: validDels,
+            reasonJa: String(g.reasonJa || '重複・類似パーツの統合').trim().slice(0, 100)
+          });
+        });
+      }
+
+      // Validate & collect B. junkItems
+      if (Array.isArray(parsed.junkItems)) {
+        parsed.junkItems.forEach(j => {
+          if (!j || !j.id || !vaultMap.has(j.id) || claimedIds.has(j.id)) return;
+          const action = j.action === 'rewrite' ? 'rewrite' : 'delete';
+          const orig = vaultMap.get(j.id);
+          if (action === 'rewrite' && !String(j.newTextEn || '').trim()) return;
+          claimedIds.add(j.id);
+          _partsAiCleanupState.proposals.junks.push({
+            checked: true,
+            id: j.id,
+            action,
+            newSummaryJa: String(j.newSummaryJa || orig.summaryJa).trim().slice(0, 60),
+            newDetailJa: String(j.newDetailJa || orig.detailJa || orig.summaryJa).trim().slice(0, 240),
+            newTextEn: String(j.newTextEn || '').trim(),
+            reasonJa: String(j.reasonJa || (action === 'delete' ? '再利用性が低い断片' : '汎用表現へ改善')).trim().slice(0, 100)
+          });
+        });
+      }
+
+      // Validate & collect C. reclassifyItems
+      if (Array.isArray(parsed.reclassifyItems)) {
+        parsed.reclassifyItems.forEach(r => {
+          if (!r || !r.id || !vaultMap.has(r.id) || claimedIds.has(r.id)) return;
+          const targetCat = mapToStandardPartCategory(r.suggestedCategoryJa);
+          if (!PROMPT_PART_CATEGORIES.includes(targetCat) || targetCat === cat) return;
+          claimedIds.add(r.id);
+          _partsAiCleanupState.proposals.reclassifies.push({
+            checked: true,
+            id: r.id,
+            suggestedCategoryJa: targetCat,
+            reasonJa: String(r.reasonJa || `「${targetCat}」がより適切`).trim().slice(0, 100)
+          });
+        });
+      }
+    }
+
+    saveMeta();
+    if (typeof updateStatsUI === 'function') updateStatsUI();
+    _partsAiCleanupState.running = false;
+    _partsAiCleanupState.abortController = null;
+    _partsAiCleanupState.phase = 'review';
+    renderPartsAiCleanupModal();
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    console.error(err);
+    _partsAiCleanupState.running = false;
+    _partsAiCleanupState.abortController = null;
+    showToast('AI整理スキャン中にエラーが発生しました: ' + (err.message || '通信エラー'), true);
+    _partsAiCleanupState.phase = (
+      _partsAiCleanupState.proposals.merges.length ||
+      _partsAiCleanupState.proposals.junks.length ||
+      _partsAiCleanupState.proposals.reclassifies.length
+    ) ? 'review' : 'setup';
+    renderPartsAiCleanupModal();
+  }
+}
+
+function applyPartsAiCleanupProposals() {
+  const counts = computePartsAiCleanupApplyCounts();
+  if (counts.deleteCount + counts.mergeCount + counts.modifyCount === 0) return;
+
+  // 1. Snapshot full sf_promptPartsVault before mutation
+  const snapshot = {
+    savedAt: Date.now(),
+    items: (appState.promptPartsVault || []).map(p => ({ ...p, tags: Array.isArray(p.tags) ? p.tags.slice() : [] }))
+  };
+  safeSetLS(PARTS_VAULT_UNDO_LS_KEY, JSON.stringify(snapshot));
+
+  const delSet = new Set();
+  const vaultMap = new Map((appState.promptPartsVault || []).map(p => [p.id, p]));
+  const now = Date.now();
+
+  // Apply A. Merges
+  _partsAiCleanupState.proposals.merges.forEach(m => {
+    if (!m.checked) return;
+    const keepItem = vaultMap.get(m.keepId);
+    if (!keepItem) return;
+    if (String(m.keepTextEn || '').trim()) keepItem.textEn = String(m.keepTextEn).trim();
+    if (String(m.keepSummaryJa || '').trim()) keepItem.summaryJa = String(m.keepSummaryJa).trim().slice(0, 60);
+    if (String(m.keepDetailJa || '').trim()) keepItem.detailJa = String(m.keepDetailJa).trim().slice(0, 240);
+    const mergedTags = new Set(keepItem.tags || []);
+    (m.deleteIds || []).forEach(did => {
+      const dp = vaultMap.get(did);
+      if (dp && Array.isArray(dp.tags)) dp.tags.forEach(t => mergedTags.add(t));
+      delSet.add(did);
+    });
+    keepItem.tags = Array.from(mergedTags).slice(0, 10);
+    keepItem.updatedAt = now;
+  });
+
+  // Apply B. Junks
+  _partsAiCleanupState.proposals.junks.forEach(j => {
+    if (!j.checked) return;
+    if (j.action === 'delete') {
+      delSet.add(j.id);
+    } else {
+      const target = vaultMap.get(j.id);
+      if (target && String(j.newTextEn || '').trim()) {
+        target.textEn = String(j.newTextEn).trim();
+        target.summaryJa = String(j.newSummaryJa || target.summaryJa).trim().slice(0, 60);
+        target.detailJa = String(j.newDetailJa || target.detailJa).trim().slice(0, 240);
+        target.updatedAt = now;
+      }
+    }
+  });
+
+  // Apply C. Reclassifies
+  _partsAiCleanupState.proposals.reclassifies.forEach(r => {
+    if (!r.checked) return;
+    const target = vaultMap.get(r.id);
+    if (target) {
+      target.categoryJa = mapToStandardPartCategory(r.suggestedCategoryJa);
+      target.updatedAt = now;
+    }
+  });
+
+  appState.promptPartsVault = (appState.promptPartsVault || []).filter(p => !delSet.has(p.id));
+  savePromptPartsVault();
+  closePartsAiCleanupModal();
+  renderPartsVault();
+  renderPromptVault();
+  if (typeof renderPromptSubtractionPanel === 'function') renderPromptSubtractionPanel();
+  showToast(`🧹 AI整理を実行しました（削除${counts.deleteCount}件・統合${counts.mergeCount}件・修正${counts.modifyCount}件）`);
+}
 
 </script>
 </body>
