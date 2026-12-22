@@ -13107,6 +13107,150 @@ body.modal-scroll-locked {
   }
 }
 
+
+/* ==================== V3: LORA 0.01 STEP BUTTONS & GEN PARAMS BADGES ==================== */
+.runpod-lora-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+.runpod-lora-ctrl input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 72px;
+}
+.runpod-lora-ctrl input[type="number"] {
+  width: 62px !important;
+  flex: 0 0 62px;
+  text-align: center;
+  padding-left: 4px;
+  padding-right: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.runpod-lora-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(30, 41, 59, 0.92);
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+}
+.runpod-lora-step-btn:hover:not(:disabled) {
+  background: rgba(99, 102, 241, 0.28);
+  border-color: rgba(129, 140, 248, 0.7);
+  color: #fff;
+}
+.runpod-lora-step-btn:active:not(:disabled) {
+  transform: scale(0.93);
+}
+.runpod-lora-step-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.vault-rp-lora-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.vault-rp-lora-input-wrap input[type="number"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+  padding-left: 3px;
+  padding-right: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.vault-rp-lora-input-wrap .runpod-lora-step-btn {
+  width: 24px;
+  height: 26px;
+  flex: 0 0 24px;
+  font-size: 0.85rem;
+}
+
+.gen-params-card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 6px 0 10px;
+}
+.gen-params-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #94a3b8;
+  margin-bottom: 5px;
+}
+.gen-params-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.gen-param-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #e2e8f0;
+  background: rgba(51, 65, 85, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  word-break: break-word;
+  max-width: 100%;
+}
+.gen-param-chip.is-runpod {
+  color: #ddd6fe;
+  background: rgba(109, 40, 217, 0.22);
+  border-color: rgba(167, 139, 250, 0.36);
+}
+.gen-param-chip.is-pulid {
+  color: #bae6fd;
+  background: rgba(2, 132, 199, 0.22);
+  border-color: rgba(56, 189, 248, 0.38);
+}
+.gen-param-chip.is-seed {
+  color: #fde68a;
+  background: rgba(217, 119, 6, 0.18);
+  border-color: rgba(251, 191, 36, 0.34);
+  font-variant-numeric: tabular-nums;
+}
+.gen-param-chip.is-empty {
+  color: #94a3b8;
+  background: rgba(30, 41, 59, 0.55);
+  border-style: dashed;
+}
+@media (max-width: 420px) {
+  .runpod-lora-ctrl {
+    gap: 4px;
+  }
+  .runpod-lora-ctrl input[type="number"] {
+    width: 56px !important;
+    flex: 0 0 56px;
+    font-size: 0.78rem;
+  }
+  .runpod-lora-step-btn {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+  }
+}
 </style>
 </head>
 <body>
@@ -13859,8 +14003,10 @@ body.modal-scroll-locked {
                           <span class="runpod-lora-file">flux_base_660169.safetensors</span>
                         </div>
                         <div class="runpod-lora-ctrl">
-                          <input type="range" id="studioRpLora1Range" min="0" max="2" step="0.05" value="0.80" oninput="onSharedRunpodLoraSlider('studioRp', 1, this.value)" onchange="saveRunpodGenParamsFromStudio()">
-                          <input type="number" id="studioRpLora1Input" class="form-input" min="0" max="2" step="0.05" value="0.80" oninput="onSharedRunpodLoraNumber('studioRp', 1, this.value)" onchange="saveRunpodGenParamsFromStudio()">
+                          <input type="range" id="studioRpLora1Range" min="0" max="2" step="0.01" value="0.80" oninput="onSharedRunpodLoraSlider('studioRp', 1, this.value)" onchange="saveRunpodGenParamsFromStudio()">
+                          <button type="button" id="studioRpLora1DecBtn" class="runpod-lora-step-btn" title="-0.01" aria-label="LoRA1を0.01下げる" onclick="stepRunpodLoraValue('studio', 1, -0.01)">−</button>
+                          <input type="number" id="studioRpLora1Input" class="form-input" min="0" max="2" step="0.01" value="0.80" oninput="onSharedRunpodLoraNumber('studioRp', 1, this.value)" onchange="saveRunpodGenParamsFromStudio()">
+                          <button type="button" id="studioRpLora1IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA1を0.01上げる" onclick="stepRunpodLoraValue('studio', 1, 0.01)">+</button>
                         </div>
                         <div class="runpod-lora1-trig-row">
                           <label class="runpod-lora1-trig-label">
@@ -13880,8 +14026,10 @@ body.modal-scroll-locked {
                           <span class="runpod-lora-file">skin_texture_1081450.safetensors</span>
                         </div>
                         <div class="runpod-lora-ctrl">
-                          <input type="range" id="studioRpLora2Range" min="0" max="2" step="0.05" value="0.00" disabled oninput="onSharedRunpodLoraSlider('studioRp', 2, this.value)" onchange="saveRunpodGenParamsFromStudio()">
-                          <input type="number" id="studioRpLora2Input" class="form-input" min="0" max="2" step="0.05" value="0.00" disabled oninput="onSharedRunpodLoraNumber('studioRp', 2, this.value)" onchange="saveRunpodGenParamsFromStudio()">
+                          <input type="range" id="studioRpLora2Range" min="0" max="2" step="0.01" value="0.00" disabled oninput="onSharedRunpodLoraSlider('studioRp', 2, this.value)" onchange="saveRunpodGenParamsFromStudio()">
+                          <button type="button" id="studioRpLora2DecBtn" class="runpod-lora-step-btn" title="-0.01" aria-label="LoRA2を0.01下げる" disabled onclick="stepRunpodLoraValue('studio', 2, -0.01)">−</button>
+                          <input type="number" id="studioRpLora2Input" class="form-input" min="0" max="2" step="0.01" value="0.00" disabled oninput="onSharedRunpodLoraNumber('studioRp', 2, this.value)" onchange="saveRunpodGenParamsFromStudio()">
+                          <button type="button" id="studioRpLora2IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA2を0.01上げる" disabled onclick="stepRunpodLoraValue('studio', 2, 0.01)">+</button>
                         </div>
                       </div>
                       <div class="runpod-lora-row is-off" id="studioRpLora3Row">
@@ -13894,8 +14042,10 @@ body.modal-scroll-locked {
                           <span class="runpod-lora-file">portrait_engine_2426731.safetensors</span>
                         </div>
                         <div class="runpod-lora-ctrl">
-                          <input type="range" id="studioRpLora3Range" min="0" max="2" step="0.05" value="0.00" disabled oninput="onSharedRunpodLoraSlider('studioRp', 3, this.value)" onchange="saveRunpodGenParamsFromStudio()">
-                          <input type="number" id="studioRpLora3Input" class="form-input" min="0" max="2" step="0.05" value="0.00" disabled oninput="onSharedRunpodLoraNumber('studioRp', 3, this.value)" onchange="saveRunpodGenParamsFromStudio()">
+                          <input type="range" id="studioRpLora3Range" min="0" max="2" step="0.01" value="0.00" disabled oninput="onSharedRunpodLoraSlider('studioRp', 3, this.value)" onchange="saveRunpodGenParamsFromStudio()">
+                          <button type="button" id="studioRpLora3DecBtn" class="runpod-lora-step-btn" title="-0.01" aria-label="LoRA3を0.01下げる" disabled onclick="stepRunpodLoraValue('studio', 3, -0.01)">−</button>
+                          <input type="number" id="studioRpLora3Input" class="form-input" min="0" max="2" step="0.01" value="0.00" disabled oninput="onSharedRunpodLoraNumber('studioRp', 3, this.value)" onchange="saveRunpodGenParamsFromStudio()">
+                          <button type="button" id="studioRpLora3IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA3を0.01上げる" disabled onclick="stepRunpodLoraValue('studio', 3, 0.01)">+</button>
                         </div>
                       </div>
                     </div>
@@ -14253,8 +14403,10 @@ body.modal-scroll-locked {
                           <span class="runpod-lora-file">flux_base_660169.safetensors</span>
                         </div>
                         <div class="runpod-lora-ctrl">
-                          <input type="range" id="refineRpLora1Range" min="0" max="2" step="0.05" value="0.80" oninput="onSharedRunpodLoraSlider('refineRp', 1, this.value)" onchange="saveRunpodGenParamsFromRefine()">
-                          <input type="number" id="refineRpLora1Input" class="form-input" min="0" max="2" step="0.05" value="0.80" oninput="onSharedRunpodLoraNumber('refineRp', 1, this.value)" onchange="saveRunpodGenParamsFromRefine()">
+                          <input type="range" id="refineRpLora1Range" min="0" max="2" step="0.01" value="0.80" oninput="onSharedRunpodLoraSlider('refineRp', 1, this.value)" onchange="saveRunpodGenParamsFromRefine()">
+                          <button type="button" id="refineRpLora1DecBtn" class="runpod-lora-step-btn" title="-0.01" aria-label="LoRA1を0.01下げる" onclick="stepRunpodLoraValue('refine', 1, -0.01)">−</button>
+                          <input type="number" id="refineRpLora1Input" class="form-input" min="0" max="2" step="0.01" value="0.80" oninput="onSharedRunpodLoraNumber('refineRp', 1, this.value)" onchange="saveRunpodGenParamsFromRefine()">
+                          <button type="button" id="refineRpLora1IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA1を0.01上げる" onclick="stepRunpodLoraValue('refine', 1, 0.01)">+</button>
                         </div>
                         <div class="runpod-lora1-trig-row">
                           <label class="runpod-lora1-trig-label">
@@ -14274,8 +14426,10 @@ body.modal-scroll-locked {
                           <span class="runpod-lora-file">skin_texture_1081450.safetensors</span>
                         </div>
                         <div class="runpod-lora-ctrl">
-                          <input type="range" id="refineRpLora2Range" min="0" max="2" step="0.05" value="0.00" disabled oninput="onSharedRunpodLoraSlider('refineRp', 2, this.value)" onchange="saveRunpodGenParamsFromRefine()">
-                          <input type="number" id="refineRpLora2Input" class="form-input" min="0" max="2" step="0.05" value="0.00" disabled oninput="onSharedRunpodLoraNumber('refineRp', 2, this.value)" onchange="saveRunpodGenParamsFromRefine()">
+                          <input type="range" id="refineRpLora2Range" min="0" max="2" step="0.01" value="0.00" disabled oninput="onSharedRunpodLoraSlider('refineRp', 2, this.value)" onchange="saveRunpodGenParamsFromRefine()">
+                          <button type="button" id="refineRpLora2DecBtn" class="runpod-lora-step-btn" title="-0.01" aria-label="LoRA2を0.01下げる" disabled onclick="stepRunpodLoraValue('refine', 2, -0.01)">−</button>
+                          <input type="number" id="refineRpLora2Input" class="form-input" min="0" max="2" step="0.01" value="0.00" disabled oninput="onSharedRunpodLoraNumber('refineRp', 2, this.value)" onchange="saveRunpodGenParamsFromRefine()">
+                          <button type="button" id="refineRpLora2IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA2を0.01上げる" disabled onclick="stepRunpodLoraValue('refine', 2, 0.01)">+</button>
                         </div>
                       </div>
                       <div class="runpod-lora-row is-off" id="refineRpLora3Row">
@@ -14288,8 +14442,10 @@ body.modal-scroll-locked {
                           <span class="runpod-lora-file">portrait_engine_2426731.safetensors</span>
                         </div>
                         <div class="runpod-lora-ctrl">
-                          <input type="range" id="refineRpLora3Range" min="0" max="2" step="0.05" value="0.00" disabled oninput="onSharedRunpodLoraSlider('refineRp', 3, this.value)" onchange="saveRunpodGenParamsFromRefine()">
-                          <input type="number" id="refineRpLora3Input" class="form-input" min="0" max="2" step="0.05" value="0.00" disabled oninput="onSharedRunpodLoraNumber('refineRp', 3, this.value)" onchange="saveRunpodGenParamsFromRefine()">
+                          <input type="range" id="refineRpLora3Range" min="0" max="2" step="0.01" value="0.00" disabled oninput="onSharedRunpodLoraSlider('refineRp', 3, this.value)" onchange="saveRunpodGenParamsFromRefine()">
+                          <button type="button" id="refineRpLora3DecBtn" class="runpod-lora-step-btn" title="-0.01" aria-label="LoRA3を0.01下げる" disabled onclick="stepRunpodLoraValue('refine', 3, -0.01)">−</button>
+                          <input type="number" id="refineRpLora3Input" class="form-input" min="0" max="2" step="0.01" value="0.00" disabled oninput="onSharedRunpodLoraNumber('refineRp', 3, this.value)" onchange="saveRunpodGenParamsFromRefine()">
+                          <button type="button" id="refineRpLora3IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA3を0.01上げる" disabled onclick="stepRunpodLoraValue('refine', 3, 0.01)">+</button>
                         </div>
                       </div>
                     </div>
@@ -15041,8 +15197,10 @@ body.modal-scroll-locked {
                               <span class="runpod-lora-file">flux_base_660169.safetensors</span>
                             </div>
                             <div class="runpod-lora-ctrl">
-                              <input type="range" id="beauty_rpLora1Range" min="0" max="2" step="0.05" value="0.80" oninput="beauty_onRpLoraSlider(1, this.value)" onchange="beauty_saveRunpodGenParams()">
-                              <input type="number" id="beauty_rpLora1Input" class="form-input" min="0" max="2" step="0.05" value="0.80" oninput="beauty_onRpLoraNumber(1, this.value)" onchange="beauty_saveRunpodGenParams()">
+                              <input type="range" id="beauty_rpLora1Range" min="0" max="2" step="0.01" value="0.80" oninput="beauty_onRpLoraSlider(1, this.value)" onchange="beauty_saveRunpodGenParams()">
+                              <button type="button" id="beauty_rpLora1DecBtn" class="runpod-lora-step-btn" title="-0.01" aria-label="LoRA1を0.01下げる" onclick="stepRunpodLoraValue('beauty', 1, -0.01)">−</button>
+                          <input type="number" id="beauty_rpLora1Input" class="form-input" min="0" max="2" step="0.01" value="0.80" oninput="beauty_onRpLoraNumber(1, this.value)" onchange="beauty_saveRunpodGenParams()">
+                          <button type="button" id="beauty_rpLora1IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA1を0.01上げる" onclick="stepRunpodLoraValue('beauty', 1, 0.01)">+</button>
                             </div>
                             <div class="runpod-lora1-trig-row">
                               <label class="runpod-lora1-trig-label">
@@ -15062,8 +15220,10 @@ body.modal-scroll-locked {
                               <span class="runpod-lora-file">skin_texture_1081450.safetensors</span>
                             </div>
                             <div class="runpod-lora-ctrl">
-                              <input type="range" id="beauty_rpLora2Range" min="0" max="2" step="0.05" value="0.00" disabled oninput="beauty_onRpLoraSlider(2, this.value)" onchange="beauty_saveRunpodGenParams()">
-                              <input type="number" id="beauty_rpLora2Input" class="form-input" min="0" max="2" step="0.05" value="0.00" disabled oninput="beauty_onRpLoraNumber(2, this.value)" onchange="beauty_saveRunpodGenParams()">
+                              <input type="range" id="beauty_rpLora2Range" min="0" max="2" step="0.01" value="0.00" disabled oninput="beauty_onRpLoraSlider(2, this.value)" onchange="beauty_saveRunpodGenParams()">
+                              <button type="button" id="beauty_rpLora2DecBtn" class="runpod-lora-step-btn" title="-0.01" aria-label="LoRA2を0.01下げる" disabled onclick="stepRunpodLoraValue('beauty', 2, -0.01)">−</button>
+                          <input type="number" id="beauty_rpLora2Input" class="form-input" min="0" max="2" step="0.01" value="0.00" disabled oninput="beauty_onRpLoraNumber(2, this.value)" onchange="beauty_saveRunpodGenParams()">
+                          <button type="button" id="beauty_rpLora2IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA2を0.01上げる" disabled onclick="stepRunpodLoraValue('beauty', 2, 0.01)">+</button>
                             </div>
                           </div>
                           <div class="runpod-lora-row is-off" id="beauty_rpLora3Row">
@@ -15076,8 +15236,10 @@ body.modal-scroll-locked {
                               <span class="runpod-lora-file">portrait_engine_2426731.safetensors</span>
                             </div>
                             <div class="runpod-lora-ctrl">
-                              <input type="range" id="beauty_rpLora3Range" min="0" max="2" step="0.05" value="0.00" disabled oninput="beauty_onRpLoraSlider(3, this.value)" onchange="beauty_saveRunpodGenParams()">
-                              <input type="number" id="beauty_rpLora3Input" class="form-input" min="0" max="2" step="0.05" value="0.00" disabled oninput="beauty_onRpLoraNumber(3, this.value)" onchange="beauty_saveRunpodGenParams()">
+                              <input type="range" id="beauty_rpLora3Range" min="0" max="2" step="0.01" value="0.00" disabled oninput="beauty_onRpLoraSlider(3, this.value)" onchange="beauty_saveRunpodGenParams()">
+                              <button type="button" id="beauty_rpLora3DecBtn" class="runpod-lora-step-btn" title="-0.01" aria-label="LoRA3を0.01下げる" disabled onclick="stepRunpodLoraValue('beauty', 3, -0.01)">−</button>
+                          <input type="number" id="beauty_rpLora3Input" class="form-input" min="0" max="2" step="0.01" value="0.00" disabled oninput="beauty_onRpLoraNumber(3, this.value)" onchange="beauty_saveRunpodGenParams()">
+                          <button type="button" id="beauty_rpLora3IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA3を0.01上げる" disabled onclick="stepRunpodLoraValue('beauty', 3, 0.01)">+</button>
                             </div>
                           </div>
                         </div>
@@ -15350,6 +15512,7 @@ body.modal-scroll-locked {
               <span id="editorImageMeta">画像未読込</span>
               <span id="editorProviderMeta" style="font-size:0.7rem;"></span>
             </div>
+            <div id="editorGenParamsBox" class="gen-params-card" style="display:none;"></div>
 
             <div class="control-row" style="margin-bottom:8px;">
               <label>保存カテゴリ</label>
@@ -15592,8 +15755,10 @@ body.modal-scroll-locked {
                   <span class="runpod-lora-file">flux_base_660169.safetensors</span>
                 </div>
                 <div class="runpod-lora-ctrl">
-                  <input type="range" id="runpodLora1Range" min="0" max="2" step="0.05" value="0.80" oninput="syncRunpodLoraInput(1, this.value)" onchange="saveRunpodGenParams()">
-                  <input type="number" id="runpodLora1Input" class="form-input" min="0" max="2" step="0.05" value="0.80" oninput="syncRunpodLoraRange(1, this.value)" onchange="saveRunpodGenParams()">
+                  <input type="range" id="runpodLora1Range" min="0" max="2" step="0.01" value="0.80" oninput="syncRunpodLoraInput(1, this.value)" onchange="saveRunpodGenParams()">
+                  <button type="button" id="runpodLora1DecBtn" class="runpod-lora-step-btn" title="-0.01" aria-label="LoRA1を0.01下げる" onclick="stepRunpodLoraValue('settings', 1, -0.01)">−</button>
+                          <input type="number" id="runpodLora1Input" class="form-input" min="0" max="2" step="0.01" value="0.80" oninput="syncRunpodLoraRange(1, this.value)" onchange="saveRunpodGenParams()">
+                          <button type="button" id="runpodLora1IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA1を0.01上げる" onclick="stepRunpodLoraValue('settings', 1, 0.01)">+</button>
                 </div>
                 <div class="runpod-lora1-trig-row">
                   <label class="runpod-lora1-trig-label">
@@ -15613,8 +15778,10 @@ body.modal-scroll-locked {
                   <span class="runpod-lora-file">skin_texture_1081450.safetensors</span>
                 </div>
                 <div class="runpod-lora-ctrl">
-                  <input type="range" id="runpodLora2Range" min="0" max="2" step="0.05" value="0.00" disabled oninput="syncRunpodLoraInput(2, this.value)" onchange="saveRunpodGenParams()">
-                  <input type="number" id="runpodLora2Input" class="form-input" min="0" max="2" step="0.05" value="0.00" disabled oninput="syncRunpodLoraRange(2, this.value)" onchange="saveRunpodGenParams()">
+                  <input type="range" id="runpodLora2Range" min="0" max="2" step="0.01" value="0.00" disabled oninput="syncRunpodLoraInput(2, this.value)" onchange="saveRunpodGenParams()">
+                  <button type="button" id="runpodLora2DecBtn" class="runpod-lora-step-btn" title="-0.01" aria-label="LoRA2を0.01下げる" disabled onclick="stepRunpodLoraValue('settings', 2, -0.01)">−</button>
+                          <input type="number" id="runpodLora2Input" class="form-input" min="0" max="2" step="0.01" value="0.00" disabled oninput="syncRunpodLoraRange(2, this.value)" onchange="saveRunpodGenParams()">
+                          <button type="button" id="runpodLora2IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA2を0.01上げる" disabled onclick="stepRunpodLoraValue('settings', 2, 0.01)">+</button>
                 </div>
               </div>
               <div class="runpod-lora-row is-off" id="runpodLora3Row">
@@ -15627,8 +15794,10 @@ body.modal-scroll-locked {
                   <span class="runpod-lora-file">portrait_engine_2426731.safetensors</span>
                 </div>
                 <div class="runpod-lora-ctrl">
-                  <input type="range" id="runpodLora3Range" min="0" max="2" step="0.05" value="0.00" disabled oninput="syncRunpodLoraInput(3, this.value)" onchange="saveRunpodGenParams()">
-                  <input type="number" id="runpodLora3Input" class="form-input" min="0" max="2" step="0.05" value="0.00" disabled oninput="syncRunpodLoraRange(3, this.value)" onchange="saveRunpodGenParams()">
+                  <input type="range" id="runpodLora3Range" min="0" max="2" step="0.01" value="0.00" disabled oninput="syncRunpodLoraInput(3, this.value)" onchange="saveRunpodGenParams()">
+                  <button type="button" id="runpodLora3DecBtn" class="runpod-lora-step-btn" title="-0.01" aria-label="LoRA3を0.01下げる" disabled onclick="stepRunpodLoraValue('settings', 3, -0.01)">−</button>
+                          <input type="number" id="runpodLora3Input" class="form-input" min="0" max="2" step="0.01" value="0.00" disabled oninput="syncRunpodLoraRange(3, this.value)" onchange="saveRunpodGenParams()">
+                          <button type="button" id="runpodLora3IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA3を0.01上げる" disabled onclick="stepRunpodLoraValue('settings', 3, 0.01)">+</button>
                 </div>
               </div>
             </div>
@@ -15911,6 +16080,7 @@ body.modal-scroll-locked {
     </div>
     <div id="detailMetaLine" style="font-size:0.72rem; color:var(--secondary); text-align:center; margin-bottom:4px; font-weight:700; line-height:1.5;"></div>
     <div id="detailFilenameLine" class="detail-filename-line" style="display:none;"></div>
+    <div id="detailGenParamsBox" class="gen-params-card" style="display:none;"></div>
     <div class="dismissible-tip" data-tip-id="tip_detail_zoom" style="font-size:0.65rem; color:var(--text-muted); justify-content:center; align-items:center; margin-bottom:10px;"><span class="dismissible-tip-text" style="text-align:center;">※上の画像をタップすると拡大＆ズーム表示できます</span><button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_detail_zoom')">×</button></div>
 
     <div class="control-row">
@@ -15953,6 +16123,7 @@ body.modal-scroll-locked {
       <button type="button" class="btn btn-outline" onclick="detailAction('jpg')">JPG保存</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('save_vault')" style="grid-column: 1 / -1;">📚 このプロンプトを保管庫へ保存</button>
       <button type="button" class="btn btn-accent" onclick="detailAction('img2prompt')" style="grid-column: 1 / -1;">🔍 分析・パーツ収穫（画像逆算）</button>
+      <button type="button" id="detailRestoreGenParamsBtn" class="btn btn-secondary" onclick="detailAction('restore_gen_params')" style="grid-column: 1 / -1; display:none;">⚙️ この設定をスタジオへ復元</button>
       <button type="button" class="btn btn-accent" onclick="detailAction('apply_studio')">スタジオに条件反映</button>
       <button type="button" class="btn btn-danger" onclick="detailAction('delete')">削除</button>
     </div>
@@ -16796,15 +16967,15 @@ body.modal-scroll-locked {
         <div class="vault-rp-lora-grid">
           <div class="vault-rp-lora-cell">
             <label><input type="checkbox" id="vaultRpLora1Toggle" checked onchange="updateVaultModalRunpodSummary()"><span>1段LoRA</span></label>
-            <input type="number" id="vaultRpLora1Weight" class="form-input" min="0" max="2" step="0.05" value="0.80" oninput="updateVaultModalRunpodSummary()">
+            <div class="vault-rp-lora-input-wrap"><button type="button" class="runpod-lora-step-btn" title="-0.01" onclick="stepVaultRpLoraWeight(1, -0.01)">−</button><input type="number" id="vaultRpLora1Weight" class="form-input" min="0" max="2" step="0.01" value="0.80" oninput="updateVaultModalRunpodSummary()"><button type="button" class="runpod-lora-step-btn" title="+0.01" onclick="stepVaultRpLoraWeight(1, 0.01)">+</button></div>
           </div>
           <div class="vault-rp-lora-cell">
             <label><input type="checkbox" id="vaultRpLora2Toggle" onchange="updateVaultModalRunpodSummary()"><span>2段LoRA</span></label>
-            <input type="number" id="vaultRpLora2Weight" class="form-input" min="0" max="2" step="0.05" value="0.00" oninput="updateVaultModalRunpodSummary()">
+            <div class="vault-rp-lora-input-wrap"><button type="button" class="runpod-lora-step-btn" title="-0.01" onclick="stepVaultRpLoraWeight(2, -0.01)">−</button><input type="number" id="vaultRpLora2Weight" class="form-input" min="0" max="2" step="0.01" value="0.00" oninput="updateVaultModalRunpodSummary()"><button type="button" class="runpod-lora-step-btn" title="+0.01" onclick="stepVaultRpLoraWeight(2, 0.01)">+</button></div>
           </div>
           <div class="vault-rp-lora-cell">
             <label><input type="checkbox" id="vaultRpLora3Toggle" onchange="updateVaultModalRunpodSummary()"><span>3段LoRA</span></label>
-            <input type="number" id="vaultRpLora3Weight" class="form-input" min="0" max="2" step="0.05" value="0.00" oninput="updateVaultModalRunpodSummary()">
+            <div class="vault-rp-lora-input-wrap"><button type="button" class="runpod-lora-step-btn" title="-0.01" onclick="stepVaultRpLoraWeight(3, -0.01)">−</button><input type="number" id="vaultRpLora3Weight" class="form-input" min="0" max="2" step="0.01" value="0.00" oninput="updateVaultModalRunpodSummary()"><button type="button" class="runpod-lora-step-btn" title="+0.01" onclick="stepVaultRpLoraWeight(3, 0.01)">+</button></div>
           </div>
         </div>
         <label style="display:flex; align-items:center; gap:6px; margin-top:7px; font-size:0.71rem; color:#cbd5e1; cursor:pointer;">
@@ -17218,6 +17389,15 @@ body.modal-scroll-locked {
           </span>
         </label>
       </div>
+      <div class="inpaint-strict-box" id="inpaintFaceCropBox">
+        <label class="inpaint-strict-label" for="inpaintFaceCropToggle">
+          <input type="checkbox" id="inpaintFaceCropToggle" checked onchange="onInpaintFaceCropChange(this.checked)">
+          <span>
+            <strong style="color:#93c5fd;">🔒 顔周辺だけ切り抜いて送信＆元解像度でフェザー合成（フィルター回避・衣装保護）</strong><br>
+            <span style="font-size:0.7rem; color:var(--text-muted);">Gemini NB3＋マスク指定時に有効：マスク範囲＋上左右40%・下18%の顔周辺のみ送信し、自動色合わせ後に元解像度画像へ滑らかに合成します（衣装・体型・背景は100%無劣化）。</span>
+          </span>
+        </label>
+      </div>
 
       <div class="inpaint-strength-box is-dimmed" id="inpaintStrengthBox">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
@@ -17306,8 +17486,10 @@ body.modal-scroll-locked {
                       <span class="runpod-lora-file">flux_base_660169.safetensors</span>
                     </div>
                     <div class="runpod-lora-ctrl">
-                      <input type="range" id="inpaintRpLora1Range" min="0" max="2" step="0.05" value="0.80" oninput="onInpaintLoraSlider(1, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
-                      <input type="number" id="inpaintRpLora1Input" class="form-input" min="0" max="2" step="0.05" value="0.80" oninput="onInpaintLoraNumber(1, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                      <input type="range" id="inpaintRpLora1Range" min="0" max="2" step="0.01" value="0.80" oninput="onInpaintLoraSlider(1, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                      <button type="button" id="inpaintRpLora1DecBtn" class="runpod-lora-step-btn" title="-0.01" aria-label="LoRA1を0.01下げる" onclick="stepRunpodLoraValue('inpaint', 1, -0.01)">−</button>
+                          <input type="number" id="inpaintRpLora1Input" class="form-input" min="0" max="2" step="0.01" value="0.80" oninput="onInpaintLoraNumber(1, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                          <button type="button" id="inpaintRpLora1IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA1を0.01上げる" onclick="stepRunpodLoraValue('inpaint', 1, 0.01)">+</button>
                     </div>
                     <div class="runpod-lora1-trig-row">
                       <label class="runpod-lora1-trig-label">
@@ -17327,8 +17509,10 @@ body.modal-scroll-locked {
                       <span class="runpod-lora-file">skin_texture_1081450.safetensors</span>
                     </div>
                     <div class="runpod-lora-ctrl">
-                      <input type="range" id="inpaintRpLora2Range" min="0" max="2" step="0.05" value="0.00" disabled oninput="onInpaintLoraSlider(2, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
-                      <input type="number" id="inpaintRpLora2Input" class="form-input" min="0" max="2" step="0.05" value="0.00" disabled oninput="onInpaintLoraNumber(2, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                      <input type="range" id="inpaintRpLora2Range" min="0" max="2" step="0.01" value="0.00" disabled oninput="onInpaintLoraSlider(2, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                      <button type="button" id="inpaintRpLora2DecBtn" class="runpod-lora-step-btn" title="-0.01" aria-label="LoRA2を0.01下げる" disabled onclick="stepRunpodLoraValue('inpaint', 2, -0.01)">−</button>
+                          <input type="number" id="inpaintRpLora2Input" class="form-input" min="0" max="2" step="0.01" value="0.00" disabled oninput="onInpaintLoraNumber(2, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                          <button type="button" id="inpaintRpLora2IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA2を0.01上げる" disabled onclick="stepRunpodLoraValue('inpaint', 2, 0.01)">+</button>
                     </div>
                   </div>
                   <div class="runpod-lora-row is-off" id="inpaintRpLora3Row">
@@ -17341,8 +17525,10 @@ body.modal-scroll-locked {
                       <span class="runpod-lora-file">portrait_engine_2426731.safetensors</span>
                     </div>
                     <div class="runpod-lora-ctrl">
-                      <input type="range" id="inpaintRpLora3Range" min="0" max="2" step="0.05" value="0.00" disabled oninput="onInpaintLoraSlider(3, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
-                      <input type="number" id="inpaintRpLora3Input" class="form-input" min="0" max="2" step="0.05" value="0.00" disabled oninput="onInpaintLoraNumber(3, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                      <input type="range" id="inpaintRpLora3Range" min="0" max="2" step="0.01" value="0.00" disabled oninput="onInpaintLoraSlider(3, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                      <button type="button" id="inpaintRpLora3DecBtn" class="runpod-lora-step-btn" title="-0.01" aria-label="LoRA3を0.01下げる" disabled onclick="stepRunpodLoraValue('inpaint', 3, -0.01)">−</button>
+                          <input type="number" id="inpaintRpLora3Input" class="form-input" min="0" max="2" step="0.01" value="0.00" disabled oninput="onInpaintLoraNumber(3, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
+                          <button type="button" id="inpaintRpLora3IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA3を0.01上げる" disabled onclick="stepRunpodLoraValue('inpaint', 3, 0.01)">+</button>
                     </div>
                   </div>
                 </div>
@@ -21411,8 +21597,9 @@ function getRunPodDimensions(aspect) {
 
 function clampLoraStrength(val, fallback = 0.0) {
   const n = Number(val);
-  if (!Number.isFinite(n)) return fallback;
-  return Math.round(Math.min(2.0, Math.max(0.0, n)) * 100) / 100;
+  if (!Number.isFinite(n)) return Number(Number(fallback || 0).toFixed(2));
+  const clamped = Math.min(2.0, Math.max(0.0, n));
+  return Number(clamped.toFixed(2));
 }
 
 const RUNPOD_LORA_DEFS = [
@@ -22606,6 +22793,25 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
       pulidConfig
     });
   }
+
+  const actualPulidActive = !!(pulidStatus.active && pulidConfig && pulidConfig.faceImageName);
+  appState.lastRunpodGenParams = buildRunpodGenParamsSnapshot({
+    steps: appState.runpodSteps || 25,
+    guidance: effGuid.value,
+    denoise: (refImageDataUrl && typeof strength === 'number') ? strength : null,
+    loras: effectiveLoraStrengths,
+    lora1AutoTrigger: appState.runpodLora1TriggerEnabled === true,
+    pulidMode,
+    pulidActive: actualPulidActive,
+    pulidWeight: pulidConfig ? pulidConfig.weight : myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85),
+    pulidStartAt: pulidConfig ? pulidConfig.startAt : (appState.runpodPulidStartAt ?? 0.0),
+    pulidEndAt: pulidConfig ? pulidConfig.endAt : (appState.runpodPulidEndAt ?? 1.0),
+    pulidGuidance: myChar_clampPulidGuidance(appState.runpodPulidGuidance, 2.2),
+    seed,
+    width: dims.width,
+    height: dims.height,
+    actionType: (refImageDataUrl && typeof strength === 'number') ? 'Img2Img' : '通常生成'
+  });
 
   if (onStatus) onStatus('RunPod Pod ComfyUI へワークフローを投入中…');
   return await executeComfyWorkflowAndFetchImage({
@@ -27081,6 +27287,9 @@ async function executeTweakGeneration() {
       filenameBase: autoFnBase,
       downloadFilename: dlStem,
       filename: resolvedPngName,
+      genParams: (pid === 'runpod' && appState.lastRunpodGenParams)
+        ? { ...appState.lastRunpodGenParams, denoise: Number(tweakStrength.toFixed(2)), width: img.naturalWidth || img.width || appState.lastRunpodGenParams.width, height: img.naturalHeight || img.height || appState.lastRunpodGenParams.height, actionType: '構図維持微調整' }
+        : buildGenericGenParamsSnapshot({ provider: getActiveProviderMeta(pid).name, model: modelObj.name, seed: pid === 'gemini' ? null : targetSeed, width: img.naturalWidth || img.width, height: img.naturalHeight || img.height, denoise: Number(tweakStrength.toFixed(2)), actionType: '構図維持微調整' }),
       createdAt: createdAtTs,
       sourceSceneId: sourceResult.id || null,
       title: resolvedPngName || ''
@@ -27294,6 +27503,9 @@ async function generateScene(seedOverride = null, triggerBtnId = null) {
         filename: resolvedPngName,
         runpodGuidance: (pid === 'runpod' && appState.lastRunpodGuidanceInfo) ? appState.lastRunpodGuidanceInfo.value : undefined,
         runpodGuidanceMode: (pid === 'runpod' && appState.lastRunpodGuidanceInfo) ? (appState.lastRunpodGuidanceInfo.isPulid ? 'pulid' : 'normal') : undefined,
+        genParams: (pid === 'runpod' && appState.lastRunpodGenParams)
+          ? { ...appState.lastRunpodGenParams, width: img.naturalWidth || img.width || appState.lastRunpodGenParams.width, height: img.naturalHeight || img.height || appState.lastRunpodGenParams.height, actionType: '通常生成' }
+          : buildGenericGenParamsSnapshot({ provider: getActiveProviderMeta(pid).name, model: modelObj.name, seed: pid === 'gemini' ? null : iterSeed, width: img.naturalWidth || img.width, height: img.naturalHeight || img.height, actionType: '通常生成' }),
         createdAt: createdAtTs,
         sourceSceneId: null,
         title: resolvedPngName || ''
@@ -28712,6 +28924,11 @@ async function loadImageIntoEditor(options = {}) {
   appState.adjustUndoStack = [];
   appState.adjustComparing = false;
   appState.adjustHoldComparing = false;
+  if (options.preserveBeforeComposite && options.preserveBeforeComposite.dataUrl) {
+    appState.editorBeforeComposite = { ...options.preserveBeforeComposite };
+  } else if (!options.keepBeforeComposite) {
+    appState.editorBeforeComposite = null;
+  }
   if (!options.preserveUpscaleBackup) {
     appState.upscaleBackup = null;
   }
@@ -30001,6 +30218,7 @@ function renderEditorPreviewStage() {
   const rLbl = document.getElementById('editorRatioLabel');
 
   const has = !!(appState.editorResult && appState.adjustSourceImg);
+  const editorGpBox = document.getElementById('editorGenParamsBox');
   if (!has) {
     if (previewImg) previewImg.style.display = 'none';
     if (adjCanvas) adjCanvas.style.display = 'none';
@@ -30008,6 +30226,7 @@ function renderEditorPreviewStage() {
     if (cmpBadge) cmpBadge.classList.remove('visible');
     if (metaEl) metaEl.textContent = '画像未読込';
     if (provEl) provEl.textContent = '';
+    if (editorGpBox) { editorGpBox.innerHTML = ''; editorGpBox.style.display = 'none'; }
     if (rLbl) rLbl.textContent = '未読込';
     if (stage) {
       stage.style.aspectRatio = '16 / 9';
@@ -30031,6 +30250,11 @@ function renderEditorPreviewStage() {
   const geom = computeAdjustedGeometry(img.naturalWidth || img.width, img.naturalHeight || img.height, appState.adjust);
   const effAspectId = getEffectiveAspectLabel(appState.adjust);
 
+  const beforeComp = appState.editorBeforeComposite;
+  const showingPreComposite = !!(isComparing && !activeAdj && beforeComp && beforeComp.dataUrl);
+  if (cmpBadge) {
+    cmpBadge.textContent = showingPreComposite ? `比較中（${beforeComp.label || '合成前'}）` : '補正前 (Before)';
+  }
   if (!isComparing) {
     const res = renderAdjustedCanvas(img, appState.adjust, 860);
     adjCanvas.width = res.canvas.width;
@@ -30042,6 +30266,14 @@ function renderEditorPreviewStage() {
     adjCanvas.style.display = 'block';
     stage.style.aspectRatio = `${res.width} / ${res.height}`;
     stage.classList.toggle('ratio-portrait', res.height > res.width);
+  } else if (showingPreComposite) {
+    previewImg.src = beforeComp.dataUrl;
+    adjCanvas.style.display = 'none';
+    previewImg.style.display = 'block';
+    const bw = beforeComp.width || r.width;
+    const bh = beforeComp.height || r.height;
+    stage.style.aspectRatio = `${bw} / ${bh}`;
+    stage.classList.toggle('ratio-portrait', bh > bw);
   } else {
     previewImg.src = r.dataUrl;
     adjCanvas.style.display = 'none';
@@ -30050,12 +30282,18 @@ function renderEditorPreviewStage() {
     stage.classList.toggle('ratio-portrait', r.height > r.width);
   }
 
-  const adjTag = activeAdj ? (isComparing ? '・補正前表示' : '・現像適用中') : '';
+  const adjTag = showingPreComposite
+    ? `・${beforeComp.label || '合成前'}表示`
+    : (activeAdj ? (isComparing ? '・補正前表示' : '・現像適用中') : '');
   const sizeText = (geom.cropW !== r.width || geom.cropH !== r.height)
     ? `${r.width}×${r.height} → ${geom.cropW}×${geom.cropH}px (${effAspectId})${adjTag}`
     : `${r.width}×${r.height}px (${effAspectId})${adjTag}`;
   metaEl.textContent = sizeText;
   provEl.textContent = [r.provider, r.model].filter(Boolean).join(' / ');
+  if (editorGpBox) {
+    editorGpBox.innerHTML = formatGenParamsBadgesHtml(r.genParams, r);
+    editorGpBox.style.display = 'block';
+  }
   if (rLbl) rLbl.textContent = activeAdj ? `${effAspectId} (補正)` : effAspectId;
   const dimNote = document.getElementById('adjCropDimNote');
   if (dimNote) dimNote.textContent = `${geom.cropW}×${geom.cropH}px`;
@@ -31108,6 +31346,7 @@ async function saveCurrentToGallery(overwrite = false) {
     runpodGuidance: r.runpodGuidance ?? appState.runpodGuidance ?? null,
     runpodSteps: r.runpodSteps ?? appState.runpodSteps ?? null,
     loraSummary: r.loraSummary || (typeof getActiveRunpodLoraSummary === 'function' ? getActiveRunpodLoraSummary() : ''),
+    genParams: r.genParams ? { ...r.genParams, width: out.width, height: out.height } : null,
     provider: r.provider,
     model: r.model,
     hasStyleRef: !!r.hasStyleRef,
@@ -31218,6 +31457,7 @@ async function saveEditorToGallery(overwrite = false) {
         existing.aspectId = out.aspectId;
         existing.category = appState.editorSaveCategory || existing.category;
         existing.folderId = getValidFolderId(appState.editorSaveFolderId !== undefined ? appState.editorSaveFolderId : existing.folderId);
+        if (r.genParams) existing.genParams = { ...r.genParams, width: out.width, height: out.height };
         await dbPut(existing);
       } catch (err) {
         console.error(err);
@@ -31266,6 +31506,8 @@ async function saveEditorToGallery(overwrite = false) {
     negativePrompt: r.negativePrompt || '',
     provider: r.provider || '画像編集',
     model: r.model || '',
+    seed: (r.genParams && r.genParams.seed !== undefined && r.genParams.seed !== null) ? r.genParams.seed : (r.seed ?? null),
+    genParams: r.genParams ? { ...r.genParams, width: out.width, height: out.height } : null,
     filenameBase: fnBase ? `${fnBase}_edit` : '',
     downloadFilename: dlName,
     filename: fullFilename,
@@ -31986,6 +32228,16 @@ async function openDetailModal(e, id) {
       fnEl.style.display = 'none';
     }
   }
+  const detailGpBox = document.getElementById('detailGenParamsBox');
+  if (detailGpBox) {
+    detailGpBox.innerHTML = formatGenParamsBadgesHtml(scene.genParams, scene);
+    detailGpBox.style.display = 'block';
+  }
+  const restoreBtn = document.getElementById('detailRestoreGenParamsBtn');
+  if (restoreBtn) {
+    const canRestore = !!(scene.genParams && scene.genParams.provider === 'runpod');
+    restoreBtn.style.display = canRestore ? 'inline-flex' : 'none';
+  }
   document.getElementById('detailPromptText').textContent = scene.prompt || '（プロンプト情報なし）';
   document.getElementById('detailModal').classList.add('open');
 
@@ -32031,6 +32283,15 @@ async function detailAction(act) {
     openPromptVaultFromGalleryScene(scene);
     return;
   }
+  if (act === 'restore_gen_params') {
+    if (!scene.genParams || scene.genParams.provider !== 'runpod') {
+      showToast('この画像には復元可能なRunPod設定記録がありません', true);
+      return;
+    }
+    restoreGenParamsToStudio(scene.genParams, { switchToStudio: true, openAcc: true });
+    closeDetailModal();
+    return;
+  }
   if (act === 'apply_studio') {
     const promptEl = document.getElementById('scenePromptInput');
     if (promptEl && (scene.userPrompt || scene.prompt)) {
@@ -32049,11 +32310,18 @@ async function detailAction(act) {
       renderAspectPresets();
       updateSafeMarginUI();
     }
+    let restoredRunpod = false;
+    if (scene.genParams && scene.genParams.provider === 'runpod') {
+      restoreGenParamsToStudio(scene.genParams, { switchToStudio: false, openAcc: false, silent: true });
+      restoredRunpod = true;
+    }
     updatePromptPreview();
     saveStudioDraftNow();
     closeDetailModal();
     switchView('studio');
-    showToast('画像のプロンプトと比率をスタジオに反映しました');
+    showToast(restoredRunpod
+      ? '画像のプロンプト・比率・RunPod設定（LoRA/Guidance/PuLID数値）をスタジオに反映しました'
+      : '画像のプロンプトと比率をスタジオに反映しました');
     return;
   }
   if (act === 'delete') {
@@ -32511,6 +32779,7 @@ function buildOffloadMetadataPayload(folderName, itemsWithNames, partInfo = null
       lora: scene.loraSummary || '',
       guidance: scene.runpodGuidance ?? null,
       steps: scene.runpodSteps ?? null,
+      genParams: (scene.genParams && typeof scene.genParams === 'object') ? scene.genParams : null,
       provider: scene.provider || '',
       model: scene.model || '',
       aspectId: scene.aspectId || '',
@@ -33842,8 +34111,12 @@ function syncRunpodParamInputsUI() {
     const num = document.getElementById(`runpodLora${i}Input`);
     if (row) row.classList.toggle('is-off', !enabled);
     if (tog) tog.checked = enabled;
-    if (rng) { rng.value = String(v); rng.disabled = !enabled; }
+    if (rng) { rng.value = v.toFixed(2); rng.disabled = !enabled; }
     if (num) { num.value = v.toFixed(2); num.disabled = !enabled; }
+    const decBtn = document.getElementById(`runpodLora${i}DecBtn`);
+    const incBtn = document.getElementById(`runpodLora${i}IncBtn`);
+    if (decBtn) decBtn.disabled = !enabled;
+    if (incBtn) incBtn.disabled = !enabled;
   });
   renderRunpodLoraAuxUI();
   syncSharedRunpodPanelUI('studioRp', 'studio');
@@ -33885,8 +34158,12 @@ function syncSharedRunpodPanelUI(prefix, context) {
     const num = document.getElementById(`${prefix}Lora${i}Input`);
     if (row) row.classList.toggle('is-off', !enabled);
     if (tog) tog.checked = enabled;
-    if (rng) { rng.value = String(v); rng.disabled = !enabled; }
+    if (rng) { rng.value = v.toFixed(2); rng.disabled = !enabled; }
     if (num) { num.value = v.toFixed(2); num.disabled = !enabled; }
+    const decBtn = document.getElementById(`${prefix}Lora${i}DecBtn`);
+    const incBtn = document.getElementById(`${prefix}Lora${i}IncBtn`);
+    if (decBtn) decBtn.disabled = !enabled;
+    if (incBtn) incBtn.disabled = !enabled;
   });
 
   const mode = appState.runpodPulidMode || 'auto';
@@ -38098,6 +38375,8 @@ function clearInpaintMask() {
 }
 
 function selectInpaintEngine(engine) {
+  const _fcBox = document.getElementById('inpaintFaceCropBox');
+  if (_fcBox) _fcBox.style.display = (engine === 'gemini') ? 'block' : 'none';
   const valid = ['gemini', 'runpod', 'fal', 'alibaba'];
   appState.inpaintEngine = valid.includes(engine) ? engine : 'gemini';
   document.querySelectorAll('#inpaintEngineGrid .inpaint-engine-card').forEach(btn => {
@@ -38975,6 +39254,7 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
   const guidance = effGuid.value;
   const denoise = Math.max(0.40, Math.min(1.00, Number(strength) || 0.80));
   const seed = generateFreshRandomSeed();
+  const inpaintPulidActive = !!(pulidConfig && pulidConfig.faceImageName);
 
   // Read RunPod 3-stage FLUX LoRA settings from Settings panel
   const loraNames = (typeof RUNPOD_COMFY_STACK !== 'undefined' && Array.isArray(RUNPOD_COMFY_STACK.loras))
@@ -38986,6 +39266,23 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
       ];
   effectivePrompt = syncRunpodLoraTriggersToText(effectivePrompt);
   const loraStrengths = getEffectiveRunpodLoraStrengths(true);
+  appState.lastRunpodGenParams = buildRunpodGenParamsSnapshot({
+    steps: appState.runpodSteps || 25,
+    guidance,
+    denoise,
+    loras: loraStrengths,
+    lora1AutoTrigger: appState.runpodLora1TriggerEnabled === true,
+    pulidMode: appState.runpodPulidMode || 'auto',
+    pulidActive: inpaintPulidActive,
+    pulidWeight: pulidConfig ? pulidConfig.weight : myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85),
+    pulidStartAt: pulidConfig ? pulidConfig.startAt : (appState.runpodPulidStartAt ?? 0.0),
+    pulidEndAt: pulidConfig ? pulidConfig.endAt : (appState.runpodPulidEndAt ?? 1.0),
+    pulidGuidance: myChar_clampPulidGuidance(appState.runpodPulidGuidance, 2.2),
+    seed,
+    width: (appState.inpaintSource && appState.inpaintSource.width) || 0,
+    height: (appState.inpaintSource && appState.inpaintSource.height) || 0,
+    actionType: '部分修正'
+  });
 
   // Detect optional boundary-blending nodes (DifferentialDiffusion / MaskBlur) with safe fallback
   const blendCaps = await detectRunpodInpaintBlendCapabilities(podBaseUrl, signal);
@@ -39400,7 +39697,12 @@ async function executeInpaint() {
     }
 
     let out;
-    if (engine === 'gemini') {
+    let usedFaceCropComposite = false;
+    const faceCropEnabled = (appState.inpaintFaceCrop !== false);
+    if (engine === 'gemini' && isNb3GeminiInpaint && hasMask && faceCropEnabled) {
+      out = await runGeminiFaceCropInpaint(src.dataUrl, painter, promptForEngine, (m) => setInpaintStatus(m, true), inpaintAbortCtrl.signal);
+      usedFaceCropComposite = true;
+    } else if (engine === 'gemini') {
       out = await runGeminiInpaint(src.dataUrl, maskDataUrl, promptForEngine, (m) => setInpaintStatus(m, true), inpaintAbortCtrl.signal);
     } else if (engine === 'runpod') {
       out = await runRunPodComfyInpaint(src.dataUrl, maskDataUrl, promptForEngine, strength, (m) => setInpaintStatus(m, true), inpaintAbortCtrl.signal);
@@ -39411,7 +39713,7 @@ async function executeInpaint() {
     }
 
     let finalDataUrl = out.dataUrl;
-    if (appState.inpaintStrictMask && hasMask) {
+    if (!usedFaceCropComposite && appState.inpaintStrictMask && hasMask) {
       setInpaintStatus('マスク外を厳密保護して合成中…', true);
       finalDataUrl = await compositeInpaintStrictMask(src.dataUrl, out.dataUrl, painter);
     }
@@ -39432,6 +39734,16 @@ async function executeInpaint() {
     const dlStem = `${filenameBase}_${formatFilenameTimestamp(nowTs)}`;
     const downloadFilename = `${dlStem}.png`;
 
+    const inpaintGenParams = (engine === 'runpod' && appState.lastRunpodGenParams)
+      ? { ...appState.lastRunpodGenParams, width: outW, height: outH, actionType: '部分修正' }
+      : buildGenericGenParamsSnapshot({
+          provider: out.providerId || engine,
+          model: out.modelLabel || out.engineLabel || engine,
+          width: outW,
+          height: outH,
+          actionType: usedFaceCropComposite ? '部分修正(顔切抜フェザー合成)' : '部分修正'
+        });
+
     appState.inpaintResult = {
       dataUrl: out.dataUrl,
       width: outW,
@@ -39446,6 +39758,8 @@ async function executeInpaint() {
       filenameBase,
       downloadStem: dlStem,
       downloadFilename,
+      genParams: inpaintGenParams,
+      usedFaceCropComposite,
       saved: false
     };
 
@@ -39487,6 +39801,9 @@ async function executeInpaint() {
       applyEdBtn.style.display = showEd ? 'inline-flex' : 'none';
       applyEdBtn.disabled = false;
       applyEdBtn.textContent = '🎨 編集画像に反映（差し替え）';
+    }
+    if (src.sourceType === 'editor') {
+      await applyInpaintedToEditor({ keepModalOpen: true });
     }
 
     // 1. 先にステータス表示を消去して上部レイアウトの収縮によるガタつきを防止
@@ -39660,7 +39977,8 @@ async function saveInpaintedToGallery() {
     provider: res.providerId || res.engine,
     model: `${res.modelLabel} (inpaint)`,
     modelId: `${res.modelLabel} (inpaint)`,
-    seed: src.seed,
+    seed: (res.genParams && res.genParams.seed !== undefined && res.genParams.seed !== null) ? res.genParams.seed : src.seed,
+    genParams: res.genParams ? { ...res.genParams, width: res.width || res.genParams.width || 0, height: res.height || res.genParams.height || 0 } : null,
     width: res.width || 0,
     height: res.height || 0,
     filenameBase: res.filenameBase,
@@ -39721,42 +40039,60 @@ async function applyInpaintedToReference() {
   showToast(isStyle ? '画風参照画像を部分修正の結果で更新しました' : 'キャラ固定の参照画像を部分修正の結果で更新しました');
 }
 
-async function applyInpaintedToEditor() {
+async function applyInpaintedToEditor(opts = {}) {
+  const keepModalOpen = !!(opts && opts.keepModalOpen);
   const src = appState.inpaintSource;
   const res = appState.inpaintResult;
   if (!src || src.sourceType !== 'editor' || !res || !res.dataUrl) {
-    showToast('編集画像に反映できる部分修正結果がありません', true);
+    if (!keepModalOpen) showToast('編集画像に反映できる部分修正結果がありません', true);
     return;
   }
   const applyEdBtn = document.getElementById('inpaintApplyEditorBtn');
-  if (applyEdBtn) {
+  if (applyEdBtn && !keepModalOpen) {
     applyEdBtn.disabled = true;
     applyEdBtn.textContent = '適用中…';
   }
   try {
     const img = await loadImage(res.dataUrl);
+    const outW = img.naturalWidth || img.width || res.width || 1024;
+    const outH = img.naturalHeight || img.height || res.height || 1024;
     await loadImageIntoEditor({
       dataUrl: res.dataUrl,
       img,
       editorResult: {
         ...(appState.editorResult || {}),
         dataUrl: res.dataUrl,
-        width: img.naturalWidth || img.width || res.width || 1024,
-        height: img.naturalHeight || img.height || res.height || 1024,
-        provider: res.provider || (appState.editorResult && appState.editorResult.provider) || 'Inpaint',
-        model: res.model || (appState.editorResult && appState.editorResult.model) || 'Inpaint',
+        width: outW,
+        height: outH,
+        provider: res.providerId || res.engineLabel || (appState.editorResult && appState.editorResult.provider) || 'Inpaint',
+        model: res.modelLabel || (appState.editorResult && appState.editorResult.model) || 'Inpaint',
+        genParams: res.genParams ? { ...res.genParams, width: outW, height: outH } : (appState.editorResult && appState.editorResult.genParams) || null,
         createdAt: Date.now()
       },
-      switchToEditor: true
+      preserveBeforeComposite: src.dataUrl ? {
+        dataUrl: src.dataUrl,
+        width: src.width || outW,
+        height: src.height || outH,
+        label: res.usedFaceCropComposite ? '顔切抜合成前' : '部分修正前'
+      } : null,
+      switchToEditor: !keepModalOpen
     });
-    closeInpaintModal();
-    showToast('部分修正の結果を「画像編集」タブに反映しました');
+    if (typeof updateEditorExportAccSummary === 'function') updateEditorExportAccSummary();
+    if (keepModalOpen) {
+      if (applyEdBtn) {
+        applyEdBtn.disabled = false;
+        applyEdBtn.textContent = '✓ 編集画面へ反映済（閉じる）';
+      }
+    } else {
+      closeInpaintModal();
+      showToast(`部分修正の結果を「画像編集」タブに反映しました（${outW}×${outH}px）`);
+    }
   } catch (e) {
     if (applyEdBtn) {
       applyEdBtn.disabled = false;
       applyEdBtn.textContent = '🎨 編集画像に反映（差し替え）';
     }
-    showToast('編集画像への反映に失敗しました: ' + (e.message || e), true);
+    if (!keepModalOpen) showToast('編集画像への反映に失敗しました: ' + (e.message || e), true);
   }
 }
 
@@ -41846,6 +42182,7 @@ async function saveDraftSlotToGallery(idx) {
     provider: g.providerName,
     model: g.modelName,
     seed: slot.seed,
+    genParams: slot.genParams ? { ...slot.genParams } : null,
     hasStyleRef: !!g.hasStyleRef,
     hasSubjectRef: !!g.hasSubjectRef,
     filenameBase: fnBase,
@@ -42710,6 +43047,9 @@ async function persistRefinedResultToStudioAndGallery({ dataUrl, src, resolved, 
     filename: refineFilename,
     runpodGuidance: (pid === 'runpod' && appState.lastRunpodGuidanceInfo) ? appState.lastRunpodGuidanceInfo.value : undefined,
     runpodGuidanceMode: (pid === 'runpod' && appState.lastRunpodGuidanceInfo) ? (appState.lastRunpodGuidanceInfo.isPulid ? 'pulid' : 'normal') : undefined,
+    genParams: (pid === 'runpod' && appState.lastRunpodGenParams)
+      ? { ...appState.lastRunpodGenParams, denoise: mode === 'img2img' ? Number(Number(strength || 0).toFixed(2)) : null, width: img.naturalWidth || img.width || appState.lastRunpodGenParams.width, height: img.naturalHeight || img.height || appState.lastRunpodGenParams.height, actionType: `高解像度清書(${tierLabel})` }
+      : buildGenericGenParamsSnapshot({ provider: AI_PROVIDERS[pid].name, model: `${resolved.model.name} [${tierLabel}]`, seed: pid === 'gemini' ? null : (parseStrictValidSeed(usedSeed) !== null ? parseStrictValidSeed(usedSeed) : parseStrictValidSeed(src.seed)), width: img.naturalWidth || img.width, height: img.naturalHeight || img.height, denoise: mode === 'img2img' ? Number(Number(strength || 0).toFixed(2)) : null, actionType: `高解像度清書(${tierLabel})` }),
     createdAt: nowTs,
     sourceSceneId: null,
     title: refineFilename || ''
@@ -42734,6 +43074,7 @@ async function persistRefinedResultToStudioAndGallery({ dataUrl, src, resolved, 
     provider: genRecord.provider,
     model: genRecord.model,
     seed: genRecord.seed,
+    genParams: genRecord.genParams ? { ...genRecord.genParams } : null,
     refined: true,
     refinedFrom: refinedMeta,
     hasStyleRef: !!src.hasStyleRef,
@@ -50335,9 +50676,19 @@ async function myChar_runEditorComposite() {
 
     const mime = imgPart.mimeType || imgPart.mime_type || 'image/png';
     const outDataUrl = `data:${mime};base64,${imgPart.data}`;
+    if (payload.refCount === 0) {
+      throw new Error('選択中のマイキャラに参照画像が登録されていません。マイキャラ設定から顔写真を1〜4枚登録してください。');
+    }
+    const unchanged = await isDataUrlVisuallyIdentical(baseDataUrl, outDataUrl);
+    if (unchanged) {
+      throw new Error('Gemini NB3 が元画像とほぼ同一の画像を返しました（安全フィルタ等により編集がスキップされた可能性があります）。「🎯 マスク指定で適用（顔周辺切り抜き送信ON）」をお試しください。');
+    }
+
     const outImg = await loadImage(outDataUrl);
     const outW = outImg.naturalWidth || outImg.width || 0;
     const outH = outImg.naturalHeight || outImg.height || 0;
+    const beforeW = (eff && eff.width) || (appState.editorResult && appState.editorResult.width) || outW;
+    const beforeH = (eff && eff.height) || (appState.editorResult && appState.editorResult.height) || outH;
 
     myChar_state.editorResult = {
       dataUrl: outDataUrl,
@@ -50348,6 +50699,8 @@ async function myChar_runEditorComposite() {
       instruction: userInstruction,
       promptText: payload.promptText,
       beforeDataUrl: baseDataUrl,
+      beforeWidth: beforeW,
+      beforeHeight: beforeH,
       saved: false
     };
 
@@ -50355,14 +50708,50 @@ async function myChar_runEditorComposite() {
     const afterEl = document.getElementById('myChar_editorAfterImg');
     if (beforeEl) beforeEl.src = baseDataUrl;
     if (afterEl) afterEl.src = outDataUrl;
-    if (resultArea) resultArea.classList.add('visible');
+    if (resultArea) {
+      resultArea.style.display = '';
+      resultArea.classList.add('visible');
+    }
+
+    // Immediately replace active Editor canvas & export state while preserving pre-composite image for「比較」
+    await loadImageIntoEditor({
+      dataUrl: outDataUrl,
+      img: outImg,
+      editorResult: {
+        ...(appState.editorResult || {}),
+        dataUrl: outDataUrl,
+        width: outW,
+        height: outH,
+        provider: 'Gemini (NB3)',
+        model: `gemini-nano-banana-3 (MyChar:${char.name})`,
+        genParams: buildGenericGenParamsSnapshot({
+          provider: 'Gemini (NB3)',
+          model: `${modelId} (MyChar:${char.name})`,
+          width: outW,
+          height: outH,
+          actionType: `マイキャラ${modeLabel}`
+        }),
+        createdAt: Date.now(),
+        title: `${char.name}_${mode}`
+      },
+      resetMyChar: false,
+      preserveBeforeComposite: {
+        dataUrl: baseDataUrl,
+        width: beforeW,
+        height: beforeH,
+        label: 'マイキャラ合成前'
+      },
+      switchToEditor: false
+    });
+    if (typeof updateEditorExportAccSummary === 'function') updateEditorExportAccSummary();
+
     const unitCost = getOperationUnitCost('nb3', { imageSize: appState.geminiImageSize || '1K' });
     appState.genCount = (Number(appState.genCount) || 0) + 1;
     appState.estCost = (Number(appState.estCost) || 0) + unitCost;
     if (typeof saveMeta === 'function') saveMeta();
     if (typeof updateStatsUI === 'function') updateStatsUI();
-    myChar_setEditorStatus(`完了しました（${outW}×${outH}px）`);
-    showToast(`マイキャラ「${char.name}」の${modeLabel}が完了しました！`);
+    myChar_setEditorStatus(`完了・編集キャンバスに反映しました（${outW}×${outH}px）— 上部「比較」で合成前と切替可`);
+    showToast(`マイキャラ「${char.name}」の${modeLabel}を編集画面に反映しました（${outW}×${outH}px）`);
   } catch (e) {
     const isAborted = Boolean((e && e.isUserCancelled) || abortCtrl.signal.aborted);
     myChar_setEditorStatus('');
@@ -50406,6 +50795,13 @@ async function myChar_applyEditorResultToEditor() {
         createdAt: Date.now(),
         title: `${res.charName}_${res.mode}`
       },
+      resetMyChar: false,
+      preserveBeforeComposite: res.beforeDataUrl ? {
+        dataUrl: res.beforeDataUrl,
+        width: res.beforeWidth || res.width,
+        height: res.beforeHeight || res.height,
+        label: 'マイキャラ合成前'
+      } : null,
       switchToEditor: false
     });
     showToast('合成結果を画像編集キャンバスに適用しました');
@@ -52048,6 +52444,10 @@ function syncInpaintRunpodParamsUI() {
     if (tog) tog.checked = enabled;
     if (rng) { rng.value = String(v); rng.disabled = !enabled; }
     if (num) { num.value = v.toFixed(2); num.disabled = !enabled; }
+    const decBtn = document.getElementById(`inpaintRpLora${i}DecBtn`);
+    const incBtn = document.getElementById(`inpaintRpLora${i}IncBtn`);
+    if (decBtn) decBtn.disabled = !enabled;
+    if (incBtn) incBtn.disabled = !enabled;
   });
   renderRunpodLoraAuxUI();
 
@@ -52510,6 +52910,10 @@ function beauty_syncRunpodParamsUI() {
     if (chk) chk.checked = enabled;
     if (rng) { rng.value = String(v); rng.disabled = !enabled; }
     if (num) { num.value = v.toFixed(2); num.disabled = !enabled; }
+    const decBtn = document.getElementById(`beauty_rpLora${i}DecBtn`);
+    const incBtn = document.getElementById(`beauty_rpLora${i}IncBtn`);
+    if (decBtn) decBtn.disabled = !enabled;
+    if (incBtn) incBtn.disabled = !enabled;
   });
   beauty_syncLoraAuxUI();
 
@@ -53485,12 +53889,31 @@ async function beauty_runRetouchRunPod(baseDataUrl, selectedIds, activeCount, si
     errorPrefix: 'ComfyUI 生成エラー',
     cancelMessage: 'ComfyUI 美顔・スタイル補正を中断しました。'
   });
+  const beautyGenParams = buildRunpodGenParamsSnapshot({
+    steps: Math.max(1, Math.min(60, Math.round(Number(beauty_state.rpSteps) || 25))),
+    guidance: effGuid.value,
+    denoise,
+    loras: loraStrengths,
+    lora1AutoTrigger: beauty_state.rpLora1TriggerEnabled === true,
+    pulidMode: beauty_state.rpPulidEnabled ? 'on' : 'off',
+    pulidActive: !!pulidConfig,
+    pulidWeight: pulidConfig ? pulidConfig.weight : (Number(beauty_state.rpPulidWeight) || 0.85),
+    pulidStartAt: pulidConfig ? pulidConfig.startAt : 0.0,
+    pulidEndAt: pulidConfig ? pulidConfig.endAt : (Number(beauty_state.rpPulidEndAt) || 0.65),
+    pulidGuidance: Number(beauty_state.rpPulidGuidance || effGuid.value),
+    seed,
+    width: dims.width,
+    height: dims.height,
+    actionType: '美顔・スタイル補正'
+  });
+  beauty_state.lastGenParams = beautyGenParams;
   return {
     outDataUrl,
     promptText,
     denoise,
     usedLoraCount: activeLoraCount,
-    usedPulid: !!pulidConfig
+    usedPulid: !!pulidConfig,
+    genParams: beautyGenParams
   };
 }
 
@@ -54173,8 +54596,17 @@ async function beauty_applyToEditor() {
         model: isRunPod
           ? `flux1-dev (Beauty Retouch / Denoise ${Number(beauty_state.lastRunDenoise || 0.42).toFixed(2)})`
           : 'gemini-nano-banana-3 (Beauty Retouch)',
+        genParams: isRunPod && beauty_state.lastGenParams
+          ? { ...beauty_state.lastGenParams, width: img.naturalWidth || img.width || 0, height: img.naturalHeight || img.height || 0 }
+          : buildGenericGenParamsSnapshot({ provider: 'Gemini (NB3)', model: 'gemini-nano-banana-3 (Beauty Retouch)', width: img.naturalWidth || img.width || 0, height: img.naturalHeight || img.height || 0, actionType: '美顔・スタイル補正' }),
         createdAt: Date.now()
       },
+      preserveBeforeComposite: beauty_state.beforeDataUrl ? {
+        dataUrl: beauty_state.beforeDataUrl,
+        width: (beauty_state.beforeImg && (beauty_state.beforeImg.naturalWidth || beauty_state.beforeImg.width)) || img.naturalWidth || img.width || 0,
+        height: (beauty_state.beforeImg && (beauty_state.beforeImg.naturalHeight || beauty_state.beforeImg.height)) || img.naturalHeight || img.height || 0,
+        label: '美顔補正前'
+      } : null,
       switchToEditor: false
     });
     showToast(faceActive
@@ -56071,6 +56503,7 @@ async function runPngRestoreImport() {
         loraSummary: (meta && (meta.lora || meta.loraSummary)) ? String(meta.lora || meta.loraSummary) : '',
         runpodGuidance: (meta && meta.guidance !== undefined && meta.guidance !== null) ? Number(meta.guidance) : null,
         runpodSteps: (meta && meta.steps !== undefined && meta.steps !== null) ? Number(meta.steps) : null,
+        genParams: (meta && meta.genParams && typeof meta.genParams === 'object') ? meta.genParams : null,
         provider: (meta && meta.provider) ? String(meta.provider) : '復元インポート',
         model: (meta && meta.model) ? String(meta.model) : '',
         filename: entry.filename,
@@ -60297,6 +60730,462 @@ function applyPartsAiCleanupProposals() {
   renderPromptVault();
   if (typeof renderPromptSubtractionPanel === 'function') renderPromptSubtractionPanel();
   showToast(`🧹 AI整理を実行しました（削除${counts.deleteCount}件・統合${counts.mergeCount}件・修正${counts.modifyCount}件）`);
+}
+
+
+// ============================================================================
+// V3 UPGRADES: LORA 0.01 STEPPER, GEN_PARAMS RECORD/DISPLAY/RESTORE,
+//              MYCHAR IDENTICAL-CHECK & FACE-CROP COLOR-MATCH FEATHER COMPOSITE
+// ============================================================================
+
+function stepRunpodLoraValue(ctx, idx, delta) {
+  const nIdx = Number(idx);
+  if (![1, 2, 3].includes(nIdx)) return;
+  if (ctx === 'beauty') {
+    if (!beauty_state[`rpLora${nIdx}Enabled`]) return;
+    const cur = clampLoraStrength(beauty_state[`rpLora${nIdx}Strength`], 0.0);
+    const next = clampLoraStrength(Number((cur + Number(delta || 0)).toFixed(2)), 0.0);
+    beauty_state[`rpLora${nIdx}Strength`] = next;
+    if (next > 0 && beauty_state.rpLoraPrevStrengths) beauty_state.rpLoraPrevStrengths[nIdx] = next;
+    const rng = document.getElementById(`beauty_rpLora${nIdx}Range`);
+    const num = document.getElementById(`beauty_rpLora${nIdx}Input`);
+    if (rng) rng.value = next.toFixed(2);
+    if (num) num.value = next.toFixed(2);
+    if (typeof beauty_syncRunpodParamsUI === 'function') beauty_syncRunpodParamsUI();
+    return;
+  }
+  if (!appState[`runpodLora${nIdx}Enabled`]) return;
+  const cur = clampLoraStrength(appState[`runpodLora${nIdx}Strength`], 0.0);
+  const next = clampLoraStrength(Number((cur + Number(delta || 0)).toFixed(2)), 0.0);
+  appState[`runpodLora${nIdx}Strength`] = next;
+  if (typeof _inpaintLoraSavedStrength === 'object' && _inpaintLoraSavedStrength && next > 0) {
+    _inpaintLoraSavedStrength[nIdx] = next;
+  }
+  if (typeof syncRunpodParamInputsUI === 'function') syncRunpodParamInputsUI();
+  if (typeof saveMeta === 'function') saveMeta();
+}
+
+function stepVaultRpLoraWeight(idx, delta) {
+  const el = document.getElementById(`vaultRpLora${idx}Weight`);
+  if (!el) return;
+  const cur = clampLoraStrength(el.value, 0.0);
+  const next = clampLoraStrength(Number((cur + Number(delta || 0)).toFixed(2)), 0.0);
+  el.value = next.toFixed(2);
+  if (typeof updateVaultModalRunpodSummary === 'function') updateVaultModalRunpodSummary();
+}
+
+function buildRunpodGenParamsSnapshot(opts = {}) {
+  const loras = Array.isArray(opts.loras) ? opts.loras : getEffectiveRunpodLoraStrengths(true);
+  const l1 = clampLoraStrength(loras[0] ?? 0, 0);
+  const l2 = clampLoraStrength(loras[1] ?? 0, 0);
+  const l3 = clampLoraStrength(loras[2] ?? 0, 0);
+  const gVal = Number.isFinite(Number(opts.guidance)) ? Number(Number(opts.guidance).toFixed(2)) : Number(Number(appState.runpodGuidance || 2.5).toFixed(2));
+  const stepsVal = Number.isFinite(Number(opts.steps)) ? Math.max(1, Math.min(60, Math.round(Number(opts.steps)))) : (appState.runpodSteps || 25);
+  const denoiseVal = (opts.denoise !== null && opts.denoise !== undefined && Number.isFinite(Number(opts.denoise)))
+    ? Number(Number(opts.denoise).toFixed(2))
+    : null;
+  const pw = Number(myChar_clampPulidWeight(opts.pulidWeight ?? appState.runpodPulidWeight, 0.85).toFixed(2));
+  const ps = Number(Math.max(0, Math.min(1, Number(opts.pulidStartAt ?? appState.runpodPulidStartAt ?? 0.0))).toFixed(2));
+  const pe = Number(Math.max(0, Math.min(1, Number(opts.pulidEndAt ?? appState.runpodPulidEndAt ?? 1.0))).toFixed(2));
+  const pg = Number(myChar_clampPulidGuidance(opts.pulidGuidance ?? appState.runpodPulidGuidance, 2.2).toFixed(1));
+  const seedVal = (opts.seed !== null && opts.seed !== undefined && Number.isFinite(Number(opts.seed))) ? Number(opts.seed) : null;
+
+  return {
+    provider: 'runpod',
+    steps: stepsVal,
+    guidance: gVal,
+    denoise: denoiseVal,
+    lora1: l1,
+    lora2: l2,
+    lora3: l3,
+    lora1AutoTrigger: opts.lora1AutoTrigger !== undefined ? !!opts.lora1AutoTrigger : (appState.runpodLora1TriggerEnabled === true),
+    pulidMode: String(opts.pulidMode || appState.runpodPulidMode || 'auto'),
+    pulidActive: !!opts.pulidActive,
+    pulidWeight: pw,
+    pulidStartAt: ps,
+    pulidEndAt: pe,
+    pulidGuidance: pg,
+    seed: seedVal,
+    width: Number(opts.width) || 0,
+    height: Number(opts.height) || 0,
+    actionType: String(opts.actionType || '通常生成')
+  };
+}
+
+function buildGenericGenParamsSnapshot(opts = {}) {
+  const denoiseVal = (opts.denoise !== null && opts.denoise !== undefined && Number.isFinite(Number(opts.denoise)))
+    ? Number(Number(opts.denoise).toFixed(2))
+    : null;
+  const seedVal = (opts.seed !== null && opts.seed !== undefined && Number.isFinite(Number(opts.seed))) ? Number(opts.seed) : null;
+  return {
+    provider: String(opts.provider || 'unknown'),
+    model: String(opts.model || ''),
+    denoise: denoiseVal,
+    seed: seedVal,
+    width: Number(opts.width) || 0,
+    height: Number(opts.height) || 0,
+    actionType: String(opts.actionType || '通常生成')
+  };
+}
+
+function formatGenParamsBadgesHtml(gp, fallbackScene = null) {
+  if (!gp || typeof gp !== 'object') {
+    return `<div class="gen-params-card-head"><span>⚙️ 生成パラメータ記録</span></div><div class="gen-params-badges"><span class="gen-param-chip is-empty">設定記録なし（旧データ）</span></div>`;
+  }
+  const chips = [];
+  const fmtLora = (v) => {
+    const n = clampLoraStrength(v, 0);
+    return n > 0 ? n.toFixed(2) : 'OFF';
+  };
+  if (gp.provider === 'runpod') {
+    const gStr = Number.isFinite(Number(gp.guidance)) ? Number(gp.guidance).toFixed(1) : '2.5';
+    const stepsStr = gp.steps || 25;
+    const denoisePart = (gp.denoise !== null && gp.denoise !== undefined) ? ` / Denoise:${Number(gp.denoise).toFixed(2)}` : '';
+    const trigStr = gp.lora1AutoTrigger ? 'ON' : 'OFF';
+    chips.push(`<span class="gen-param-chip is-runpod">G:${gStr} / Steps:${stepsStr}${denoisePart}</span>`);
+    chips.push(`<span class="gen-param-chip is-runpod">LoRA ${fmtLora(gp.lora1)}・${fmtLora(gp.lora2)}・${fmtLora(gp.lora3)} / 1段トリガー${trigStr}</span>`);
+    const pState = gp.pulidActive ? 'ON' : 'OFF';
+    const pw = Number(gp.pulidWeight ?? 0.85).toFixed(2);
+    const ps = Number(gp.pulidStartAt ?? 0).toFixed(2);
+    const pe = Number(gp.pulidEndAt ?? 1).toFixed(2);
+    const pg = Number(gp.pulidGuidance ?? 2.2).toFixed(1);
+    chips.push(`<span class="gen-param-chip is-pulid">PuLID ${pState} (W:${pw} / ${ps}-${pe} / PG:${pg})</span>`);
+  } else {
+    const provLabel = [gp.provider, gp.model].filter(Boolean).join(' / ');
+    if (provLabel) chips.push(`<span class="gen-param-chip">${escapeHtml(provLabel)}</span>`);
+    if (gp.denoise !== null && gp.denoise !== undefined) {
+      chips.push(`<span class="gen-param-chip">Denoise:${Number(gp.denoise).toFixed(2)}</span>`);
+    }
+  }
+  if (gp.seed !== null && gp.seed !== undefined) {
+    chips.push(`<span class="gen-param-chip is-seed">Seed: ${escapeHtml(String(gp.seed))}</span>`);
+  }
+  const w = gp.width || (fallbackScene && fallbackScene.width) || 0;
+  const h = gp.height || (fallbackScene && fallbackScene.height) || 0;
+  if (w > 0 && h > 0) {
+    chips.push(`<span class="gen-param-chip">${w}×${h}</span>`);
+  }
+  const actLabel = gp.actionType ? `（${escapeHtml(gp.actionType)}）` : '';
+  return `<div class="gen-params-card-head"><span>⚙️ 生成パラメータ記録${actLabel}</span></div><div class="gen-params-badges">${chips.join('')}</div>`;
+}
+
+function restoreGenParamsToStudio(gp, opts = {}) {
+  if (!gp || gp.provider !== 'runpod') return false;
+  if (Number.isFinite(Number(gp.steps))) {
+    appState.runpodSteps = Math.max(1, Math.min(60, Math.round(Number(gp.steps))));
+  }
+  if (Number.isFinite(Number(gp.guidance))) {
+    appState.runpodGuidance = Math.max(1.0, Math.min(15.0, Number(Number(gp.guidance).toFixed(2))));
+  }
+  [1, 2, 3].forEach(i => {
+    const val = clampLoraStrength(gp[`lora${i}`] ?? 0, 0);
+    appState[`runpodLora${i}Enabled`] = val > 0;
+    appState[`runpodLora${i}Strength`] = val;
+  });
+  appState.runpodLora1TriggerEnabled = !!gp.lora1AutoTrigger;
+  // IMPORTANT: Never overwrite appState.runpodPulidMode (ON/OFF/Auto) per spec; only restore numeric PuLID params
+  if (Number.isFinite(Number(gp.pulidWeight))) {
+    appState.runpodPulidWeight = myChar_clampPulidWeight(gp.pulidWeight, 0.85);
+  }
+  if (Number.isFinite(Number(gp.pulidStartAt))) {
+    appState.runpodPulidStartAt = Number(Math.max(0, Math.min(1, Number(gp.pulidStartAt))).toFixed(2));
+  }
+  if (Number.isFinite(Number(gp.pulidEndAt))) {
+    appState.runpodPulidEndAt = Number(Math.max(0, Math.min(1, Number(gp.pulidEndAt))).toFixed(2));
+  }
+  if (Number.isFinite(Number(gp.pulidGuidance))) {
+    appState.runpodPulidGuidance = myChar_clampPulidGuidance(gp.pulidGuidance, 2.2);
+  }
+  if (typeof syncRunpodParamInputsUI === 'function') syncRunpodParamInputsUI();
+  if (typeof saveMeta === 'function') saveMeta();
+  if (opts.switchToStudio && typeof switchView === 'function') switchView('studio');
+  if (opts.openAcc) {
+    const acc = document.getElementById('studioRunpodParamsAcc');
+    if (acc && !acc.classList.contains('is-open')) {
+      acc.classList.add('is-open');
+      if (typeof syncSharedRunpodPanelUI === 'function') syncSharedRunpodPanelUI('studioRp', 'studio');
+    }
+  }
+  if (!opts.silent) {
+    showToast('RunPod設定（Steps / Guidance / LoRA / PuLID数値）をスタジオへ復元しました ※PuLID ON/OFF維持');
+  }
+  return true;
+}
+
+async function isDataUrlVisuallyIdentical(dataUrlA, dataUrlB) {
+  if (!dataUrlA || !dataUrlB) return false;
+  if (dataUrlA === dataUrlB) return true;
+  try {
+    const [imgA, imgB] = await Promise.all([loadImage(dataUrlA), loadImage(dataUrlB)]);
+    const sz = 32;
+    const cA = document.createElement('canvas');
+    const cB = document.createElement('canvas');
+    cA.width = cB.width = sz;
+    cA.height = cB.height = sz;
+    const ctxA = cA.getContext('2d', { willReadFrequently: true });
+    const ctxB = cB.getContext('2d', { willReadFrequently: true });
+    ctxA.drawImage(imgA, 0, 0, sz, sz);
+    ctxB.drawImage(imgB, 0, 0, sz, sz);
+    const dA = ctxA.getImageData(0, 0, sz, sz).data;
+    const dB = ctxB.getImageData(0, 0, sz, sz).data;
+    let sumDiff = 0;
+    const n = sz * sz * 3;
+    for (let i = 0; i < dA.length; i += 4) {
+      sumDiff += Math.abs(dA[i] - dB[i]) + Math.abs(dA[i + 1] - dB[i + 1]) + Math.abs(dA[i + 2] - dB[i + 2]);
+    }
+    releaseCanvas(cA);
+    releaseCanvas(cB);
+    return (sumDiff / n) < 0.8;
+  } catch (_) {
+    return false;
+  }
+}
+
+function onInpaintFaceCropChange(checked) {
+  appState.inpaintFaceCrop = !!checked;
+}
+
+function computeMaskBoundingBoxFromCanvas(maskCanvas) {
+  const w = maskCanvas.width;
+  const h = maskCanvas.height;
+  const ctx = maskCanvas.getContext('2d', { willReadFrequently: true });
+  const data = ctx.getImageData(0, 0, w, h).data;
+  let minX = w, minY = h, maxX = -1, maxY = -1;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const idx = (y * w + x) * 4;
+      if (data[idx] > 128 || data[idx + 3] > 128) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < minX || maxY < minY) return null;
+  return { minX, minY, maxX, maxY, width: maxX - minX + 1, height: maxY - minY + 1 };
+}
+
+function computeAsymmetricFaceCropRect(maskBox, imgW, imgH) {
+  // Asymmetric crop: top/left/right ~40% of mask width (hair/lighting), bottom ~18% (avoid chest/outfit)
+  const marginTop = Math.round(maskBox.width * 0.40);
+  const marginSide = Math.round(maskBox.width * 0.40);
+  const marginBottom = Math.round(maskBox.width * 0.18);
+  let x1 = Math.max(0, maskBox.minX - marginSide);
+  let y1 = Math.max(0, maskBox.minY - marginTop);
+  let x2 = Math.min(imgW, maskBox.maxX + 1 + marginSide);
+  let y2 = Math.min(imgH, maskBox.maxY + 1 + marginBottom);
+  // Ensure minimum 64px dimensions if image permits
+  const minSide = Math.min(64, imgW, imgH);
+  if (x2 - x1 < minSide) {
+    const cx = Math.round((x1 + x2) / 2);
+    x1 = Math.max(0, Math.min(imgW - minSide, cx - Math.round(minSide / 2)));
+    x2 = Math.min(imgW, x1 + minSide);
+  }
+  if (y2 - y1 < minSide) {
+    const cy = Math.round((y1 + y2) / 2);
+    y1 = Math.max(0, Math.min(imgH - minSide, cy - Math.round(minSide / 2)));
+    y2 = Math.min(imgH, y1 + minSide);
+  }
+  return { x: x1, y: y1, w: Math.max(1, x2 - x1), h: Math.max(1, y2 - y1) };
+}
+
+function applyBoundaryColorMatch(origRgba, genRgba, maskAlphaBytes, w, h) {
+  // Sample immediate outer boundary ring (pixels with maskAlpha === 0 near maskAlpha > 10)
+  const ringDist = Math.max(4, Math.min(12, Math.round(Math.min(w, h) * 0.025)));
+  const isNearMask = new Uint8Array(w * h);
+  // Fast separable 1D dilation of mask > 10
+  const horiz = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) {
+    const row = y * w;
+    let lastMask = -999999;
+    for (let x = 0; x < w; x++) {
+      if (maskAlphaBytes[row + x] > 10) lastMask = x;
+      if (x - lastMask <= ringDist) horiz[row + x] = 1;
+    }
+    lastMask = 999999;
+    for (let x = w - 1; x >= 0; x--) {
+      if (maskAlphaBytes[row + x] > 10) lastMask = x;
+      if (lastMask - x <= ringDist) horiz[row + x] = 1;
+    }
+  }
+  for (let x = 0; x < w; x++) {
+    let lastMask = -999999;
+    for (let y = 0; y < h; y++) {
+      if (horiz[y * w + x]) lastMask = y;
+      if (y - lastMask <= ringDist) isNearMask[y * w + x] = 1;
+    }
+    lastMask = 999999;
+    for (let y = h - 1; y >= 0; y--) {
+      if (horiz[y * w + x]) lastMask = y;
+      if (lastMask - y <= ringDist) isNearMask[y * w + x] = 1;
+    }
+  }
+
+  let cnt = 0;
+  const sumO = [0, 0, 0], sumG = [0, 0, 0];
+  const sqO = [0, 0, 0], sqG = [0, 0, 0];
+  for (let p = 0; p < w * h; p++) {
+    if (isNearMask[p] && maskAlphaBytes[p] === 0) {
+      const idx = p * 4;
+      for (let c = 0; c < 3; c++) {
+        const ov = origRgba[idx + c];
+        const gv = genRgba[idx + c];
+        sumO[c] += ov; sumG[c] += gv;
+        sqO[c] += ov * ov; sqG[c] += gv * gv;
+      }
+      cnt++;
+    }
+  }
+  if (cnt < 30) return { applied: false, gain: [1, 1, 1], offset: [0, 0, 0], sampleCount: cnt };
+
+  const gain = [1, 1, 1];
+  const offset = [0, 0, 0];
+  for (let c = 0; c < 3; c++) {
+    const meanO = sumO[c] / cnt;
+    const meanG = sumG[c] / cnt;
+    const varO = Math.max(1, (sqO[c] / cnt) - meanO * meanO);
+    const varG = Math.max(1, (sqG[c] / cnt) - meanG * meanG);
+    const stdO = Math.sqrt(varO);
+    const stdG = Math.sqrt(varG);
+    // Safe-clamped gain & offset so colors match seamlessly without extreme cast
+    const rawGain = stdG > 3 ? (stdO / stdG) : 1.0;
+    const g = Math.max(0.86, Math.min(1.16, 1.0 + (rawGain - 1.0) * 0.65));
+    const rawOff = meanO - meanG * g;
+    const off = Math.max(-24, Math.min(24, rawOff * 0.85));
+    gain[c] = g;
+    offset[c] = off;
+  }
+
+  for (let p = 0; p < w * h; p++) {
+    const idx = p * 4;
+    for (let c = 0; c < 3; c++) {
+      const v = Math.round(genRgba[idx + c] * gain[c] + offset[c]);
+      genRgba[idx + c] = v < 0 ? 0 : (v > 255 ? 255 : v);
+    }
+  }
+  return { applied: true, gain, offset, sampleCount: cnt };
+}
+
+async function runGeminiFaceCropInpaint(sourceDataUrl, painter, promptText, onStatus, signal = null) {
+  const apiKey = (getActiveApiKey('gemini') || appState.geminiApiKey || '').trim();
+  if (!apiKey) throw new Error('設定画面で Gemini APIキーを登録してください。');
+  const modelId = appState.geminiModelId || 'gemini-nano-banana-3';
+  const origImg = await loadImage(sourceDataUrl);
+  const imgW = origImg.naturalWidth || origImg.width;
+  const imgH = origImg.naturalHeight || origImg.height;
+
+  // Step 1: Compute mask bounding box on full-res coordinate space
+  if (onStatus) onStatus('顔周辺のマスク範囲を解析し、非対称クロップを作成中…');
+  const rawMaskCanvas = painter.exportFeatheredAlphaMaskCanvas(0);
+  const fullMaskCanvas = document.createElement('canvas');
+  fullMaskCanvas.width = imgW;
+  fullMaskCanvas.height = imgH;
+  const fmCtx = fullMaskCanvas.getContext('2d', { willReadFrequently: true });
+  fmCtx.drawImage(rawMaskCanvas, 0, 0, imgW, imgH);
+  releaseCanvas(rawMaskCanvas);
+
+  const maskBox = computeMaskBoundingBoxFromCanvas(fullMaskCanvas);
+  releaseCanvas(fullMaskCanvas);
+  if (!maskBox) {
+    throw new Error('マスクが検出できませんでした。赤いブラシで顔周辺を塗ってから実行してください。');
+  }
+
+  const cropRect = computeAsymmetricFaceCropRect(maskBox, imgW, imgH);
+  // Create cropped source image and cropped binary mask
+  const cropCanvas = document.createElement('canvas');
+  cropCanvas.width = cropRect.w;
+  cropCanvas.height = cropRect.h;
+  const cropCtx = cropCanvas.getContext('2d', { willReadFrequently: true });
+  cropCtx.drawImage(origImg, cropRect.x, cropRect.y, cropRect.w, cropRect.h, 0, 0, cropRect.w, cropRect.h);
+  const cropDataUrl = cropCanvas.toDataURL('image/png');
+
+  // Build cropped binary mask
+  const fullBinImg = await loadImage(painter.exportBinaryMaskDataUrl());
+  const cropMaskCanvas = document.createElement('canvas');
+  cropMaskCanvas.width = cropRect.w;
+  cropMaskCanvas.height = cropRect.h;
+  const cmCtx = cropMaskCanvas.getContext('2d');
+  cmCtx.drawImage(fullBinImg, cropRect.x, cropRect.y, cropRect.w, cropRect.h, 0, 0, cropRect.w, cropRect.h);
+  const cropMaskDataUrl = cropMaskCanvas.toDataURL('image/png');
+  releaseCanvas(cropMaskCanvas);
+
+  // Step 2: Send cropped portrait + MyChar refs (if selected) to Gemini NB3
+  const faceCropHint = [
+    'IMPORTANT: This image is a tight portrait crop around the head and face.',
+    'Preserve the exact lighting direction, color temperature, skin tone, hair flow, neck contour, and background inside this crop.',
+    'Replace ONLY the face/head inside the masked region seamlessly with zero seams, halos, or color shifts.'
+  ].join(' ');
+  const combinedPrompt = promptText ? `${faceCropHint}\n${promptText}` : faceCropHint;
+
+  if (onStatus) onStatus(`顔周辺クロップ (${cropRect.w}×${cropRect.h}px) を Gemini NB3 へ送信中…`);
+  const nb3Out = await runGeminiInpaint(cropDataUrl, cropMaskDataUrl, combinedPrompt, onStatus, signal);
+
+  const cropUnchanged = await isDataUrlVisuallyIdentical(cropDataUrl, nb3Out.dataUrl);
+  if (cropUnchanged) {
+    releaseCanvas(cropCanvas);
+    throw new Error('Gemini NB3 がクロップ元画像とほぼ同一の画像を返しました。マスク範囲や修正指示を調整して再試行してください。');
+  }
+
+  // Step 3: Resize NB3 output back to cropRect and auto color-match against outer boundary ring
+  if (onStatus) onStatus('境界周辺の自動色合わせ（カラーマッチ）＆元解像度フェザー合成中…');
+  const genCropImg = await loadImage(nb3Out.dataUrl);
+  const genCropCanvas = document.createElement('canvas');
+  genCropCanvas.width = cropRect.w;
+  genCropCanvas.height = cropRect.h;
+  const gcCtx = genCropCanvas.getContext('2d', { willReadFrequently: true });
+  gcCtx.imageSmoothingEnabled = true;
+  gcCtx.imageSmoothingQuality = 'high';
+  drawImageCenterCover(gcCtx, genCropImg, cropRect.w, cropRect.h);
+
+  // Prepare feathered mask on full resolution
+  const featherPx = Math.max(4, Math.min(14, Math.round(maskBox.width * 0.045)));
+  const rawFeatheredMask = painter.exportFeatheredAlphaMaskCanvas(featherPx);
+  const fullFeatherCanvas = document.createElement('canvas');
+  fullFeatherCanvas.width = imgW;
+  fullFeatherCanvas.height = imgH;
+  const ffCtx = fullFeatherCanvas.getContext('2d', { willReadFrequently: true });
+  ffCtx.imageSmoothingEnabled = true;
+  ffCtx.imageSmoothingQuality = 'high';
+  ffCtx.drawImage(rawFeatheredMask, 0, 0, imgW, imgH);
+  releaseCanvas(rawFeatheredMask);
+
+  // Extract crop-aligned mask alpha bytes for color match
+  const cropMaskAlphaData = ffCtx.getImageData(cropRect.x, cropRect.y, cropRect.w, cropRect.h).data;
+  const maskAlphaBytes = new Uint8Array(cropRect.w * cropRect.h);
+  for (let p = 0; p < maskAlphaBytes.length; p++) {
+    maskAlphaBytes[p] = cropMaskAlphaData[p * 4 + 3];
+  }
+
+  const origCropImgData = cropCtx.getImageData(0, 0, cropRect.w, cropRect.h);
+  const genCropImgData = gcCtx.getImageData(0, 0, cropRect.w, cropRect.h);
+  applyBoundaryColorMatch(origCropImgData.data, genCropImgData.data, maskAlphaBytes, cropRect.w, cropRect.h);
+  gcCtx.putImageData(genCropImgData, 0, 0);
+
+  // Step 4: Composite color-matched crop onto full-res original image strictly inside feathered mask
+  const finalCanvas = document.createElement('canvas');
+  finalCanvas.width = imgW;
+  finalCanvas.height = imgH;
+  const finalCtx = finalCanvas.getContext('2d', { willReadFrequently: true });
+  finalCtx.drawImage(origImg, 0, 0, imgW, imgH);
+
+  const finalCropImgData = finalCtx.getImageData(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+  const outCropImgData = finalCtx.createImageData(cropRect.w, cropRect.h);
+  blendInpaintPixelsLinear(origCropImgData.data, genCropImgData.data, cropMaskAlphaData, outCropImgData.data);
+  // Copy blended crop strictly into cropRect on full-res canvas (everything outside cropRect untouched!)
+  finalCtx.putImageData(outCropImgData, cropRect.x, cropRect.y);
+  const compositedDataUrl = finalCanvas.toDataURL('image/png');
+
+  releaseCanvas(cropCanvas);
+  releaseCanvas(genCropCanvas);
+  releaseCanvas(fullFeatherCanvas);
+  releaseCanvas(finalCanvas);
+
+  return {
+    ...nb3Out,
+    dataUrl: compositedDataUrl,
+    engineLabel: `${nb3Out.engineLabel || 'Gemini NB3'} (顔切抜・色合わせフェザー合成)`
+  };
 }
 
 </script>
