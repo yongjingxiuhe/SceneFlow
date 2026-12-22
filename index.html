@@ -11853,6 +11853,22 @@ body.modal-scroll-locked {
   max-height: 180px;
   overflow-y: auto;
 }
+.mode-decomposed-priority-badge {
+  display: none;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  white-space: nowrap;
+}
+.mode-decomposed-priority-badge.is-visible {
+  display: inline-flex;
+}
 .en-override-skip-badge {
   display: none;
   align-items: center;
@@ -12546,7 +12562,10 @@ body.modal-scroll-locked {
             <h2 style="margin:0; font-size:1.02rem; font-weight:800;">🧩 パーツ庫（再利用パーツ）</h2>
             <span id="partsVaultCountBadge" class="meta-badge">0件</span>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="openPartsVaultEditModal(null)">＋ 新規パーツ登録</button>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="importDefaultPartsBtn" class="btn btn-outline btn-sm" onclick="importDefaultPartsToVault()" title="パンフォーカス・レンズ・構図・光・フィルム質感などの定番パーツを重複なしで取り込みます">＋ 定番パーツを取込</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openPartsVaultEditModal(null)">＋ 新規パーツ登録</button>
+          </div>
         </div>
         <div class="vault-toolbar">
           <div class="search-box">
@@ -12692,6 +12711,7 @@ body.modal-scroll-locked {
               <span class="studio-acc-caret">▾</span>
               <span class="studio-acc-title">表現モード</span>
               <span id="studioSum-mode" class="studio-acc-summary">写真高精細</span>
+              <span id="modeDecomposedPriorityBadge" class="mode-decomposed-priority-badge" title="保管庫の分解パーツと重複しないよう表現モード定型文の自動付与をOFFにしています（表現モードを選び直すか引き算パネルで「＋ 戻す」を押すと再適用されます）">🧩 分解パーツ優先（定型文OFF）</span>
               <span class="en-override-skip-badge" data-en-skip-badge>英語確認欄を優先中（直接生成時はスキップ）</span>
             </div>
           </div>
@@ -12922,90 +12942,6 @@ body.modal-scroll-locked {
           <div id="myChar_studioNotice" class="myChar_notice">※複数枚顔参照はNano Banana 3選択時に有効です（他モデルでは外見プロファイルのみ反映）</div>
         </div>
 
-        <!-- Section 5: プリセットチップ -->
-        <div id="studioSec-chips" class="studio-acc-sec">
-          <div class="studio-acc-head" onclick="toggleStudioSection('chips')">
-            <div class="studio-acc-left">
-              <span class="studio-acc-caret">▾</span>
-              <span class="studio-acc-title">プリセットチップ</span>
-              <span id="studioSum-chips" class="studio-acc-summary">未選択</span>
-              <span class="en-override-skip-badge" data-en-skip-badge>英語確認欄を優先中（直接生成時はスキップ）</span>
-            </div>
-            <div class="chips-head-actions" onclick="event.stopPropagation()">
-              <button type="button" id="autoSelectChipsHeaderBtn" class="btn btn-secondary btn-xs" onclick="autoSelectOptimalPresetChips()" title="プロンプト内容から最適なプリセットチップをAIが自動選択">🪄 自動選択</button>
-              <button type="button" class="btn btn-outline btn-xs" onclick="clearAllStudioChips()">全解除</button>
-            </div>
-          </div>
-          <div class="studio-acc-body">
-            <div class="tier-role-subtitle">人物・背景・光・構図を足し算で追加</div>
-            <div id="chipsContainer">
-              <div id="chipSec-portraits" class="chip-cat-section">
-                <div class="chip-cat-head" onclick="toggleChipSection('portraits')">
-                  <button type="button" class="chip-cat-toggle">
-                    <span class="chip-cat-caret">▾</span>
-                    <span>人物シチュエーション</span>
-                    <span id="chipCount-portraits" class="chip-cat-count" style="display:none;"></span>
-                  </button>
-                  <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); openAddChipModal('portraits')">＋ 追加</button>
-                </div>
-                <div class="chip-list-wrap"><div class="chip-list" id="portraitChips"></div></div>
-              </div>
-
-              <div id="chipSec-landscapes" class="chip-cat-section">
-                <div class="chip-cat-head" onclick="toggleChipSection('landscapes')">
-                  <button type="button" class="chip-cat-toggle">
-                    <span class="chip-cat-caret">▾</span>
-                    <span>風景シチュエーション</span>
-                    <span id="chipCount-landscapes" class="chip-cat-count" style="display:none;"></span>
-                  </button>
-                  <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); openAddChipModal('landscapes')">＋ 追加</button>
-                </div>
-                <div class="chip-list-wrap"><div class="chip-list" id="landscapeChips"></div></div>
-              </div>
-
-              <div id="chipSec-objects" class="chip-cat-section">
-                <div class="chip-cat-head" onclick="toggleChipSection('objects')">
-                  <button type="button" class="chip-cat-toggle">
-                    <span class="chip-cat-caret">▾</span>
-                    <span>物の状態シチュエーション（複数選択可）</span>
-                    <span id="chipCount-objects" class="chip-cat-count" style="display:none;"></span>
-                  </button>
-                  <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); openAddChipModal('objects')">＋ 追加</button>
-                </div>
-                <div class="chip-list-wrap"><div class="chip-list" id="objectChips"></div></div>
-              </div>
-
-              <div id="chipSec-cameras" class="chip-cat-section">
-                <div class="chip-cat-head" onclick="toggleChipSection('cameras')">
-                  <button type="button" class="chip-cat-toggle">
-                    <span class="chip-cat-caret">▾</span>
-                    <span>カメラ・光ディテール（複数選択可）</span>
-                    <span id="chipCount-cameras" class="chip-cat-count" style="display:none;"></span>
-                  </button>
-                  <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); openAddChipModal('cameras')">＋ 追加</button>
-                </div>
-                <div class="chip-list-wrap"><div class="chip-list" id="cameraChips"></div></div>
-              </div>
-
-              <div id="chipSec-compositions" class="chip-cat-section" style="margin-bottom:0;">
-                <div class="chip-cat-head" onclick="toggleChipSection('compositions')">
-                  <button type="button" class="chip-cat-toggle">
-                    <span class="chip-cat-caret">▾</span>
-                    <span>構図・フレーミング（複数選択可）</span>
-                    <span id="chipCount-compositions" class="chip-cat-count" style="display:none;"></span>
-                  </button>
-                  <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); openAddChipModal('compositions')">＋ 追加</button>
-                </div>
-                <div class="chip-list-wrap"><div class="chip-list" id="compositionChips"></div></div>
-              </div>
-            </div>
-            <details id="chipsOptDetailBar" class="studio-opt-detail-bar" style="display:none;"></details>
-            <div class="chips-footer-bar">
-              <span class="chips-footer-hint">不要なチップを整理したい場合</span>
-              <button type="button" id="toggleChipEditBtn" class="btn btn-outline btn-xs" onclick="toggleChipEditMode()">削除モード</button>
-            </div>
-          </div>
-        </div>
 
         <!-- Section 5.5: プリセット・レシピ（プロンプト＋設定一括適用） -->
         <div id="studioSec-recipe" class="studio-acc-sec">
@@ -13064,9 +13000,6 @@ body.modal-scroll-locked {
                 <button type="button" id="optimizePromptBtn" class="btn btn-secondary btn-xs" onclick="optimizePromptToEnglish()" title="Gemini APIで選択中プロバイダに最適な英語プロンプト＋英語ファイル名を生成">
                   ✨ 最適化して英語化
                 </button>
-                <button type="button" id="autoSelectChipsBtn" class="btn btn-outline btn-xs" onclick="autoSelectOptimalPresetChips()" title="手動で押した時だけ、入力プロンプトに合うプリセットチップ（2〜5個）をAIが自動選択します（保管庫の分解済みパーツ適用時は自動選択しません）">
-                  🪄 最適チップ自動選択
-                </button>
                 <button type="button" id="lingoFlowTranslateBtn" class="btn btn-accent btn-xs" onclick="openInLingoFlow()" title="LingoFlowを新しいタブで開いて英語翻訳（テキスト自動受け渡し）">
                   🌐 LingoFlow で翻訳
                 </button>
@@ -13077,7 +13010,6 @@ body.modal-scroll-locked {
                 <button type="button" id="toggleEnOptBoxBtn" class="btn btn-outline btn-xs" onclick="toggleEnglishPromptBox()">英語確認欄を開く</button>
               </div>
             </div>
-            <div class="auto-select-chips-note">※保管庫の分解済みパーツ適用時は重複防止のためプリセットチップを自動選択せず分解パーツを優先します。「🪄 最適チップ自動選択」は押した時だけ手動で動作します。</div>
 
             <div id="englishPromptBoxWrap" class="en-opt-box collapsed">
               <div class="en-opt-box-head" onclick="toggleEnglishPromptBox()">
@@ -13169,18 +13101,6 @@ body.modal-scroll-locked {
               <details id="nb3VeOptDetailBar" class="studio-opt-detail-bar" style="display:none;"></details>
             </div>
 
-            <div id="fluxRealismBar" class="prompt-opt-bar is-flux" aria-label="FLUX 写実・ピント補正">
-              <div class="prompt-opt-bar-row" style="flex-wrap:wrap; gap:6px;">
-                <span class="prompt-opt-bar-label" style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">📷 写実・ピント補正<span class="en-override-skip-badge" data-en-skip-badge>英語確認欄を優先中（直接生成時はスキップ）</span></span>
-                <div id="fluxRealismSeg" class="prompt-opt-seg" role="radiogroup" aria-label="写実・ピント補正">
-                  <button type="button" class="prompt-opt-seg-btn active" data-flux-rm="off" onclick="selectFluxRealismMode('off')">OFF</button>
-                  <button type="button" class="prompt-opt-seg-btn" data-flux-rm="raw" onclick="selectFluxRealismMode('raw')">生写真質感</button>
-                  <button type="button" class="prompt-opt-seg-btn" data-flux-rm="panfocus" onclick="selectFluxRealismMode('panfocus')">パンフォーカス</button>
-                </div>
-              </div>
-              <div id="fluxRealismHint" class="prompt-opt-bar-hint">OFF：従来のFLUX自然言語変換そのまま（LoRAトリガー維持）</div>
-              <details id="fluxRmOptDetailBar" class="studio-opt-detail-bar" style="display:none;"></details>
-            </div>
 
             <div id="studioRunpodTriggerBar" class="runpod-trigger-bar is-hidden" aria-live="polite">
               <span class="runpod-trigger-bar-label">🏷️ RunPod LoRA 自動トリガー:</span>
@@ -15240,11 +15160,6 @@ body.modal-scroll-locked {
           <span id="dismissedTipsCountBadge" style="font-size:0.72rem; color:var(--text-muted);">非表示中: 0件</span>
         </div>
 
-        <h3><span>プリセットチップの初期化</span></h3>
-        <button type="button" class="btn btn-outline btn-sm" style="margin-bottom:18px;" onclick="confirmAction('プリセットチップ（人物・風景・物の状態・カメラ）をすべて初期状態に戻しますか？', resetAllChipsToDefault)">
-          チップをデフォルトに戻す
-        </button>
-
         <h3><span>スタジオドラフト・ギャラリー管理</span></h3>
         <div id="storageQuotaBox" style="display:none; margin-bottom:12px; padding:10px 12px; border-radius:10px; background:rgba(15,23,42,0.55); border:1px solid rgba(255,255,255,0.08);">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:0.74rem; margin-bottom:6px;">
@@ -16259,16 +16174,16 @@ body.modal-scroll-locked {
         </div>
       </div>
 
-      <!-- 2. Studio Style Tag & Preset Chips -->
+      <!-- 2. Studio Style Tag -->
       <div class="tweak-section-box">
         <div class="tweak-section-head">
-          <span class="tweak-section-title">2. スタジオのスタイルタグ・プリセットチップ反映</span>
-          <button type="button" class="btn btn-xs btn-secondary" onclick="returnToStudioForTweakSettings()">🎛️ スタジオに戻ってチップ・タグを調整</button>
+          <span class="tweak-section-title">2. スタジオのスタイルタグ反映</span>
+          <button type="button" class="btn btn-xs btn-secondary" onclick="returnToStudioForTweakSettings()">🎛️ スタジオに戻ってスタイルタグを調整</button>
         </div>
         <div id="tweakStudioTagsPreview" class="tweak-tags-preview"></div>
         <label style="display:flex; align-items:center; gap:8px; font-size:0.74rem; color:#cbd5e1; cursor:pointer; margin-top:2px;">
           <input type="checkbox" id="tweakApplyStudioSettingsToggle" checked onchange="syncTweakDraftState()">
-          <span>現在のスタジオのスタイルタグ・プリセットチップ変更を反映する</span>
+          <span>現在のスタジオのスタイルタグ変更を反映する</span>
         </label>
       </div>
 
@@ -16477,9 +16392,6 @@ body.modal-scroll-locked {
         </div>
       </div>
 
-      <div id="inpaintPanfocusNotice" class="inpaint-panfocus-notice" role="status" aria-live="polite">
-        ⚠️ 写実・ピント補正が「パンフォーカス」に設定されていますが、部分修正（Inpaint）では元画像の被写界深度・背景ボケとの不整合を防ぐため自動適用をスキップします。
-      </div>
       <div id="inpaintRunpodParamsWrap" style="display:none;">
         <div id="inpaintRunpodParamsAcc" class="inpaint-rp-acc">
           <div class="inpaint-rp-acc-head" onclick="toggleInpaintRunpodParamsAcc()">
@@ -23228,28 +23140,10 @@ function updatePromptEnhancementControlsUI() {
     }
   }
 
-  const fluxBar = document.getElementById('fluxRealismBar');
-  if (fluxBar) {
-    fluxBar.classList.toggle('is-visible', isFlux);
-    const fm = getFluxRealismMode();
-    fluxBar.querySelectorAll('#fluxRealismSeg .prompt-opt-seg-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.fluxRm === fm);
-    });
-    const hint = document.getElementById('fluxRealismHint');
-    if (hint) {
-      const baseDesc = fm === 'off'
-        ? 'OFF：従来のFLUX自然言語変換そのまま（LoRAトリガー維持）'
-        : (fm === 'panfocus'
-          ? 'パンフォーカス：生写真質感＋f/8・深い被写界深度で背景までくっきり（ボケ指定時はユーザー優先／部分修正時は自動スキップ）'
-          : '生写真質感：プラスチック肌を抑え、自然な毛穴・フィルム粒状感・自然な光を付与');
-      hint.textContent = isProtected ? `${baseDesc} / 🔒 英語プロンプト保護中（切替しても上書きしません）` : baseDesc;
-    }
-  }
-
-  const inpaintNotice = document.getElementById('inpaintPanfocusNotice');
-  if (inpaintNotice) {
-    const isFluxInpaint = appState.inpaintEngine === 'runpod' || appState.inpaintEngine === 'fal';
-    inpaintNotice.classList.toggle('visible', isFluxInpaint && getFluxRealismMode() === 'panfocus');
+  const modeBadge = document.getElementById('modeDecomposedPriorityBadge');
+  if (modeBadge) {
+    const modeExcl = !!(appState.excludedUiParts && appState.excludedUiParts['mode']);
+    modeBadge.classList.toggle('is-visible', modeExcl);
   }
 }
 
@@ -23638,8 +23532,6 @@ function buildStructuredOptimizeInstruction(pid, modelId = '', isAnime = false, 
   const isLogo = !!(optContext && optContext.isLogo);
   const modesList = isLogo ? LOGO_MODES : REALISM_MODES;
   const modeCatalogStr = modesList.map(m => `${m.id} | ${m.label} (${m.desc})`).join('\n');
-  const chipCatalog = typeof buildPresetChipsCatalog === 'function' ? buildPresetChipsCatalog() : [];
-  const chipCatalogStr = chipCatalog.map(c => `${c.id} | ${c.label}`).join('\n');
 
   const providerGuide = {
     runpod: 'RunPod FLUX.1 [dev]: natural descriptive English sentences, vivid concrete visual phrasing, NO tag spam or buzzwords like 8k/masterpiece/best quality.',
@@ -23653,37 +23545,36 @@ function buildStructuredOptimizeInstruction(pid, modelId = '', isAnime = false, 
     ? `USER MANUALLY SELECTED STYLE TAG (RESPECT & DO NOT CONTRADICT): ${styleTag.name} (${styleTag.promptSnippet}).${nonPhotoStyle ? ' This is non-photographic—do NOT add DSLR/camera/skin-pore terms or choose photo realism options.' : ''}`
     : '';
 
-  const providerOptRule = (pid === 'runpod' || pid === 'fal')
-    ? 'fluxRealismMode: choose best of "off" | "raw" | "panfocus" (use "raw" for candid/natural human portraits/beach/street; "panfocus" for deep-focus scenery/full-environment; "off" for anime/logo/non-photo). Set nb3VisualEnhance to null.'
-    : (pid === 'gemini'
-      ? 'nb3VisualEnhance: choose best of "off" | "standard" | "strong" (use "standard" for attractive commercial lookbook portraits; "strong" for high-fashion/glamour; "off" for landscapes/logos/anime/literal documentary). Set fluxRealismMode to null.'
-      : 'Set both fluxRealismMode and nb3VisualEnhance to null.');
+  const providerOptRule = pid === 'gemini'
+    ? 'nb3VisualEnhance: choose best of "off" | "standard" | "strong" (use "standard" for attractive commercial lookbook portraits; "strong" for high-fashion/glamour; "off" for landscapes/logos/anime/literal documentary).'
+    : 'nb3VisualEnhance: set to null.';
+
+  const fluxPhotoRealismGuidance = ((pid === 'runpod' || pid === 'fal') && !isLogo && !isAnime && !nonPhotoStyle)
+    ? 'For FLUX photographic scenes, actively include modular photorealism parts in "aiEnhancements" (e.g., natural unretouched skin texture with subtle pores, authentic natural lighting and soft shadows, subtle 35mm film grain / lens depth) so the user can toggle or swap them individually in the subtraction panel.'
+    : '';
 
   return [
     'You are an expert prompt engineer and UI assistant for SceneFlow (an AI image generation studio).',
     `Target Provider: ${providerGuide}`,
     styleNote,
-    'Your job is to return ONE strict JSON object separating the user\'s core intent from UI option recommendations and modular AI visual enhancements so the user can visually inspect and 1-tap subtract any unwanted addition.',
+    'Your job is to return ONE strict JSON object separating the user\'s core intent from UI option recommendations and modular AI visual enhancements so the user can visually inspect, swap, save, or 1-tap subtract any unwanted addition.',
     '',
     '=== EXPRESSION MODE CATALOG (id | label) ===',
     modeCatalogStr,
     '',
-    '=== PRESET CHIP CATALOG (id | label) ===',
-    chipCatalogStr,
-    '',
     '=== STRICT OUTPUT RULES ===',
-    '1. "baseEnglish": Translate ONLY the user\'s explicit core intent into clean, natural English suitable for the target provider. Do NOT mix in unrequested lighting, camera/lens specs, quality buzzwords, or extra background scenery here—put those in "recommendedOptions" or "aiEnhancements".',
+    '1. "baseEnglish": Translate ONLY the user\'s explicit core intent into clean, natural English suitable for the target provider. Do NOT mix in unrequested lighting, camera/lens specs, quality buzzwords, or extra background scenery here—put those in "aiEnhancements".',
     '2. "baseJapanese": Faithful, natural Japanese translation of "baseEnglish".',
     '3. "filename": Concise 3-5 word lowercase English snake_case filename (a-z, 0-9, underscore only).',
     '4. "recommendedOptions": {',
     '     "realismMode": best matching mode id from EXPRESSION MODE CATALOG (or null if unchanged),',
-    '     "chips": array of 2 to 4 best non-contradictory chip ids strictly from PRESET CHIP CATALOG (MAX 1 portraits:*, MAX 1 landscapes:*, pick complementary cameras/compositions/objects; omit chips that contradict the user),',
     `     ${providerOptRule}`,
     '   }',
-    '5. "aiEnhancements": array of 2 to 6 modular, independent visual enhancement parts that elevate the prompt into a stunning image WITHOUT duplicating "baseEnglish" or the selected "chips". Each item MUST be:',
-    '   { "id": "enh_1", "categoryJa": "光・ライティング|質感・肌|表情・ポーズ|背景・空間|服装・小物|空気感・色彩", "summaryJa": "short clear Japanese summary (8-22 chars)", "textEn": "concise English phrase ready to append", "enabled": true }',
+    '5. "aiEnhancements": array of 3 to 6 modular, independent visual enhancement parts (covering framing/composition, expression/pose, lighting/time, background details, skin/material texture, camera/lens/film look as appropriate) that elevate the prompt into a stunning image WITHOUT duplicating "baseEnglish". Each item MUST be:',
+    '   { "id": "enh_1", "categoryJa": "距離・構図|目線・表情|ポーズ・体の向き|光・時間帯|衣装・生地感|背景ディテール|肌・質感・エフェクト|カメラ・画質", "summaryJa": "short clear Japanese summary (8-22 chars)", "textEn": "concise English phrase ready to append", "enabled": true }',
+    fluxPhotoRealismGuidance,
     '6. Output ONLY valid JSON matching the exact schema below. No markdown fences, no commentary.',
-    '{"baseEnglish":"...","baseJapanese":"...","filename":"...","recommendedOptions":{"realismMode":null,"chips":[],"fluxRealismMode":null,"nb3VisualEnhance":null},"aiEnhancements":[{"id":"enh_1","categoryJa":"...","summaryJa":"...","textEn":"...","enabled":true}]}'
+    '{"baseEnglish":"...","baseJapanese":"...","filename":"...","recommendedOptions":{"realismMode":null,"nb3VisualEnhance":null},"aiEnhancements":[{"id":"enh_1","categoryJa":"...","summaryJa":"...","textEn":"...","enabled":true}]}'
   ].filter(Boolean).join('\n');
 }
 
@@ -23733,8 +23624,8 @@ function parseStructuredOptimizeResponse(rawOut, fallbackRawInput = '') {
   const rawRec = (obj.recommendedOptions && typeof obj.recommendedOptions === 'object') ? obj.recommendedOptions : {};
   const recommendedOptions = {
     realismMode: typeof rawRec.realismMode === 'string' && rawRec.realismMode.trim() ? rawRec.realismMode.trim() : null,
-    chips: Array.isArray(rawRec.chips) ? rawRec.chips.map(x => String(x || '').trim()).filter(Boolean).slice(0, 5) : [],
-    fluxRealismMode: ['off', 'raw', 'panfocus'].includes(rawRec.fluxRealismMode) ? rawRec.fluxRealismMode : null,
+    chips: [],
+    fluxRealismMode: null,
     nb3VisualEnhance: ['off', 'standard', 'strong'].includes(rawRec.nb3VisualEnhance) ? rawRec.nb3VisualEnhance : null
   };
 
@@ -23786,53 +23677,7 @@ function applyAiRecommendedOptionsToUI(recOpts, pid) {
     }
   }
 
-  // 2. Preset chips (parse catKey:idx, max 1 portrait, max 1 landscape)
-  if (Array.isArray(recOpts.chips) && recOpts.chips.length > 0) {
-    let nextPortrait = null;
-    let nextLandscape = null;
-    const nextObjects = [];
-    const nextCameras = [];
-    const nextComps = [];
-    const appliedChipIds = [];
-
-    recOpts.chips.forEach(cid => {
-      const m = String(cid || '').match(/^(portraits|landscapes|objects|cameras|compositions):(\d+)$/);
-      if (!m) return;
-      const cat = m[1];
-      const idx = parseInt(m[2], 10);
-      if (cat === 'portraits' && appState.portraitChips[idx] && nextPortrait === null) {
-        nextPortrait = idx;
-        appliedChipIds.push(cid);
-      } else if (cat === 'landscapes' && appState.landscapeChips[idx] && nextLandscape === null) {
-        nextLandscape = idx;
-        appliedChipIds.push(cid);
-      } else if (cat === 'objects' && appState.objectChips[idx] && !nextObjects.includes(idx)) {
-        nextObjects.push(idx);
-        appliedChipIds.push(cid);
-      } else if (cat === 'cameras' && appState.cameraChips[idx] && !nextCameras.includes(idx)) {
-        nextCameras.push(idx);
-        appliedChipIds.push(cid);
-      } else if (cat === 'compositions' && appState.compositionChips[idx] && !nextComps.includes(idx)) {
-        nextComps.push(idx);
-        appliedChipIds.push(cid);
-      }
-    });
-
-    if (appliedChipIds.length > 0) {
-      appState.selectedPortraitIdx = nextPortrait;
-      appState.selectedLandscapeIdx = nextLandscape;
-      appState.selectedObjectIdxs = nextObjects;
-      appState.selectedCameraIdxs = nextCameras;
-      appState.selectedCompositionIdxs = nextComps;
-      applied.chips = appliedChipIds;
-    }
-  }
-
-  // 3. Provider-specific realism / visual enhance
-  if ((pid === 'runpod' || pid === 'fal') && ['off', 'raw', 'panfocus'].includes(recOpts.fluxRealismMode)) {
-    appState.fluxRealismMode = recOpts.fluxRealismMode;
-    applied.fluxRealismMode = recOpts.fluxRealismMode;
-  }
+  // 2. Gemini NB3 Visual Enhance (FLUX photorealism is now unified into modular aiEnhancements parts)
   if (pid === 'gemini' && ['off', 'standard', 'strong'].includes(recOpts.nb3VisualEnhance)) {
     appState.nb3VisualEnhance = recOpts.nb3VisualEnhance;
     applied.nb3VisualEnhance = recOpts.nb3VisualEnhance;
@@ -23841,7 +23686,6 @@ function applyAiRecommendedOptionsToUI(recOpts, pid) {
   appState.aiSuggestedOptions = applied;
   if (typeof autoSuggestSaveCategory === 'function') autoSuggestSaveCategory();
   if (typeof renderRealismModes === 'function') renderRealismModes();
-  if (typeof renderAllChips === 'function') renderAllChips();
   if (typeof updatePromptEnhancementControlsUI === 'function') updatePromptEnhancementControlsUI();
   return applied;
 }
@@ -24335,35 +24179,7 @@ function buildPromptParts(options = {}) {
       });
     }
 
-    const pushChipPart = (catKey, catJa, idx, chip) => {
-      const chipId = `${catKey}:${idx}`;
-      const pKey = `chip:${chipId}`;
-      const sent = ensurePromptSentenceEnd(chip.prompt);
-      segments.push(sent);
-      parts.push({
-        key: pKey,
-        chipCat: catKey,
-        chipIdx: idx,
-        category: 'chip',
-        categoryJa: catJa,
-        labelJa: chip.label,
-        detailJa: chip.desc || chip.descJa || `${catJa}「${chip.label}」の描写フレーズを合成します`,
-        textEn: sent,
-        enabled: true,
-        removable: true,
-        aiSuggested: aiSugChips.includes(chipId)
-      });
-    };
-
-    if (isLogo) {
-      objectChips.forEach(({ idx, chip }) => pushChipPart('objects', '小物チップ', idx, chip));
-    } else {
-      if (portraitChip) pushChipPart('portraits', '人物チップ', appState.selectedPortraitIdx, portraitChip);
-      if (landscapeChip) pushChipPart('landscapes', '風景チップ', appState.selectedLandscapeIdx, landscapeChip);
-      objectChips.forEach(({ idx, chip }) => pushChipPart('objects', '小物チップ', idx, chip));
-      cameraChips.forEach(({ idx, chip }) => pushChipPart('cameras', 'カメラ・光', idx, chip));
-      compChips.forEach(({ idx, chip }) => pushChipPart('compositions', '構図・画角', idx, chip));
-    }
+    // Legacy preset chips were retired and unified into modular aiEnhancements + Parts Library (ignore any stale legacy chip indices)
   }
 
   // 5. Style Tag (included in both compose and raw_only if manually selected and not already in base)
@@ -24505,7 +24321,7 @@ function buildPromptParts(options = {}) {
           isAnime,
           nonPhotoStyle: nonPhotoStyleTag,
           isLogo,
-          hasPortraitChip: !!portraitChip
+          hasPortraitChip: false
         });
         assembled = res.prompt;
         const addedDelta = assembled.length > beforePost.length ? assembled.slice(beforePost.length).replace(/^\s+/, '') : '';
@@ -24522,35 +24338,6 @@ function buildPromptParts(options = {}) {
             enabled: true,
             removable: true,
             aiSuggested: aiSug.nb3VisualEnhance === lv
-          });
-        }
-      }
-    } else if (activePid === 'runpod' || activePid === 'fal') {
-      const fm = getFluxRealismMode();
-      if (fm !== 'off') {
-        const res = applyFluxRealismPostProcess(assembled, {
-          providerId: activePid,
-          mode: fm,
-          sourceText: `${rawUserText} ${subjPromptText}`.trim(),
-          isAnime,
-          nonPhotoStyle: nonPhotoStyleTag,
-          isLogo
-        });
-        assembled = res.prompt;
-        const addedDelta = assembled.length > beforePost.length ? assembled.slice(beforePost.length).replace(/^\s+/, '') : '';
-        if (addedDelta) {
-          parts.push({
-            key: 'realism_opt',
-            category: 'realism_opt',
-            categoryJa: '写実・ピント補正',
-            labelJa: fm === 'panfocus' ? '写実・ピント補正（パンフォーカス）' : '写実・ピント補正（生写真質感）',
-            detailJa: fm === 'panfocus'
-              ? 'パンフォーカス：手前から背景までくっきりピントが合った自然な実写スナップ質感へ補正します'
-              : '生写真質感：CG感や過度な美肌補正を抑え、リアルな肌・光・空気感の生写真トーンへ補正します',
-            textEn: addedDelta,
-            enabled: true,
-            removable: true,
-            aiSuggested: aiSug.fluxRealismMode === fm
           });
         }
       }
@@ -24694,6 +24481,7 @@ function togglePromptPart(partKey) {
       aiSuggested: part.aiSuggested,
       restoreData: { modeId: isLogoModeActive() ? appState.logoMode : appState.realismMode }
     };
+    if (typeof updatePromptEnhancementControlsUI === 'function') updatePromptEnhancementControlsUI();
   } else if (partKey === 'safe_margin') {
     appState.excludedUiParts[partKey] = {
       category: 'safe_margin',
@@ -24762,11 +24550,11 @@ function restoreExcludedUiPart(partKey, saved) {
     appState.safeMargin = true;
     const smEl = document.getElementById('safeMarginToggle');
     if (smEl) smEl.checked = true;
+  } else if (partKey === 'mode') {
+    if (typeof updatePromptEnhancementControlsUI === 'function') updatePromptEnhancementControlsUI();
   } else if (partKey === 'realism_opt') {
     if (rd.provider === 'gemini' && rd.level) {
       appState.nb3VisualEnhance = rd.level;
-    } else if (rd.mode) {
-      appState.fluxRealismMode = rd.mode;
     }
     if (typeof updatePromptEnhancementControlsUI === 'function') updatePromptEnhancementControlsUI();
   }
@@ -24970,23 +24758,20 @@ function renderPromptSubtractionPanel(partsResult = null) {
   }
 
   if (!items.length) {
-    listEl.innerHTML = `<div class="prompt-sub-empty">「✨ 最適化して英語化」や「🧩 分解」を押すか、チップ・表現モード・補正を選ぶと、ここに最終送信パーツが日本語解説付きで並びます（不要な項目をワンタップで除外できます）</div>`;
+    listEl.innerHTML = `<div class="prompt-sub-empty">「✨ 最適化して英語化」や「🧩 分解」「＋ パーツ追加」を使うか、表現モード・スタイルタグを選ぶと、ここに最終送信パーツが日本語解説付きで並びます（不要な項目をワンタップで除外できます）</div>`;
     return;
   }
 
-  // Detect category overlaps between active decomposed/AI parts (ai_enh) and manually active preset chips / mode / realism_opt
+  // Detect category overlaps between active decomposed/AI parts (ai_enh) and active Style Tag / Expression Mode / NB3 Visual Enhance
+  // Suppress overlap warnings if the exact current prompt was already reconciled via Gemini (✨ 矛盾を馴染ませる)
+  const currentComposedHash = typeof computePromptSourceHash === 'function' ? computePromptSourceHash(finalPromptStr) : '';
+  const isPromptReconciled = !!(appState.reconciledPromptHash && currentComposedHash && appState.reconciledPromptHash === currentComposedHash);
+
   const getAiEnhStdCat = (p) => {
     if (typeof mapToStandardPartCategory === 'function') {
       return mapToStandardPartCategory(p.categoryJa || '', p.textEn || '');
     }
     return String(p.categoryJa || '').trim();
-  };
-  const CHIP_TO_STD_CATS = {
-    cameras: { cats: ['カメラ・画質', '光・時間帯'], shortLabel: 'カメラ・光' },
-    compositions: { cats: ['距離・構図'], shortLabel: '構図・画角' },
-    landscapes: { cats: ['背景ディテール'], shortLabel: '背景' },
-    portraits: { cats: ['目線・表情', 'ポーズ・体の向き'], shortLabel: '人物・表情' },
-    objects: { cats: ['背景ディテール', '衣装・生地感'], shortLabel: '小物・衣装' }
   };
   const activeAiEnhStdCats = new Set();
   items.forEach(p => {
@@ -24994,30 +24779,21 @@ function renderPromptSubtractionPanel(partsResult = null) {
       activeAiEnhStdCats.add(getAiEnhStdCat(p));
     }
   });
-  const activeChipOverlappedStdCats = new Map(); // stdCat -> shortLabel
-  items.forEach(p => {
-    if (p.enabled && p.category === 'chip' && p.chipCat && CHIP_TO_STD_CATS[p.chipCat]) {
-      const info = CHIP_TO_STD_CATS[p.chipCat];
-      info.cats.forEach(sc => {
-        if (activeAiEnhStdCats.has(sc)) {
-          activeChipOverlappedStdCats.set(sc, info.shortLabel);
-        }
-      });
-    }
-  });
+  const hasStyleTagActive = items.some(p => p.enabled && p.category === 'style_tag');
   const hasQualityAiEnh = activeAiEnhStdCats.has('カメラ・画質') || activeAiEnhStdCats.has('肌・質感・エフェクト') || activeAiEnhStdCats.has('光・時間帯');
   const getOverlapLabelForPart = (p) => {
-    if (!p.enabled) return '';
-    if (p.category === 'chip' && p.chipCat && CHIP_TO_STD_CATS[p.chipCat]) {
-      const info = CHIP_TO_STD_CATS[p.chipCat];
-      if (info.cats.some(sc => activeAiEnhStdCats.has(sc))) return info.shortLabel;
-    }
-    if (p.category === 'ai_enh') {
-      const sc = getAiEnhStdCat(p);
-      if (activeChipOverlappedStdCats.has(sc)) return activeChipOverlappedStdCats.get(sc);
+    if (!p.enabled || isPromptReconciled) return '';
+    if (p.category === 'style_tag' && hasQualityAiEnh) {
+      return '画風・質感';
     }
     if ((p.category === 'mode' || p.category === 'realism_opt') && hasQualityAiEnh) {
       return '画質・質感';
+    }
+    if (p.category === 'ai_enh' && hasStyleTagActive) {
+      const sc = getAiEnhStdCat(p);
+      if (sc === 'カメラ・画質' || sc === '肌・質感・エフェクト' || sc === '光・時間帯') {
+        return 'スタイルタグ重複';
+      }
     }
     return '';
   };
@@ -25316,20 +25092,10 @@ function applyRecipePreset(id, isCustom = false) {
   }
   appState.styleTagUseSampleImg = (typeof r.styleTagUseSampleImg === 'boolean') ? r.styleTagUseSampleImg : true;
 
-  const mapLabelsToIdxs = (chips, labels) => {
-    if (!Array.isArray(labels) || !labels.length) return [];
-    const set = new Set(labels);
-    const out = [];
-    chips.forEach((c, idx) => { if (c && set.has(c.label)) out.push(idx); });
-    return out;
-  };
-  appState.selectedCameraIdxs = mapLabelsToIdxs(appState.cameraChips, r.cameraLabels || []);
-  if (Array.isArray(r.objectLabels)) {
-    appState.selectedObjectIdxs = mapLabelsToIdxs(appState.objectChips, r.objectLabels);
-  }
-  if (Array.isArray(r.compLabels)) {
-    appState.selectedCompositionIdxs = mapLabelsToIdxs(appState.compositionChips, r.compLabels);
-  }
+  // Legacy recipe chip labels (cameraLabels/objectLabels/compLabels) are safely ignored after preset-chip retirement
+  appState.selectedCameraIdxs = [];
+  appState.selectedObjectIdxs = [];
+  appState.selectedCompositionIdxs = [];
 
   const promptEl = document.getElementById('scenePromptInput');
   if (promptEl && typeof r.prompt === 'string') {
@@ -25600,20 +25366,10 @@ function renderTweakStudioTagsPreview() {
     const lbl = st.isMyStyle ? `⭐ ${st.name}` : `🎨 @${st.id}`;
     badges.push(`<span class="tweak-badge" style="border-color:${color}66; color:${color}; background:${color}18;">${escapeHtml(lbl)}</span>`);
   }
-  const addChip = (arr, idx) => {
-    if (idx !== null && idx !== undefined && arr && arr[idx]) {
-      badges.push(`<span class="tweak-badge" style="border-color:rgba(16,185,129,0.4); color:#6ee7b7; background:rgba(16,185,129,0.12);">${escapeHtml(arr[idx].label)}</span>`);
-    }
-  };
-  addChip(appState.portraitChips, appState.selectedPortraitIdx);
-  addChip(appState.landscapeChips, appState.selectedLandscapeIdx);
-  (appState.selectedObjectIdxs || []).forEach(i => addChip(appState.objectChips, i));
-  (appState.selectedCameraIdxs || []).forEach(i => addChip(appState.cameraChips, i));
-  (appState.selectedCompositionIdxs || []).forEach(i => addChip(appState.compositionChips, i));
 
   wrap.innerHTML = badges.length
     ? badges.join('')
-    : '<span style="font-size:0.71rem; color:var(--text-muted);">現在スタジオで選択中のスタイルタグ・プリセットチップはありません</span>';
+    : '<span style="font-size:0.71rem; color:var(--text-muted);">現在スタジオで選択中のスタイルタグはありません</span>';
 }
 
 function openTweakModal() {
@@ -25776,25 +25532,7 @@ function buildStudioStyleAndChipSnippetsForTweak() {
   const snippets = [];
   const st = getSelectedStyleTag();
   if (st && st.promptSnippet) snippets.push(st.promptSnippet);
-  if (appState.selectedPortraitIdx !== null && appState.portraitChips[appState.selectedPortraitIdx]) {
-    snippets.push(appState.portraitChips[appState.selectedPortraitIdx].prompt || appState.portraitChips[appState.selectedPortraitIdx].label);
-  }
-  if (appState.selectedLandscapeIdx !== null && appState.landscapeChips[appState.selectedLandscapeIdx]) {
-    snippets.push(appState.landscapeChips[appState.selectedLandscapeIdx].prompt || appState.landscapeChips[appState.selectedLandscapeIdx].label);
-  }
-  (appState.selectedObjectIdxs || []).forEach(i => {
-    const c = appState.objectChips[i];
-    if (c) snippets.push(c.prompt || c.label);
-  });
-  (appState.selectedCameraIdxs || []).forEach(i => {
-    const c = appState.cameraChips[i];
-    if (c) snippets.push(c.prompt || c.label);
-  });
-  (appState.selectedCompositionIdxs || []).forEach(i => {
-    const c = appState.compositionChips[i];
-    if (c) snippets.push(c.prompt || c.label);
-  });
-  return snippets.filter(Boolean);
+  return snippets;
 }
 
 async function executeTweakGeneration() {
@@ -26284,6 +26022,7 @@ function selectRealismMode(id) {
   autoSuggestSaveCategory();
   saveMeta();
   renderRealismModes();
+  if (typeof updatePromptEnhancementControlsUI === 'function') updatePromptEnhancementControlsUI();
   updatePromptPreview();
 }
 
@@ -26295,7 +26034,7 @@ function toggleStudioSection(key) {
 }
 
 function toggleAllStudioSections() {
-  const keys = Object.keys(appState.studioSectionsCollapsed);
+  const keys = Object.keys(appState.studioSectionsCollapsed).filter(k => !!document.getElementById('studioSec-' + k));
   const allCollapsed = keys.every(k => appState.studioSectionsCollapsed[k]);
   keys.forEach(k => { appState.studioSectionsCollapsed[k] = !allCollapsed; });
   saveMeta();
@@ -26303,12 +26042,12 @@ function toggleAllStudioSections() {
 }
 
 function applyStudioSectionsUI() {
-  const keys = Object.keys(appState.studioSectionsCollapsed);
+  const keys = Object.keys(appState.studioSectionsCollapsed).filter(k => !!document.getElementById('studioSec-' + k));
   keys.forEach(k => {
     const sec = document.getElementById('studioSec-' + k);
     if (sec) sec.classList.toggle('collapsed', !!appState.studioSectionsCollapsed[k]);
   });
-  const allCollapsed = keys.every(k => appState.studioSectionsCollapsed[k]);
+  const allCollapsed = keys.length > 0 && keys.every(k => appState.studioSectionsCollapsed[k]);
   const btn = document.getElementById('toggleAllStudioSecBtn');
   if (btn) btn.textContent = allCollapsed ? 'すべて展開' : 'すべて折りたたむ';
 }
@@ -34127,7 +33866,7 @@ function autoExcludeConflictingUiPartsForDecomposedPrompt() {
   if (!appState.excludedUiParts) appState.excludedUiParts = {};
   const excludedLabels = [];
 
-  // 1. Clear residual style tag if active so it doesn't silently inflate decomposed Vault prompts
+  // 1. Clear residual style tag if active so UI & actual prompt match 100%
   if (appState.selectedStyleTagId) {
     const st = (typeof getSelectedStyleTag === 'function') ? getSelectedStyleTag() : null;
     if (st) {
@@ -34144,9 +33883,10 @@ function autoExcludeConflictingUiPartsForDecomposedPrompt() {
     }
     appState.selectedStyleTagId = null;
     if (typeof renderStudioStyleKitBar === 'function') renderStudioStyleKitBar();
+    if (typeof renderRealismModes === 'function') renderRealismModes();
   }
 
-  // 2. Auto-exclude Expression Mode boilerplate (already covered by decomposed Vault parts)
+  // 2. Auto-exclude Expression Mode boilerplate & show '🧩 分解パーツ優先（定型文OFF）' badge on #studioSec-mode
   if (typeof isLogoModeActive !== 'function' || !isLogoModeActive()) {
     const modeObj = (typeof getActiveRealismMode === 'function') ? getActiveRealismMode() : null;
     appState.excludedUiParts['mode'] = {
@@ -34161,7 +33901,7 @@ function autoExcludeConflictingUiPartsForDecomposedPrompt() {
     excludedLabels.push('表現モード');
   }
 
-  // 3. Auto-exclude provider Realism / Visual Enhance if currently active (user preference preserved for 1-tap restore)
+  // 3. Auto-exclude Gemini NB3 Visual Enhance AND visibly switch UI control to OFF (preserving prior level for 1-tap restore)
   const pid = (typeof getActiveProviderId === 'function') ? getActiveProviderId() : '';
   if (pid === 'gemini') {
     const lv = (typeof getNb3VisualEnhanceLevel === 'function') ? getNb3VisualEnhanceLevel() : 'off';
@@ -34170,27 +33910,18 @@ function autoExcludeConflictingUiPartsForDecomposedPrompt() {
         category: 'realism_opt',
         categoryJa: 'ビジュアル補正',
         labelJa: `NB3 ビジュアル補正（${lv === 'strong' ? '強め' : '標準'}）`,
-        detailJa: '分解済みパーツと重複しないよう自動除外中（必要な場合のみ「＋ 戻す」で重ね掛け可）',
+        detailJa: '分解済みパーツと重複しないよう自動除外中（必要な場合のみ「＋ 戻す」または下のボタンでONへ戻せます）',
         textEn: '',
         aiSuggested: false,
         restoreData: { provider: 'gemini', level: lv }
       };
+      appState.nb3VisualEnhance = 'off';
       excludedLabels.push('ビジュアル補正');
     }
-  } else if (pid === 'runpod' || pid === 'fal') {
-    const fm = (typeof getFluxRealismMode === 'function') ? getFluxRealismMode() : 'off';
-    if (fm !== 'off') {
-      appState.excludedUiParts['realism_opt'] = {
-        category: 'realism_opt',
-        categoryJa: '写実・ピント補正',
-        labelJa: fm === 'panfocus' ? '写実・ピント補正（パンフォーカス）' : '写実・ピント補正（生写真質感）',
-        detailJa: '分解済みパーツと重複しないよう自動除外中（必要な場合のみ「＋ 戻す」で重ね掛け可）',
-        textEn: '',
-        aiSuggested: false,
-        restoreData: { provider: 'flux', mode: fm }
-      };
-      excludedLabels.push('写実・ピント補正');
-    }
+  }
+
+  if (typeof updatePromptEnhancementControlsUI === 'function') {
+    updatePromptEnhancementControlsUI();
   }
   return excludedLabels;
 }
@@ -34226,7 +33957,8 @@ function applyVaultPromptToStudio(id, opts = {}) {
     appState.optimizedEnglishPrompt = dec.baseEnglish;
     appState.optimizedEnglishPromptProtected = false;
     appState.englishPromptComposeMode = 'compose';
-    appState.aiEnhancements = dec.enhancements.map(e => ({ ...e, fromVaultDecompose: true }));
+    appState.reconciledPromptHash = '';
+    appState.aiEnhancements = dec.enhancements.map(e => ({ ...e, fromVaultDecompose: true, isModified: false }));
     appState.optimizedEnglishJaTranslation = dec.baseJapanese || '';
     if (typeof renderEnJaTranslationBox === 'function') {
       renderEnJaTranslationBox('studioEnJaTransBox', dec.baseJapanese || '');
@@ -54869,9 +54601,9 @@ const SCENE_RUNPOD_PRESETS = {
     id: 'scene_cover_bust',
     label: '🏖️ 表紙・バストアップ',
     steps: 25,
-    guidance: 2.4,
-    lora1: 0.00,
-    lora2: 0.50,
+    guidance: 2.2,
+    lora1: 0.35,
+    lora2: 0.35,
     lora3: 0.00,
     lora1AutoTrigger: false,
     pulidWeight: 0.65,
@@ -54883,9 +54615,9 @@ const SCENE_RUNPOD_PRESETS = {
     id: 'scene_face_closeup',
     label: '👤 顔アップ・超寄り',
     steps: 25,
-    guidance: 2.3,
-    lora1: 0.00,
-    lora2: 0.45,
+    guidance: 2.1,
+    lora1: 0.25,
+    lora2: 0.35,
     lora3: 0.00,
     lora1AutoTrigger: false,
     pulidWeight: 0.58,
@@ -54897,9 +54629,9 @@ const SCENE_RUNPOD_PRESETS = {
     id: 'scene_morning_sheer',
     label: '🛏️ 朝ベッド・シアー',
     steps: 25,
-    guidance: 2.3,
-    lora1: 0.15,
-    lora2: 0.45,
+    guidance: 2.1,
+    lora1: 0.40,
+    lora2: 0.35,
     lora3: 0.00,
     lora1AutoTrigger: false,
     pulidWeight: 0.60,
@@ -54911,9 +54643,9 @@ const SCENE_RUNPOD_PRESETS = {
     id: 'scene_pool_full',
     label: '🏊 プール・全身',
     steps: 25,
-    guidance: 2.4,
-    lora1: 0.25,
-    lora2: 0.35,
+    guidance: 2.2,
+    lora1: 0.45,
+    lora2: 0.25,
     lora3: 0.00,
     lora1AutoTrigger: false,
     pulidWeight: 0.78,
@@ -54925,9 +54657,9 @@ const SCENE_RUNPOD_PRESETS = {
     id: 'scene_gravure_body',
     label: '🔥 グラビア攻め・立体',
     steps: 25,
-    guidance: 2.3,
-    lora1: 0.30,
-    lora2: 0.35,
+    guidance: 2.2,
+    lora1: 0.55,
+    lora2: 0.25,
     lora3: 0.00,
     lora1AutoTrigger: false,
     pulidWeight: 0.75,
@@ -54939,9 +54671,9 @@ const SCENE_RUNPOD_PRESETS = {
     id: 'scene_sunset_wet',
     label: '🌅 夕暮れ・濡れ髪',
     steps: 25,
-    guidance: 2.3,
-    lora1: 0.15,
-    lora2: 0.45,
+    guidance: 2.1,
+    lora1: 0.40,
+    lora2: 0.35,
     lora3: 0.00,
     lora1AutoTrigger: false,
     pulidWeight: 0.65,
@@ -54953,9 +54685,9 @@ const SCENE_RUNPOD_PRESETS = {
     id: 'scene_night_pool',
     label: '🌙 ナイトプール',
     steps: 25,
-    guidance: 2.3,
-    lora1: 0.15,
-    lora2: 0.40,
+    guidance: 2.1,
+    lora1: 0.40,
+    lora2: 0.30,
     lora3: 0.00,
     lora1AutoTrigger: false,
     pulidWeight: 0.65,
@@ -54967,9 +54699,9 @@ const SCENE_RUNPOD_PRESETS = {
     id: 'scene_clothed_dress',
     label: '👗 着衣・ワンピ全身',
     steps: 25,
-    guidance: 2.5,
-    lora1: 0.00,
-    lora2: 0.45,
+    guidance: 2.3,
+    lora1: 0.30,
+    lora2: 0.35,
     lora3: 0.00,
     lora1AutoTrigger: false,
     pulidWeight: 0.78,
@@ -54981,9 +54713,9 @@ const SCENE_RUNPOD_PRESETS = {
     id: 'scene_casual_street',
     label: '☕ 私服・街撮り中景',
     steps: 25,
-    guidance: 2.5,
-    lora1: 0.00,
-    lora2: 0.50,
+    guidance: 2.4,
+    lora1: 0.20,
+    lora2: 0.40,
     lora3: 0.00,
     lora1AutoTrigger: false,
     pulidWeight: 0.65,
@@ -54995,9 +54727,9 @@ const SCENE_RUNPOD_PRESETS = {
     id: 'scene_base_face_3rd',
     label: '✨ 基準顔づくり(3段ON)',
     steps: 25,
-    guidance: 2.3,
-    lora1: 0.15,
-    lora2: 0.40,
+    guidance: 2.2,
+    lora1: 0.35,
+    lora2: 0.30,
     lora3: 0.25,
     lora1AutoTrigger: false,
     keepPulid: true
@@ -55102,11 +54834,11 @@ function applySceneRunpodPreset(presetId, targetContext = 'studio') {
 }
 
 const VAULT_VAR_DIST_LINKS = {
-  full: { pulidWeight: 0.78, pulidStartAt: 0.10, pulidEndAt: 0.70, lora1: 0.25, lora2: 0.35 },
-  mid_long: { pulidWeight: 0.70, pulidStartAt: 0.12, pulidEndAt: 0.68, lora1: 0.20, lora2: 0.40 },
-  mid: { pulidWeight: 0.65, pulidStartAt: 0.15, pulidEndAt: 0.65, lora1: 0.15, lora2: 0.45 },
-  close: { pulidWeight: 0.62, pulidStartAt: 0.15, pulidEndAt: 0.65, lora1: 0.00, lora2: 0.45 },
-  ultra_close: { pulidWeight: 0.58, pulidStartAt: 0.15, pulidEndAt: 0.60, lora1: 0.00, lora2: 0.50 }
+  full: { pulidWeight: 0.78, pulidStartAt: 0.10, pulidEndAt: 0.70, pulidGuidance: 2.2, lora1: 0.50, lora2: 0.25, lora3: 0.00 },
+  mid_long: { pulidWeight: 0.70, pulidStartAt: 0.12, pulidEndAt: 0.68, pulidGuidance: 2.2, lora1: 0.45, lora2: 0.30, lora3: 0.00 },
+  mid: { pulidWeight: 0.65, pulidStartAt: 0.15, pulidEndAt: 0.65, pulidGuidance: 2.1, lora1: 0.40, lora2: 0.35, lora3: 0.00 },
+  close: { pulidWeight: 0.62, pulidStartAt: 0.15, pulidEndAt: 0.65, pulidGuidance: 2.2, lora1: 0.35, lora2: 0.35, lora3: 0.00 },
+  ultra_close: { pulidWeight: 0.58, pulidStartAt: 0.15, pulidEndAt: 0.60, pulidGuidance: 2.1, lora1: 0.25, lora2: 0.35, lora3: 0.00 }
 };
 
 const VAULT_VARIATION_SCHEMA = {
@@ -55399,21 +55131,20 @@ function computeEffectiveVariationRunpodParams() {
           weight: lk.pulidWeight,
           startAt: lk.pulidStartAt,
           endAt: lk.pulidEndAt,
-          guidance: appState.runpodPulidGuidance || 2.2
+          guidance: typeof lk.pulidGuidance === 'number' ? lk.pulidGuidance : (appState.runpodPulidGuidance || 2.2)
         }
       };
     } else {
-      const prevL3 = base.loras?.[2] || { enabled: false, weight: 0.00 };
       base.loras = [
         { enabled: lk.lora1 > 0, weight: lk.lora1 },
         { enabled: lk.lora2 > 0, weight: lk.lora2 },
-        { enabled: !!prevL3.enabled, weight: Number(prevL3.weight) || 0.00 }
+        { enabled: false, weight: 0.00 }
       ];
       base.pulid = {
         weight: lk.pulidWeight,
         startAt: lk.pulidStartAt,
         endAt: lk.pulidEndAt,
-        guidance: (base.pulid && typeof base.pulid.guidance === 'number') ? base.pulid.guidance : (appState.runpodPulidGuidance || 2.2)
+        guidance: typeof lk.pulidGuidance === 'number' ? lk.pulidGuidance : ((base.pulid && typeof base.pulid.guidance === 'number') ? base.pulid.guidance : (appState.runpodPulidGuidance || 2.2))
       };
     }
   }
@@ -55967,10 +55698,11 @@ async function applyVaultVariation() {
         appState.optimizedEnglishPromptProtected = false;
         appState.englishPromptComposeMode = 'compose';
         appState.excludedUiParts = {};
+        appState.reconciledPromptHash = '';
         if (typeof autoExcludeConflictingUiPartsForDecomposedPrompt === 'function') {
           autoExcludeConflictingUiPartsForDecomposedPrompt();
         }
-        appState.aiEnhancements = origDec.enhancements.map(e => ({ ...e, fromVaultDecompose: true, isModified: !!e.isModified }));
+        appState.aiEnhancements = origDec.enhancements.map(e => ({ ...e, fromVaultDecompose: true, isModified: false }));
         appState.optimizedEnglishJaTranslation = origDec.baseJapanese || '';
         if (typeof renderEnJaTranslationBox === 'function') {
           renderEnJaTranslationBox('studioEnJaTransBox', origDec.baseJapanese || '');
@@ -55981,13 +55713,14 @@ async function applyVaultVariation() {
         appState.optimizedEnglishPromptProtected = true;
         appState.englishPromptComposeMode = 'raw_only';
         appState.aiEnhancements = [];
+        appState.excludedUiParts = {};
+        appState.reconciledPromptHash = '';
         appState.optimizedEnglishJaTranslation = chosenJa || '';
         if (typeof renderEnJaTranslationBox === 'function') {
           renderEnJaTranslationBox('studioEnJaTransBox', chosenJa || '');
         }
       }
       appState.aiSuggestedOptions = { realismMode: null, chips: [], fluxRealismMode: null, nb3VisualEnhance: null };
-      appState.excludedUiParts = {};
       appState.generatedFilenameBase = deriveEnglishFilenameBase(chosenEn, '', 40);
     }
 
@@ -56475,7 +56208,7 @@ async function decomposeCurrentPromptToParts(opts = {}) {
       sourceHash,
       baseEnglish: parsed.baseEnglish,
       baseJapanese: parsed.baseJapanese,
-      enhancements: parsed.enhancements,
+      enhancements: (parsed.enhancements || []).map(e => ({ ...e, isModified: false })),
       updatedAt: Date.now()
     });
     if (!cleanDec) throw new Error('分解結果が空でした');
@@ -56584,35 +56317,7 @@ function renderStudioOptionContentBars() {
     setStudioOptDetailBarHtml('styleTagOptDetailBar', '', []);
   }
 
-  // 3. Preset chips
-  const chipItems = [];
-  if (appState.selectedPortraitIdx !== null && appState.portraitChips[appState.selectedPortraitIdx]) {
-    const c = appState.portraitChips[appState.selectedPortraitIdx];
-    chipItems.push({ ja: `人物：${c.label}`, en: c.prompt });
-  }
-  if (appState.selectedLandscapeIdx !== null && appState.landscapeChips[appState.selectedLandscapeIdx]) {
-    const c = appState.landscapeChips[appState.selectedLandscapeIdx];
-    chipItems.push({ ja: `風景：${c.label}`, en: c.prompt });
-  }
-  (appState.selectedObjectIdxs || []).forEach(i => {
-    const c = appState.objectChips[i];
-    if (c) chipItems.push({ ja: `小物：${c.label}`, en: c.prompt });
-  });
-  (appState.selectedCameraIdxs || []).forEach(i => {
-    const c = appState.cameraChips[i];
-    if (c) chipItems.push({ ja: `カメラ・光：${c.label}`, en: c.prompt });
-  });
-  (appState.selectedCompositionIdxs || []).forEach(i => {
-    const c = appState.compositionChips[i];
-    if (c) chipItems.push({ ja: `構図・画角：${c.label}`, en: c.prompt });
-  });
-  setStudioOptDetailBarHtml(
-    'chipsOptDetailBar',
-    chipItems.length ? `選択中チップ ${chipItems.length}件の英語内容` : '',
-    chipItems
-  );
-
-  // 4. NB3 Visual Enhance
+  // 3. NB3 Visual Enhance (Legacy preset chips & FLUX realism bar retired)
   const nb3Lv = typeof getNb3VisualEnhanceLevel === 'function' ? getNb3VisualEnhanceLevel() : 'off';
   if (nb3Lv && nb3Lv !== 'off') {
     const sampleEn = typeof NB3_VISUAL_ENHANCE_SNIPPETS !== 'undefined' && NB3_VISUAL_ENHANCE_SNIPPETS[nb3Lv]
@@ -56630,20 +56335,10 @@ function renderStudioOptionContentBars() {
     setStudioOptDetailBarHtml('nb3VeOptDetailBar', '', []);
   }
 
-  // 5. FLUX Realism / Focus
-  const fluxRm = typeof getFluxRealismMode === 'function' ? getFluxRealismMode() : 'off';
-  if (fluxRm && fluxRm !== 'off') {
-    const sampleEn = fluxRm === 'panfocus'
-      ? 'Candid unedited real-world photograph, deep focus pan-focus sharpness across foreground and background, natural daylight and authentic skin texture, zero CGI gloss.'
-      : 'Candid raw unedited photograph, natural skin texture with subtle pores, realistic lighting and ambient color, zero plastic airbrushing or CGI gloss.';
-    setStudioOptDetailBarHtml('fluxRmOptDetailBar', `写実・ピント補正（${fluxRm === 'panfocus' ? 'パンフォーカス' : '生写真質感'}）`, [{
-      ja: fluxRm === 'panfocus'
-        ? 'パンフォーカス：手前から背景までくっきりピントが合った自然な実写質感へ補正します'
-        : '生写真質感：CG感や過度な美肌補正を抑え、リアルな肌・光・空気感へ補正します',
-      en: sampleEn
-    }]);
-  } else {
-    setStudioOptDetailBarHtml('fluxRmOptDetailBar', '', []);
+  // 4. Sync Expression Mode decomposed-priority badge
+  const modeBadge = document.getElementById('modeDecomposedPriorityBadge');
+  if (modeBadge) {
+    modeBadge.classList.toggle('is-visible', !!(appState.excludedUiParts && appState.excludedUiParts['mode']));
   }
 }
 
@@ -56857,12 +56552,142 @@ function sanitizePromptPartsVaultList(arr) {
   return out.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 }
 
+const PROMPT_PARTS_VAULT_SEEDED_KEY = 'sf_promptPartsVault_seeded_v1';
+const DEFAULT_PARTS_VAULT_TEMPLATES = [
+  {
+    id: 'pv_tpl_panfocus_f8',
+    categoryJa: 'カメラ・画質',
+    titleJa: 'パンフォーカス（f/8・背景くっきり）',
+    detailJa: 'f/8の深い被写界深度で手前の人物から背景の風景までシャープに写し出す定番設定',
+    textEn: 'Shot at f/8 with deep depth of field, pan-focus sharpness from foreground subject to distant background, crisp natural optical clarity',
+    tags: ['定番', 'パンフォーカス', 'f/8', '風景両立'],
+    sourceTitle: '定番パーツ'
+  },
+  {
+    id: 'pv_tpl_85mm_bokeh',
+    categoryJa: 'カメラ・画質',
+    titleJa: '85mm f/1.4 背景ボケ（ポートレート）',
+    detailJa: '中望遠85mmの圧縮効果ととろける背景ボケで被写体を際立たせる定番ポートレートレンズ',
+    textEn: 'Shot on 85mm f/1.4 portrait lens, creamy shallow depth of field with soft natural bokeh separating subject from background, sharp focus on eyes',
+    tags: ['定番', '85mm', 'ボケ', 'ポートレート'],
+    sourceTitle: '定番パーツ'
+  },
+  {
+    id: 'pv_tpl_35mm_snap',
+    categoryJa: 'カメラ・画質',
+    titleJa: '35mm f/2 スナップ（自然な距離感）',
+    detailJa: '街撮りや旅行スナップに最適な35mm画角で、臨場感と空気感を自然に切り取る設定',
+    textEn: 'Captured on 35mm f/2 documentary lens, candid street-style perspective with natural environmental context and gentle background falloff',
+    tags: ['定番', '35mm', 'スナップ'],
+    sourceTitle: '定番パーツ'
+  },
+  {
+    id: 'pv_tpl_film_grain',
+    categoryJa: 'カメラ・画質',
+    titleJa: '35mmフィルム粒子・アナログ質感',
+    detailJa: 'デジタルの硬さやCG感を抑え、繊細な35mmフィルム粒状感と豊かな階調を付与',
+    textEn: 'Authentic 35mm analog film photography aesthetic, fine organic film grain, subtle halation, rich natural tonal gradation, zero digital over-sharpening',
+    tags: ['定番', 'フィルム', 'アナログ'],
+    sourceTitle: '定番パーツ'
+  },
+  {
+    id: 'pv_tpl_rule_of_thirds',
+    categoryJa: '距離・構図',
+    titleJa: '三分割構図・自然な余白',
+    detailJa: '被写体を画面の三分割交点に配置し、空間の広がりと雑誌的なバランスを生む構図',
+    textEn: 'Balanced rule-of-thirds composition with natural negative space and breathing room, clean uncluttered framing',
+    tags: ['定番', '構図', '三分割'],
+    sourceTitle: '定番パーツ'
+  },
+  {
+    id: 'pv_tpl_low_angle',
+    categoryJa: '距離・構図',
+    titleJa: 'ローアングル・脚長見上げ構図',
+    detailJa: 'やや低いカメラ位置から見上げることで、スタイルアップと開放感のある画づくりを演出',
+    textEn: 'Subtle low-angle camera perspective looking slightly upward, elongating posture and proportions with an airy open sky or ceiling backdrop',
+    tags: ['定番', 'ローアングル', '全身'],
+    sourceTitle: '定番パーツ'
+  },
+  {
+    id: 'pv_tpl_highkey_light',
+    categoryJa: '光・時間帯',
+    titleJa: 'ハイキー・透明感のある光',
+    detailJa: '明るく柔らかい拡散光で影を軽減し、透明感あふれる爽やかな写真集トーンを演出',
+    textEn: 'Bright airy high-key natural lighting, soft diffused shadows, luminous clean whites and translucent airy atmosphere',
+    tags: ['定番', 'ハイキー', '透明感'],
+    sourceTitle: '定番パーツ'
+  },
+  {
+    id: 'pv_tpl_backlight_rim',
+    categoryJa: '光・時間帯',
+    titleJa: '逆光・リムライト（髪の縁が光る）',
+    detailJa: '背後からの光で髪や肩の輪郭を美しく縁取り、立体感とドラマチックな空気感を追加',
+    textEn: 'Warm natural backlighting creating a delicate glowing rim light along hair strands and shoulders, soft lens flare, luminous depth',
+    tags: ['定番', '逆光', 'リムライト'],
+    sourceTitle: '定番パーツ'
+  },
+  {
+    id: 'pv_tpl_natural_window_light',
+    categoryJa: '光・時間帯',
+    titleJa: '自然光ポートレート（窓際の柔らかな光）',
+    detailJa: '窓際や日陰の柔らかな自然光で、自然な立体感と優しい肌トーンを引き出すライティング',
+    textEn: 'Soft directional natural daylight from a large window, gentle shadow roll-off across cheekbones, authentic catchlights in the eyes',
+    tags: ['定番', '自然光', 'ポートレート'],
+    sourceTitle: '定番パーツ'
+  },
+  {
+    id: 'pv_tpl_real_skin_pores',
+    categoryJa: '肌・質感・エフェクト',
+    titleJa: 'リアル毛穴・無加工の自然な素肌',
+    detailJa: 'プラスチック肌や過度な美肌補正を抑え、リアルな毛穴・産毛・自然な陰影を保つ質感指定',
+    textEn: 'Unretouched authentic human skin texture with subtle natural pores, fine baby hairs, realistic light absorption and gentle natural sheen, zero plastic airbrushing',
+    tags: ['定番', 'リアル肌', 'FLUX推奨'],
+    sourceTitle: '定番パーツ'
+  }
+];
+
+function importDefaultPartsToVault(opts = {}) {
+  if (!Array.isArray(appState.promptPartsVault)) appState.promptPartsVault = [];
+  const now = Date.now();
+  let added = 0;
+  DEFAULT_PARTS_VAULT_TEMPLATES.forEach((tpl, idx) => {
+    if (isDuplicatePartInVault(tpl.textEn)) return;
+    appState.promptPartsVault.push({
+      id: tpl.id || ('pv_tpl_' + now + '_' + idx),
+      categoryJa: mapToStandardPartCategory(tpl.categoryJa, tpl.textEn),
+      titleJa: tpl.titleJa,
+      detailJa: tpl.detailJa,
+      textEn: tpl.textEn,
+      tags: Array.isArray(tpl.tags) ? [...tpl.tags] : ['定番'],
+      sourceTitle: tpl.sourceTitle || '定番パーツ',
+      createdAt: now - idx,
+      updatedAt: now - idx
+    });
+    added++;
+  });
+  safeSetLS(PROMPT_PARTS_VAULT_SEEDED_KEY, '1');
+  if (added > 0) {
+    savePromptPartsVault();
+    if (!opts.silent) {
+      if (typeof renderPartsVault === 'function') renderPartsVault();
+      showToast(`🧩 定番パーツを ${added}件 取り込みました（既存パーツは保持）`);
+    }
+  } else if (!opts.silent) {
+    showToast('✓ 定番パーツはすべて取り込み済みです');
+  }
+  return added;
+}
+
 function loadPromptPartsVault() {
   try {
     const raw = JSON.parse(safeGetLS(PROMPT_PARTS_VAULT_LS_KEY, '[]'));
     appState.promptPartsVault = sanitizePromptPartsVaultList(raw);
   } catch (e) {
     appState.promptPartsVault = [];
+  }
+  const alreadySeeded = safeGetLS(PROMPT_PARTS_VAULT_SEEDED_KEY, '') === '1';
+  if (!alreadySeeded && appState.promptPartsVault.length === 0) {
+    importDefaultPartsToVault({ silent: true });
   }
   return appState.promptPartsVault;
 }
@@ -57095,7 +56920,8 @@ async function runGeminiDecomposePromptText(rawEn) {
     baseJapanese: parsed.baseJapanese,
     enhancements: (parsed.enhancements || []).map(e => ({
       ...e,
-      categoryJa: mapToStandardPartCategory(e?.categoryJa)
+      categoryJa: mapToStandardPartCategory(e?.categoryJa),
+      isModified: false
     })),
     updatedAt: Date.now()
   });
@@ -57841,18 +57667,26 @@ async function reconcileStudioPartsWithGemini(btnEl) {
     showToast('設定タブで Gemini APIキー の登録が必要です', true);
     return;
   }
+  const activeStyleTag = (typeof getSelectedStyleTag === 'function') ? getSelectedStyleTag() : null;
+  const modeExcluded = !!(appState.excludedUiParts && appState.excludedUiParts['mode']);
+  const activeMode = (!modeExcluded && typeof getActiveExpressionMode === 'function') ? getActiveExpressionMode() : null;
+
   const orig = btnEl ? btnEl.textContent : '✨ 矛盾を馴染ませる';
   if (btnEl) {
     btnEl.disabled = true;
     btnEl.textContent = '⏳ 調整中…';
   }
   try {
+    const prevById = new Map(activeEnhs.map(e => [e.id, e]));
     const sysInst = [
       'You are an expert AI image prompt architect.',
-      'The user has a base English prompt and a list of active modular enhancement parts (some may have been swapped or added from a parts library).',
-      'Task: Remove any conflicting or redundant old descriptions inside baseEnglish or across parts (e.g., old lighting/time/outfit/camera conflicting with a newly swapped part), while preserving the user\'s subject identity and every intended active part.',
-      'Use ONLY these Japanese category labels for "categoryJa": "距離・構図", "目線・表情", "ポーズ・体の向き", "光・時間帯", "衣装・生地感", "背景ディテール", "肌・質感・エフェクト", "カメラ・画質", "その他".',
-      'Return ONLY valid JSON: {"baseEnglish":"...","baseJapanese":"natural Japanese translation of baseEnglish","enhancements":[{"id":"...","categoryJa":"...","summaryJa":"...","detailJa":"...","textEn":"..."}]}'
+      'The user has a base English prompt, a list of active modular enhancement parts, and optionally an active Style Tag and/or Expression Mode that will be appended automatically.',
+      'Task:',
+      '1. Remove any conflicting or redundant descriptions inside baseEnglish or across activeParts (e.g., old lighting/time/outfit/camera conflicting with a newly swapped part), while preserving the subject identity and every intended active part.',
+      '2. If activeStyleTag or activeExpressionMode is present, deduplicate and harmonize activeParts (and baseEnglish) so they DO NOT repeat or contradict the style, lighting, or camera rendering already defined by activeStyleTag / activeExpressionMode. Trim or merge redundant phrasing on the parts side while keeping the style tag intact.',
+      '3. Preserve the original "id" of each kept part whenever possible.',
+      '4. Use ONLY these Japanese category labels for "categoryJa": "距離・構図", "目線・表情", "ポーズ・体の向き", "光・時間帯", "衣装・生地感", "背景ディテール", "肌・質感・エフェクト", "カメラ・画質", "その他".',
+      '5. Return ONLY valid JSON: {"baseEnglish":"...","baseJapanese":"natural Japanese translation of baseEnglish","dedupedWithStyleTag":false,"dedupedWithMode":false,"enhancements":[{"id":"...","categoryJa":"...","summaryJa":"...","detailJa":"...","textEn":"..."}]}'
     ].join('\n');
     const userPayload = JSON.stringify({
       baseEnglish: baseEn,
@@ -57861,7 +57695,13 @@ async function reconcileStudioPartsWithGemini(btnEl) {
         categoryJa: e.categoryJa,
         summaryJa: e.summaryJa,
         textEn: e.textEn
-      }))
+      })),
+      activeStyleTag: activeStyleTag && activeStyleTag.promptSnippet
+        ? { name: activeStyleTag.name || '', promptSnippet: activeStyleTag.promptSnippet }
+        : null,
+      activeExpressionMode: activeMode && activeMode.prompt
+        ? { label: activeMode.label || '', prompt: activeMode.prompt }
+        : null
     });
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
     const data = await safeFetchJson(endpoint, {
@@ -57880,16 +57720,21 @@ async function reconcileStudioPartsWithGemini(btnEl) {
     if (!newBaseEn) throw new Error('調整後のベース本文が空でした');
     const newBaseJa = String(parsed.baseJapanese || '').trim();
     const newEnhs = Array.isArray(parsed.enhancements)
-      ? parsed.enhancements.map((e, idx) => ({
-          id: String(e.id || ('rc_' + (idx + 1))),
-          categoryJa: mapToStandardPartCategory(e.categoryJa),
-          summaryJa: String(e.summaryJa || e.textEn?.slice(0, 28) || '').trim().slice(0, 60),
-          detailJa: String(e.detailJa || e.summaryJa || '').trim().slice(0, 200),
-          textEn: String(e.textEn || '').trim(),
-          enabled: true,
-          fromVaultDecompose: true,
-          isModified: true
-        })).filter(e => e.textEn)
+      ? parsed.enhancements.map((e, idx) => {
+          const eid = String(e.id || ('rc_' + (idx + 1)));
+          const prev = prevById.get(eid);
+          return {
+            id: eid,
+            categoryJa: mapToStandardPartCategory(e.categoryJa),
+            summaryJa: String(e.summaryJa || e.textEn?.slice(0, 28) || '').trim().slice(0, 60),
+            detailJa: String(e.detailJa || e.summaryJa || '').trim().slice(0, 200),
+            textEn: String(e.textEn || '').trim(),
+            enabled: true,
+            fromVaultDecompose: prev ? !!prev.fromVaultDecompose : true,
+            fromPartsVault: prev ? !!prev.fromPartsVault : false,
+            isModified: prev ? !!prev.isModified : false
+          };
+        }).filter(e => e.textEn)
       : activeEnhs;
 
     if (enEl) enEl.value = newBaseEn;
@@ -57901,13 +57746,26 @@ async function reconcileStudioPartsWithGemini(btnEl) {
     const disabledEnhs = (appState.aiEnhancements || []).filter(e => e && e.enabled === false);
     appState.aiEnhancements = [...newEnhs, ...disabledEnhs];
     appState.englishPromptComposeMode = 'compose';
+    // Record reconciled hash so overlap warning badges clear immediately for this reconciled state
+    const reconciledFinal = typeof buildPromptParts === 'function'
+      ? (buildPromptParts({ forPreview: true }).finalPrompt || '')
+      : '';
+    appState.reconciledPromptHash = (typeof computePromptSourceHash === 'function' && reconciledFinal)
+      ? computePromptSourceHash(reconciledFinal)
+      : '';
     appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data?.usageMetadata);
     saveMeta();
     updateStatsUI();
     syncEnglishPromptBoxUI();
     renderPromptSubtractionPanel();
     saveStudioDraftNow();
-    showToast('✨ ベース本文とパーツの矛盾を解消し、自然に馴染ませました');
+    if (parsed.dedupedWithStyleTag && activeStyleTag && activeStyleTag.name) {
+      showToast(`✨ スタイルタグ「${activeStyleTag.name}」と重複していたパーツ側を整理し、矛盾を馴染ませました`);
+    } else if (parsed.dedupedWithMode && activeMode && activeMode.label) {
+      showToast(`✨ 表現モード「${activeMode.label}」との重複を含めて整理し、矛盾を馴染ませました`);
+    } else {
+      showToast('✨ ベース本文とパーツの矛盾・重複を整理し、自然に馴染ませました');
+    }
   } catch (err) {
     console.error(err);
     showToast('矛盾調整に失敗しました: ' + (err.message || ''), true);
