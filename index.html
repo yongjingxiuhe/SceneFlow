@@ -12709,6 +12709,404 @@ body.modal-scroll-locked {
   }
 }
 
+/* ==================== IMAGE-TO-PROMPT REVERSE ENGINEERING (v47) ==================== */
+.img2p-modal-box {
+  max-width: 560px !important;
+}
+.img2p-input-card {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.img2p-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.img2p-thumb-wrap {
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.7);
+  border: 1px dashed rgba(148, 163, 184, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 1.35rem;
+}
+.img2p-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.img2p-src-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.img2p-src-btn-row .btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+.img2p-mode-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 10px;
+}
+.img2p-mode-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 8px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: center;
+  line-height: 1.25;
+}
+.img2p-mode-btn.active {
+  background: rgba(139, 92, 246, 0.24);
+  border-color: rgba(167, 139, 250, 0.55);
+  color: #f5f3ff;
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.2);
+}
+.img2p-pipette-box {
+  background: rgba(30, 41, 59, 0.45);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+.img2p-pipette-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ddd6fe;
+}
+.img2p-pipette-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.img2p-pipette-chip {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.65);
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.img2p-pipette-chip.active {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(52, 211, 153, 0.65);
+  color: #d1fae5;
+}
+.img2p-toggles-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.img2p-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 9px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+.img2p-toggle-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  line-height: 1.3;
+}
+.img2p-toggle-sub {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+.img2p-error-box {
+  display: none;
+  background: rgba(127, 29, 29, 0.32);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  color: #fecaca;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+.img2p-result-section {
+  margin-top: 10px;
+  display: none;
+}
+.img2p-summary-card {
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 11px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.img2p-summary-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+.img2p-summary-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+.img2p-ratio-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+  white-space: nowrap;
+}
+.img2p-summary-text {
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.img2p-runpod-card {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  border-radius: 11px;
+  padding: 9px 11px;
+  margin-bottom: 10px;
+}
+.img2p-runpod-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.img2p-runpod-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #fde68a;
+}
+.img2p-runpod-preset-pill {
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: #fef3c7;
+}
+.img2p-runpod-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+.img2p-rp-badge {
+  font-size: 0.67rem;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #e2e8f0;
+}
+.img2p-runpod-reason {
+  font-size: 0.7rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+.img2p-base-card {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+.img2p-parts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.img2p-parts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.img2p-part-card {
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  padding: 8px 10px;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+.img2p-part-card.is-off {
+  opacity: 0.52;
+  border-style: dashed;
+}
+.img2p-part-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.img2p-part-check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
+}
+.img2p-part-check-label input[type="checkbox"] {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: #8b5cf6;
+}
+.img2p-part-cat {
+  display: inline-block;
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.22);
+  border: 1px solid rgba(167, 139, 250, 0.42);
+  color: #ddd6fe;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.img2p-part-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  line-height: 1.35;
+}
+.img2p-part-desc {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.img2p-part-en {
+  font-size: 0.71rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #cbd5e1;
+  background: rgba(2, 6, 23, 0.52);
+  border-radius: 6px;
+  padding: 5px 7px;
+  margin-top: 5px;
+  word-break: break-word;
+  line-height: 1.4;
+}
+.img2p-part-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.img2p-sim-badge {
+  appearance: none;
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  background: rgba(251, 191, 36, 0.14);
+  color: #fde68a;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.img2p-dup-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+}
+.img2p-sim-compare {
+  display: none;
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px dashed rgba(251, 191, 36, 0.42);
+  font-size: 0.68rem;
+  color: #fef3c7;
+  line-height: 1.45;
+}
+.img2p-sim-compare.open {
+  display: block;
+}
+.img2p-action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 10px;
+}
+.img2p-folder-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+@media (max-width: 480px) {
+  .img2p-modal-box {
+    padding: 12px !important;
+  }
+  .img2p-mode-btn {
+    font-size: 0.71rem;
+    padding: 7px 4px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -13299,6 +13697,7 @@ body.modal-scroll-locked {
                 <span id="optimizeTargetBadge" style="font-size:0.66rem; color:var(--text-muted); font-weight:700;">対象: Alibaba</span>
               </div>
               <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-xs" onclick="openImg2PromptModal()" title="参考写真やギャラリー画像からプロンプト・パーツ・RunPod設定を逆算">🔍 画像から逆算</button>
                 <button type="button" class="btn btn-outline btn-xs" onclick="switchView('vault')" title="プロンプト保管庫を開く">📚 保管庫</button>
                 <button type="button" id="toggleEnOptBoxBtn" class="btn btn-outline btn-xs" onclick="toggleEnglishPromptBox()">英語確認欄を開く</button>
               </div>
@@ -15553,7 +15952,7 @@ body.modal-scroll-locked {
       <button type="button" class="btn btn-outline" onclick="detailAction('png')">PNG保存</button>
       <button type="button" class="btn btn-outline" onclick="detailAction('jpg')">JPG保存</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('save_vault')" style="grid-column: 1 / -1;">📚 このプロンプトを保管庫へ保存</button>
-      <button type="button" class="btn btn-accent" onclick="detailAction('img2prompt')" style="grid-column: 1 / -1;">🔍 画像からプロンプト作成</button>
+      <button type="button" class="btn btn-accent" onclick="detailAction('img2prompt')" style="grid-column: 1 / -1;">🔍 分析・パーツ収穫（画像逆算）</button>
       <button type="button" class="btn btn-accent" onclick="detailAction('apply_studio')">スタジオに条件反映</button>
       <button type="button" class="btn btn-danger" onclick="detailAction('delete')">削除</button>
     </div>
@@ -15966,40 +16365,171 @@ body.modal-scroll-locked {
   </div>
 </div>
 
-<!-- ==================== MODAL: IMAGE-TO-PROMPT ==================== -->
+<!-- ==================== MODAL: IMAGE-TO-PROMPT (REVERSE ENGINEERING) ==================== -->
 <div id="img2PromptModal" class="modal-backdrop" style="z-index:255;" onclick="if(event.target===this) closeImg2PromptModal()">
-  <div class="modal-box" style="max-width:500px;">
+  <div class="modal-box img2p-modal-box">
     <div class="modal-header">
-      <h3>🔍 画像からプロンプト作成</h3>
+      <h3>🔍 画像から分析・パーツ収穫</h3>
       <button type="button" class="modal-close-btn" onclick="closeImg2PromptModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
-    <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-      <img id="img2PromptThumb" class="ref-thumb" src="" alt="analyzed image" style="width:60px; height:60px;">
-      <div style="flex:1; min-width:0;">
-        <div id="img2PromptProviderMeta" style="font-size:0.75rem; font-weight:700; color:var(--secondary);">解析中…</div>
-        <div style="font-size:0.69rem; color:var(--text-muted); margin-top:2px;">抽出された英語プロンプトを編集してからスタジオへ反映できます</div>
+
+    <!-- Image Input Card -->
+    <div class="img2p-input-card">
+      <div class="img2p-preview-row">
+        <div class="img2p-thumb-wrap" id="img2PromptThumbWrap">
+          <img id="img2PromptThumb" src="" alt="analyzed image" style="display:none;">
+          <span id="img2PromptThumbPlaceholder">🖼️</span>
+        </div>
+        <div style="flex:1; min-width:0;">
+          <div id="img2PromptProviderMeta" style="font-size:0.76rem; font-weight:700; color:var(--secondary); word-break:break-word;">参考写真を選択または貼り付けてください</div>
+          <div id="img2PromptImageDim" style="font-size:0.68rem; color:var(--text-muted); margin-top:2px;">ファイル選択・Ctrl+V貼付・ギャラリーから読込できます</div>
+        </div>
+      </div>
+      <div class="img2p-src-btn-row">
+        <button type="button" class="btn btn-outline btn-xs" onclick="document.getElementById('img2PromptFileInput')?.click()">📁 ファイル選択</button>
+        <button type="button" class="btn btn-outline btn-xs" onclick="pasteImageForImg2Prompt()">📋 クリップボード貼付</button>
+        <button type="button" class="btn btn-outline btn-xs" onclick="openImg2PromptGalleryPicker()">🖼️ ギャラリーから選択</button>
+        <input type="file" id="img2PromptFileInput" accept="image/*,.heic,.heif" style="display:none;" onchange="handleImg2PromptFileSelect(event)">
       </div>
     </div>
-    <div id="img2PromptLoading" style="display:none; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:22px 10px; color:var(--secondary); font-size:0.82rem; font-weight:700;">
+
+    <!-- Mode Switcher -->
+    <div class="img2p-mode-seg" role="tablist" aria-label="分析モード">
+      <button type="button" id="img2pModeFullBtn" class="img2p-mode-btn active" onclick="setImg2PromptMode('full')">📸 シーン丸ごと再現</button>
+      <button type="button" id="img2pModePipetteBtn" class="img2p-mode-btn" onclick="setImg2PromptMode('pipette')">🧪 欲しい要素だけスポイト</button>
+    </div>
+
+    <!-- Pipette Category Picker -->
+    <div id="img2pPipetteBox" class="img2p-pipette-box" style="display:none;">
+      <div class="img2p-pipette-head">
+        <span>抽出するカテゴリを選択（複数可）</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-outline btn-xs" onclick="selectAllImg2PromptPipetteCats(true)">全選択</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="selectAllImg2PromptPipetteCats(false)">解除</button>
+        </div>
+      </div>
+      <div id="img2pPipetteChips" class="img2p-pipette-chips"></div>
+    </div>
+
+    <!-- Reproducibility Toggles -->
+    <div class="img2p-toggles-box">
+      <label class="img2p-toggle-row">
+        <div>
+          <div class="img2p-toggle-label">👤 被写体の顔を自動脱色（マイキャラ用）</div>
+          <div class="img2p-toggle-sub">参考モデルの固有の顔立ちを除外し PuLID 干渉を防止</div>
+        </div>
+        <input type="checkbox" id="img2pAnonFaceToggle" checked style="width:18px; height:18px; accent-color:#8b5cf6; flex-shrink:0;">
+      </label>
+      <label class="img2p-toggle-row" id="img2pRunpodToggleRow">
+        <div>
+          <div class="img2p-toggle-label">⚙️ RunPod推奨設定も同時診断</div>
+          <div class="img2p-toggle-sub">距離感・衣装・光から最適LoRA/PuLID/比率を算出</div>
+        </div>
+        <input type="checkbox" id="img2pRunpodDiagToggle" checked style="width:18px; height:18px; accent-color:#f59e0b; flex-shrink:0;">
+      </label>
+    </div>
+
+    <!-- Optional Memo -->
+    <div style="margin-bottom:9px;">
+      <input type="text" id="img2pMemoInput" class="form-input" style="font-size:0.75rem; padding:7px 10px;" placeholder="任意の補足メモ（例：衣装は白ビキニに置換 / 夜の雰囲気だけ残す）">
+    </div>
+
+    <!-- Run Analysis Button -->
+    <button type="button" id="img2pRunBtn" class="btn btn-primary" style="width:100%;" onclick="runImg2PromptAnalysis()">🔍 Geminiで分析を実行</button>
+
+    <!-- Loading Indicator -->
+    <div id="img2PromptLoading" style="display:none; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:18px 10px; color:var(--secondary); font-size:0.8rem; font-weight:700;">
       <div style="display:flex; align-items:center; justify-content:center; gap:10px;">
         <div class="spinner"></div>
-        <span id="img2PromptLoadingText">マルチモーダルAIで画像を解析中…</span>
+        <span id="img2PromptLoadingText">Gemini (gemini-3.5-flash-lite) で画像を構造分析中…</span>
       </div>
       <button type="button" id="img2PromptCancelBtn" class="btn btn-danger btn-xs" style="display:none;" onclick="cancelImageToPrompt()">⏹ 解析を中止</button>
     </div>
-    <div id="img2PromptBody">
-      <div class="prompt-input-toolbar">
-        <span id="img2PromptCharCount" class="prompt-char-count">0文字</span>
-        <button type="button" class="btn btn-outline btn-xs prompt-clear-btn" onclick="clearPromptField('img2PromptResultText')" title="プロンプトをクリア">× クリア</button>
+
+    <!-- Safety / Error Guide Box -->
+    <div id="img2PromptErrorBox" class="img2p-error-box" role="alert"></div>
+
+    <!-- Structured Analysis Results -->
+    <div id="img2PromptBody" class="img2p-result-section">
+      <!-- Summary + Aspect Ratio -->
+      <div class="img2p-summary-card">
+        <div class="img2p-summary-title-row">
+          <div id="img2pResultTitleJa" class="img2p-summary-title"></div>
+          <span id="img2pResultRatioPill" class="img2p-ratio-pill" style="display:none;"></span>
+        </div>
+        <div id="img2pResultSummaryJa" class="img2p-summary-text"></div>
       </div>
-      <textarea id="img2PromptResultText" class="form-textarea" style="min-height:130px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" onpointerdown="this.dataset.userTouched='1'" ontouchstart="this.dataset.userTouched='1'" oninput="updatePromptCharCounts()"></textarea>
-      <div class="btn-grid-2" style="margin-top:10px;">
-        <button type="button" class="btn btn-primary" onclick="applyExtractedPrompt('replace')">置換して反映</button>
-        <button type="button" class="btn btn-secondary" onclick="applyExtractedPrompt('append')">末尾に追記して反映</button>
-        <button type="button" class="btn btn-accent" onclick="saveExtractedPromptToVault()" style="grid-column: 1 / -1;">📚 この逆算プロンプトを保管庫へ保存</button>
-        <button type="button" class="btn btn-outline" onclick="copyExtractedPrompt()">コピー</button>
-        <button type="button" class="btn btn-outline" onclick="closeImg2PromptModal()">閉じる</button>
+
+      <!-- RunPod Diagnosis Card -->
+      <div id="img2pRunpodCard" class="img2p-runpod-card" style="display:none;">
+        <div class="img2p-runpod-head">
+          <span class="img2p-runpod-title">⚙️ RunPod推奨設定</span>
+          <span id="img2pRunpodPresetName" class="img2p-runpod-preset-pill"></span>
+        </div>
+        <div id="img2pRunpodBadges" class="img2p-runpod-badges"></div>
+        <div id="img2pRunpodReason" class="img2p-runpod-reason"></div>
       </div>
+
+      <!-- Base English Core (Full Mode) -->
+      <div id="img2pBaseCard" class="img2p-base-card" style="display:none;">
+        <div style="font-size:0.71rem; font-weight:800; color:#bae6fd; margin-bottom:3px;">🎯 ベース本文（核・1〜2文）</div>
+        <div id="img2pBaseEnText" style="font-size:0.72rem; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; color:#f1f5f9; word-break:break-word; line-height:1.45;"></div>
+        <div id="img2pBaseJaText" style="font-size:0.69rem; color:var(--text-muted); margin-top:4px; line-height:1.45;"></div>
+      </div>
+
+      <!-- Decomposed Parts List -->
+      <div class="img2p-parts-head">
+        <span id="img2pPartsCountLabel" style="font-size:0.75rem; font-weight:800; color:#ddd6fe;">🧩 分解パーツ</span>
+        <button type="button" id="img2pBulkHarvestBtn" class="btn btn-secondary btn-xs" onclick="harvestCheckedImg2PromptParts()">💾 チェック済みをまとめてパーツ庫へ保管</button>
+      </div>
+      <div id="img2pPartsList" class="img2p-parts-list"></div>
+
+      <!-- Combined Prompt Preview (Editable) -->
+      <details style="margin-bottom:8px;">
+        <summary style="font-size:0.72rem; font-weight:700; color:var(--text-muted); cursor:pointer; user-select:none; padding:4px 0;">📄 結合済み英語プロンプトを確認・編集</summary>
+        <div class="prompt-input-toolbar" style="margin-top:6px;">
+          <span id="img2PromptCharCount" class="prompt-char-count">0文字</span>
+          <button type="button" class="btn btn-outline btn-xs prompt-clear-btn" onclick="copyExtractedPrompt()">📋 コピー</button>
+        </div>
+        <textarea id="img2PromptResultText" class="form-textarea" style="min-height:92px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.74rem;" onpointerdown="this.dataset.userTouched='1'" ontouchstart="this.dataset.userTouched='1'" oninput="updatePromptCharCounts()"></textarea>
+      </details>
+
+      <!-- Action Buttons -->
+      <div class="img2p-action-stack" id="img2pActionsFull">
+        <button type="button" id="img2pApplyFullBtn" class="btn btn-primary" onclick="applyImg2PromptToStudio(true)">✨ 再現セット＋推奨設定でスタジオへ適用</button>
+        <div class="btn-grid-2">
+          <button type="button" class="btn btn-secondary" onclick="applyImg2PromptToStudio(false)">📝 文章・パーツのみ適用</button>
+          <button type="button" class="btn btn-outline" onclick="appendImg2PromptPartsToStudio()">＋ スタジオへパーツ追加</button>
+        </div>
+        <button type="button" class="btn btn-accent" onclick="saveExtractedPromptToVault()">📚 この再現セットを保管庫へ保存</button>
+      </div>
+
+      <div class="img2p-action-stack" id="img2pActionsPipette" style="display:none;">
+        <button type="button" class="btn btn-primary" onclick="appendImg2PromptPartsToStudio()">＋ 現在のスタジオへパーツを追加</button>
+        <div class="btn-grid-2">
+          <button type="button" class="btn btn-secondary" onclick="harvestCheckedImg2PromptParts()">💾 まとめてパーツ庫へ保管</button>
+          <button type="button" class="btn btn-outline" onclick="copyExtractedPrompt()">📋 英語をコピー</button>
+        </div>
+      </div>
+
+      <div style="margin-top:8px;">
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="closeImg2PromptModal()">閉じる</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: IMG2PROMPT GALLERY PICKER ==================== -->
+<div id="img2PromptGalleryPickerModal" class="modal-backdrop" style="z-index:262;" onclick="if(event.target===this) closeImg2PromptGalleryPicker()">
+  <div class="modal-box" style="max-width:520px;">
+    <div class="modal-header">
+      <h3>🖼️ ギャラリーから分析画像を選択</h3>
+      <button type="button" class="modal-close-btn" onclick="closeImg2PromptGalleryPicker()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
+    </div>
+    <div id="img2pGalleryFolderPills" class="img2p-folder-pills"></div>
+    <div id="img2pGalleryPickerGrid" class="ref-picker-grid" style="max-height:58vh; overflow-y:auto;"></div>
+    <div style="margin-top:10px; text-align:right;">
+      <button type="button" class="btn btn-outline btn-xs" onclick="closeImg2PromptGalleryPicker()">閉じる</button>
     </div>
   </div>
 </div>
@@ -22191,224 +22721,1069 @@ async function callRunPodApi({ modelId, prompt, seed, aspect, refImageDataUrl = 
 
 let activeImg2PromptAbortCtrl = null;
 
+const IMG2P_PIPETTE_CATEGORIES = [
+  '距離・構図',
+  '目線・表情',
+  'ポーズ・体の向き',
+  '衣装・生地感',
+  '光・時間帯',
+  '背景ディテール',
+  '肌・質感・エフェクト',
+  'カメラ・画質'
+];
+
+const img2PromptState = {
+  imageDataUrl: '',
+  imageSourceLabel: '',
+  imageWidth: 0,
+  imageHeight: 0,
+  mode: 'full', // 'full' | 'pipette'
+  selectedPipetteCats: ['光・時間帯', '衣装・生地感', 'カメラ・画質'],
+  result: null, // structured result object
+  galleryFolderFilter: 'all',
+  pasteListenerBound: false
+};
+
+const activeImg2pGalleryObjectUrls = new Set();
+let img2pGalleryHydrateToken = 0;
+
 function cancelImageToPrompt() {
   if (activeImg2PromptAbortCtrl) {
     try { activeImg2PromptAbortCtrl.abort(); } catch (_) {}
   }
 }
 
-async function callImageToPromptApi(dataUrl, onStatus, signal = null) {
-  const pid = getActiveProviderId();
-  const apiKey = getActiveApiKey(pid);
-  if (!apiKey) {
-    throw new Error(`${getActiveProviderMeta(pid).fullName} のAPIキーが未設定です。設定画面で登録してください。`);
+function mapRecommendedAspectRatioToPresetId(rawRatio, imgW = 0, imgH = 0) {
+  const s = String(rawRatio || '').trim().replace(/\s+/g, '');
+  if (['16:9', '9:16', '3:4', '21:9', '1:1'].includes(s)) return s;
+  if (s === '2:3' || s === '4:5' || s === '5:7') return '3:4';
+  if (s === '3:2' || s === '4:3' || s === '16:10') return '16:9';
+  if (s === '9:21') return '9:16';
+  if (imgW > 0 && imgH > 0) {
+    const r = imgW / imgH;
+    if (r >= 2.0) return '21:9';
+    if (r >= 1.32) return '16:9';
+    if (r >= 0.88) return '1:1';
+    if (r >= 0.64) return '3:4';
+    return '9:16';
   }
-
-  const instruction = 'Analyze this image carefully and write ONE rich, cohesive English image-generation prompt describing the main subject, pose or action, composition, framing, lighting, color palette, mood, and visual style. Output ONLY the prompt text with no markdown, no bullet points, and no extra commentary.';
-
-  if (pid === 'gemini') {
-    const m = dataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
-    if (!m) throw new Error('解析可能なBase64画像データではありません');
-    const modelId = 'gemini-3.5-flash-lite';
-    if (onStatus) onStatus('Gemini (gemini-3.5-flash-lite) で画像を解析中…');
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const data = await safeFetchJson(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{
-          parts: [
-            { inline_data: { mime_type: m[1], data: m[2] } },
-            { text: instruction }
-          ]
-        }]
-      }),
-      signal
-    }, 'gemini');
-    const parts = data?.candidates?.[0]?.content?.parts || [];
-    const text = parts.map(p => p.text || '').join(' ').trim();
-    if (!text) throw new Error('Geminiからプロンプトテキストを取得できませんでした');
-    return { text, modelLabel: 'Gemini / gemini-3.5-flash-lite' };
-  }
-
-  if (pid === 'alibaba') {
-    const baseUrl = getAlibabaBaseUrl();
-    const endpoint = `${baseUrl}/api/v1/services/aigc/multimodal-generation/generation`;
-    if (onStatus) onStatus('Alibaba (qwen-vl-max) で画像を解析中…');
-    const data = await safeFetchJson(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
-      },
-      body: JSON.stringify({
-        model: 'qwen-vl-max',
-        input: {
-          messages: [{
-            role: 'user',
-            content: [
-              { image: dataUrl },
-              { text: instruction }
-            ]
-          }]
-        }
-      }),
-      signal
-    }, 'alibaba');
-    const rawContent = data?.output?.choices?.[0]?.message?.content;
-    let text = '';
-    if (typeof rawContent === 'string') {
-      text = rawContent.trim();
-    } else if (Array.isArray(rawContent)) {
-      text = rawContent.map(c => (typeof c === 'string' ? c : (c?.text || ''))).join(' ').trim();
-    } else if (data?.output?.text) {
-      text = String(data.output.text).trim();
-    }
-    if (!text) throw new Error('Alibaba (qwen-vl-max) からプロンプトテキストを取得できませんでした');
-    return { text, modelLabel: 'Alibaba / qwen-vl-max' };
-  }
-
-  // fal.ai (florence-2-large)
-  const cleanModel = 'fal-ai/florence-2-large/more-detailed-caption';
-  if (onStatus) onStatus('fal.ai (florence-2-large) で画像を解析中…');
-  const endpoint = `https://fal.run/${cleanModel}`;
-  let data = await safeFetchJson(endpoint, {
-    method: 'POST',
-    headers: {
-      'Authorization': 'Key ' + apiKey,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({ image_url: dataUrl }),
-    signal
-  }, 'fal');
-
-  if (!data?.results && !data?.caption && !data?.text && (data?.status_url || data?.response_url || data?.request_id)) {
-    data = await pollFalQueue({
-      cleanModel,
-      apiKey,
-      statusUrl: data.status_url,
-      responseUrl: data.response_url,
-      requestId: data.request_id,
-      onStatus,
-      signal
-    });
-  }
-  const rawRes = data?.results ?? data?.caption ?? data?.text ?? data?.output?.results ?? data?.output?.caption ?? '';
-  const text = (typeof rawRes === 'string' ? rawRes : JSON.stringify(rawRes)).trim();
-  if (!text) throw new Error('fal.ai (florence-2-large) からプロンプトを取得できませんでした');
-  return { text, modelLabel: 'fal.ai / florence-2-large' };
+  return '3:4';
 }
 
-async function analyzeImageToPrompt(sourceType, overrideDataUrl = null) {
-  let targetDataUrl = overrideDataUrl;
-  if (!targetDataUrl) {
-    if (sourceType === 'ref1') targetDataUrl = appState.refImageDataUrl;
-    else if (sourceType === 'ref2') targetDataUrl = appState.refImage2DataUrl;
-    else if (sourceType === 'studio') {
-      if (!appState.currentResult || !appState.currentResult.dataUrl) { showToast('生成済みの画像がありません'); return; }
-      targetDataUrl = appState.currentResult.dataUrl;
-    } else if (sourceType === 'editor') {
-      if (!appState.editorResult) { showToast('編集中の画像がありません'); return; }
-      const eff = await getEffectiveEditorImage('jpg');
-      targetDataUrl = eff.dataUrl;
+function clampImg2PromptRunpodParams(rawParams, shotType = 'bust_waist', outfitType = 'swimwear') {
+  const p = (rawParams && typeof rawParams === 'object') ? rawParams : {};
+  const shot = ['closeup', 'bust_waist', 'full_body'].includes(shotType) ? shotType : 'bust_waist';
+  const outfit = ['clothed', 'swimwear', 'sheer_glamour'].includes(outfitType) ? outfitType : 'swimwear';
+
+  const clampNum = (val, min, max, fallback, decimals = 2) => {
+    const n = Number(val);
+    const v = Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fallback;
+    const f = Math.pow(10, decimals);
+    return Math.round(v * f) / f;
+  };
+
+  // Defaults tuned to SceneFlow's empirical safe bands
+  const defaultLora1 = outfit === 'clothed'
+    ? (shot === 'full_body' ? 0.30 : 0.25)
+    : (shot === 'closeup' ? 0.25 : (shot === 'full_body' ? 0.45 : 0.35));
+  const defaultLora2 = shot === 'full_body' ? 0.25 : 0.35;
+  const defaultGuidance = outfit === 'sheer_glamour' ? 2.1 : (outfit === 'clothed' ? 2.3 : 2.2);
+  const defaultPulidW = shot === 'closeup' ? 0.58 : (shot === 'full_body' ? 0.78 : 0.65);
+  const defaultPulidStart = shot === 'full_body' ? 0.10 : 0.15;
+  const defaultPulidEnd = shot === 'closeup' ? 0.60 : (shot === 'full_body' ? 0.70 : 0.65);
+  const defaultPulidGuid = outfit === 'sheer_glamour' ? 2.1 : 2.2;
+
+  const lora1 = clampNum(p.lora1, 0.00, 0.55, defaultLora1, 2);
+  const lora2 = clampNum(p.lora2, 0.25, 0.40, defaultLora2, 2);
+  const guidance = clampNum(p.guidance, 2.1, 2.4, defaultGuidance, 1);
+  const pulidWeight = clampNum(p.pulidWeight, 0.50, 0.85, defaultPulidW, 2);
+  const pulidStartAt = clampNum(p.pulidStartAt, 0.05, 0.25, defaultPulidStart, 2);
+  const pulidEndAt = clampNum(p.pulidEndAt, 0.55, 0.75, defaultPulidEnd, 2);
+  const pulidGuidance = clampNum(p.pulidGuidance, 2.1, 2.3, defaultPulidGuid, 1);
+
+  return {
+    steps: 25,
+    guidance,
+    denoise: null,
+    loras: [
+      { enabled: lora1 > 0, weight: lora1 },
+      { enabled: lora2 > 0, weight: lora2 },
+      { enabled: false, weight: 0.00 }
+    ],
+    lora1AutoTrigger: false,
+    pulid: {
+      weight: pulidWeight,
+      startAt: pulidStartAt,
+      endAt: pulidEndAt,
+      guidance: pulidGuidance
     }
-  }
-  if (!targetDataUrl) {
-    showToast('解析する画像がセットされていません');
-    return;
-  }
+  };
+}
 
-  const pid = getActiveProviderId();
-  if (!getActiveApiKey(pid)) {
-    showToast(`設定画面で ${getActiveProviderMeta(pid).fullName} のAPIキーを登録してください`);
-    return;
-  }
+function renderImg2PromptPipetteChips() {
+  const wrap = document.getElementById('img2pPipetteChips');
+  if (!wrap) return;
+  const sel = new Set(img2PromptState.selectedPipetteCats || []);
+  wrap.innerHTML = IMG2P_PIPETTE_CATEGORIES.map(cat => {
+    const active = sel.has(cat) ? ' active' : '';
+    return `<button type="button" class="img2p-pipette-chip${active}" onclick="toggleImg2PromptPipetteCat('${escapeAttr(cat)}')">${escapeHtml(cat)}</button>`;
+  }).join('');
+}
 
-  // Downscale large images to <= 1024px JPEG for fast reliable VLM transfer
-  let payloadUrl = targetDataUrl;
+function toggleImg2PromptPipetteCat(cat) {
+  const arr = Array.isArray(img2PromptState.selectedPipetteCats) ? [...img2PromptState.selectedPipetteCats] : [];
+  const idx = arr.indexOf(cat);
+  if (idx >= 0) arr.splice(idx, 1);
+  else arr.push(cat);
+  img2PromptState.selectedPipetteCats = arr;
+  renderImg2PromptPipetteChips();
+}
+
+function selectAllImg2PromptPipetteCats(all) {
+  img2PromptState.selectedPipetteCats = all ? [...IMG2P_PIPETTE_CATEGORIES] : [];
+  renderImg2PromptPipetteChips();
+}
+
+function setImg2PromptMode(mode) {
+  img2PromptState.mode = mode === 'pipette' ? 'pipette' : 'full';
+  document.getElementById('img2pModeFullBtn')?.classList.toggle('active', img2PromptState.mode === 'full');
+  document.getElementById('img2pModePipetteBtn')?.classList.toggle('active', img2PromptState.mode === 'pipette');
+  const pipBox = document.getElementById('img2pPipetteBox');
+  if (pipBox) pipBox.style.display = img2PromptState.mode === 'pipette' ? 'block' : 'none';
+  const rpRow = document.getElementById('img2pRunpodToggleRow');
+  if (rpRow) rpRow.style.display = img2PromptState.mode === 'full' ? 'flex' : 'none';
+  renderImg2PromptPipetteChips();
+}
+
+async function downscaleImg2PromptDataUrl(dataUrl) {
+  let payloadUrl = dataUrl;
+  let natW = 0;
+  let natH = 0;
   try {
-    const img = await loadImage(targetDataUrl);
-    const w = img.naturalWidth || img.width;
-    const h = img.naturalHeight || img.height;
-    if (w > 1024 || h > 1024 || targetDataUrl.length > 1200000) {
-      const sc = Math.min(1024 / Math.max(1, w), 1024 / Math.max(1, h), 1);
+    const img = await loadImage(dataUrl);
+    natW = img.naturalWidth || img.width || 0;
+    natH = img.naturalHeight || img.height || 0;
+    if (natW > 1024 || natH > 1024 || dataUrl.length > 1200000) {
+      const sc = Math.min(1024 / Math.max(1, natW), 1024 / Math.max(1, natH), 1);
       const c = document.createElement('canvas');
-      c.width = Math.max(1, Math.round(w * sc));
-      c.height = Math.max(1, Math.round(h * sc));
+      c.width = Math.max(1, Math.round(natW * sc));
+      c.height = Math.max(1, Math.round(natH * sc));
       const ctx = c.getContext('2d');
       ctx.fillStyle = '#000';
       ctx.fillRect(0, 0, c.width, c.height);
       ctx.drawImage(img, 0, 0, c.width, c.height);
       payloadUrl = c.toDataURL('image/jpeg', 0.88);
+      if (typeof releaseCanvas === 'function') releaseCanvas(c);
     }
   } catch (_) {}
+  return { payloadUrl, width: natW, height: natH };
+}
 
-  const modal = document.getElementById('img2PromptModal');
+async function setImg2PromptSourceImage(dataUrl, sourceLabel = '画像読み込み完了') {
+  if (!dataUrl) return;
+  const { payloadUrl, width, height } = await downscaleImg2PromptDataUrl(dataUrl);
+  img2PromptState.imageDataUrl = payloadUrl;
+  img2PromptState.imageSourceLabel = sourceLabel;
+  img2PromptState.imageWidth = width;
+  img2PromptState.imageHeight = height;
+
   const thumb = document.getElementById('img2PromptThumb');
+  const ph = document.getElementById('img2PromptThumbPlaceholder');
   const meta = document.getElementById('img2PromptProviderMeta');
-  const loading = document.getElementById('img2PromptLoading');
-  const loadingTxt = document.getElementById('img2PromptLoadingText');
-  const body = document.getElementById('img2PromptBody');
-  const resultTa = document.getElementById('img2PromptResultText');
+  const dim = document.getElementById('img2PromptImageDim');
+  const errBox = document.getElementById('img2PromptErrorBox');
+  if (thumb) {
+    thumb.src = payloadUrl;
+    thumb.style.display = 'block';
+  }
+  if (ph) ph.style.display = 'none';
+  if (meta) meta.textContent = `${sourceLabel} — オプションを選んで分析を実行できます`;
+  if (dim) {
+    const ratioGuess = mapRecommendedAspectRatioToPresetId('', width, height);
+    dim.textContent = (width && height)
+      ? `元サイズ: ${width}×${height}px（推定比率: ${ratioGuess}）`
+      : '分析準備完了（Ctrl+Vで別の画像に差替可）';
+  }
+  if (errBox) {
+    errBox.style.display = 'none';
+    errBox.textContent = '';
+  }
+  const runBtn = document.getElementById('img2pRunBtn');
+  if (runBtn) {
+    runBtn.disabled = false;
+    runBtn.textContent = '🔍 Geminiで分析を実行';
+  }
+}
 
-  thumb.src = payloadUrl;
-  meta.textContent = `${getActiveProviderMeta(pid).fullName} で解析準備中…`;
-  loadingTxt.textContent = 'マルチモーダルAIで画像を解析中…';
-  loading.style.display = 'flex';
-  body.style.display = 'none';
-  delete resultTa.dataset.userTouched;
-  resultTa.value = '';
-  resultTa.blur();
+function handleImg2PromptGlobalPaste(e) {
+  const modal = document.getElementById('img2PromptModal');
+  if (!modal || !modal.classList.contains('open')) return;
+  const items = e.clipboardData?.items;
+  if (!items) return;
+  for (const item of items) {
+    if (item.type && item.type.startsWith('image/')) {
+      const file = item.getAsFile();
+      if (file) {
+        e.preventDefault();
+        decodeUploadedImageFile(file, 1024).then(dataUrl => {
+          setImg2PromptSourceImage(dataUrl, 'クリップボード画像');
+          showToast('クリップボードの画像をセットしました');
+        }).catch(err => {
+          showToast('クリップボード画像の読み込みに失敗しました: ' + (err?.message || ''), true);
+        });
+        return;
+      }
+    }
+  }
+}
+
+async function pasteImageForImg2Prompt() {
+  if (!navigator.clipboard || typeof navigator.clipboard.read !== 'function') {
+    showToast('このブラウザではボタン貼付非対応です。Ctrl+V またはファイル選択をご利用ください', true);
+    return;
+  }
+  try {
+    const clipItems = await navigator.clipboard.read();
+    for (const item of clipItems) {
+      const imgType = (item.types || []).find(t => t.startsWith('image/'));
+      if (imgType) {
+        const blob = await item.getType(imgType);
+        const dataUrl = await decodeUploadedImageFile(blob, 1024);
+        await setImg2PromptSourceImage(dataUrl, 'クリップボード画像');
+        showToast('クリップボードの画像をセットしました');
+        return;
+      }
+    }
+    showToast('クリップボードに画像が見つかりませんでした', true);
+  } catch (err) {
+    showToast('クリップボードへのアクセスが拒否されました（Ctrl+Vをお試しください）', true);
+  }
+}
+
+async function handleImg2PromptFileSelect(ev) {
+  const file = ev?.target?.files?.[0];
+  if (ev?.target) ev.target.value = '';
+  if (!file) return;
+  try {
+    const dataUrl = await decodeUploadedImageFile(file, 1024);
+    await setImg2PromptSourceImage(dataUrl, `ファイル: ${file.name || '選択画像'}`);
+    showToast('分析用の画像を読み込みました');
+  } catch (err) {
+    showToast('画像の読み込みに失敗しました: ' + (err?.message || ''), true);
+  }
+}
+
+function revokeImg2pGalleryObjectUrls() {
+  img2pGalleryHydrateToken++;
+  activeImg2pGalleryObjectUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (_) {} });
+  activeImg2pGalleryObjectUrls.clear();
+}
+
+function openImg2PromptGalleryPicker() {
+  img2PromptState.galleryFolderFilter = 'all';
+  renderImg2PromptGalleryPicker();
+  const modal = document.getElementById('img2PromptGalleryPickerModal');
+  if (modal) modal.classList.add('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+function closeImg2PromptGalleryPicker() {
+  revokeImg2pGalleryObjectUrls();
+  document.getElementById('img2PromptGalleryPickerModal')?.classList.remove('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+function setImg2PromptGalleryFolderFilter(folderId) {
+  img2PromptState.galleryFolderFilter = folderId || 'all';
+  renderImg2PromptGalleryPicker();
+}
+
+function renderImg2PromptGalleryPicker() {
+  const pillsEl = document.getElementById('img2pGalleryFolderPills');
+  const grid = document.getElementById('img2pGalleryPickerGrid');
+  if (!grid) return;
+  revokeImg2pGalleryObjectUrls();
+
+  const folders = Array.isArray(appState.photobookFolders) ? appState.photobookFolders : [];
+  const activeF = img2PromptState.galleryFolderFilter || 'all';
+  if (pillsEl) {
+    const pillBtns = [
+      `<button type="button" class="tab-btn ${activeF === 'all' ? 'active' : ''}" onclick="setImg2PromptGalleryFolderFilter('all')">すべて</button>`,
+      `<button type="button" class="tab-btn ${activeF === '__normal__' ? 'active' : ''}" onclick="setImg2PromptGalleryFolderFilter('__normal__')">通常ギャラリー</button>`,
+      ...folders.map(f => `<button type="button" class="tab-btn ${activeF === f.id ? 'active' : ''}" onclick="setImg2PromptGalleryFolderFilter('${escapeAttr(f.id)}')">📁 ${escapeHtml(f.name || 'フォルダ')}</button>`)
+    ];
+    pillsEl.innerHTML = pillBtns.join('');
+  }
+
+  const allScenes = Array.isArray(appState.scenes) ? appState.scenes : [];
+  const filtered = allScenes.filter(s => {
+    const fid = typeof getValidFolderId === 'function' ? getValidFolderId(s.folderId) : (s.folderId || '');
+    if (activeF === 'all') return true;
+    if (activeF === '__normal__') return !fid;
+    return fid === activeF;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:26px 12px; color:var(--text-muted); font-size:0.78rem;">該当するギャラリー画像がありません</div>';
+    return;
+  }
+
+  const pickItems = filtered.slice(0, 60);
+  grid.innerHTML = pickItems.map(s => `
+    <button type="button" class="ref-picker-item" onclick="pickImg2PromptGalleryScene('${escapeAttr(s.id)}')">
+      <img class="gallery-lazy-img is-loading" data-img2p-pick-id="${escapeAttr(s.id)}" alt="${escapeHtml(s.title || 'scene')}" loading="lazy" decoding="async">
+      <span>${escapeHtml(s.title || '無題のシーン')}</span>
+    </button>
+  `).join('');
+
+  const token = img2pGalleryHydrateToken;
+  (async () => {
+    for (const s of pickItems) {
+      if (token !== img2pGalleryHydrateToken) return;
+      const imgEl = grid.querySelector(`img[data-img2p-pick-id="${CSS.escape(s.id)}"]`);
+      if (!imgEl) continue;
+      try {
+        const url = await getSceneThumbObjectUrl(s.id, activeImg2pGalleryObjectUrls, !!s.isTransparent);
+        if (token !== img2pGalleryHydrateToken) return;
+        if (url) {
+          imgEl.src = url;
+          imgEl.classList.remove('is-loading');
+        }
+      } catch (_) {}
+    }
+  })();
+}
+
+async function pickImg2PromptGalleryScene(sceneId) {
+  const s = (appState.scenes || []).find(x => x.id === sceneId);
+  if (!s) return;
+  try {
+    const dataUrl = await getSceneFullDataUrl(s.id);
+    if (!dataUrl) {
+      showToast('画像の読み込みに失敗しました（クラウド退避済みの場合は先に復元してください）', true);
+      return;
+    }
+    closeImg2PromptGalleryPicker();
+    await setImg2PromptSourceImage(dataUrl, `ギャラリー: ${s.title || '無題'}`);
+    showToast('ギャラリー画像をセットしました');
+  } catch (err) {
+    showToast('ギャラリー画像の読み込みに失敗しました', true);
+  }
+}
+
+async function openImg2PromptModal(sourceType = null, overrideDataUrl = null) {
+  let targetDataUrl = overrideDataUrl;
+  let sourceLabel = '';
+  if (!targetDataUrl && sourceType) {
+    if (sourceType === 'ref1') { targetDataUrl = appState.refImageDataUrl; sourceLabel = '参照画像1'; }
+    else if (sourceType === 'ref2') { targetDataUrl = appState.refImage2DataUrl; sourceLabel = '参照画像2'; }
+    else if (sourceType === 'studio') {
+      if (!appState.currentResult || !appState.currentResult.dataUrl) { showToast('生成済みの画像がありません'); return; }
+      targetDataUrl = appState.currentResult.dataUrl;
+      sourceLabel = 'スタジオ生成画像';
+    } else if (sourceType === 'editor') {
+      if (!appState.editorResult) { showToast('編集中の画像がありません'); return; }
+      const eff = await getEffectiveEditorImage('jpg');
+      targetDataUrl = eff.dataUrl;
+      sourceLabel = 'エディタ編集画像';
+    }
+  } else if (targetDataUrl) {
+    sourceLabel = sourceType === 'gallery' ? 'ギャラリー画像' : '選択画像';
+  }
+
+  if (!img2PromptState.pasteListenerBound) {
+    window.addEventListener('paste', handleImg2PromptGlobalPaste);
+    img2PromptState.pasteListenerBound = true;
+  }
+
+  // Reset transient UI state
+  const errBox = document.getElementById('img2PromptErrorBox');
+  if (errBox) { errBox.style.display = 'none'; errBox.textContent = ''; }
+  const loading = document.getElementById('img2PromptLoading');
+  if (loading) loading.style.display = 'none';
+
+  setImg2PromptMode(img2PromptState.mode || 'full');
+
+  if (targetDataUrl) {
+    img2PromptState.result = null;
+    const body = document.getElementById('img2PromptBody');
+    if (body) body.style.display = 'none';
+    await setImg2PromptSourceImage(targetDataUrl, sourceLabel || '選択画像');
+  } else if (!img2PromptState.imageDataUrl) {
+    const thumb = document.getElementById('img2PromptThumb');
+    const ph = document.getElementById('img2PromptThumbPlaceholder');
+    const meta = document.getElementById('img2PromptProviderMeta');
+    const dim = document.getElementById('img2PromptImageDim');
+    const body = document.getElementById('img2PromptBody');
+    if (thumb) { thumb.src = ''; thumb.style.display = 'none'; }
+    if (ph) ph.style.display = 'inline';
+    if (meta) meta.textContent = '参考写真を選択または貼り付けてください';
+    if (dim) dim.textContent = 'ファイル選択・Ctrl+V貼付・ギャラリーから読込できます';
+    if (body) body.style.display = 'none';
+  }
+
   if (document.activeElement && typeof document.activeElement.blur === 'function') {
     document.activeElement.blur();
   }
-  modal.classList.add('open');
+  const modal = document.getElementById('img2PromptModal');
+  if (modal) modal.classList.add('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
 
-  const suppressImg2PromptKeyboard = () => {
-    if (resultTa.dataset.userTouched === '1') return;
-    if (document.activeElement && typeof document.activeElement.blur === 'function') {
-      document.activeElement.blur();
+// Backward-compatible entry point called from ref1/ref2/studio/editor/gallery
+async function analyzeImageToPrompt(sourceType, overrideDataUrl = null) {
+  await openImg2PromptModal(sourceType, overrideDataUrl);
+}
+
+function buildImg2PromptSystemInstruction({ mode, selectedCats, anonymizeFace, includeRunpod, memoText }) {
+  const presetNames = (typeof SCENE_RUNPOD_PRESETS === 'object' && SCENE_RUNPOD_PRESETS)
+    ? Object.values(SCENE_RUNPOD_PRESETS).map(p => p.label).join(', ')
+    : '表紙・バストアップ, 顔アップ・超寄り, 朝ベッド・シアー, プール・全身, グラビア攻め・立体, 夕暮れ・濡れ髪, ナイトプール, 着衣・ワンピ全身, 私服・街撮り中景';
+
+  const faceRule = anonymizeFace
+    ? '- FACE ANONYMIZATION (STRICT): Do NOT describe the specific model\'s unique facial bone structure, eye shape, nose, lip shape, or identifiable personal identity. Use neutral generic phrasing such as "a young Japanese woman" so an external face-identity model (PuLID) can cleanly apply a custom character without conflict. (Expression/gaze direction and hairstyle/wetness may still be described.)'
+    : '- FACE FIDELITY: Faithfully describe the subject\'s appearance, hairstyle, and visual features in objective photography terms.';
+
+  const modeRule = mode === 'pipette'
+    ? `MODE: CATEGORY PIPETTE (Extract ONLY these requested categories: ${selectedCats.join(', ')}).
+- Output ONLY enhancement parts belonging to the requested categories above. Do NOT include unselected categories.
+- Write each part's "english" as a pure, scene-agnostic, reusable photography phrase (no subject identity or unrelated background contamination) so it can be cleanly dropped into any other prompt.
+- Set "baseEnglish" to "" and "baseJa" to "".`
+    : `MODE: FULL SCENE REPRODUCTION.
+- "baseEnglish": Strictly 1–2 concise sentences covering ONLY basic subject attribute, basic framing, and core location. NEVER repeat outfit, lighting, detailed background, camera lens, pose details, or skin/texture details that appear in "enhancements".
+- "enhancements": Decompose the scene into clean, non-overlapping modular parts across relevant SceneFlow categories: 距離・構図, 目線・表情, ポーズ・体の向き, 衣装・生地感, 光・時間帯, 背景ディテール, 肌・質感・エフェクト, カメラ・画質.`;
+
+  const runpodRule = (mode === 'full' && includeRunpod)
+    ? `Include "runpodDiagnosis" object:
+  - "shotType": "closeup" | "bust_waist" | "full_body"
+  - "outfitType": "clothed" | "swimwear" | "sheer_glamour"
+  - "matchedPresetName": Pick the closest name from [${presetNames}]
+  - "reasonJa": 1–2 concise Japanese sentences explaining why these settings fit this photo.
+  - "params": {
+      "steps": 25,
+      "lora1AutoTrigger": false,
+      "lora3": 0.0,
+      "lora1": (number, closeup 0.25-0.30, bust_waist 0.35-0.40, full_body 0.45-0.55, clothed 0.20-0.30, NEVER above 0.55),
+      "lora2": (number, 0.25-0.40; skin/fabric detail 0.35, full_body 0.25),
+      "guidance": (number, 2.1-2.4; sheer/soft 2.1, clothed/street 2.3-2.4),
+      "pulidWeight": (number, closeup 0.58, bust_waist 0.60-0.65, full_body 0.75-0.78),
+      "pulidStartAt": (number, closeup/bust_waist 0.15, full_body 0.10),
+      "pulidEndAt": (number, closeup 0.60, bust_waist 0.65, full_body 0.70),
+      "pulidGuidance": (number, 2.1-2.3)
+    }`
+    : 'Set "runpodDiagnosis": null.';
+
+  const memoRule = memoText
+    ? `\nUSER ADJUSTMENT MEMO (apply this creative modification while analyzing the reference image): ${memoText}`
+    : '';
+
+  return `You are a professional commercial fashion, resort, and lifestyle photobook art director.
+Analyze the provided reference photograph objectively using technical English photography, lighting, lens, posing, and textile/fabric terminology optimized for FLUX.1 [dev] (e.g., "diaphanous sheer silk", "natural skin texture", "soft golden hour backlight", "85mm prime lens shallow depth of field"). Avoid crude, vulgar, or explicit slang.
+
+${faceRule}
+${modeRule}
+${runpodRule}${memoRule}
+
+Return ONLY valid JSON matching this exact schema (no markdown fences):
+{
+  "titleJa": "Short descriptive Japanese title (max 24 chars)",
+  "summaryJa": "2-3 lines in Japanese analyzing why this photograph looks compelling (lighting, framing, lens, styling)",
+  "baseEnglish": "Minimal 1-2 sentence core in English (or empty string in pipette mode)",
+  "baseJa": "Faithful Japanese translation of baseEnglish (or empty string in pipette mode)",
+  "recommendedAspectRatio": "One of: 16:9, 9:16, 3:4, 21:9, 1:1",
+  "enhancements": [
+    {
+      "id": "p1",
+      "category": "One of: 距離・構図, 目線・表情, ポーズ・体の向き, 衣装・生地感, 光・時間帯, 背景ディテール, 肌・質感・エフェクト, カメラ・画質",
+      "titleJa": "Concise Japanese part title (max 16 chars)",
+      "descJa": "1-sentence Japanese explanation of this visual effect",
+      "english": "FLUX-optimized English phrase for this single category only",
+      "enabled": true
     }
-    resultTa.blur();
-  };
+  ],
+  "runpodDiagnosis": null
+}`;
+}
+
+async function callImg2PromptGeminiStructured(dataUrl, options, onStatus, signal = null) {
+  const apiKey = getActiveApiKey('gemini');
+  if (!apiKey) {
+    throw new Error('画像分析・パーツ収穫には Gemini APIキーが必要です。設定画面で Gemini APIキーを登録してください。');
+  }
+  const m = dataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+  if (!m) throw new Error('解析可能なBase64画像データではありません');
+
+  const modelId = 'gemini-3.5-flash-lite';
+  if (onStatus) onStatus('Gemini (gemini-3.5-flash-lite) で構図・光・衣装・設定を分析中…');
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const promptText = buildImg2PromptSystemInstruction(options);
+
+  const data = await safeFetchJson(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{
+        parts: [
+          { inline_data: { mime_type: m[1], data: m[2] } },
+          { text: promptText }
+        ]
+      }],
+      safetySettings: typeof GEMINI_RELAXED_SAFETY_SETTINGS !== 'undefined' ? GEMINI_RELAXED_SAFETY_SETTINGS : undefined,
+      generationConfig: {
+        responseMimeType: 'application/json',
+        temperature: 0.3
+      }
+    }),
+    signal
+  }, 'gemini');
+
+  // Detect safety block explicitly
+  const blockReason = data?.promptFeedback?.blockReason || '';
+  const cand = data?.candidates?.[0];
+  const finishReason = cand?.finishReason || '';
+  if (blockReason || ['SAFETY', 'PROHIBITED_CONTENT', 'IMAGE_SAFETY', 'BLOCKLIST', 'RECITATION'].includes(finishReason)) {
+    const err = new Error('SAFETY_BLOCKED');
+    err.isSafetyBlock = true;
+    err.safetyReason = blockReason || finishReason;
+    throw err;
+  }
+
+  const parts = cand?.content?.parts || [];
+  const rawText = parts.map(p => p.text || '').join('').trim();
+  if (!rawText) {
+    const err = new Error('SAFETY_BLOCKED');
+    err.isSafetyBlock = true;
+    throw err;
+  }
+
+  // Track API cost
+  try {
+    if (typeof estimateGeminiFlashTextCost === 'function') {
+      const cost = estimateGeminiFlashTextCost(data?.usageMetadata);
+      appState.estCost = (Number(appState.estCost) || 0) + cost;
+      saveMeta();
+      if (typeof updateHeaderStats === 'function') updateHeaderStats();
+    }
+  } catch (_) {}
+
+  const cleaned = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+  let parsed;
+  try {
+    parsed = JSON.parse(cleaned);
+  } catch (e) {
+    const firstBrace = cleaned.indexOf('{');
+    const lastBrace = cleaned.lastIndexOf('}');
+    if (firstBrace >= 0 && lastBrace > firstBrace) {
+      parsed = JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+    } else {
+      throw new Error('分析結果のJSON解析に失敗しました。もう一度お試しください。');
+    }
+  }
+
+  return parsed;
+}
+
+async function runImg2PromptAnalysis() {
+  if (!img2PromptState.imageDataUrl) {
+    showToast('先に分析する画像を選択または貼り付けてください', true);
+    return;
+  }
+  const mode = img2PromptState.mode === 'pipette' ? 'pipette' : 'full';
+  const selectedCats = Array.isArray(img2PromptState.selectedPipetteCats) ? img2PromptState.selectedPipetteCats : [];
+  if (mode === 'pipette' && selectedCats.length === 0) {
+    showToast('スポイトで抽出するカテゴリを1つ以上選択してください', true);
+    return;
+  }
+
+  const anonymizeFace = !!document.getElementById('img2pAnonFaceToggle')?.checked;
+  const includeRunpod = mode === 'full' && !!document.getElementById('img2pRunpodDiagToggle')?.checked;
+  const memoText = (document.getElementById('img2pMemoInput')?.value || '').trim();
+
+  const loading = document.getElementById('img2PromptLoading');
+  const loadingTxt = document.getElementById('img2PromptLoadingText');
+  const errBox = document.getElementById('img2PromptErrorBox');
+  const body = document.getElementById('img2PromptBody');
+  const runBtn = document.getElementById('img2pRunBtn');
+  const cancelBtn = document.getElementById('img2PromptCancelBtn');
+
+  if (errBox) { errBox.style.display = 'none'; errBox.textContent = ''; }
+  if (body) body.style.display = 'none';
+  if (loading) loading.style.display = 'flex';
+  if (runBtn) runBtn.disabled = true;
+  if (cancelBtn) cancelBtn.style.display = 'inline-flex';
 
   if (activeImg2PromptAbortCtrl) {
     try { activeImg2PromptAbortCtrl.abort(); } catch (_) {}
   }
   const abortCtrl = new AbortController();
   activeImg2PromptAbortCtrl = abortCtrl;
-  const cancelBtn = document.getElementById('img2PromptCancelBtn');
-  if (cancelBtn) cancelBtn.style.display = 'inline-flex';
 
   try {
-    const res = await callImageToPromptApi(payloadUrl, (msg) => { loadingTxt.textContent = msg; }, abortCtrl.signal);
+    const parsed = await callImg2PromptGeminiStructured(
+      img2PromptState.imageDataUrl,
+      { mode, selectedCats, anonymizeFace, includeRunpod, memoText },
+      (msg) => { if (loadingTxt) loadingTxt.textContent = msg; },
+      abortCtrl.signal
+    );
     if (abortCtrl.signal.aborted) return;
-    meta.textContent = `解析完了 (${res.modelLabel})`;
-    resultTa.value = res.text;
-    updatePromptCharCounts();
-    suppressImg2PromptKeyboard();
-    loading.style.display = 'none';
-    body.style.display = 'block';
-    suppressImg2PromptKeyboard();
-    requestAnimationFrame(suppressImg2PromptKeyboard);
-    setTimeout(suppressImg2PromptKeyboard, 60);
-    setTimeout(suppressImg2PromptKeyboard, 180);
-    showToast('画像からプロンプトを作成しました！');
+
+    const rawEnh = Array.isArray(parsed.enhancements) ? parsed.enhancements : [];
+    let normalizedEnh = rawEnh
+      .map((item, idx) => {
+        const textEn = String(item?.english || item?.textEn || '').trim();
+        if (!textEn) return null;
+        const rawCat = String(item?.category || item?.categoryJa || 'その他').trim();
+        const categoryJa = (typeof mapToStandardPartCategory === 'function')
+          ? mapToStandardPartCategory(rawCat)
+          : rawCat;
+        return {
+          id: `i2p_${Date.now()}_${idx}`,
+          categoryJa,
+          summaryJa: String(item?.titleJa || item?.summaryJa || categoryJa).trim(),
+          detailJa: String(item?.descJa || item?.detailJa || '').trim(),
+          textEn,
+          enabled: item?.enabled !== false
+        };
+      })
+      .filter(Boolean);
+
+    if (mode === 'pipette') {
+      const allowSet = new Set(selectedCats);
+      const filtered = normalizedEnh.filter(e => allowSet.has(e.categoryJa));
+      if (filtered.length > 0) normalizedEnh = filtered;
+    }
+
+    let baseEnglish = mode === 'pipette' ? '' : String(parsed.baseEnglish || '').trim();
+    let baseJa = mode === 'pipette' ? '' : String(parsed.baseJa || '').trim();
+
+    if (mode === 'full' && typeof deduplicateDecomposedResult === 'function') {
+      const deduped = deduplicateDecomposedResult({
+        baseEnglish,
+        baseJapanese: baseJa,
+        enhancements: normalizedEnh
+      });
+      if (deduped) {
+        baseEnglish = deduped.baseEnglish || baseEnglish;
+        normalizedEnh = Array.isArray(deduped.enhancements) ? deduped.enhancements : normalizedEnh;
+      }
+    }
+
+    const recommendedAspectRatio = mapRecommendedAspectRatioToPresetId(
+      parsed.recommendedAspectRatio,
+      img2PromptState.imageWidth,
+      img2PromptState.imageHeight
+    );
+
+    let runpodDiagnosis = null;
+    if (mode === 'full' && includeRunpod && parsed.runpodDiagnosis && typeof parsed.runpodDiagnosis === 'object') {
+      const rd = parsed.runpodDiagnosis;
+      const shotType = String(rd.shotType || 'bust_waist');
+      const outfitType = String(rd.outfitType || 'swimwear');
+      runpodDiagnosis = {
+        shotType,
+        outfitType,
+        matchedPresetName: String(rd.matchedPresetName || '推奨パラメータ').trim(),
+        reasonJa: String(rd.reasonJa || '').trim(),
+        params: clampImg2PromptRunpodParams(rd.params, shotType, outfitType)
+      };
+    }
+
+    img2PromptState.result = {
+      mode,
+      titleJa: String(parsed.titleJa || (mode === 'pipette' ? 'スポイト抽出パーツ' : '画像逆算シーン')).trim(),
+      summaryJa: String(parsed.summaryJa || '').trim(),
+      baseEnglish,
+      baseJa,
+      enhancements: normalizedEnh,
+      recommendedAspectRatio,
+      runpodDiagnosis
+    };
+
+    renderImg2PromptResultView();
+    if (runBtn) runBtn.textContent = '🔄 条件を変えて再分析';
+    showToast(mode === 'pipette' ? '選択カテゴリのパーツを抽出しました！' : '画像の構造分析とRunPod診断が完了しました！');
   } catch (err) {
     const isAborted = Boolean((err && err.isUserCancelled) || abortCtrl.signal.aborted);
     if (isAborted) {
-      document.getElementById('img2PromptModal')?.classList.remove('open');
-      showToast('画像解析を中止しました');
+      showToast('画像分析を中止しました');
     } else {
       console.error(err);
-      closeImg2PromptModal();
-      showToast('画像解析エラー: ' + (err.message || '失敗しました'), true);
-      showAiErrorModal('画像からプロンプト作成エラー', err);
+      if (errBox) {
+        const isSafety = Boolean(err?.isSafetyBlock || /SAFETY|PROHIBITED|BLOCKED|HARM/i.test(String(err?.message || '')));
+        errBox.innerHTML = isSafety
+          ? '<strong>⚠️ 解析APIの安全制限に抵触しました</strong><br>参考画像の露出や構図が解析APIの安全制限に抵触した可能性があります。<strong>「🧪 欲しい要素だけスポイト」</strong>モードで『光・時間帯』『背景ディテール』『カメラ・画質』のみ指定するか、構図をトリミングして再試行してください。'
+          : `<strong>⚠️ 分析エラー</strong><br>${escapeHtml(err?.message || '画像分析に失敗しました。しばらく待ってから再試行してください。')}`;
+        errBox.style.display = 'block';
+      }
+      showToast('画像分析を完了できませんでした', true);
     }
   } finally {
     if (activeImg2PromptAbortCtrl === abortCtrl) activeImg2PromptAbortCtrl = null;
+    if (loading) loading.style.display = 'none';
     if (cancelBtn) cancelBtn.style.display = 'none';
+    if (runBtn) runBtn.disabled = false;
   }
+}
+
+function getCombinedImg2PromptText() {
+  const res = img2PromptState.result;
+  if (!res) return '';
+  const enabledParts = (res.enhancements || []).filter(e => e.enabled !== false).map(e => e.textEn).filter(Boolean);
+  if (res.mode === 'pipette') {
+    return enabledParts.join(', ');
+  }
+  if (typeof combineDecomposedPartsToPrompt === 'function') {
+    return combineDecomposedPartsToPrompt({
+      baseEnglish: res.baseEnglish || '',
+      enhancements: res.enhancements || []
+    });
+  }
+  return [res.baseEnglish, ...enabledParts].filter(Boolean).join(', ');
+}
+
+function renderImg2PromptResultView() {
+  const res = img2PromptState.result;
+  const body = document.getElementById('img2PromptBody');
+  if (!res || !body) return;
+
+  const titleEl = document.getElementById('img2pResultTitleJa');
+  const ratioEl = document.getElementById('img2pResultRatioPill');
+  const sumEl = document.getElementById('img2pResultSummaryJa');
+  if (titleEl) titleEl.textContent = res.titleJa || '分析結果';
+  if (ratioEl) {
+    if (res.mode === 'full' && res.recommendedAspectRatio) {
+      ratioEl.textContent = `推奨比率 ${res.recommendedAspectRatio}`;
+      ratioEl.style.display = 'inline-block';
+    } else {
+      ratioEl.style.display = 'none';
+    }
+  }
+  if (sumEl) sumEl.textContent = res.summaryJa || '分析が完了しました。下のパーツから必要な要素を選択して適用・保管できます。';
+
+  // RunPod Card
+  const rpCard = document.getElementById('img2pRunpodCard');
+  if (rpCard) {
+    if (res.mode === 'full' && res.runpodDiagnosis && res.runpodDiagnosis.params) {
+      const rp = res.runpodDiagnosis.params;
+      const l1 = rp.loras?.[0]?.enabled ? rp.loras[0].weight.toFixed(2) : 'OFF';
+      const l2 = rp.loras?.[1]?.enabled ? rp.loras[1].weight.toFixed(2) : 'OFF';
+      const l3 = rp.loras?.[2]?.enabled ? rp.loras[2].weight.toFixed(2) : 'OFF';
+      const pu = rp.pulid;
+      const presetEl = document.getElementById('img2pRunpodPresetName');
+      const badgesEl = document.getElementById('img2pRunpodBadges');
+      const reasonEl = document.getElementById('img2pRunpodReason');
+      if (presetEl) presetEl.textContent = res.runpodDiagnosis.matchedPresetName || '推奨設定';
+      if (badgesEl) {
+        badgesEl.innerHTML = [
+          `<span class="img2p-rp-badge">Steps:${rp.steps} / G:${rp.guidance.toFixed(1)}</span>`,
+          `<span class="img2p-rp-badge">LoRA ${l1}・${l2}・${l3}</span>`,
+          `<span class="img2p-rp-badge">1段トリガーOFF</span>`,
+          pu ? `<span class="img2p-rp-badge">PuLID W:${pu.weight.toFixed(2)} / ${pu.startAt.toFixed(2)}–${pu.endAt.toFixed(2)} / PG:${pu.guidance.toFixed(1)}</span>` : ''
+        ].filter(Boolean).join('');
+      }
+      if (reasonEl) reasonEl.textContent = res.runpodDiagnosis.reasonJa || '';
+      rpCard.style.display = 'block';
+    } else {
+      rpCard.style.display = 'none';
+    }
+  }
+
+  // Base English Core
+  const baseCard = document.getElementById('img2pBaseCard');
+  if (baseCard) {
+    if (res.mode === 'full' && res.baseEnglish) {
+      const bEn = document.getElementById('img2pBaseEnText');
+      const bJa = document.getElementById('img2pBaseJaText');
+      if (bEn) bEn.textContent = res.baseEnglish;
+      if (bJa) bJa.textContent = res.baseJa || '';
+      baseCard.style.display = 'block';
+    } else {
+      baseCard.style.display = 'none';
+    }
+  }
+
+  renderImg2PromptPartsList();
+
+  // Combined prompt textarea
+  const resultTa = document.getElementById('img2PromptResultText');
+  if (resultTa) {
+    resultTa.value = getCombinedImg2PromptText();
+    updatePromptCharCounts();
+  }
+
+  // Toggle action rows by mode
+  const fullActs = document.getElementById('img2pActionsFull');
+  const pipActs = document.getElementById('img2pActionsPipette');
+  if (fullActs) fullActs.style.display = res.mode === 'full' ? 'flex' : 'none';
+  if (pipActs) pipActs.style.display = res.mode === 'pipette' ? 'flex' : 'none';
+
+  const applyFullBtn = document.getElementById('img2pApplyFullBtn');
+  if (applyFullBtn) {
+    applyFullBtn.textContent = res.runpodDiagnosis
+      ? '✨ 再現セット＋推奨設定でスタジオへ適用'
+      : '✨ 再現セット＋推奨比率でスタジオへ適用';
+  }
+
+  body.style.display = 'block';
+}
+
+function renderImg2PromptPartsList() {
+  const res = img2PromptState.result;
+  const listEl = document.getElementById('img2pPartsList');
+  const countEl = document.getElementById('img2pPartsCountLabel');
+  if (!res || !listEl) return;
+
+  const parts = Array.isArray(res.enhancements) ? res.enhancements : [];
+  const enabledCount = parts.filter(p => p.enabled !== false).length;
+  if (countEl) countEl.textContent = `🧩 抽出パーツ（${enabledCount} / ${parts.length}件 ON）`;
+
+  if (!parts.length) {
+    listEl.innerHTML = '<div style="text-align:center; padding:12px; color:var(--text-muted); font-size:0.75rem;">抽出されたパーツがありません</div>';
+    return;
+  }
+
+  listEl.innerHTML = parts.map((p, idx) => {
+    const isOn = p.enabled !== false;
+    const isDup = typeof isDuplicatePartInVault === 'function' ? isDuplicatePartInVault(p.textEn) : false;
+    const sim = (!isDup && typeof findSimilarPartInVault === 'function') ? findSimilarPartInVault(p.textEn, null, 0.65) : null;
+    const simPct = sim ? Math.round((sim.score || 0) * 100) : 0;
+
+    const statusBadge = isDup
+      ? `<span class="img2p-dup-badge">✅ パーツ庫に登録済み</span>`
+      : (sim
+        ? `<button type="button" class="img2p-sim-badge" onclick="toggleImg2pSimCompare(${idx})" title="パーツ庫内の類似パーツを比較">🧩 パーツ庫に類似あり (${simPct}%)</button>`
+        : `<span style="font-size:0.65rem; color:var(--text-muted);">新規パーツ候補</span>`);
+
+    const compareHtml = sim
+      ? `<div id="img2pSimCmp_${idx}" class="img2p-sim-compare">
+           <div style="font-weight:700; margin-bottom:2px;">既存の類似パーツ: [${escapeHtml(sim.item.categoryJa || 'その他')}] ${escapeHtml(sim.item.summaryJa || '')}</div>
+           <div style="font-family:ui-monospace, SFMono-Regular, Menlo, monospace; opacity:0.9; word-break:break-word;">${escapeHtml(sim.item.textEn || '')}</div>
+         </div>`
+      : '';
+
+    return `
+      <div class="img2p-part-card${isOn ? '' : ' is-off'}">
+        <div class="img2p-part-top">
+          <label class="img2p-part-check-label">
+            <input type="checkbox" ${isOn ? 'checked' : ''} onchange="toggleImg2PromptPart(${idx}, this.checked)">
+            <div style="min-width:0;">
+              <div class="img2p-part-title"><span class="img2p-part-cat">${escapeHtml(p.categoryJa || 'その他')}</span>${escapeHtml(p.summaryJa || '')}</div>
+              ${p.detailJa ? `<div class="img2p-part-desc">${escapeHtml(p.detailJa)}</div>` : ''}
+            </div>
+          </label>
+        </div>
+        <div class="img2p-part-en">${escapeHtml(p.textEn || '')}</div>
+        <div class="img2p-part-meta-row">
+          <div>${statusBadge}</div>
+          <button type="button" class="btn btn-outline btn-xs" onclick="harvestSingleImg2PromptPart(${idx})" ${isDup ? 'disabled' : ''}>${isDup ? '保管済み' : '💾 パーツ庫へ保管'}</button>
+        </div>
+        ${compareHtml}
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleImg2pSimCompare(idx) {
+  document.getElementById(`img2pSimCmp_${idx}`)?.classList.toggle('open');
+}
+
+function toggleImg2PromptPart(idx, checked) {
+  const res = img2PromptState.result;
+  if (!res || !Array.isArray(res.enhancements) || !res.enhancements[idx]) return;
+  res.enhancements[idx].enabled = !!checked;
+  renderImg2PromptPartsList();
+  const ta = document.getElementById('img2PromptResultText');
+  if (ta) {
+    ta.value = getCombinedImg2PromptText();
+    updatePromptCharCounts();
+  }
+}
+
+function harvestSingleImg2PromptPart(idx) {
+  const res = img2PromptState.result;
+  if (!res || !Array.isArray(res.enhancements) || !res.enhancements[idx]) return;
+  const p = res.enhancements[idx];
+  const r = savePartToPartsVault({
+    categoryJa: p.categoryJa || 'その他',
+    summaryJa: p.summaryJa || p.categoryJa || '抽出パーツ',
+    detailJa: p.detailJa || p.summaryJa || '',
+    textEn: p.textEn || '',
+    tags: ['逆算'],
+    sourceTitle: `画像分析: ${res.titleJa || '参考画像'}`
+  });
+  if (r && r.saved) {
+    renderImg2PromptPartsList();
+  } else if (r && r.reason === 'similar_pending') {
+    // Re-render once guard modal finishes
+    setTimeout(() => {
+      if (document.getElementById('img2PromptModal')?.classList.contains('open')) {
+        renderImg2PromptPartsList();
+      }
+    }, 600);
+  }
+}
+
+function harvestCheckedImg2PromptParts() {
+  const res = img2PromptState.result;
+  if (!res || !Array.isArray(res.enhancements)) return;
+  const checked = res.enhancements.filter(p => p.enabled !== false && p.textEn);
+  if (!checked.length) {
+    showToast('保管するパーツにチェックを入れてください', true);
+    return;
+  }
+  let savedCount = 0;
+  let dupCount = 0;
+  checked.forEach(p => {
+    const r = savePartToPartsVault({
+      categoryJa: p.categoryJa || 'その他',
+      summaryJa: p.summaryJa || p.categoryJa || '抽出パーツ',
+      detailJa: p.detailJa || p.summaryJa || '',
+      textEn: p.textEn || '',
+      tags: ['逆算'],
+      sourceTitle: `画像分析: ${res.titleJa || '参考画像'}`
+    }, { silent: true, skipSimilarCheck: true });
+    if (r && r.saved) savedCount++;
+    else if (r && r.reason === 'duplicate') dupCount++;
+  });
+  renderImg2PromptPartsList();
+  if (savedCount > 0) {
+    showToast(`🧩 ${savedCount}件のパーツをパーツ庫へ保管しました${dupCount ? `（重複スキップ ${dupCount}件）` : ''}`);
+  } else if (dupCount > 0) {
+    showToast(`選択された${dupCount}件はすでにパーツ庫に登録済みです`);
+  }
+}
+
+function applyImg2PromptToStudio(withSettings = true) {
+  const res = img2PromptState.result;
+  if (!res) { showToast('適用する分析結果がありません', true); return; }
+
+  const enabledEnh = (res.enhancements || [])
+    .filter(e => e.enabled !== false && e.textEn)
+    .map((e, i) => ({
+      id: `i2p_enh_${Date.now()}_${i}`,
+      categoryJa: e.categoryJa || 'その他',
+      summaryJa: e.summaryJa || e.categoryJa || '',
+      detailJa: e.detailJa || '',
+      textEn: e.textEn,
+      enabled: true,
+      fromVaultDecompose: true,
+      isModified: false
+    }));
+
+  const baseEn = (res.baseEnglish || '').trim();
+  const combinedEn = getCombinedImg2PromptText().trim();
+  if (!baseEn && !combinedEn) {
+    showToast('適用する英語プロンプトが空です', true);
+    return;
+  }
+
+  // Clear residual chips & conflicting UI options cleanly
+  if (typeof clearResidualStudioChipsSilently === 'function') clearResidualStudioChipsSilently();
+  if (typeof autoExcludeConflictingUiPartsForDecomposedPrompt === 'function') autoExcludeConflictingUiPartsForDecomposedPrompt();
+
+  appState.studioLoadedVaultId = null;
+  appState.aiSuggestedOptions = { realismMode: null, chips: [], fluxRealismMode: null, nb3VisualEnhance: null };
+  appState.lastOptimizedSourcePrompt = '';
+  appState.lastOptimizedRawEnglish = '';
+  appState.generatedFilenameBase = typeof deriveEnglishFilenameBase === 'function'
+    ? deriveEnglishFilenameBase(combinedEn || baseEn, res.titleJa || '', 40)
+    : 'scene_repro';
+  appState.englishPromptBoxOpen = true;
+
+  const enEl = document.getElementById('optimizedEnglishPromptInput');
+  if (enEl) enEl.value = baseEn || combinedEn;
+  appState.optimizedEnglishPrompt = baseEn || combinedEn;
+  appState.optimizedEnglishPromptProtected = false;
+  appState.englishPromptComposeMode = 'compose';
+  appState.reconciledPromptHash = '';
+  appState.aiEnhancements = enabledEnh;
+  appState.optimizedEnglishJaTranslation = res.baseJa || res.summaryJa || '';
+
+  if (typeof renderEnJaTranslationBox === 'function') {
+    renderEnJaTranslationBox('studioEnJaTransBox', appState.optimizedEnglishJaTranslation);
+  }
+  if (typeof setLoadedVaultBadge === 'function') {
+    setLoadedVaultBadge(`逆算: ${res.titleJa || '参考画像'}`);
+  }
+  const jaEl = document.getElementById('scenePromptInput');
+  if (jaEl) jaEl.value = res.baseJa || '';
+
+  let appliedNotes = [];
+  if (withSettings) {
+    if (res.recommendedAspectRatio && typeof selectAspectPreset === 'function') {
+      selectAspectPreset(res.recommendedAspectRatio);
+      appliedNotes.push(`比率${res.recommendedAspectRatio}`);
+    }
+    if (res.runpodDiagnosis && res.runpodDiagnosis.params && typeof applyVaultRunpodParams === 'function') {
+      applyVaultRunpodParams(res.runpodDiagnosis.params, 'studio');
+      appliedNotes.push('RunPod推奨設定');
+    }
+  }
+
+  closeImg2PromptModal();
+  if (typeof closeDetailModal === 'function') closeDetailModal();
+  if (appState.studioSectionsCollapsed && appState.studioSectionsCollapsed.prompt) {
+    appState.studioSectionsCollapsed.prompt = false;
+    saveMeta();
+    if (typeof applyStudioSectionsUI === 'function') applyStudioSectionsUI();
+  }
+  switchView('studio');
+  if (typeof syncEnglishPromptBoxUI === 'function') syncEnglishPromptBoxUI();
+  if (typeof renderEnhancementPanels === 'function') renderEnhancementPanels();
+  updatePromptPreview();
+  saveStudioDraftNow();
+  setTimeout(() => document.getElementById('studioSec-prompt')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+
+  const suffix = appliedNotes.length ? `（${appliedNotes.join('＋')}反映）` : '';
+  showToast(`✨ 再現セットをスタジオへ適用しました${suffix}`);
+}
+
+function appendImg2PromptPartsToStudio() {
+  const res = img2PromptState.result;
+  if (!res) { showToast('追加する分析結果がありません', true); return; }
+  const checked = (res.enhancements || []).filter(e => e.enabled !== false && e.textEn);
+  if (!checked.length) {
+    showToast('追加するパーツにチェックを入れてください', true);
+    return;
+  }
+
+  if (!Array.isArray(appState.aiEnhancements)) appState.aiEnhancements = [];
+  const existingNorms = new Set(appState.aiEnhancements.map(x => String(x?.textEn || '').trim().toLowerCase()));
+  let added = 0;
+  checked.forEach((e, i) => {
+    const norm = e.textEn.trim().toLowerCase();
+    if (existingNorms.has(norm)) return;
+    existingNorms.add(norm);
+    appState.aiEnhancements.push({
+      id: `i2p_add_${Date.now()}_${i}`,
+      categoryJa: e.categoryJa || 'その他',
+      summaryJa: e.summaryJa || e.categoryJa || '',
+      detailJa: e.detailJa || '',
+      textEn: e.textEn,
+      enabled: true,
+      fromVaultDecompose: true,
+      isModified: true
+    });
+    added++;
+  });
+
+  appState.englishPromptBoxOpen = true;
+  appState.englishPromptComposeMode = 'compose';
+
+  closeImg2PromptModal();
+  if (typeof closeDetailModal === 'function') closeDetailModal();
+  if (appState.studioSectionsCollapsed && appState.studioSectionsCollapsed.prompt) {
+    appState.studioSectionsCollapsed.prompt = false;
+    saveMeta();
+    if (typeof applyStudioSectionsUI === 'function') applyStudioSectionsUI();
+  }
+  switchView('studio');
+  if (typeof syncEnglishPromptBoxUI === 'function') syncEnglishPromptBoxUI();
+  if (typeof renderEnhancementPanels === 'function') renderEnhancementPanels();
+  updatePromptPreview();
+  saveStudioDraftNow();
+  setTimeout(() => document.getElementById('studioSec-prompt')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+  showToast(added > 0 ? `＋ ${added}件のパーツを現在のスタジオへ追加しました` : '選択パーツはすでにスタジオに追加済みです');
 }
 
 function closeImg2PromptModal() {
@@ -22418,36 +23793,20 @@ function closeImg2PromptModal() {
   }
   const cancelBtn = document.getElementById('img2PromptCancelBtn');
   if (cancelBtn) cancelBtn.style.display = 'none';
-  document.getElementById('img2PromptModal').classList.remove('open');
+  document.getElementById('img2PromptModal')?.classList.remove('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
 }
 
 function applyExtractedPrompt(mode = 'replace') {
-  const extracted = (document.getElementById('img2PromptResultText').value || '').trim();
-  if (!extracted) { showToast('反映するプロンプトが空です'); return; }
-  const ta = document.getElementById('scenePromptInput');
-  if (ta) {
-    if (mode === 'append' && ta.value.trim()) {
-      ta.value = ta.value.trim() + ', ' + extracted;
-    } else {
-      ta.value = extracted;
-    }
+  if (mode === 'append') {
+    appendImg2PromptPartsToStudio();
+  } else {
+    applyImg2PromptToStudio(false);
   }
-  closeImg2PromptModal();
-  closeDetailModal();
-  if (appState.studioSectionsCollapsed.prompt) {
-    appState.studioSectionsCollapsed.prompt = false;
-    saveMeta();
-    applyStudioSectionsUI();
-  }
-  switchView('studio');
-  updatePromptPreview();
-  saveStudioDraftNow();
-  setTimeout(() => document.getElementById('studioSec-prompt')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
-  showToast(mode === 'append' ? 'プロンプトを末尾に追記しました' : 'プロンプトをスタジオにセットしました');
 }
 
 async function copyExtractedPrompt() {
-  const txt = (document.getElementById('img2PromptResultText').value || '').trim();
+  const txt = (document.getElementById('img2PromptResultText')?.value || getCombinedImg2PromptText() || '').trim();
   if (!txt) return;
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -22458,9 +23817,11 @@ async function copyExtractedPrompt() {
   } catch (_) {}
   try {
     const ta = document.getElementById('img2PromptResultText');
-    ta.select();
-    document.execCommand('copy');
-    showToast('抽出したプロンプトをコピーしました');
+    if (ta) {
+      ta.select();
+      document.execCommand('copy');
+      showToast('抽出したプロンプトをコピーしました');
+    }
   } catch (_) {
     showToast('コピーに失敗しました');
   }
@@ -34835,32 +36196,64 @@ function openPromptVaultFromGalleryScene(scene) {
 }
 
 function saveExtractedPromptToVault() {
-  const promptEn = (document.getElementById('img2PromptResultText')?.value || '').trim();
+  const res = (typeof img2PromptState === 'object' && img2PromptState?.result) ? img2PromptState.result : null;
+  const promptEn = (document.getElementById('img2PromptResultText')?.value || (typeof getCombinedImg2PromptText === 'function' ? getCombinedImg2PromptText() : '') || '').trim();
   if (!promptEn) {
     showToast('保存するプロンプトが空です', true);
     return;
   }
+
+  if (res) {
+    const now = Date.now();
+    const checkedEnh = (res.enhancements || []).filter(e => e.enabled !== false && e.textEn);
+    const baseEn = (res.baseEnglish || '').trim();
+    const decomposedObj = (baseEn || checkedEnh.length)
+      ? {
+          baseEnglish: baseEn || promptEn,
+          baseJapanese: res.baseJa || '',
+          enhancements: checkedEnh.map((e, i) => ({
+            id: e.id || `i2p_v_${now}_${i}`,
+            categoryJa: e.categoryJa || 'その他',
+            summaryJa: e.summaryJa || e.categoryJa || '',
+            detailJa: e.detailJa || '',
+            textEn: e.textEn,
+            enabled: true
+          })),
+          sourceHash: typeof computePromptSourceHash === 'function' ? computePromptSourceHash(promptEn) : '',
+          updatedAt: now
+        }
+      : null;
+
+    const memoLines = [res.baseJa, res.summaryJa].filter(Boolean).join('\n');
+    const newItem = sanitizePromptVaultItem({
+      id: `pv_i2p_${now}_${Math.random().toString(36).slice(2, 6)}`,
+      title: res.titleJa || `逆算: ${promptEn.slice(0, 22)}`,
+      promptEn,
+      memoJa: memoLines,
+      sourceMemo: res.runpodDiagnosis?.reasonJa ? `推奨比率: ${res.recommendedAspectRatio} / ${res.runpodDiagnosis.reasonJa}` : (res.recommendedAspectRatio ? `推奨比率: ${res.recommendedAspectRatio}` : ''),
+      tags: ['逆算'],
+      decomposed: decomposedObj,
+      runpodParams: res.runpodDiagnosis?.params || null,
+      createdAt: now,
+      updatedAt: now
+    });
+
+    if (newItem) {
+      if (!Array.isArray(appState.promptVault)) appState.promptVault = [];
+      appState.promptVault.unshift(newItem);
+      saveMeta();
+      if (typeof renderPromptVault === 'function') renderPromptVault();
+      showToast(`📚「${newItem.title}」を保管庫へ保存しました（#逆算）`);
+      return;
+    }
+  }
+
   openPromptVaultModal(null, {
     title: `逆算: ${promptEn.slice(0, 24)}`,
     promptEn,
     memoJa: '',
     tags: ['逆算']
   });
-  if (getActiveApiKey('gemini') || getActiveApiKey('alibaba')) {
-    const memoEl = document.getElementById('vaultMemoJaInput');
-    if (memoEl && !memoEl.value.trim()) {
-      memoEl.placeholder = '日本語訳を自動生成中…';
-      translateEnglishPromptToJapaneseRaw(promptEn).then(res => {
-        if (memoEl && !memoEl.value.trim() && res?.text) {
-          memoEl.value = res.text;
-        }
-      }).catch(e => {
-        console.warn('Auto Japanese translation for extracted prompt skipped:', e);
-      }).finally(() => {
-        if (memoEl) memoEl.placeholder = 'このプロンプトの用途・日本語メモ（任意）';
-      });
-    }
-  }
 }
 
 async function updateStorageEstimateUI() {
@@ -39189,6 +40582,7 @@ window.addEventListener('keydown', (e) => {
     styleKitPickerModal: closeStyleKitPickerModal,
     myStyleModal: closeMyStyleModal,
     builtinStyleSampleModal: closeBuiltinStyleSampleModal,
+    img2PromptGalleryPickerModal: closeImg2PromptGalleryPicker,
     img2PromptModal: closeImg2PromptModal,
     aiErrorModal: closeAiErrorModal,
     modelPickerModal: closeModelPickerModal,
