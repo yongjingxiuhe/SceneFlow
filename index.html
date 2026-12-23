@@ -13875,6 +13875,155 @@ button.runpod-lora1-trig-status {
   touch-action: manipulation;
 }
 
+
+/* ==================== v7 UPGRADES: FLUX DIET, NB3 MILD, HYBRID VAULT GEN, PART REORDER ==================== */
+.flux-char-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.35;
+  vertical-align: middle;
+  margin-left: 5px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(30, 41, 59, 0.72);
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+.flux-char-badge.is-good {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #6ee7b7;
+}
+.flux-char-badge.is-warn {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #fde68a;
+}
+.flux-char-badge.is-danger {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(248, 113, 113, 0.65);
+  color: #fecaca;
+}
+
+.studio-transform-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 10px;
+  margin: 6px 0 8px 0;
+  border-radius: 9px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.studio-transform-banner.is-compress {
+  background: rgba(14, 165, 233, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+}
+.studio-transform-banner.is-mild {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  color: #a7f3d0;
+}
+.studio-transform-banner.is-mild-error {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  color: #fde68a;
+}
+.studio-transform-banner .btn {
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+
+#fluxCompressStudioBtn.is-active-transform {
+  background: rgba(14, 165, 233, 0.22);
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #bae6fd;
+}
+#nb3MildStudioBtn.is-active-transform {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: rgba(52, 211, 153, 0.7);
+  color: #a7f3d0;
+}
+
+.prompt-part-order-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  width: 100%;
+  margin-top: 2px;
+}
+.prompt-part-order-btn {
+  padding: 2px 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.25;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(30, 41, 59, 0.65);
+  color: #cbd5e1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.prompt-part-order-btn:hover:not(:disabled) {
+  border-color: rgba(129, 140, 248, 0.65);
+  color: #e0e7ff;
+  background: rgba(99, 102, 241, 0.22);
+}
+.prompt-part-order-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+/* Vault Hybrid Generator decomposed parts preview */
+.vault-gen-decomposed-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+.vault-gen-dec-base {
+  font-size: 0.74rem;
+  color: #e2e8f0;
+  line-height: 1.45;
+  word-break: break-word;
+}
+.vault-gen-dec-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.vault-gen-dec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-size: 0.69rem;
+  background: rgba(99, 102, 241, 0.16);
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  color: #e0e7ff;
+  line-height: 1.3;
+  max-width: 100%;
+  word-break: break-word;
+}
+.vault-gen-dec-chip .cat-tag {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #a5b4fc;
+  flex-shrink: 0;
+}
+
 </style>
 </head>
 <body>
@@ -13950,9 +14099,9 @@ button.runpod-lora1-trig-status {
             </div>
           </div>
 
-          <div class="vault-gen-info-note dismissible-tip" data-tip-id="tip_vault_4prov">
-            <span class="dismissible-tip-text">✨ 1回の実行で <strong>FLUX / Gemini / Alibaba / 汎用</strong> の4プロバイダ最適化プロンプトを同時に生成・まとめて保管します。スタジオへセット時は選択中のプロバイダ版を自動で呼び出します。</span>
-            <button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_vault_4prov')">×</button>
+          <div class="vault-gen-info-note dismissible-tip" data-tip-id="tip_vault_hybrid">
+            <span class="dismissible-tip-text">✨ 1回の実行で <strong>FLUX / NB3両対応のハイブリッド自然英語プロンプト</strong> を1本生成し、そのままベース本文＋分解パーツへ自動構造化します。</span>
+            <button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_vault_hybrid')">×</button>
           </div>
 
           <div>
@@ -13965,27 +14114,19 @@ button.runpod-lora1-trig-status {
           </div>
 
           <button type="button" id="vaultGenRunBtn" class="btn btn-primary btn-sm" onclick="generateVaultPrompt()">
-            ✨ 4プロバイダ分を同時に生成 (Gemini)
+            ✨ ハイブリッド英語プロンプトを自動作成 (Gemini)
           </button>
 
           <div id="vaultGenResultBox" class="vault-gen-result-box" style="display:none;">
             <div>
-              <span class="vault-gen-label">プロバイダ別プレビュー・個別編集</span>
-              <div id="vaultGenResultTabs" class="vault-variant-tabs">
-                <button type="button" class="vault-variant-tab active" data-vtab="flux" onclick="switchVaultGenResultTab('flux')">FLUX</button>
-                <button type="button" class="vault-variant-tab" data-vtab="gemini" onclick="switchVaultGenResultTab('gemini')">Gemini</button>
-                <button type="button" class="vault-variant-tab" data-vtab="alibaba" onclick="switchVaultGenResultTab('alibaba')">Alibaba</button>
-                <button type="button" class="vault-variant-tab" data-vtab="general" onclick="switchVaultGenResultTab('general')">汎用</button>
-              </div>
-            </div>
-            <div>
-              <label class="vault-gen-label" for="vaultGenResultEn" id="vaultGenResultEnLabel">生成プロンプト [FLUX (RunPod / fal.ai) 用・編集可]</label>
+              <label class="vault-gen-label" for="vaultGenResultEn" id="vaultGenResultEnLabel">生成プロンプト（ハイブリッド自然英語・編集可）<span id="vaultGenCharBadge" class="flux-char-badge" style="display:none;"></span></label>
               <textarea id="vaultGenResultEn" class="form-textarea" style="min-height:96px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;" oninput="onVaultGenResultInput()"></textarea>
             </div>
             <div>
-              <label class="vault-gen-label" for="vaultGenResultJa" id="vaultGenResultJaLabel">🇯🇵 英語プロンプトの日本語訳 [FLUX (RunPod / fal.ai) 用・編集可]</label>
-              <textarea id="vaultGenResultJa" class="form-textarea" style="min-height:72px; font-size:0.78rem;" placeholder="生成された英語プロンプトの忠実な日本語訳が表示されます…" oninput="onVaultGenResultInput()"></textarea>
+              <label class="vault-gen-label" for="vaultGenResultJa" id="vaultGenResultJaLabel">🇯🇵 英語プロンプトの日本語訳（編集可）</label>
+              <textarea id="vaultGenResultJa" class="form-textarea" style="min-height:68px; font-size:0.78rem;" placeholder="生成された英語プロンプトの忠実な日本語訳が表示されます…" oninput="onVaultGenResultInput()"></textarea>
             </div>
+            <div id="vaultGenDecomposedPreview" class="vault-gen-decomposed-preview" style="display:none;"></div>
             <div class="vault-gen-meta-grid">
               <div>
                 <label class="vault-gen-label" for="vaultGenTitleInput">保管庫タイトル案</label>
@@ -13997,8 +14138,8 @@ button.runpod-lora1-trig-status {
               </div>
             </div>
             <div class="vault-gen-actions">
-              <button type="button" class="btn btn-primary btn-xs" onclick="saveVaultGenToVault()">📚 4種を保管庫へ</button>
-              <button type="button" class="btn btn-secondary btn-xs" onclick="applyVaultGenToStudio()">🚀 スタジオへセット</button>
+              <button type="button" class="btn btn-primary btn-xs" onclick="saveVaultGenToVault()">📚 保管庫へ保存</button>
+              <button type="button" class="btn btn-secondary btn-xs" onclick="applyVaultGenToStudio()">🚀 分解パーツ付きでスタジオへ</button>
               <button type="button" class="btn btn-outline btn-xs" onclick="copyVaultGenResult()">📋 コピー</button>
             </div>
           </div>
@@ -14502,15 +14643,20 @@ button.runpod-lora1-trig-status {
 
                 <div id="promptSubtractionPanel" class="prompt-sub-panel">
                   <div class="prompt-sub-head">
-                    <span class="prompt-sub-title">➖ 不要な要素を引き算（AI選択＆UIオプション）<span id="promptSubCountBadge" class="prompt-sub-count">0件</span></span>
+                    <span class="prompt-sub-title">➖ 不要な要素を引き算（AI選択＆UIオプション）<span id="promptSubCountBadge" class="prompt-sub-count">0件</span><span id="promptSubCharBadge" class="flux-char-badge" style="display:none;"></span></span>
                     <div class="prompt-sub-head-actions">
                       <button type="button" id="addStudioPartFromVaultBtn" class="btn btn-secondary btn-xs" onclick="openPartsVaultPicker('add_to_studio')" title="パーツ庫から英語パーツを選んで即追加（API待機なし）">＋ 🧩 パーツ追加</button>
                       <button type="button" id="bulkSaveStudioPartsBtn" class="btn btn-outline btn-xs btn-bulk-parts-save" onclick="bulkSaveStudioPartsToVault()" style="display:none;" title="有効な未保管の分解パーツをまとめてパーツ庫へ保管（既存・類似は自動スキップ）">💾 一括保管 (0)</button>
-                      <button type="button" id="reconcileStudioPartsBtn" class="btn btn-outline btn-xs" onclick="reconcileStudioPartsWithGemini(this)" style="display:none;" title="手動実行：ベース本文とONパーツ間の古い描写・矛盾をGemini 1回で自然に馴染ませる">✨ 矛盾を馴染ませる</button>
+                      <button type="button" id="reconcileStudioPartsBtn" class="btn btn-outline btn-xs" onclick="reconcileStudioPartsWithGemini(this)" style="display:none;" title="手動実行：ベース本文とONパーツ間の古い描写・矛盾をGemini 1回で自然に馴染ませる">✨ 矛盾馴染ませ</button>
+                      <button type="button" id="resetPromptSubtractionBtn" class="btn btn-outline btn-xs" onclick="resetPromptSubtraction()" style="display:none;" title="除外した要素をすべて元に戻す">↺ 引き算リセット</button>
+                      <button type="button" id="fluxCompressStudioBtn" class="btn btn-outline btn-xs" onclick="compressStudioPromptForFlux(this)" style="display:none;" title="FLUX最適文字数（850〜1050文字）へ意味・動き・LoRAアンカーを保ったまま圧縮＆優先順自動整列（ワンタップで元に戻せます）">🗜️ FLUX圧縮</button>
+                      <button type="button" id="nb3MildStudioBtn" class="btn btn-outline btn-xs" onclick="mildConvertStudioPromptForNb3(this)" style="display:none;" title="構図・動き・光・レンズを保ったままNB3向けに安全な表現へ一時変換（保管庫の元データは保護されます）">🛡️ NB3マイルド化</button>
                       <button type="button" id="excludeAllUiOptionsBtn" class="btn btn-outline btn-xs" onclick="excludeAllUiOptionsFromSubtraction()" style="display:none;" title="チップ・表現モード・スタイルタグ・補正などのUIオプションをまとめて除外し、ベース本文（＋ONの分解パーツ）のみにする">🧹 UIオプションを全除外（ベースのみ）</button>
-                      <button type="button" id="resetPromptSubtractionBtn" class="btn btn-outline btn-xs" onclick="resetPromptSubtraction()" style="display:none;" title="除外した要素をすべて元に戻す">↺ 引き算をリセット</button>
                     </div>
                   </div>
+                  <div id="fluxCompressBanner" class="studio-transform-banner is-compress" style="display:none;"></div>
+                  <div id="nb3MildBanner" class="studio-transform-banner is-mild" style="display:none;"></div>
+                  <div id="nb3MildErrorNotice" class="studio-transform-banner is-mild-error" style="display:none;"></div>
                   <div id="promptSubtractionList" class="prompt-sub-list">
                     <div class="prompt-sub-empty">「✨ 最適化して英語化」を押すか、チップ・表現モード・補正を選ぶと、ここに最終送信パーツが日本語付きで並びます（不要な項目をワンタップで除外できます）</div>
                   </div>
@@ -14518,7 +14664,7 @@ button.runpod-lora1-trig-status {
 
                 <details id="finalComposedPromptDetails" class="final-composed-details">
                   <summary class="final-composed-summary">
-                    <span>📜 最終送信プロンプト全文を確認 <span id="finalComposedCharCount" style="font-weight:600; color:var(--text-muted);">(0文字)</span></span>
+                    <span>📜 最終送信プロンプト全文を確認 <span id="finalComposedCharCount" style="font-weight:600; color:var(--text-muted);">(0文字)</span><span id="fluxCharHealthBadge" class="flux-char-badge" style="display:none;"></span></span>
                     <button type="button" class="btn btn-outline btn-xs" onclick="event.preventDefault(); event.stopPropagation(); copyFinalComposedPrompt();" title="最終送信される英語プロンプト全文をコピー">📋 全文コピー</button>
                   </summary>
                   <div id="finalComposedPromptText" class="final-composed-text">（まだプロンプトがありません）</div>
@@ -23994,6 +24140,7 @@ Analyze the provided reference photograph objectively using technical English ph
 
 ${faceRule}
 ${modeRule}
+${getHybridPromptWritingRules({ includeLengthRule: mode === 'full', includePartStructureRule: mode === 'full' })}
 ${runpodRule}${memoRule}
 
 Return ONLY valid JSON matching this exact schema (no markdown fences):
@@ -24452,6 +24599,7 @@ function harvestCheckedImg2PromptParts() {
 }
 
 function applyImg2PromptToStudio(withSettings = true) {
+  if (typeof clearStudioTransformSnapshots === 'function') clearStudioTransformSnapshots();
   const res = img2PromptState.result;
   if (!res) { showToast('適用する分析結果がありません', true); return; }
 
@@ -25907,6 +26055,7 @@ function clearEnglishPromptBox() {
   appState.lastOptimizedRawEnglish = '';
   appState.optimizedEnglishJaTranslation = '';
   appState.generatedFilenameBase = '';
+  if (typeof clearStudioTransformSnapshots === 'function') clearStudioTransformSnapshots();
   if (typeof renderEnJaTranslationBox === 'function') {
     renderEnJaTranslationBox('studioEnJaTransBox', '', '英語化すると、ここにベース本文の日本語訳が自動表示されます');
   }
@@ -25917,6 +26066,33 @@ function clearEnglishPromptBox() {
   updatePromptPreview();
   saveStudioDraftNow();
   if (hadContent) showToast('英語ベース本文・AI補完パーツ・自動ファイル名をクリアしました');
+}
+
+
+// ==================== HYBRID HIGH-QUALITY PROMPT RULES (SHARED ACROSS ALL 5 AI ENGINES) ====================
+function getHybridPromptWritingRules(options = {}) {
+  const includeLengthRule = options.includeLengthRule !== false;
+  const includePartStructureRule = options.includePartStructureRule !== false;
+  const isNonPhoto = !!options.isNonPhoto;
+  const rules = [
+    '=== HYBRID HIGH-QUALITY PROMPT WRITING RULES (FLUX CLIP-L x T5 & NB3 COMPATIBLE) ===',
+    '1. DYNAMIC -ING VERBS (MOTION & LIFE): Unless static stillness or an ID-photo pose is explicitly requested, do NOT stop at static verbs like "standing" or "sitting". Actively use natural present-participle motion phrases (e.g., "turning back over her shoulder", "brushing hair back", "leaning forward", "lifting the hem", "stepping forward", "caught mid-motion") in baseEnglish and pose parts so FLUX renders natural hair/fabric motion and weight shift.',
+    '2. LORA ANCHOR WORD AT START OF RELEVANT PARTS (CLIP-L x T5 HYBRID): When writing modular enhancement parts, place 1 concise anchor word (at most 2) followed by a comma and a natural descriptive English phrase at the head of relevant categories—NEVER turn the prompt into a raw tag list:',
+    '   - 距離・構図: e.g. "cowboy shot, ...", "upper body, ...", "close-up, ...", "full body, ..."',
+    '   - 目線・表情: e.g. "parted lips, ...", "looking back, ...", "looking to the side, ...", "looking down, ..."',
+    '   - ポーズ・体の向き: e.g. "arms up, ...", "arms crossed, ...", "leaning forward, ..."',
+    '   - 肌・質感・エフェクト: e.g. "shiny skin, ...", "textured skin, ..."',
+    isNonPhoto
+      ? '3. NATURAL COMPOSITION FLOW: Keep phrasing vivid, cohesive, and free of stiff boilerplate.'
+      : '3. CANDID SNAPSHOT ATMOSPHERE: For portraits, fashion, resort, street, or photobook scenes, naturally weave 1 candid cue (e.g., "candid moment", "natural unposed feel", "caught mid-moment") to avoid stiff mannequin poses.',
+    '4. STRICT BAN ON AI-SMELL / DEAD SD TAGS: NEVER output "1girl", "solo", "solo focus", "4K", "8K", "RAW", "best quality", "masterpiece", "ultra-detailed", "photorealistic", "hyperrealism", "insane details", "artist name", or SD weighted syntax like "(word:1.2)".'
+  ];
+  if (includeLengthRule && includePartStructureRule) {
+    rules.push('5. LENGTH & STRUCTURE (FLUX SWEET SPOT): Keep "baseEnglish" concise (~100-200 chars: core subject, basic framing/distance, core motion, location). Write each modular enhancement part concisely WITHOUT repeating the subject or baseEnglish clauses, targeting ~700-1100 total characters when combined.');
+  } else if (includeLengthRule) {
+    rules.push('5. LENGTH SWEET SPOT: Keep phrasing crisp, visual, and concrete without fluff or repetition (target ~700-1100 total characters for full scenes).');
+  }
+  return rules.join('\n');
 }
 
 function buildStructuredOptimizeInstruction(pid, modelId = '', isAnime = false, styleTag = null, optContext = null) {
@@ -25952,6 +26128,8 @@ function buildStructuredOptimizeInstruction(pid, modelId = '', isAnime = false, 
     '',
     '=== EXPRESSION MODE CATALOG (id | label) ===',
     modeCatalogStr,
+    '',
+    getHybridPromptWritingRules({ isNonPhoto: isLogo || isAnime || nonPhotoStyle }),
     '',
     '=== STRICT OUTPUT RULES ===',
     '1. "baseEnglish": Translate ONLY the user\'s explicit core intent into clean, natural English suitable for the target provider. Do NOT mix in unrequested lighting, camera/lens specs, quality buzzwords, or extra background scenery here—put those in "aiEnhancements".',
@@ -26082,6 +26260,7 @@ function applyAiRecommendedOptionsToUI(recOpts, pid) {
 }
 
 async function optimizePromptToEnglish() {
+  if (typeof clearStudioTransformSnapshots === 'function') clearStudioTransformSnapshots();
   if (appState.isOptimizingPrompt) return;
   const geminiKey = getActiveApiKey('gemini');
   if (!geminiKey) {
@@ -27106,6 +27285,486 @@ function excludeAllUiOptionsFromSubtraction() {
   showToast(`🧹 UIオプション ${targets.length}件をまとめて除外しました（「↺ 引き算をリセット」で復元可）`);
 }
 
+
+// ==================== v7: FLUX CHAR HEALTH, FLUX DIET COMPRESS, PART REORDER, NB3 SAFE MILD ====================
+const FLUX_CLIP_PRIORITY_ORDER = [
+  '距離・構図',
+  '衣装・生地感',
+  'ポーズ・体の向き',
+  '目線・表情',
+  '光・時間帯',
+  '背景ディテール',
+  '肌・質感・エフェクト',
+  'カメラ・画質',
+  'その他'
+];
+
+function getFluxClipCategoryRank(catJa, textEn = '') {
+  const std = (typeof mapToStandardPartCategory === 'function')
+    ? mapToStandardPartCategory(catJa || '', textEn || '')
+    : String(catJa || 'その他').trim();
+  const idx = FLUX_CLIP_PRIORITY_ORDER.indexOf(std);
+  return idx === -1 ? FLUX_CLIP_PRIORITY_ORDER.length : idx;
+}
+
+function updateFluxCharHealthBadges(charCount) {
+  const len = Number(charCount || 0);
+  const pid = (typeof getActiveProviderId === 'function') ? getActiveProviderId() : 'runpod';
+  const isFlux = (pid === 'runpod' || pid === 'fal');
+  const ids = ['fluxCharHealthBadge', 'promptSubCharBadge'];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (!len) {
+      el.style.display = 'none';
+      return;
+    }
+    el.style.display = 'inline-flex';
+    el.classList.remove('is-good', 'is-warn', 'is-danger');
+    if (!isFlux) {
+      el.textContent = `${len}文字`;
+      el.title = '現在の最終送信プロンプト文字数';
+      return;
+    }
+    if (len <= 1150) {
+      el.classList.add('is-good');
+      el.textContent = id === 'promptSubCharBadge' ? `${len}文字 · 適正` : '適正';
+      el.title = 'FLUX最適文字数（1150文字以内）';
+    } else if (len <= 1300) {
+      el.classList.add('is-warn');
+      el.textContent = id === 'promptSubCharBadge' ? `${len}文字 · やや長め` : 'やや長め';
+      el.title = '1151〜1300文字：少し長めです（必要に応じて「🗜️ FLUX圧縮」が使えます）';
+    } else {
+      el.classList.add('is-danger');
+      el.textContent = id === 'promptSubCharBadge' ? `${len}文字 · 圧縮推奨` : '圧縮推奨';
+      el.title = '1301文字以上：FLUX CLIP-Lのトークン溢れを防ぐため「🗜️ FLUX圧縮」を推奨します';
+    }
+  });
+}
+
+function renderStudioTransformBanners() {
+  const compBanner = document.getElementById('fluxCompressBanner');
+  const mildBanner = document.getElementById('nb3MildBanner');
+  const mildErr = document.getElementById('nb3MildErrorNotice');
+  const compBtn = document.getElementById('fluxCompressStudioBtn');
+  const mildBtn = document.getElementById('nb3MildStudioBtn');
+
+  const compSnap = appState.fluxCompressSnapshot || null;
+  if (compBanner) {
+    if (compSnap) {
+      compBanner.style.display = 'flex';
+      compBanner.innerHTML = `
+        <span>🗜️ FLUX圧縮済（${compSnap.beforeLen} → ${compSnap.afterLen}文字）</span>
+        <button type="button" class="btn btn-outline btn-xs" onclick="undoFluxCompressStudioPrompt()">↩️ 圧縮前に戻す</button>
+      `;
+    } else {
+      compBanner.style.display = 'none';
+      compBanner.innerHTML = '';
+    }
+  }
+  if (compBtn) {
+    compBtn.classList.toggle('is-active-transform', !!compSnap);
+  }
+
+  const mildSnap = appState.nb3MildSnapshot || null;
+  if (mildBanner) {
+    if (mildSnap) {
+      mildBanner.style.display = 'flex';
+      mildBanner.innerHTML = `
+        <span>🛡️ NB3安全マイルド化を適用中（元データ保護）</span>
+        <button type="button" class="btn btn-outline btn-xs" onclick="undoNb3MildStudioPrompt()">↩️ 元の表現に戻す</button>
+      `;
+    } else {
+      mildBanner.style.display = 'none';
+      mildBanner.innerHTML = '';
+    }
+  }
+  if (mildBtn) {
+    mildBtn.classList.toggle('is-active-transform', !!mildSnap);
+    if (!mildBtn.disabled) {
+      mildBtn.textContent = mildSnap ? '↩️ NB3元に戻す' : '🛡️ NB3マイルド化';
+    }
+  }
+  if (mildErr && !appState.nb3MildErrorMsg) {
+    mildErr.style.display = 'none';
+    mildErr.innerHTML = '';
+  }
+}
+
+function clearStudioTransformSnapshots() {
+  appState.fluxCompressSnapshot = null;
+  appState.nb3MildSnapshot = null;
+  appState.nb3MildErrorMsg = '';
+  const mildErr = document.getElementById('nb3MildErrorNotice');
+  if (mildErr) {
+    mildErr.style.display = 'none';
+    mildErr.innerHTML = '';
+  }
+  renderStudioTransformBanners();
+}
+
+function moveStudioPartOrder(enhId, delta) {
+  const list = Array.isArray(appState.aiEnhancements) ? appState.aiEnhancements : [];
+  const idx = list.findIndex(e => e && e.id === enhId);
+  if (idx === -1) return;
+  const targetIdx = idx + delta;
+  if (targetIdx < 0 || targetIdx >= list.length) return;
+  const copy = [...list];
+  const [moved] = copy.splice(idx, 1);
+  copy.splice(targetIdx, 0, moved);
+  appState.aiEnhancements = copy;
+  updatePromptPreview();
+  saveStudioDraftNow();
+}
+
+function undoFluxCompressStudioPrompt() {
+  const snap = appState.fluxCompressSnapshot;
+  if (!snap) return;
+  const enEl = document.getElementById('optimizedEnglishPromptInput');
+  if (enEl) enEl.value = snap.baseEnglish || '';
+  appState.optimizedEnglishPrompt = snap.baseEnglish || '';
+  appState.optimizedEnglishJaTranslation = snap.baseJa || '';
+  appState.aiEnhancements = JSON.parse(JSON.stringify(snap.enhancements || []));
+  appState.fluxCompressSnapshot = null;
+  if (typeof renderEnJaTranslationBox === 'function') {
+    renderEnJaTranslationBox('studioEnJaTransBox', appState.optimizedEnglishJaTranslation, '英語化すると、ここにベース本文の日本語訳が自動表示されます');
+  }
+  syncEnglishPromptBoxUI();
+  updatePromptPreview();
+  saveStudioDraftNow();
+  showToast('↩️ FLUX圧縮前のプロンプト・パーツ構成に戻しました');
+}
+
+function undoNb3MildStudioPrompt() {
+  const snap = appState.nb3MildSnapshot;
+  if (!snap) return;
+  const enEl = document.getElementById('optimizedEnglishPromptInput');
+  if (enEl) enEl.value = snap.baseEnglish || '';
+  appState.optimizedEnglishPrompt = snap.baseEnglish || '';
+  appState.optimizedEnglishJaTranslation = snap.baseJa || '';
+  appState.aiEnhancements = JSON.parse(JSON.stringify(snap.enhancements || []));
+  if (snap.composeMode) appState.englishPromptComposeMode = snap.composeMode;
+  appState.nb3MildSnapshot = null;
+  appState.nb3MildErrorMsg = '';
+  if (typeof renderEnJaTranslationBox === 'function') {
+    renderEnJaTranslationBox('studioEnJaTransBox', appState.optimizedEnglishJaTranslation, '英語化すると、ここにベース本文の日本語訳が自動表示されます');
+  }
+  syncEnglishPromptBoxUI();
+  updatePromptPreview();
+  saveStudioDraftNow();
+  showToast('↩️ 元のRunPod表現へ完全に復元しました');
+}
+
+async function compressStudioPromptForFlux(btnEl) {
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) {
+    showToast('FLUX圧縮には設定タブで Gemini APIキー の登録が必要です', true);
+    return;
+  }
+  const baseEn = String(document.getElementById('optimizedEnglishPromptInput')?.value || appState.optimizedEnglishPrompt || '').trim();
+  const allEnhs = Array.isArray(appState.aiEnhancements) ? appState.aiEnhancements : [];
+  const enabledEnhs = allEnhs.filter(e => e && e.enabled !== false && e.textEn);
+  const disabledEnhs = allEnhs.filter(e => e && (e.enabled === false || !e.textEn));
+  if (!baseEn && !enabledEnhs.length) {
+    showToast('圧縮するプロンプトがありません', true);
+    return;
+  }
+
+  const beforeComposed = buildPromptParts({ forPreview: true }).finalPrompt || baseEn;
+  const beforeLen = beforeComposed.length;
+
+  const btn = btnEl || document.getElementById('fluxCompressStudioBtn');
+  const origText = btn ? btn.textContent : '🗜️ FLUX圧縮';
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳ 圧縮中…';
+  }
+
+  try {
+    const stdCatStr = (typeof PROMPT_PART_CATEGORIES !== 'undefined' && Array.isArray(PROMPT_PART_CATEGORIES))
+      ? PROMPT_PART_CATEGORIES.map(c => `"${c}"`).join(', ')
+      : '"距離・構図", "目線・表情", "ポーズ・体の向き", "光・時間帯", "衣装・生地感", "背景ディテール", "肌・質感・エフェクト", "カメラ・画質", "その他"';
+
+    const sysInst = [
+      'You are an expert FLUX.1 [dev] prompt diet & token-efficiency editor for SceneFlow.',
+      'Tighten and compress the provided structured prompt (baseEnglish + enabled enhancements) into the FLUX sweet spot (850 to 1050 total characters when combined) WITHOUT losing core meaning, visual richness, dynamic -ing motion verbs, or LoRA head anchor words.',
+      '',
+      getHybridPromptWritingRules(),
+      '',
+      'MANDATORY COMPRESSION RULES:',
+      '1. Remove redundant adjectives, repetitive filler, and duplicate clauses between baseEnglish and enhancements.',
+      '2. Preserve ALL modular parts cleanly (keep each part id and categoryJa from the input; do NOT merge all parts into baseEnglish).',
+      '3. Keep "baseEnglish" concise (~100-180 chars) and each enhancement phrase punchy and concrete.',
+      `4. Use ONLY these standard Japanese labels for categoryJa: ${stdCatStr}.`,
+      '5. Return ONLY valid JSON (no markdown fences):',
+      '{"baseEnglish":"...","baseJapanese":"...","enhancements":[{"id":"...","categoryJa":"...","summaryJa":"6-22文字","detailJa":"15-50文字","textEn":"compressed English phrase","enabled":true}]}'
+    ].join('\n');
+
+    const userPayload = JSON.stringify({
+      baseEnglish: baseEn,
+      enhancements: enabledEnhs.map(e => ({
+        id: e.id,
+        categoryJa: e.categoryJa || 'その他',
+        summaryJa: e.summaryJa || '',
+        detailJa: e.detailJa || '',
+        textEn: e.textEn
+      }))
+    }, null, 2);
+
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysInst }] },
+        contents: [{ role: 'user', parts: [{ text: `Current structured prompt (${beforeLen} chars):
+${userPayload}` }] }],
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+        generationConfig: { temperature: 0.2, maxOutputTokens: 2048, responseMimeType: 'application/json' }
+      })
+    });
+
+    const rawOut = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+    if (!rawOut) throw new Error('Geminiから圧縮結果が返されませんでした');
+    const cleaned = rawOut.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    const parsed = JSON.parse(cleaned);
+
+    let newBaseEn = String(parsed.baseEnglish || baseEn).trim();
+    const newBaseJa = String(parsed.baseJapanese || appState.optimizedEnglishJaTranslation || '').trim();
+    const rawEnhs = Array.isArray(parsed.enhancements) ? parsed.enhancements : [];
+    const oldById = new Map(enabledEnhs.map(e => [e.id, e]));
+
+    let newEnabledEnhs = rawEnhs.map((it, idx) => {
+      const textEn = String(it?.textEn || '').trim();
+      if (!textEn) return null;
+      const old = oldById.get(it?.id) || null;
+      const cat = typeof mapToStandardPartCategory === 'function'
+        ? mapToStandardPartCategory(it?.categoryJa || old?.categoryJa || '', textEn)
+        : String(it?.categoryJa || old?.categoryJa || 'その他').trim();
+      return {
+        ...(old || {}),
+        id: String(it?.id || old?.id || `enh_${idx + 1}`),
+        categoryJa: cat,
+        summaryJa: String(it?.summaryJa || old?.summaryJa || cat).trim().slice(0, 28),
+        detailJa: String(it?.detailJa || old?.detailJa || '').trim().slice(0, 80),
+        textEn,
+        enabled: true
+      };
+    }).filter(Boolean);
+
+    if (typeof deduplicateDecomposedResult === 'function') {
+      const dedup = deduplicateDecomposedResult(newBaseEn, newEnabledEnhs);
+      newBaseEn = dedup.baseEnglish || newBaseEn;
+      newEnabledEnhs = Array.isArray(dedup.enhancements) ? dedup.enhancements : newEnabledEnhs;
+    }
+
+    // Auto-sort enabled parts by FLUX CLIP-L priority order
+    newEnabledEnhs.sort((a, b) => getFluxClipCategoryRank(a.categoryJa, a.textEn) - getFluxClipCategoryRank(b.categoryJa, b.textEn));
+
+    // Save pre-compression snapshot ONLY if not already snapshotted (or update to current pre-state)
+    const prevSnapshot = appState.fluxCompressSnapshot || {
+      baseEnglish: baseEn,
+      baseJa: appState.optimizedEnglishJaTranslation || '',
+      enhancements: JSON.parse(JSON.stringify(allEnhs)),
+      beforeLen
+    };
+
+    const enEl = document.getElementById('optimizedEnglishPromptInput');
+    if (enEl) enEl.value = newBaseEn;
+    appState.optimizedEnglishPrompt = newBaseEn;
+    appState.optimizedEnglishJaTranslation = newBaseJa;
+    appState.aiEnhancements = [...newEnabledEnhs, ...disabledEnhs];
+
+    const afterComposed = buildPromptParts({ forPreview: true }).finalPrompt || newBaseEn;
+    appState.fluxCompressSnapshot = {
+      ...prevSnapshot,
+      afterLen: afterComposed.length
+    };
+
+    if (data?.usageMetadata) {
+      appState.estCost += estimateGeminiFlashTextCost(data.usageMetadata);
+      saveMeta();
+      updateStatsUI();
+    }
+    if (typeof renderEnJaTranslationBox === 'function') {
+      renderEnJaTranslationBox('studioEnJaTransBox', newBaseJa, '英語化すると、ここにベース本文の日本語訳が自動表示されます');
+    }
+    syncEnglishPromptBoxUI();
+    updatePromptPreview();
+    saveStudioDraftNow();
+    showToast(`🗜️ FLUX向けに圧縮＆優先順整列しました（${prevSnapshot.beforeLen} → ${afterComposed.length}文字）`);
+  } catch (err) {
+    console.error('FLUX compress error:', err);
+    showToast('FLUX圧縮エラー: ' + (err.message || '失敗しました'), true);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = origText;
+    }
+    renderStudioTransformBanners();
+  }
+}
+
+async function mildConvertStudioPromptForNb3(btnEl) {
+  // If already in NB3 mild mode, clicking toggles cleanly back to original
+  if (appState.nb3MildSnapshot) {
+    undoNb3MildStudioPrompt();
+    return;
+  }
+  const geminiKey = getActiveApiKey('gemini');
+  if (!geminiKey) {
+    showToast('NB3安全マイルド化には設定タブで Gemini APIキー の登録が必要です', true);
+    return;
+  }
+
+  const baseEn = String(document.getElementById('optimizedEnglishPromptInput')?.value || appState.optimizedEnglishPrompt || '').trim();
+  const allEnhs = Array.isArray(appState.aiEnhancements) ? appState.aiEnhancements : [];
+  const enabledEnhs = allEnhs.filter(e => e && e.enabled !== false && e.textEn);
+  const disabledEnhs = allEnhs.filter(e => e && (e.enabled === false || !e.textEn));
+  if (!baseEn && !enabledEnhs.length) {
+    showToast('変換するプロンプトがありません', true);
+    return;
+  }
+
+  const btn = btnEl || document.getElementById('nb3MildStudioBtn');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳ 安全変換中…';
+  }
+  appState.nb3MildErrorMsg = '';
+  const mildErrEl = document.getElementById('nb3MildErrorNotice');
+  if (mildErrEl) { mildErrEl.style.display = 'none'; mildErrEl.innerHTML = ''; }
+
+  try {
+    const stdCatStr = (typeof PROMPT_PART_CATEGORIES !== 'undefined' && Array.isArray(PROMPT_PART_CATEGORIES))
+      ? PROMPT_PART_CATEGORIES.map(c => `"${c}"`).join(', ')
+      : '"距離・構図", "目線・表情", "ポーズ・体の向き", "光・時間帯", "衣装・生地感", "背景ディテール", "肌・質感・エフェクト", "カメラ・画質", "その他"';
+
+    const sysInst = [
+      'You are a commercial fashion & lifestyle photobook compliance editor preparing an image prompt for Google Gemini Image (Nano Banana 3).',
+      'Your job is to perform a GENTLE, NON-DESTRUCTIVE MILD REPHRASING of ONLY outfit/exposure/intimate phrases that might trigger image-generation safety filters, while keeping the rest of the photography scene 100% faithful.',
+      'MANDATORY RULES:',
+      '1. PRESERVE COMPLETELY: stage/location, framing/distance, pose and dynamic -ing motion, gaze/expression, lighting/time of day, atmosphere, and camera/lens look.',
+      '2. GENTLY REPHRASE ONLY SENSITIVE ELEMENTS: soften direct skin exposure, sheer/transparent/see-through lingerie, micro swimwear, or intimate bed framing into tasteful mainstream commercial fashion, resort wear, stylish summer dress, sunlit terrace, or editorial lifestyle lookbook phrasing.',
+      '3. PRESERVE MODULAR STRUCTURE: keep the exact same part ids and categories so the user can inspect or revert cleanly.',
+      `4. Use ONLY these standard Japanese labels for categoryJa: ${stdCatStr}.`,
+      '5. Return ONLY valid JSON (no markdown fences):',
+      '{"baseEnglish":"...","baseJapanese":"...","enhancements":[{"id":"...","categoryJa":"...","summaryJa":"6-22文字","detailJa":"15-50文字","textEn":"safe editorial English phrase","enabled":true}]}'
+    ].join('\n');
+
+    const userPayload = JSON.stringify({
+      baseEnglish: baseEn,
+      enhancements: enabledEnhs.map(e => ({
+        id: e.id,
+        categoryJa: e.categoryJa || 'その他',
+        summaryJa: e.summaryJa || '',
+        detailJa: e.detailJa || '',
+        textEn: e.textEn
+      }))
+    }, null, 2);
+
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysInst }] },
+        contents: [{ role: 'user', parts: [{ text: `Structured prompt to make NB3-safe:
+${userPayload}` }] }],
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+        generationConfig: { temperature: 0.25, maxOutputTokens: 2048, responseMimeType: 'application/json' }
+      })
+    });
+
+    const blockReason = data?.promptFeedback?.blockReason || data?.candidates?.[0]?.finishReason || '';
+    const rawOut = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+    if (!rawOut || /SAFETY|PROHIBITED|BLOCKLIST|RECITATION/i.test(String(blockReason))) {
+      throw new Error('SAFETY_BLOCKED');
+    }
+
+    const cleaned = rawOut.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    const parsed = JSON.parse(cleaned);
+
+    let newBaseEn = String(parsed.baseEnglish || baseEn).trim();
+    const newBaseJa = String(parsed.baseJapanese || appState.optimizedEnglishJaTranslation || '').trim();
+    const rawEnhs = Array.isArray(parsed.enhancements) ? parsed.enhancements : [];
+    const oldById = new Map(enabledEnhs.map(e => [e.id, e]));
+
+    let newEnabledEnhs = rawEnhs.map((it, idx) => {
+      const textEn = String(it?.textEn || '').trim();
+      if (!textEn) return null;
+      const old = oldById.get(it?.id) || null;
+      const cat = typeof mapToStandardPartCategory === 'function'
+        ? mapToStandardPartCategory(it?.categoryJa || old?.categoryJa || '', textEn)
+        : String(it?.categoryJa || old?.categoryJa || 'その他').trim();
+      return {
+        ...(old || {}),
+        id: String(it?.id || old?.id || `enh_${idx + 1}`),
+        categoryJa: cat,
+        summaryJa: String(it?.summaryJa || old?.summaryJa || cat).trim().slice(0, 28),
+        detailJa: String(it?.detailJa || old?.detailJa || '').trim().slice(0, 80),
+        textEn,
+        enabled: true
+      };
+    }).filter(Boolean);
+
+    if (typeof deduplicateDecomposedResult === 'function') {
+      const dedup = deduplicateDecomposedResult(newBaseEn, newEnabledEnhs);
+      newBaseEn = dedup.baseEnglish || newBaseEn;
+      newEnabledEnhs = Array.isArray(dedup.enhancements) ? dedup.enhancements : newEnabledEnhs;
+    }
+
+    // Store non-destructive snapshot in memory ONLY (Prompt Vault / Parts Vault untouched)
+    const beforeComposed = buildPromptParts({ forPreview: true }).finalPrompt || baseEn;
+    appState.nb3MildSnapshot = {
+      baseEnglish: baseEn,
+      baseJa: appState.optimizedEnglishJaTranslation || '',
+      enhancements: JSON.parse(JSON.stringify(allEnhs)),
+      combinedEn: beforeComposed,
+      composeMode: appState.englishPromptComposeMode || 'compose'
+    };
+
+    const enEl = document.getElementById('optimizedEnglishPromptInput');
+    if (enEl) enEl.value = newBaseEn;
+    appState.optimizedEnglishPrompt = newBaseEn;
+    appState.optimizedEnglishJaTranslation = newBaseJa;
+    appState.aiEnhancements = [...newEnabledEnhs, ...disabledEnhs];
+
+    if (data?.usageMetadata) {
+      appState.estCost += estimateGeminiFlashTextCost(data.usageMetadata);
+      saveMeta();
+      updateStatsUI();
+    }
+    if (typeof renderEnJaTranslationBox === 'function') {
+      renderEnJaTranslationBox('studioEnJaTransBox', newBaseJa, '英語化すると、ここにベース本文の日本語訳が自動表示されます');
+    }
+    syncEnglishPromptBoxUI();
+    updatePromptPreview();
+    saveStudioDraftNow();
+    showToast('🛡️ NB3安全マイルド化を適用しました（元の表現は保護されています）');
+  } catch (err) {
+    console.error('NB3 mild convert error:', err);
+    const msgStr = String(err?.message || '');
+    const isSafety = msgStr === 'SAFETY_BLOCKED' || /SAFETY|PROHIBITED|blocked|policy|filter/i.test(msgStr);
+    if (isSafety) {
+      const guideMsg = '⚠️ 元の衣装・露出表現が強くGemini側で安全ブロックされました。下の引き算パネルで「衣装・生地感」などの該当パーツを一時的に「− 除外」するか、「🔄 差替」で安全な衣装パーツへ入れ替えてからNB3生成をお試しください。';
+      appState.nb3MildErrorMsg = guideMsg;
+      if (mildErrEl) {
+        mildErrEl.style.display = 'flex';
+        mildErrEl.innerHTML = `<span>${guideMsg}</span><button type="button" class="btn btn-outline btn-xs" onclick="appState.nb3MildErrorMsg=''; this.parentElement.style.display='none';">閉じる</button>`;
+      }
+      showToast('Gemini側で安全ブロックされました。引き算パネルで衣装パーツを除外・差替してください', true);
+    } else {
+      showToast('NB3安全マイルド化エラー: ' + (err.message || '失敗しました'), true);
+    }
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+    }
+    renderStudioTransformBanners();
+  }
+}
+
 function renderPromptSubtractionPanel(partsResult = null) {
   const listEl = document.getElementById('promptSubtractionList');
   const countEl = document.getElementById('promptSubCountBadge');
@@ -27123,6 +27782,12 @@ function renderPromptSubtractionPanel(partsResult = null) {
   }
   if (finalCharEl) {
     finalCharEl.textContent = `(${finalPromptStr.length}文字)`;
+  }
+  if (typeof updateFluxCharHealthBadges === 'function') {
+    updateFluxCharHealthBadges(finalPromptStr.length);
+  }
+  if (typeof renderStudioTransformBanners === 'function') {
+    renderStudioTransformBanners();
   }
   if (typeof syncFinalComposedJaUI === 'function') {
     syncFinalComposedJaUI(finalPromptStr);
@@ -27144,6 +27809,11 @@ function renderPromptSubtractionPanel(partsResult = null) {
     if (reconcileBtn) reconcileBtn.style.display = 'none';
     const bulkSaveStudioBtn = document.getElementById('bulkSaveStudioPartsBtn');
     if (bulkSaveStudioBtn) bulkSaveStudioBtn.style.display = 'none';
+    const fluxCompBtnRaw = document.getElementById('fluxCompressStudioBtn');
+    const nb3MildBtnRaw = document.getElementById('nb3MildStudioBtn');
+    const hasRawBase = !!String(document.getElementById('optimizedEnglishPromptInput')?.value || appState.optimizedEnglishPrompt || '').trim();
+    if (fluxCompBtnRaw) fluxCompBtnRaw.style.display = hasRawBase ? 'inline-flex' : 'none';
+    if (nb3MildBtnRaw) nb3MildBtnRaw.style.display = hasRawBase ? 'inline-flex' : 'none';
     listEl.innerHTML = `<div class="prompt-sub-empty">📄「英語欄の本文のみ送信」モード中のため、AI補完パーツ・チップ・表現モード・補正はスキップされています。<br><button type="button" class="btn btn-outline btn-xs" style="margin-top:6px;" onclick="setEnglishPromptComposeMode('compose')">🎛️ パーツ＋UI合成モードへ切替</button></div>`;
     return;
   }
@@ -27166,6 +27836,15 @@ function renderPromptSubtractionPanel(partsResult = null) {
   const activeAiEnhCount = activeAiEnhItems.length;
   if (reconcileBtn) {
     reconcileBtn.style.display = activeAiEnhCount > 0 ? 'inline-flex' : 'none';
+  }
+  const fluxCompBtn = document.getElementById('fluxCompressStudioBtn');
+  const nb3MildBtn = document.getElementById('nb3MildStudioBtn');
+  const hasStudioPromptContent = !!(finalPromptStr.trim() || activeAiEnhCount > 0);
+  if (fluxCompBtn) {
+    fluxCompBtn.style.display = hasStudioPromptContent ? 'inline-flex' : 'none';
+  }
+  if (nb3MildBtn) {
+    nb3MildBtn.style.display = hasStudioPromptContent ? 'inline-flex' : 'none';
   }
   const bulkSaveStudioBtn = document.getElementById('bulkSaveStudioPartsBtn');
   if (bulkSaveStudioBtn) {
@@ -27224,6 +27903,7 @@ function renderPromptSubtractionPanel(partsResult = null) {
   };
 
   const expandedSet = window._expandedPromptPartKeys || new Set();
+  const aiEnhOrderIds = (Array.isArray(appState.aiEnhancements) ? appState.aiEnhancements : []).map(e => e && e.id).filter(Boolean);
   listEl.innerHTML = items.map(p => {
     const safeKey = escapeHtml(p.key).replace(/'/g, '&#39;');
     const isExp = expandedSet.has(p.key);
@@ -27256,6 +27936,13 @@ function renderPromptSubtractionPanel(partsResult = null) {
     const expandBtnHtml = p.textEn
       ? `<button type="button" class="prompt-part-expand-btn" onclick="event.stopPropagation(); togglePromptPartExpand('${safeKey}')" title="実際に送信される英語全文と日本語解説を展開">${isExp ? '▲ 閉じる' : '▼ 全文'}</button>`
       : '';
+    const enhOrderIdx = isAiEnhCard ? aiEnhOrderIds.indexOf(p.enhId) : -1;
+    const orderBtnsHtml = (isAiEnhCard && aiEnhOrderIds.length > 1 && enhOrderIdx !== -1)
+      ? `<div class="prompt-part-order-btns" onclick="event.stopPropagation();">
+          <button type="button" class="prompt-part-order-btn" onclick="moveStudioPartOrder('${safeEnhId}', -1)" ${enhOrderIdx === 0 ? 'disabled' : ''} title="このパーツを1つ上へ（FLUX CLIP-L優先度を上げる）">↑</button>
+          <button type="button" class="prompt-part-order-btn" onclick="moveStudioPartOrder('${safeEnhId}', 1)" ${enhOrderIdx >= aiEnhOrderIds.length - 1 ? 'disabled' : ''} title="このパーツを1つ下へ">↓</button>
+        </div>`
+      : '';
     const toggleHtml = p.removable
       ? `<button type="button" class="prompt-part-toggle-btn" onclick="event.stopPropagation(); togglePromptPart('${safeKey}')">${p.enabled ? '− 除外' : '＋ 戻す'}</button>`
       : `<span class="prompt-part-locked-tag">自動適用</span>`;
@@ -27274,6 +27961,7 @@ function renderPromptSubtractionPanel(partsResult = null) {
         <div class="prompt-part-actions-col">
           ${toggleHtml}
           ${expandBtnHtml}
+          ${orderBtnsHtml}
         </div>
       </div>
     `;
@@ -34316,6 +35004,7 @@ function updateGenCostEstimateUI() {
 }
 
 function updateProviderStudioUI() {
+  setTimeout(() => { if (typeof updateFluxCharHealthBadges === 'function') { const p = (typeof buildPromptParts === 'function') ? buildPromptParts({ forPreview: true }).finalPrompt : ''; updateFluxCharHealthBadges((p || '').length); } }, 0);
   updateRefSingleModelNotice();
   const pid = getActiveProviderId();
   const meta = getActiveProviderMeta(pid);
@@ -36322,6 +37011,7 @@ function autoExcludeConflictingUiPartsForDecomposedPrompt() {
 }
 
 function applyVaultPromptToStudio(id, opts = {}) {
+  if (typeof clearStudioTransformSnapshots === 'function') clearStudioTransformSnapshots();
   const item = (appState.promptVault || []).find(x => x.id === id);
   if (!item) return;
 
@@ -37084,6 +37774,9 @@ function requestDeleteVaultPrompt(id) {
 }
 
 function openPromptVaultFromStudio() {
+  if (appState.nb3MildSnapshot) {
+    showToast('ℹ️ NB3安全マイルド化が適用中です（元のRunPod表現で保存したい場合は「↩️ 元の表現に戻す」を押してから保存してください）');
+  }
   const partsRes = buildPromptParts({ forPreview: false });
   const composedEn = (partsRes.finalPrompt || '').trim();
   const baseEn = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
@@ -44223,12 +44916,12 @@ async function initApp() {
   }
 }
 
-// ==================== PROMPT VAULT: 4-PROVIDER PROMPT GENERATOR ====================
+// ==================== PROMPT VAULT: HYBRID PROMPT GENERATOR (SINGLE UNIFIED + DECOMPOSED) ====================
 let vaultGenState = {
   detail: 'standard',
-  activeTab: 'flux',
-  variants: { flux: '', gemini: '', alibaba: '', general: '' },
-  jaVariants: { flux: '', gemini: '', alibaba: '', general: '' },
+  promptEn: '',
+  promptJa: '',
+  decomposed: null,
   isBusy: false
 };
 
@@ -44253,72 +44946,85 @@ function selectVaultGenDetail(detail) {
   });
 }
 
-function switchVaultGenResultTab(tabKey) {
-  const enEl = document.getElementById('vaultGenResultEn');
-  const jaEl = document.getElementById('vaultGenResultJa');
-  if (enEl && vaultGenState.activeTab) {
-    vaultGenState.variants[vaultGenState.activeTab] = enEl.value;
+function updateVaultGenCharBadge(text) {
+  const badge = document.getElementById('vaultGenCharBadge');
+  if (!badge) return;
+  const len = String(text || '').trim().length;
+  if (!len) {
+    badge.style.display = 'none';
+    return;
   }
-  if (jaEl && vaultGenState.activeTab) {
-    vaultGenState.jaVariants[vaultGenState.activeTab] = jaEl.value;
+  badge.style.display = 'inline-flex';
+  badge.classList.remove('is-good', 'is-warn', 'is-danger');
+  if (len <= 1150) {
+    badge.classList.add('is-good');
+    badge.textContent = `${len}文字 · 適正`;
+  } else if (len <= 1300) {
+    badge.classList.add('is-warn');
+    badge.textContent = `${len}文字 · やや長め`;
+  } else {
+    badge.classList.add('is-danger');
+    badge.textContent = `${len}文字 · 圧縮推奨`;
   }
-  vaultGenState.activeTab = VAULT_VARIANT_KEYS.includes(tabKey) ? tabKey : 'flux';
-  if (enEl) enEl.value = vaultGenState.variants[vaultGenState.activeTab] || '';
-  if (jaEl) jaEl.value = vaultGenState.jaVariants[vaultGenState.activeTab] || '';
-  document.querySelectorAll('#vaultGenResultTabs button').forEach(b => {
-    b.classList.toggle('active', b.dataset.vtab === vaultGenState.activeTab);
-  });
-  const lbl = document.getElementById('vaultGenResultEnLabel');
-  if (lbl) lbl.textContent = `生成プロンプト [${VAULT_VARIANT_FULL_LABELS[vaultGenState.activeTab]}・編集可]`;
-  const jaLbl = document.getElementById('vaultGenResultJaLabel');
-  if (jaLbl) jaLbl.textContent = `🇯🇵 英語プロンプトの日本語訳 [${VAULT_VARIANT_FULL_LABELS[vaultGenState.activeTab]}・編集可]`;
+}
+
+function renderVaultGenDecomposedPreview() {
+  const box = document.getElementById('vaultGenDecomposedPreview');
+  if (!box) return;
+  const dec = vaultGenState.decomposed;
+  if (!dec || (!dec.baseEnglish && !(dec.enhancements || []).length)) {
+    box.style.display = 'none';
+    box.innerHTML = '';
+    return;
+  }
+  const enhs = Array.isArray(dec.enhancements) ? dec.enhancements : [];
+  box.style.display = 'flex';
+  box.innerHTML = `
+    <div style="font-size:0.71rem; font-weight:700; color:#a5b4fc;">🧩 自動構造化プレビュー（ベース本文＋${enhs.length}パーツ）</div>
+    ${dec.baseEnglish ? `<div class="vault-gen-dec-base"><strong>Base:</strong> ${escapeHtml(dec.baseEnglish)}</div>` : ''}
+    ${enhs.length ? `<div class="vault-gen-dec-chips">${enhs.map(e => `<span class="vault-gen-dec-chip"><span class="cat-tag">${escapeHtml(e.categoryJa || 'その他')}</span><span>${escapeHtml(e.summaryJa || e.textEn.slice(0, 20))}</span></span>`).join('')}</div>` : ''}
+  `;
 }
 
 function onVaultGenResultInput() {
   const enEl = document.getElementById('vaultGenResultEn');
   const jaEl = document.getElementById('vaultGenResultJa');
   if (enEl) {
-    vaultGenState.variants[vaultGenState.activeTab] = enEl.value;
+    vaultGenState.promptEn = enEl.value;
+    updateVaultGenCharBadge(enEl.value);
   }
   if (jaEl) {
-    vaultGenState.jaVariants[vaultGenState.activeTab] = jaEl.value;
+    vaultGenState.promptJa = jaEl.value;
   }
 }
 
-function buildVaultGenerator4ProviderInstruction(detail, keywordsText = '') {
+function buildVaultGeneratorHybridInstruction(detail, keywordsText = '') {
   const detailRules = {
-    concise: 'Keep each prompt concise and punchy (around 25–45 words, 1–2 tight sentences focusing on core subject, lighting, and mood).',
-    standard: 'Write each prompt as a well-balanced, vivid description (around 55–90 words) covering subject, environment, lighting, composition, texture, and atmosphere.',
-    ultra: 'Write each prompt as an ultra-detailed, richly descriptive passage (around 105–155 words) with meticulous attention to textures, lighting, color palette, environmental storytelling, and composition.'
-  }[detail] || 'Write each prompt as a well-balanced, vivid description (around 55–90 words).';
+    concise: 'Target total length: ~450-650 chars (1 crisp baseEnglish sentence + 3-4 tight modular enhancements).',
+    standard: 'Target total length: ~700-1000 chars (1-2 concise baseEnglish sentences + 4-6 balanced modular enhancements).',
+    ultra: 'Target total length: ~950-1150 chars (1-2 concise baseEnglish sentences + 5-7 rich modular enhancements without fluff).'
+  }[detail] || 'Target total length: ~700-1000 chars (1-2 concise baseEnglish sentences + 4-6 modular enhancements).';
 
-  const nb3Guard = analyzeNb3VisualEnhanceGuards(keywordsText, {
-    providerId: 'gemini',
-    modelId: 'gemini-3-pro-image-preview',
-    level: getNb3VisualEnhanceLevel(),
-    hasMyChar: false
-  });
-  const fluxGuard = analyzeFluxRealismGuards(keywordsText, {
-    providerId: 'runpod',
-    mode: getFluxRealismMode()
-  });
-  const nb3Block = buildNb3VisualEnhanceSystemPromptBlock(nb3Guard);
-  const fluxBlock = buildFluxRealismSystemPromptBlock(fluxGuard);
+  const catList = (typeof PROMPT_PART_CATEGORIES !== 'undefined' && Array.isArray(PROMPT_PART_CATEGORIES))
+    ? PROMPT_PART_CATEGORIES.map(c => `"${c}"`).join(', ')
+    : '"距離・構図", "目線・表情", "ポーズ・体の向き", "光・時間帯", "衣装・生地感", "背景ディテール", "肌・質感・エフェクト", "カメラ・画質", "その他"';
 
   return [
-    'You are an expert AI image-generation prompt architect.',
-    'Convert the user keywords/notes (Japanese or English) into FOUR tailored English image-generation prompts AND their faithful Japanese translations in a single response:',
-    '1. "flux": Optimized for FLUX (RunPod / fal.ai). Fluent, natural descriptive English prose in logical order (subject -> clothing -> background -> lighting -> camera). STRICTLY FORBIDDEN: SD buzzword tag lists ("masterpiece", "best quality", "8k", "ultra detailed", "photorealistic") and weighted parentheses like (word:1.2).',
-    ...fluxBlock.map(l => `   [FLUX OPTION] ${l}`),
-    '2. "gemini": Optimized for Gemini / Nano Banana 3. Well-structured, coherent descriptive English sentences clearly stating scene intent, spatial relationships between subject and background, mood, lighting direction, and visual style.',
-    ...nb3Block.map(l => `   [GEMINI NB3 OPTION] ${l}`),
-    '3. "alibaba": Optimized for Alibaba (Wanx / Qwen). Well-organized, concise, crystal-clear English description with unmistakable visual hierarchy, faithfully preserving East Asian / Japanese cultural aesthetics when relevant.',
-    '4. "general": Clean, versatile, high-quality standard English prompt suitable for any modern image generation model.',
-    '5. "ja_variants": For each of "flux", "gemini", "alibaba", and "general", provide an INDEPENDENT, faithful, natural, complete Japanese translation of THAT SPECIFIC key\'s English prompt in "variants" (preserving its exact scene details, composition, lighting, clothing tailoring/fit such as "ファッション誌のモデル調" / "体に沿うリブニット" / "ハイウエストでウエストが絞られた仕立て", raw skin/focus cues, textures, and phrasing differences). STRICTLY FORBIDDEN: copying or reusing the same Japanese text across different keys, or repeating the short user input keywords verbatim.',
+    'You are an expert AI image-generation prompt architect for SceneFlow.',
+    'Convert the user keywords/notes (Japanese or English) into ONE high-quality Hybrid Natural English prompt (optimized simultaneously for FLUX.1 [dev] and Gemini Nano Banana 3) AND immediately decompose it into modular Studio Subtraction Panel parts.',
+    '',
+    getHybridPromptWritingRules(),
+    '',
+    '=== STRICT OUTPUT STRUCTURE ===',
+    '1. "baseEnglish": Concise core subject, basic framing/distance, core dynamic -ing motion, and primary location (~100-200 chars). NEVER duplicate outfit, lighting, background details, skin texture, or camera/lens descriptions that appear in "enhancements".',
+    '2. "baseJapanese": Faithful, natural Japanese translation of "baseEnglish".',
+    `3. "enhancements": Array of 3 to 7 modular, non-overlapping parts using ONLY these exact Japanese categoryJa labels: ${catList}. Each item MUST be: {"id":"enh_1","categoryJa":"...","summaryJa":"6-22文字の日本語要約","detailJa":"15-55文字の日本語解説","textEn":"anchor + natural English phrase","enabled":true}.`,
+    '4. "fullJapanese": Complete, faithful, natural Japanese translation of the combined full English prompt (baseEnglish + all enhancements).',
+    '5. "title_ja": Short descriptive Japanese title (8-22 chars).',
+    '6. "tags": Array of 2 to 5 concise Japanese tags.',
     detailRules,
-    'Return ONLY valid JSON with this exact schema:',
-    '{"variants":{"flux":"...","gemini":"...","alibaba":"...","general":"..."},"ja_variants":{"flux":"...","gemini":"...","alibaba":"...","general":"..."},"title_ja":"Short Japanese title (8-22 chars)","tags":["JapaneseTag1","JapaneseTag2","JapaneseTag3"]}',
-    'Do not include markdown code fences or commentary outside the JSON object.'
+    'Return ONLY valid JSON with this exact schema (no markdown fences, no commentary):',
+    '{"baseEnglish":"...","baseJapanese":"...","enhancements":[{"id":"enh_1","categoryJa":"...","summaryJa":"...","detailJa":"...","textEn":"...","enabled":true}],"fullJapanese":"...","title_ja":"...","tags":["..."]}'
   ].join('\n');
 }
 
@@ -44345,18 +45051,18 @@ async function generateVaultPrompt() {
   if (btn) {
     btn.disabled = true;
     btn.classList.add('is-busy');
-    btn.innerHTML = '<span class="btn-mini-spinner"></span><span>4プロバイダ分を同時生成中…</span>';
+    btn.innerHTML = '<span class="btn-mini-spinner"></span><span>ハイブリッド英語プロンプトを作成・分解中…</span>';
   }
 
   let activeTextProvider = geminiKey ? 'gemini' : 'alibaba';
 
   try {
-    const sysInst = buildVaultGenerator4ProviderInstruction(vaultGenState.detail, keywords);
+    const sysInst = buildVaultGeneratorHybridInstruction(vaultGenState.detail, keywords);
     const llmRes = await callPromptOptimizationTextLLM({
       systemPrompt: sysInst,
       userPrompt: `User keywords / notes:\n${keywords}`,
-      temperature: 0.55,
-      maxOutputTokens: 3200,
+      temperature: 0.5,
+      maxOutputTokens: 2400,
       jsonMode: true,
       timeoutMs: 65000,
       onProviderStart: (prov) => { activeTextProvider = prov; }
@@ -44365,96 +45071,87 @@ async function generateVaultPrompt() {
 
     let parsed = null;
     try {
-      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
+      const cleaned = String(rawText || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
       parsed = JSON.parse(cleaned);
     } catch (_) {
-      const m = rawText.match(/\{[\s\S]*\}/);
-      if (m) {
-        try { parsed = JSON.parse(m[0]); } catch (__) {}
+      const s = String(rawText || '').indexOf('{');
+      const e = String(rawText || '').lastIndexOf('}');
+      if (s !== -1 && e > s) {
+        parsed = JSON.parse(String(rawText).slice(s, e + 1));
       }
     }
-
-    const vObj = (parsed && parsed.variants && typeof parsed.variants === 'object') ? parsed.variants : (parsed || {});
-    const vGeneral = vObj.general || vObj.generic || '';
-    const fallbackSingle = String(vGeneral || vObj.flux || vObj.gemini || vObj.alibaba || parsed?.prompt_en || rawText).trim();
-    const rawFluxVariant = String(vObj.flux || fallbackSingle).trim();
-    const rawGeminiVariant = String(vObj.gemini || fallbackSingle).trim();
-    const postFluxVariant = applyFluxRealismPostProcess(rawFluxVariant, {
-      providerId: 'fal',
-      mode: getFluxRealismMode(),
-      sourceText: keywords
-    }).prompt;
-    const postGeminiVariant = applyNb3VisualEnhancePostProcess(rawGeminiVariant, {
-      providerId: 'gemini',
-      modelId: 'gemini-3-pro-image-preview',
-      level: getNb3VisualEnhanceLevel(),
-      sourceText: keywords,
-      hasMyChar: false
-    }).prompt;
-    vaultGenState.variants = {
-      flux: postFluxVariant,
-      gemini: postGeminiVariant,
-      alibaba: String(vObj.alibaba || fallbackSingle).trim(),
-      general: String(vGeneral || fallbackSingle).trim()
-    };
-
-    const jObj = (parsed && parsed.ja_variants && typeof parsed.ja_variants === 'object') ? parsed.ja_variants : {};
-    const jGeneral = jObj.general || jObj.generic || '';
-    vaultGenState.jaVariants = {
-      flux: String(jObj.flux || '').trim(),
-      gemini: String(jObj.gemini || '').trim(),
-      alibaba: String(jObj.alibaba || '').trim(),
-      general: String(jGeneral || '').trim()
-    };
-
-    // Detect any missing or erroneously duplicated ja_variants (where English prompts differ) and re-translate accurately
-    const keysToFix = [];
-    const seenJaToEn = new Map();
-    for (const k of VAULT_VARIANT_KEYS) {
-      const enVal = vaultGenState.variants[k] || '';
-      if (!enVal) continue;
-      const jaVal = vaultGenState.jaVariants[k] || '';
-      if (!jaVal) {
-        keysToFix.push(k);
-      } else if (seenJaToEn.has(jaVal) && seenJaToEn.get(jaVal) !== enVal) {
-        keysToFix.push(k);
-      } else {
-        seenJaToEn.set(jaVal, enVal);
-      }
-    }
-    if (keysToFix.length > 0 && typeof translateVault4VariantsToJapaneseRaw === 'function') {
-      try {
-        const subset = {};
-        keysToFix.forEach(k => { subset[k] = vaultGenState.variants[k]; });
-        const fixedRes = await translateVault4VariantsToJapaneseRaw(subset);
-        keysToFix.forEach(k => {
-          if (fixedRes.jaVariants && fixedRes.jaVariants[k]) {
-            vaultGenState.jaVariants[k] = fixedRes.jaVariants[k];
-          }
-        });
-      } catch (fixErr) {
-        console.warn('Per-variant ja translation repair skipped:', fixErr);
-      }
+    if (!parsed || typeof parsed !== 'object') {
+      throw new Error('生成結果のJSON解析に失敗しました');
     }
 
-    const titleJa = (parsed?.title_ja || keywords.slice(0, 22)).trim();
-    const tagsArr = Array.isArray(parsed?.tags)
+    let baseEn = String(parsed.baseEnglish || parsed.promptEn || '').trim();
+    const baseJa = String(parsed.baseJapanese || parsed.baseJa || '').trim();
+    const rawEnhs = Array.isArray(parsed.enhancements) ? parsed.enhancements : [];
+    const normEnhs = rawEnhs.map((it, idx) => {
+      const textEn = String(it?.textEn || it?.english || '').trim();
+      if (!textEn) return null;
+      const cat = typeof mapToStandardPartCategory === 'function'
+        ? mapToStandardPartCategory(it?.categoryJa || it?.category || '', textEn)
+        : String(it?.categoryJa || 'その他').trim();
+      return {
+        id: String(it?.id || `vgen_${idx + 1}`).replace(/[^a-zA-Z0-9_]/g, '_') || `vgen_${idx + 1}`,
+        categoryJa: cat,
+        summaryJa: String(it?.summaryJa || it?.titleJa || cat).trim().slice(0, 28),
+        detailJa: String(it?.detailJa || it?.descJa || '').trim().slice(0, 80),
+        textEn,
+        enabled: true,
+        fromVaultDecompose: true
+      };
+    }).filter(Boolean);
+
+    // Run existing duplication sanitize guard
+    let cleanBaseEn = baseEn;
+    let cleanEnhs = normEnhs;
+    if (typeof deduplicateDecomposedResult === 'function') {
+      const dedup = deduplicateDecomposedResult(baseEn, normEnhs);
+      cleanBaseEn = dedup.baseEnglish || baseEn;
+      cleanEnhs = Array.isArray(dedup.enhancements) ? dedup.enhancements : normEnhs;
+    }
+
+    const combinedEn = typeof combineDecomposedPartsToPrompt === 'function'
+      ? combineDecomposedPartsToPrompt(cleanBaseEn, cleanEnhs)
+      : [cleanBaseEn, ...cleanEnhs.map(e => e.textEn)].filter(Boolean).join(', ');
+
+    if (!combinedEn) {
+      throw new Error('有効な英語プロンプトを取得できませんでした');
+    }
+
+    const fullJa = String(parsed.fullJapanese || baseJa || '').trim();
+    const decObj = typeof sanitizeVaultDecomposed === 'function'
+      ? sanitizeVaultDecomposed({
+          sourceHash: typeof computePromptSourceHash === 'function' ? computePromptSourceHash(combinedEn) : '',
+          baseEnglish: cleanBaseEn,
+          baseJapanese: baseJa,
+          enhancements: cleanEnhs,
+          updatedAt: Date.now()
+        })
+      : { baseEnglish: cleanBaseEn, baseJapanese: baseJa, enhancements: cleanEnhs, updatedAt: Date.now() };
+
+    vaultGenState.promptEn = combinedEn;
+    vaultGenState.promptJa = fullJa;
+    vaultGenState.decomposed = decObj;
+
+    const titleJa = (parsed.title_ja || keywords.slice(0, 22)).trim();
+    const tagsArr = Array.isArray(parsed.tags)
       ? parsed.tags.map(t => String(t).trim()).filter(Boolean).slice(0, 6)
       : [];
 
     const resBox = document.getElementById('vaultGenResultBox');
     const titleEl = document.getElementById('vaultGenTitleInput');
     const tagsEl = document.getElementById('vaultGenTagsInput');
-    if (titleEl) titleEl.value = titleJa;
-    if (tagsEl) tagsEl.value = tagsArr.join(', ');
-
-    // Auto-select tab matching current studio provider
-    vaultGenState.activeTab = getActiveProviderVariantKey();
     const enEl = document.getElementById('vaultGenResultEn');
     const jaEl = document.getElementById('vaultGenResultJa');
-    if (enEl) enEl.value = vaultGenState.variants[vaultGenState.activeTab] || '';
-    if (jaEl) jaEl.value = vaultGenState.jaVariants[vaultGenState.activeTab] || '';
-    switchVaultGenResultTab(vaultGenState.activeTab);
+    if (titleEl) titleEl.value = titleJa;
+    if (tagsEl) tagsEl.value = tagsArr.join(', ');
+    if (enEl) enEl.value = combinedEn;
+    if (jaEl) jaEl.value = fullJa;
+    updateVaultGenCharBadge(combinedEn);
+    renderVaultGenDecomposedPreview();
     if (resBox) resBox.style.display = 'flex';
 
     if (llmRes.provider === 'gemini' && llmRes.usageMetadata) {
@@ -44462,14 +45159,14 @@ async function generateVaultPrompt() {
     }
     saveMeta();
     updateStatsUI();
-    showToast('4プロバイダ分の英語プロンプトと日本語訳を同時に生成しました！');
+    showToast(`✨ ハイブリッド英語プロンプトと${cleanEnhs.length}件の分解パーツを生成しました！`);
   } catch (err) {
     if (err && typeof err === 'object') {
       if (!err.providerId) err.providerId = activeTextProvider;
       if (!err.modelId) err.modelId = activeTextProvider === 'alibaba' ? 'qwen-plus' : 'gemini-3.5-flash-lite';
       if (!err.modelName) err.modelName = activeTextProvider === 'alibaba' ? 'Qwen Plus' : 'Gemini 3.5 Flash Lite';
     }
-    console.error('Vault 4-provider prompt generation error:', err);
+    console.error('Vault hybrid prompt generation error:', err);
     showToast('プロンプト生成エラー: ' + (err.message || '失敗しました'), true);
     showAiErrorModal('プロンプトジェネレーター エラー', err);
   } finally {
@@ -44477,71 +45174,79 @@ async function generateVaultPrompt() {
     if (btn) {
       btn.disabled = false;
       btn.classList.remove('is-busy');
-      btn.innerHTML = origHtml || '✨ 4プロバイダ分を同時に生成 (Gemini)';
+      btn.innerHTML = origHtml || '✨ ハイブリッド英語プロンプトを自動作成 (Gemini)';
     }
   }
 }
 
 function saveVaultGenToVault() {
   onVaultGenResultInput();
-  const cleanVariants = sanitizeVaultVariants(vaultGenState.variants);
-  if (!cleanVariants) {
+  const promptEn = String(vaultGenState.promptEn || '').trim();
+  if (!promptEn) {
     showToast('先にプロンプトを生成してください', true);
     return;
   }
-  const cleanJaVariants = sanitizeVaultVariants(vaultGenState.jaVariants);
-  const primaryPrompt = cleanVariants.general || cleanVariants.flux || cleanVariants.gemini || cleanVariants.alibaba;
   const sourceMemo = (document.getElementById('vaultGenKeywordsInput')?.value || '').trim();
-  const memoJa = (cleanJaVariants && (cleanJaVariants.general || cleanJaVariants.flux || cleanJaVariants.gemini || cleanJaVariants.alibaba)) || '';
+  const memoJa = String(vaultGenState.promptJa || '').trim();
   const titleRaw = (document.getElementById('vaultGenTitleInput')?.value || '').trim();
   const tags = parseVaultTagsInput(document.getElementById('vaultGenTagsInput')?.value || '');
-  const title = titleRaw.slice(0, 80) || (sourceMemo ? sourceMemo.slice(0, 24) : primaryPrompt.slice(0, 28));
+  const title = titleRaw.slice(0, 80) || (sourceMemo ? sourceMemo.slice(0, 24) : promptEn.slice(0, 28));
   const now = Date.now();
   const rec = {
     id: 'pv_' + now + '_' + Math.random().toString(36).slice(2, 6),
     title,
-    promptEn: primaryPrompt,
-    variants: cleanVariants,
-    jaVariants: cleanJaVariants || null,
+    promptEn,
     memoJa,
     sourceMemo,
     tags,
+    decomposed: vaultGenState.decomposed ? JSON.parse(JSON.stringify(vaultGenState.decomposed)) : null,
     createdAt: now,
     updatedAt: now
   };
   appState.promptVault = [rec, ...(appState.promptVault || [])];
   saveMeta();
   renderPromptVault();
-  showToast(`「${title}」（4プロバイダ対応・日本語訳付き）を保管庫に保存しました！`);
+  showToast(`「${title}」（分解パーツ付き）を保管庫に保存しました！`);
 }
 
 function applyVaultGenToStudio() {
   onVaultGenResultInput();
-  const resolved = resolvePromptForActiveProvider(vaultGenState.variants, '');
-  if (!resolved.promptEn) {
+  const promptEn = String(vaultGenState.promptEn || '').trim();
+  if (!promptEn) {
     showToast('先にプロンプトを生成してください', true);
     return;
   }
-  const activeKey = getActiveProviderVariantKey();
-  const memoJa = (vaultGenState.jaVariants && vaultGenState.jaVariants[activeKey]) || (document.getElementById('vaultGenKeywordsInput')?.value || '').trim();
+  if (typeof clearStudioTransformSnapshots === 'function') clearStudioTransformSnapshots();
 
+  const dec = vaultGenState.decomposed;
+  const hasDec = !!(dec && dec.baseEnglish && Array.isArray(dec.enhancements) && dec.enhancements.length > 0);
   const enEl = document.getElementById('optimizedEnglishPromptInput');
-  if (enEl) enEl.value = resolved.promptEn;
-  appState.optimizedEnglishPrompt = resolved.promptEn;
-  appState.optimizedEnglishPromptProtected = true;
-  appState.englishPromptComposeMode = 'raw_only';
-  appState.aiEnhancements = [];
+  const baseEnToSet = hasDec ? dec.baseEnglish : promptEn;
+  const baseJaToSet = hasDec ? (dec.baseJapanese || vaultGenState.promptJa || '') : (vaultGenState.promptJa || '');
+
+  if (enEl) enEl.value = baseEnToSet;
+  appState.optimizedEnglishPrompt = baseEnToSet;
+  appState.optimizedEnglishPromptProtected = !hasDec;
+  appState.englishPromptComposeMode = hasDec ? 'compose' : 'raw_only';
+  appState.aiEnhancements = hasDec
+    ? dec.enhancements.map(e => ({ ...e, enabled: true, fromVaultDecompose: true }))
+    : [];
   appState.aiSuggestedOptions = { realismMode: null, chips: [], fluxRealismMode: null, nb3VisualEnhance: null };
   appState.excludedUiParts = {};
   appState.lastOptimizedSourcePrompt = '';
   appState.lastOptimizedRawEnglish = '';
-  appState.generatedFilenameBase = deriveEnglishFilenameBase(resolved.promptEn, memoJa, 40);
+  appState.optimizedEnglishJaTranslation = baseJaToSet;
+  appState.generatedFilenameBase = deriveEnglishFilenameBase(promptEn, baseJaToSet, 40);
   appState.englishPromptBoxOpen = true;
 
+  const sourceMemo = (document.getElementById('vaultGenKeywordsInput')?.value || '').trim();
   const jaEl = document.getElementById('scenePromptInput');
   if (jaEl) {
-    const cleanMemo = String(memoJa || '').trim();
+    const cleanMemo = String(sourceMemo || baseJaToSet || '').trim();
     jaEl.value = (cleanMemo && !isVaultTitleLeakText(cleanMemo)) ? cleanMemo : '';
+  }
+  if (typeof renderEnJaTranslationBox === 'function') {
+    renderEnJaTranslationBox('studioEnJaTransBox', baseJaToSet, '英語化すると、ここにベース本文の日本語訳が自動表示されます');
   }
   clearLoadedVaultBadge(true);
 
@@ -44556,21 +45261,22 @@ function applyVaultGenToStudio() {
   saveStudioDraftNow();
   switchView('studio');
   setTimeout(() => document.getElementById('englishPromptBoxWrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
-  showToast(`[${resolved.variantLabel || '汎用'}] プロンプトをスタジオへセットしました！`);
+  showToast(hasDec
+    ? `🚀 ハイブリッドプロンプト（ベース＋${appState.aiEnhancements.length}パーツ）をスタジオへセットしました！`
+    : '🚀 ハイブリッド英語プロンプトをスタジオへセットしました！');
 }
 
 async function copyVaultGenResult() {
   onVaultGenResultInput();
-  const promptEn = (vaultGenState.variants[vaultGenState.activeTab] || '').trim();
+  const promptEn = String(vaultGenState.promptEn || '').trim();
   if (!promptEn) {
     showToast('コピーするプロンプトがありません', true);
     return;
   }
-  const label = VAULT_VARIANT_LABELS[vaultGenState.activeTab] || '';
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       await navigator.clipboard.writeText(promptEn);
-      showToast(`[${label}] プロンプトをコピーしました`);
+      showToast('ハイブリッド英語プロンプトをコピーしました');
       return;
     }
   } catch (_) {}
@@ -44579,8 +45285,7 @@ async function copyVaultGenResult() {
     if (ta) {
       ta.select();
       document.execCommand('copy');
-      ta.blur();
-      showToast(`[${label}] プロンプトをコピーしました`);
+      showToast('ハイブリッド英語プロンプトをコピーしました');
     }
   } catch (_) {
     showToast('コピーに失敗しました', true);
@@ -46719,6 +47424,7 @@ async function callPromptOptimizationTextLLM({ systemPrompt, userPrompt, tempera
 }
 
 async function optimizeAndApplyTemplateToStudio() {
+  if (typeof clearStudioTransformSnapshots === 'function') clearStudioTransformSnapshots();
   const tpl = BUILTIN_PROMPT_TEMPLATES.find(t => t.id === tplLibraryState.activeTemplateId);
   if (!tpl || tplLibraryState.isOptimizing) return;
 
@@ -46765,6 +47471,7 @@ async function optimizeAndApplyTemplateToStudio() {
       '2. "baseJapanese": a faithful, natural Japanese translation of baseEnglish.',
       '3. "enhancements": an array of 4 to 7 modular toggleable enhancement parts (lighting/time, camera/lens, framing/composition, background details, texture/effects, expression/pose, outfit details) so that combining baseEnglish + all enhancements yields ONE production-ready English prompt.',
       `Target provider style: ${providerStyleGuide}`,
+      getHybridPromptWritingRules({ isNonPhoto: tpl.category === 'logo' || tpl.category === 'icon' || tpl.category === 'illustration' }),
       `Template category: ${getTemplateCategoryLabel(tpl.category)} / ${tpl.title}`,
       `Recommended aspect ratio: ${tpl.recommendedAspect}`,
       tpl.recommendedStyleTag ? `Template default style_tag_id: ${tpl.recommendedStyleTag}` : '',
@@ -57598,6 +58305,7 @@ const VAULT_VARIATION_SCHEMA = {
     { id: 'full_low_angle', label: 'ローアングル（脚長見上げ）', phrase: 'low-angle full-body shot emphasizing long legs', group: 'full', link: VAULT_VAR_DIST_LINKS.full },
     // mid_long (5)
     { id: 'midlong_knee_up', label: '膝上（中遠景）', phrase: 'medium-full shot framed from the knees up', group: 'mid_long', link: VAULT_VAR_DIST_LINKS.mid_long },
+    { id: 'midlong_cowboy_shot', label: '太もも上 (cowboy shot)', phrase: 'cowboy shot, framed from mid-thigh up with balanced natural proportions', group: 'mid_long', link: VAULT_VAR_DIST_LINKS.mid_long },
     { id: 'midlong_thigh_up', label: '腿上（ミディアムロング）', phrase: 'thigh-up medium shot', group: 'mid_long', link: VAULT_VAR_DIST_LINKS.mid_long },
     { id: 'midlong_back_look', label: '背中越し振り返り', phrase: 'three-quarter back view looking over shoulder', group: 'mid_long', link: VAULT_VAR_DIST_LINKS.mid_long },
     { id: 'midlong_rule_thirds', label: '三分割構図（余白あり）', phrase: 'rule-of-thirds composition with natural breathing space', group: 'mid_long', link: VAULT_VAR_DIST_LINKS.mid_long },
@@ -57628,7 +58336,8 @@ const VAULT_VARIATION_SCHEMA = {
     { id: 'exp_glance_back_smile', label: '振り返り微笑み', phrase: 'glancing back over the shoulder with a soft inviting smile' },
     { id: 'exp_upturned_eyes', label: '上目遣い', phrase: 'gentle upturned eyes gazing softly upward toward the camera' },
     { id: 'exp_downcast', label: '伏し目', phrase: 'delicate downcast eyes with long eyelashes lowered gracefully' },
-    { id: 'exp_parted_lips', label: '唇を軽く開ける', phrase: 'relaxed expression with lips slightly parted naturally' },
+    { id: 'exp_parted_lips', label: 'わずかに開いた唇 (parted lips)', phrase: 'parted lips, relaxed natural expression with soft breath' },
+    { id: 'exp_candid_snap', label: '自然スナップ感 (candid)', phrase: 'candid moment, natural unposed feel caught effortlessly mid-moment' },
     { id: 'exp_cool', label: 'クール・澄まし顔', phrase: 'composed cool editorial expression with poised stillness' },
     { id: 'exp_wink', label: 'ウインク', phrase: 'playful charming wink with a light teasing smile' },
     { id: 'exp_candid_natural', label: '不意打ち・自然な素顔', phrase: 'unstaged candid natural expression caught mid-moment' },
@@ -57660,7 +58369,11 @@ const VAULT_VARIATION_SCHEMA = {
     { id: 'pose_prone_elbows', label: 'うつ伏せ・肘をつく', phrase: 'lying prone propped comfortably on elbows facing camera' },
     { id: 'pose_recline_back', label: '仰向け・寝そべり', phrase: 'reclining gently on her back in a relaxed natural lounge pose' },
     { id: 'pose_crouch_camera', label: 'しゃがんでカメラを見る', phrase: 'crouching down naturally while looking up into the camera' },
-    { id: 'pose_lean_forward', label: '少し前かがみ（デコルテ強調）', phrase: 'leaning slightly forward toward the lens emphasizing collarbone and neckline' }
+    { id: 'pose_lean_forward', label: '身を乗り出す (leaning forward)', phrase: 'leaning forward, shifting weight naturally toward the lens with lively presence' },
+    { id: 'pose_turning_back', label: '振り返る瞬間 (turning back)', phrase: 'looking back, turning back over her shoulder caught mid-motion with flowing hair' },
+    { id: 'pose_brushing_hair_dyn', label: '髪をかき上げる (brushing hair)', phrase: 'arms up, brushing hair back casually with one hand caught mid-motion' },
+    { id: 'pose_lifting_hem', label: '裾をつまむ (lifting hem)', phrase: 'lifting the hem lightly with fingertips as fabric catches the breeze mid-motion' },
+    { id: 'pose_stepping_forward', label: '一歩踏み出す (stepping forward)', phrase: 'stepping forward naturally mid-stride with effortless weight shift and candid energy' }
   ],
   lighting: [
     { id: '', label: '変更なし', phrase: '' },
@@ -58256,6 +58969,7 @@ async function rewriteVaultVariationWithGemini(opts = {}) {
       'You are an expert AI image prompt differential-patch architect.',
       'You are given an EXISTING STRUCTURED PROMPT (baseEnglish + enhancements array) and a list of REQUESTED CHANGES.',
       'Your job is to apply a SURGICAL DIFFERENTIAL PATCH while strictly preserving the existing modular structure with ZERO duplication.',
+      getHybridPromptWritingRules(),
       'MANDATORY STRICT RULES:',
       '1. DIFFERENTIAL PATCH ONLY: Update or add ONLY the categories/elements explicitly requested in REQUESTED CHANGES. Keep ALL untouched existing enhancement parts with their EXACT original granularity, count, id, categoryJa, summaryJa, detailJa, and textEn. NEVER absorb, merge, or collapse untouched enhancement parts into baseEnglish.',
       '2. REMOVE OLD CONFLICTING TEXT FROM baseEnglish: If an element being changed (for example, an old outfit/clothing, old lighting, or old pose) was previously inside baseEnglish, DELETE the old description from baseEnglish and consolidate the updated description ONLY inside the matching category part in enhancements.',
@@ -58274,6 +58988,7 @@ async function rewriteVaultVariationWithGemini(opts = {}) {
     ].join('\n') : [
       'You are an expert AI image prompt editor and architect.',
       'Given an ORIGINAL English image prompt and a list of REQUESTED CHANGES, rewrite the prompt cleanly with ZERO contradictions and ZERO duplication between baseEnglish and enhancements.',
+      getHybridPromptWritingRules(),
       'MANDATORY STRICT RULES:',
       '1. Remove or replace ANY conflicting old descriptions from the original prompt.',
       '2. Preserve all non-conflicting details faithfully.',
@@ -58410,6 +59125,7 @@ async function resolveVaultVariationFinalPayload() {
 }
 
 async function applyVaultVariation() {
+  if (typeof clearStudioTransformSnapshots === 'function') clearStudioTransformSnapshots();
   if (vaultVarState.isRewriting) return;
   const payload = await resolveVaultVariationFinalPayload();
   if (!payload) return;
