@@ -1003,8 +1003,8 @@
   /* Bottom Nav */
   .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
-    height: var(--nav-h); background: rgba(15, 23, 42, 0.94);
-    backdrop-filter: blur(14px); border-top: 1px solid var(--border);
+    height: var(--nav-h); background: rgba(15, 23, 42, 0.98);
+    backdrop-filter: none; border-top: 1px solid var(--border);
     display: flex; justify-content: space-around; align-items: center;
     padding-bottom: env(safe-area-inset-bottom);
   }
@@ -1019,8 +1019,8 @@
 
   /* Modal */
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76);
-    backdrop-filter: blur(6px); z-index: 200;
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.84);
+    backdrop-filter: none; z-index: 200;
     display: none; align-items: center; justify-content: center; padding: 14px;
   }
   .modal-backdrop.open { display: flex; }
@@ -2063,7 +2063,6 @@
     border-radius: 6px;
     box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75);
     transform-origin: center center;
-    will-change: transform;
     user-select: none;
     -webkit-user-drag: none;
   }
@@ -2957,7 +2956,7 @@
       border: 1px solid rgba(148, 163, 184, 0.32);
       border-radius: 6px; padding: 2px 6px;
       font-size: 0.68rem; font-weight: 800; letter-spacing: 0.02em;
-      backdrop-filter: blur(4px);
+      backdrop-filter: none;
     }
     .draft-card-seed {
       position: absolute; top: 6px; right: 6px; z-index: 2;
@@ -3438,7 +3437,7 @@
     font-weight: 700;
     padding: 1px 5px;
     border-radius: 4px;
-    backdrop-filter: blur(4px);
+    backdrop-filter: none;
     line-height: 1.35;
   }
   .scene-ref-badge.style {
@@ -3803,7 +3802,7 @@
     border: 2px solid rgba(255, 255, 255, 0.75);
     background: rgba(11, 15, 25, 0.75);
     color: #cbd5e1;
-    backdrop-filter: blur(4px);
+    backdrop-filter: none;
     pointer-events: none;
   }
   .compare-select-badge.is-a {
@@ -4002,7 +4001,6 @@
     object-fit: contain;
     transform-origin: center center;
     transform: translate(var(--ab-pan-x, 0px), var(--ab-pan-y, 0px)) scale(var(--ab-zoom, 1));
-    will-change: transform;
     pointer-events: none;
     -webkit-user-drag: none;
   }
@@ -4051,7 +4049,7 @@
     color: #f8fafc;
     font-size: 0.72rem;
     line-height: 1.3;
-    backdrop-filter: blur(6px);
+    backdrop-filter: none;
     pointer-events: none;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -4170,7 +4168,6 @@
     user-select: none;
     -webkit-user-select: none;
     transform-origin: center center;
-    will-change: transform;
   }
   .inpaint-canvas-shell.is-pan-mode #inpaintMaskCanvas {
     cursor: grab;
@@ -4194,8 +4191,8 @@
     padding: 5px 10px;
     border-radius: 999px;
     pointer-events: none;
-    backdrop-filter: blur(6px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    backdrop-filter: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   }
   .inpaint-fs-modal {
     position: fixed;
@@ -4647,7 +4644,6 @@
 .model-picker-modal-body {
   padding: 12px 14px 16px;
   overflow-y: auto;
-  overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   display: flex;
   flex-direction: column;
@@ -4900,9 +4896,9 @@
     top: var(--header-h);
     z-index: 20;
     padding: 8px 10px;
-    background: rgba(17, 24, 39, 0.96);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+    background: rgba(17, 24, 39, 0.98);
+    backdrop-filter: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   }
   #editorPreviewPanel > h2 {
     margin-bottom: 6px;
@@ -9053,7 +9049,6 @@ textarea.input-field {
     overflow-y: auto;
   }
   .nb3Layer_modalCard {
-    max-height: calc(100vh - 28px);
     max-height: calc(100dvh - 28px);
     margin: 0 auto;
     display: flex;
@@ -9091,7 +9086,6 @@ textarea.input-field {
       padding: max(10px, env(safe-area-inset-top, 10px)) 6px max(10px, env(safe-area-inset-bottom, 10px)) !important;
     }
     .nb3Layer_modalCard {
-      max-height: calc(100vh - 20px);
       max-height: calc(100dvh - 20px);
     }
     .nb3Layer_tabBtn {
@@ -9562,7 +9556,6 @@ textarea.input-field {
   .liquify_stageWrap {
     position: relative;
     transform-origin: center center;
-    will-change: transform;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
     border-radius: 4px;
     overflow: hidden;
@@ -9822,8 +9815,8 @@ textarea.input-field {
     align-items: center;
     justify-content: center;
     padding: 16px;
-    background: rgba(2, 6, 23, 0.75);
-    backdrop-filter: blur(6px);
+    background: rgba(2, 6, 23, 0.86);
+    backdrop-filter: none;
   }
   .beauty_presetModal.open {
     display: flex;
@@ -12635,10 +12628,10 @@ html.modal-scroll-locked {
   gap: 8px;
   padding: 10px 13px;
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.96);
+  background: rgba(15, 23, 42, 0.98);
   border: 1px solid rgba(56, 189, 248, 0.48);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  backdrop-filter: none;
 }
 .parts-bulk-count {
   font-size: 0.78rem;
@@ -14024,6 +14017,44 @@ button.runpod-lora1-trig-status {
   flex-shrink: 0;
 }
 
+
+/* === v8 Performance & NB3 Mild Banner Polish === */
+.card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+.nb3-mild-banner-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.nb3-mild-banner-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.nb3-mild-changes {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #e2e8f0;
+  opacity: 0.94;
+  overflow-wrap: anywhere;
+}
+.nb3-mild-ve-tip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: #fde68a;
+  background: rgba(120, 53, 15, 0.35);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 6px;
+  padding: 5px 8px;
+}
 </style>
 </head>
 <body>
@@ -14148,7 +14179,7 @@ button.runpod-lora1-trig-status {
 
       <div class="vault-toolbar">
         <div class="search-box">
-          <input type="text" id="vaultSearchInput" placeholder="タイトル・英語プロンプト・日本語メモ・タグで検索…" oninput="renderPromptVault()">
+          <input type="text" id="vaultSearchInput" placeholder="タイトル・英語プロンプト・日本語メモ・タグで検索…" oninput="debouncedViewRender('vault', renderPromptVault, 150)">
         </div>
         <div class="tab-group" id="vaultTagFilterBar"></div>
       </div>
@@ -14167,7 +14198,7 @@ button.runpod-lora1-trig-status {
         <div id="partsVaultUndoBanner" class="parts-undo-banner" style="display:none;"></div>
         <div class="vault-toolbar">
           <div class="search-box">
-            <input type="text" id="partsVaultSearchInput" placeholder="タイトル・日本語解説・英語・タグ・出典で検索…" oninput="renderPartsVault()">
+            <input type="text" id="partsVaultSearchInput" placeholder="タイトル・日本語解説・英語・タグ・出典で検索…" oninput="debouncedViewRender('parts', renderPartsVault, 150)">
           </div>
           <div id="partsVaultCatBar" class="parts-cat-pills" role="tablist" aria-label="パーツカテゴリ"></div>
         </div>
@@ -14186,7 +14217,7 @@ button.runpod-lora1-trig-status {
     <div id="vaultTemplatesPane" class="vault-pane">
       <div class="tpl-toolbar">
         <div class="search-box">
-          <input type="text" id="tplSearchInput" placeholder="テンプレート名・用途・カテゴリ・タグで検索…" oninput="renderTemplateLibrary()">
+          <input type="text" id="tplSearchInput" placeholder="テンプレート名・用途・カテゴリ・タグで検索…" oninput="debouncedViewRender('tpl', renderTemplateLibrary, 150)">
         </div>
         <div id="tplCatChips" class="tpl-cat-bar" role="tablist" aria-label="テンプレートカテゴリ"></div>
       </div>
@@ -14218,7 +14249,7 @@ button.runpod-lora1-trig-status {
     <div class="gallery-toolbar-v4">
       <div class="gallery-search-sort-row">
         <div class="search-box">
-          <input type="text" id="gallerySearchInput" placeholder="プロンプト・タグで検索…" oninput="onGalleryFilterChanged()">
+          <input type="text" id="gallerySearchInput" placeholder="プロンプト・タグで検索…" oninput="debouncedViewRender('gallery', onGalleryFilterChanged, 150)">
         </div>
         <button type="button" class="trigger-btn" onclick="openSortModal()" title="並び順を変更">
           <span id="sortTriggerLabel">新しい順</span>
@@ -20153,7 +20184,22 @@ function loadSettings() {
   appState.saveCategory = appState.modeTab === 'logo' ? 'logo' : aspObj.defaultCat;
 }
 
+let _saveMetaTimer = null;
 function saveMeta() {
+  if (_saveMetaTimer) clearTimeout(_saveMetaTimer);
+  _saveMetaTimer = setTimeout(() => {
+    _saveMetaTimer = null;
+    saveMetaNow();
+  }, 300);
+}
+function flushSaveMetaNow() {
+  if (_saveMetaTimer) {
+    clearTimeout(_saveMetaTimer);
+    _saveMetaTimer = null;
+  }
+  saveMetaNow();
+}
+function saveMetaNow() {
   safeSetLS('sc_aiProvider', appState.aiProvider);
   safeSetLS('sc_alibabaRegion', appState.alibabaRegion);
   safeSetLS('sc_alibabaBaseUrl', appState.alibabaBaseUrl);
@@ -20236,6 +20282,13 @@ function saveMeta() {
   safeSetLS('sc_smartRouteCollapsed', String(!!appState.smartRouteCollapsed));
   safeSetLS('sc_inpaintStrictMask', appState.inpaintStrictMask !== false ? '1' : '0');
   safeSetLS('sc_lastSeenStampFlowTs', String(appState.lastSeenStampFlowTs || 0));
+}
+if (!window._saveMetaFlushBound) {
+  window._saveMetaFlushBound = true;
+  window.addEventListener('pagehide', flushSaveMetaNow);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushSaveMetaNow();
+  });
 }
 
 /* ==========================================================================
@@ -27369,10 +27422,18 @@ function renderStudioTransformBanners() {
   const mildSnap = appState.nb3MildSnapshot || null;
   if (mildBanner) {
     if (mildSnap) {
+      const sumText = mildSnap.changesSummaryJa ? escapeHtml(mildSnap.changesSummaryJa) : '';
+      const veOff = (appState.nb3VisualEnhance === 'off');
       mildBanner.style.display = 'flex';
       mildBanner.innerHTML = `
-        <span>🛡️ NB3安全マイルド化を適用中（元データ保護）</span>
-        <button type="button" class="btn btn-outline btn-xs" onclick="undoNb3MildStudioPrompt()">↩️ 元の表現に戻す</button>
+        <div class="nb3-mild-banner-col">
+          <div class="nb3-mild-banner-head">
+            <span>🛡️ NB3安全マイルド化を適用中（元データ保護）</span>
+            <button type="button" class="btn btn-outline btn-xs" onclick="undoNb3MildStudioPrompt()">↩️ 元の表現に戻す</button>
+          </div>
+          ${sumText ? `<div class="nb3-mild-changes">変更点：${sumText}</div>` : ''}
+          ${veOff ? `<div class="nb3-mild-ve-tip"><span>💡 ビジュアル補正がOFFです（標準〜強めを推奨）</span><button type="button" class="btn btn-outline btn-xs" onclick="applyNb3MildVisualEnhanceStandard()">✨ ビジュアル補正: 標準にする</button></div>` : ''}
+        </div>
       `;
     } else {
       mildBanner.style.display = 'none';
@@ -27444,6 +27505,11 @@ function undoNb3MildStudioPrompt() {
   appState.optimizedEnglishJaTranslation = snap.baseJa || '';
   appState.aiEnhancements = JSON.parse(JSON.stringify(snap.enhancements || []));
   if (snap.composeMode) appState.englishPromptComposeMode = snap.composeMode;
+  if (snap.visualEnhanceChangedByMild && snap.prevNb3VisualEnhance) {
+    appState.nb3VisualEnhance = snap.prevNb3VisualEnhance;
+    saveMeta();
+    if (typeof updatePromptEnhancementControlsUI === 'function') updatePromptEnhancementControlsUI();
+  }
   appState.nb3MildSnapshot = null;
   appState.nb3MildErrorMsg = '';
   if (typeof renderEnJaTranslationBox === 'function') {
@@ -27453,6 +27519,16 @@ function undoNb3MildStudioPrompt() {
   updatePromptPreview();
   saveStudioDraftNow();
   showToast('↩️ 元のRunPod表現へ完全に復元しました');
+}
+
+function applyNb3MildVisualEnhanceStandard() {
+  const snap = appState.nb3MildSnapshot;
+  if (snap && !snap.visualEnhanceChangedByMild) {
+    snap.prevNb3VisualEnhance = appState.nb3VisualEnhance || 'off';
+    snap.visualEnhanceChangedByMild = true;
+  }
+  selectNb3VisualEnhance('standard');
+  renderStudioTransformBanners();
 }
 
 async function compressStudioPromptForFlux(btnEl) {
@@ -27641,15 +27717,19 @@ async function mildConvertStudioPromptForNb3(btnEl) {
       : '"距離・構図", "目線・表情", "ポーズ・体の向き", "光・時間帯", "衣装・生地感", "背景ディテール", "肌・質感・エフェクト", "カメラ・画質", "その他"';
 
     const sysInst = [
-      'You are a commercial fashion & lifestyle photobook compliance editor preparing an image prompt for Google Gemini Image (Nano Banana 3).',
-      'Your job is to perform a GENTLE, NON-DESTRUCTIVE MILD REPHRASING of ONLY outfit/exposure/intimate phrases that might trigger image-generation safety filters, while keeping the rest of the photography scene 100% faithful.',
+      'You are a senior Japanese commercial gravure & high-fashion photobook art director preparing an image prompt for Google Gemini Image (Nano Banana 3).',
+      'Your job is to perform a GENTLE, NON-DESTRUCTIVE MILD REPHRASING of ONLY NB3 safety-sensitive expressions (see-through, sheer, translucent skin visibility, nipples, nude, lingerie, excessive exposure, explicit intimate bed framing), while UPGRADING visual beauty and fashion polish so the subject NEVER downgrades into an ordinary, plain, or amateur look.',
       'MANDATORY RULES:',
-      '1. PRESERVE COMPLETELY: stage/location, framing/distance, pose and dynamic -ing motion, gaze/expression, lighting/time of day, atmosphere, and camera/lens look.',
-      '2. GENTLY REPHRASE ONLY SENSITIVE ELEMENTS: soften direct skin exposure, sheer/transparent/see-through lingerie, micro swimwear, or intimate bed framing into tasteful mainstream commercial fashion, resort wear, stylish summer dress, sunlit terrace, or editorial lifestyle lookbook phrasing.',
-      '3. PRESERVE MODULAR STRUCTURE: keep the exact same part ids and categories so the user can inspect or revert cleanly.',
-      `4. Use ONLY these standard Japanese labels for categoryJa: ${stdCatStr}.`,
-      '5. Return ONLY valid JSON (no markdown fences):',
-      '{"baseEnglish":"...","baseJapanese":"...","enhancements":[{"id":"...","categoryJa":"...","summaryJa":"6-22文字","detailJa":"15-50文字","textEn":"safe editorial English phrase","enabled":true}]}'
+      '1. SOFTEN ONLY SENSITIVE ELEMENTS: rephrase only see-through/sheer/translucent/lingerie/nude/excessive exposure/intimate bed framing into tasteful mainstream commercial fashion, glamorous fitted resort wear, or high-fashion editorial lookbook phrasing.',
+      '2. ANTI-PLAIN-LOOK (COMMERCIAL MODEL GRADE): NEVER downgrade beauty, glamour, or styling. Explicitly preserve or reinforce stunning commercial model beauty matching the subject attributes, e.g., "stunningly photogenic young Japanese gravure and fashion model, exquisite refined symmetrical facial features, glamorous polished beauty makeup, radiant smooth healthy complexion, captivating expressive eyes". Never use plain, ordinary, everyday, or no-makeup wording.',
+      '3. BAN PLAIN FABRICS: STRICTLY FORBID "fine woven fabric", "plain cotton", "simple linen", "casual basic top", "oversized", or "baggy". Replace softened garments with luxurious commercial fashion/resort materials such as "luxurious ivory satin-silk resort camisole with lustrous soft sheen and flattering tailored silhouette", "glamorous fitted resort wear", or "elegant high-fashion silk drape".',
+      '4. UPGRADE SHOOTING TONE: Replace "unedited", "raw candid", or "amateur" with "high-end Japanese commercial photobook editorial photography, magazine cover aesthetic, flattering warm cinematic natural lighting, subtle authentic skin texture without blemishes". STRICTLY BAN dead SD quality tags ("4K", "8K", "masterpiece", "best quality", "hyperrealism", "ultra detailed", "photorealistic").',
+      '5. PRESERVE COMPLETELY: stage/location, camera distance/framing, pose and dynamic -ing verbs, gaze/expression, LoRA anchor words, and lighting mood.',
+      '6. PRESERVE MODULAR STRUCTURE: keep the exact same part ids and categories so the user can inspect or revert cleanly.',
+      `7. Use ONLY these standard Japanese labels for categoryJa: ${stdCatStr}.`,
+      '8. Provide a concise Japanese summary in "changesSummaryJa" (20-50 chars, e.g., "衣装の透け→光沢シルク、ルックス→商業モデル級へ調整").',
+      '9. Return ONLY valid JSON (no markdown fences):',
+      '{"baseEnglish":"...","baseJapanese":"...","changesSummaryJa":"...","enhancements":[{"id":"...","categoryJa":"...","summaryJa":"6-22文字","detailJa":"15-50文字","textEn":"safe editorial English phrase","enabled":true}]}'
     ].join('\n');
 
     const userPayload = JSON.stringify({
@@ -27716,12 +27796,16 @@ ${userPayload}` }] }],
 
     // Store non-destructive snapshot in memory ONLY (Prompt Vault / Parts Vault untouched)
     const beforeComposed = buildPromptParts({ forPreview: true }).finalPrompt || baseEn;
+    const changesSummaryJa = String(parsed.changesSummaryJa || '').trim() || '露出・透け表現を安全な光沢リゾート衣装・商業モデル級表現へ調整';
     appState.nb3MildSnapshot = {
       baseEnglish: baseEn,
       baseJa: appState.optimizedEnglishJaTranslation || '',
       enhancements: JSON.parse(JSON.stringify(allEnhs)),
       combinedEn: beforeComposed,
-      composeMode: appState.englishPromptComposeMode || 'compose'
+      composeMode: appState.englishPromptComposeMode || 'compose',
+      changesSummaryJa,
+      prevNb3VisualEnhance: appState.nb3VisualEnhance || 'standard',
+      visualEnhanceChangedByMild: false
     };
 
     const enEl = document.getElementById('optimizedEnglishPromptInput');
@@ -27741,7 +27825,8 @@ ${userPayload}` }] }],
     syncEnglishPromptBoxUI();
     updatePromptPreview();
     saveStudioDraftNow();
-    showToast('🛡️ NB3安全マイルド化を適用しました（元の表現は保護されています）');
+    const _veWarn = appState.nb3VisualEnhance === 'off' ? ' / ビジュアル補正OFFのため標準以上を推奨' : '';
+    showToast(`🛡️ NB3マイルド化完了（${changesSummaryJa}）${_veWarn}`);
   } catch (err) {
     console.error('NB3 mild convert error:', err);
     const msgStr = String(err?.message || '');
@@ -33325,6 +33410,11 @@ async function hydrateGalleryPageThumbnails(pageItems, token) {
 }
 
 function renderGallery() {
+  if (typeof appState !== 'undefined' && appState.view !== 'gallery') {
+    window._dirtyViews = window._dirtyViews || {};
+    window._dirtyViews.gallery = true;
+    return;
+  }
   refreshGalleryStorageMonitor(false);
   renderPhotobookFolderBar();
   renderPhotobookFolderActionBar();
@@ -36696,6 +36786,11 @@ function setVaultTagFilter(tag) {
 }
 
 function renderPromptVault() {
+  if (typeof appState !== 'undefined' && appState.view !== 'vault') {
+    window._dirtyViews = window._dirtyViews || {};
+    window._dirtyViews.vault = true;
+    return;
+  }
   const list = Array.isArray(appState.promptVault) ? appState.promptVault : [];
   const countEl = document.getElementById('vaultCountBadge');
   if (countEl) countEl.textContent = `${list.length}件`;
@@ -38444,8 +38539,10 @@ function switchView(viewName, opts = {}) {
   if (viewName === 'editor') renderEditorPreviewStage();
   if (typeof syncPartsVaultBulkBarUI === 'function') setTimeout(syncPartsVaultBulkBarUI, 0);
   if (viewName === 'vault') {
+    if (window._dirtyViews) { window._dirtyViews.vault = false; window._dirtyViews.templates = false; window._dirtyViews.parts = false; }
     renderPromptVault();
     renderTemplateLibrary();
+    if (typeof renderPartsVault === 'function') renderPartsVault();
     if (typeof applySavedPromptBoxHeights === 'function') applySavedPromptBoxHeights(document.getElementById('view-vault') || document);
   }
   if (prevView === 'gallery' && viewName !== 'gallery') {
@@ -38454,6 +38551,7 @@ function switchView(viewName, opts = {}) {
     if (gGrid) gGrid.innerHTML = '';
   }
   if (viewName === 'gallery') {
+    if (window._dirtyViews) window._dirtyViews.gallery = false;
     renderGallery();
   }
   updateGlobalBackButtonUI();
@@ -46888,6 +46986,11 @@ function getTemplateModeLabel(modeId) {
 }
 
 function renderTemplateLibrary() {
+  if (typeof appState !== 'undefined' && appState.view !== 'vault') {
+    window._dirtyViews = window._dirtyViews || {};
+    window._dirtyViews.templates = true;
+    return;
+  }
   const subMy = document.getElementById('vaultSubCountMy');
   if (subMy) subMy.textContent = String((appState.promptVault || []).length);
   const subTpl = document.getElementById('vaultSubCountTpl');
@@ -59412,10 +59515,55 @@ function syncModalScrollLock() {
   return 0;
 }
 
+window._dirtyViews = window._dirtyViews || { vault: false, templates: false, parts: false, gallery: false };
+const _debouncedRenderTimers = Object.create(null);
+function debouncedViewRender(key, fn, delay = 150) {
+  if (_debouncedRenderTimers[key]) clearTimeout(_debouncedRenderTimers[key]);
+  _debouncedRenderTimers[key] = setTimeout(() => {
+    delete _debouncedRenderTimers[key];
+    try { if (typeof fn === 'function') fn(); } catch (err) { console.error(err); }
+  }, delay);
+}
+
+let _viewportTapGuardTimer = null;
+function scheduleViewportTapGuard() {
+  if (_viewportTapGuardTimer) clearTimeout(_viewportTapGuardTimer);
+  _viewportTapGuardTimer = setTimeout(() => {
+    _viewportTapGuardTimer = null;
+    try {
+      const openCount = document.querySelectorAll(MODAL_SCROLL_LOCK_SELECTOR).length;
+      if (openCount === 0 && (_modalScrollLockState.locked || hasResidualModalLockStyles())) {
+        _modalScrollLockState.locked = false;
+        _modalScrollLockState.openCount = 0;
+        resetBodyModalLockStyles();
+      }
+    } catch (_) {}
+  }, 120);
+}
+function initVisualViewportTapGuard() {
+  if (window._visualViewportTapGuardInit) return;
+  window._visualViewportTapGuardInit = true;
+  if (window.visualViewport && typeof window.visualViewport.addEventListener === 'function') {
+    window.visualViewport.addEventListener('resize', scheduleViewportTapGuard, { passive: true });
+    window.visualViewport.addEventListener('scroll', scheduleViewportTapGuard, { passive: true });
+  }
+}
+
 function initModalScrollLockObserver() {
   if (window._modalScrollLockObserverInit) return;
   window._modalScrollLockObserverInit = true;
 
+  let _scrollLockSyncTimer = null;
+  const scheduleScrollLockSync = () => {
+    if (_scrollLockSyncTimer) return;
+    _scrollLockSyncTimer = requestAnimationFrame(() => {
+      _scrollLockSyncTimer = null;
+      const openCount = syncModalScrollLock();
+      if (openCount === 0 && typeof scheduleViewportTapGuard === 'function') {
+        scheduleViewportTapGuard();
+      }
+    });
+  };
   if (typeof MutationObserver === 'function' && document.body) {
     const observer = new MutationObserver((mutations) => {
       for (let i = 0; i < mutations.length; i++) {
@@ -59423,7 +59571,7 @@ function initModalScrollLockObserver() {
         if (target && target.nodeType === 1) {
           const cls = typeof target.className === 'string' ? target.className : '';
           if (MODAL_SCROLL_LOCK_CLASS_RE.test(cls)) {
-            syncModalScrollLock();
+            scheduleScrollLockSync();
             return;
           }
         }
@@ -59436,6 +59584,7 @@ function initModalScrollLockObserver() {
     });
     window._modalScrollLockObserver = observer;
   }
+  initVisualViewportTapGuard();
   syncModalScrollLock();
 }
 
@@ -60144,6 +60293,11 @@ function setPartsVaultCategoryFilter(cat) {
 }
 
 function renderPartsVault() {
+  if (typeof appState !== 'undefined' && appState.view !== 'vault') {
+    window._dirtyViews = window._dirtyViews || {};
+    window._dirtyViews.parts = true;
+    return;
+  }
   if (!Array.isArray(appState.promptPartsVault)) loadPromptPartsVault();
   const list = appState.promptPartsVault || [];
   updateVaultModeCounts();
