@@ -46,8 +46,8 @@
   /* Header */
   header {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(11, 15, 25, 0.92);
-    backdrop-filter: blur(14px);
+    background: rgba(11, 15, 25, 0.97);
+    backdrop-filter: none;
     border-bottom: 1px solid var(--border);
     height: var(--header-h);
     display: flex; align-items: center; justify-content: space-between;
@@ -91,9 +91,8 @@
     max-width: 1240px; margin: 0 auto;
     padding: 12px 12px calc(var(--nav-h) + 24px);
     width: 100%;
-    overflow-x: clip;
   }
-  .view { display: none; animation: fadeIn 0.16s ease; overflow-x: clip; }
+  .view { display: none; }
   .view.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
@@ -219,7 +218,7 @@
   .panel {
     background: var(--surface); border-radius: var(--radius);
     padding: 14px; border: 1px solid var(--border);
-    min-width: 0; max-width: 100%; width: 100%; overflow: hidden;
+    min-width: 0; max-width: 100%; width: 100%; overflow: visible;
   }
   .panel h2 {
     margin: 0 0 11px; font-size: 0.98rem; font-weight: 700; display: flex;
@@ -615,10 +614,12 @@
     color: #dbeafe;
   }
   .runpod-param-grid {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; align-items: end;
   }
+  .runpod-param-field { min-width: 0; }
   .runpod-param-field label {
     display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: 700; margin-bottom: 4px;
+    line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .segment-3 {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
@@ -2112,7 +2113,7 @@
     border-radius: var(--radius-sm);
     background: rgba(11, 15, 25, 0.35);
     margin-bottom: 9px;
-    overflow: hidden;
+    overflow: visible;
   }
   .studio-acc-head {
     display: flex; align-items: center; justify-content: space-between;
@@ -3178,7 +3179,7 @@
     min-width: 0;
     max-width: 100%;
     box-sizing: border-box;
-    overflow: hidden;
+    overflow: visible;
     transition: border-color 0.18s ease, box-shadow 0.18s ease;
   }
   .ref-role-card > *,
@@ -3210,7 +3211,7 @@
   .studio-acc-body {
     min-width: 0;
     max-width: 100%;
-    overflow: hidden;
+    overflow: visible;
     box-sizing: border-box;
   }
   .ref-role-card.is-style {
@@ -13605,6 +13606,275 @@ html.modal-scroll-locked {
   flex-wrap: wrap;
 }
 
+
+/* ===== v6: Mobile 360-412px UI Polish, Ref Panel Tap Fix & Unified Presets ===== */
+/* Item 1: Ensure every control inside #studioSec-ref is directly tappable on Android Chrome */
+#studioSec-ref,
+#studioSec-ref .studio-acc-body,
+#studioSec-ref .sref-cref-grid,
+#studioSec-ref .ref-role-card {
+  overflow: visible;
+}
+#studioSec-ref .ref-elem-chip,
+#studioSec-ref .ref-scope-btn,
+#studioSec-ref .ref-slot-actions .btn,
+#studioSec-ref .ref-slot-actions .file-picker-btn,
+#studioSec-ref .ref-slot-clear-x,
+#studioSec-ref .ref-slot-edit-btn {
+  touch-action: manipulation;
+  position: relative;
+  z-index: 1;
+}
+#studioSec-ref .ref-weight-row {
+  touch-action: pan-y;
+}
+#studioSec-ref .ref-weight-row input[type="range"] {
+  pointer-events: auto;
+  opacity: 1;
+  touch-action: pan-x;
+}
+
+/* Item 2: Unified 1-row [保管庫 | 英語化 | LingoFlow] bar for Refine / Tweak / Inpaint */
+.img2img-prompt-tools-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+  min-width: 0;
+  max-width: 100%;
+}
+.img2img-prompt-tools-row .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 4px 7px;
+  font-size: 0.69rem;
+  line-height: 1.25;
+  touch-action: manipulation;
+}
+@media (max-width: 390px) {
+  .img2img-prompt-tools-row .btn {
+    padding: 4px 5px;
+    font-size: 0.66rem;
+  }
+}
+
+/* Item 3: Vault Picker Modal 2-row horizontal scrollable tags + full resizable prompt/JA + 1-row actions */
+.vault-picker-tag-bar {
+  display: grid;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: 5px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+.vault-picker-tag-chip {
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.vault-picker-ja-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.vault-picker-item-actions {
+  display: grid;
+  gap: 5px;
+  margin-top: 2px;
+  width: 100%;
+}
+.vault-picker-item-actions.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.vault-picker-item-actions.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.vault-picker-item-actions .btn {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 4px;
+  font-size: 0.71rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+/* Item 4: Scene preset header with compact right-aligned reset button */
+.scene-preset-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.scene-preset-head-row > span {
+  min-width: 0;
+  flex: 1 1 auto;
+  line-height: 1.3;
+}
+.scene-preset-reset-btn {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  font-size: 0.67rem;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+/* Item 5: Vault 2-col top action bar & collapsible drawer hiding cleanly when collapsed */
+.vault-slim-action-row.vault-prompts-top-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+.vault-slim-action-row.vault-prompts-top-actions .btn {
+  width: 100%;
+  min-width: 0;
+  justify-content: center;
+  padding: 7px 6px;
+  font-size: 0.74rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vault-gen-inline-drawer.collapsed {
+  display: none;
+}
+
+/* Item 6: Studio 1-row 3-col secondary prompt actions */
+.studio-prompt-sec-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+  margin-top: 2px;
+}
+.studio-prompt-sec-actions .btn {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 4px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+/* Item 7: Subtraction panel 2x2 header actions & 1-row 3-col part card mini-actions */
+.prompt-sub-head {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+.prompt-sub-head-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+}
+.prompt-sub-head-actions .btn {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 6px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  justify-content: center;
+  touch-action: manipulation;
+}
+#excludeAllUiOptionsBtn {
+  grid-column: 1 / -1;
+}
+.prompt-part-mini-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+  margin-top: 6px;
+}
+.prompt-part-mini-btn {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 4px;
+  font-size: 0.67rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  touch-action: manipulation;
+}
+
+/* Item 9: Vault card decomposed badge + tag chips inline row */
+.vault-card-meta-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Item 11: Strict 1-row 1st LoRA NSFW row & clickable status toggle button */
+.runpod-lora1-trig-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: nowrap;
+  margin-top: 6px;
+  padding: 5px 8px;
+}
+.runpod-lora1-trig-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.7rem;
+}
+button.runpod-lora1-trig-status {
+  flex-shrink: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 3px 9px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.25;
+  touch-action: manipulation;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+/* Item 12: Vault card apply row 1-row 3-col (or 2-col when no RunPod params) */
+.vault-card-apply-row {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+.vault-card-apply-row.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.vault-card-apply-row.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.vault-card-apply-row .btn {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 4px;
+  font-size: 0.71rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
 </style>
 </head>
 <body>
@@ -13656,12 +13926,13 @@ html.modal-scroll-locked {
     <!-- PANE 1: MY VAULT (PROMPTS + PARTS) -->
     <div id="vaultMyPane" class="vault-pane active">
       <div id="vaultPromptsSubPane" class="vault-mode-pane active">
-      <div class="vault-slim-action-row">
+      <div class="vault-slim-action-row vault-prompts-top-actions">
+        <button type="button" id="vaultGenInlineToggleBtn" class="btn btn-secondary btn-xs" onclick="toggleVaultGenerator()">✨ メモから自動作成</button>
         <button type="button" class="btn btn-primary btn-xs" onclick="openPromptVaultModal(null)">＋ 新規プロンプトを登録</button>
       </div>
 
       <!-- Collapsible Prompt Generator -->
-      <div id="vaultGeneratorPanel" class="vault-gen-panel collapsed">
+      <div id="vaultGeneratorPanel" class="vault-gen-panel vault-gen-inline-drawer collapsed">
         <div class="vault-gen-head" onclick="toggleVaultGenerator()">
           <div class="vault-gen-head-left">
             <span class="vault-gen-caret">▾</span>
@@ -13732,13 +14003,6 @@ html.modal-scroll-locked {
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="vault-auto-decompose-bar">
-        <label class="vault-auto-decompose-toggle">
-          <input type="checkbox" id="vaultAutoDecomposeToggle" onchange="toggleVaultAutoDecomposeOnApply(this.checked)">
-          <span>🧩 適用時に未分解なら自動分解する（Gemini 1回でON/OFFパーツ化）</span>
-        </label>
       </div>
 
       <div class="vault-toolbar">
@@ -13998,7 +14262,7 @@ html.modal-scroll-locked {
                   <div style="flex:1; min-width:0;">
                     <div id="refImg2Status" style="font-size:0.71rem; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">色・光・筆致のみを参照（ドロップ可）</div>
                     <div class="ref-slot-actions">
-                      <label for="refFile2Input" class="btn btn-outline btn-xs file-picker-btn" onclick="event.stopPropagation()">
+                      <label class="btn btn-outline btn-xs file-picker-btn" onclick="event.stopPropagation()">
                         📁 選択
                         <input type="file" id="refFile2Input" class="file-input-overlay" accept="image/*" onclick="this.value=''; event.stopPropagation();" onchange="handleRefImage2Upload(event)">
                       </label>
@@ -14035,7 +14299,7 @@ html.modal-scroll-locked {
                   </div>
                   <button type="button" id="clearRefBtn" class="ref-slot-clear-x" style="display:none;" onclick="clearSubjectRefImage()" title="キャラ・被写体固定を解除">×</button>
                 </div>
-                <div class="subject-spot-label">① 一時参照画像（スポット固定・今回だけ使う画像）</div>
+                <div class="subject-spot-label">一時参照画像（スポット固定・今回だけ使う画像）</div>
                 <div id="subjectRefDropZone" class="ref-drop-zone"
                   ondragover="event.preventDefault(); this.classList.add('drag-over');"
                   ondragleave="this.classList.remove('drag-over');"
@@ -14044,7 +14308,7 @@ html.modal-scroll-locked {
                   <div style="flex:1; min-width:0;">
                     <div id="refImgStatus" style="font-size:0.71rem; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">人物・製品の一貫性を維持（ドロップ可）</div>
                     <div class="ref-slot-actions">
-                      <label for="refFileInput" class="btn btn-outline btn-xs file-picker-btn" onclick="event.stopPropagation()">
+                      <label class="btn btn-outline btn-xs file-picker-btn" onclick="event.stopPropagation()">
                         📁 選択
                         <input type="file" id="refFileInput" class="file-input-overlay" accept="image/*" onclick="this.value=''; event.stopPropagation();" onchange="handleRefImageUpload(event)">
                       </label>
@@ -14187,10 +14451,10 @@ html.modal-scroll-locked {
                 </button>
                 <span id="optimizeTargetBadge" style="font-size:0.66rem; color:var(--text-muted); font-weight:700;">対象: Alibaba</span>
               </div>
-              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-outline btn-xs" onclick="openImg2PromptModal()" title="参考写真やギャラリー画像からプロンプト・パーツ・RunPod設定を逆算">🔍 画像から逆算</button>
+              <div class="studio-prompt-sec-actions">
+                <button type="button" class="btn btn-outline btn-xs" onclick="openImg2PromptModal()" title="参考写真やギャラリー画像からプロンプト・パーツ・RunPod設定を逆算">🔍 画像逆算</button>
                 <button type="button" class="btn btn-outline btn-xs" onclick="switchView('vault')" title="プロンプト保管庫を開く">📚 保管庫</button>
-                <button type="button" id="toggleEnOptBoxBtn" class="btn btn-outline btn-xs" onclick="toggleEnglishPromptBox()">英語確認欄を開く</button>
+                <button type="button" id="toggleEnOptBoxBtn" class="btn btn-outline btn-xs" onclick="toggleEnglishPromptBox()">英語欄を開く</button>
               </div>
             </div>
 
@@ -14305,16 +14569,10 @@ html.modal-scroll-locked {
                     <button type="button" class="btn btn-outline btn-xs param-lock-toggle" onclick="toggleSettingsParamLock(this, event)">編集する</button>
                   </div>
                   <div class="param-lock-body">
-                    <div class="inpaint-rp-subhead" style="margin-top:2px;">⚡ RunPod プリセット（通常Guidance・3段LoRA更新／PuLID専用Guidance維持）</div>
-                    <div class="runpod-preset-row">
-                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_bikini_2only', 'studio')">👗 着衣・ナチュラル</button>
-                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_3d_weak1', 'studio')">✨ 着衣・立体感</button>
-                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_portrait', 'studio')">🏖️ 水着・近景</button>
-                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_fullbody', 'studio')">🧍 水着・全身</button>
-                      <button type="button" class="runpod-preset-chip is-reset" onclick="applyRunpodLoraPreset('standard_default', 'studio')">↺ 標準値に戻す</button>
-                    </div>
-                    <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 シーン別 LoRA＋PuLID プリセット（全10種・NSFW OFF・Steps 25／PuLIDモード維持）</div>
+
+                    <div class="inpaint-rp-subhead scene-preset-head-row" style="margin-top:5px;"><span>🎬 シーン別 LoRA＋PuLID プリセット（全11種・NSFW OFF・Steps 25）</span><button type="button" class="runpod-preset-chip is-reset scene-preset-reset-btn" onclick="applyRunpodLoraPreset('standard_default', 'studio')">↺ 標準値</button></div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="studio">
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'studio')">👗 着衣・ナチュラル(1段OFF)</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'studio')">🏖️ 表紙・バストアップ</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'studio')">👤 顔アップ・超寄り</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'studio')">🛏️ 朝ベッド・シアー</button>
@@ -14330,11 +14588,11 @@ html.modal-scroll-locked {
 
                     <div class="runpod-param-grid" style="margin-top:4px;">
                       <div class="runpod-param-field">
-                        <label for="studioRpStepsInput">Steps（既定: 25）</label>
+                        <label for="studioRpStepsInput">Steps (既定25)</label>
                         <input type="number" id="studioRpStepsInput" class="form-input" min="1" max="60" step="1" value="25" onchange="saveRunpodGenParamsFromStudio()">
                       </div>
                       <div class="runpod-param-field">
-                        <label for="studioRpGuidanceInput">通常 Guidance（推奨: 2.5）</label>
+                        <label for="studioRpGuidanceInput">通常Guidance (2.5)</label>
                         <input type="number" id="studioRpGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="2.5" onchange="saveRunpodGenParamsFromStudio()">
                       </div>
                     </div>
@@ -14359,9 +14617,9 @@ html.modal-scroll-locked {
                         <div class="runpod-lora1-trig-row">
                           <label class="runpod-lora1-trig-label">
                             <input type="checkbox" id="studioRpLora1TriggerToggle" checked onchange="toggleRunpodLora1Trigger(this.checked)">
-                            <span>1段LoRA 自動トリガー（NSFW）</span>
+                            <span>1段LoRA NSFW</span>
                           </label>
-                          <span id="studioRpLora1TriggerStatus" class="runpod-lora1-trig-status">NSFW自動付与 ON</span>
+                          <button type="button" id="studioRpLora1TriggerStatus" class="runpod-lora1-trig-status" onclick="toggleRunpodLora1Trigger(!appState.runpodLora1TriggerEnabled)" aria-pressed="true">NSFW ON</button>
                         </div>
                       </div>
                       <div class="runpod-lora-row is-off" id="studioRpLora2Row">
@@ -14520,10 +14778,6 @@ html.modal-scroll-locked {
               </div>
             </div>
 
-            <div id="promptPreviewJumpRow" class="prompt-preview-jump-row">
-              <span class="prompt-preview-jump-hint">送信される英語全文と各パーツは英語確認欄の引き算パネルへ統合されました</span>
-              <button type="button" class="btn btn-outline btn-xs" onclick="openFinalComposedPromptPreview()">📜 最終送信プロンプト全文を開く</button>
-            </div>
           </div>
         </div>
 
@@ -14700,21 +14954,15 @@ html.modal-scroll-locked {
                     <button type="button" class="btn btn-outline btn-xs param-lock-toggle" onclick="toggleSettingsParamLock(this, event)">編集する</button>
                   </div>
                   <div class="param-lock-body">
-                    <div class="inpaint-rp-subhead" style="margin-top:2px;">⚡ RunPod プリセット（通常Guidance・3段LoRA更新／PuLID専用Guidance維持）</div>
-                    <div class="runpod-preset-row">
-                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_bikini_2only', 'refine')">👗 着衣・ナチュラル</button>
-                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_3d_weak1', 'refine')">✨ 着衣・立体感</button>
-                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_portrait', 'refine')">🏖️ 水着・近景</button>
-                      <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_fullbody', 'refine')">🧍 水着・全身</button>
-                      <button type="button" class="runpod-preset-chip is-reset" onclick="applyRunpodLoraPreset('standard_default', 'refine')">↺ 標準値に戻す</button>
-                    </div>
+
                     <div class="inpaint-rp-subhead" style="margin-top:4px;">🎨 部分修正・Img2Img専用（Denoise連動）</div>
                     <div class="runpod-preset-row">
                       <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('outfit_rewrite', 'refine')">✂️ 衣装書き換え</button>
                       <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('blend_finish', 'refine')">🪄 馴染ませ仕上げ</button>
                     </div>
-                    <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 シーン別 LoRA＋PuLID プリセット（全10種・NSFW OFF・Steps 25／PuLIDモード維持）</div>
+                    <div class="inpaint-rp-subhead scene-preset-head-row" style="margin-top:5px;"><span>🎬 シーン別 LoRA＋PuLID プリセット（全11種・NSFW OFF・Steps 25）</span><button type="button" class="runpod-preset-chip is-reset scene-preset-reset-btn" onclick="applyRunpodLoraPreset('standard_default', 'refine')">↺ 標準値</button></div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="refine">
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'refine')">👗 着衣・ナチュラル(1段OFF)</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'refine')">🏖️ 表紙・バストアップ</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'refine')">👤 顔アップ・超寄り</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'refine')">🛏️ 朝ベッド・シアー</button>
@@ -14730,11 +14978,11 @@ html.modal-scroll-locked {
 
                     <div class="runpod-param-grid" style="margin-top:4px;">
                       <div class="runpod-param-field">
-                        <label for="refineRpStepsInput">Steps（既定: 25）</label>
+                        <label for="refineRpStepsInput">Steps (既定25)</label>
                         <input type="number" id="refineRpStepsInput" class="form-input" min="1" max="60" step="1" value="25" onchange="saveRunpodGenParamsFromRefine()">
                       </div>
                       <div class="runpod-param-field">
-                        <label for="refineRpGuidanceInput">通常 Guidance（推奨: 2.5）</label>
+                        <label for="refineRpGuidanceInput">通常Guidance (2.5)</label>
                         <input type="number" id="refineRpGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="2.5" onchange="saveRunpodGenParamsFromRefine()">
                       </div>
                     </div>
@@ -14759,9 +15007,9 @@ html.modal-scroll-locked {
                         <div class="runpod-lora1-trig-row">
                           <label class="runpod-lora1-trig-label">
                             <input type="checkbox" id="refineRpLora1TriggerToggle" checked onchange="toggleRunpodLora1Trigger(this.checked)">
-                            <span>1段LoRA 自動トリガー（NSFW）</span>
+                            <span>1段LoRA NSFW</span>
                           </label>
-                          <span id="refineRpLora1TriggerStatus" class="runpod-lora1-trig-status">NSFW自動付与 ON</span>
+                          <button type="button" id="refineRpLora1TriggerStatus" class="runpod-lora1-trig-status" onclick="toggleRunpodLora1Trigger(!appState.runpodLora1TriggerEnabled)" aria-pressed="true">NSFW ON</button>
                         </div>
                       </div>
                       <div class="runpod-lora-row is-off" id="refineRpLora2Row">
@@ -14889,10 +15137,11 @@ html.modal-scroll-locked {
           <div class="refine-field">
             <div class="refine-prompt-head">
               <label for="refinePromptInput">プロンプト微調整（任意・清書時のみ適用）</label>
-              <div class="refine-prompt-tools">
+              <div class="refine-prompt-tools img2img-prompt-tools-row">
                 <button type="button" id="refineVaultPickerBtn" class="btn btn-outline btn-xs" onclick="openVaultPickerModal('refine')" title="保管庫からプロンプト・RunPod設定を読み込む">📚 保管庫</button>
-                <button type="button" id="refineEnhanceBtn" class="btn btn-secondary btn-xs" onclick="enhanceRefinePromptWithGemini()" title="日本語の追加指示を清書モデル向けの自然な英語＋ディテール補完へ変換">✨ 英語化＆詳細補完 (Gemini)</button>
-                <button type="button" id="refineUndoBtn" class="btn btn-outline btn-xs auto-chip-undo-btn" style="display:none;" onclick="undoRefinePromptEnhancement()" title="変換前の入力テキストに戻す">↩️ 元に戻す</button>
+                <button type="button" id="refineEnhanceBtn" class="btn btn-secondary btn-xs" onclick="enhanceRefinePromptWithGemini()" title="日本語の追加指示を清書モデル向けの自然な英語＋ディテール補完へ変換">✨ 英語化</button>
+                <button type="button" id="refineLingoFlowBtn" class="btn btn-accent btn-xs" onclick="openInLingoFlow('refinePromptInput')" title="LingoFlowを新しいタブで開いて英語翻訳（テキスト自動受け渡し）">🌐 LingoFlow</button>
+                <button type="button" id="refineUndoBtn" class="btn btn-outline btn-xs auto-chip-undo-btn" style="display:none;" onclick="undoRefinePromptEnhancement()" title="変換前の入力テキストに戻す">↩️ 戻す</button>
               </div>
             </div>
             <textarea id="refinePromptInput" class="refine-prompt-input" oninput="onRefinePromptManualEdit()" placeholder="ディテール追加や質感の微調整があれば入力（日本語OK・英語化しても元入力は消えません）…"></textarea>
@@ -15524,11 +15773,11 @@ html.modal-scroll-locked {
                       <div class="param-lock-body">
                         <div class="runpod-param-grid" style="margin-top:4px;">
                           <div class="runpod-param-field">
-                            <label for="beauty_rpStepsInput">Steps（既定: 25）</label>
+                            <label for="beauty_rpStepsInput">Steps (既定25)</label>
                             <input type="number" id="beauty_rpStepsInput" class="form-input" min="1" max="60" step="1" value="25" onchange="beauty_saveRunpodGenParams()">
                           </div>
                           <div class="runpod-param-field">
-                            <label for="beauty_rpGuidanceInput">Guidance / CFG（推奨: 2.5）</label>
+                            <label for="beauty_rpGuidanceInput">Guidance (推奨2.5)</label>
                             <input type="number" id="beauty_rpGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="2.5" onchange="beauty_saveRunpodGenParams()">
                           </div>
                         </div>
@@ -15553,9 +15802,9 @@ html.modal-scroll-locked {
                             <div class="runpod-lora1-trig-row">
                               <label class="runpod-lora1-trig-label">
                                 <input type="checkbox" id="beauty_rpLora1TriggerToggle" checked onchange="beauty_onRpLora1TriggerToggle(this.checked)">
-                                <span>1段LoRA 自動トリガー（NSFW）</span>
+                                <span>1段LoRA NSFW</span>
                               </label>
-                              <span id="beauty_rpLora1TriggerStatus" class="runpod-lora1-trig-status">NSFW自動付与 ON</span>
+                              <button type="button" id="beauty_rpLora1TriggerStatus" class="runpod-lora1-trig-status" onclick="beauty_onRpLora1TriggerToggle(!(beauty_state.rpLora1TriggerEnabled !== false))" aria-pressed="true">NSFW ON</button>
                             </div>
                           </div>
                           <div class="runpod-lora-row is-off" id="beauty_rpLora2Row">
@@ -16067,8 +16316,9 @@ html.modal-scroll-locked {
                 <span class="param-lock-shield-badge">🔒 タップして編集（スクロール誤操作防止中）</span>
               </div>
               <div class="param-lock-body">
-            <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 シーン別 LoRA＋PuLID プリセット（全10種・NSFW OFF・Steps 25／PuLIDモード維持）</div>
+            <div class="inpaint-rp-subhead scene-preset-head-row" style="margin-top:5px;"><span>🎬 シーン別 LoRA＋PuLID プリセット（全11種・NSFW OFF・Steps 25）</span><button type="button" class="runpod-preset-chip is-reset scene-preset-reset-btn" onclick="applyRunpodLoraPreset('standard_default', 'settings')">↺ 標準値</button></div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="settings">
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'settings')">👗 着衣・ナチュラル(1段OFF)</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'settings')">🏖️ 表紙・バストアップ</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'settings')">👤 顔アップ・超寄り</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'settings')">🛏️ 朝ベッド・シアー</button>
@@ -16083,11 +16333,11 @@ html.modal-scroll-locked {
 
             <div class="runpod-param-grid" style="margin-top:4px;">
               <div class="runpod-param-field">
-                <label for="runpodStepsInput">Steps（既定: 25）</label>
+                <label for="runpodStepsInput">Steps (既定25)</label>
                 <input type="number" id="runpodStepsInput" class="form-input" min="1" max="60" step="1" value="25" onchange="saveRunpodGenParams()">
               </div>
               <div class="runpod-param-field">
-                <label for="runpodGuidanceInput">Guidance（推奨: 2.5）</label>
+                <label for="runpodGuidanceInput">Guidance (推奨2.5)</label>
                 <input type="number" id="runpodGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="2.5" onchange="saveRunpodGenParams()">
               </div>
             </div>
@@ -16111,9 +16361,9 @@ html.modal-scroll-locked {
                 <div class="runpod-lora1-trig-row">
                   <label class="runpod-lora1-trig-label">
                     <input type="checkbox" id="runpodLora1TriggerToggle" checked onchange="toggleRunpodLora1Trigger(this.checked)">
-                    <span>1段LoRA 自動トリガー（NSFW）</span>
+                    <span>1段LoRA NSFW</span>
                   </label>
-                  <span id="runpodLora1TriggerStatus" class="runpod-lora1-trig-status">NSFW自動付与 ON</span>
+                  <button type="button" id="runpodLora1TriggerStatus" class="runpod-lora1-trig-status" onclick="toggleRunpodLora1Trigger(!appState.runpodLora1TriggerEnabled)" aria-pressed="true">NSFW ON</button>
                 </div>
               </div>
               <div class="runpod-lora-row is-off" id="runpodLora2Row">
@@ -16156,13 +16406,7 @@ html.modal-scroll-locked {
               <span id="runpodLoraTriggerChips"></span>
             </div>
 
-            <div class="runpod-preset-row" style="margin-top:8px;">
-              <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_bikini_2only', 'settings')">👗 着衣・ナチュラル</button>
-              <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_3d_weak1', 'settings')">✨ 着衣・立体感</button>
-              <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_portrait', 'settings')">🏖️ 水着・近景</button>
-              <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_fullbody', 'settings')">🧍 水着・全身</button>
-              <button type="button" class="runpod-preset-chip is-reset" onclick="applyRunpodLoraPreset('standard_default', 'settings')">↺ 標準値に戻す</button>
-            </div>
+
 
               </div>
             </div>
@@ -16358,6 +16602,18 @@ html.modal-scroll-locked {
           <label for="importJsonInput" class="btn btn-outline btn-sm file-picker-btn" onclick="event.stopPropagation()">
             JSONから復元
             <input type="file" id="importJsonInput" class="file-input-overlay" accept="application/json,.json,text/plain" onclick="this.value=''; event.stopPropagation();" onchange="importBackupJson(event)">
+          </label>
+        </div>
+
+        <h3><span>プロンプト保管庫・分解設定</span></h3>
+        <div class="toggle-row" style="margin-bottom:14px;">
+          <span class="toggle-label-stack">
+            <span>保管庫適用時の自動分解</span>
+            <span class="toggle-sub-hint">未分解プロンプトをスタジオ適用時にGemini 1回でON/OFFパーツ化します（既定ON）</span>
+          </span>
+          <label class="switch">
+            <input type="checkbox" id="vaultAutoDecomposeToggle" checked onchange="toggleVaultAutoDecomposeOnApply(this.checked)">
+            <span class="slider"></span>
           </label>
         </div>
 
@@ -16745,10 +17001,11 @@ html.modal-scroll-locked {
     <div class="vault-var-body">
       <div class="vault-var-group">
         <div class="vault-var-group-head">
-          <span>🎬 シーン別 LoRA＋PuLID プリセット（全10種・NSFW OFF・Steps 25／PuLIDモード維持）</span>
+          <span>🎬 シーン別 LoRA＋PuLID プリセット（全11種・NSFW OFF・Steps 25／PuLIDモード維持）</span>
           <span class="vault-var-slide-hint">← スライド →</span>
         </div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="variation">
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'variation')">👗 着衣・ナチュラル(1段OFF)</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'variation')">🏖️ 表紙・バストアップ</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'variation')">👤 顔アップ・超寄り</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'variation')">🛏️ 朝ベッド・シアー</button>
@@ -17284,8 +17541,9 @@ html.modal-scroll-locked {
       </label>
       <div id="vaultRunpodParamsEditorWrap" style="display:none;">
         <div id="vaultRunpodParamsSummary" class="vault-rp-summary">Steps:25 / G:2.5 / LoRA: 0.80, OFF, OFF / 1段トリガー:ON</div>
-        <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 シーン別 LoRA＋PuLID プリセット（全10種・NSFW OFF・Steps 25／PuLIDモード維持）</div>
+        <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 シーン別 LoRA＋PuLID プリセット（全11種・NSFW OFF・Steps 25／PuLIDモード維持）</div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="vault_modal">
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'vault_modal')">👗 着衣・ナチュラル(1段OFF)</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'vault_modal')">🏖️ 表紙・バストアップ</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'vault_modal')">👤 顔アップ・超寄り</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'vault_modal')">🛏️ 朝ベッド・シアー</button>
@@ -17331,7 +17589,7 @@ html.modal-scroll-locked {
         </div>
         <label style="display:flex; align-items:center; gap:6px; margin-top:7px; font-size:0.71rem; color:#cbd5e1; cursor:pointer;">
           <input type="checkbox" id="vaultRpLora1TriggerToggle" onchange="updateVaultModalRunpodSummary()">
-          <span>1段LoRA 自動トリガー（NSFW）を有効にする</span>
+          <span>1段LoRA NSFW を有効にする</span>
         </label>
         <div class="vault-rp-pulid-wrap">
           <label class="vault-rp-pulid-toggle">
@@ -17520,9 +17778,10 @@ html.modal-scroll-locked {
       <div class="tweak-section-box">
         <div class="tweak-section-head" style="gap:6px; flex-wrap:wrap;">
           <span class="tweak-section-title">1. 微調整プロンプト（変更・追加指示）</span>
-          <div style="display:inline-flex; align-items:center; gap:5px;">
+          <div class="img2img-prompt-tools-row">
             <button type="button" id="tweakVaultPickerBtn" class="btn btn-xs btn-outline" onclick="openVaultPickerModal('tweak')" title="プロンプト保管庫から英語プロンプト・RunPod設定を読み込み">📚 保管庫</button>
-            <button type="button" id="tweakTranslateBtn" class="btn btn-xs btn-secondary" onclick="translateTweakPromptWithGemini()">✨ 英語化 (Gemini)</button>
+            <button type="button" id="tweakTranslateBtn" class="btn btn-xs btn-secondary" onclick="translateTweakPromptWithGemini()">✨ 英語化</button>
+            <button type="button" id="tweakLingoFlowBtn" class="btn btn-xs btn-accent" onclick="openInLingoFlow('tweakInstructionInput', { fallbackInputId: 'tweakBasePromptInput' })" title="LingoFlowを新しいタブで開いて英語翻訳（テキスト自動受け渡し）">🌐 LingoFlow</button>
           </div>
         </div>
         <label for="tweakBasePromptInput" style="font-size:0.71rem; color:var(--text-muted);">ベースプロンプト（編集可）</label>
@@ -17673,9 +17932,10 @@ html.modal-scroll-locked {
       <div>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
           <label for="inpaintPromptInput" style="font-size:0.78rem; font-weight:700; color:var(--text);">修正指示プロンプト（日本語・英語どちらも可）</label>
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <button type="button" id="inpaintVaultPickerBtn" class="btn btn-outline btn-sm" onclick="openVaultPickerModal('inpaint')" style="padding:4px 10px; font-size:0.74rem;" title="保管庫からプロンプト・RunPod設定を読み込む">📚 保管庫</button>
-            <button type="button" id="inpaintTranslateBtn" class="btn btn-outline btn-sm" onclick="translateInpaintPromptWithGemini()" style="padding:4px 10px; font-size:0.74rem;">✨ 英語最適化</button>
+          <div class="img2img-prompt-tools-row">
+            <button type="button" id="inpaintVaultPickerBtn" class="btn btn-outline btn-xs" onclick="openVaultPickerModal('inpaint')" title="保管庫からプロンプト・RunPod設定を読み込む">📚 保管庫</button>
+            <button type="button" id="inpaintTranslateBtn" class="btn btn-secondary btn-xs" onclick="translateInpaintPromptWithGemini()" title="日本語の修正指示を英語プロンプトへ最適化">✨ 英語化</button>
+            <button type="button" id="inpaintLingoFlowBtn" class="btn btn-accent btn-xs" onclick="openInLingoFlow('inpaintPromptInput')" title="LingoFlowを新しいタブで開いて英語翻訳（テキスト自動受け渡し）">🌐 LingoFlow</button>
           </div>
         </div>
         <div class="inpaint-prompt-row">
@@ -17778,21 +18038,15 @@ html.modal-scroll-locked {
                 <button type="button" class="btn btn-outline btn-xs param-lock-toggle" onclick="toggleSettingsParamLock(this, event)">編集する</button>
               </div>
               <div class="param-lock-body">
-                <div class="inpaint-rp-subhead" style="margin-top:2px;">⚡ RunPod プリセット（通常Guidance・3段LoRA更新／PuLID専用Guidance維持）</div>
-                <div class="runpod-preset-row">
-                  <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_bikini_2only', 'inpaint')">👗 着衣・ナチュラル</button>
-                  <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('clothed_3d_weak1', 'inpaint')">✨ 着衣・立体感</button>
-                  <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_portrait', 'inpaint')">🏖️ 水着・近景</button>
-                  <button type="button" class="runpod-preset-chip" onclick="applyRunpodLoraPreset('swimsuit_fullbody', 'inpaint')">🧍 水着・全身</button>
-                  <button type="button" class="runpod-preset-chip is-reset" onclick="applyRunpodLoraPreset('standard_default', 'inpaint')">↺ 標準値に戻す</button>
-                </div>
+
                 <div class="inpaint-rp-subhead" style="margin-top:4px;">🎨 部分修正・Img2Img専用（Denoise連動）</div>
                 <div class="runpod-preset-row">
                   <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('outfit_rewrite', 'inpaint')">✂️ 衣装書き換え</button>
                   <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('blend_finish', 'inpaint')">🪄 馴染ませ仕上げ</button>
                 </div>
-                <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 シーン別 LoRA＋PuLID プリセット（全10種・NSFW OFF・Steps 25／PuLIDモード維持）</div>
+                <div class="inpaint-rp-subhead scene-preset-head-row" style="margin-top:5px;"><span>🎬 シーン別 LoRA＋PuLID プリセット（全11種・NSFW OFF・Steps 25）</span><button type="button" class="runpod-preset-chip is-reset scene-preset-reset-btn" onclick="applyRunpodLoraPreset('standard_default', 'inpaint')">↺ 標準値</button></div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="inpaint">
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'inpaint')">👗 着衣・ナチュラル(1段OFF)</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'inpaint')">🏖️ 表紙・バストアップ</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'inpaint')">👤 顔アップ・超寄り</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'inpaint')">🛏️ 朝ベッド・シアー</button>
@@ -17808,11 +18062,11 @@ html.modal-scroll-locked {
 
                 <div class="runpod-param-grid" style="margin-top:4px;">
                   <div class="runpod-param-field">
-                    <label for="inpaintRpStepsInput">Steps（既定: 25）</label>
+                    <label for="inpaintRpStepsInput">Steps (既定25)</label>
                     <input type="number" id="inpaintRpStepsInput" class="form-input" min="1" max="60" step="1" value="25" onchange="saveRunpodGenParamsFromInpaint()">
                   </div>
                   <div class="runpod-param-field">
-                    <label for="inpaintRpGuidanceInput">通常 Guidance（推奨: 2.5）</label>
+                    <label for="inpaintRpGuidanceInput">通常Guidance (2.5)</label>
                     <input type="number" id="inpaintRpGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="2.5" onchange="saveRunpodGenParamsFromInpaint()">
                   </div>
                 </div>
@@ -17845,9 +18099,9 @@ html.modal-scroll-locked {
                     <div class="runpod-lora1-trig-row">
                       <label class="runpod-lora1-trig-label">
                         <input type="checkbox" id="inpaintRpLora1TriggerToggle" checked onchange="toggleRunpodLora1Trigger(this.checked)">
-                        <span>1段LoRA 自動トリガー（NSFW）</span>
+                        <span>1段LoRA NSFW</span>
                       </label>
-                      <span id="inpaintRpLora1TriggerStatus" class="runpod-lora1-trig-status">NSFW自動付与 ON</span>
+                      <button type="button" id="inpaintRpLora1TriggerStatus" class="runpod-lora1-trig-status" onclick="toggleRunpodLora1Trigger(!appState.runpodLora1TriggerEnabled)" aria-pressed="true">NSFW ON</button>
                     </div>
                   </div>
                   <div class="runpod-lora-row is-off" id="inpaintRpLora2Row">
@@ -22231,8 +22485,8 @@ function toggleRunpodLora1Trigger(checked) {
   if (typeof saveMeta === 'function') saveMeta();
   if (typeof showToast === 'function') {
     showToast(appState.runpodLora1TriggerEnabled
-      ? '1段LoRA 自動トリガー（NSFW）を ON にしました'
-      : '1段LoRA 自動トリガー（NSFW）を OFF にしました（プロンプトにNSFWを混ぜません）');
+      ? '1段LoRA NSFW を ON にしました'
+      : '1段LoRA NSFW を OFF にしました（プロンプトにNSFWを混ぜません）');
   }
 }
 
@@ -22489,14 +22743,15 @@ function renderRunpodLoraAuxUI() {
     const st = document.getElementById(`${p}Lora1TriggerStatus`);
     if (chk) chk.checked = lora1TrigOn;
     if (st) {
+      st.setAttribute('aria-pressed', lora1TrigOn ? 'true' : 'false');
       if (!lora1On) {
-        st.textContent = '1段OFFのため付与なし';
+        st.textContent = lora1TrigOn ? 'NSFW ON (1段OFF)' : 'NSFW OFF';
         st.classList.add('is-off');
       } else if (!lora1TrigOn) {
-        st.textContent = 'NSFW付与 OFF';
+        st.textContent = 'NSFW OFF';
         st.classList.add('is-off');
       } else {
-        st.textContent = 'NSFW自動付与 ON';
+        st.textContent = 'NSFW ON';
         st.classList.remove('is-off');
       }
     }
@@ -25589,7 +25844,7 @@ function syncEnglishPromptBoxUI() {
     wrap.classList.toggle('has-content', hasContent);
   }
   if (toggleBtn) {
-    toggleBtn.textContent = appState.englishPromptBoxOpen ? '英語確認欄を閉じる' : (hasContent ? '英語確認欄を開く（入力済）' : '英語確認欄を開く');
+    toggleBtn.textContent = appState.englishPromptBoxOpen ? '英語欄を閉じる' : (hasContent ? '英語欄を開く(済)' : '英語欄を開く');
   }
   if (statusPill) {
     if (!hasContent) {
@@ -35201,13 +35456,17 @@ function buildLingoFlowLaunchUrl(rawUrl, text) {
   return `${pathPart}?${params.toString()}${hash}`;
 }
 
-async function openInLingoFlow() {
+async function openInLingoFlow(sourceInputId = 'scenePromptInput', options = {}) {
   const baseUrl = String(appState.lingoFlowUrl || '').trim();
   if (!baseUrl) {
     showToast('LingoFlow 連携URLが未設定です。設定画面の「LingoFlow 連携URL」を登録してください。', true);
     return;
   }
-  const text = (document.getElementById('scenePromptInput')?.value || '').trim();
+  const targetId = (typeof sourceInputId === 'string' && sourceInputId.trim()) ? sourceInputId.trim() : 'scenePromptInput';
+  let text = (document.getElementById(targetId)?.value || '').trim();
+  if (!text && options && options.fallbackInputId) {
+    text = (document.getElementById(options.fallbackInputId)?.value || '').trim();
+  }
   if (text) {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -35218,17 +35477,20 @@ async function openInLingoFlow() {
     }
   }
   const launchUrl = buildLingoFlowLaunchUrl(baseUrl, text);
-  if (appState.studioSectionsCollapsed && appState.studioSectionsCollapsed.prompt) {
-    appState.studioSectionsCollapsed.prompt = false;
-    applyStudioSectionsUI();
-    saveMeta();
+  if (targetId === 'scenePromptInput') {
+    if (appState.studioSectionsCollapsed && appState.studioSectionsCollapsed.prompt) {
+      appState.studioSectionsCollapsed.prompt = false;
+      applyStudioSectionsUI();
+      saveMeta();
+    }
+    toggleEnglishPromptBox(true);
   }
-  toggleEnglishPromptBox(true);
   const win = window.open(launchUrl, '_blank');
   if (win) {
+    const destLabel = targetId === 'scenePromptInput' ? '英語確認欄' : '英語プロンプト欄';
     showToast(text
-      ? 'LingoFlow を新しいタブで開きました（テキストをコピー済・戻ったら英語確認欄へ貼り付けてください）'
-      : 'LingoFlow を新しいタブで開きました（戻ったら英語確認欄へ貼り付けてください）');
+      ? `LingoFlow を新しいタブで開きました（テキストをコピー済・戻ったら${destLabel}へ貼り付けてください）`
+      : `LingoFlow を新しいタブで開きました（戻ったら${destLabel}へ貼り付けてください）`);
   } else {
     showToast('ポップアップがブロックされました。ブラウザ設定を確認して再度お試しください。', true);
   }
@@ -35809,7 +36071,7 @@ function renderPromptVault() {
     const decomposedBadgeHtml = hasDecomposed
       ? `<button type="button" class="vault-decomposed-badge is-btn ${isDecOpen ? 'is-open' : ''}" onclick="toggleVaultCardDecomposed('${escapeAttr(item.id)}')" title="タップして分解パーツ一覧を開閉・パーツ庫へ保存">🧩 分解済 (${item.decomposed.enhancements.length}) ${isDecOpen ? '▲' : '▼'}</button>`
       : `<button type="button" class="vault-decompose-inline-btn" onclick="decomposeVaultItemInPlace('${escapeAttr(item.id)}', this)" title="保管庫内でベース本文＋装飾パーツへ分解・キャッシュ">🧩 分解</button>`;
-    const variantBadgeHtml = (hasVariants ? '<span class="vault-4prov-badge">✨ 4種対応</span>' : '') + decomposedBadgeHtml;
+    const variantBadgeHtml = hasVariants ? '<span class="vault-4prov-badge">✨ 4種対応</span>' : '';
     const decPanelHtml = isDecOpen
       ? `<div class="vault-card-dec-panel">
           <div class="vault-card-dec-base">
@@ -35853,9 +36115,10 @@ function renderPromptVault() {
           return `<button type="button" class="${activeTab === k ? 'active' : ''}" ${exists ? '' : 'disabled style="opacity:0.4;"'} onclick="switchVaultCardVariant('${escapeAttr(item.id)}', '${k}')">${shortLbl}</button>`;
         }).join('')}</div>`
       : '';
-    const tagsHtml = (item.tags && item.tags.length)
-      ? `<div class="vault-tag-row">${item.tags.map(t => `<span class="vault-tag-chip" onclick="setVaultTagFilter('${escapeAttr(t)}')">#${escapeHtml(t)}</span>`).join('')}</div>`
+    const inlineTagChipsHtml = (item.tags && item.tags.length)
+      ? item.tags.map(t => `<span class="vault-tag-chip" onclick="setVaultTagFilter('${escapeAttr(t)}')">#${escapeHtml(t)}</span>`).join('')
       : '';
+    const tagsHtml = `<div class="vault-card-meta-chips-row">${decomposedBadgeHtml}${inlineTagChipsHtml}</div>`;
     const sourceMemoHtml = (item.sourceMemo && String(item.sourceMemo).trim())
       ? `<div class="vault-card-keywords">📝 キーワード: ${escapeHtml(item.sourceMemo)}</div>`
       : '';
@@ -35886,14 +36149,14 @@ function renderPromptVault() {
     const hasRp = !!(item.runpodParams && typeof item.runpodParams === 'object');
     const rpBadgesHtml = hasRp ? formatVaultRunpodCardBadges(item.runpodParams) : '';
     const applyRowHtml = hasRp
-      ? `<div class="vault-card-apply-row">
-          <button type="button" class="btn btn-primary btn-sm btn-apply-studio" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}', { applyRunpodParams: true })" title="プロンプトとRunPod設定を同時に適用">✨ 適用＋設定${escapeHtml(activeProvHint)}</button>
-          <button type="button" class="btn btn-outline btn-xs" onclick="openVaultVariationModal('${escapeAttr(item.id)}', 'studio')" title="距離・表情・ポーズ・光・衣装を非破壊で調整して適用">🎬 調整して適用</button>
+      ? `<div class="vault-card-apply-row cols-3">
+          <button type="button" class="btn btn-primary btn-xs btn-apply-studio" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}', { applyRunpodParams: true })" title="プロンプトとRunPod設定を同時に適用${escapeAttr(activeProvHint)}">✨ 適用＋設定</button>
+          <button type="button" class="btn btn-outline btn-xs btn-apply-var" onclick="openVaultVariationModal('${escapeAttr(item.id)}', 'studio')" title="距離・表情・ポーズ・光・衣装を非破壊で調整して適用">🎬 調整適用</button>
           <button type="button" class="btn btn-outline btn-xs btn-apply-textonly" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}', { applyRunpodParams: false })" title="RunPod設定を変更せずプロンプト文章のみ適用">文章のみ</button>
         </div>`
-      : `<div class="vault-card-apply-row">
-          <button type="button" class="btn btn-primary btn-sm btn-apply-studio" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}')">✨ スタジオに適用${escapeHtml(activeProvHint)}</button>
-          <button type="button" class="btn btn-outline btn-xs" onclick="openVaultVariationModal('${escapeAttr(item.id)}', 'studio')" title="距離・表情・ポーズ・光・衣装を非破壊で調整して適用">🎬 調整して適用</button>
+      : `<div class="vault-card-apply-row cols-2">
+          <button type="button" class="btn btn-primary btn-xs btn-apply-studio" onclick="applyVaultPromptToStudio('${escapeAttr(item.id)}')" title="スタジオに適用${escapeAttr(activeProvHint)}">✨ スタジオ適用</button>
+          <button type="button" class="btn btn-outline btn-xs btn-apply-var" onclick="openVaultVariationModal('${escapeAttr(item.id)}', 'studio')" title="距離・表情・ポーズ・光・衣装を非破壊で調整して適用">🎬 調整適用</button>
         </div>`;
     return `
       <div class="vault-card">
@@ -36294,7 +36557,7 @@ function renderVaultPickerList() {
     items.forEach(it => {
       if (Array.isArray(it.tags)) it.tags.forEach(t => { if (t) tagSet.add(t); });
     });
-    const tags = Array.from(tagSet).slice(0, 16);
+    const tags = Array.from(tagSet).slice(0, 48);
     if (tags.length === 0) {
       tagBarEl.innerHTML = '';
     } else {
@@ -36328,19 +36591,42 @@ function renderVaultPickerList() {
   }
 
   const ctx = vaultPickerState.targetContext;
+  const gripSvg = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="11" x2="11" y2="3"/><line x1="7" y1="11" x2="11" y2="7"/></svg>`;
   listEl.innerHTML = filtered.map(item => {
     const resolved = resolveVaultPromptForTargetContext(item, ctx);
     const hasRp = !!sanitizeVaultRunpodParams(item.runpodParams);
     const rpBadges = hasRp ? formatVaultRunpodCardBadges(item.runpodParams) : '';
     const tagsHtml = (Array.isArray(item.tags) && item.tags.length > 0)
-      ? `<div class="vault-picker-item-tags">${item.tags.slice(0, 5).map(t => `<span class="vault-picker-item-tag">#${escapeHtml(t)}</span>`).join('')}</div>`
+      ? `<div class="vault-picker-item-tags">${item.tags.slice(0, 6).map(t => `<span class="vault-picker-item-tag">#${escapeHtml(t)}</span>`).join('')}</div>`
       : '';
+    const variantKey = resolved.variantKey || '';
+    const displayJa = String(
+      (item.jaVariants && variantKey && item.jaVariants[variantKey])
+        ? item.jaVariants[variantKey]
+        : (item.memoJa || '')
+    ).trim();
+    const jaHtml = displayJa
+      ? `<div class="vault-picker-ja-wrap">
+           <div class="vault-card-ja-head">
+             <div class="vault-card-ja-label">🇯🇵 日本語訳</div>
+             <button type="button" class="vault-card-ja-regen-btn" title="英語プロンプトから日本語訳を再生成" onclick="translateVaultItemToJapanese('${escapeAttr(item.id)}', this, '${escapeAttr(variantKey)}')">🔄 再生成</button>
+           </div>
+           <div class="resizable-prompt-wrap">
+             <div class="vault-card-memo resizable-prompt-box" data-resize-key="vault_picker_ja">${escapeHtml(displayJa)}</div>
+             <span class="prompt-resize-grip" role="separator" aria-label="日本語訳枠の高さを調整" title="ドラッグして高さを調整">${gripSvg}</span>
+           </div>
+         </div>`
+      : `<div class="vault-card-ja-missing">
+           <span>日本語訳が未登録です</span>
+           <button type="button" class="btn btn-outline btn-xs" onclick="translateVaultItemToJapanese('${escapeAttr(item.id)}', this, '${escapeAttr(variantKey)}')">🇯🇵 日本語訳を自動生成</button>
+         </div>`;
+    const actionsClass = hasRp ? 'vault-picker-item-actions cols-3' : 'vault-picker-item-actions cols-2';
     const actionsHtml = hasRp
-      ? `<button type="button" class="btn btn-primary btn-sm" onclick="applyVaultPickerItem('${escapeAttr(item.id)}', true)">✨ 適用＋設定</button>
-         <button type="button" class="btn btn-outline btn-sm" onclick="openVaultVariationModal('${escapeAttr(item.id)}', '${escapeAttr(ctx)}')">🎬 調整して適用</button>
-         <button type="button" class="btn btn-outline btn-sm" onclick="applyVaultPickerItem('${escapeAttr(item.id)}', false)">文章のみ</button>`
-      : `<button type="button" class="btn btn-primary btn-sm" onclick="applyVaultPickerItem('${escapeAttr(item.id)}', false)">✨ プロンプトを適用</button>
-         <button type="button" class="btn btn-outline btn-sm" onclick="openVaultVariationModal('${escapeAttr(item.id)}', '${escapeAttr(ctx)}')">🎬 調整して適用</button>`;
+      ? `<button type="button" class="btn btn-primary btn-xs" onclick="applyVaultPickerItem('${escapeAttr(item.id)}', true)">✨ 適用＋設定</button>
+         <button type="button" class="btn btn-outline btn-xs" onclick="openVaultVariationModal('${escapeAttr(item.id)}', '${escapeAttr(ctx)}')">🎬 調整適用</button>
+         <button type="button" class="btn btn-outline btn-xs" onclick="applyVaultPickerItem('${escapeAttr(item.id)}', false)">文章のみ</button>`
+      : `<button type="button" class="btn btn-primary btn-xs" onclick="applyVaultPickerItem('${escapeAttr(item.id)}', false)">✨ 適用</button>
+         <button type="button" class="btn btn-outline btn-xs" onclick="openVaultVariationModal('${escapeAttr(item.id)}', '${escapeAttr(ctx)}')">🎬 調整適用</button>`;
 
     return `
       <div class="vault-picker-item">
@@ -36349,10 +36635,15 @@ function renderVaultPickerList() {
           ${tagsHtml}
         </div>
         ${rpBadges}
-        <div class="vault-picker-item-preview">${escapeHtml(resolved.promptEn || '')}</div>
-        <div class="vault-picker-item-actions">${actionsHtml}</div>
+        <div class="resizable-prompt-wrap">
+          <div class="vault-card-prompt resizable-prompt-box" data-resize-key="vault_picker_en">${escapeHtml(resolved.promptEn || '')}</div>
+          <span class="prompt-resize-grip" role="separator" aria-label="英語枠の高さを調整" title="ドラッグして高さを調整">${gripSvg}</span>
+        </div>
+        ${jaHtml}
+        <div class="${actionsClass}">${actionsHtml}</div>
       </div>`;
   }).join('');
+  if (typeof applyAllSavedPromptBoxHeights === 'function') applyAllSavedPromptBoxHeights(listEl);
 }
 
 function applyVaultPickerItem(id, applyRunpodSettings = true) {
@@ -41364,8 +41655,6 @@ function initEditorSliderTapActivation() {
 }
 
 const MOBILE_GUARDED_SLIDER_IDS = [
-  'styleWeightSlider',
-  'subjectWeightSlider',
   'refineStrengthRange',
   'beauty_strengthSlider',
   'beauty_faceStrengthSlider',
@@ -43946,10 +44235,15 @@ let vaultGenState = {
 function toggleVaultGenerator(forceOpen = null) {
   const panel = document.getElementById('vaultGeneratorPanel');
   const badge = document.getElementById('vaultGenToggleBadge');
+  const inlineBtn = document.getElementById('vaultGenInlineToggleBtn');
   if (!panel) return;
   const shouldOpen = forceOpen !== null ? !!forceOpen : panel.classList.contains('collapsed');
   panel.classList.toggle('collapsed', !shouldOpen);
   if (badge) badge.textContent = shouldOpen ? '閉じる' : '開く';
+  if (inlineBtn) {
+    inlineBtn.textContent = shouldOpen ? '✨ 自動作成を閉じる' : '✨ メモから自動作成';
+    inlineBtn.classList.toggle('active-toggle', shouldOpen);
+  }
 }
 
 function selectVaultGenDetail(detail) {
@@ -52476,6 +52770,7 @@ async function translateVaultItemToJapanese(id, btnEl, variantKey = '') {
       item.updatedAt = Date.now();
       saveMeta();
       renderPromptVault();
+    if (typeof renderVaultPickerList === 'function' && document.getElementById('vaultPickerModal')?.classList.contains('open')) renderVaultPickerList();
       const provLbl = usedProvider === 'alibaba' ? 'Alibaba' : 'Gemini';
       const updatedCount = Object.keys(translatedMap).length;
       const tabHint = targetTab ? ` [${({ flux: 'FLUX', gemini: 'Gemini', alibaba: 'Alibaba', general: '汎用' })[targetTab] || targetTab}]` : '';
@@ -52757,19 +53052,12 @@ function initPromptBoxResizeHandlers() {
     return 68;
   };
 
-  // Prevent Android Chrome touch scroll from hijacking drag on custom grips
-  document.addEventListener('touchstart', (e) => {
-    const grip = e.target && e.target.closest ? e.target.closest('.prompt-resize-grip') : null;
-    if (grip) {
-      e.preventDefault();
-    }
-  }, { passive: false });
-
-  document.addEventListener('touchmove', (e) => {
+  // Prevent Android Chrome touch scroll ONLY while actively dragging a resize grip
+  const preventTouchMoveDuringResizeDrag = (e) => {
     if (dragState) {
       e.preventDefault();
     }
-  }, { passive: false });
+  };
 
   document.addEventListener('pointerdown', (e) => {
     const grip = e.target && e.target.closest ? e.target.closest('.prompt-resize-grip') : null;
@@ -52781,6 +53069,7 @@ function initPromptBoxResizeHandlers() {
     e.stopPropagation();
     try { grip.setPointerCapture(e.pointerId); } catch (_) {}
     grip.classList.add('is-dragging');
+    document.addEventListener('touchmove', preventTouchMoveDuringResizeDrag, { passive: false });
 
     const startH = getStartHeight(box);
     dragState = {
@@ -52810,6 +53099,7 @@ function initPromptBoxResizeHandlers() {
   const endDrag = (e) => {
     if (!dragState) return;
     if (e && e.pointerId != null && e.pointerId !== dragState.pointerId) return;
+    document.removeEventListener('touchmove', preventTouchMoveDuringResizeDrag);
     try { dragState.grip.releasePointerCapture(dragState.pointerId); } catch (_) {}
     dragState.grip.classList.remove('is-dragging');
     const key = dragState.resizeKey;
@@ -53295,14 +53585,15 @@ function beauty_syncLoraAuxUI() {
   const st = document.getElementById('beauty_rpLora1TriggerStatus');
   if (chk) chk.checked = lora1TrigOn;
   if (st) {
+    st.setAttribute('aria-pressed', lora1TrigOn ? 'true' : 'false');
     if (!lora1On) {
-      st.textContent = '1段OFFのため付与なし';
+      st.textContent = lora1TrigOn ? 'NSFW ON (1段OFF)' : 'NSFW OFF';
       st.classList.add('is-off');
     } else if (!lora1TrigOn) {
-      st.textContent = 'NSFW付与 OFF';
+      st.textContent = 'NSFW OFF';
       st.classList.add('is-off');
     } else {
-      st.textContent = 'NSFW自動付与 ON';
+      st.textContent = 'NSFW ON';
       st.classList.remove('is-off');
     }
   }
@@ -57035,9 +57326,23 @@ async function runPngRestoreImport() {
 }
 
 // ============================================================================
-// PART B: SCENE-SPECIFIC LORA/PULID PRESETS (10) & VARIATION REWRITE ENGINE
+// PART B: SCENE-SPECIFIC LORA/PULID PRESETS (11) & VARIATION REWRITE ENGINE
 // ============================================================================
 const SCENE_RUNPOD_PRESETS = {
+  scene_clothed_natural_1off: {
+    id: 'scene_clothed_natural_1off',
+    label: '👗 着衣・ナチュラル(1段OFF)',
+    steps: 25,
+    guidance: 2.4,
+    lora1: 0.00,
+    lora2: 0.35,
+    lora3: 0.00,
+    lora1AutoTrigger: false,
+    pulidWeight: 0.65,
+    pulidStartAt: 0.15,
+    pulidEndAt: 0.65,
+    pulidGuidance: 2.2
+  },
   scene_cover_bust: {
     id: 'scene_cover_bust',
     label: '🏖️ 表紙・バストアップ',
@@ -58569,10 +58874,10 @@ const VAULT_AUTO_DECOMPOSE_LS_KEY = 'sceneflow_vault_auto_decompose_v1';
 
 function initVaultAutoDecomposeToggleUI() {
   try {
-    const saved = safeGetLS(VAULT_AUTO_DECOMPOSE_LS_KEY, '0');
-    appState.vaultAutoDecomposeOnApply = saved === '1' || saved === 'true';
+    const saved = safeGetLS(VAULT_AUTO_DECOMPOSE_LS_KEY, '1');
+    appState.vaultAutoDecomposeOnApply = saved !== '0' && saved !== 'false';
   } catch (_) {
-    appState.vaultAutoDecomposeOnApply = false;
+    appState.vaultAutoDecomposeOnApply = true;
   }
   const cb = document.getElementById('vaultAutoDecomposeToggle');
   if (cb) cb.checked = !!appState.vaultAutoDecomposeOnApply;
