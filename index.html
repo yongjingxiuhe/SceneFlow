@@ -14897,29 +14897,29 @@ button.runpod-lora1-trig-status {
                   </div>
                   <div class="param-lock-body">
 
-                    <div class="inpaint-rp-subhead scene-preset-head-row" style="margin-top:5px;"><span>🎬 シーン別 LoRA＋PuLID プリセット（全11種・NSFW OFF・Steps 25）</span><button type="button" class="runpod-preset-chip is-reset scene-preset-reset-btn" onclick="applyRunpodLoraPreset('standard_default', 'studio')">↺ 標準値</button></div>
+                    <div class="inpaint-rp-subhead scene-preset-head-row" style="margin-top:5px;"><span>🎬 シーン別 LoRA＋PuLID プリセット（全11種・2/3段OFF・Steps 28–30）</span><button type="button" class="runpod-preset-chip is-reset scene-preset-reset-btn" onclick="applyRunpodLoraPreset('standard_default', 'studio')">↺ 標準値</button></div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="studio">
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'studio')">👗 着衣・ナチュラル(1段OFF)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'studio')">✨ 極薄シアー主力(1段0.52)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'studio')">🔥 攻めシアー上限(1段0.58)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'studio')">👙 フィット衣装・水着(1段0.72)</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'studio')">🏖️ 表紙・バストアップ</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'studio')">👤 顔アップ・超寄り</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'studio')">🛏️ 朝ベッド・シアー</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'studio')">🏊 プール・全身</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'studio')">🔥 グラビア攻め・立体</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'studio')">🌅 夕暮れ・濡れ髪</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'studio')">🌙 ナイトプール</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'studio')">👗 着衣・ワンピ全身</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'studio')">☕ 私服・街撮り中景</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'studio')">✨ 基準顔づくり(3段ON)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'studio')">🌅 夕暮れ・透過光シアー</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'studio')">🌙 ナイトプール・水着</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'studio')">✨ シアー全身・引き構図</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'studio')">🏊 プール・水着全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'studio')">👗 着衣・ナチュラル(素FLUX)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'studio')">👗 着衣・ワンピ全身(素FLUX)</button>
 </div>
 
 
                     <div class="runpod-param-grid" style="margin-top:4px;">
                       <div class="runpod-param-field">
-                        <label for="studioRpStepsInput">Steps (既定25)</label>
+                        <label for="studioRpStepsInput">Steps (既定28)</label>
                         <input type="number" id="studioRpStepsInput" class="form-input" min="1" max="60" step="1" value="25" onchange="saveRunpodGenParamsFromStudio()">
                       </div>
                       <div class="runpod-param-field">
-                        <label for="studioRpGuidanceInput">通常Guidance (2.5)</label>
+                        <label for="studioRpGuidanceInput">通常Guidance (2.1)</label>
                         <input type="number" id="studioRpGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="2.5" onchange="saveRunpodGenParamsFromStudio()">
                       </div>
                     </div>
@@ -14932,7 +14932,7 @@ button.runpod-lora1-trig-status {
                             <input type="checkbox" id="studioRpLora1Toggle" checked onchange="setRunpodLoraEnabled(1, this.checked)">
                             <span>1段目 LoRA</span>
                           </label>
-                          <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
+                          <span class="runpod-lora-off-tag">OFF (ノード除外)</span>
                           <span class="runpod-lora-file">flux_base_660169.safetensors</span>
                         </div>
                         <div class="runpod-lora-ctrl">
@@ -14953,9 +14953,9 @@ button.runpod-lora1-trig-status {
                         <div class="inpaint-rp-lora-head">
                           <label class="inpaint-rp-lora-toggle">
                             <input type="checkbox" id="studioRpLora2Toggle" onchange="setRunpodLoraEnabled(2, this.checked)">
-                            <span>2段目 LoRA</span>
+                            <span>2段目 LoRA <small style="opacity:.72;font-weight:500;">(任意・通常OFF / 差し替え枠)</small></span>
                           </label>
-                          <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
+                          <span class="runpod-lora-off-tag">OFF (ノード除外)</span>
                           <span class="runpod-lora-file">skin_texture_1081450.safetensors</span>
                         </div>
                         <div class="runpod-lora-ctrl">
@@ -14969,9 +14969,9 @@ button.runpod-lora1-trig-status {
                         <div class="inpaint-rp-lora-head">
                           <label class="inpaint-rp-lora-toggle">
                             <input type="checkbox" id="studioRpLora3Toggle" onchange="setRunpodLoraEnabled(3, this.checked)">
-                            <span>3段目 LoRA</span>
+                            <span>3段目 LoRA <small style="opacity:.72;font-weight:500;">(任意・通常OFF / 差し替え枠)</small></span>
                           </label>
-                          <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
+                          <span class="runpod-lora-off-tag">OFF (ノード除外)</span>
                           <span class="runpod-lora-file">portrait_engine_2426731.safetensors</span>
                         </div>
                         <div class="runpod-lora-ctrl">
@@ -15287,29 +15287,29 @@ button.runpod-lora1-trig-status {
                       <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('outfit_rewrite', 'refine')">✂️ 衣装書き換え</button>
                       <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('blend_finish', 'refine')">🪄 馴染ませ仕上げ</button>
                     </div>
-                    <div class="inpaint-rp-subhead scene-preset-head-row" style="margin-top:5px;"><span>🎬 シーン別 LoRA＋PuLID プリセット（全11種・NSFW OFF・Steps 25）</span><button type="button" class="runpod-preset-chip is-reset scene-preset-reset-btn" onclick="applyRunpodLoraPreset('standard_default', 'refine')">↺ 標準値</button></div>
+                    <div class="inpaint-rp-subhead scene-preset-head-row" style="margin-top:5px;"><span>🎬 シーン別 LoRA＋PuLID プリセット（全11種・2/3段OFF・Steps 28–30）</span><button type="button" class="runpod-preset-chip is-reset scene-preset-reset-btn" onclick="applyRunpodLoraPreset('standard_default', 'refine')">↺ 標準値</button></div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="refine">
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'refine')">👗 着衣・ナチュラル(1段OFF)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'refine')">✨ 極薄シアー主力(1段0.52)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'refine')">🔥 攻めシアー上限(1段0.58)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'refine')">👙 フィット衣装・水着(1段0.72)</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'refine')">🏖️ 表紙・バストアップ</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'refine')">👤 顔アップ・超寄り</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'refine')">🛏️ 朝ベッド・シアー</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'refine')">🏊 プール・全身</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'refine')">🔥 グラビア攻め・立体</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'refine')">🌅 夕暮れ・濡れ髪</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'refine')">🌙 ナイトプール</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'refine')">👗 着衣・ワンピ全身</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'refine')">☕ 私服・街撮り中景</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'refine')">✨ 基準顔づくり(3段ON)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'refine')">🌅 夕暮れ・透過光シアー</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'refine')">🌙 ナイトプール・水着</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'refine')">✨ シアー全身・引き構図</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'refine')">🏊 プール・水着全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'refine')">👗 着衣・ナチュラル(素FLUX)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'refine')">👗 着衣・ワンピ全身(素FLUX)</button>
 </div>
 
 
                     <div class="runpod-param-grid" style="margin-top:4px;">
                       <div class="runpod-param-field">
-                        <label for="refineRpStepsInput">Steps (既定25)</label>
+                        <label for="refineRpStepsInput">Steps (既定28)</label>
                         <input type="number" id="refineRpStepsInput" class="form-input" min="1" max="60" step="1" value="25" onchange="saveRunpodGenParamsFromRefine()">
                       </div>
                       <div class="runpod-param-field">
-                        <label for="refineRpGuidanceInput">通常Guidance (2.5)</label>
+                        <label for="refineRpGuidanceInput">通常Guidance (2.1)</label>
                         <input type="number" id="refineRpGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="2.5" onchange="saveRunpodGenParamsFromRefine()">
                       </div>
                     </div>
@@ -15322,7 +15322,7 @@ button.runpod-lora1-trig-status {
                             <input type="checkbox" id="refineRpLora1Toggle" checked onchange="setRunpodLoraEnabled(1, this.checked)">
                             <span>1段目 LoRA</span>
                           </label>
-                          <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
+                          <span class="runpod-lora-off-tag">OFF (ノード除外)</span>
                           <span class="runpod-lora-file">flux_base_660169.safetensors</span>
                         </div>
                         <div class="runpod-lora-ctrl">
@@ -15343,9 +15343,9 @@ button.runpod-lora1-trig-status {
                         <div class="inpaint-rp-lora-head">
                           <label class="inpaint-rp-lora-toggle">
                             <input type="checkbox" id="refineRpLora2Toggle" onchange="setRunpodLoraEnabled(2, this.checked)">
-                            <span>2段目 LoRA</span>
+                            <span>2段目 LoRA <small style="opacity:.72;font-weight:500;">(任意・通常OFF / 差し替え枠)</small></span>
                           </label>
-                          <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
+                          <span class="runpod-lora-off-tag">OFF (ノード除外)</span>
                           <span class="runpod-lora-file">skin_texture_1081450.safetensors</span>
                         </div>
                         <div class="runpod-lora-ctrl">
@@ -15359,9 +15359,9 @@ button.runpod-lora1-trig-status {
                         <div class="inpaint-rp-lora-head">
                           <label class="inpaint-rp-lora-toggle">
                             <input type="checkbox" id="refineRpLora3Toggle" onchange="setRunpodLoraEnabled(3, this.checked)">
-                            <span>3段目 LoRA</span>
+                            <span>3段目 LoRA <small style="opacity:.72;font-weight:500;">(任意・通常OFF / 差し替え枠)</small></span>
                           </label>
-                          <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
+                          <span class="runpod-lora-off-tag">OFF (ノード除外)</span>
                           <span class="runpod-lora-file">portrait_engine_2426731.safetensors</span>
                         </div>
                         <div class="runpod-lora-ctrl">
@@ -16103,11 +16103,11 @@ button.runpod-lora1-trig-status {
                       <div class="param-lock-body">
                         <div class="runpod-param-grid" style="margin-top:4px;">
                           <div class="runpod-param-field">
-                            <label for="beauty_rpStepsInput">Steps (既定25)</label>
+                            <label for="beauty_rpStepsInput">Steps (既定28)</label>
                             <input type="number" id="beauty_rpStepsInput" class="form-input" min="1" max="60" step="1" value="25" onchange="beauty_saveRunpodGenParams()">
                           </div>
                           <div class="runpod-param-field">
-                            <label for="beauty_rpGuidanceInput">Guidance (推奨2.5)</label>
+                            <label for="beauty_rpGuidanceInput">Guidance (推奨2.1)</label>
                             <input type="number" id="beauty_rpGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="2.5" onchange="beauty_saveRunpodGenParams()">
                           </div>
                         </div>
@@ -16120,7 +16120,7 @@ button.runpod-lora1-trig-status {
                                 <input type="checkbox" id="beauty_rpLora1Toggle" checked onchange="beauty_onRpLoraToggle(1, this.checked)">
                                 <span>1段目 LoRA</span>
                               </label>
-                              <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
+                              <span class="runpod-lora-off-tag">OFF (ノード除外)</span>
                               <span class="runpod-lora-file">flux_base_660169.safetensors</span>
                             </div>
                             <div class="runpod-lora-ctrl">
@@ -16141,9 +16141,9 @@ button.runpod-lora1-trig-status {
                             <div class="inpaint-rp-lora-head">
                               <label class="inpaint-rp-lora-toggle">
                                 <input type="checkbox" id="beauty_rpLora2Toggle" onchange="beauty_onRpLoraToggle(2, this.checked)">
-                                <span>2段目 LoRA</span>
+                                <span>2段目 LoRA <small style="opacity:.72;font-weight:500;">(任意・通常OFF / 差し替え枠)</small></span>
                               </label>
-                              <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
+                              <span class="runpod-lora-off-tag">OFF (ノード除外)</span>
                               <span class="runpod-lora-file">skin_texture_1081450.safetensors</span>
                             </div>
                             <div class="runpod-lora-ctrl">
@@ -16157,9 +16157,9 @@ button.runpod-lora1-trig-status {
                             <div class="inpaint-rp-lora-head">
                               <label class="inpaint-rp-lora-toggle">
                                 <input type="checkbox" id="beauty_rpLora3Toggle" onchange="beauty_onRpLoraToggle(3, this.checked)">
-                                <span>3段目 LoRA</span>
+                                <span>3段目 LoRA <small style="opacity:.72;font-weight:500;">(任意・通常OFF / 差し替え枠)</small></span>
                               </label>
-                              <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
+                              <span class="runpod-lora-off-tag">OFF (ノード除外)</span>
                               <span class="runpod-lora-file">portrait_engine_2426731.safetensors</span>
                             </div>
                             <div class="runpod-lora-ctrl">
@@ -16646,28 +16646,28 @@ button.runpod-lora1-trig-status {
                 <span class="param-lock-shield-badge">🔒 タップして編集（スクロール誤操作防止中）</span>
               </div>
               <div class="param-lock-body">
-            <div class="inpaint-rp-subhead scene-preset-head-row" style="margin-top:5px;"><span>🎬 シーン別 LoRA＋PuLID プリセット（全11種・NSFW OFF・Steps 25）</span><button type="button" class="runpod-preset-chip is-reset scene-preset-reset-btn" onclick="applyRunpodLoraPreset('standard_default', 'settings')">↺ 標準値</button></div>
+            <div class="inpaint-rp-subhead scene-preset-head-row" style="margin-top:5px;"><span>🎬 シーン別 LoRA＋PuLID プリセット（全11種・2/3段OFF・Steps 28–30）</span><button type="button" class="runpod-preset-chip is-reset scene-preset-reset-btn" onclick="applyRunpodLoraPreset('standard_default', 'settings')">↺ 標準値</button></div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="settings">
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'settings')">👗 着衣・ナチュラル(1段OFF)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'settings')">✨ 極薄シアー主力(1段0.52)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'settings')">🔥 攻めシアー上限(1段0.58)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'settings')">👙 フィット衣装・水着(1段0.72)</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'settings')">🏖️ 表紙・バストアップ</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'settings')">👤 顔アップ・超寄り</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'settings')">🛏️ 朝ベッド・シアー</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'settings')">🏊 プール・全身</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'settings')">🔥 グラビア攻め・立体</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'settings')">🌅 夕暮れ・濡れ髪</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'settings')">🌙 ナイトプール</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'settings')">👗 着衣・ワンピ全身</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'settings')">☕ 私服・街撮り中景</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'settings')">✨ 基準顔づくり(3段ON)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'settings')">🌅 夕暮れ・透過光シアー</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'settings')">🌙 ナイトプール・水着</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'settings')">✨ シアー全身・引き構図</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'settings')">🏊 プール・水着全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'settings')">👗 着衣・ナチュラル(素FLUX)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'settings')">👗 着衣・ワンピ全身(素FLUX)</button>
 </div>
 
             <div class="runpod-param-grid" style="margin-top:4px;">
               <div class="runpod-param-field">
-                <label for="runpodStepsInput">Steps (既定25)</label>
+                <label for="runpodStepsInput">Steps (既定28)</label>
                 <input type="number" id="runpodStepsInput" class="form-input" min="1" max="60" step="1" value="25" onchange="saveRunpodGenParams()">
               </div>
               <div class="runpod-param-field">
-                <label for="runpodGuidanceInput">Guidance (推奨2.5)</label>
+                <label for="runpodGuidanceInput">Guidance (推奨2.1)</label>
                 <input type="number" id="runpodGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="2.5" onchange="saveRunpodGenParams()">
               </div>
             </div>
@@ -16679,7 +16679,7 @@ button.runpod-lora1-trig-status {
                     <input type="checkbox" id="runpodLora1Toggle" checked onchange="onSettingsRunpodLoraToggle(1, this.checked)">
                     <span>1段目 LoRA</span>
                   </label>
-                  <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
+                  <span class="runpod-lora-off-tag">OFF (ノード除外)</span>
                   <span class="runpod-lora-file">flux_base_660169.safetensors</span>
                 </div>
                 <div class="runpod-lora-ctrl">
@@ -16700,9 +16700,9 @@ button.runpod-lora1-trig-status {
                 <div class="inpaint-rp-lora-head">
                   <label class="inpaint-rp-lora-toggle">
                     <input type="checkbox" id="runpodLora2Toggle" onchange="onSettingsRunpodLoraToggle(2, this.checked)">
-                    <span>2段目 LoRA</span>
+                    <span>2段目 LoRA <small style="opacity:.72;font-weight:500;">(任意・通常OFF / 差し替え枠)</small></span>
                   </label>
-                  <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
+                  <span class="runpod-lora-off-tag">OFF (ノード除外)</span>
                   <span class="runpod-lora-file">skin_texture_1081450.safetensors</span>
                 </div>
                 <div class="runpod-lora-ctrl">
@@ -16716,9 +16716,9 @@ button.runpod-lora1-trig-status {
                 <div class="inpaint-rp-lora-head">
                   <label class="inpaint-rp-lora-toggle">
                     <input type="checkbox" id="runpodLora3Toggle" onchange="onSettingsRunpodLoraToggle(3, this.checked)">
-                    <span>3段目 LoRA</span>
+                    <span>3段目 LoRA <small style="opacity:.72;font-weight:500;">(任意・通常OFF / 差し替え枠)</small></span>
                   </label>
-                  <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
+                  <span class="runpod-lora-off-tag">OFF (ノード除外)</span>
                   <span class="runpod-lora-file">portrait_engine_2426731.safetensors</span>
                 </div>
                 <div class="runpod-lora-ctrl">
@@ -17343,21 +17343,21 @@ button.runpod-lora1-trig-status {
     <div class="vault-var-body">
       <div class="vault-var-group">
         <div class="vault-var-group-head">
-          <span>🎬 シーン別 LoRA＋PuLID プリセット（全11種・NSFW OFF・Steps 25／PuLIDモード維持）</span>
+          <span>🎬 シーン別 LoRA＋PuLID プリセット（全11種・2/3段OFF・Steps 28–30／PuLIDモード維持）</span>
           <span class="vault-var-slide-hint">← スライド →</span>
         </div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="variation">
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'variation')">👗 着衣・ナチュラル(1段OFF)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'variation')">✨ 極薄シアー主力(1段0.52)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'variation')">🔥 攻めシアー上限(1段0.58)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'variation')">👙 フィット衣装・水着(1段0.72)</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'variation')">🏖️ 表紙・バストアップ</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'variation')">👤 顔アップ・超寄り</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'variation')">🛏️ 朝ベッド・シアー</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'variation')">🏊 プール・全身</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'variation')">🔥 グラビア攻め・立体</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'variation')">🌅 夕暮れ・濡れ髪</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'variation')">🌙 ナイトプール</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'variation')">👗 着衣・ワンピ全身</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'variation')">☕ 私服・街撮り中景</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'variation')">✨ 基準顔づくり(3段ON)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'variation')">🌅 夕暮れ・透過光シアー</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'variation')">🌙 ナイトプール・水着</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'variation')">✨ シアー全身・引き構図</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'variation')">🏊 プール・水着全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'variation')">👗 着衣・ナチュラル(素FLUX)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'variation')">👗 着衣・ワンピ全身(素FLUX)</button>
 </div>
       </div>
 
@@ -17904,20 +17904,20 @@ button.runpod-lora1-trig-status {
         <span>⚙️ RunPod生成設定（LoRA / Guidance / Denoise / PuLID）も一緒に保存する</span>
       </label>
       <div id="vaultRunpodParamsEditorWrap" style="display:none;">
-        <div id="vaultRunpodParamsSummary" class="vault-rp-summary">Steps:25 / G:2.5 / LoRA: 0.80, OFF, OFF / 1段トリガー:ON</div>
-        <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 シーン別 LoRA＋PuLID プリセット（全11種・NSFW OFF・Steps 25／PuLIDモード維持）</div>
+        <div id="vaultRunpodParamsSummary" class="vault-rp-summary">Steps:28 / G:2.1 / LoRA: 0.52, OFF, OFF / 1段トリガー:OFF</div>
+        <div class="inpaint-rp-subhead" style="margin-top:5px;">🎬 シーン別 LoRA＋PuLID プリセット（全11種・2/3段OFF・Steps 28–30／PuLIDモード維持）</div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="vault_modal">
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'vault_modal')">👗 着衣・ナチュラル(1段OFF)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'vault_modal')">✨ 極薄シアー主力(1段0.52)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'vault_modal')">🔥 攻めシアー上限(1段0.58)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'vault_modal')">👙 フィット衣装・水着(1段0.72)</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'vault_modal')">🏖️ 表紙・バストアップ</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'vault_modal')">👤 顔アップ・超寄り</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'vault_modal')">🛏️ 朝ベッド・シアー</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'vault_modal')">🏊 プール・全身</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'vault_modal')">🔥 グラビア攻め・立体</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'vault_modal')">🌅 夕暮れ・濡れ髪</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'vault_modal')">🌙 ナイトプール</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'vault_modal')">👗 着衣・ワンピ全身</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'vault_modal')">☕ 私服・街撮り中景</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'vault_modal')">✨ 基準顔づくり(3段ON)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'vault_modal')">🌅 夕暮れ・透過光シアー</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'vault_modal')">🌙 ナイトプール・水着</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'vault_modal')">✨ シアー全身・引き構図</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'vault_modal')">🏊 プール・水着全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'vault_modal')">👗 着衣・ナチュラル(素FLUX)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'vault_modal')">👗 着衣・ワンピ全身(素FLUX)</button>
 </div>
 
         <div class="vault-rp-editor-grid">
@@ -17943,11 +17943,11 @@ button.runpod-lora1-trig-status {
             <div class="vault-rp-lora-input-wrap"><button type="button" class="runpod-lora-step-btn" title="-0.01" onclick="stepVaultRpLoraWeight(1, -0.01)">−</button><input type="number" id="vaultRpLora1Weight" class="form-input" min="0" max="2" step="0.01" value="0.80" oninput="updateVaultModalRunpodSummary()"><button type="button" class="runpod-lora-step-btn" title="+0.01" onclick="stepVaultRpLoraWeight(1, 0.01)">+</button></div>
           </div>
           <div class="vault-rp-lora-cell">
-            <label><input type="checkbox" id="vaultRpLora2Toggle" onchange="updateVaultModalRunpodSummary()"><span>2段LoRA</span></label>
+            <label><input type="checkbox" id="vaultRpLora2Toggle" onchange="updateVaultModalRunpodSummary()"><span>2段LoRA(任意)</span></label>
             <div class="vault-rp-lora-input-wrap"><button type="button" class="runpod-lora-step-btn" title="-0.01" onclick="stepVaultRpLoraWeight(2, -0.01)">−</button><input type="number" id="vaultRpLora2Weight" class="form-input" min="0" max="2" step="0.01" value="0.00" oninput="updateVaultModalRunpodSummary()"><button type="button" class="runpod-lora-step-btn" title="+0.01" onclick="stepVaultRpLoraWeight(2, 0.01)">+</button></div>
           </div>
           <div class="vault-rp-lora-cell">
-            <label><input type="checkbox" id="vaultRpLora3Toggle" onchange="updateVaultModalRunpodSummary()"><span>3段LoRA</span></label>
+            <label><input type="checkbox" id="vaultRpLora3Toggle" onchange="updateVaultModalRunpodSummary()"><span>3段LoRA(任意)</span></label>
             <div class="vault-rp-lora-input-wrap"><button type="button" class="runpod-lora-step-btn" title="-0.01" onclick="stepVaultRpLoraWeight(3, -0.01)">−</button><input type="number" id="vaultRpLora3Weight" class="form-input" min="0" max="2" step="0.01" value="0.00" oninput="updateVaultModalRunpodSummary()"><button type="button" class="runpod-lora-step-btn" title="+0.01" onclick="stepVaultRpLoraWeight(3, 0.01)">+</button></div>
           </div>
         </div>
@@ -18415,29 +18415,29 @@ button.runpod-lora1-trig-status {
                   <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('outfit_rewrite', 'inpaint')">✂️ 衣装書き換え</button>
                   <button type="button" class="runpod-preset-chip is-inpaint" onclick="applyRunpodLoraPreset('blend_finish', 'inpaint')">🪄 馴染ませ仕上げ</button>
                 </div>
-                <div class="inpaint-rp-subhead scene-preset-head-row" style="margin-top:5px;"><span>🎬 シーン別 LoRA＋PuLID プリセット（全11種・NSFW OFF・Steps 25）</span><button type="button" class="runpod-preset-chip is-reset scene-preset-reset-btn" onclick="applyRunpodLoraPreset('standard_default', 'inpaint')">↺ 標準値</button></div>
+                <div class="inpaint-rp-subhead scene-preset-head-row" style="margin-top:5px;"><span>🎬 シーン別 LoRA＋PuLID プリセット（全11種・2/3段OFF・Steps 28–30）</span><button type="button" class="runpod-preset-chip is-reset scene-preset-reset-btn" onclick="applyRunpodLoraPreset('standard_default', 'inpaint')">↺ 標準値</button></div>
 <div class="runpod-preset-scroll-row" data-scene-preset-ctx="inpaint">
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'inpaint')">👗 着衣・ナチュラル(1段OFF)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'inpaint')">✨ 極薄シアー主力(1段0.52)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'inpaint')">🔥 攻めシアー上限(1段0.58)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'inpaint')">👙 フィット衣装・水着(1段0.72)</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_cover_bust', 'inpaint')">🏖️ 表紙・バストアップ</button>
   <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_face_closeup', 'inpaint')">👤 顔アップ・超寄り</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_morning_sheer', 'inpaint')">🛏️ 朝ベッド・シアー</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'inpaint')">🏊 プール・全身</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_gravure_body', 'inpaint')">🔥 グラビア攻め・立体</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'inpaint')">🌅 夕暮れ・濡れ髪</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'inpaint')">🌙 ナイトプール</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'inpaint')">👗 着衣・ワンピ全身</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'inpaint')">☕ 私服・街撮り中景</button>
-  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_base_face_3rd', 'inpaint')">✨ 基準顔づくり(3段ON)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_sunset_wet', 'inpaint')">🌅 夕暮れ・透過光シアー</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_night_pool', 'inpaint')">🌙 ナイトプール・水着</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_casual_street', 'inpaint')">✨ シアー全身・引き構図</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_pool_full', 'inpaint')">🏊 プール・水着全身</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_natural_1off', 'inpaint')">👗 着衣・ナチュラル(素FLUX)</button>
+  <button type="button" class="runpod-preset-chip is-scene" onclick="applySceneRunpodPreset('scene_clothed_dress', 'inpaint')">👗 着衣・ワンピ全身(素FLUX)</button>
 </div>
 
 
                 <div class="runpod-param-grid" style="margin-top:4px;">
                   <div class="runpod-param-field">
-                    <label for="inpaintRpStepsInput">Steps (既定25)</label>
+                    <label for="inpaintRpStepsInput">Steps (既定28)</label>
                     <input type="number" id="inpaintRpStepsInput" class="form-input" min="1" max="60" step="1" value="25" onchange="saveRunpodGenParamsFromInpaint()">
                   </div>
                   <div class="runpod-param-field">
-                    <label for="inpaintRpGuidanceInput">通常Guidance (2.5)</label>
+                    <label for="inpaintRpGuidanceInput">通常Guidance (2.1)</label>
                     <input type="number" id="inpaintRpGuidanceInput" class="form-input" min="1" max="15" step="0.1" value="2.5" onchange="saveRunpodGenParamsFromInpaint()">
                   </div>
                 </div>
@@ -18458,7 +18458,7 @@ button.runpod-lora1-trig-status {
                         <input type="checkbox" id="inpaintRpLora1Toggle" checked onchange="onInpaintLoraToggle(1, this.checked)">
                         <span>1段目 LoRA</span>
                       </label>
-                      <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
+                      <span class="runpod-lora-off-tag">OFF (ノード除外)</span>
                       <span class="runpod-lora-file">flux_base_660169.safetensors</span>
                     </div>
                     <div class="runpod-lora-ctrl">
@@ -18479,9 +18479,9 @@ button.runpod-lora1-trig-status {
                     <div class="inpaint-rp-lora-head">
                       <label class="inpaint-rp-lora-toggle">
                         <input type="checkbox" id="inpaintRpLora2Toggle" onchange="onInpaintLoraToggle(2, this.checked)">
-                        <span>2段目 LoRA</span>
+                        <span>2段目 LoRA <small style="opacity:.72;font-weight:500;">(任意・通常OFF / 差し替え枠)</small></span>
                       </label>
-                      <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
+                      <span class="runpod-lora-off-tag">OFF (ノード除外)</span>
                       <span class="runpod-lora-file">skin_texture_1081450.safetensors</span>
                     </div>
                     <div class="runpod-lora-ctrl">
@@ -18495,9 +18495,9 @@ button.runpod-lora1-trig-status {
                     <div class="inpaint-rp-lora-head">
                       <label class="inpaint-rp-lora-toggle">
                         <input type="checkbox" id="inpaintRpLora3Toggle" onchange="onInpaintLoraToggle(3, this.checked)">
-                        <span>3段目 LoRA</span>
+                        <span>3段目 LoRA <small style="opacity:.72;font-weight:500;">(任意・通常OFF / 差し替え枠)</small></span>
                       </label>
-                      <span class="runpod-lora-off-tag">OFF (送信時 0.00)</span>
+                      <span class="runpod-lora-off-tag">OFF (ノード除外)</span>
                       <span class="runpod-lora-file">portrait_engine_2426731.safetensors</span>
                     </div>
                     <div class="runpod-lora-ctrl">
@@ -19820,21 +19820,21 @@ let appState = {
   falModelId: DEFAULT_FAL_MODELS[0].id,
 
   runpodPodUrl: '',
-  runpodSteps: 25,
-  runpodGuidance: 2.5,
+  runpodSteps: 28,
+  runpodGuidance: 2.1,
   runpodLora1Enabled: true,
   runpodLora1TriggerEnabled: false,
   runpodLora2Enabled: false,
   runpodLora3Enabled: false,
-  runpodLora1Strength: 0.80,
+  runpodLora1Strength: 0.52,
   runpodLora2Strength: 0.00,
   runpodLora3Strength: 0.00,
   runpodPulidMode: 'auto', // 'auto' | 'on' | 'off'
   refinePulidSource: 'mychar', // 'none' | 'self' | 'mychar'
-  runpodPulidWeight: 0.85,
-  runpodPulidStartAt: 0.0,
-  runpodPulidEndAt: 1.0,
-  runpodPulidGuidance: 2.2,
+  runpodPulidWeight: 0.62,
+  runpodPulidStartAt: 0.15,
+  runpodPulidEndAt: 0.65,
+  runpodPulidGuidance: 2.1,
   runpodPulidModel: 'pulid_flux_v0.9.1.safetensors',
   runpodPulidProvider: 'CUDA',
   lastRunpodGuidanceInfo: null,
@@ -20204,17 +20204,17 @@ function loadSettings() {
   buildProviderModels('fal');
 
   appState.runpodPodUrl = normalizeRunPodPodUrl(safeGetLS('sc_runpodPodUrl', ''));
-  const rpSteps = parseInt(safeGetLS('sc_runpodSteps', '25'), 10);
-  appState.runpodSteps = (Number.isFinite(rpSteps) && rpSteps >= 1 && rpSteps <= 60) ? rpSteps : 25;
-  const rpGuid = parseFloat(safeGetLS('sc_runpodGuidance', '2.5'));
-  appState.runpodGuidance = (Number.isFinite(rpGuid) && rpGuid >= 1 && rpGuid <= 15) ? rpGuid : 2.5;
+  const rpSteps = parseInt(safeGetLS('sc_runpodSteps', '28'), 10);
+  appState.runpodSteps = (Number.isFinite(rpSteps) && rpSteps >= 1 && rpSteps <= 60) ? rpSteps : 28;
+  const rpGuid = parseFloat(safeGetLS('sc_runpodGuidance', '2.1'));
+  appState.runpodGuidance = (Number.isFinite(rpGuid) && rpGuid >= 1 && rpGuid <= 15) ? rpGuid : 2.1;
   const parseLoraStr = (k, defVal) => {
     const raw = safeGetLS(k, '');
     if (raw === '' || raw === null || raw === undefined) return defVal;
     const v = parseFloat(raw);
     return (Number.isFinite(v) && v >= 0 && v <= 2) ? Math.round(v * 100) / 100 : defVal;
   };
-  appState.runpodLora1Strength = parseLoraStr('sc_runpodLora1Strength', 0.80);
+  appState.runpodLora1Strength = parseLoraStr('sc_runpodLora1Strength', 0.52);
   appState.runpodLora2Strength = parseLoraStr('sc_runpodLora2Strength', 0.00);
   appState.runpodLora3Strength = parseLoraStr('sc_runpodLora3Strength', 0.00);
   const parseLoraEnabled = (k, fallbackVal) => {
@@ -20231,14 +20231,14 @@ function loadSettings() {
   appState.runpodPulidMode = ['auto', 'on', 'off'].includes(savedPulidMode) ? savedPulidMode : 'auto';
   const savedRefinePulidSrc = safeGetLS('sc_refinePulidSource', 'mychar');
   appState.refinePulidSource = ['none', 'self', 'mychar'].includes(savedRefinePulidSrc) ? savedRefinePulidSrc : 'mychar';
-  const savedPulidW = parseFloat(safeGetLS('sc_runpodPulidWeight', '0.85'));
-  appState.runpodPulidWeight = (Number.isFinite(savedPulidW) && savedPulidW >= 0.2 && savedPulidW <= 1.5) ? Math.round(savedPulidW * 100) / 100 : 0.85;
-  const savedPulidStart = parseFloat(safeGetLS('sc_runpodPulidStartAt', '0.0'));
-  appState.runpodPulidStartAt = (Number.isFinite(savedPulidStart) && savedPulidStart >= 0 && savedPulidStart <= 0.5) ? Math.round(savedPulidStart * 100) / 100 : 0.0;
-  const savedPulidEnd = parseFloat(safeGetLS('sc_runpodPulidEndAt', '1.0'));
-  appState.runpodPulidEndAt = (Number.isFinite(savedPulidEnd) && savedPulidEnd >= 0.5 && savedPulidEnd <= 1.0) ? Math.round(savedPulidEnd * 100) / 100 : 1.0;
-  const savedPulidGuid = parseFloat(safeGetLS('sc_runpodPulidGuidance', '2.2'));
-  appState.runpodPulidGuidance = (Number.isFinite(savedPulidGuid) && savedPulidGuid >= 1.0 && savedPulidGuid <= 5.0) ? Math.round(savedPulidGuid * 10) / 10 : 2.2;
+  const savedPulidW = parseFloat(safeGetLS('sc_runpodPulidWeight', '0.62'));
+  appState.runpodPulidWeight = (Number.isFinite(savedPulidW) && savedPulidW >= 0.2 && savedPulidW <= 1.5) ? Math.round(savedPulidW * 100) / 100 : 0.62;
+  const savedPulidStart = parseFloat(safeGetLS('sc_runpodPulidStartAt', '0.15'));
+  appState.runpodPulidStartAt = (Number.isFinite(savedPulidStart) && savedPulidStart >= 0 && savedPulidStart <= 0.5) ? Math.round(savedPulidStart * 100) / 100 : 0.15;
+  const savedPulidEnd = parseFloat(safeGetLS('sc_runpodPulidEndAt', '0.65'));
+  appState.runpodPulidEndAt = (Number.isFinite(savedPulidEnd) && savedPulidEnd >= 0.5 && savedPulidEnd <= 1.0) ? Math.round(savedPulidEnd * 100) / 100 : 0.65;
+  const savedPulidGuid = parseFloat(safeGetLS('sc_runpodPulidGuidance', '2.1'));
+  appState.runpodPulidGuidance = (Number.isFinite(savedPulidGuid) && savedPulidGuid >= 1.0 && savedPulidGuid <= 5.0) ? Math.round(savedPulidGuid * 10) / 10 : 2.1;
   appState.runpodPulidModel = safeGetLS('sc_runpodPulidModel', 'pulid_flux_v0.9.1.safetensors') || 'pulid_flux_v0.9.1.safetensors';
   const savedPulidProv = safeGetLS('sc_runpodPulidProvider', 'CUDA');
   appState.runpodPulidProvider = savedPulidProv === 'CPU' ? 'CPU' : 'CUDA';
@@ -22601,9 +22601,9 @@ function clampLoraStrength(val, fallback = 0.0) {
 }
 
 const RUNPOD_LORA_DEFS = [
-  { idx: 1, file: 'flux_base_660169.safetensors', label: '1段目 LoRA', trigger: 'NSFW', soloDefault: 0.80, multiDefault: 0.80 },
-  { idx: 2, file: 'skin_texture_1081450.safetensors', label: '2段目 LoRA', trigger: 'skin texture style', soloDefault: 0.70, multiDefault: 0.40 },
-  { idx: 3, file: 'portrait_engine_2426731.safetensors', label: '3段目 LoRA', trigger: 'fluxtrait', soloDefault: 0.70, multiDefault: 0.40 }
+  { idx: 1, file: 'flux_base_660169.safetensors', label: '1段目 LoRA', trigger: 'NSFW', soloDefault: 0.52, multiDefault: 0.52 },
+  { idx: 2, file: 'skin_texture_1081450.safetensors', label: '2段目 LoRA（任意・通常OFF / 差し替え枠）', trigger: 'skin texture style', soloDefault: 0.40, multiDefault: 0.30 },
+  { idx: 3, file: 'portrait_engine_2426731.safetensors', label: '3段目 LoRA（任意・通常OFF / 差し替え枠）', trigger: 'fluxtrait', soloDefault: 0.40, multiDefault: 0.30 }
 ];
 
 function getRunpodLoraEnabledFlags(masterEnabled = true) {
@@ -22625,8 +22625,13 @@ function getEffectiveRunpodLoraStrengths(masterEnabled = true) {
 function isRunpodLoraTriggerAllowed(idx, enabledFlags = null) {
   const flags = Array.isArray(enabledFlags) ? enabledFlags : getRunpodLoraEnabledFlags(true);
   if (!flags[idx]) return false;
+  const def = RUNPOD_LORA_DEFS[idx];
+  const stackFile = (typeof RUNPOD_COMFY_STACK !== 'undefined' && Array.isArray(RUNPOD_COMFY_STACK.loras))
+    ? String(RUNPOD_COMFY_STACK.loras[idx] || '').trim()
+    : String(def?.file || '').trim();
+  if (!stackFile) return false;
   const effStr = getEffectiveRunpodLoraStrength(idx + 1, true);
-  if (effStr <= 0) return false;
+  if (!(effStr > 0)) return false;
   if (idx === 0 && appState.runpodLora1TriggerEnabled !== true) return false;
   return true;
 }
@@ -22841,6 +22846,10 @@ function syncRunpodLoraTriggersToText(promptText, enabledFlags = null, lora1Trig
   const flags = hasExplicitFlags ? enabledFlags : getRunpodLoraEnabledFlags(true);
   const allowTriggerForIdx = (idx) => {
     if (!flags[idx]) return false;
+    const stackFile = (typeof RUNPOD_COMFY_STACK !== 'undefined' && Array.isArray(RUNPOD_COMFY_STACK.loras))
+      ? String(RUNPOD_COMFY_STACK.loras[idx] || '').trim()
+      : String(RUNPOD_LORA_DEFS[idx]?.file || '').trim();
+    if (!stackFile) return false;
     if (idx === 0) {
       if (typeof lora1TrigAllowedOverride === 'boolean') return lora1TrigAllowedOverride;
       if (hasExplicitFlags) return appState.runpodLora1TriggerEnabled === true;
@@ -22899,105 +22908,118 @@ function syncRunpodPresetDenoiseForContext(denoiseVal, context = 'inpaint') {
 }
 
 function applyRunpodLoraPreset(presetId, context = 'studio') {
-  // Always preserve appState.runpodPulidGuidance untouched across all presets
   if (presetId === 'clothed_bikini_2only') {
     appState.runpodLora1Enabled = false;
     appState.runpodLora1Strength = 0.00;
     appState.runpodLora1TriggerEnabled = false;
-    appState.runpodLora2Enabled = true;
-    appState.runpodLora2Strength = 0.55;
+    appState.runpodLora2Enabled = false;
+    appState.runpodLora2Strength = 0.00;
     appState.runpodLora3Enabled = false;
     appState.runpodLora3Strength = 0.00;
-    appState.runpodGuidance = 2.8;
-    showToast('👗「着衣・ナチュラル」を適用しました（2段 0.55 / 通常G 2.8 / 1段トリガーOFF）');
+    appState.runpodGuidance = 2.1;
+    appState.runpodSteps = 28;
+    showToast('👗「着衣・ナチュラル(素FLUX)」を適用しました（LoRA全OFF / G 2.1 / 28step）');
   } else if (presetId === 'clothed_3d_weak1') {
     appState.runpodLora1Enabled = true;
-    appState.runpodLora1Strength = 0.25;
+    appState.runpodLora1Strength = 0.52;
     appState.runpodLora1TriggerEnabled = false;
-    appState.runpodLora2Enabled = true;
-    appState.runpodLora2Strength = 0.55;
+    appState.runpodLora2Enabled = false;
+    appState.runpodLora2Strength = 0.00;
     appState.runpodLora3Enabled = false;
     appState.runpodLora3Strength = 0.00;
-    appState.runpodGuidance = 3.0;
-    showToast('✨「着衣・立体感」を適用しました（1段 0.25 / 2段 0.55 / 通常G 3.0 / 1段トリガーOFF）');
+    appState.runpodGuidance = 2.1;
+    appState.runpodSteps = 28;
+    showToast('✨「極薄シアー主力」を適用しました（1段 0.52 / 2·3段OFF / G 2.1 / 28step）');
   } else if (presetId === 'swimsuit_portrait') {
     appState.runpodLora1Enabled = true;
-    appState.runpodLora1Strength = 0.55;
+    appState.runpodLora1Strength = 0.72;
     appState.runpodLora1TriggerEnabled = false;
-    appState.runpodLora2Enabled = true;
-    appState.runpodLora2Strength = 0.35;
-    appState.runpodLora3Enabled = true;
-    appState.runpodLora3Strength = 0.30;
+    appState.runpodLora2Enabled = false;
+    appState.runpodLora2Strength = 0.00;
+    appState.runpodLora3Enabled = false;
+    appState.runpodLora3Strength = 0.00;
     appState.runpodGuidance = 2.2;
-    showToast('🏖️「水着・近景」を適用しました（1段 0.55 / 2段 0.35 / 3段 0.30 / 通常G 2.2 / 1段トリガーOFF）');
+    appState.runpodSteps = 28;
+    showToast('👙「フィット衣装・水着」を適用しました（1段 0.72 / 2·3段OFF / G 2.2 / 28step）');
   } else if (presetId === 'swimsuit_fullbody') {
     appState.runpodLora1Enabled = true;
     appState.runpodLora1Strength = 0.70;
     appState.runpodLora1TriggerEnabled = false;
-    appState.runpodLora2Enabled = true;
-    appState.runpodLora2Strength = 0.25;
+    appState.runpodLora2Enabled = false;
+    appState.runpodLora2Strength = 0.00;
     appState.runpodLora3Enabled = false;
     appState.runpodLora3Strength = 0.00;
-    appState.runpodGuidance = 2.3;
-    showToast('🧍「水着・全身」を適用しました（1段 0.70 / 2段 0.25 / 3段OFF / 通常G 2.3 / 1段トリガーOFF）');
+    appState.runpodGuidance = 2.2;
+    appState.runpodSteps = 30;
+    showToast('🏊「水着・全身」を適用しました（1段 0.70 / 2·3段OFF / G 2.2 / 30step）');
   } else if (presetId === 'outfit_rewrite') {
     appState.runpodLora1Enabled = true;
-    appState.runpodLora1Strength = 0.70;
+    appState.runpodLora1Strength = 0.72;
     appState.runpodLora1TriggerEnabled = false;
     appState.runpodLora2Enabled = false;
     appState.runpodLora2Strength = 0.00;
     appState.runpodLora3Enabled = false;
     appState.runpodLora3Strength = 0.00;
-    appState.runpodGuidance = 2.3;
+    appState.runpodGuidance = 2.2;
+    appState.runpodSteps = 28;
     syncRunpodPresetDenoiseForContext(0.88, context === 'refine' ? 'refine' : 'inpaint');
-    showToast('✂️「衣装書き換え」を適用しました（1段 0.70 / 通常G 2.3 / D:0.88 / 1段トリガーOFF）');
+    showToast('✂️「衣装書き換え」を適用しました（1段 0.72 / 2·3段OFF / G 2.2 / 28step / D:0.88）');
   } else if (presetId === 'blend_finish') {
     appState.runpodLora1Enabled = true;
-    appState.runpodLora1Strength = 0.60;
-    appState.runpodLora1TriggerEnabled = false;
-    appState.runpodLora2Enabled = true;
-    appState.runpodLora2Strength = 0.25;
-    appState.runpodLora3Enabled = false;
-    appState.runpodLora3Strength = 0.00;
-    appState.runpodGuidance = 2.0;
-    syncRunpodPresetDenoiseForContext(0.40, context === 'refine' ? 'refine' : 'inpaint');
-    showToast('🪄「馴染ませ仕上げ」を適用しました（1段 0.60 / 2段 0.25 / 通常G 2.0 / D:0.40 / 1段トリガーOFF）');
-  } else {
-    appState.runpodLora1Enabled = true;
-    appState.runpodLora1Strength = 0.80;
+    appState.runpodLora1Strength = 0.52;
     appState.runpodLora1TriggerEnabled = false;
     appState.runpodLora2Enabled = false;
     appState.runpodLora2Strength = 0.00;
     appState.runpodLora3Enabled = false;
     appState.runpodLora3Strength = 0.00;
-    appState.runpodGuidance = 2.5;
-    appState.runpodSteps = 25;
-    showToast('↺ RunPod LoRA・生成パラメータを標準値に戻しました');
+    appState.runpodGuidance = 2.1;
+    appState.runpodSteps = 28;
+    syncRunpodPresetDenoiseForContext(0.40, context === 'refine' ? 'refine' : 'inpaint');
+    showToast('🪄「馴染ませ仕上げ」を適用しました（1段 0.52 / 2·3段OFF / G 2.1 / 28step / D:0.40）');
+  } else {
+    appState.runpodLora1Enabled = true;
+    appState.runpodLora1Strength = 0.52;
+    appState.runpodLora1TriggerEnabled = false;
+    appState.runpodLora2Enabled = false;
+    appState.runpodLora2Strength = 0.00;
+    appState.runpodLora3Enabled = false;
+    appState.runpodLora3Strength = 0.00;
+    appState.runpodGuidance = 2.1;
+    appState.runpodSteps = 28;
+    appState.runpodPulidWeight = 0.62;
+    appState.runpodPulidStartAt = 0.15;
+    appState.runpodPulidEndAt = 0.65;
+    appState.runpodPulidGuidance = 2.1;
+    showToast('↺ RunPod標準値に戻しました（1段 0.52 / 2·3段OFF / G 2.1 / 28step / PuLID W:0.62 0.15-0.65 PG:2.1）');
   }
   syncOptimizedEnglishPromptForRunpodLora();
   if (typeof syncRunpodParamInputsUI === 'function') syncRunpodParamInputsUI();
+  if (typeof myChar_syncRunpodPulidUI === 'function') myChar_syncRunpodPulidUI();
   if (typeof updatePromptPreview === 'function') updatePromptPreview();
   if (typeof saveMeta === 'function') saveMeta();
 }
 
 function applyRunpodPulidPreset(presetId) {
   if (presetId === 'natural_skin') {
-    appState.runpodPulidGuidance = 2.2;
+    appState.runpodPulidGuidance = 2.1;
     appState.runpodPulidWeight = 0.60;
     appState.runpodPulidStartAt = 0.15;
     appState.runpodPulidEndAt = 0.65;
+    appState.runpodLora2Enabled = false;
+    appState.runpodLora2Strength = 0.00;
     appState.runpodLora3Enabled = false;
     appState.runpodLora3Strength = 0.00;
     syncOptimizedEnglishPromptForRunpodLora();
-    showToast('🌿 PuLID「自然肌・陶器顔回避」を適用しました（PuLID Guidance 2.2 / W:0.60 / 0.15-0.65 / 3段LoRA OFF）');
+    showToast('🌿 PuLID「自然肌・陶器顔回避」を適用しました（PG 2.1 / W:0.60 / 0.15-0.65 / 2·3段LoRA OFF）');
   } else {
-    appState.runpodPulidGuidance = 2.2;
-    appState.runpodPulidWeight = 0.85;
-    appState.runpodPulidStartAt = 0.00;
-    appState.runpodPulidEndAt = 1.00;
-    showToast('↺ PuLIDパラメータを標準値に戻しました（PuLID Guidance 2.2 / W:0.85 / 0.00-1.00）');
+    appState.runpodPulidGuidance = 2.1;
+    appState.runpodPulidWeight = 0.62;
+    appState.runpodPulidStartAt = 0.15;
+    appState.runpodPulidEndAt = 0.65;
+    showToast('↺ PuLID標準値に戻しました（PG 2.1 / W:0.62 / 0.15-0.65）');
   }
   if (typeof syncRunpodParamInputsUI === 'function') syncRunpodParamInputsUI();
+  if (typeof myChar_syncRunpodPulidUI === 'function') myChar_syncRunpodPulidUI();
   if (typeof updatePromptPreview === 'function') updatePromptPreview();
   if (typeof saveMeta === 'function') saveMeta();
 }
@@ -23322,8 +23344,8 @@ function buildRunPodComfyWorkflow({ prompt, width, height, seed, steps, guidance
   const safeH = Math.max(512, Math.round((Number(height) || 1024) / 64) * 64);
   const _parsedWfSeed = parseStrictValidSeed(seed);
   const safeSeed = _parsedWfSeed !== null ? _parsedWfSeed : generateFreshRandomSeed();
-  const safeSteps = (Number.isFinite(Number(steps)) && Number(steps) >= 1) ? Math.min(60, Math.round(Number(steps))) : (appState.runpodSteps || 25);
-  const safeGuidance = (Number.isFinite(Number(guidance)) && Number(guidance) >= 1) ? Number(guidance) : (appState.runpodGuidance || 3.5);
+  const safeSteps = (Number.isFinite(Number(steps)) && Number(steps) >= 1) ? Math.min(60, Math.round(Number(steps))) : (appState.runpodSteps || 28);
+  const safeGuidance = (Number.isFinite(Number(guidance)) && Number(guidance) >= 1) ? Number(guidance) : (appState.runpodGuidance || 2.1);
   const unetName = (modelId && /\.(safetensors|gguf)$/i.test(String(modelId).trim()))
     ? String(modelId).trim()
     : RUNPOD_COMFY_STACK.unet;
@@ -23362,9 +23384,9 @@ function buildRunPodComfyWorkflow({ prompt, width, height, seed, steps, guidance
   let activeModelRef = ["10", 0];
   let activeClipRef = ["11", 0];
   for (let i = 0; i < RUNPOD_COMFY_STACK.loras.length; i++) {
-    const loraStr = strengths[i] ?? 0;
-    const loraFile = RUNPOD_COMFY_STACK.loras[i];
-    if (!loraFile || loraStr <= 0) continue;
+    const loraStr = Number(strengths[i] ?? 0);
+    const loraFile = String(RUNPOD_COMFY_STACK.loras[i] || '').trim();
+    if (!loraFile || !Number.isFinite(loraStr) || loraStr <= 0) continue;
     const nodeId = String(21 + i);
     wf[nodeId] = {
       "class_type": "LoraLoader",
@@ -23834,8 +23856,8 @@ function buildRunPodComfyImg2ImgWorkflow({ prompt, width, height, seed, steps, g
   const safeH = Math.max(512, Math.round((Number(height) || 1024) / 64) * 64);
   const _parsedWfSeed = parseStrictValidSeed(seed);
   const safeSeed = _parsedWfSeed !== null ? _parsedWfSeed : generateFreshRandomSeed();
-  const safeSteps = (Number.isFinite(Number(steps)) && Number(steps) >= 1) ? Math.min(60, Math.round(Number(steps))) : (appState.runpodSteps || 25);
-  const safeGuidance = (Number.isFinite(Number(guidance)) && Number(guidance) >= 1) ? Number(guidance) : (appState.runpodGuidance || 3.5);
+  const safeSteps = (Number.isFinite(Number(steps)) && Number(steps) >= 1) ? Math.min(60, Math.round(Number(steps))) : (appState.runpodSteps || 28);
+  const safeGuidance = (Number.isFinite(Number(guidance)) && Number(guidance) >= 1) ? Number(guidance) : (appState.runpodGuidance || 2.1);
   const safeDenoise = Math.max(0.15, Math.min(0.95, Number(denoise) || 0.45));
   const unetName = (modelId && /\.(safetensors|gguf)$/i.test(String(modelId).trim()))
     ? String(modelId).trim()
@@ -23860,9 +23882,9 @@ function buildRunPodComfyImg2ImgWorkflow({ prompt, width, height, seed, steps, g
   let activeModelRef = ["10", 0];
   let activeClipRef = ["11", 0];
   for (let i = 0; i < RUNPOD_COMFY_STACK.loras.length; i++) {
-    const loraStr = strengths[i] ?? 0;
-    const loraFile = RUNPOD_COMFY_STACK.loras[i];
-    if (!loraFile || loraStr <= 0) continue;
+    const loraStr = Number(strengths[i] ?? 0);
+    const loraFile = String(RUNPOD_COMFY_STACK.loras[i] || '').trim();
+    if (!loraFile || !Number.isFinite(loraStr) || loraStr <= 0) continue;
     const nodeId = String(21 + i);
     wf[nodeId] = {
       "class_type": "LoraLoader",
@@ -23987,32 +24009,35 @@ function clampImg2PromptRunpodParams(rawParams, shotType = 'bust_waist', outfitT
     return Math.round(v * f) / f;
   };
 
-  // Defaults tuned to SceneFlow's empirical safe bands
+  // Defaults tuned to SceneFlow's latest RunPod same-seed empirical bands (2nd/3rd LoRA OFF)
   const defaultLora1 = outfit === 'clothed'
-    ? (shot === 'full_body' ? 0.30 : 0.25)
-    : (shot === 'closeup' ? 0.25 : (shot === 'full_body' ? 0.45 : 0.35));
-  const defaultLora2 = shot === 'full_body' ? 0.25 : 0.35;
-  const defaultGuidance = outfit === 'sheer_glamour' ? 2.1 : (outfit === 'clothed' ? 2.3 : 2.2);
-  const defaultPulidW = shot === 'closeup' ? 0.58 : (shot === 'full_body' ? 0.78 : 0.65);
+    ? 0.00
+    : (outfit === 'sheer_glamour'
+        ? (shot === 'closeup' ? 0.48 : (shot === 'full_body' ? 0.55 : 0.52))
+        : (shot === 'closeup' ? 0.50 : (shot === 'full_body' ? 0.70 : 0.72)));
+  const maxLora1 = outfit === 'clothed' ? 0.00 : (outfit === 'sheer_glamour' ? 0.60 : 0.75);
+  const defaultSteps = (shot === 'full_body' || outfit === 'sheer_glamour') ? 30 : 28;
+  const defaultGuidance = (shot === 'full_body' || outfit === 'swimwear') ? 2.2 : 2.1;
+  const defaultPulidW = shot === 'closeup' ? 0.58 : (shot === 'full_body' ? 0.76 : 0.62);
   const defaultPulidStart = shot === 'full_body' ? 0.10 : 0.15;
   const defaultPulidEnd = shot === 'closeup' ? 0.60 : (shot === 'full_body' ? 0.70 : 0.65);
-  const defaultPulidGuid = outfit === 'sheer_glamour' ? 2.1 : 2.2;
+  const defaultPulidGuid = (shot === 'full_body' || outfit === 'swimwear') ? 2.2 : 2.1;
 
-  const lora1 = clampNum(p.lora1, 0.00, 0.55, defaultLora1, 2);
-  const lora2 = clampNum(p.lora2, 0.25, 0.40, defaultLora2, 2);
-  const guidance = clampNum(p.guidance, 2.1, 2.4, defaultGuidance, 1);
+  const lora1 = clampNum(p.lora1, 0.00, maxLora1, defaultLora1, 2);
+  const steps = clampNum(p.steps, 28, 30, defaultSteps, 0);
+  const guidance = clampNum(p.guidance, 2.1, 2.3, defaultGuidance, 1);
   const pulidWeight = clampNum(p.pulidWeight, 0.50, 0.85, defaultPulidW, 2);
   const pulidStartAt = clampNum(p.pulidStartAt, 0.05, 0.25, defaultPulidStart, 2);
   const pulidEndAt = clampNum(p.pulidEndAt, 0.55, 0.75, defaultPulidEnd, 2);
-  const pulidGuidance = clampNum(p.pulidGuidance, 2.1, 2.3, defaultPulidGuid, 1);
+  const pulidGuidance = clampNum(p.pulidGuidance, 2.1, 2.2, defaultPulidGuid, 1);
 
   return {
-    steps: 25,
+    steps,
     guidance,
     denoise: null,
     loras: [
       { enabled: lora1 > 0, weight: lora1 },
-      { enabled: lora2 > 0, weight: lora2 },
+      { enabled: false, weight: 0.00 },
       { enabled: false, weight: 0.00 }
     ],
     lora1AutoTrigger: false,
@@ -24365,16 +24390,16 @@ function buildImg2PromptSystemInstruction({ mode, selectedCats, anonymizeFace, i
   - "matchedPresetName": Pick the closest name from [${presetNames}]
   - "reasonJa": 1–2 concise Japanese sentences explaining why these settings fit this photo.
   - "params": {
-      "steps": 25,
+      "steps": (integer, 28 for standard bust/closeup, 30 for full_body or high-detail sheer),
       "lora1AutoTrigger": false,
+      "lora2": 0.0,
       "lora3": 0.0,
-      "lora1": (number, closeup 0.25-0.30, bust_waist 0.35-0.40, full_body 0.45-0.55, clothed 0.20-0.30, NEVER above 0.55),
-      "lora2": (number, 0.25-0.40; skin/fabric detail 0.35, full_body 0.25),
-      "guidance": (number, 2.1-2.4; sheer/soft 2.1, clothed/street 2.3-2.4),
-      "pulidWeight": (number, closeup 0.58, bust_waist 0.60-0.65, full_body 0.75-0.78),
+      "lora1": (number; clothed natural = 0.00; sheer_glamour = 0.50-0.58 [closeup 0.48, bust_waist 0.52-0.55, strong sheer 0.58, full_body 0.55, NEVER above 0.60]; non-sheer fitted/swimwear = 0.70-0.75 [bust_waist 0.72, full_body 0.70, closeup 0.50]),
+      "guidance": (number, 2.1-2.2; sheer/closeup/clothed 2.1, fitted/swimwear/full_body 2.2),
+      "pulidWeight": (number, closeup 0.58, bust_waist 0.60-0.65, full_body 0.76),
       "pulidStartAt": (number, closeup/bust_waist 0.15, full_body 0.10),
       "pulidEndAt": (number, closeup 0.60, bust_waist 0.65, full_body 0.70),
-      "pulidGuidance": (number, 2.1-2.3)
+      "pulidGuidance": (number, 2.1-2.2)
     }`
     : 'Set "runpodDiagnosis": null.';
 
@@ -41313,9 +41338,9 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
   let activeClipRef = ['2', 0];
   let appliedLoraCount = 0;
   for (let i = 0; i < loraNames.length; i++) {
-    const loraStr = loraStrengths[i] ?? 0;
-    const loraFile = loraNames[i];
-    if (!loraFile || loraStr <= 0) continue;
+    const loraStr = Number(loraStrengths[i] ?? 0);
+    const loraFile = String(loraNames[i] || '').trim();
+    if (!loraFile || !Number.isFinite(loraStr) || loraStr <= 0) continue;
     const nodeId = String(21 + i);
     workflow[nodeId] = {
       class_type: 'LoraLoader',
@@ -54698,19 +54723,19 @@ const beauty_state = {
   rpLoraScale: 100,
   rpLoraPrevStrengths: { 1: 0.8, 2: 0.55, 3: 0.5 },
   rpUsePulid: true,
-  rpSteps: 25,
-  rpGuidance: 2.5,
+  rpSteps: 28,
+  rpGuidance: 2.1,
   rpLora1Enabled: true,
-  rpLora1Strength: 0.80,
-  rpLora1TriggerEnabled: true,
+  rpLora1Strength: 0.52,
+  rpLora1TriggerEnabled: false,
   rpLora2Enabled: false,
   rpLora2Strength: 0.00,
   rpLora3Enabled: false,
   rpLora3Strength: 0.00,
-  rpPulidWeight: 0.85,
-  rpPulidStartAt: 0.00,
-  rpPulidEndAt: 1.00,
-  rpPulidGuidance: 2.2,
+  rpPulidWeight: 0.62,
+  rpPulidStartAt: 0.15,
+  rpPulidEndAt: 0.65,
+  rpPulidGuidance: 2.1,
   lastRunEngine: 'nb3',
   lastRunDenoise: 0.42,
   sceneDescCache: { key: '', desc: '' },
@@ -58640,53 +58665,39 @@ async function runPngRestoreImport() {
 const SCENE_RUNPOD_PRESETS = {
   scene_clothed_natural_1off: {
     id: 'scene_clothed_natural_1off',
-    label: '👗 着衣・ナチュラル(1段OFF)',
-    steps: 25,
-    guidance: 2.4,
-    lora1: 0.00,
-    lora2: 0.35,
-    lora3: 0.00,
-    lora1AutoTrigger: false,
-    pulidWeight: 0.65,
-    pulidStartAt: 0.15,
-    pulidEndAt: 0.65,
-    pulidGuidance: 2.2
-  },
-  scene_cover_bust: {
-    id: 'scene_cover_bust',
-    label: '🏖️ 表紙・バストアップ',
-    steps: 25,
-    guidance: 2.2,
-    lora1: 0.35,
-    lora2: 0.35,
-    lora3: 0.00,
-    lora1AutoTrigger: false,
-    pulidWeight: 0.65,
-    pulidStartAt: 0.15,
-    pulidEndAt: 0.65,
-    pulidGuidance: 2.2
-  },
-  scene_face_closeup: {
-    id: 'scene_face_closeup',
-    label: '👤 顔アップ・超寄り',
-    steps: 25,
+    label: '👗 着衣・ナチュラル(素FLUX)',
+    steps: 28,
     guidance: 2.1,
-    lora1: 0.25,
-    lora2: 0.35,
+    lora1: 0.00,
+    lora2: 0.00,
     lora3: 0.00,
     lora1AutoTrigger: false,
-    pulidWeight: 0.58,
+    pulidWeight: 0.62,
     pulidStartAt: 0.15,
-    pulidEndAt: 0.60,
+    pulidEndAt: 0.65,
     pulidGuidance: 2.1
   },
   scene_morning_sheer: {
     id: 'scene_morning_sheer',
-    label: '🛏️ 朝ベッド・シアー',
-    steps: 25,
+    label: '✨ 極薄シアー主力(1段0.52)',
+    steps: 28,
     guidance: 2.1,
-    lora1: 0.40,
-    lora2: 0.35,
+    lora1: 0.52,
+    lora2: 0.00,
+    lora3: 0.00,
+    lora1AutoTrigger: false,
+    pulidWeight: 0.62,
+    pulidStartAt: 0.15,
+    pulidEndAt: 0.65,
+    pulidGuidance: 2.1
+  },
+  scene_base_face_3rd: {
+    id: 'scene_base_face_3rd',
+    label: '🔥 攻めシアー上限(1段0.58)',
+    steps: 30,
+    guidance: 2.1,
+    lora1: 0.58,
+    lora2: 0.00,
     lora3: 0.00,
     lora1AutoTrigger: false,
     pulidWeight: 0.60,
@@ -58694,100 +58705,117 @@ const SCENE_RUNPOD_PRESETS = {
     pulidEndAt: 0.65,
     pulidGuidance: 2.1
   },
-  scene_pool_full: {
-    id: 'scene_pool_full',
-    label: '🏊 プール・全身',
-    steps: 25,
-    guidance: 2.2,
-    lora1: 0.45,
-    lora2: 0.25,
+  scene_cover_bust: {
+    id: 'scene_cover_bust',
+    label: '🏖️ 表紙・バストアップ',
+    steps: 28,
+    guidance: 2.1,
+    lora1: 0.55,
+    lora2: 0.00,
     lora3: 0.00,
     lora1AutoTrigger: false,
-    pulidWeight: 0.78,
-    pulidStartAt: 0.10,
-    pulidEndAt: 0.70,
-    pulidGuidance: 2.2
+    pulidWeight: 0.64,
+    pulidStartAt: 0.15,
+    pulidEndAt: 0.65,
+    pulidGuidance: 2.1
+  },
+  scene_face_closeup: {
+    id: 'scene_face_closeup',
+    label: '👤 顔アップ・超寄り',
+    steps: 28,
+    guidance: 2.1,
+    lora1: 0.48,
+    lora2: 0.00,
+    lora3: 0.00,
+    lora1AutoTrigger: false,
+    pulidWeight: 0.58,
+    pulidStartAt: 0.15,
+    pulidEndAt: 0.60,
+    pulidGuidance: 2.1
   },
   scene_gravure_body: {
     id: 'scene_gravure_body',
-    label: '🔥 グラビア攻め・立体',
-    steps: 25,
+    label: '👙 フィット衣装・水着(1段0.72)',
+    steps: 30,
     guidance: 2.2,
-    lora1: 0.55,
-    lora2: 0.25,
+    lora1: 0.72,
+    lora2: 0.00,
     lora3: 0.00,
     lora1AutoTrigger: false,
-    pulidWeight: 0.75,
+    pulidWeight: 0.65,
+    pulidStartAt: 0.15,
+    pulidEndAt: 0.65,
+    pulidGuidance: 2.2
+  },
+  scene_pool_full: {
+    id: 'scene_pool_full',
+    label: '🏊 プール・水着全身',
+    steps: 30,
+    guidance: 2.2,
+    lora1: 0.70,
+    lora2: 0.00,
+    lora3: 0.00,
+    lora1AutoTrigger: false,
+    pulidWeight: 0.76,
     pulidStartAt: 0.10,
     pulidEndAt: 0.70,
     pulidGuidance: 2.2
   },
   scene_sunset_wet: {
     id: 'scene_sunset_wet',
-    label: '🌅 夕暮れ・濡れ髪',
-    steps: 25,
+    label: '🌅 夕暮れ・透過光シアー',
+    steps: 30,
     guidance: 2.1,
-    lora1: 0.40,
-    lora2: 0.35,
+    lora1: 0.54,
+    lora2: 0.00,
     lora3: 0.00,
     lora1AutoTrigger: false,
-    pulidWeight: 0.65,
+    pulidWeight: 0.62,
     pulidStartAt: 0.15,
     pulidEndAt: 0.65,
     pulidGuidance: 2.1
   },
   scene_night_pool: {
     id: 'scene_night_pool',
-    label: '🌙 ナイトプール',
-    steps: 25,
-    guidance: 2.1,
-    lora1: 0.40,
-    lora2: 0.30,
+    label: '🌙 ナイトプール・水着',
+    steps: 28,
+    guidance: 2.2,
+    lora1: 0.72,
+    lora2: 0.00,
     lora3: 0.00,
     lora1AutoTrigger: false,
-    pulidWeight: 0.65,
-    pulidStartAt: 0.15,
-    pulidEndAt: 0.65,
-    pulidGuidance: 2.1
-  },
-  scene_clothed_dress: {
-    id: 'scene_clothed_dress',
-    label: '👗 着衣・ワンピ全身',
-    steps: 25,
-    guidance: 2.3,
-    lora1: 0.30,
-    lora2: 0.35,
-    lora3: 0.00,
-    lora1AutoTrigger: false,
-    pulidWeight: 0.78,
-    pulidStartAt: 0.10,
-    pulidEndAt: 0.70,
-    pulidGuidance: 2.3
-  },
-  scene_casual_street: {
-    id: 'scene_casual_street',
-    label: '☕ 私服・街撮り中景',
-    steps: 25,
-    guidance: 2.4,
-    lora1: 0.20,
-    lora2: 0.40,
-    lora3: 0.00,
-    lora1AutoTrigger: false,
-    pulidWeight: 0.65,
+    pulidWeight: 0.64,
     pulidStartAt: 0.15,
     pulidEndAt: 0.65,
     pulidGuidance: 2.2
   },
-  scene_base_face_3rd: {
-    id: 'scene_base_face_3rd',
-    label: '✨ 基準顔づくり(3段ON)',
-    steps: 25,
+  scene_casual_street: {
+    id: 'scene_casual_street',
+    label: '✨ シアー全身・引き構図',
+    steps: 30,
     guidance: 2.2,
-    lora1: 0.35,
-    lora2: 0.30,
-    lora3: 0.25,
+    lora1: 0.55,
+    lora2: 0.00,
+    lora3: 0.00,
     lora1AutoTrigger: false,
-    keepPulid: true
+    pulidWeight: 0.76,
+    pulidStartAt: 0.10,
+    pulidEndAt: 0.70,
+    pulidGuidance: 2.2
+  },
+  scene_clothed_dress: {
+    id: 'scene_clothed_dress',
+    label: '👗 着衣・ワンピ全身(素FLUX)',
+    steps: 30,
+    guidance: 2.2,
+    lora1: 0.00,
+    lora2: 0.00,
+    lora3: 0.00,
+    lora1AutoTrigger: false,
+    pulidWeight: 0.76,
+    pulidStartAt: 0.10,
+    pulidEndAt: 0.70,
+    pulidGuidance: 2.2
   }
 };
 
@@ -58881,19 +58909,21 @@ function applySceneRunpodPreset(presetId, targetContext = 'studio') {
   if (typeof updatePromptPreview === 'function') updatePromptPreview();
   if (typeof saveMeta === 'function') saveMeta();
 
+  const l1Txt = p.lora1 > 0 ? p.lora1.toFixed(2) : 'OFF';
+  const l2Txt = p.lora2 > 0 ? p.lora2.toFixed(2) : 'OFF';
   const l3Txt = p.lora3 > 0 ? p.lora3.toFixed(2) : 'OFF';
   const pulidTxt = p.keepPulid
     ? 'PuLID 維持'
     : `PuLID W:${p.pulidWeight.toFixed(2)} ${p.pulidStartAt.toFixed(2)}-${p.pulidEndAt.toFixed(2)} PG:${p.pulidGuidance.toFixed(1)}`;
-  showToast(`${p.label} を適用しました（1段 ${p.lora1.toFixed(2)} / 2段 ${p.lora2.toFixed(2)} / 3段 ${l3Txt} / G ${p.guidance.toFixed(1)} / ${pulidTxt}）`);
+  showToast(`${p.label} を適用しました（1段 ${l1Txt} / 2·3段 ${l2Txt}·${l3Txt} / G ${p.guidance.toFixed(1)} / ${p.steps}step / ${pulidTxt}）`);
 }
 
 const VAULT_VAR_DIST_LINKS = {
-  full: { pulidWeight: 0.78, pulidStartAt: 0.10, pulidEndAt: 0.70, pulidGuidance: 2.2, lora1: 0.50, lora2: 0.25, lora3: 0.00 },
-  mid_long: { pulidWeight: 0.70, pulidStartAt: 0.12, pulidEndAt: 0.68, pulidGuidance: 2.2, lora1: 0.45, lora2: 0.30, lora3: 0.00 },
-  mid: { pulidWeight: 0.65, pulidStartAt: 0.15, pulidEndAt: 0.65, pulidGuidance: 2.1, lora1: 0.40, lora2: 0.35, lora3: 0.00 },
-  close: { pulidWeight: 0.62, pulidStartAt: 0.15, pulidEndAt: 0.65, pulidGuidance: 2.2, lora1: 0.35, lora2: 0.35, lora3: 0.00 },
-  ultra_close: { pulidWeight: 0.58, pulidStartAt: 0.15, pulidEndAt: 0.60, pulidGuidance: 2.1, lora1: 0.25, lora2: 0.35, lora3: 0.00 }
+  full: { pulidWeight: 0.76, pulidStartAt: 0.10, pulidEndAt: 0.70, pulidGuidance: 2.2, lora1: 0.55, lora2: 0.00, lora3: 0.00 },
+  mid_long: { pulidWeight: 0.70, pulidStartAt: 0.12, pulidEndAt: 0.68, pulidGuidance: 2.2, lora1: 0.55, lora2: 0.00, lora3: 0.00 },
+  mid: { pulidWeight: 0.64, pulidStartAt: 0.15, pulidEndAt: 0.65, pulidGuidance: 2.1, lora1: 0.52, lora2: 0.00, lora3: 0.00 },
+  close: { pulidWeight: 0.62, pulidStartAt: 0.15, pulidEndAt: 0.65, pulidGuidance: 2.1, lora1: 0.52, lora2: 0.00, lora3: 0.00 },
+  ultra_close: { pulidWeight: 0.58, pulidStartAt: 0.15, pulidEndAt: 0.60, pulidGuidance: 2.1, lora1: 0.48, lora2: 0.00, lora3: 0.00 }
 };
 
 const VAULT_VARIATION_SCHEMA = {
@@ -59179,8 +59209,8 @@ function computeEffectiveVariationRunpodParams() {
     const lk = distItem.link;
     if (!base) {
       base = {
-        steps: appState.runpodSteps || 25,
-        guidance: appState.runpodGuidance || 2.2,
+        steps: appState.runpodSteps || 28,
+        guidance: appState.runpodGuidance || 2.1,
         denoise: null,
         lora1AutoTrigger: !!appState.runpodLora1TriggerEnabled,
         loras: [
