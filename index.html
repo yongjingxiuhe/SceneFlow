@@ -1061,7 +1061,7 @@
   }
   .close-btn:active,
   .modal-close-btn:active {
-    transform: scale(0.95);
+    opacity: 0.82;
   }
   .modal-close-btn svg {
     width: 14px;
@@ -1127,18 +1127,19 @@
     border-radius: 8px; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
   }
 
-  /* Toast */
+  /* Toast (Android Chrome tap-offset safe: zero transform on position:fixed) */
   .toast {
-    position: fixed; left: 50%; bottom: calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));
-    transform: translateX(-50%) translateY(20px);
+    position: fixed; left: 16px; right: 16px; width: fit-content; margin: 0 auto;
+    bottom: calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));
     background: #1e293b; color: #f8fafc; border: 1px solid #334155;
     padding: 9px 15px; border-radius: 9px; font-size: 0.8rem; font-weight: 700;
     line-height: 1.45; text-align: center; word-break: break-word;
-    z-index: 300; opacity: 0; pointer-events: none; transition: 0.22s;
+    z-index: 300; opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.18s ease;
     white-space: normal; max-width: min(92vw, 460px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.show { opacity: 1; visibility: visible; }
   .toast.has-action {
     pointer-events: auto;
     display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
@@ -1153,7 +1154,7 @@
     cursor: pointer; white-space: nowrap; transition: 0.15s;
   }
   .toast-action-btn:hover { background: rgba(56, 189, 248, 0.3); color: #e0f2fe; }
-  .toast-action-btn:active { transform: scale(0.97); }
+  .toast-action-btn:active { opacity: 0.85; }
 
   /* Prompt Vault: Collapsible Prompt Generator */
   .vault-gen-panel {
@@ -1161,7 +1162,7 @@
     border: 1px solid rgba(56, 189, 248, 0.28);
     border-radius: 12px;
     margin-bottom: 12px;
-    overflow: hidden;
+    overflow: visible;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
   }
   .vault-gen-head {
@@ -2746,7 +2747,7 @@
       background: rgba(11, 15, 25, 0.72);
       border: 1px solid rgba(59, 130, 246, 0.38);
       border-radius: var(--radius-sm);
-      overflow: hidden;
+      overflow: visible;
     }
     .en-opt-box.has-content {
       border-color: rgba(6, 182, 212, 0.65);
@@ -4892,9 +4893,8 @@
     max-width: 100%;
   }
   #editorPreviewPanel {
-    position: sticky;
-    top: var(--header-h);
-    z-index: 20;
+    position: relative;
+    z-index: 1;
     padding: 8px 10px;
     background: rgba(17, 24, 39, 0.98);
     backdrop-filter: none;
@@ -4944,9 +4944,8 @@
     #editorPreviewPanel {
       grid-column: 1;
       grid-row: 1 / span 4;
-      position: sticky;
-      top: calc(var(--header-h) + 12px);
-      z-index: 20;
+      position: relative;
+      z-index: 1;
       padding: 14px;
       background: var(--surface);
       backdrop-filter: none;
@@ -8693,7 +8692,7 @@ textarea.input-field {
     border-color: rgba(96, 165, 250, 0.55);
   }
   .global-back-btn:active:not(:disabled) {
-    transform: scale(0.97);
+    opacity: 0.85;
   }
   .global-back-btn:disabled {
     opacity: 0.32;
@@ -10278,7 +10277,7 @@ textarea.input-field {
       border-radius: 10px;
       border: 1px solid rgba(139, 92, 246, 0.35);
       background: rgba(15, 23, 42, 0.62);
-      overflow: hidden;
+      overflow: visible;
     }
     .studio-rp-acc.is-hidden, .refine-rp-acc.is-hidden {
       display: none !important;
@@ -13279,7 +13278,7 @@ html.modal-scroll-locked {
   color: #fff;
 }
 .runpod-lora-step-btn:active:not(:disabled) {
-  transform: scale(0.93);
+  opacity: 0.8;
 }
 .runpod-lora-step-btn:disabled {
   opacity: 0.35;
@@ -14109,6 +14108,95 @@ button.runpod-lora1-trig-status {
   border-radius: 6px;
   padding: 5px 8px;
 }
+
+  /* Studio Reconcile & Decompose Undo Banners + Tap Debug Button */
+  .studio-transform-banner.is-reconcile {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: rgba(56, 189, 248, 0.42);
+    color: #e0f2fe;
+  }
+  .studio-transform-banner.is-decompose {
+    background: rgba(168, 85, 247, 0.13);
+    border-color: rgba(168, 85, 247, 0.42);
+    color: #f3e8ff;
+  }
+  .studio-banner-col {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+  }
+  .studio-banner-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .studio-banner-diff {
+    font-size: 0.71rem;
+    line-height: 1.45;
+    color: #cbd5e1;
+    word-break: break-word;
+  }
+  .studio-decompose-choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .studio-decompose-choice-btn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(15, 23, 42, 0.72);
+    color: var(--text);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .studio-decompose-choice-btn.is-recommended {
+    border-color: rgba(56, 189, 248, 0.58);
+    background: rgba(14, 116, 144, 0.22);
+  }
+  .studio-decompose-choice-btn.is-danger {
+    border-color: rgba(248, 113, 113, 0.45);
+    background: rgba(127, 29, 29, 0.22);
+  }
+  .studio-decompose-choice-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  .studio-decompose-choice-desc {
+    font-size: 0.71rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  #sfTapDebugCopyBtn {
+    position: fixed;
+    top: 8px;
+    right: 8px;
+    z-index: 99999;
+    min-height: 36px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(251, 191, 36, 0.72);
+    background: rgba(15, 23, 42, 0.95);
+    color: #fde68a;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  }
 </style>
 </head>
 <body>
@@ -14742,6 +14830,8 @@ button.runpod-lora1-trig-status {
                       <button type="button" id="excludeAllUiOptionsBtn" class="btn btn-outline btn-xs" onclick="excludeAllUiOptionsFromSubtraction()" style="display:none;" title="チップ・表現モード・スタイルタグ・補正などのUIオプションをまとめて除外し、ベース本文（＋ONの分解パーツ）のみにする">🧹 UIオプションを全除外（ベースのみ）</button>
                     </div>
                   </div>
+                  <div id="studioDecomposeUndoBanner" class="studio-transform-banner is-decompose" style="display:none;"></div>
+                  <div id="studioReconcileBanner" class="studio-transform-banner is-reconcile" style="display:none;"></div>
                   <div id="fluxCompressBanner" class="studio-transform-banner is-compress" style="display:none;"></div>
                   <div id="nb3MildBanner" class="studio-transform-banner is-mild" style="display:none;"></div>
                   <div id="nb3MildErrorNotice" class="studio-transform-banner is-mild-error" style="display:none;"></div>
@@ -16883,6 +16973,18 @@ button.runpod-lora1-trig-status {
             ギャラリー画像をすべて削除
           </button>
         </div>
+
+        <h3 style="margin-top:18px;"><span>🐞 デバッグ・実機診断</span></h3>
+        <div class="toggle-row" style="margin-bottom:6px;">
+          <span class="toggle-label-stack">
+            <span>🐞 タップズレ診断モード（実機検証用）</span>
+            <span class="toggle-sub-hint">ON時のみ右上に「🐞 診断コピー」ボタンを表示し、直近5回のタップ座標とレイアウト状態をJSONコピーできます（OFF時は負荷ゼロ）</span>
+          </span>
+          <label class="switch">
+            <input type="checkbox" id="tapDebugModeToggle" onchange="toggleTapDebugMode(this.checked)">
+            <span class="slider"></span>
+          </label>
+        </div>
       </div>
     </div>
   </section>
@@ -17359,6 +17461,28 @@ button.runpod-lora1-trig-status {
     <div class="btn-grid-2">
       <button type="button" class="btn btn-outline" onclick="closeConfirmModal()">キャンセル</button>
       <button type="button" class="btn btn-danger" onclick="executeConfirmAction()">実行する</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: STUDIO DECOMPOSE CHOICE ==================== -->
+<div id="studioDecomposeChoiceModal" class="modal-backdrop" style="z-index:275;" onclick="if(event.target===this) closeStudioDecomposeChoiceModal()">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="modal-header">
+      <h3>🧩 すでに分解済みパーツがあります</h3>
+      <button type="button" class="modal-close-btn" onclick="closeStudioDecomposeChoiceModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
+    </div>
+    <p id="studioDecomposeChoiceSummary" style="font-size:0.78rem; color:var(--text-muted); line-height:1.55; margin:0 0 6px;"></p>
+    <div class="studio-decompose-choice-list">
+      <button type="button" class="studio-decompose-choice-btn is-recommended" onclick="runStudioDecomposeChoice('composed_diff')">
+        <span class="studio-decompose-choice-title">🔄 現在の合成全文を再分解（推奨・差分維持）</span>
+        <span class="studio-decompose-choice-desc">ベース本文＋ONパーツの合成全文を材料に、既存パーツを維持しつつ追記・未分離要素だけを整理します（実行後も1タップで元に戻せます）</span>
+      </button>
+      <button type="button" class="studio-decompose-choice-btn is-danger" onclick="runStudioDecomposeChoice('base_only')">
+        <span class="studio-decompose-choice-title">🧩 ベース本文欄の文章だけを新規分解（既存パーツを破棄）</span>
+        <span class="studio-decompose-choice-desc">ベース本文欄へ新しい長文をペーストした直後などに使います。現在のパーツ構成は破棄されます（実行後も1タップで元に戻せます）</span>
+      </button>
+      <button type="button" class="btn btn-outline" style="width:100%; margin-top:2px;" onclick="closeStudioDecomposeChoiceModal()">キャンセル</button>
     </div>
   </div>
 </div>
@@ -27538,12 +27662,137 @@ function renderStudioTransformBanners() {
     mildErr.style.display = 'none';
     mildErr.innerHTML = '';
   }
+
+  const decBanner = document.getElementById('studioDecomposeUndoBanner');
+  const decSnap = appState.studioDecomposeSnapshot || null;
+  if (decBanner) {
+    if (decSnap) {
+      const modeLabel = decSnap.mode === 'composed_diff' ? '合成全文を再分解' : 'ベース本文を新規分解';
+      decBanner.style.display = 'flex';
+      decBanner.innerHTML = `
+        <div class="studio-banner-col">
+          <div class="studio-banner-head">
+            <span>🧩 ${modeLabel}しました（パーツ ${decSnap.beforePartCount}件 → ${decSnap.afterPartCount}件）</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-xs" onclick="undoLastStudioDecompose()">↩️ 分解前に戻す</button>
+              <button type="button" class="btn btn-outline btn-xs" onclick="dismissStudioDecomposeBanner()">閉じる</button>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      decBanner.style.display = 'none';
+      decBanner.innerHTML = '';
+    }
+  }
+
+  const recBanner = document.getElementById('studioReconcileBanner');
+  const recSnap = appState.studioReconcileSnapshot || null;
+  const recNotice = appState.studioReconcileNoChangeNotice || '';
+  if (recBanner) {
+    if (recSnap) {
+      const diffTxt = recSnap.changesSummaryJa ? escapeHtml(recSnap.changesSummaryJa) : '矛盾箇所を最小限に調整しました';
+      recBanner.style.display = 'flex';
+      recBanner.innerHTML = `
+        <div class="studio-banner-col">
+          <div class="studio-banner-head">
+            <span>✨ 矛盾馴染ませを適用しました</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-xs" onclick="undoLastStudioReconcile()">↩️ 馴染ませ前に戻す</button>
+              <button type="button" class="btn btn-outline btn-xs" onclick="dismissStudioReconcileBanner()">閉じる</button>
+            </div>
+          </div>
+          <div class="studio-banner-diff">変更点：${diffTxt}</div>
+        </div>
+      `;
+    } else if (recNotice) {
+      recBanner.style.display = 'flex';
+      recBanner.innerHTML = `
+        <div class="studio-banner-col">
+          <div class="studio-banner-head">
+            <span>✅ ${escapeHtml(recNotice)}</span>
+            <button type="button" class="btn btn-outline btn-xs" onclick="dismissStudioReconcileBanner()">閉じる</button>
+          </div>
+        </div>
+      `;
+    } else {
+      recBanner.style.display = 'none';
+      recBanner.innerHTML = '';
+    }
+  }
+}
+
+function commitStudioLayoutAfterDomUpdate(anchorEl = null) {
+  try {
+    if (anchorEl && anchorEl.isConnected) void anchorEl.getBoundingClientRect();
+    void document.documentElement.getBoundingClientRect();
+    if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+    if (typeof scheduleViewportTapGuard === 'function') scheduleViewportTapGuard();
+  } catch (_) {}
+}
+
+function dismissStudioDecomposeBanner() {
+  appState.studioDecomposeSnapshot = null;
+  renderStudioTransformBanners();
+  commitStudioLayoutAfterDomUpdate(document.getElementById('promptSubtractionPanel'));
+}
+
+function dismissStudioReconcileBanner() {
+  appState.studioReconcileSnapshot = null;
+  appState.studioReconcileNoChangeNotice = '';
+  renderStudioTransformBanners();
+  commitStudioLayoutAfterDomUpdate(document.getElementById('promptSubtractionPanel'));
+}
+
+function undoLastStudioDecompose() {
+  const snap = appState.studioDecomposeSnapshot;
+  if (!snap) return;
+  const enEl = document.getElementById('optimizedEnglishPromptInput');
+  if (enEl) enEl.value = snap.baseEnglish || '';
+  appState.optimizedEnglishPrompt = snap.baseEnglish || '';
+  appState.optimizedEnglishJaTranslation = snap.baseJa || '';
+  appState.aiEnhancements = JSON.parse(JSON.stringify(snap.enhancements || []));
+  appState.excludedUiParts = JSON.parse(JSON.stringify(snap.excludedUiParts || {}));
+  if (snap.composeMode) appState.englishPromptComposeMode = snap.composeMode;
+  appState.studioDecomposeSnapshot = null;
+  if (typeof renderEnJaTranslationBox === 'function') {
+    renderEnJaTranslationBox('studioEnJaTransBox', appState.optimizedEnglishJaTranslation, '英語化すると、ここにベース本文の日本語訳が自動表示されます');
+  }
+  syncEnglishPromptBoxUI();
+  updatePromptPreview();
+  saveStudioDraftNow();
+  commitStudioLayoutAfterDomUpdate(document.getElementById('promptSubtractionPanel'));
+  showToast('↩️ 分解前のプロンプト・パーツ構成へ復元しました');
+}
+
+function undoLastStudioReconcile() {
+  const snap = appState.studioReconcileSnapshot;
+  if (!snap) return;
+  const enEl = document.getElementById('optimizedEnglishPromptInput');
+  if (enEl) enEl.value = snap.baseEnglish || '';
+  appState.optimizedEnglishPrompt = snap.baseEnglish || '';
+  appState.optimizedEnglishJaTranslation = snap.baseJa || '';
+  appState.aiEnhancements = JSON.parse(JSON.stringify(snap.enhancements || []));
+  appState.reconciledPromptHash = '';
+  appState.studioReconcileSnapshot = null;
+  appState.studioReconcileNoChangeNotice = '';
+  if (typeof renderEnJaTranslationBox === 'function') {
+    renderEnJaTranslationBox('studioEnJaTransBox', appState.optimizedEnglishJaTranslation, '英語化すると、ここにベース本文の日本語訳が自動表示されます');
+  }
+  syncEnglishPromptBoxUI();
+  updatePromptPreview();
+  saveStudioDraftNow();
+  commitStudioLayoutAfterDomUpdate(document.getElementById('promptSubtractionPanel'));
+  showToast('↩️ 矛盾馴染ませ前のプロンプト・パーツへ復元しました');
 }
 
 function clearStudioTransformSnapshots() {
   appState.fluxCompressSnapshot = null;
   appState.nb3MildSnapshot = null;
   appState.nb3MildErrorMsg = '';
+  appState.studioDecomposeSnapshot = null;
+  appState.studioReconcileSnapshot = null;
+  appState.studioReconcileNoChangeNotice = '';
   const mildErr = document.getElementById('nb3MildErrorNotice');
   if (mildErr) {
     mildErr.style.display = 'none';
@@ -27728,9 +27977,9 @@ ${userPayload}` }] }],
     }).filter(Boolean);
 
     if (typeof deduplicateDecomposedResult === 'function') {
-      const dedup = deduplicateDecomposedResult(newBaseEn, newEnabledEnhs);
-      newBaseEn = dedup.baseEnglish || newBaseEn;
-      newEnabledEnhs = Array.isArray(dedup.enhancements) ? dedup.enhancements : newEnabledEnhs;
+      const dedup = deduplicateDecomposedResult({ baseEnglish: newBaseEn, enhancements: newEnabledEnhs });
+      newBaseEn = dedup?.baseEnglish || newBaseEn;
+      newEnabledEnhs = Array.isArray(dedup?.enhancements) ? dedup.enhancements : newEnabledEnhs;
     }
 
     // Auto-sort enabled parts by FLUX CLIP-L priority order
@@ -27824,7 +28073,7 @@ async function mildConvertStudioPromptForNb3(btnEl) {
       '3. DIRECT PART REWRITE & ZERO DUPLICATION: Apply commercial-model beauty, luxurious silk/satin resort fabrics, and gravure editorial lighting/finish by DIRECTLY REWRITING the corresponding existing "enhancements" parts (face/makeup ONLY in "目線・表情" or "肌・質感・エフェクト"; fabric/fit ONLY in "衣装・生地感"; camera/editorial finish ONLY in "カメラ・画質"). STRICTLY FORBID repeating the same descriptors ("facial features", "catchlights", "makeup", "tailored", "silhouette", "photogenic", "editorial") between baseEnglish and enhancements or across multiple enhancements.',
       '4. BAN PLAIN FABRICS & AMATEUR TONE: STRICTLY FORBID "fine woven fabric", "plain cotton", "simple linen", "casual basic top", "oversized", "baggy", "ordinary", "everyday", "no-makeup", "unedited", "raw candid", "amateur", and dead SD tags ("4K", "8K", "masterpiece", "best quality", "hyperrealism", "ultra detailed", "photorealistic"). Upgrade softened garments to luxurious satin/silk resort styling and camera tone to clean Japanese commercial photobook editorial photography.',
       '5. CONCISE TOTAL BUDGET (~700-1050 CHARS): Keep every enhancement crisp and focused (1-2 clauses each) so baseEnglish + all enhancements combined stay around 700-1050 characters total (never bloated 1400+ chars).',
-      '6. PRESERVE COMPLETELY: stage/location, camera distance/framing, pose and dynamic -ing verbs, gaze/expression, LoRA anchor words, lighting mood, and exact part ids/categories.',
+      '6. PRESERVE COMPLETELY: stage/location, camera distance/framing, pose and dynamic -ing verbs, gaze/expression, lighting mood, and exact part ids/categories. DO NOT include or preserve RunPod-only LoRA trigger words such as "skin texture style", "fluxtrait", or "NSFW".',
       `7. Use ONLY these standard Japanese labels for categoryJa: ${stdCatStr}.`,
       '8. Provide a concise Japanese summary in "changesSummaryJa" (20-50 chars, e.g., "透け衣装→光沢シルク、重複整理し商業モデル調へ").',
       '9. Return ONLY valid JSON (no markdown fences):',
@@ -27887,10 +28136,18 @@ ${userPayload}` }] }],
       };
     }).filter(Boolean);
 
+    if (typeof stripRunpodLoraTriggersFromText === 'function') {
+      newBaseEn = stripRunpodLoraTriggersFromText(newBaseEn);
+      newEnabledEnhs = newEnabledEnhs.map(e => ({
+        ...e,
+        textEn: stripRunpodLoraTriggersFromText(e.textEn)
+      })).filter(e => e.textEn);
+    }
+
     if (typeof deduplicateDecomposedResult === 'function') {
-      const dedup = deduplicateDecomposedResult(newBaseEn, newEnabledEnhs);
-      newBaseEn = dedup.baseEnglish || newBaseEn;
-      newEnabledEnhs = Array.isArray(dedup.enhancements) ? dedup.enhancements : newEnabledEnhs;
+      const dedup = deduplicateDecomposedResult({ baseEnglish: newBaseEn, enhancements: newEnabledEnhs });
+      newBaseEn = dedup?.baseEnglish || newBaseEn;
+      newEnabledEnhs = Array.isArray(dedup?.enhancements) ? dedup.enhancements : newEnabledEnhs;
     }
 
     // Store non-destructive snapshot in memory ONLY (Prompt Vault / Parts Vault untouched)
@@ -27946,6 +28203,7 @@ ${userPayload}` }] }],
       btn.disabled = false;
     }
     renderStudioTransformBanners();
+    commitStudioLayoutAfterDomUpdate(document.getElementById('promptSubtractionPanel'));
   }
 }
 
@@ -60019,10 +60277,20 @@ function renderVaultDecomposeBanner() {
   const isRawOnly = appState.englishPromptComposeMode === 'raw_only';
 
   if (hdrBtn) {
-    hdrBtn.disabled = !enVal;
+    const existingEnhCount = (appState.aiEnhancements || []).filter(e => e && e.textEn).length;
+    hdrBtn.disabled = !enVal && existingEnhCount === 0;
     const dec = linkedItem ? sanitizeVaultDecomposed(linkedItem.decomposed) : null;
     const isStaleDec = !!(dec && enVal && dec.sourceHash && dec.sourceHash !== computePromptSourceHash(enVal) && dec.baseEnglish !== enVal);
-    hdrBtn.textContent = isStaleDec ? '🔄 再分解' : '🧩 分解';
+    if (existingEnhCount > 0) {
+      hdrBtn.textContent = '🔄 再分解';
+      hdrBtn.title = `分解済みパーツが${existingEnhCount}件あります。押すと「合成全文を再分解（推奨）」または「ベース本文のみ新規分解」を選べます`;
+    } else if (isStaleDec) {
+      hdrBtn.textContent = '🔄 再分解';
+      hdrBtn.title = '変更された英語プロンプトをベース本文と装飾パーツへ再分解（Gemini）';
+    } else {
+      hdrBtn.textContent = '🧩 分解';
+      hdrBtn.title = '英語プロンプトをベース本文とON/OFF可能な装飾パーツへ分解（Gemini）';
+    }
   }
 
   if (!enVal) {
@@ -60074,13 +60342,60 @@ function renderVaultDecomposeBanner() {
   }
 }
 
+function openStudioDecomposeChoiceModal() {
+  const modal = document.getElementById('studioDecomposeChoiceModal');
+  const sumEl = document.getElementById('studioDecomposeChoiceSummary');
+  if (!modal) return;
+  const rawEn = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
+  const allEnhs = (appState.aiEnhancements || []).filter(e => e && e.textEn);
+  const enabledCount = allEnhs.filter(e => e.enabled !== false).length;
+  const disabledCount = allEnhs.length - enabledCount;
+  const composedParts = [rawEn, ...allEnhs.filter(e => e.enabled !== false).map(e => String(e.textEn || '').trim())].filter(Boolean);
+  const composedLen = composedParts.join(' ').length;
+  if (sumEl) {
+    sumEl.textContent = `現在：ベース本文 ${rawEn.length}文字 ／ 分解パーツ 有効${enabledCount}件${disabledCount > 0 ? `・除外${disabledCount}件` : ''}（合成 ${composedLen}文字）。どちらを材料に分解しますか？`;
+  }
+  modal.classList.add('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+function closeStudioDecomposeChoiceModal() {
+  const modal = document.getElementById('studioDecomposeChoiceModal');
+  if (modal) modal.classList.remove('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+function runStudioDecomposeChoice(mode) {
+  closeStudioDecomposeChoiceModal();
+  if (mode === 'composed_diff' || mode === 'base_only') {
+    decomposeCurrentPromptToParts({ mode });
+  }
+}
+
 async function decomposeCurrentPromptToParts(opts = {}) {
   const enEl = document.getElementById('optimizedEnglishPromptInput');
   const rawEn = (enEl?.value || '').trim();
-  if (!rawEn) {
+  const prevEnhs = Array.isArray(appState.aiEnhancements) ? appState.aiEnhancements.filter(e => e && e.textEn) : [];
+  const enabledPrevEnhs = prevEnhs.filter(e => e.enabled !== false);
+  const disabledPrevEnhs = prevEnhs.filter(e => e.enabled === false);
+
+  if (!rawEn && enabledPrevEnhs.length === 0) {
     if (!opts.auto) showToast('先に英語プロンプトを入力するか、保管庫から読み込んでください', true);
     return;
   }
+
+  // Guard: Never silently overwrite existing decomposed parts by decomposing only baseEnglish
+  if (!opts.auto && !opts.mode && prevEnhs.length > 0) {
+    openStudioDecomposeChoiceModal();
+    return;
+  }
+
+  const mode = opts.mode || 'base_only';
+  if (mode === 'base_only' && !rawEn) {
+    showToast('ベース本文欄が空のため新規分解できません', true);
+    return;
+  }
+
   const geminiKey = getActiveApiKey('gemini');
   if (!geminiKey) {
     showToast('プロンプト分解には設定タブで Gemini APIキー の登録が必要です', true);
@@ -60091,7 +60406,7 @@ async function decomposeCurrentPromptToParts(opts = {}) {
   const origHtml = hdrBtn ? hdrBtn.innerHTML : '🧩 分解';
   if (hdrBtn) {
     hdrBtn.disabled = true;
-    hdrBtn.textContent = '⏳ 分解中…';
+    hdrBtn.textContent = mode === 'composed_diff' ? '⏳ 再分解中…' : '⏳ 分解中…';
   }
   const banner = document.getElementById('vaultDecomposeBanner');
   if (banner && banner.classList.contains('visible')) {
@@ -60099,52 +60414,81 @@ async function decomposeCurrentPromptToParts(opts = {}) {
   }
 
   try {
-    const sourceHash = computePromptSourceHash(rawEn);
-    const sysInst = [
-      'You are an expert AI image prompt architect.',
-      'Decompose the given English image generation prompt into:',
-      '1. "baseEnglish": a concise core prompt keeping ONLY the essential subject, primary outfit/appearance, core pose/action, and basic setting/location.',
-      '2. "baseJapanese": a faithful, natural Japanese translation of baseEnglish.',
-      '3. "enhancements": an array of 4 to 8 modular toggleable enhancement parts extracted from the original prompt so that combining baseEnglish + all enhancements preserves the full meaning and richness of the original prompt without dropping details.',
-      'Cover distinct dimensions where present: lighting/time, background/environment details, expression/hair/makeup, skin/material texture, camera/lens/film look, composition/framing, color/atmosphere.',
-      'Each item in "enhancements" MUST have:',
-      '  - "id": short snake_case id (e.g. "lighting", "camera_lens", "skin_texture")',
-      '  - "categoryJa": short Japanese category label (2-8 chars, e.g. "光・時間帯", "カメラ・レンズ", "背景ディテール", "肌・質感", "表情・髪", "構図・画角")',
-      '  - "summaryJa": concise Japanese title (6-22 chars)',
-      '  - "detailJa": clear Japanese explanation of what this English phrase adds visually (15-60 chars)',
-      '  - "textEn": standalone clean English phrase/sentence from the prompt (no leading/trailing broken commas)',
-      'Return ONLY valid JSON matching: {"baseEnglish":"...","baseJapanese":"...","enhancements":[{"id":"...","categoryJa":"...","summaryJa":"...","detailJa":"...","textEn":"..."}]}'
-    ].join('\n');
+    // Capture 1-tap Undo snapshot BEFORE mutating state
+    const undoSnapBase = {
+      baseEnglish: rawEn,
+      baseJa: appState.optimizedEnglishJaTranslation || '',
+      enhancements: JSON.parse(JSON.stringify(appState.aiEnhancements || [])),
+      excludedUiParts: JSON.parse(JSON.stringify(appState.excludedUiParts || {})),
+      composeMode: appState.englishPromptComposeMode || 'compose',
+      mode,
+      beforePartCount: prevEnhs.length,
+      ts: Date.now()
+    };
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
-    const data = await safeFetchJson(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: sysInst }] },
-        contents: [{ role: 'user', parts: [{ text: rawEn }] }],
-        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: {
-          temperature: 0.2,
-          maxOutputTokens: 1600,
-          responseMimeType: 'application/json'
-        }
-      })
-    }, 'gemini', 30000);
+    let cleanDec = null;
 
-    const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
-    const jsonStr = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-    const parsed = JSON.parse(jsonStr);
-    const cleanDec = sanitizeVaultDecomposed({
-      sourceHash,
-      baseEnglish: parsed.baseEnglish,
-      baseJapanese: parsed.baseJapanese,
-      enhancements: (parsed.enhancements || []).map(e => ({ ...e, isModified: false })),
-      updatedAt: Date.now()
-    });
-    if (!cleanDec) throw new Error('分解結果が空でした');
+    if (mode === 'composed_diff' && typeof runGeminiDiffDecomposePromptText === 'function') {
+      // Compose full prompt from baseEnglish + active ON parts (stripping RunPod triggers)
+      const rawSegments = [rawEn, ...enabledPrevEnhs.map(e => String(e.textEn || '').trim())].filter(Boolean);
+      let composedText = rawSegments.join(' ');
+      if (typeof stripRunpodLoraTriggersFromText === 'function') {
+        composedText = stripRunpodLoraTriggersFromText(composedText);
+      }
+      const existingDecObj = {
+        baseEnglish: rawEn,
+        enhancements: enabledPrevEnhs.map(e => ({ ...e }))
+      };
+      const diffDec = await runGeminiDiffDecomposePromptText(composedText, existingDecObj);
+      if (!diffDec || !diffDec.baseEnglish) throw new Error('再分解結果が空でした');
+      cleanDec = diffDec;
+    } else {
+      const sourceHash = computePromptSourceHash(rawEn);
+      const sysInst = [
+        'You are an expert AI image prompt architect.',
+        'Decompose the given English image generation prompt into:',
+        '1. "baseEnglish": a concise core prompt keeping ONLY the essential subject, primary outfit/appearance, core pose/action, and basic setting/location.',
+        '2. "baseJapanese": a faithful, natural Japanese translation of baseEnglish.',
+        '3. "enhancements": an array of 4 to 8 modular toggleable enhancement parts extracted from the original prompt so that combining baseEnglish + all enhancements preserves the full meaning and richness of the original prompt without dropping details.',
+        'Cover distinct dimensions where present: lighting/time, background/environment details, expression/hair/makeup, skin/material texture, camera/lens/film look, composition/framing, color/atmosphere.',
+        'Each item in "enhancements" MUST have:',
+        '  - "id": short snake_case id (e.g. "lighting", "camera_lens", "skin_texture")',
+        '  - "categoryJa": short Japanese category label (2-8 chars, e.g. "光・時間帯", "カメラ・レンズ", "背景ディテール", "肌・質感", "表情・髪", "構図・画角")',
+        '  - "summaryJa": concise Japanese title (6-22 chars)',
+        '  - "detailJa": clear Japanese explanation of what this English phrase adds visually (15-60 chars)',
+        '  - "textEn": standalone clean English phrase/sentence from the prompt (no leading/trailing broken commas)',
+        'Return ONLY valid JSON matching: {"baseEnglish":"...","baseJapanese":"...","enhancements":[{"id":"...","categoryJa":"...","summaryJa":"...","detailJa":"...","textEn":"..."}]}'
+      ].join('\n');
 
-    appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data?.usageMetadata);
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
+      const data = await safeFetchJson(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: sysInst }] },
+          contents: [{ role: 'user', parts: [{ text: rawEn }] }],
+          safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+          generationConfig: {
+            temperature: 0.2,
+            maxOutputTokens: 1600,
+            responseMimeType: 'application/json'
+          }
+        })
+      }, 'gemini', 30000);
+
+      const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+      const jsonStr = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      const parsed = JSON.parse(jsonStr);
+      cleanDec = sanitizeVaultDecomposed({
+        sourceHash,
+        baseEnglish: parsed.baseEnglish,
+        baseJapanese: parsed.baseJapanese,
+        enhancements: (parsed.enhancements || []).map(e => ({ ...e, isModified: false })),
+        updatedAt: Date.now()
+      });
+      if (!cleanDec) throw new Error('分解結果が空でした');
+      appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data?.usageMetadata);
+    }
 
     // Clear residual unrelated Studio chips so decomposed parts take clean control
     const clearedChips = clearResidualStudioChipsSilently();
@@ -60154,11 +60498,28 @@ async function decomposeCurrentPromptToParts(opts = {}) {
     appState.optimizedEnglishPrompt = cleanDec.baseEnglish;
     appState.optimizedEnglishPromptProtected = false;
     appState.englishPromptComposeMode = 'compose';
-    appState.excludedUiParts = {};
-    if (typeof autoExcludeConflictingUiPartsForDecomposedPrompt === 'function') {
-      autoExcludeConflictingUiPartsForDecomposedPrompt();
+
+    const nextActiveEnhs = (cleanDec.enhancements || []).map(e => ({
+      ...e,
+      enabled: true,
+      fromVaultDecompose: true
+    }));
+
+    if (mode === 'composed_diff') {
+      // Preserve previously excluded parts when re-decomposing composed full prompt
+      appState.aiEnhancements = [...nextActiveEnhs, ...disabledPrevEnhs];
+    } else {
+      appState.excludedUiParts = {};
+      if (typeof autoExcludeConflictingUiPartsForDecomposedPrompt === 'function') {
+        autoExcludeConflictingUiPartsForDecomposedPrompt();
+      }
+      appState.aiEnhancements = nextActiveEnhs;
     }
-    appState.aiEnhancements = cleanDec.enhancements.map(e => ({ ...e, fromVaultDecompose: true }));
+
+    appState.studioDecomposeSnapshot = {
+      ...undoSnapBase,
+      afterPartCount: appState.aiEnhancements.length
+    };
     appState.optimizedEnglishJaTranslation = cleanDec.baseJapanese;
     if (typeof renderEnJaTranslationBox === 'function') {
       renderEnJaTranslationBox('studioEnJaTransBox', cleanDec.baseJapanese);
@@ -60181,10 +60542,12 @@ async function decomposeCurrentPromptToParts(opts = {}) {
     syncEnglishPromptBoxUI();
     updatePromptPreview();
     saveStudioDraftNow();
+    commitStudioLayoutAfterDomUpdate(document.getElementById('promptSubtractionPanel'));
 
     const cacheNote = cachedToVault ? '（保管庫へキャッシュ保存済）' : '';
     const chipNote = clearedChips > 0 ? `／残存チップ${clearedChips}件をクリア` : '';
-    showToast(`🧩 ベース本文＋装飾${cleanDec.enhancements.length}パーツに分解しました${cacheNote}${chipNote}`);
+    const modePrefix = mode === 'composed_diff' ? '🔄 合成全文を再分解しました' : '🧩 ベース本文を新規分解しました';
+    showToast(`${modePrefix}（有効${nextActiveEnhs.length}パーツ${cacheNote}${chipNote}）`);
   } catch (err) {
     console.error(err);
     showToast('プロンプト分解に失敗しました: ' + (err.message || '通信エラー'), true);
@@ -60194,6 +60557,7 @@ async function decomposeCurrentPromptToParts(opts = {}) {
       hdrBtn.innerHTML = origHtml;
     }
     renderVaultDecomposeBanner();
+    commitStudioLayoutAfterDomUpdate(document.getElementById('promptSubtractionPanel'));
   }
 }
 
@@ -61967,7 +62331,8 @@ function saveStudioPartEdit() {
 async function reconcileStudioPartsWithGemini(btnEl) {
   const enEl = document.getElementById('optimizedEnglishPromptInput');
   const baseEn = (enEl?.value || '').trim();
-  const activeEnhs = (appState.aiEnhancements || []).filter(e => e && e.enabled !== false && e.textEn);
+  const allEnhsBefore = Array.isArray(appState.aiEnhancements) ? appState.aiEnhancements : [];
+  const activeEnhs = allEnhsBefore.filter(e => e && e.enabled !== false && e.textEn);
   if (!baseEn && !activeEnhs.length) {
     showToast('馴染ませるベース本文またはONパーツがありません', true);
     return;
@@ -61981,22 +62346,23 @@ async function reconcileStudioPartsWithGemini(btnEl) {
   const modeExcluded = !!(appState.excludedUiParts && appState.excludedUiParts['mode']);
   const activeMode = (!modeExcluded && typeof getActiveExpressionMode === 'function') ? getActiveExpressionMode() : null;
 
-  const orig = btnEl ? btnEl.textContent : '✨ 矛盾を馴染ませる';
+  const orig = btnEl ? btnEl.textContent : '✨ 矛盾馴染ませ';
   if (btnEl) {
     btnEl.disabled = true;
-    btnEl.textContent = '⏳ 調整中…';
+    btnEl.textContent = '⏳ 検査中…';
   }
   try {
-    const prevById = new Map(activeEnhs.map(e => [e.id, e]));
     const sysInst = [
-      'You are an expert AI image prompt architect.',
-      'The user has a base English prompt, a list of active modular enhancement parts, and optionally an active Style Tag and/or Expression Mode that will be appended automatically.',
-      'Task:',
-      '1. Remove any conflicting or redundant descriptions inside baseEnglish or across activeParts (e.g., old lighting/time/outfit/camera conflicting with a newly swapped part), while preserving the subject identity and every intended active part.',
-      '2. If activeStyleTag or activeExpressionMode is present, deduplicate and harmonize activeParts (and baseEnglish) so they DO NOT repeat or contradict the style, lighting, or camera rendering already defined by activeStyleTag / activeExpressionMode. Trim or merge redundant phrasing on the parts side while keeping the style tag intact.',
-      '3. Preserve the original "id" of each kept part whenever possible.',
-      '4. Use ONLY these Japanese category labels for "categoryJa": "距離・構図", "目線・表情", "ポーズ・体の向き", "光・時間帯", "衣装・生地感", "背景ディテール", "肌・質感・エフェクト", "カメラ・画質", "その他".',
-      '5. Return ONLY valid JSON: {"baseEnglish":"...","baseJapanese":"natural Japanese translation of baseEnglish","dedupedWithStyleTag":false,"dedupedWithMode":false,"enhancements":[{"id":"...","categoryJa":"...","summaryJa":"...","detailJa":"...","textEn":"..."}]}'
+      'You are a careful, conservative AI image prompt editor.',
+      'The user has a base English prompt, a list of active modular enhancement parts, and optionally an active Style Tag and/or Expression Mode.',
+      'STRICT CONSERVATIVE RULES:',
+      '1. ONLY FIX CLEAR CONTRADICTIONS: Adjust ONLY genuine, unambiguous conflicts (e.g. night vs. bright daylight, indoor room vs. outdoor beach, two incompatible outfits, or conflicting camera distances). Do NOT rewrite stylistic phrasing that is already harmonious.',
+      '2. NEVER DROP OR DISABLE ANY ACTIVE PART: You MUST return EVERY SINGLE input item in "activeParts" with its exact original "id" and non-empty "textEn". Never delete, omit, or exclude conflict-free parts (such as expression/hair, pose, skin texture, etc.).',
+      '3. IF NO CONTRADICTION EXISTS: Return "baseEnglish" and EVERY item in "enhancements" verbatim unchanged, set "hasChanges": false, and set "changesSummaryJa": "矛盾は見つかりませんでした".',
+      '4. If activeStyleTag or activeExpressionMode directly contradicts a phrase, trim only the conflicting words on the part side while keeping the part itself active and non-empty.',
+      '5. Use ONLY these Japanese category labels for "categoryJa": "距離・構図", "目線・表情", "ポーズ・体の向き", "光・時間帯", "衣装・生地感", "背景ディテール", "肌・質感・エフェクト", "カメラ・画質", "その他".',
+      '6. Provide a concise 1-line Japanese summary in "changesSummaryJa" explaining exactly what changed (e.g., "光の時間帯を夕暮れに統一、背景の屋内描写を削除"), or "矛盾は見つかりませんでした" when unchanged.',
+      '7. Return ONLY valid JSON: {"hasChanges":false,"changesSummaryJa":"...","baseEnglish":"...","baseJapanese":"natural Japanese translation of baseEnglish","dedupedWithStyleTag":false,"dedupedWithMode":false,"enhancements":[{"id":"...","categoryJa":"...","summaryJa":"...","detailJa":"...","textEn":"..."}]}'
     ].join('\n');
     const userPayload = JSON.stringify({
       baseEnglish: baseEn,
@@ -62021,31 +62387,88 @@ async function reconcileStudioPartsWithGemini(btnEl) {
         systemInstruction: { parts: [{ text: sysInst }] },
         contents: [{ role: 'user', parts: [{ text: userPayload }] }],
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: { temperature: 0.25, maxOutputTokens: 1600, responseMimeType: 'application/json' }
+        generationConfig: { temperature: 0.15, maxOutputTokens: 1600, responseMimeType: 'application/json' }
       })
     }, 'gemini', 30000);
     const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
     const parsed = JSON.parse(rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim());
-    const newBaseEn = String(parsed.baseEnglish || '').trim();
-    if (!newBaseEn) throw new Error('調整後のベース本文が空でした');
-    const newBaseJa = String(parsed.baseJapanese || '').trim();
-    const newEnhs = Array.isArray(parsed.enhancements)
-      ? parsed.enhancements.map((e, idx) => {
-          const eid = String(e.id || ('rc_' + (idx + 1)));
-          const prev = prevById.get(eid);
-          return {
-            id: eid,
-            categoryJa: mapToStandardPartCategory(e.categoryJa),
-            summaryJa: String(e.summaryJa || e.textEn?.slice(0, 28) || '').trim().slice(0, 60),
-            detailJa: String(e.detailJa || e.summaryJa || '').trim().slice(0, 200),
-            textEn: String(e.textEn || '').trim(),
-            enabled: true,
-            fromVaultDecompose: prev ? !!prev.fromVaultDecompose : true,
-            fromPartsVault: prev ? !!prev.fromPartsVault : false,
-            isModified: prev ? !!prev.isModified : false
-          };
-        }).filter(e => e.textEn)
-      : activeEnhs;
+    const newBaseEn = String(parsed.baseEnglish || baseEn).trim() || baseEn;
+    const newBaseJa = String(parsed.baseJapanese || appState.optimizedEnglishJaTranslation || '').trim();
+
+    // Strict ID-preserving merge: NEVER drop or silently exclude any active part
+    const returnedById = new Map();
+    if (Array.isArray(parsed.enhancements)) {
+      parsed.enhancements.forEach(item => {
+        if (item && item.id) returnedById.set(String(item.id), item);
+      });
+    }
+    const normCmp = (s) => String(s || '').trim().replace(/\s+/g, ' ');
+    const changedPartLabels = [];
+    const newEnhs = activeEnhs.map(prev => {
+      const ret = returnedById.get(String(prev.id));
+      const retText = ret ? String(ret.textEn || '').trim() : '';
+      if (!ret || !retText) {
+        // Guard: keep original active part intact if AI omitted it
+        return { ...prev, enabled: true };
+      }
+      if (normCmp(retText) !== normCmp(prev.textEn)) {
+        changedPartLabels.push(prev.categoryJa || prev.summaryJa || prev.id);
+      }
+      return {
+        ...prev,
+        id: prev.id,
+        categoryJa: mapToStandardPartCategory(ret.categoryJa || prev.categoryJa, retText),
+        summaryJa: String(ret.summaryJa || prev.summaryJa || retText.slice(0, 28)).trim().slice(0, 60),
+        detailJa: String(ret.detailJa || prev.detailJa || prev.summaryJa || '').trim().slice(0, 200),
+        textEn: retText,
+        enabled: true,
+        fromVaultDecompose: !!prev.fromVaultDecompose,
+        fromPartsVault: !!prev.fromPartsVault,
+        isModified: !!prev.isModified || (normCmp(retText) !== normCmp(prev.textEn))
+      };
+    });
+
+    const baseChanged = normCmp(newBaseEn) !== normCmp(baseEn);
+    const hasActualChanges = baseChanged || changedPartLabels.length > 0;
+
+    appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data?.usageMetadata);
+
+    if (!hasActualChanges) {
+      const reconciledFinal = typeof buildPromptParts === 'function'
+        ? (buildPromptParts({ forPreview: true }).finalPrompt || '')
+        : '';
+      appState.reconciledPromptHash = (typeof computePromptSourceHash === 'function' && reconciledFinal)
+        ? computePromptSourceHash(reconciledFinal)
+        : '';
+      appState.studioReconcileSnapshot = null;
+      appState.studioReconcileNoChangeNotice = '矛盾は見つかりませんでした（ベース本文・有効パーツをすべてそのまま維持）';
+      saveMeta();
+      updateStatsUI();
+      renderPromptSubtractionPanel();
+      commitStudioLayoutAfterDomUpdate(document.getElementById('promptSubtractionPanel'));
+      showToast('✅ 矛盾は見つかりませんでした（全パーツをそのまま維持）');
+      return;
+    }
+
+    // Build concise diff summary
+    const aiSummary = String(parsed.changesSummaryJa || '').trim();
+    const fallbackDiffParts = [];
+    if (baseChanged) fallbackDiffParts.push('ベース本文');
+    if (changedPartLabels.length > 0) fallbackDiffParts.push(`パーツ(${changedPartLabels.join('・')})`);
+    const changesSummaryJa = (aiSummary && !/見つかりませんでした/.test(aiSummary))
+      ? aiSummary
+      : `${fallbackDiffParts.join(' と ')}の矛盾表現を調整`;
+
+    // Save 1-tap Undo snapshot BEFORE overwriting state
+    appState.studioReconcileSnapshot = {
+      baseEnglish: baseEn,
+      baseJa: appState.optimizedEnglishJaTranslation || '',
+      enhancements: JSON.parse(JSON.stringify(allEnhsBefore)),
+      changesSummaryJa,
+      changedCount: (baseChanged ? 1 : 0) + changedPartLabels.length,
+      ts: Date.now()
+    };
+    appState.studioReconcileNoChangeNotice = '';
 
     if (enEl) enEl.value = newBaseEn;
     appState.optimizedEnglishPrompt = newBaseEn;
@@ -62053,9 +62476,10 @@ async function reconcileStudioPartsWithGemini(btnEl) {
     if (typeof renderEnJaTranslationBox === 'function') {
       renderEnJaTranslationBox('studioEnJaTransBox', newBaseJa);
     }
-    const disabledEnhs = (appState.aiEnhancements || []).filter(e => e && e.enabled === false);
+    const disabledEnhs = allEnhsBefore.filter(e => e && e.enabled === false);
     appState.aiEnhancements = [...newEnhs, ...disabledEnhs];
     appState.englishPromptComposeMode = 'compose';
+
     // Record reconciled hash so overlap warning badges clear immediately for this reconciled state
     const reconciledFinal = typeof buildPromptParts === 'function'
       ? (buildPromptParts({ forPreview: true }).finalPrompt || '')
@@ -62063,19 +62487,14 @@ async function reconcileStudioPartsWithGemini(btnEl) {
     appState.reconciledPromptHash = (typeof computePromptSourceHash === 'function' && reconciledFinal)
       ? computePromptSourceHash(reconciledFinal)
       : '';
-    appState.estCost = (Number(appState.estCost) || 0) + estimateGeminiFlashTextCost(data?.usageMetadata);
+
     saveMeta();
     updateStatsUI();
     syncEnglishPromptBoxUI();
     renderPromptSubtractionPanel();
     saveStudioDraftNow();
-    if (parsed.dedupedWithStyleTag && activeStyleTag && activeStyleTag.name) {
-      showToast(`✨ スタイルタグ「${activeStyleTag.name}」と重複していたパーツ側を整理し、矛盾を馴染ませました`);
-    } else if (parsed.dedupedWithMode && activeMode && activeMode.label) {
-      showToast(`✨ 表現モード「${activeMode.label}」との重複を含めて整理し、矛盾を馴染ませました`);
-    } else {
-      showToast('✨ ベース本文とパーツの矛盾・重複を整理し、自然に馴染ませました');
-    }
+    commitStudioLayoutAfterDomUpdate(document.getElementById('promptSubtractionPanel'));
+    showToast(`✨ 矛盾馴染ませ完了：${changesSummaryJa}`);
   } catch (err) {
     console.error(err);
     showToast('矛盾調整に失敗しました: ' + (err.message || ''), true);
@@ -62084,6 +62503,7 @@ async function reconcileStudioPartsWithGemini(btnEl) {
       btnEl.disabled = false;
       btnEl.textContent = orig;
     }
+    commitStudioLayoutAfterDomUpdate(document.getElementById('promptSubtractionPanel'));
   }
 }
 
@@ -62091,6 +62511,260 @@ document.addEventListener('DOMContentLoaded', () => {
   loadPromptPartsVault();
   updateVaultModeCounts();
 });
+
+/* ==================== ANDROID CHROME TAP-OFFSET DIAGNOSTIC MODE (sf_tapDebugMode) ==================== */
+const TAP_DEBUG_LS_KEY = 'sf_tapDebugMode';
+const TAP_DEBUG_BTN_ID = 'sfTapDebugCopyBtn';
+let _tapDebugEnabled = false;
+let _tapDebugRing = [];
+let _tapDebugLastDown = null;
+
+function _tapDebugDescribeEl(el) {
+  if (!el || el.nodeType !== 1) return null;
+  const tag = (el.tagName || '').toLowerCase();
+  const idPart = el.id ? '#' + el.id : '';
+  let clsPart = '';
+  if (typeof el.className === 'string' && el.className.trim()) {
+    clsPart = '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.');
+  }
+  return tag + idPart + clsPart;
+}
+
+function _tapDebugOnEvent(ev) {
+  if (!_tapDebugEnabled) return;
+  const tEl = ev.target && ev.target.nodeType === 1 ? ev.target : null;
+  if (tEl && (tEl.id === TAP_DEBUG_BTN_ID || (tEl.closest && tEl.closest('#' + TAP_DEBUG_BTN_ID)))) {
+    return;
+  }
+  const cx = Math.round(ev.clientX || 0);
+  const cy = Math.round(ev.clientY || 0);
+  const px = Math.round(ev.pageX || 0);
+  const py = Math.round(ev.pageY || 0);
+  const now = Date.now();
+  let rect = null;
+  let outsideRectY = 0;
+  if (tEl && typeof tEl.getBoundingClientRect === 'function') {
+    const r = tEl.getBoundingClientRect();
+    const rt = Math.round(r.top);
+    const rb = Math.round(r.bottom);
+    const rl = Math.round(r.left);
+    const rr = Math.round(r.right);
+    rect = { t: rt, b: rb, l: rl, r: rr };
+    if (cy < rt) outsideRectY = cy - rt;
+    else if (cy > rb) outsideRectY = cy - rb;
+  }
+  const hitEl = (typeof document.elementFromPoint === 'function') ? document.elementFromPoint(cx, cy) : null;
+  const sameHit = !!(hitEl && tEl && (hitEl === tEl || tEl.contains(hitEl) || hitEl.contains(tEl)));
+  let downToClickDeltaY = null;
+  if (ev.type === 'pointerdown') {
+    _tapDebugLastDown = { t: now, cy };
+  } else if (ev.type === 'click' && _tapDebugLastDown && (now - _tapDebugLastDown.t) <= 500) {
+    downToClickDeltaY = cy - _tapDebugLastDown.cy;
+  }
+  const entry = {
+    t: now,
+    type: ev.type,
+    cx, cy, px, py,
+    target: {
+      sel: _tapDebugDescribeEl(tEl),
+      txt: tEl ? String(tEl.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 20) : '',
+      rect
+    },
+    elAtPoint: _tapDebugDescribeEl(hitEl),
+    sameHit,
+    outsideRectY,
+    downToClickDeltaY
+  };
+  _tapDebugRing.push(entry);
+  if (_tapDebugRing.length > 5) _tapDebugRing.shift();
+}
+
+function buildTapDebugSnapshotJson() {
+  const docEl = document.documentElement;
+  const bodyEl = document.body;
+  const activeViewEl = document.querySelector('section.view.active');
+  const activeVaultTab = document.querySelector('.vault-subtab-btn.active, [data-vault-tab].active');
+  const vv = window.visualViewport;
+  const scrollX = Math.round(window.scrollX || window.pageXOffset || 0);
+  const scrollY = Math.round(window.scrollY || window.pageYOffset || 0);
+  const bodyRectTop = bodyEl ? Math.round(bodyEl.getBoundingClientRect().top) : 0;
+  const htmlCs = docEl ? getComputedStyle(docEl) : null;
+  const bodyCs = bodyEl ? getComputedStyle(bodyEl) : null;
+  const pickStyle = (cs) => cs ? {
+    pos: cs.position,
+    top: cs.top,
+    ov: cs.overflow,
+    ovX: cs.overflowX,
+    ovY: cs.overflowY,
+    h: cs.height
+  } : null;
+
+  const openOverlays = [];
+  document.querySelectorAll('.modal-backdrop.open, .lightbox-backdrop.open, .inpaint-fs-modal.open, .liquify_modal.open, .beauty_presetModal.open, #toast.show, [id*="loading" i], [id*="overlay" i]').forEach(el => {
+    if (el.id === TAP_DEBUG_BTN_ID) return;
+    const cs = getComputedStyle(el);
+    if (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.01) {
+      openOverlays.push(_tapDebugDescribeEl(el));
+    }
+  });
+
+  const riskyLayers = [];
+  const allEls = document.querySelectorAll('body *');
+  for (let i = 0; i < allEls.length && riskyLayers.length < 15; i++) {
+    const el = allEls[i];
+    if (!el || el.id === TAP_DEBUG_BTN_ID) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) continue;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+    const flags = [];
+    if (cs.position === 'sticky') flags.push('sticky');
+    if (cs.transform && cs.transform !== 'none') flags.push('transform:' + cs.transform.slice(0, 28));
+    if (cs.willChange && cs.willChange !== 'auto') flags.push('willChange:' + cs.willChange);
+    const bf = cs.backdropFilter || cs.webkitBackdropFilter || 'none';
+    if (bf && bf !== 'none') flags.push('backdrop:' + bf.slice(0, 24));
+    if (cs.contentVisibility && cs.contentVisibility !== 'visible') flags.push('cv:' + cs.contentVisibility);
+    if (cs.contain && cs.contain !== 'none') flags.push('contain:' + cs.contain);
+    if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2 && cs.overflowX !== 'auto' && cs.overflowX !== 'scroll') {
+      flags.push('ovfX:+' + (el.scrollWidth - el.clientWidth));
+    }
+    if (flags.length > 0) {
+      riskyLayers.push({ sel: _tapDebugDescribeEl(el), flags });
+    }
+  }
+
+  const uaShort = String(navigator.userAgent || '').replace(/Mozilla\/5\.0\s*/i, '').slice(0, 96);
+  const payload = {
+    v: 1,
+    ts: new Date().toISOString(),
+    env: {
+      appView: activeViewEl ? activeViewEl.id : '',
+      vaultSubTab: (typeof appState !== 'undefined' && appState?.vaultSubTab) ? appState.vaultSubTab : (activeVaultTab ? (activeVaultTab.dataset.vaultTab || activeVaultTab.textContent.trim().slice(0, 16)) : ''),
+      dpr: Number((window.devicePixelRatio || 1).toFixed(2)),
+      ua: uaShort
+    },
+    vp: {
+      innerW: window.innerWidth,
+      innerH: window.innerHeight,
+      docClientW: docEl ? docEl.clientWidth : 0,
+      docClientH: docEl ? docEl.clientHeight : 0,
+      docScrollW: docEl ? docEl.scrollWidth : 0,
+      docScrollH: docEl ? docEl.scrollHeight : 0,
+      overflowX: (docEl ? docEl.scrollWidth : 0) - window.innerWidth,
+      scrollX,
+      scrollY,
+      vv: vv ? {
+        w: Math.round(vv.width),
+        h: Math.round(vv.height),
+        ox: Math.round(vv.offsetLeft),
+        oy: Math.round(vv.offsetTop),
+        px: Math.round(vv.pageLeft),
+        py: Math.round(vv.pageTop),
+        scale: Number((vv.scale || 1).toFixed(3))
+      } : null,
+      bodyRectTop,
+      bodyOffsetGap: Math.round(bodyRectTop + scrollY)
+    },
+    lock: {
+      html: pickStyle(htmlCs),
+      body: pickStyle(bodyCs),
+      bodyClass: bodyEl ? bodyEl.className : '',
+      htmlClass: docEl ? docEl.className : '',
+      openOverlays: openOverlays.slice(0, 10)
+    },
+    riskyLayers,
+    taps: _tapDebugRing.slice(-5)
+  };
+  return JSON.stringify(payload);
+}
+
+async function copyTapDebugSnapshot() {
+  const jsonStr = buildTapDebugSnapshotJson();
+  let copied = false;
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(jsonStr);
+      copied = true;
+    }
+  } catch (_) {}
+  if (!copied) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = jsonStr;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, jsonStr.length);
+      copied = document.execCommand('copy');
+      ta.remove();
+    } catch (_) {}
+  }
+  if (copied) {
+    showToast('📋 診断ログをコピーしました');
+  } else {
+    showToast('クリップボードへのコピーに失敗しました', true);
+  }
+}
+
+function setTapDebugModeEnabled(enabled) {
+  const on = !!enabled;
+  _tapDebugEnabled = on;
+  const toggleEl = document.getElementById('tapDebugModeToggle');
+  if (toggleEl) toggleEl.checked = on;
+
+  const existingBtn = document.getElementById(TAP_DEBUG_BTN_ID);
+  if (!on) {
+    if (existingBtn) existingBtn.remove();
+    document.removeEventListener('pointerdown', _tapDebugOnEvent, { capture: true });
+    document.removeEventListener('click', _tapDebugOnEvent, { capture: true });
+    _tapDebugRing = [];
+    _tapDebugLastDown = null;
+    return;
+  }
+
+  if (!existingBtn && document.body) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = TAP_DEBUG_BTN_ID;
+    btn.textContent = '🐞 診断コピー';
+    btn.title = 'タップズレ診断ログ（JSON）をクリップボードにコピー';
+    btn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      copyTapDebugSnapshot();
+    });
+    document.body.appendChild(btn);
+  }
+  document.removeEventListener('pointerdown', _tapDebugOnEvent, { capture: true });
+  document.removeEventListener('click', _tapDebugOnEvent, { capture: true });
+  document.addEventListener('pointerdown', _tapDebugOnEvent, { passive: true, capture: true });
+  document.addEventListener('click', _tapDebugOnEvent, { passive: true, capture: true });
+}
+
+function toggleTapDebugMode(checked) {
+  const on = !!checked;
+  try {
+    localStorage.setItem(TAP_DEBUG_LS_KEY, on ? '1' : '0');
+  } catch (_) {}
+  setTapDebugModeEnabled(on);
+  showToast(on ? '🐞 タップズレ診断モードをONにしました' : 'タップズレ診断モードをOFFにしました（常駐ゼロ）');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  let savedOn = false;
+  try {
+    savedOn = localStorage.getItem(TAP_DEBUG_LS_KEY) === '1';
+  } catch (_) {}
+  const toggleEl = document.getElementById('tapDebugModeToggle');
+  if (toggleEl) toggleEl.checked = savedOn;
+  if (savedOn) {
+    setTapDebugModeEnabled(true);
+  }
+});
+
 
 
 /* ==================== UPGRADE: PARTS VAULT AI CLEANUP, BULK DELETE & SIMILAR GUARD ==================== */
