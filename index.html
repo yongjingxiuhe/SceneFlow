@@ -30,13 +30,17 @@
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body {
+  html {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+  }
+  body {
     margin: 0; padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
     background: var(--bg);
     color: var(--text);
-    min-height: 100vh;
-    overflow-x: clip;
+    min-height: 100%;
   }
 
   /* Header */
@@ -47,7 +51,7 @@
     border-bottom: 1px solid var(--border);
     height: var(--header-h);
     display: flex; align-items: center; justify-content: space-between;
-    padding: 0 12px; gap: 8px; width: 100%; max-width: 100vw;
+    padding: 0 12px; gap: 8px; width: 100%; max-width: 100%;
   }
   .header-left { display: flex; align-items: center; min-width: 0; flex-shrink: 1; }
   .brand {
@@ -87,10 +91,11 @@
     max-width: 1240px; margin: 0 auto;
     padding: 12px 12px calc(var(--nav-h) + 24px);
     width: 100%;
+    overflow-x: clip;
   }
-  .view { display: none; animation: fadeIn 0.18s ease; }
+  .view { display: none; animation: fadeIn 0.16s ease; overflow-x: clip; }
   .view.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
   /* Toolbar / Filter */
   .toolbar {
@@ -2232,6 +2237,7 @@
   .btn-gen-primary {
     width: 100%;
     min-height: 52px;
+    touch-action: manipulation;
     padding: 8px 14px;
     display: flex;
     flex-direction: column;
@@ -2867,6 +2873,7 @@
     }
     .gen-mode-tabs button {
       border: none; background: transparent; color: var(--text-muted);
+      touch-action: manipulation;
       font-size: 0.74rem; font-weight: 700; padding: 7px 8px;
       border-radius: 7px; cursor: pointer; transition: all 0.16s ease;
       display: flex; align-items: center; justify-content: center; gap: 4px;
@@ -10978,9 +10985,9 @@ textarea.input-field {
 }
 
 /* ===== Global Modal Scroll Lock & Overscroll Containment ===== */
-html.modal-scroll-locked,
-body.modal-scroll-locked {
-  overscroll-behavior: none !important;
+html.modal-scroll-locked {
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 .modal-backdrop,
 .lightbox-backdrop,
@@ -13470,6 +13477,134 @@ body.modal-scroll-locked {
 .scene-card button {
   touch-action: manipulation;
 }
+
+/* ===== v5: Slim 1-Row 3-Tab Vault Header & Compact Action Bars ===== */
+.vault-unified-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  min-height: 38px;
+  box-sizing: border-box;
+}
+.vault-unified-tab-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 7px;
+  padding: 6px 4px;
+  min-height: 32px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  touch-action: manipulation;
+  min-width: 0;
+}
+.vault-unified-tab-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+}
+.vault-unified-tab-btn.active {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.24), rgba(6, 182, 212, 0.18));
+  color: #f8fafc;
+  border-color: rgba(96, 165, 250, 0.48);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+.vault-unified-tab-count {
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+.vault-slim-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-bottom: 6px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.vault-slim-action-row.parts-slim-row {
+  justify-content: space-between;
+}
+.vault-slim-action-row .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+.parts-slim-row-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+#view-vault .vault-toolbar,
+#view-vault .tpl-toolbar {
+  margin-bottom: 8px;
+  gap: 6px;
+}
+#view-vault .vault-gen-panel {
+  margin-bottom: 8px;
+}
+#view-vault .vault-auto-decompose-bar {
+  margin-bottom: 8px;
+}
+@media (max-width: 420px) {
+  .vault-unified-tab-btn {
+    font-size: 0.7rem;
+    padding: 5px 2px;
+    gap: 2px;
+  }
+  .vault-unified-tab-count {
+    font-size: 0.64rem;
+  }
+}
+
+/* ===== v5: Bulk Save Decomposed Parts Buttons ===== */
+.vault-card-dec-bulk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 2px 2px 4px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+.vault-card-dec-bulk-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+.btn-bulk-parts-save {
+  white-space: nowrap;
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+.btn-bulk-parts-save.is-all-saved,
+.btn-bulk-parts-save:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+.tpl-harvest-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
 </style>
 </head>
 <body>
@@ -13503,37 +13638,26 @@ body.modal-scroll-locked {
 <main>
   <!-- ==================== VIEW 0: PROMPT VAULT ==================== -->
   <section id="view-vault" class="view">
-    <div id="vaultSubTabs" class="vault-subtabs" role="tablist" aria-label="保管庫切替">
-      <button type="button" class="vault-subtab-btn active" data-vsub="my" role="tab" aria-selected="true" onclick="switchVaultSubTab('my')">
-        <span>📚 マイ保管庫</span>
-        <span id="vaultSubCountMy" class="vault-subtab-count">0</span>
+    <div id="vaultUnifiedTabs" class="vault-unified-tabs" role="tablist" aria-label="保管庫切替">
+      <button type="button" class="vault-unified-tab-btn active" data-vtab="prompts" role="tab" aria-selected="true" onclick="switchVaultTopTab('prompts')">
+        <span>📄 プロンプト</span>
+        <span class="vault-unified-tab-count">(<span id="vaultModePromptCount">0</span>)</span>
       </button>
-      <button type="button" class="vault-subtab-btn" data-vsub="templates" role="tab" aria-selected="false" onclick="switchVaultSubTab('templates')">
-        <span>📋 テンプレート</span>
-        <span id="vaultSubCountTpl" class="vault-subtab-count">60</span>
+      <button type="button" class="vault-unified-tab-btn" data-vtab="parts" role="tab" aria-selected="false" onclick="switchVaultTopTab('parts')">
+        <span>🧩 パーツ</span>
+        <span class="vault-unified-tab-count">(<span id="vaultModePartsCount">0</span>)</span>
+      </button>
+      <button type="button" class="vault-unified-tab-btn" data-vtab="templates" role="tab" aria-selected="false" onclick="switchVaultTopTab('templates')">
+        <span>📋 テンプレ</span>
+        <span class="vault-unified-tab-count">(<span id="vaultSubCountTpl">60</span>)</span>
       </button>
     </div>
 
-    <!-- PANE 1: MY VAULT (EXISTING) -->
+    <!-- PANE 1: MY VAULT (PROMPTS + PARTS) -->
     <div id="vaultMyPane" class="vault-pane active">
-      <div id="vaultModeSeg" class="vault-mode-seg" role="tablist" aria-label="マイ保管庫モード切替">
-        <button type="button" class="vault-mode-seg-btn active" data-vmode="prompts" role="tab" aria-selected="true" onclick="switchVaultMyMode('prompts')">
-          <span>📄 プロンプト</span>
-          <span id="vaultModePromptCount" class="vault-mode-seg-count">0件</span>
-        </button>
-        <button type="button" class="vault-mode-seg-btn" data-vmode="parts" role="tab" aria-selected="false" onclick="switchVaultMyMode('parts')">
-          <span>🧩 パーツ庫</span>
-          <span id="vaultModePartsCount" class="vault-mode-seg-count">0件</span>
-        </button>
-      </div>
-
       <div id="vaultPromptsSubPane" class="vault-mode-pane active">
-      <div class="vault-header-row">
-        <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-          <h2 style="margin:0; font-size:1.02rem; font-weight:800;">📚 プロンプト保管庫（ライブラリ）</h2>
-          <span id="vaultCountBadge" class="meta-badge">0件</span>
-        </div>
-        <button type="button" class="btn btn-primary btn-sm" onclick="openPromptVaultModal(null)">＋ 新規プロンプトを登録</button>
+      <div class="vault-slim-action-row">
+        <button type="button" class="btn btn-primary btn-xs" onclick="openPromptVaultModal(null)">＋ 新規プロンプトを登録</button>
       </div>
 
       <!-- Collapsible Prompt Generator -->
@@ -13628,16 +13752,12 @@ body.modal-scroll-locked {
       </div>
 
       <div id="vaultPartsSubPane" class="vault-mode-pane">
-        <div class="vault-header-row parts-vault-header-row">
-          <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-            <h2 style="margin:0; font-size:1.02rem; font-weight:800;">🧩 パーツ庫（再利用パーツ）</h2>
-            <span id="partsVaultCountBadge" class="meta-badge">0件</span>
-          </div>
-          <div class="parts-vault-header-actions">
+        <div class="vault-slim-action-row parts-slim-row">
+          <div class="parts-slim-row-left">
             <button type="button" class="btn btn-outline btn-xs" onclick="openPartsAiCleanupModal()">🧹 AI整理</button>
-            <button type="button" id="partsVaultSelectModeBtn" class="btn btn-outline btn-xs" onclick="togglePartsVaultSelectMode()">☑️ 選択削除</button>
-            <button type="button" class="btn btn-primary btn-xs" onclick="openPartsVaultEditModal(null)">＋ 新規パーツ登録</button>
+            <button type="button" id="partsVaultSelectModeBtn" class="btn btn-outline btn-xs" onclick="togglePartsVaultSelectMode()">☑️ 選択</button>
           </div>
+          <button type="button" class="btn btn-primary btn-xs" onclick="openPartsVaultEditModal(null)">＋ 新規登録</button>
         </div>
         <div id="partsVaultUndoBanner" class="parts-undo-banner" style="display:none;"></div>
         <div class="vault-toolbar">
@@ -14121,6 +14241,7 @@ body.modal-scroll-locked {
                     <span class="prompt-sub-title">➖ 不要な要素を引き算（AI選択＆UIオプション）<span id="promptSubCountBadge" class="prompt-sub-count">0件</span></span>
                     <div class="prompt-sub-head-actions">
                       <button type="button" id="addStudioPartFromVaultBtn" class="btn btn-secondary btn-xs" onclick="openPartsVaultPicker('add_to_studio')" title="パーツ庫から英語パーツを選んで即追加（API待機なし）">＋ 🧩 パーツ追加</button>
+                      <button type="button" id="bulkSaveStudioPartsBtn" class="btn btn-outline btn-xs btn-bulk-parts-save" onclick="bulkSaveStudioPartsToVault()" style="display:none;" title="有効な未保管の分解パーツをまとめてパーツ庫へ保管（既存・類似は自動スキップ）">💾 一括保管 (0)</button>
                       <button type="button" id="reconcileStudioPartsBtn" class="btn btn-outline btn-xs" onclick="reconcileStudioPartsWithGemini(this)" style="display:none;" title="手動実行：ベース本文とONパーツ間の古い描写・矛盾をGemini 1回で自然に馴染ませる">✨ 矛盾を馴染ませる</button>
                       <button type="button" id="excludeAllUiOptionsBtn" class="btn btn-outline btn-xs" onclick="excludeAllUiOptionsFromSubtraction()" style="display:none;" title="チップ・表現モード・スタイルタグ・補正などのUIオプションをまとめて除外し、ベース本文（＋ONの分解パーツ）のみにする">🧹 UIオプションを全除外（ベースのみ）</button>
                       <button type="button" id="resetPromptSubtractionBtn" class="btn btn-outline btn-xs" onclick="resetPromptSubtraction()" style="display:none;" title="除外した要素をすべて元に戻す">↺ 引き算をリセット</button>
@@ -16954,8 +17075,11 @@ body.modal-scroll-locked {
 
     <div id="tplHarvestBox" class="tpl-harvest-box" style="display:none;">
       <div class="tpl-harvest-head">
-        <span>🧩 収穫したパーツ（1タップでパーツ庫へ保存）</span>
-        <button type="button" class="btn btn-outline btn-xs" onclick="closeTemplateHarvestBox()">閉じる</button>
+        <span>🧩 収穫したパーツ</span>
+        <div class="tpl-harvest-head-actions">
+          <button type="button" id="tplHarvestBulkSaveBtn" class="btn btn-primary btn-xs btn-bulk-parts-save" onclick="bulkSaveTemplateHarvestPartsToVault()" title="未保管の収穫パーツをまとめてパーツ庫へ保管（既存・類似は自動スキップ）">💾 まとめてパーツ庫へ保管 (0)</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="closeTemplateHarvestBox()">閉じる</button>
+        </div>
       </div>
       <div id="tplHarvestList" class="tpl-harvest-list"></div>
     </div>
@@ -24064,26 +24188,12 @@ function harvestCheckedImg2PromptParts() {
     showToast('保管するパーツにチェックを入れてください', true);
     return;
   }
-  let savedCount = 0;
-  let dupCount = 0;
-  checked.forEach(p => {
-    const r = savePartToPartsVault({
-      categoryJa: p.categoryJa || 'その他',
-      summaryJa: p.summaryJa || p.categoryJa || '抽出パーツ',
-      detailJa: p.detailJa || p.summaryJa || '',
-      textEn: p.textEn || '',
-      tags: ['逆算'],
-      sourceTitle: `画像分析: ${res.titleJa || '参考画像'}`
-    }, { silent: true, skipSimilarCheck: true });
-    if (r && r.saved) savedCount++;
-    else if (r && r.reason === 'duplicate') dupCount++;
-  });
+  saveDecomposedPartsBulkToVault(
+    checked,
+    `画像分析: ${res.titleJa || '参考画像'}`,
+    { tags: ['逆算'] }
+  );
   renderImg2PromptPartsList();
-  if (savedCount > 0) {
-    showToast(`🧩 ${savedCount}件のパーツをパーツ庫へ保管しました${dupCount ? `（重複スキップ ${dupCount}件）` : ''}`);
-  } else if (dupCount > 0) {
-    showToast(`選択された${dupCount}件はすでにパーツ庫に登録済みです`);
-  }
 }
 
 function applyImg2PromptToStudio(withSettings = true) {
@@ -26777,6 +26887,8 @@ function renderPromptSubtractionPanel(partsResult = null) {
     if (resetBtn) resetBtn.style.display = 'none';
     if (exclUiBtn) exclUiBtn.style.display = 'none';
     if (reconcileBtn) reconcileBtn.style.display = 'none';
+    const bulkSaveStudioBtn = document.getElementById('bulkSaveStudioPartsBtn');
+    if (bulkSaveStudioBtn) bulkSaveStudioBtn.style.display = 'none';
     listEl.innerHTML = `<div class="prompt-sub-empty">📄「英語欄の本文のみ送信」モード中のため、AI補完パーツ・チップ・表現モード・補正はスキップされています。<br><button type="button" class="btn btn-outline btn-xs" style="margin-top:6px;" onclick="setEnglishPromptComposeMode('compose')">🎛️ パーツ＋UI合成モードへ切替</button></div>`;
     return;
   }
@@ -26795,9 +26907,24 @@ function renderPromptSubtractionPanel(partsResult = null) {
   if (exclUiBtn) {
     exclUiBtn.style.display = activeUiCount > 0 ? 'inline-flex' : 'none';
   }
-  const activeAiEnhCount = items.filter(p => p.enabled && p.category === 'ai_enh').length;
+  const activeAiEnhItems = items.filter(p => p.enabled && p.category === 'ai_enh' && p.textEn);
+  const activeAiEnhCount = activeAiEnhItems.length;
   if (reconcileBtn) {
     reconcileBtn.style.display = activeAiEnhCount > 0 ? 'inline-flex' : 'none';
+  }
+  const bulkSaveStudioBtn = document.getElementById('bulkSaveStudioPartsBtn');
+  if (bulkSaveStudioBtn) {
+    if (activeAiEnhCount > 0) {
+      const st = typeof countUnsavedDecomposedParts === 'function'
+        ? countUnsavedDecomposedParts(activeAiEnhItems)
+        : { total: activeAiEnhCount, unsaved: activeAiEnhCount };
+      bulkSaveStudioBtn.style.display = 'inline-flex';
+      bulkSaveStudioBtn.disabled = st.unsaved === 0;
+      bulkSaveStudioBtn.classList.toggle('is-all-saved', st.unsaved === 0);
+      bulkSaveStudioBtn.textContent = st.unsaved > 0 ? `💾 一括保管 (${st.unsaved})` : '✓ 全保管済';
+    } else {
+      bulkSaveStudioBtn.style.display = 'none';
+    }
   }
 
   if (!items.length) {
@@ -35690,6 +35817,17 @@ function renderPromptVault() {
             <div class="vault-card-dec-base-en">${escapeHtml(item.decomposed.baseEnglish || '')}</div>
             ${item.decomposed.baseJapanese ? `<div class="vault-card-dec-base-ja">🇯🇵 ${escapeHtml(item.decomposed.baseJapanese)}</div>` : ''}
           </div>
+          ${(() => {
+            const enhList = item.decomposed.enhancements || [];
+            if (!enhList.length) return '';
+            const st = typeof countUnsavedDecomposedParts === 'function'
+              ? countUnsavedDecomposedParts(enhList, { includeDisabled: true })
+              : { total: enhList.length, unsaved: enhList.length };
+            return `<div class="vault-card-dec-bulk-bar">
+              <span class="vault-card-dec-bulk-label">🧩 分解パーツ (${enhList.length}件)</span>
+              <button type="button" class="btn ${st.unsaved > 0 ? 'btn-secondary' : 'btn-outline'} btn-xs btn-bulk-parts-save ${st.unsaved === 0 ? 'is-all-saved' : ''}" ${st.unsaved === 0 ? 'disabled' : ''} onclick="bulkSaveVaultCardPartsToVault('${escapeAttr(item.id)}')" title="未保管のパーツをまとめてパーツ庫へ保管（既存・類似は自動スキップ）">${st.unsaved > 0 ? `💾 未保管を一括保管 (${st.unsaved})` : '✓ 全保管済'}</button>
+            </div>`;
+          })()}
           <div class="vault-card-dec-parts-list">
             ${(item.decomposed.enhancements || []).map((ep, pIdx) => {
               const saved = typeof isDuplicatePartInVault === 'function' && isDuplicatePartInVault(ep.textEn);
@@ -37305,7 +37443,7 @@ function switchView(viewName, opts = {}) {
   if (!['studio', 'editor', 'vault', 'gallery', 'settings'].includes(viewName)) viewName = 'studio';
   const prevView = appState.view;
   if (!opts.fromBack && !opts.skipHistory && prevView && prevView !== viewName) {
-    const curSub = (typeof tplLibraryState !== 'undefined' && tplLibraryState?.subTab) ? tplLibraryState.subTab : 'my';
+    const curSub = (typeof getCurrentVaultTopTab === 'function') ? getCurrentVaultTopTab() : ((typeof tplLibraryState !== 'undefined' && tplLibraryState?.subTab) ? tplLibraryState.subTab : 'prompts');
     pushNavHistoryEntry({ view: prevView, vaultSubTab: curSub });
   }
   appState.view = viewName;
@@ -45660,26 +45798,75 @@ const tplLibraryState = {
   isOptimizing: false
 };
 
-function switchVaultSubTab(tab, opts = {}) {
-  const target = tab === 'templates' ? 'templates' : 'my';
-  const prevSub = tplLibraryState.subTab || 'my';
-  if (!opts.fromBack && !opts.skipHistory && appState.view === 'vault' && prevSub !== target) {
-    pushNavHistoryEntry({ view: 'vault', vaultSubTab: prevSub });
-  }
-  tplLibraryState.subTab = target;
-  document.querySelectorAll('#vaultSubTabs .vault-subtab-btn').forEach(btn => {
-    const isActive = btn.dataset.vsub === target;
+function getCurrentVaultTopTab() {
+  if (tplLibraryState && tplLibraryState.subTab === 'templates') return 'templates';
+  return appState.vaultMyMode === 'parts' ? 'parts' : 'prompts';
+}
+
+function syncVaultUnifiedTabButtons(activeTab) {
+  document.querySelectorAll('#vaultUnifiedTabs .vault-unified-tab-btn').forEach(btn => {
+    const isActive = btn.dataset.vtab === activeTab;
     btn.classList.toggle('active', isActive);
     btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
   });
+}
+
+function switchVaultTopTab(tab, opts = {}) {
+  const normalized = (tab === 'templates' || tab === 'parts') ? tab : 'prompts';
+  const prevTop = getCurrentVaultTopTab();
+  if (!opts.fromBack && !opts.skipHistory && appState.view === 'vault' && prevTop !== normalized) {
+    pushNavHistoryEntry({ view: 'vault', vaultSubTab: prevTop });
+  }
   const myPane = document.getElementById('vaultMyPane');
   const tplPane = document.getElementById('vaultTemplatesPane');
-  if (myPane) myPane.classList.toggle('active', target === 'my');
-  if (tplPane) tplPane.classList.toggle('active', target === 'templates');
-  if (target === 'templates') {
+  const pPane = document.getElementById('vaultPromptsSubPane');
+  const mPane = document.getElementById('vaultPartsSubPane');
+
+  if (normalized === 'templates') {
+    tplLibraryState.subTab = 'templates';
+    if (typeof _partsVaultSelectMode !== 'undefined' && _partsVaultSelectMode) {
+      _partsVaultSelectMode = false;
+      if (typeof _partsVaultSelectedIds !== 'undefined') _partsVaultSelectedIds.clear();
+      if (typeof syncPartsVaultBulkBarUI === 'function') syncPartsVaultBulkBarUI();
+    }
+    if (myPane) myPane.classList.remove('active');
+    if (tplPane) tplPane.classList.add('active');
+    syncVaultUnifiedTabButtons('templates');
+    if (typeof updateVaultModeCounts === 'function') updateVaultModeCounts();
     renderTemplateLibrary();
+    return;
+  }
+
+  tplLibraryState.subTab = 'my';
+  appState.vaultMyMode = normalized;
+  if (normalized !== 'parts' && typeof _partsVaultSelectMode !== 'undefined' && _partsVaultSelectMode) {
+    _partsVaultSelectMode = false;
+    if (typeof _partsVaultSelectedIds !== 'undefined') _partsVaultSelectedIds.clear();
+  }
+  if (myPane) myPane.classList.add('active');
+  if (tplPane) tplPane.classList.remove('active');
+  if (pPane) pPane.classList.toggle('active', normalized === 'prompts');
+  if (mPane) mPane.classList.toggle('active', normalized === 'parts');
+  syncVaultUnifiedTabButtons(normalized);
+  if (typeof updateVaultModeCounts === 'function') updateVaultModeCounts();
+  if (normalized === 'parts') {
+    if (typeof renderPartsVault === 'function') renderPartsVault();
   } else {
+    if (typeof syncPartsVaultBulkBarUI === 'function') syncPartsVaultBulkBarUI();
     renderPromptVault();
+  }
+}
+
+function switchVaultSubTab(tab, opts = {}) {
+  if (tab === 'templates') {
+    switchVaultTopTab('templates', opts);
+  } else if (tab === 'parts') {
+    switchVaultTopTab('parts', opts);
+  } else if (tab === 'prompts') {
+    switchVaultTopTab('prompts', opts);
+  } else {
+    // 'my' -> preserve current vaultMyMode ('prompts' or 'parts')
+    switchVaultTopTab(appState.vaultMyMode === 'parts' ? 'parts' : 'prompts', opts);
   }
 }
 
@@ -45941,6 +46128,17 @@ function renderTemplateHarvestList() {
     return;
   }
   box.style.display = 'block';
+  const bulkBtn = document.getElementById('tplHarvestBulkSaveBtn');
+  if (bulkBtn) {
+    const st = typeof countUnsavedDecomposedParts === 'function'
+      ? countUnsavedDecomposedParts(parts, { includeDisabled: true })
+      : { total: parts.length, unsaved: parts.length };
+    bulkBtn.disabled = st.unsaved === 0;
+    bulkBtn.classList.toggle('is-all-saved', st.unsaved === 0);
+    bulkBtn.classList.toggle('btn-primary', st.unsaved > 0);
+    bulkBtn.classList.toggle('btn-outline', st.unsaved === 0);
+    bulkBtn.textContent = st.unsaved > 0 ? `💾 まとめてパーツ庫へ保管 (${st.unsaved})` : '✓ 全保管済';
+  }
   listEl.innerHTML = parts.map((p, idx) => {
     const alreadySaved = (typeof isDuplicatePartInVault === 'function') && isDuplicatePartInVault(p.textEn);
     const cat = (typeof mapToStandardPartCategory === 'function') ? mapToStandardPartCategory(p.categoryJa) : (p.categoryJa || 'その他');
@@ -58111,31 +58309,57 @@ const _modalScrollLockState = {
   openCount: 0
 };
 
+function hasResidualModalLockStyles() {
+  const htmlEl = document.documentElement;
+  const bodyEl = document.body;
+  if (!htmlEl || !bodyEl) return false;
+  return (
+    htmlEl.classList.contains('modal-scroll-locked') ||
+    bodyEl.classList.contains('modal-scroll-locked') ||
+    !!htmlEl.style.overflow ||
+    !!bodyEl.style.overflow ||
+    !!bodyEl.style.position ||
+    !!bodyEl.style.top ||
+    !!bodyEl.style.height ||
+    !!bodyEl.style.transform ||
+    !!bodyEl.style.pointerEvents
+  );
+}
+
 function resetBodyModalLockStyles() {
-  document.documentElement.classList.remove('modal-scroll-locked');
-  document.body.classList.remove('modal-scroll-locked');
-  document.documentElement.style.overflow = '';
-  document.body.style.position = '';
-  document.body.style.top = '';
-  document.body.style.left = '';
-  document.body.style.right = '';
-  document.body.style.width = '';
-  document.body.style.height = '';
-  document.body.style.transform = '';
-  document.body.style.overflow = '';
-  document.body.style.pointerEvents = '';
+  const htmlEl = document.documentElement;
+  const bodyEl = document.body;
+  if (!htmlEl || !bodyEl) return;
+  htmlEl.classList.remove('modal-scroll-locked');
+  bodyEl.classList.remove('modal-scroll-locked');
+  if (htmlEl.style.overflow) htmlEl.style.overflow = '';
+  if (bodyEl.style.position) bodyEl.style.position = '';
+  if (bodyEl.style.top) bodyEl.style.top = '';
+  if (bodyEl.style.left) bodyEl.style.left = '';
+  if (bodyEl.style.right) bodyEl.style.right = '';
+  if (bodyEl.style.width) bodyEl.style.width = '';
+  if (bodyEl.style.height) bodyEl.style.height = '';
+  if (bodyEl.style.transform) bodyEl.style.transform = '';
+  if (bodyEl.style.overflow) bodyEl.style.overflow = '';
+  if (bodyEl.style.pointerEvents) bodyEl.style.pointerEvents = '';
 }
 
 function forceCloseAllModalsAndUnlock() {
+  const openEls = document.querySelectorAll(MODAL_SCROLL_LOCK_SELECTOR);
+  const hadOpen = openEls.length > 0;
+  const needsUnlock = hadOpen || _modalScrollLockState.locked || hasResidualModalLockStyles();
+  if (!needsUnlock) return;
   try {
-    document.querySelectorAll(MODAL_SCROLL_LOCK_SELECTOR).forEach(el => {
-      el.classList.remove('open');
-    });
-    if (typeof revokeDetailModalObjectUrl === 'function') revokeDetailModalObjectUrl();
-    const detailImgEl = document.getElementById('detailImg');
-    if (detailImgEl) detailImgEl.src = '';
-    if (typeof appState !== 'undefined' && appState) {
-      appState.detailSceneId = null;
+    if (hadOpen) {
+      openEls.forEach(el => {
+        el.classList.remove('open');
+      });
+      if (typeof revokeDetailModalObjectUrl === 'function') revokeDetailModalObjectUrl();
+      const detailImgEl = document.getElementById('detailImg');
+      if (detailImgEl) detailImgEl.src = '';
+      if (typeof appState !== 'undefined' && appState) {
+        appState.detailSceneId = null;
+      }
     }
   } catch (err) {
     console.warn('forceCloseAllModalsAndUnlock warning:', err);
@@ -58154,19 +58378,16 @@ function syncModalScrollLock() {
   if (openCount > 0) {
     if (!_modalScrollLockState.locked) {
       _modalScrollLockState.locked = true;
-      // Safe scroll lock without body position:fixed/top:-Ypx (prevents Android Chrome touch hit-test coordinate desync)
+      // Lock root scroll via html class ONLY (never dual html+body overflow:hidden or body position:fixed)
       document.documentElement.classList.add('modal-scroll-locked');
-      document.body.classList.add('modal-scroll-locked');
-      document.documentElement.style.overflow = 'hidden';
-      document.body.style.overflow = 'hidden';
-      document.body.style.position = '';
-      document.body.style.top = '';
     }
     return openCount;
   }
 
-  _modalScrollLockState.locked = false;
-  resetBodyModalLockStyles();
+  if (_modalScrollLockState.locked || hasResidualModalLockStyles()) {
+    _modalScrollLockState.locked = false;
+    resetBodyModalLockStyles();
+  }
   return 0;
 }
 
@@ -58878,36 +59099,21 @@ function isDuplicatePartInVault(textEn, excludeId = null) {
 function updateVaultModeCounts() {
   const pCount = (appState.promptVault || []).length;
   const partsCount = (appState.promptPartsVault || []).length;
+  const tplCount = typeof BUILTIN_PROMPT_TEMPLATES !== 'undefined' ? BUILTIN_PROMPT_TEMPLATES.length : 0;
   const pEl = document.getElementById('vaultModePromptCount');
   const mEl = document.getElementById('vaultModePartsCount');
+  const tEl = document.getElementById('vaultSubCountTpl');
   const pbEl = document.getElementById('partsVaultCountBadge');
-  if (pEl) pEl.textContent = `${pCount}件`;
-  if (mEl) mEl.textContent = `${partsCount}件`;
+  if (pEl) pEl.textContent = String(pCount);
+  if (mEl) mEl.textContent = String(partsCount);
+  if (tEl && tplCount > 0) tEl.textContent = String(tplCount);
   if (pbEl) pbEl.textContent = `${partsCount}件`;
 }
 
-function switchVaultMyMode(mode) {
+function switchVaultMyMode(mode, opts = {}) {
   const target = mode === 'parts' ? 'parts' : 'prompts';
-  appState.vaultMyMode = target;
-  if (target !== 'parts' && _partsVaultSelectMode) {
-    _partsVaultSelectMode = false;
-    _partsVaultSelectedIds.clear();
-  }
-  document.querySelectorAll('#vaultModeSeg .vault-mode-seg-btn').forEach(btn => {
-    const active = btn.dataset.vmode === target;
-    btn.classList.toggle('active', active);
-    btn.setAttribute('aria-selected', active ? 'true' : 'false');
-  });
-  const pPane = document.getElementById('vaultPromptsSubPane');
-  const mPane = document.getElementById('vaultPartsSubPane');
-  if (pPane) pPane.classList.toggle('active', target === 'prompts');
-  if (mPane) mPane.classList.toggle('active', target === 'parts');
-  updateVaultModeCounts();
-  if (target === 'parts') {
-    renderPartsVault();
-  } else {
-    syncPartsVaultBulkBarUI();
-    renderPromptVault();
+  if (typeof switchVaultTopTab === 'function') {
+    switchVaultTopTab(target, opts);
   }
 }
 
@@ -59050,6 +59256,159 @@ function savePartToPartsVault(partObj, opts = {}) {
     renderVaultModalDecomposedEditor();
   }
   return { saved: true, item: clean };
+}
+
+function countUnsavedDecomposedParts(parts, opts = {}) {
+  const arr = Array.isArray(parts) ? parts : [];
+  const includeDisabled = !!opts.includeDisabled;
+  let total = 0;
+  let unsaved = 0;
+  for (const p of arr) {
+    if (!p) continue;
+    if (!includeDisabled && p.enabled === false) continue;
+    const textEn = String(p.textEn || '').trim();
+    if (!textEn) continue;
+    total++;
+    const isExact = typeof isDuplicatePartInVault === 'function' && isDuplicatePartInVault(textEn);
+    if (!isExact) unsaved++;
+  }
+  return { total, unsaved };
+}
+
+function saveDecomposedPartsBulkToVault(parts, sourceLabel = '', opts = {}) {
+  if (!Array.isArray(appState.promptPartsVault)) loadPromptPartsVault();
+  const arr = Array.isArray(parts) ? parts : [];
+  const includeDisabled = !!opts.includeDisabled;
+  const extraTags = Array.isArray(opts.tags) ? opts.tags : [];
+  const cleanSource = String(sourceLabel || '').trim().slice(0, 80);
+
+  let added = 0;
+  let exactSkipped = 0;
+  let similarSkipped = 0;
+  const newlyAdded = [];
+
+  for (const raw of arr) {
+    if (!raw) continue;
+    if (!includeDisabled && raw.enabled === false) continue;
+    const textEn = String(raw.textEn || '').trim();
+    if (!textEn) continue;
+
+    if (typeof isDuplicatePartInVault === 'function' && isDuplicatePartInVault(textEn)) {
+      exactSkipped++;
+      continue;
+    }
+
+    if (typeof findSimilarPartInVault === 'function' && findSimilarPartInVault(textEn, null, 0.70)) {
+      similarSkipped++;
+      continue;
+    }
+
+    const cat = typeof mapToStandardPartCategory === 'function'
+      ? mapToStandardPartCategory(raw.categoryJa || 'その他', textEn)
+      : (raw.categoryJa || 'その他');
+    const clean = sanitizePromptPartItem({
+      categoryJa: cat,
+      summaryJa: raw.summaryJa || raw.labelJa || cat || 'パーツ',
+      detailJa: raw.detailJa || raw.summaryJa || raw.labelJa || '',
+      textEn,
+      tags: Array.from(new Set([...(Array.isArray(raw.tags) ? raw.tags : []), ...extraTags])),
+      sourceTitle: cleanSource || raw.sourceTitle || ''
+    });
+    if (!clean) continue;
+    appState.promptPartsVault = [clean, ...(appState.promptPartsVault || [])];
+    newlyAdded.push(clean);
+    added++;
+  }
+
+  if (added > 0) {
+    savePromptPartsVault();
+  }
+
+  if (typeof updateVaultModeCounts === 'function') updateVaultModeCounts();
+  if (typeof renderPartsVault === 'function') renderPartsVault();
+  if (typeof renderPromptVault === 'function') renderPromptVault();
+  if (typeof renderPromptSubtractionPanel === 'function') renderPromptSubtractionPanel();
+  if (typeof vaultModalDecomposedDraft !== 'undefined' && vaultModalDecomposedDraft && typeof renderVaultModalDecomposedEditor === 'function') {
+    renderVaultModalDecomposedEditor();
+  }
+  if (typeof renderTemplateHarvestList === 'function' && document.getElementById('tplHarvestBox')?.style.display !== 'none') {
+    renderTemplateHarvestList();
+  }
+  if (typeof renderImg2PromptPartsList === 'function' && typeof img2PromptState !== 'undefined' && img2PromptState?.result) {
+    renderImg2PromptPartsList();
+  }
+
+  if (!opts.silent) {
+    const totalSkipped = exactSkipped + similarSkipped;
+    const simHint = similarSkipped > 0 ? '（類似パーツは個別ボタンから上書き・追加できます）' : '';
+    if (added > 0) {
+      const skipPart = totalSkipped > 0 ? `（既存・類似 ${totalSkipped}件スキップ）` : '';
+      showToast(`🧩 ${added}件をパーツ庫へ一括保管しました${skipPart}${simHint}`);
+    } else if (similarSkipped > 0) {
+      showToast(`🧩 新規追加はありません（既存・類似 ${totalSkipped}件スキップ）${simHint}`);
+    } else if (exactSkipped > 0) {
+      showToast(`✓ 対象パーツ（${exactSkipped}件）はすでにパーツ庫へ保管済みです`);
+    } else {
+      showToast('保管対象のパーツがありません', true);
+    }
+  }
+
+  return { added, exactSkipped, similarSkipped, items: newlyAdded };
+}
+
+function bulkSaveStudioPartsToVault() {
+  const res = typeof buildPromptParts === 'function' ? buildPromptParts({ forPreview: true }) : null;
+  const aiItems = (res && Array.isArray(res.nonBaseParts))
+    ? res.nonBaseParts.filter(p => p.category === 'ai_enh' && p.enabled && p.textEn)
+    : [];
+  if (!aiItems.length) {
+    showToast('一括保管できる有効な分解パーツがありません', true);
+    return;
+  }
+  const sourceLabel = (appState.appliedVaultTitle && String(appState.appliedVaultTitle).trim())
+    ? `スタジオ: ${appState.appliedVaultTitle}`
+    : '生成スタジオ';
+  const normalizedParts = aiItems.map(p => ({
+    categoryJa: p.categoryJa || 'その他',
+    summaryJa: p.summaryJa || p.labelJa || p.categoryJa || 'パーツ',
+    detailJa: p.detailJa || p.summaryJa || '',
+    textEn: p.textEn || '',
+    enabled: true
+  }));
+  saveDecomposedPartsBulkToVault(normalizedParts, sourceLabel);
+}
+
+function bulkSaveVaultCardPartsToVault(vaultId) {
+  const item = (appState.promptVault || []).find(x => x.id === vaultId);
+  const enhs = item?.decomposed?.enhancements;
+  if (!item || !Array.isArray(enhs) || !enhs.length) {
+    showToast('保管できる分解パーツがありません', true);
+    return;
+  }
+  saveDecomposedPartsBulkToVault(enhs, item.title || '保管庫プロンプト', { includeDisabled: true });
+}
+
+function bulkSaveVaultModalPartsToVault() {
+  const enhs = vaultModalDecomposedDraft?.enhancements;
+  if (!Array.isArray(enhs) || !enhs.length) {
+    showToast('保管できる分解パーツがありません', true);
+    return;
+  }
+  const titleVal = (document.getElementById('vaultModalTitleInput')?.value || '').trim() || '保管庫プロンプト';
+  saveDecomposedPartsBulkToVault(enhs, titleVal);
+}
+
+function bulkSaveTemplateHarvestPartsToVault() {
+  const parts = Array.isArray(tplLibraryState?.harvestedParts) ? tplLibraryState.harvestedParts : [];
+  if (!parts.length) {
+    showToast('保管できる収穫パーツがありません', true);
+    return;
+  }
+  const tpl = (typeof BUILTIN_PROMPT_TEMPLATES !== 'undefined')
+    ? BUILTIN_PROMPT_TEMPLATES.find(t => t.id === tplLibraryState.activeTemplateId)
+    : null;
+  const sourceLabel = tpl ? `テンプレート: ${tpl.title}` : 'テンプレート';
+  saveDecomposedPartsBulkToVault(parts, sourceLabel, { tags: ['テンプレート'], includeDisabled: true });
 }
 
 function saveVaultCardPartToPartsVault(vaultId, partIdx) {
@@ -59492,6 +59851,13 @@ function renderVaultModalDecomposedEditor() {
       ${partsHtml}
     </div>
     <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      ${(() => {
+        if (!enhs.length) return '';
+        const st = typeof countUnsavedDecomposedParts === 'function'
+          ? countUnsavedDecomposedParts(enhs)
+          : { total: enhs.length, unsaved: enhs.length };
+        return `<button type="button" class="btn ${st.unsaved > 0 ? 'btn-primary' : 'btn-outline'} btn-xs btn-bulk-parts-save ${st.unsaved === 0 ? 'is-all-saved' : ''}" ${st.unsaved === 0 ? 'disabled' : ''} onclick="bulkSaveVaultModalPartsToVault()" title="ONの未保管パーツをまとめてパーツ庫へ保管（既存・類似は自動スキップ）">${st.unsaved > 0 ? `💾 未保管を一括保管 (${st.unsaved})` : '✓ 全保管済'}</button>`;
+      })()}
       <button type="button" class="btn btn-outline btn-xs" onclick="addManualPartInVaultModal()">＋ 新規パーツを手動追加</button>
       <button type="button" class="btn btn-outline btn-xs" onclick="openPartsVaultPicker('insert_to_vault_modal')">＋ 🧩 パーツ庫から差し込む</button>
       <button type="button" class="btn btn-secondary btn-xs" onclick="decomposeInsideVaultModal(this)">🔄 本文から再分解</button>
