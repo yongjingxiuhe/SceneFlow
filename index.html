@@ -45,7 +45,7 @@
 
   /* Header */
   header {
-    position: sticky; top: 0; z-index: 100;
+    position: relative; z-index: 100;
     background: rgba(11, 15, 25, 0.97);
     backdrop-filter: none;
     border-bottom: 1px solid var(--border);
@@ -8776,7 +8776,9 @@ textarea.input-field {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-width: 0;
     margin-bottom: 3px;
   }
   .vault-card-ja-label,
@@ -12237,13 +12239,11 @@ html.modal-scroll-locked {
 /* Custom Category Pills (No OS <select>) */
 .parts-cat-pills {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 5px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
+  min-width: 0;
+  max-width: 100%;
   padding: 2px 0 4px;
-  scrollbar-width: thin;
 }
 .parts-cat-pill {
   flex: 0 0 auto;
@@ -12277,6 +12277,8 @@ html.modal-scroll-locked {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
+  max-width: 100%;
 }
 .parts-vault-card-head {
   display: flex;
@@ -12403,6 +12405,51 @@ html.modal-scroll-locked {
   background: rgba(245, 158, 11, 0.22);
   border: 1px solid rgba(251, 191, 36, 0.55);
   white-space: nowrap;
+}
+.prompt-part-overlap-note {
+  margin-top: 2px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fcd34d;
+  line-height: 1.35;
+  word-break: break-word;
+}
+.ja-head-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 100%;
+  margin-left: auto;
+}
+.ja-lingoflow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 1px solid rgba(45, 212, 191, 0.42);
+  background: rgba(15, 118, 110, 0.28);
+  color: #99f6e4;
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.3;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.ja-lingoflow-btn:hover {
+  background: rgba(20, 184, 166, 0.34);
+  border-color: rgba(94, 234, 212, 0.72);
+  color: #f0fdfa;
+}
+.ja-lingoflow-btn.is-xs {
+  padding: 3px 7px;
+  font-size: 0.68rem;
 }
 .prompt-part-card.is-overlap {
   border-color: rgba(251, 191, 36, 0.52);
@@ -12617,11 +12664,13 @@ html.modal-scroll-locked {
 }
 .parts-bulk-bar {
   position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 12px;
+  right: 12px;
+  margin: 0 auto;
   bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   z-index: 195;
-  width: min(calc(100vw - 24px), 560px);
+  width: auto;
+  max-width: 560px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -12730,8 +12779,8 @@ html.modal-scroll-locked {
   word-break: break-word;
 }
 .ai-clean-sticky-footer {
-  position: sticky;
-  bottom: 0;
+  position: relative;
+  flex-shrink: 0;
   background: rgba(15, 23, 42, 0.96);
   border-top: 1px solid var(--border);
   padding: 10px 0 2px;
@@ -13533,6 +13582,8 @@ html.modal-scroll-locked {
 }
 .vault-slim-action-row.parts-slim-row {
   justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 100%;
 }
 .vault-slim-action-row .btn {
   white-space: nowrap;
@@ -13542,8 +13593,10 @@ html.modal-scroll-locked {
 .parts-slim-row-left {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 5px;
   min-width: 0;
+  max-width: 100%;
 }
 #view-vault .vault-toolbar,
 #view-vault .tpl-toolbar {
@@ -13785,19 +13838,20 @@ html.modal-scroll-locked {
 }
 .prompt-part-mini-actions {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5px;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr) minmax(0, 0.92fr);
+  gap: 4px;
   width: 100%;
   margin-top: 6px;
 }
 .prompt-part-mini-btn {
   width: 100%;
   min-width: 0;
-  padding: 4px 4px;
-  font-size: 0.67rem;
+  padding: 4px 2px;
+  font-size: 0.64rem;
+  letter-spacing: -0.02em;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
+  text-overflow: clip;
   text-align: center;
   touch-action: manipulation;
 }
@@ -14664,7 +14718,10 @@ button.runpod-lora1-trig-status {
                 <div id="studioEnJaTransWrap" class="studio-en-ja-subwrap">
                   <div class="en-ja-dual-head">
                     <span class="en-ja-dual-label is-ja">🇯🇵 ベース本文の日本語訳（自動表示）</span>
-                    <button type="button" id="studioRegenJaBtn" class="btn btn-outline btn-xs" onclick="regenerateJaTranslationForEnglishBox('optimizedEnglishPromptInput', 'studioEnJaTransBox', 'studioRegenJaBtn', 'studio')" title="現在のベース英語プロンプトから日本語訳を再生成">🔄 再生成</button>
+                    <div class="ja-head-actions">
+                      <button type="button" id="studioRegenJaBtn" class="btn btn-outline btn-xs" onclick="regenerateJaTranslationForEnglishBox('optimizedEnglishPromptInput', 'studioEnJaTransBox', 'studioRegenJaBtn', 'studio')" title="現在のベース英語プロンプトから日本語訳を再生成">🔄 再生成</button>
+                      <button type="button" class="ja-lingoflow-btn is-xs" onclick="openInLingoFlowEnToJa('optimizedEnglishPromptInput')" title="ベース英語プロンプトをコピーしてLingoFlow（通常翻訳モード）で開く">🌐 LingoFlow</button>
+                    </div>
                   </div>
                   <div class="resizable-prompt-wrap">
                     <div id="studioEnJaTransBox" class="en-ja-dual-ja-box resizable-prompt-box en-ja-compact-box is-empty" data-resize-key="studio_en_ja">英語化すると、ここにベース本文の日本語訳が自動表示されます</div>
@@ -14700,7 +14757,10 @@ button.runpod-lora1-trig-status {
                   </summary>
                   <div id="finalComposedPromptText" class="final-composed-text">（まだプロンプトがありません）</div>
                   <div class="final-composed-ja-bar">
-                    <button type="button" id="finalComposedJaBtn" class="btn btn-outline btn-xs" onclick="translateFinalComposedPromptToJapanese()">🇯🇵 最終全文を日本語訳で確認</button>
+                    <div class="ja-head-actions" style="margin-left:0;">
+                      <button type="button" id="finalComposedJaBtn" class="btn btn-outline btn-xs" onclick="translateFinalComposedPromptToJapanese()">🇯🇵 最終全文を日本語訳で確認</button>
+                      <button type="button" class="ja-lingoflow-btn is-xs" onclick="openInLingoFlowEnToJa('__final_composed__')" title="最終送信英語プロンプト全文をコピーしてLingoFlow（通常翻訳モード）で開く">🌐 LingoFlow</button>
+                    </div>
                     <span id="finalComposedJaStatus" class="final-composed-ja-status"></span>
                   </div>
                   <div id="finalComposedJaBox" class="final-composed-ja-box" style="display:none;"></div>
@@ -15336,7 +15396,10 @@ button.runpod-lora1-trig-status {
               <div class="en-ja-dual-section">
                 <div class="en-ja-dual-head">
                   <span class="en-ja-dual-label is-ja">🇯🇵 日本語訳（自動確認用）</span>
-                  <button type="button" id="refineRegenJaBtn" class="btn btn-outline btn-xs" onclick="regenerateJaTranslationForEnglishBox('refineEnPromptInput', 'refineJaTransBox', 'refineRegenJaBtn', 'refine')" title="英語プロンプトを手動編集した後に日本語訳を再生成">🔄 再生成</button>
+                  <div class="ja-head-actions">
+                    <button type="button" id="refineRegenJaBtn" class="btn btn-outline btn-xs" onclick="regenerateJaTranslationForEnglishBox('refineEnPromptInput', 'refineJaTransBox', 'refineRegenJaBtn', 'refine')" title="英語プロンプトを手動編集した後に日本語訳を再生成">🔄 再生成</button>
+                    <button type="button" class="ja-lingoflow-btn is-xs" onclick="openInLingoFlowEnToJa('refineEnPromptInput')" title="清書用英語プロンプトをコピーしてLingoFlow（通常翻訳モード）で開く">🌐 LingoFlow</button>
+                  </div>
                 </div>
                 <div class="resizable-prompt-wrap">
                   <div id="refineJaTransBox" class="en-ja-dual-ja-box resizable-prompt-box is-empty" data-resize-key="refine_ja">英語化＆詳細補完すると、ここに日本語訳が自動表示されます</div>
@@ -17885,8 +17948,9 @@ button.runpod-lora1-trig-status {
       <label for="studioPartEditTextEn" style="font-size:0.74rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">英語パーツ本文（必須）</label>
       <textarea id="studioPartEditTextEn" class="form-textarea" style="min-height:66px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem;"></textarea>
     </div>
-    <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+    <div style="display:flex; justify-content:flex-end; align-items:center; gap:5px; margin-bottom:6px;">
       <button type="button" class="btn btn-outline btn-xs" onclick="regenStudioPartJa(this)">🔄 日本語訳を再生成 (Gemini)</button>
+      <button type="button" class="ja-lingoflow-btn is-xs" onclick="openInLingoFlowEnToJa('studioPartEditTextEn')" title="このパーツの英語本文をコピーしてLingoFlow（通常翻訳モード）で開く">🌐 LingoFlow</button>
     </div>
     <div style="margin-bottom:9px;">
       <label for="studioPartEditSummaryJa" style="font-size:0.74rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">日本語タイトル</label>
@@ -17979,7 +18043,10 @@ button.runpod-lora1-trig-status {
           <div class="en-ja-dual-section">
             <div class="en-ja-dual-head">
               <span class="en-ja-dual-label is-ja">🇯🇵 日本語訳（自動確認用）</span>
-              <button type="button" id="tweakRegenJaBtn" class="btn btn-outline btn-xs" onclick="regenerateJaTranslationForEnglishBox('tweakEnPromptInput', 'tweakJaTransBox', 'tweakRegenJaBtn', 'tweak')" title="英語プロンプトを手動編集した後に日本語訳を再生成">🔄 再生成</button>
+              <div class="ja-head-actions">
+                <button type="button" id="tweakRegenJaBtn" class="btn btn-outline btn-xs" onclick="regenerateJaTranslationForEnglishBox('tweakEnPromptInput', 'tweakJaTransBox', 'tweakRegenJaBtn', 'tweak')" title="英語プロンプトを手動編集した後に日本語訳を再生成">🔄 再生成</button>
+                <button type="button" class="ja-lingoflow-btn is-xs" onclick="openInLingoFlowEnToJa('tweakEnPromptInput')" title="微調整用英語プロンプトをコピーしてLingoFlow（通常翻訳モード）で開く">🌐 LingoFlow</button>
+              </div>
             </div>
             <div class="resizable-prompt-wrap">
               <div id="tweakJaTransBox" class="en-ja-dual-ja-box resizable-prompt-box is-empty" data-resize-key="tweak_ja">英語化すると、ここに日本語訳が自動表示されます</div>
@@ -18132,7 +18199,10 @@ button.runpod-lora1-trig-status {
           <div class="en-ja-dual-section">
             <div class="en-ja-dual-head">
               <span class="en-ja-dual-label is-ja">🇯🇵 日本語訳（自動確認用）</span>
-              <button type="button" id="inpaintRegenJaBtn" class="btn btn-outline btn-xs" onclick="regenerateJaTranslationForEnglishBox('inpaintEnPromptInput', 'inpaintJaTransBox', 'inpaintRegenJaBtn', 'inpaint')" title="英語プロンプトを手動編集した後に日本語訳を再生成">🔄 再生成</button>
+              <div class="ja-head-actions">
+                <button type="button" id="inpaintRegenJaBtn" class="btn btn-outline btn-xs" onclick="regenerateJaTranslationForEnglishBox('inpaintEnPromptInput', 'inpaintJaTransBox', 'inpaintRegenJaBtn', 'inpaint')" title="英語プロンプトを手動編集した後に日本語訳を再生成">🔄 再生成</button>
+                <button type="button" class="ja-lingoflow-btn is-xs" onclick="openInLingoFlowEnToJa('inpaintEnPromptInput')" title="部分修正用英語プロンプトをコピーしてLingoFlow（通常翻訳モード）で開く">🌐 LingoFlow</button>
+              </div>
             </div>
             <div class="resizable-prompt-wrap">
               <div id="inpaintJaTransBox" class="en-ja-dual-ja-box resizable-prompt-box is-empty" data-resize-key="inpaint_ja">英語最適化すると、ここに日本語訳が自動表示されます</div>
@@ -25445,7 +25515,7 @@ function sanitizeNb3WeakAndUnsafeTerms(text, options = {}) {
     .trim();
 }
 
-function applyNb3ApparelFitMapping(promptText, level = 'standard') {
+function applyNb3ApparelFitMapping(promptText, level = 'standard', metaOut = null) {
   let out = String(promptText || '');
   const isStrong = level === 'strong';
   const hasBottom = /\b(?:jeans|denim|trousers|pants|skirt)\b/i.test(out);
@@ -25501,12 +25571,16 @@ function applyNb3ApparelFitMapping(promptText, level = 'standard') {
     return match;
   });
 
+  if (metaOut && replacedAny) metaOut.upgradedApparel = true;
   const hasSilhouetteCue = /(?:clean flattering tailoring|naturally defined waistline|well-proportioned silhouette without boxy or baggy drape)/i.test(out);
   if ((replacedAny || /\b(?:wearing|dressed in|outfit|attire)\b/i.test(out)) && !hasSilhouetteCue) {
     const reinforcement = isStrong
       ? 'naturally defined waistline and well-proportioned silhouette without boxy or baggy drape'
       : 'clean flattering tailoring';
     out = out.replace(/[.\s]+$/, '') + `, ${reinforcement}`;
+    if (metaOut && Array.isArray(metaOut.addedPhrases)) {
+      metaOut.addedPhrases.push(reinforcement);
+    }
   }
   return out.replace(/\s{2,}/g, ' ').trim();
 }
@@ -25530,8 +25604,10 @@ function applyNb3VisualEnhancePostProcess(englishPrompt, context = {}) {
     allowLooseTerms: !guard.applyClothing
   });
 
+  const addedPhrases = [];
+  const apparelMeta = { addedPhrases, upgradedApparel: false };
   if (guard.applyClothing) {
-    out = applyNb3ApparelFitMapping(out, level);
+    out = applyNb3ApparelFitMapping(out, level, apparelMeta);
   }
 
   if (guard.applyFace) {
@@ -25578,10 +25654,20 @@ function applyNb3VisualEnhancePostProcess(englishPrompt, context = {}) {
 
     if (additions.length) {
       out = out.replace(/[.\s]+$/, '') + ', ' + additions.join(', ');
+      additions.forEach(a => addedPhrases.push(a));
     }
   }
 
-  return { prompt: out.replace(/\s{2,}/g, ' ').trim(), applied: true, guard };
+  const finalOut = out.replace(/\s{2,}/g, ' ').trim();
+  const addedText = addedPhrases.join(', ').trim();
+  return {
+    prompt: finalOut,
+    applied: true,
+    guard,
+    addedPhrases,
+    addedText,
+    upgradedApparel: apparelMeta.upgradedApparel
+  };
 }
 
 function buildNb3VisualEnhanceSystemPromptBlock(guard) {
@@ -26964,7 +27050,8 @@ function buildPromptParts(options = {}) {
           hasPortraitChip: false
         });
         assembled = res.prompt;
-        const addedDelta = assembled.length > beforePost.length ? assembled.slice(beforePost.length).replace(/^\s+/, '') : '';
+        const addedDelta = String(res.addedText || '').trim()
+          || (res.applied && assembled !== beforePost ? '(本文内の服装・人物表現を商業ルックブック調へ自動補正)' : '');
         if (addedDelta) {
           parts.push({
             key: 'realism_opt',
@@ -27423,7 +27510,8 @@ function renderStudioTransformBanners() {
   if (mildBanner) {
     if (mildSnap) {
       const sumText = mildSnap.changesSummaryJa ? escapeHtml(mildSnap.changesSummaryJa) : '';
-      const veOff = (appState.nb3VisualEnhance === 'off');
+      const isGeminiActive = (typeof getActiveProviderId === 'function' ? getActiveProviderId() : appState.aiProvider) === 'gemini';
+      const veOn = isGeminiActive && appState.nb3VisualEnhance && appState.nb3VisualEnhance !== 'off';
       mildBanner.style.display = 'flex';
       mildBanner.innerHTML = `
         <div class="nb3-mild-banner-col">
@@ -27432,7 +27520,7 @@ function renderStudioTransformBanners() {
             <button type="button" class="btn btn-outline btn-xs" onclick="undoNb3MildStudioPrompt()">↩️ 元の表現に戻す</button>
           </div>
           ${sumText ? `<div class="nb3-mild-changes">変更点：${sumText}</div>` : ''}
-          ${veOff ? `<div class="nb3-mild-ve-tip"><span>💡 ビジュアル補正がOFFです（標準〜強めを推奨）</span><button type="button" class="btn btn-outline btn-xs" onclick="applyNb3MildVisualEnhanceStandard()">✨ ビジュアル補正: 標準にする</button></div>` : ''}
+          ${veOn ? `<div class="nb3-mild-ve-tip"><span>⚠️ NB3ビジュアル補正がONのため、マイルド化パーツと顔・衣装描写が重複する場合があります</span><button type="button" class="btn btn-outline btn-xs" onclick="applyNb3MildVisualEnhanceOff()">🔇 ビジュアル補正をOFFにする</button></div>` : ''}
         </div>
       `;
     } else {
@@ -27529,6 +27617,17 @@ function applyNb3MildVisualEnhanceStandard() {
   }
   selectNb3VisualEnhance('standard');
   renderStudioTransformBanners();
+}
+
+function applyNb3MildVisualEnhanceOff() {
+  const snap = appState.nb3MildSnapshot;
+  if (snap && !snap.visualEnhanceChangedByMild) {
+    snap.prevNb3VisualEnhance = appState.nb3VisualEnhance || 'standard';
+    snap.visualEnhanceChangedByMild = true;
+  }
+  selectNb3VisualEnhance('off');
+  renderStudioTransformBanners();
+  showToast('🔇 NB3ビジュアル補正をOFFにしました（元に戻すと復元されます）');
 }
 
 async function compressStudioPromptForFlux(btnEl) {
@@ -27717,19 +27816,19 @@ async function mildConvertStudioPromptForNb3(btnEl) {
       : '"距離・構図", "目線・表情", "ポーズ・体の向き", "光・時間帯", "衣装・生地感", "背景ディテール", "肌・質感・エフェクト", "カメラ・画質", "その他"';
 
     const sysInst = [
-      'You are a senior Japanese commercial gravure & high-fashion photobook art director preparing an image prompt for Google Gemini Image (Nano Banana 3).',
-      'Your job is to perform a GENTLE, NON-DESTRUCTIVE MILD REPHRASING of ONLY NB3 safety-sensitive expressions (see-through, sheer, translucent skin visibility, nipples, nude, lingerie, excessive exposure, explicit intimate bed framing), while UPGRADING visual beauty and fashion polish so the subject NEVER downgrades into an ordinary, plain, or amateur look.',
+      'You are a senior Japanese commercial gravure & high-fashion photobook art director preparing a CONCISE, NON-REDUNDANT image prompt for Google Gemini Image (Nano Banana 3).',
+      'Your job is to perform a GENTLE, NON-DESTRUCTIVE MILD REPHRASING of ONLY NB3 safety-sensitive expressions (see-through, sheer, translucent skin visibility, nipples, nude, lingerie, excessive exposure, explicit intimate bed framing), while maintaining commercial-model visual polish WITHOUT bloating length or repeating concepts.',
       'MANDATORY RULES:',
       '1. SOFTEN ONLY SENSITIVE ELEMENTS: rephrase only see-through/sheer/translucent/lingerie/nude/excessive exposure/intimate bed framing into tasteful mainstream commercial fashion, glamorous fitted resort wear, or high-fashion editorial lookbook phrasing.',
-      '2. ANTI-PLAIN-LOOK (COMMERCIAL MODEL GRADE): NEVER downgrade beauty, glamour, or styling. Explicitly preserve or reinforce stunning commercial model beauty matching the subject attributes, e.g., "stunningly photogenic young Japanese gravure and fashion model, exquisite refined symmetrical facial features, glamorous polished beauty makeup, radiant smooth healthy complexion, captivating expressive eyes". Never use plain, ordinary, everyday, or no-makeup wording.',
-      '3. BAN PLAIN FABRICS: STRICTLY FORBID "fine woven fabric", "plain cotton", "simple linen", "casual basic top", "oversized", or "baggy". Replace softened garments with luxurious commercial fashion/resort materials such as "luxurious ivory satin-silk resort camisole with lustrous soft sheen and flattering tailored silhouette", "glamorous fitted resort wear", or "elegant high-fashion silk drape".',
-      '4. UPGRADE SHOOTING TONE: Replace "unedited", "raw candid", or "amateur" with "high-end Japanese commercial photobook editorial photography, magazine cover aesthetic, flattering warm cinematic natural lighting, subtle authentic skin texture without blemishes". STRICTLY BAN dead SD quality tags ("4K", "8K", "masterpiece", "best quality", "hyperrealism", "ultra detailed", "photorealistic").',
-      '5. PRESERVE COMPLETELY: stage/location, camera distance/framing, pose and dynamic -ing verbs, gaze/expression, LoRA anchor words, and lighting mood.',
-      '6. PRESERVE MODULAR STRUCTURE: keep the exact same part ids and categories so the user can inspect or revert cleanly.',
+      '2. MINIMAL baseEnglish (100-160 CHARS MAX): Keep "baseEnglish" strictly to a single concise core sentence stating ONLY subject casting, location/setting, and framing (e.g., "A stunningly photogenic young Japanese gravure and fashion model standing on a sunny tropical beach, bust-up framing."). STRICTLY FORBID listing detailed eyes, lips, makeup, skin texture, catchlights, clothing fabrics, or camera/lens specs inside "baseEnglish".',
+      '3. DIRECT PART REWRITE & ZERO DUPLICATION: Apply commercial-model beauty, luxurious silk/satin resort fabrics, and gravure editorial lighting/finish by DIRECTLY REWRITING the corresponding existing "enhancements" parts (face/makeup ONLY in "目線・表情" or "肌・質感・エフェクト"; fabric/fit ONLY in "衣装・生地感"; camera/editorial finish ONLY in "カメラ・画質"). STRICTLY FORBID repeating the same descriptors ("facial features", "catchlights", "makeup", "tailored", "silhouette", "photogenic", "editorial") between baseEnglish and enhancements or across multiple enhancements.',
+      '4. BAN PLAIN FABRICS & AMATEUR TONE: STRICTLY FORBID "fine woven fabric", "plain cotton", "simple linen", "casual basic top", "oversized", "baggy", "ordinary", "everyday", "no-makeup", "unedited", "raw candid", "amateur", and dead SD tags ("4K", "8K", "masterpiece", "best quality", "hyperrealism", "ultra detailed", "photorealistic"). Upgrade softened garments to luxurious satin/silk resort styling and camera tone to clean Japanese commercial photobook editorial photography.',
+      '5. CONCISE TOTAL BUDGET (~700-1050 CHARS): Keep every enhancement crisp and focused (1-2 clauses each) so baseEnglish + all enhancements combined stay around 700-1050 characters total (never bloated 1400+ chars).',
+      '6. PRESERVE COMPLETELY: stage/location, camera distance/framing, pose and dynamic -ing verbs, gaze/expression, LoRA anchor words, lighting mood, and exact part ids/categories.',
       `7. Use ONLY these standard Japanese labels for categoryJa: ${stdCatStr}.`,
-      '8. Provide a concise Japanese summary in "changesSummaryJa" (20-50 chars, e.g., "衣装の透け→光沢シルク、ルックス→商業モデル級へ調整").',
+      '8. Provide a concise Japanese summary in "changesSummaryJa" (20-50 chars, e.g., "透け衣装→光沢シルク、重複整理し商業モデル調へ").',
       '9. Return ONLY valid JSON (no markdown fences):',
-      '{"baseEnglish":"...","baseJapanese":"...","changesSummaryJa":"...","enhancements":[{"id":"...","categoryJa":"...","summaryJa":"6-22文字","detailJa":"15-50文字","textEn":"safe editorial English phrase","enabled":true}]}'
+      '{"baseEnglish":"100-160 chars core sentence","baseJapanese":"...","changesSummaryJa":"...","enhancements":[{"id":"...","categoryJa":"...","summaryJa":"6-22文字","detailJa":"15-50文字","textEn":"concise safe editorial English phrase","enabled":true}]}'
     ].join('\n');
 
     const userPayload = JSON.stringify({
@@ -27825,7 +27924,7 @@ ${userPayload}` }] }],
     syncEnglishPromptBoxUI();
     updatePromptPreview();
     saveStudioDraftNow();
-    const _veWarn = appState.nb3VisualEnhance === 'off' ? ' / ビジュアル補正OFFのため標準以上を推奨' : '';
+    const _veWarn = (appState.nb3VisualEnhance && appState.nb3VisualEnhance !== 'off') ? '（重複防止のためビジュアル補正OFF推奨）' : '';
     showToast(`🛡️ NB3マイルド化完了（${changesSummaryJa}）${_veWarn}`);
   } catch (err) {
     console.error('NB3 mild convert error:', err);
@@ -27962,29 +28061,42 @@ function renderPromptSubtractionPanel(partsResult = null) {
     }
     return String(p.categoryJa || '').trim();
   };
-  const activeAiEnhStdCats = new Set();
-  items.forEach(p => {
-    if (p.enabled && p.category === 'ai_enh') {
-      activeAiEnhStdCats.add(getAiEnhStdCat(p));
+  const QUALITY_OVERLAP_CATS = new Set(['カメラ・画質', '肌・質感・エフェクト', '光・時間帯']);
+  const qualityAiEnhItems = items.filter(p => p.enabled && p.category === 'ai_enh' && QUALITY_OVERLAP_CATS.has(getAiEnhStdCat(p)));
+  const activeStyleTagItems = items.filter(p => p.enabled && p.category === 'style_tag');
+  const activeModeOrRealismItems = items.filter(p => p.enabled && (p.category === 'mode' || p.category === 'realism_opt'));
+
+  const formatOverlapTargets = (arr) => {
+    const names = [];
+    for (const item of arr) {
+      const raw = String(item?.labelJa || item?.categoryJa || '').trim();
+      if (!raw) continue;
+      const clipped = raw.length > 16 ? raw.slice(0, 15) + '…' : raw;
+      if (!names.includes(clipped)) names.push(clipped);
     }
-  });
-  const hasStyleTagActive = items.some(p => p.enabled && p.category === 'style_tag');
-  const hasQualityAiEnh = activeAiEnhStdCats.has('カメラ・画質') || activeAiEnhStdCats.has('肌・質感・エフェクト') || activeAiEnhStdCats.has('光・時間帯');
-  const getOverlapLabelForPart = (p) => {
-    if (!p.enabled || isPromptReconciled) return '';
-    if (p.category === 'style_tag' && hasQualityAiEnh) {
-      return '画風・質感';
+    if (!names.length) return '';
+    const shown = names.slice(0, 2).map(n => `「${n}」`).join('');
+    return names.length > 2 ? `${shown}+他${names.length - 2}件` : shown;
+  };
+
+  const getOverlapInfoForPart = (p) => {
+    if (!p.enabled || isPromptReconciled) return null;
+    if (p.category === 'style_tag' && qualityAiEnhItems.length > 0) {
+      return { label: '画風・質感', targetsText: formatOverlapTargets(qualityAiEnhItems) };
     }
-    if ((p.category === 'mode' || p.category === 'realism_opt') && hasQualityAiEnh) {
-      return '画質・質感';
+    if ((p.category === 'mode' || p.category === 'realism_opt') && qualityAiEnhItems.length > 0) {
+      return { label: '画質・質感', targetsText: formatOverlapTargets(qualityAiEnhItems) };
     }
-    if (p.category === 'ai_enh' && hasStyleTagActive) {
-      const sc = getAiEnhStdCat(p);
-      if (sc === 'カメラ・画質' || sc === '肌・質感・エフェクト' || sc === '光・時間帯') {
-        return 'スタイルタグ重複';
+    if (p.category === 'ai_enh' && QUALITY_OVERLAP_CATS.has(getAiEnhStdCat(p))) {
+      const conflicts = [...activeStyleTagItems, ...activeModeOrRealismItems];
+      if (conflicts.length > 0) {
+        return {
+          label: activeStyleTagItems.length > 0 ? 'スタイル・補正' : '補正・モード',
+          targetsText: formatOverlapTargets(conflicts)
+        };
       }
     }
-    return '';
+    return null;
   };
 
   const expandedSet = window._expandedPromptPartKeys || new Set();
@@ -27992,19 +28104,26 @@ function renderPromptSubtractionPanel(partsResult = null) {
   listEl.innerHTML = items.map(p => {
     const safeKey = escapeHtml(p.key).replace(/'/g, '&#39;');
     const isExp = expandedSet.has(p.key);
-    const overlapLabel = getOverlapLabelForPart(p);
-    const overlapBadgeHtml = overlapLabel
-      ? `<span class="prompt-part-overlap-badge" title="分解パーツとプリセット／補正のカテゴリが重複しています。不要な方を「− 除外」できます">⚠️ カテゴリ重複（${escapeHtml(overlapLabel)}）</span>`
+    const overlapInfo = getOverlapInfoForPart(p);
+    const overlapLabel = overlapInfo ? overlapInfo.label : '';
+    const overlapTitleAttr = overlapInfo
+      ? `重複対象: ${overlapInfo.targetsText}。不要な方を「− 除外」できます`
+      : '';
+    const overlapBadgeHtml = overlapInfo
+      ? `<span class="prompt-part-overlap-badge" title="${escapeAttr(overlapTitleAttr)}">⚠️ 重複（${escapeHtml(overlapInfo.label)}）</span>`
+      : '';
+    const overlapNoteHtml = (overlapInfo && overlapInfo.targetsText)
+      ? `<div class="prompt-part-overlap-note">↳ 重複対象：${escapeHtml(overlapInfo.targetsText)}</div>`
       : '';
     const modBadgeHtml = p.isModified
       ? `<span class="prompt-part-modified-badge" title="バリエーション調整や手動編集で改変されたパーツ">✏️ 改変</span>`
       : '';
-    const pvBadgeHtml = p.fromPartsVault
-      ? `<span class="prompt-part-from-pv-badge" title="パーツ庫から追加・差し替えされたパーツ">🧩 パーツ庫</span>`
-      : '';
-    const badgeHtml = (p.fromVaultDecompose
-      ? `<span class="ai-suggest-tag" style="background:rgba(16,185,129,0.2);color:#6ee7b7;border-color:rgba(52,211,153,0.4);">🧩分解パーツ</span>`
-      : (p.aiSuggested ? `<span class="ai-suggest-tag">✨AI提案</span>` : '')) + pvBadgeHtml + modBadgeHtml + overlapBadgeHtml;
+    const originBadgeHtml = p.fromPartsVault
+      ? `<span class="prompt-part-from-pv-badge" title="パーツ庫から追加・差し替えされたパーツ">📥 パーツ庫由来</span>`
+      : (p.fromVaultDecompose
+        ? `<span class="ai-suggest-tag" style="background:rgba(16,185,129,0.2);color:#6ee7b7;border-color:rgba(52,211,153,0.4);" title="プロンプトからAI分解されたパーツ">🧩 分解パーツ</span>`
+        : (p.aiSuggested ? `<span class="ai-suggest-tag">✨ AI提案</span>` : ''));
+    const badgeHtml = originBadgeHtml + modBadgeHtml + overlapBadgeHtml;
     const detailHtml = p.detailJa
       ? `<div class="prompt-part-ja">${escapeHtml(p.detailJa)}</div>`
       : '';
@@ -28039,6 +28158,7 @@ function renderPromptSubtractionPanel(partsResult = null) {
             <span class="prompt-part-cat">${escapeHtml(p.categoryJa)}</span>
             <span class="prompt-part-label">${escapeHtml(p.labelJa)}${badgeHtml}</span>
           </div>
+          ${overlapNoteHtml}
           ${detailHtml}
           <div class="prompt-part-en" onclick="event.stopPropagation(); togglePromptPartExpand('${safeKey}')" title="タップして英語全文を展開／折りたたみ">${escapeHtml(p.textEn)}</div>
           ${aiEnhMiniActionsHtml}
@@ -36219,7 +36339,7 @@ function clearLingoFlowUrl() {
   });
 }
 
-function buildLingoFlowLaunchUrl(rawUrl, text) {
+function buildLingoFlowLaunchUrl(rawUrl, text, opts = {}) {
   const trimmed = String(rawUrl || '').trim();
   if (!trimmed) return '';
   const hashIdx = trimmed.indexOf('#');
@@ -36229,10 +36349,100 @@ function buildLingoFlowLaunchUrl(rawUrl, text) {
   const pathPart = qIdx >= 0 ? beforeHash.slice(0, qIdx) : beforeHash;
   const queryPart = qIdx >= 0 ? beforeHash.slice(qIdx + 1) : '';
   const params = new URLSearchParams(queryPart);
-  params.set('text', String(text || ''));
+  const omitText = !!opts.omitText;
+  if (!omitText) {
+    params.set('text', String(text || ''));
+  } else {
+    params.delete('text');
+  }
   params.set('from', 'sceneflow');
-  params.set('mode', 'image_prompt');
-  return `${pathPart}?${params.toString()}${hash}`;
+  if (opts.enToJa) {
+    params.delete('mode');
+  } else {
+    params.set('mode', 'image_prompt');
+  }
+  const qs = params.toString();
+  return `${pathPart}${qs ? '?' + qs : ''}${hash}`;
+}
+
+async function copyTextSafeWithFallback(text) {
+  const str = String(text || '');
+  if (!str) return false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(str);
+      return true;
+    }
+  } catch (_) {}
+  try {
+    const tmp = document.createElement('textarea');
+    tmp.value = str;
+    tmp.style.position = 'fixed';
+    tmp.style.opacity = '0';
+    document.body.appendChild(tmp);
+    tmp.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(tmp);
+    return !!ok;
+  } catch (_) {
+    return false;
+  }
+}
+
+async function openInLingoFlowEnToJa(sourceInputId = '', options = {}) {
+  const baseUrl = String(appState.lingoFlowUrl || '').trim();
+  if (!baseUrl) {
+    showToast('LingoFlow 連携URLが未設定です。設定画面の「LingoFlow 連携URL」を登録してください。', true);
+    return;
+  }
+  let text = String(options.directText || '').trim();
+  if (!text && options.vaultItemId) {
+    const vItem = (appState.promptVault || []).find(x => x && x.id === options.vaultItemId);
+    if (vItem) {
+      const vk = String(options.variantKey || '').trim();
+      if (vk && vItem.variants && vItem.variants[vk]) {
+        text = String(vItem.variants[vk]).trim();
+      } else {
+        text = String(vItem.promptEn || '').trim();
+      }
+    }
+  }
+  if (!text && sourceInputId === '__final_composed__') {
+    try {
+      text = String(buildPromptParts({ forPreview: true })?.finalPrompt || '').trim();
+    } catch (_) {}
+  }
+  if (!text && typeof sourceInputId === 'string' && sourceInputId.trim()) {
+    const el = document.getElementById(sourceInputId.trim());
+    if (el) {
+      text = String(typeof el.value === 'string' ? el.value : (el.textContent || '')).trim();
+    }
+  }
+  if (!text) {
+    showToast('翻訳する英語プロンプトが空です', true);
+    return;
+  }
+  const copied = await copyTextSafeWithFallback(text);
+  let launchUrl = buildLingoFlowLaunchUrl(baseUrl, text, { enToJa: true });
+  let urlOmittedText = false;
+  if (launchUrl.length > 1900) {
+    launchUrl = buildLingoFlowLaunchUrl(baseUrl, '', { enToJa: true, omitText: true });
+    urlOmittedText = true;
+  }
+  const win = window.open(launchUrl, '_blank');
+  if (win) {
+    if (urlOmittedText) {
+      showToast(copied
+        ? '🌐 LingoFlow を開きました（長文のためURL省略・英語全文をコピー済なので貼り付けて翻訳してください）'
+        : '🌐 LingoFlow を開きました（長文のためURL省略・手動で英語を貼り付けてください）');
+    } else {
+      showToast(copied
+        ? '🌐 LingoFlow を通常翻訳モードで開きました（英語全文をコピー済）'
+        : '🌐 LingoFlow を通常翻訳モードで開きました');
+    }
+  } else {
+    showToast('ポップアップがブロックされました。ブラウザ設定を確認して再度お試しください。', true);
+  }
 }
 
 async function openInLingoFlow(sourceInputId = 'scenePromptInput', options = {}) {
@@ -36917,7 +37127,10 @@ function renderPromptVault() {
       ? `<div>
           <div class="vault-card-ja-head">
             <div class="vault-card-ja-label">🇯🇵 日本語訳${escapeHtml(jaTabSuffix)}</div>
-            <button type="button" class="vault-card-ja-regen-btn" title="表示中の英語プロンプトから日本語訳を再生成" onclick="translateVaultItemToJapanese('${escapeAttr(item.id)}', this, '${escapeAttr(activeTab || '')}')">🔄 再生成</button>
+            <div class="ja-head-actions">
+              <button type="button" class="vault-card-ja-regen-btn" title="表示中の英語プロンプトから日本語訳を再生成" onclick="translateVaultItemToJapanese('${escapeAttr(item.id)}', this, '${escapeAttr(activeTab || '')}')">🔄 再生成</button>
+              <button type="button" class="ja-lingoflow-btn" title="表示中の英語プロンプトをコピーしてLingoFlow（通常翻訳モード）で開く" onclick="event.stopPropagation(); openInLingoFlowEnToJa('', { vaultItemId: '${escapeAttr(item.id)}', variantKey: '${escapeAttr(activeTab || '')}' })">🌐 LingoFlow</button>
+            </div>
           </div>
           <div class="resizable-prompt-wrap">
             <div class="vault-card-memo resizable-prompt-box" data-resize-key="vault_ja" id="vaultCardMemo_${escapeAttr(item.id)}">${escapeHtml(displayJa)}</div>
@@ -37394,7 +37607,10 @@ function renderVaultPickerList() {
       ? `<div class="vault-picker-ja-wrap">
            <div class="vault-card-ja-head">
              <div class="vault-card-ja-label">🇯🇵 日本語訳</div>
-             <button type="button" class="vault-card-ja-regen-btn" title="英語プロンプトから日本語訳を再生成" onclick="translateVaultItemToJapanese('${escapeAttr(item.id)}', this, '${escapeAttr(variantKey)}')">🔄 再生成</button>
+             <div class="ja-head-actions">
+               <button type="button" class="vault-card-ja-regen-btn" title="英語プロンプトから日本語訳を再生成" onclick="translateVaultItemToJapanese('${escapeAttr(item.id)}', this, '${escapeAttr(variantKey)}')">🔄 再生成</button>
+               <button type="button" class="ja-lingoflow-btn" title="英語プロンプトをコピーしてLingoFlow（通常翻訳モード）で開く" onclick="event.stopPropagation(); openInLingoFlowEnToJa('', { vaultItemId: '${escapeAttr(item.id)}', variantKey: '${escapeAttr(variantKey)}' })">🌐 LingoFlow</button>
+             </div>
            </div>
            <div class="resizable-prompt-wrap">
              <div class="vault-card-memo resizable-prompt-box" data-resize-key="vault_picker_ja">${escapeHtml(displayJa)}</div>
@@ -38537,14 +38753,31 @@ function switchView(viewName, opts = {}) {
     if (typeof applySavedPromptBoxHeights === 'function') applySavedPromptBoxHeights(document.getElementById('view-studio') || document);
   }
   if (viewName === 'editor') renderEditorPreviewStage();
-  if (typeof syncPartsVaultBulkBarUI === 'function') setTimeout(syncPartsVaultBulkBarUI, 0);
   if (viewName === 'vault') {
-    if (window._dirtyViews) { window._dirtyViews.vault = false; window._dirtyViews.templates = false; window._dirtyViews.parts = false; }
-    renderPromptVault();
-    renderTemplateLibrary();
-    if (typeof renderPartsVault === 'function') renderPartsVault();
+    const activeVaultTab = (typeof getCurrentVaultTopTab === 'function') ? getCurrentVaultTopTab() : ((typeof tplLibraryState !== 'undefined' && tplLibraryState?.subTab === 'templates') ? 'templates' : (appState.vaultMyMode === 'parts' ? 'parts' : 'prompts'));
+    window._dirtyViews = window._dirtyViews || {};
+    if (activeVaultTab === 'parts') {
+      window._dirtyViews.parts = false;
+      window._dirtyViews.vault = true;
+      window._dirtyViews.templates = true;
+      if (typeof renderPartsVault === 'function') renderPartsVault();
+    } else if (activeVaultTab === 'templates') {
+      window._dirtyViews.templates = false;
+      window._dirtyViews.vault = true;
+      window._dirtyViews.parts = true;
+      renderTemplateLibrary();
+    } else {
+      window._dirtyViews.vault = false;
+      window._dirtyViews.parts = true;
+      window._dirtyViews.templates = true;
+      renderPromptVault();
+    }
     if (typeof applySavedPromptBoxHeights === 'function') applySavedPromptBoxHeights(document.getElementById('view-vault') || document);
+    const vEl = document.getElementById('view-vault');
+    if (vEl) void vEl.getBoundingClientRect();
   }
+  if (typeof syncPartsVaultBulkBarUI === 'function') syncPartsVaultBulkBarUI();
+  if (typeof scheduleViewportTapGuard === 'function') scheduleViewportTapGuard();
   if (prevView === 'gallery' && viewName !== 'gallery') {
     revokeActiveGalleryObjectUrls();
     const gGrid = document.getElementById('galleryGrid');
@@ -46924,13 +47157,16 @@ function switchVaultTopTab(tab, opts = {}) {
     if (typeof _partsVaultSelectMode !== 'undefined' && _partsVaultSelectMode) {
       _partsVaultSelectMode = false;
       if (typeof _partsVaultSelectedIds !== 'undefined') _partsVaultSelectedIds.clear();
-      if (typeof syncPartsVaultBulkBarUI === 'function') syncPartsVaultBulkBarUI();
     }
+    if (window._dirtyViews) window._dirtyViews.templates = false;
+    renderTemplateLibrary();
     if (myPane) myPane.classList.remove('active');
     if (tplPane) tplPane.classList.add('active');
+    if (typeof syncPartsVaultBulkBarUI === 'function') syncPartsVaultBulkBarUI();
     syncVaultUnifiedTabButtons('templates');
     if (typeof updateVaultModeCounts === 'function') updateVaultModeCounts();
-    renderTemplateLibrary();
+    if (tplPane) void tplPane.getBoundingClientRect();
+    if (typeof scheduleViewportTapGuard === 'function') scheduleViewportTapGuard();
     return;
   }
 
@@ -46940,18 +47176,23 @@ function switchVaultTopTab(tab, opts = {}) {
     _partsVaultSelectMode = false;
     if (typeof _partsVaultSelectedIds !== 'undefined') _partsVaultSelectedIds.clear();
   }
+  if (normalized === 'parts') {
+    if (window._dirtyViews) window._dirtyViews.parts = false;
+    if (typeof renderPartsVault === 'function') renderPartsVault();
+  } else {
+    if (window._dirtyViews) window._dirtyViews.vault = false;
+    renderPromptVault();
+  }
   if (myPane) myPane.classList.add('active');
   if (tplPane) tplPane.classList.remove('active');
   if (pPane) pPane.classList.toggle('active', normalized === 'prompts');
   if (mPane) mPane.classList.toggle('active', normalized === 'parts');
+  if (typeof syncPartsVaultBulkBarUI === 'function') syncPartsVaultBulkBarUI();
   syncVaultUnifiedTabButtons(normalized);
   if (typeof updateVaultModeCounts === 'function') updateVaultModeCounts();
-  if (normalized === 'parts') {
-    if (typeof renderPartsVault === 'function') renderPartsVault();
-  } else {
-    if (typeof syncPartsVaultBulkBarUI === 'function') syncPartsVaultBulkBarUI();
-    renderPromptVault();
-  }
+  const activeSubPane = normalized === 'parts' ? mPane : pPane;
+  if (activeSubPane) void activeSubPane.getBoundingClientRect();
+  if (typeof scheduleViewportTapGuard === 'function') scheduleViewportTapGuard();
 }
 
 function switchVaultSubTab(tab, opts = {}) {
@@ -60181,9 +60422,12 @@ let _studioPartEditState = { enhId: null, categoryJa: PROMPT_PART_CATEGORIES[0] 
 
 function normalizePartTextEn(text) {
   return String(text || '')
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
     .toLowerCase()
     .replace(/\s+/g, ' ')
     .trim()
+    .replace(/^[\s,;:.]+/g, '')
     .replace(/[\.,;:!?]+$/g, '')
     .trim();
 }
@@ -60255,8 +60499,23 @@ function loadPromptPartsVault() {
 
 function savePromptPartsVault() {
   if (!Array.isArray(appState.promptPartsVault)) appState.promptPartsVault = [];
-  safeSetLS(PROMPT_PARTS_VAULT_LS_KEY, JSON.stringify(appState.promptPartsVault));
+  const payload = JSON.stringify(appState.promptPartsVault);
+  let ok = safeSetLS(PROMPT_PARTS_VAULT_LS_KEY, payload);
+  let undoCleared = false;
+  if (!ok) {
+    try {
+      if (localStorage.getItem(PARTS_VAULT_UNDO_LS_KEY) !== null) {
+        localStorage.removeItem(PARTS_VAULT_UNDO_LS_KEY);
+        undoCleared = true;
+      }
+      ok = safeSetLS(PROMPT_PARTS_VAULT_LS_KEY, payload);
+    } catch (_) {}
+  }
+  if (undoCleared && typeof renderPartsVaultUndoBanner === 'function') {
+    renderPartsVaultUndoBanner();
+  }
   updateVaultModeCounts();
+  return ok;
 }
 
 function isDuplicatePartInVault(textEn, excludeId = null) {
@@ -60298,6 +60557,7 @@ function renderPartsVault() {
     window._dirtyViews.parts = true;
     return;
   }
+  if (window._dirtyViews) window._dirtyViews.parts = false;
   if (!Array.isArray(appState.promptPartsVault)) loadPromptPartsVault();
   const list = appState.promptPartsVault || [];
   updateVaultModeCounts();
@@ -60421,8 +60681,14 @@ function savePartToPartsVault(partObj, opts = {}) {
       return { saved: false, reason: 'similar_pending' };
     }
   }
-  appState.promptPartsVault = [clean, ...(appState.promptPartsVault || [])];
-  savePromptPartsVault();
+  const prevPartsVault = Array.isArray(appState.promptPartsVault) ? appState.promptPartsVault : [];
+  appState.promptPartsVault = [clean, ...prevPartsVault];
+  if (!savePromptPartsVault()) {
+    appState.promptPartsVault = prevPartsVault;
+    updateVaultModeCounts();
+    if (!opts.silent) showToast('パーツ庫の保存に失敗しました（ブラウザのストレージ容量不足の可能性があります）', true);
+    return { saved: false, reason: 'storage_error' };
+  }
   if (!opts.silent) showToast(`🧩「${clean.summaryJa}」をパーツ庫へ保存しました`);
   if (typeof renderPromptVault === 'function') renderPromptVault();
   if (typeof renderPartsVault === 'function') renderPartsVault();
@@ -60496,7 +60762,13 @@ function saveDecomposedPartsBulkToVault(parts, sourceLabel = '', opts = {}) {
   }
 
   if (added > 0) {
-    savePromptPartsVault();
+    if (!savePromptPartsVault()) {
+      const addedIds = new Set(newlyAdded.map(x => x.id));
+      appState.promptPartsVault = (appState.promptPartsVault || []).filter(x => !addedIds.has(x.id));
+      updateVaultModeCounts();
+      if (!opts.silent) showToast('一括保管の保存に失敗しました（ブラウザのストレージ容量不足の可能性があります）', true);
+      return { added: 0, exactSkipped, similarSkipped, storageError: true };
+    }
   }
 
   if (typeof updateVaultModeCounts === 'function') updateVaultModeCounts();
