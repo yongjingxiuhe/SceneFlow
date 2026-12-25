@@ -14840,8 +14840,14 @@ button.runpod-lora1-trig-status {
                 </div>
 
                 <div id="promptSubtractionPanel" class="prompt-sub-panel">
-                  <div class="prompt-sub-head">
-                    <span class="prompt-sub-title">➖ 不要な要素を引き算（AI選択＆UIオプション）<span id="promptSubCountBadge" class="prompt-sub-count">0件</span><span id="promptSubCharBadge" class="flux-char-badge" style="display:none;"></span></span>
+                  <div class="prompt-sub-head" style="display:flex; flex-direction:column; align-items:stretch; gap:6px;">
+                    <div style="display:flex; flex-direction:column; gap:6px; min-width:0; width:100%;">
+                      <span class="prompt-sub-title" style="display:block; line-height:1.4; min-width:0; width:100%;">➖ 不要な要素を引き算（AI選択＆UIオプション）</span>
+                      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-width:0;">
+                        <span id="promptSubCountBadge" class="prompt-sub-count" style="display:inline-flex; align-items:center; white-space:nowrap; flex-shrink:0; padding:2px 9px; border-radius:999px; line-height:1.35;">0件</span>
+                        <span id="promptSubCharBadge" class="flux-char-badge" style="display:none; align-items:center; white-space:nowrap; flex-shrink:0; margin-left:0; padding:2px 9px; border-radius:999px; line-height:1.35;"></span>
+                      </div>
+                    </div>
                     <div class="prompt-sub-head-actions">
                       <button type="button" id="addStudioPartFromVaultBtn" class="btn btn-secondary btn-xs" onclick="openPartsVaultPicker('add_to_studio')" title="パーツ庫から英語パーツを選んで即追加（API待機なし）">＋ 🧩 パーツ追加</button>
                       <button type="button" id="bulkSaveStudioPartsBtn" class="btn btn-outline btn-xs btn-bulk-parts-save" onclick="bulkSaveStudioPartsToVault()" style="display:none;" title="有効な未保管の分解パーツをまとめてパーツ庫へ保管（既存・類似は自動スキップ）">💾 一括保管 (0)</button>
@@ -15607,7 +15613,7 @@ button.runpod-lora1-trig-status {
             <button type="button" id="refineStudioBtn" class="btn btn-accent" onclick="openRefinePanelFromStudio()" disabled title="現在のプレビュー画像を1K〜8K（異プロバイダ含む）で高解像度清書">★ 高解像度清書</button>
             <button type="button" id="upscaleStudioBtn" class="btn btn-accent upscale-launch-btn" onclick="openHybridUpscaleModal('studio')" disabled title="RunPod / fal.ai / Gemini (Nano Banana 3) 対応">⬆ アップスケール</button>
             <button type="button" id="inpaintStudioBtn" class="btn btn-accent" onclick="openInpaintModal('studio')" disabled>🖌 部分修正</button>
-            <button type="button" id="localInpaintStudioBtn" class="btn btn-accent" onclick="sfLocalInpaint_open('studio')" disabled title="局部を切り出して拡大再描画→元画像へシームレス貼り戻し">🎯 局部インペイント</button>
+            <button type="button" id="localInpaintStudioBtn" class="btn btn-accent" onclick="sfLocalInpaint_open('studio')" disabled title="指定範囲を切り出して拡大再描画→元画像へシームレス貼り戻し">🎯 Crop &amp; Stitch</button>
             <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
             <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" onclick="sendCurrentToStampFlow()" disabled>StampFlowへ送る</button>
             <button type="button" id="nb3Layer_openFromStudioBtn" class="btn btn-outline nb3Layer_launchBtn" onclick="nb3Layer_openModal('studio')" disabled title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
@@ -16509,9 +16515,12 @@ button.runpod-lora1-trig-status {
               <button type="button" id="editorShareBtn" class="btn btn-outline" onclick="shareEditorImage()" disabled>OS共有</button>
               <button type="button" id="editorSetStyleRefBtn" class="btn btn-outline" onclick="useEditorImageAsStyleRef()" disabled>🎨 画風参照に反映</button>
               <button type="button" id="editorSetRefBtn" class="btn btn-outline" onclick="useEditorImageAsRef()" disabled>👤 キャラ固定に反映</button>
+              <button type="button" id="editorRefineExportBtn" class="btn btn-accent" onclick="openRefinePanelFromEditor()" disabled title="現在の編集後画像を1K〜8K（異プロバイダ含む）で高解像度清書">★ 高解像度清書</button>
+              <button type="button" id="editorUpscaleExportBtn" class="btn btn-accent upscale-launch-btn" onclick="openHybridUpscaleModal('editor')" disabled title="現在の現像調整を反映した状態で統一アップスケールを開く">⬆ アップスケール</button>
+              <button type="button" id="editorInpaintExportBtn" class="btn btn-accent" onclick="openEditorInpaint()" disabled title="現在の編集後画像に対して部分修正（インペイント）を実行">🖌 部分修正</button>
+              <button type="button" id="editorLocalInpaintExportBtn" class="btn btn-accent" onclick="openEditorLocalInpaint()" disabled title="現在の編集後画像の指定範囲を切り出して拡大再描画→元画像へシームレス貼り戻し">🎯 Crop &amp; Stitch</button>
               <button type="button" id="editorImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('editor')" disabled>🔍 プロンプト作成</button>
               <button type="button" id="editorSendStampFlowBtn" class="btn btn-secondary" onclick="sendEditorToStampFlow()" disabled>StampFlowへ送る</button>
-              <button type="button" id="editorUpscaleExportBtn" class="btn btn-secondary" onclick="openHybridUpscaleModal('editor')" disabled title="現在の現像調整を反映した状態で統一アップスケールを開く">⬆ アップスケール</button>
               <button type="button" id="nb3Layer_openFromEditorBtn" class="btn btn-outline nb3Layer_launchBtn" onclick="nb3Layer_openModal('editor')" title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
             </div>
           </div>
@@ -17110,7 +17119,7 @@ button.runpod-lora1-trig-status {
       <button type="button" class="btn btn-accent" onclick="detailAction('refine')" style="grid-column: 1 / -1;">★ 高解像度清書 (1K〜8K / 異プロバイダ対応)</button>
       <button type="button" class="btn btn-accent upscale-launch-btn" onclick="detailAction('upscale')" style="grid-column: 1 / -1;">⬆ アップスケール (RunPod / fal.ai / Gemini)</button>
       <button type="button" class="btn btn-accent" onclick="detailAction('inpaint')" style="grid-column: 1 / -1;">🖌 部分修正 (インペイント)</button>
-      <button type="button" class="btn btn-accent" onclick="detailAction('local_inpaint')" style="grid-column: 1 / -1;">🎯 局部インペイント (Crop &amp; Stitch 2パス)</button>
+      <button type="button" class="btn btn-accent" onclick="detailAction('local_inpaint')" style="grid-column: 1 / -1;">🎯 Crop &amp; Stitch</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('use_style_ref')">🎨 画風にセット</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('use_subject_ref')">👤 キャラ固定にセット</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('add_mychar')" style="grid-column: 1 / -1;">👤 マイキャラに追加</button>
@@ -17522,12 +17531,12 @@ button.runpod-lora1-trig-status {
 <div id="sfLocalInpaintModal" class="modal-backdrop" style="z-index:280;" onclick="if(event.target===this && !sfLiState.busy) sfLocalInpaint_close()">
   <div class="modal-box" style="max-width:680px; width:96vw; max-height:92dvh; overflow-y:auto; padding:14px;">
     <div class="modal-header" style="margin-bottom:10px;">
-      <h3 style="font-size:0.95rem; margin:0; display:flex; align-items:center; gap:6px;">🎯 局部インペイント <span style="font-size:0.68rem; font-weight:600; color:var(--text-muted);">(Crop &amp; Stitch 2パス)</span></h3>
+      <h3 style="font-size:0.95rem; margin:0; display:flex; align-items:center; gap:6px;">🎯 Crop &amp; Stitch</h3>
       <button type="button" class="modal-close-btn" onclick="sfLocalInpaint_close()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
 
     <div style="font-size:0.72rem; color:var(--text-muted); line-height:1.45; margin-bottom:10px; padding:7px 9px; border-radius:8px; background:rgba(15,23,42,0.55); border:1px solid rgba(148,163,184,0.18);">
-      赤く塗った局部周辺だけを切り出して高解像度再描画し、元画像へシームレスに貼り戻します（顔・上半身・背景は変更しません）。
+      赤く塗った範囲周辺だけを切り出して高解像度再描画し、元画像へシームレスに貼り戻します（顔・上半身・背景は変更しません）。
     </div>
 
     <!-- Mask Painting Stage -->
@@ -17555,7 +17564,7 @@ button.runpod-lora1-trig-status {
     <!-- Local-Pass-Only Prompt (Never auto-copies full-body prompt) -->
     <div style="margin-bottom:10px; padding:9px; border-radius:8px; background:rgba(15,23,42,0.45); border:1px solid rgba(148,163,184,0.16);">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
-        <label for="sfLiPromptInput" style="font-size:0.75rem; font-weight:700; color:#e2e8f0;">局部専用プロンプト <span style="font-weight:400; font-size:0.68rem; color:var(--text-muted);">(全身プロンプト非連動)</span></label>
+        <label for="sfLiPromptInput" style="font-size:0.75rem; font-weight:700; color:#e2e8f0;">Crop &amp; Stitch プロンプト <span style="font-weight:400; font-size:0.68rem; color:var(--text-muted);">(全身プロンプト非連動)</span></label>
         <div style="display:flex; gap:4px; flex-wrap:wrap;">
           <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_applyPromptPreset('default')">標準</button>
           <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_applyPromptPreset('soft')">自然肌</button>
@@ -17569,7 +17578,7 @@ button.runpod-lora1-trig-status {
     <!-- Local-Pass-Only Sampler & LoRA Settings -->
     <div style="margin-bottom:10px; padding:9px; border-radius:8px; background:rgba(15,23,42,0.45); border:1px solid rgba(148,163,184,0.16);">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
-        <span style="font-size:0.75rem; font-weight:700; color:#e2e8f0;">局部パス専用パラメータ</span>
+        <span style="font-size:0.75rem; font-weight:700; color:#e2e8f0;">Crop &amp; Stitch パラメータ</span>
         <span style="font-size:0.67rem; font-weight:700; color:#fbbf24; background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.35); border-radius:999px; padding:2px 8px;">🔒 3段LoRA・PuLID 自動OFF</span>
       </div>
 
@@ -17642,25 +17651,30 @@ button.runpod-lora1-trig-status {
     </div>
 
     <!-- Collapsible Crop & Stitch Advanced Settings -->
-    <details style="margin-bottom:10px; padding:8px 10px; border-radius:8px; background:rgba(15,23,42,0.4); border:1px solid rgba(148,163,184,0.16);">
+    <details style="margin-bottom:10px; padding:8px 10px; border-radius:8px; background:rgba(15,23,42,0.4); border:1px solid rgba(148,163,184,0.16); box-sizing:border-box; min-width:0; max-width:100%;">
       <summary style="font-size:0.74rem; font-weight:700; color:#cbd5e1; cursor:pointer;">⚙️ Crop &amp; Stitch 詳細設定</summary>
-      <div style="margin-top:8px; display:flex; flex-direction:column; gap:7px;">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span style="font-size:0.71rem; color:#cbd5e1; min-width:110px;">周囲文脈倍率</span>
-          <input type="range" id="sfLiExpandRange" min="1.2" max="3.5" step="0.1" value="2.2" oninput="sfLocalInpaint_syncNum('expand', this.value)" style="flex:1;">
-          <span id="sfLiExpandVal" style="font-size:0.72rem; font-weight:700; min-width:34px; text-align:right;">2.2</span>
+      <div style="margin-top:8px; display:flex; flex-direction:column; gap:10px; box-sizing:border-box; min-width:0; max-width:100%;">
+        <div style="display:flex; flex-direction:column; gap:4px; box-sizing:border-box; min-width:0; max-width:100%;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; max-width:100%;">
+            <span style="font-size:0.72rem; color:#cbd5e1; white-space:nowrap;">周囲文脈倍率</span>
+            <span id="sfLiExpandVal" style="font-size:0.72rem; font-weight:700; color:#e2e8f0; background:rgba(30,41,59,0.85); border:1px solid rgba(148,163,184,0.3); border-radius:999px; padding:1px 8px; white-space:nowrap; flex-shrink:0;">2.2</span>
+          </div>
+          <input type="range" id="sfLiExpandRange" min="1.2" max="3.5" step="0.1" value="2.2" oninput="sfLocalInpaint_syncNum('expand', this.value)" style="width:100%; max-width:100%; min-width:0; box-sizing:border-box; margin:0;">
         </div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span style="font-size:0.71rem; color:#cbd5e1; min-width:110px;">境界ブレンド幅</span>
-          <input type="range" id="sfLiBlendRange" min="4" max="48" step="2" value="20" oninput="sfLocalInpaint_syncNum('blend', this.value)" style="flex:1;">
-          <span id="sfLiBlendVal" style="font-size:0.72rem; font-weight:700; min-width:38px; text-align:right;">20px</span>
+        <div style="display:flex; flex-direction:column; gap:4px; box-sizing:border-box; min-width:0; max-width:100%;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; max-width:100%;">
+            <span style="font-size:0.72rem; color:#cbd5e1; white-space:nowrap;">境界ブレンド幅</span>
+            <span id="sfLiBlendVal" style="font-size:0.72rem; font-weight:700; color:#e2e8f0; background:rgba(30,41,59,0.85); border:1px solid rgba(148,163,184,0.3); border-radius:999px; padding:1px 8px; white-space:nowrap; flex-shrink:0;">20px</span>
+          </div>
+          <input type="range" id="sfLiBlendRange" min="4" max="48" step="2" value="20" oninput="sfLocalInpaint_syncNum('blend', this.value)" style="width:100%; max-width:100%; min-width:0; box-sizing:border-box; margin:0;">
         </div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <label for="sfLiTargetSizeSelect" style="font-size:0.71rem; color:#cbd5e1; min-width:110px;">切り出し解像度</label>
-          <select id="sfLiTargetSizeSelect" class="form-input" onchange="sfLiState.targetSize = Number(this.value) || 1024" style="flex:1; padding:4px 8px; font-size:0.75rem;">
-            <option value="1024" selected>1024 × 1024 px（推奨・高精細）</option>
-            <option value="768">768 × 768 px（高速）</option>
-          </select>
+        <div style="display:flex; flex-direction:column; gap:5px; box-sizing:border-box; min-width:0; max-width:100%;">
+          <span style="font-size:0.72rem; color:#cbd5e1;">切り出し解像度</span>
+          <input type="hidden" id="sfLiTargetSizeSelect" value="1024">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; width:100%; box-sizing:border-box; min-width:0; max-width:100%;">
+            <button type="button" id="sfLiTargetSizeBtn1024" class="btn btn-primary btn-xs" onclick="sfLocalInpaint_setTargetSize(1024)" aria-pressed="true" style="width:100%; min-width:0; box-sizing:border-box; justify-content:center; white-space:nowrap;">1024px (推奨)</button>
+            <button type="button" id="sfLiTargetSizeBtn768" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_setTargetSize(768)" aria-pressed="false" style="width:100%; min-width:0; box-sizing:border-box; justify-content:center; white-space:nowrap;">768px</button>
+          </div>
         </div>
       </div>
     </details>
@@ -17670,7 +17684,7 @@ button.runpod-lora1-trig-status {
     <div id="sfLiErrorBox" style="display:none; font-size:0.74rem; color:#fca5a5; background:rgba(127,29,29,0.32); border:1px solid rgba(248,113,113,0.4); border-radius:8px; padding:7px 10px; margin-bottom:8px; line-height:1.45;"></div>
 
     <div style="display:flex; gap:8px; margin-bottom:10px;">
-      <button type="button" id="sfLiRunBtn" class="btn btn-primary" onclick="sfLocalInpaint_run(false)" style="flex:1;">🚀 局部インペイント実行</button>
+      <button type="button" id="sfLiRunBtn" class="btn btn-primary" onclick="sfLocalInpaint_run(false)" style="flex:1;">🚀 Crop &amp; Stitch 実行</button>
       <button type="button" id="sfLiCancelBtn" class="btn btn-danger" onclick="sfLocalInpaint_cancel()" style="display:none; min-width:110px;">⏹ キャンセル</button>
     </div>
 
@@ -31245,7 +31259,8 @@ function updateEditorButtons() {
   const ids = [
     'editorSaveGalleryBtn', 'editorCopyBtn', 'editorSavePngBtn', 'editorSaveJpgBtn',
     'editorShareBtn', 'editorSetRefBtn', 'editorSetStyleRefBtn', 'editorImg2PromptBtn', 'editorSendStampFlowBtn',
-    'editorOpenInpaintBtn', 'editorUpscaleExportBtn',
+    'editorOpenInpaintBtn', 'editorRefineExportBtn', 'editorUpscaleExportBtn',
+    'editorInpaintExportBtn', 'editorLocalInpaintExportBtn',
     'compareBeforeBtn', 'autoEnhanceEditorBtn', 'clearEditorImageBtn'
   ];
   ids.forEach(id => {
@@ -45075,6 +45090,62 @@ function openRefinePanelFromGallery(scene) {
   setTimeout(() => {
     document.getElementById('refinePanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, 90);
+}
+
+async function openRefinePanelFromEditor() {
+  if (!appState.editorResult || !appState.editorResult.dataUrl) {
+    showToast('先に画像編集へ画像を読み込んでください', true);
+    return;
+  }
+  try {
+    const eff = await getEffectiveEditorImage('png');
+    const effectiveDataUrl = (eff && typeof eff === 'object' && eff.dataUrl)
+      ? eff.dataUrl
+      : (typeof eff === 'string' ? eff : appState.editorResult.dataUrl);
+    if (!effectiveDataUrl) {
+      showToast('清書対象の画像が取得できませんでした', true);
+      return;
+    }
+    const ed = appState.editorResult;
+    const inferredEditorPid = Object.keys(AI_PROVIDERS).find(k => k === ed.provider || AI_PROVIDERS[k].name === ed.provider) || getActiveProviderId();
+    switchView('studio');
+    appState.refineTargetIdx = null;
+    appState.refineStandaloneSource = {
+      type: 'editor',
+      sceneId: ed.sourceSceneId || '',
+      label: `画像編集 (${(ed.title || '編集中の画像').slice(0, 14)})`,
+      dataUrl: effectiveDataUrl,
+      seed: ed.seed ?? null,
+      prompt: ed.prompt || '',
+      userPrompt: ed.userPrompt || '',
+      translatedUserPrompt: ed.translatedUserPrompt || '',
+      negativePrompt: ed.negativePrompt || '',
+      aspectId: (eff && eff.aspectId) || ed.aspectId || appState.aspectId,
+      ref1: null,
+      ref2: null,
+      hasStyleRef: !!ed.hasStyleRef,
+      hasSubjectRef: !!ed.hasSubjectRef,
+      providerId: inferredEditorPid,
+      modelName: ed.model || '',
+      filenameBase: ed.filenameBase || ''
+    };
+    appState.previewTab = 'single';
+    populateDraftAndRefineSelects();
+    appState.refinePromptUndoText = null;
+    updateRefineUndoButtonUI();
+    const promptEl = document.getElementById('refinePromptInput');
+    if (promptEl) {
+      promptEl.value = '';
+    }
+    renderRefinePanel();
+    updateStudioPreviewTabsUI();
+    setTimeout(() => {
+      document.getElementById('refinePanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 90);
+  } catch (err) {
+    console.error('openRefinePanelFromEditor error:', err);
+    showToast('高解像度清書パネルの起動に失敗しました', true);
+  }
 }
 
 function closeRefinePanel() {
@@ -64872,10 +64943,70 @@ function sfLocalInpaint_exportBinaryMaskDataUrl() {
   return out.toDataURL('image/png');
 }
 
+function sfLocalInpaint_setTargetSize(size) {
+  const val = Number(size) === 768 ? 768 : 1024;
+  sfLiState.targetSize = val;
+  const hiddenEl = document.getElementById('sfLiTargetSizeSelect');
+  if (hiddenEl) hiddenEl.value = String(val);
+  const b1024 = document.getElementById('sfLiTargetSizeBtn1024');
+  const b768 = document.getElementById('sfLiTargetSizeBtn768');
+  if (b1024) {
+    const active = (val === 1024);
+    b1024.classList.toggle('btn-primary', active);
+    b1024.classList.toggle('btn-outline', !active);
+    b1024.setAttribute('aria-pressed', active ? 'true' : 'false');
+  }
+  if (b768) {
+    const active = (val === 768);
+    b768.classList.toggle('btn-primary', active);
+    b768.classList.toggle('btn-outline', !active);
+    b768.setAttribute('aria-pressed', active ? 'true' : 'false');
+  }
+}
+
+async function openEditorLocalInpaint() {
+  if (!appState.editorResult || !appState.editorResult.dataUrl) {
+    showToast('先に画像編集へ画像を読み込んでください', true);
+    return;
+  }
+  try {
+    const eff = await getEffectiveEditorImage('png');
+    const effectiveDataUrl = (eff && typeof eff === 'object' && eff.dataUrl)
+      ? eff.dataUrl
+      : (typeof eff === 'string' ? eff : appState.editorResult.dataUrl);
+    if (!effectiveDataUrl) {
+      showToast('Crop & Stitch の対象画像が取得できませんでした', true);
+      return;
+    }
+    const ed = appState.editorResult;
+    const editorPayload = {
+      id: ed.sourceSceneId || '',
+      title: ed.title || '画像編集中の画像',
+      category: appState.editorSaveCategory || ed.category || 'pc_wall',
+      folderId: appState.editorSaveFolderId || ed.folderId || '',
+      aspectId: (eff && eff.aspectId) || ed.aspectId || appState.aspectId || '1:1',
+      prompt: ed.prompt || '',
+      userPrompt: ed.userPrompt || '',
+      translatedUserPrompt: ed.translatedUserPrompt || '',
+      negativePrompt: ed.negativePrompt || '',
+      provider: ed.provider || '',
+      model: ed.model || '',
+      seed: ed.seed ?? null,
+      width: (eff && eff.width) || ed.width || 0,
+      height: (eff && eff.height) || ed.height || 0,
+      dataUrl: effectiveDataUrl
+    };
+    sfLocalInpaint_open('editor', editorPayload);
+  } catch (err) {
+    console.error('openEditorLocalInpaint error:', err);
+    showToast('Crop & Stitch モーダルの起動に失敗しました', true);
+  }
+}
+
 function sfLocalInpaint_open(sourceType = 'studio', galleryScene = null) {
   let dataUrl = '';
   let sceneRef = null;
-  if (sourceType === 'gallery' && galleryScene && galleryScene.dataUrl) {
+  if ((sourceType === 'gallery' || sourceType === 'editor') && galleryScene && galleryScene.dataUrl) {
     dataUrl = galleryScene.dataUrl;
     sceneRef = galleryScene;
   } else if (appState.currentResult && appState.currentResult.dataUrl) {
@@ -64883,7 +65014,7 @@ function sfLocalInpaint_open(sourceType = 'studio', galleryScene = null) {
     sceneRef = appState.currentResult;
   }
   if (!dataUrl) {
-    showToast('局部インペイントの対象画像がありません', true);
+    showToast('Crop & Stitch の対象画像がありません', true);
     return;
   }
 
@@ -64924,7 +65055,7 @@ function sfLocalInpaint_open(sourceType = 'studio', galleryScene = null) {
   setV('sfLiSeedInput', '');
   setV('sfLiExpandRange', '2.2');
   setV('sfLiBlendRange', '20');
-  setV('sfLiTargetSizeSelect', '1024');
+  sfLocalInpaint_setTargetSize(1024);
   const sl = document.getElementById('sfLiSeedLockToggle');
   if (sl) sl.checked = false;
   const ev = document.getElementById('sfLiExpandVal');
@@ -65400,13 +65531,13 @@ async function sfLocalInpaint_run(forceReroll = false) {
       clientIdPrefix: 'sceneflow_local_inpaint',
       maxPolls: 200,
       pollIntervalMs: 1500,
-      statusLabel: `局部インペイント生成中（D:${denoise.toFixed(2)} / Seed:${seed}）`,
+      statusLabel: `Crop & Stitch 生成中（D:${denoise.toFixed(2)} / Seed:${seed}）`,
       fetchStatusLabel: '貼り戻し画像を取得中…',
       onStatus: (m) => sfLocalInpaint_setStatus(m, true),
       signal: ac.signal,
       viewTimeoutMs: 60000,
-      errorPrefix: '局部インペイントエラー',
-      cancelMessage: '局部インペイントをキャンセルしました。'
+      errorPrefix: 'Crop & Stitch エラー',
+      cancelMessage: 'Crop & Stitch をキャンセルしました。'
     });
 
     sfLiState.resultDataUrl = outDataUrl;
@@ -65425,7 +65556,7 @@ async function sfLocalInpaint_run(forceReroll = false) {
       seed,
       width: sfLiState.naturalWidth || 0,
       height: sfLiState.naturalHeight || 0,
-      actionType: '局部インペイント'
+      actionType: 'Crop & Stitch'
     });
 
     const resSec = document.getElementById('sfLiResultSection');
@@ -65440,11 +65571,11 @@ async function sfLocalInpaint_run(forceReroll = false) {
       saveBtn.disabled = false;
       saveBtn.textContent = '💾 ギャラリーへ保存';
     }
-    sfLocalInpaint_setStatus('局部インペイントが完了しました（顔・上半身・背景は保持されています）', true);
-    if (typeof showToast === 'function') showToast('🎯 局部インペイントが完了しました');
+    sfLocalInpaint_setStatus('Crop & Stitch が完了しました（顔・上半身・背景は保持されています）', true);
+    if (typeof showToast === 'function') showToast('🎯 Crop & Stitch が完了しました');
   } catch (err) {
     if (err && (err.name === 'AbortError' || err.isUserCancelled)) {
-      sfLocalInpaint_setStatus('局部インペイントをキャンセルしました。', true);
+      sfLocalInpaint_setStatus('Crop & Stitch をキャンセルしました。', true);
     } else {
       console.error('Local Inpaint error:', err);
       sfLocalInpaint_setError(err && err.message ? err.message : String(err));
@@ -65483,7 +65614,7 @@ async function sfLocalInpaint_saveToGallery() {
     genParams: sfLiState.resultGenParams ? { ...sfLiState.resultGenParams } : null,
     width: sfLiState.naturalWidth || 0,
     height: sfLiState.naturalHeight || 0,
-    inpaintedFrom: src.id || (sfLiState.sourceType === 'studio' ? 'studio' : ''),
+    inpaintedFrom: src.id || (sfLiState.sourceType === 'studio' ? 'studio' : (sfLiState.sourceType === 'editor' ? 'editor' : '')),
     inpaintedFromSourceType: sfLiState.sourceType || 'studio',
     dataUrl: sfLiState.resultDataUrl,
     createdAt: now
@@ -65499,7 +65630,7 @@ async function sfLocalInpaint_saveToGallery() {
       saveBtn.disabled = true;
       saveBtn.textContent = '✅ ギャラリー保存済み';
     }
-    showToast('🎯 局部インペイント結果をギャラリーへ保存しました');
+    showToast('🎯 Crop & Stitch 結果をギャラリーへ保存しました');
   } catch (err) {
     console.error(err);
     if (typeof showGalleryQuotaError === 'function') {
