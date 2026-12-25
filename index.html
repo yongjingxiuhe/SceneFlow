@@ -14986,6 +14986,13 @@ button.runpod-lora1-trig-status {
                           <input type="number" id="studioRpLora2Input" class="form-input" min="0" max="2" step="0.01" value="0.00" disabled oninput="onSharedRunpodLoraNumber('studioRp', 2, this.value)" onchange="saveRunpodGenParamsFromStudio()">
                           <button type="button" id="studioRpLora2IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA2を0.01上げる" disabled onclick="stepRunpodLoraValue('studio', 2, 0.01)">+</button>
                         </div>
+                        <div class="runpod-lora1-trig-row">
+                          <label class="runpod-lora1-trig-label">
+                            <input type="checkbox" id="studioRpLora2TriggerToggle" checked onchange="toggleRunpodLora2Trigger(this.checked)">
+                            <span>2段トリガー</span>
+                          </label>
+                          <button type="button" id="studioRpLora2TriggerStatus" class="runpod-lora1-trig-status" onclick="toggleRunpodLora2Trigger(!(appState.runpodLora2TriggerEnabled !== false))" aria-pressed="true">T2 ON</button>
+                        </div>
                       </div>
                       <div class="runpod-lora-row is-off" id="studioRpLora3Row">
                         <div class="inpaint-rp-lora-head">
@@ -15376,6 +15383,13 @@ button.runpod-lora1-trig-status {
                           <input type="number" id="refineRpLora2Input" class="form-input" min="0" max="2" step="0.01" value="0.00" disabled oninput="onSharedRunpodLoraNumber('refineRp', 2, this.value)" onchange="saveRunpodGenParamsFromRefine()">
                           <button type="button" id="refineRpLora2IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA2を0.01上げる" disabled onclick="stepRunpodLoraValue('refine', 2, 0.01)">+</button>
                         </div>
+                        <div class="runpod-lora1-trig-row">
+                          <label class="runpod-lora1-trig-label">
+                            <input type="checkbox" id="refineRpLora2TriggerToggle" checked onchange="toggleRunpodLora2Trigger(this.checked)">
+                            <span>2段トリガー</span>
+                          </label>
+                          <button type="button" id="refineRpLora2TriggerStatus" class="runpod-lora1-trig-status" onclick="toggleRunpodLora2Trigger(!(appState.runpodLora2TriggerEnabled !== false))" aria-pressed="true">T2 ON</button>
+                        </div>
                       </div>
                       <div class="runpod-lora-row is-off" id="refineRpLora3Row">
                         <div class="inpaint-rp-lora-head">
@@ -15593,6 +15607,7 @@ button.runpod-lora1-trig-status {
             <button type="button" id="refineStudioBtn" class="btn btn-accent" onclick="openRefinePanelFromStudio()" disabled title="現在のプレビュー画像を1K〜8K（異プロバイダ含む）で高解像度清書">★ 高解像度清書</button>
             <button type="button" id="upscaleStudioBtn" class="btn btn-accent upscale-launch-btn" onclick="openHybridUpscaleModal('studio')" disabled title="RunPod / fal.ai / Gemini (Nano Banana 3) 対応">⬆ アップスケール</button>
             <button type="button" id="inpaintStudioBtn" class="btn btn-accent" onclick="openInpaintModal('studio')" disabled>🖌 部分修正</button>
+            <button type="button" id="localInpaintStudioBtn" class="btn btn-accent" onclick="sfLocalInpaint_open('studio')" disabled title="局部を切り出して拡大再描画→元画像へシームレス貼り戻し">🎯 局部インペイント</button>
             <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
             <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" onclick="sendCurrentToStampFlow()" disabled>StampFlowへ送る</button>
             <button type="button" id="nb3Layer_openFromStudioBtn" class="btn btn-outline nb3Layer_launchBtn" onclick="nb3Layer_openModal('studio')" disabled title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
@@ -16174,6 +16189,13 @@ button.runpod-lora1-trig-status {
                           <input type="number" id="beauty_rpLora2Input" class="form-input" min="0" max="2" step="0.01" value="0.00" disabled oninput="beauty_onRpLoraNumber(2, this.value)" onchange="beauty_saveRunpodGenParams()">
                           <button type="button" id="beauty_rpLora2IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA2を0.01上げる" disabled onclick="stepRunpodLoraValue('beauty', 2, 0.01)">+</button>
                             </div>
+                            <div class="runpod-lora1-trig-row">
+                              <label class="runpod-lora1-trig-label">
+                                <input type="checkbox" id="beauty_rpLora2TriggerToggle" checked onchange="beauty_onRpLora2TriggerToggle(this.checked)">
+                                <span>2段トリガー</span>
+                              </label>
+                              <button type="button" id="beauty_rpLora2TriggerStatus" class="runpod-lora1-trig-status" onclick="beauty_onRpLora2TriggerToggle(!(beauty_state.rpLora2TriggerEnabled !== false))" aria-pressed="true">T2 ON</button>
+                            </div>
                           </div>
                           <div class="runpod-lora-row is-off" id="beauty_rpLora3Row">
                             <div class="inpaint-rp-lora-head">
@@ -16733,6 +16755,13 @@ button.runpod-lora1-trig-status {
                           <input type="number" id="runpodLora2Input" class="form-input" min="0" max="2" step="0.01" value="0.00" disabled oninput="syncRunpodLoraRange(2, this.value)" onchange="saveRunpodGenParams()">
                           <button type="button" id="runpodLora2IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA2を0.01上げる" disabled onclick="stepRunpodLoraValue('settings', 2, 0.01)">+</button>
                 </div>
+                <div class="runpod-lora1-trig-row">
+                  <label class="runpod-lora1-trig-label">
+                    <input type="checkbox" id="runpodLora2TriggerToggle" checked onchange="toggleRunpodLora2Trigger(this.checked)">
+                    <span>2段トリガー</span>
+                  </label>
+                  <button type="button" id="runpodLora2TriggerStatus" class="runpod-lora1-trig-status" onclick="toggleRunpodLora2Trigger(!(appState.runpodLora2TriggerEnabled !== false))" aria-pressed="true">T2 ON</button>
+                </div>
               </div>
               <div class="runpod-lora-row is-off" id="runpodLora3Row">
                 <div class="inpaint-rp-lora-head">
@@ -17081,6 +17110,7 @@ button.runpod-lora1-trig-status {
       <button type="button" class="btn btn-accent" onclick="detailAction('refine')" style="grid-column: 1 / -1;">★ 高解像度清書 (1K〜8K / 異プロバイダ対応)</button>
       <button type="button" class="btn btn-accent upscale-launch-btn" onclick="detailAction('upscale')" style="grid-column: 1 / -1;">⬆ アップスケール (RunPod / fal.ai / Gemini)</button>
       <button type="button" class="btn btn-accent" onclick="detailAction('inpaint')" style="grid-column: 1 / -1;">🖌 部分修正 (インペイント)</button>
+      <button type="button" class="btn btn-accent" onclick="detailAction('local_inpaint')" style="grid-column: 1 / -1;">🎯 局部インペイント (Crop &amp; Stitch 2パス)</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('use_style_ref')">🎨 画風にセット</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('use_subject_ref')">👤 キャラ固定にセット</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('add_mychar')" style="grid-column: 1 / -1;">👤 マイキャラに追加</button>
@@ -17483,6 +17513,182 @@ button.runpod-lora1-trig-status {
     <div class="btn-grid-2">
       <button type="button" class="btn btn-outline" onclick="closeConfirmModal()">キャンセル</button>
       <button type="button" class="btn btn-danger" onclick="executeConfirmAction()">実行する</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== MODAL: LOCAL INPAINT (CROP & STITCH 2-PASS) ==================== -->
+<div id="sfLocalInpaintModal" class="modal-backdrop" style="z-index:280;" onclick="if(event.target===this && !sfLiState.busy) sfLocalInpaint_close()">
+  <div class="modal-box" style="max-width:680px; width:96vw; max-height:92dvh; overflow-y:auto; padding:14px;">
+    <div class="modal-header" style="margin-bottom:10px;">
+      <h3 style="font-size:0.95rem; margin:0; display:flex; align-items:center; gap:6px;">🎯 局部インペイント <span style="font-size:0.68rem; font-weight:600; color:var(--text-muted);">(Crop &amp; Stitch 2パス)</span></h3>
+      <button type="button" class="modal-close-btn" onclick="sfLocalInpaint_close()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
+    </div>
+
+    <div style="font-size:0.72rem; color:var(--text-muted); line-height:1.45; margin-bottom:10px; padding:7px 9px; border-radius:8px; background:rgba(15,23,42,0.55); border:1px solid rgba(148,163,184,0.18);">
+      赤く塗った局部周辺だけを切り出して高解像度再描画し、元画像へシームレスに貼り戻します（顔・上半身・背景は変更しません）。
+    </div>
+
+    <!-- Mask Painting Stage -->
+    <div id="sfLiStageOuter" style="position:relative; width:100%; background:#090d16; border:1px solid rgba(148,163,184,0.22); border-radius:10px; padding:6px; display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
+      <div id="sfLiCanvasWrap" style="position:relative; display:inline-block; max-width:100%; max-height:52dvh; line-height:0;">
+        <img id="sfLiSourceImg" src="" alt="source" style="display:block; max-width:100%; max-height:52dvh; width:auto; height:auto; object-fit:contain; pointer-events:none; user-select:none; -webkit-user-select:none; border-radius:6px;">
+        <canvas id="sfLiMaskCanvas" style="position:absolute; inset:0; width:100%; height:100%; touch-action:none; user-select:none; -webkit-user-select:none; cursor:crosshair; border-radius:6px;"></canvas>
+      </div>
+    </div>
+
+    <!-- Mask Controls -->
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; padding:8px; border-radius:8px; background:rgba(15,23,42,0.45); border:1px solid rgba(148,163,184,0.16);">
+      <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:170px;">
+        <span style="font-size:0.72rem; color:#cbd5e1; white-space:nowrap;">ブラシ幅</span>
+        <input type="range" id="sfLiBrushRange" min="12" max="140" step="2" value="56" oninput="sfLocalInpaint_setBrushSize(this.value)" style="flex:1; min-width:80px;">
+        <span id="sfLiBrushVal" style="font-size:0.72rem; font-weight:700; color:#e2e8f0; min-width:34px; text-align:right;">56px</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <button type="button" id="sfLiUndoBtn" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_undo()" disabled>↶ 戻す</button>
+        <button type="button" id="sfLiClearBtn" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_clearMask()">🗑 クリア</button>
+        <button type="button" id="sfLiMaskVisBtn" class="btn btn-secondary btn-xs" onclick="sfLocalInpaint_toggleMaskVisibility()" aria-pressed="true">👁 マスク表示 ON</button>
+      </div>
+    </div>
+
+    <!-- Local-Pass-Only Prompt (Never auto-copies full-body prompt) -->
+    <div style="margin-bottom:10px; padding:9px; border-radius:8px; background:rgba(15,23,42,0.45); border:1px solid rgba(148,163,184,0.16);">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
+        <label for="sfLiPromptInput" style="font-size:0.75rem; font-weight:700; color:#e2e8f0;">局部専用プロンプト <span style="font-weight:400; font-size:0.68rem; color:var(--text-muted);">(全身プロンプト非連動)</span></label>
+        <div style="display:flex; gap:4px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_applyPromptPreset('default')">標準</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_applyPromptPreset('soft')">自然肌</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_applyPromptPreset('detail')">高精細</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_clearPrompt()">クリア</button>
+        </div>
+      </div>
+      <textarea id="sfLiPromptInput" class="form-input" rows="2" style="width:100%; font-size:0.76rem; line-height:1.45; resize:vertical;"></textarea>
+    </div>
+
+    <!-- Local-Pass-Only Sampler & LoRA Settings -->
+    <div style="margin-bottom:10px; padding:9px; border-radius:8px; background:rgba(15,23,42,0.45); border:1px solid rgba(148,163,184,0.16);">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+        <span style="font-size:0.75rem; font-weight:700; color:#e2e8f0;">局部パス専用パラメータ</span>
+        <span style="font-size:0.67rem; font-weight:700; color:#fbbf24; background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.35); border-radius:999px; padding:2px 8px;">🔒 3段LoRA・PuLID 自動OFF</span>
+      </div>
+
+      <!-- Denoise -->
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <span style="font-size:0.72rem; color:#cbd5e1; min-width:54px;">Denoise</span>
+        <input type="range" id="sfLiDenoiseRange" min="0.30" max="0.85" step="0.05" value="0.55" oninput="sfLocalInpaint_syncNum('denoise', this.value)" style="flex:1;">
+        <input type="number" id="sfLiDenoiseInput" class="form-input" min="0.30" max="0.85" step="0.05" value="0.55" oninput="sfLocalInpaint_syncNum('denoise', this.value)" style="width:66px; padding:4px 6px; font-size:0.76rem; text-align:center;">
+      </div>
+
+      <!-- Guidance & Steps -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <label for="sfLiGuidanceInput" style="font-size:0.72rem; color:#cbd5e1; white-space:nowrap;">Guidance</label>
+          <input type="number" id="sfLiGuidanceInput" class="form-input" min="1.0" max="5.0" step="0.1" value="2.2" oninput="sfLocalInpaint_syncNum('guidance', this.value)" style="width:100%; padding:4px 6px; font-size:0.76rem; text-align:center;">
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <label for="sfLiStepsInput" style="font-size:0.72rem; color:#cbd5e1; white-space:nowrap;">Steps</label>
+          <input type="number" id="sfLiStepsInput" class="form-input" min="10" max="50" step="1" value="28" oninput="sfLocalInpaint_syncNum('steps', this.value)" style="width:100%; padding:4px 6px; font-size:0.76rem; text-align:center;">
+        </div>
+      </div>
+
+      <!-- Stage 1 LoRA (Local-only) -->
+      <div style="padding:7px 8px; border-radius:7px; background:rgba(2,6,23,0.45); border:1px solid rgba(148,163,184,0.14); margin-bottom:6px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
+          <span style="font-size:0.72rem; font-weight:700; color:#e2e8f0;">1段目 LoRA <small style="opacity:.7; font-weight:400;">(NSFW MASTER)</small></span>
+          <span style="font-size:0.65rem; color:var(--text-muted);">flux_base_660169.safetensors</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <input type="range" id="sfLiLora1Range" min="0" max="1.5" step="0.05" value="0.50" oninput="sfLocalInpaint_syncNum('lora1', this.value)" style="flex:1;">
+          <input type="number" id="sfLiLora1Input" class="form-input" min="0" max="1.5" step="0.05" value="0.50" oninput="sfLocalInpaint_syncNum('lora1', this.value)" style="width:64px; padding:4px 6px; font-size:0.76rem; text-align:center;">
+        </div>
+        <div class="runpod-lora1-trig-row">
+          <label class="runpod-lora1-trig-label">
+            <input type="checkbox" id="sfLiLora1TrigToggle" onchange="sfLocalInpaint_toggleTrig(1, this.checked)">
+            <span>1段LoRA NSFW</span>
+          </label>
+          <button type="button" id="sfLiLora1TrigStatus" class="runpod-lora1-trig-status is-off" onclick="sfLocalInpaint_toggleTrig(1, !sfLiState.lora1Trig)" aria-pressed="false">NSFW OFF</button>
+        </div>
+      </div>
+
+      <!-- Stage 2 LoRA (Local-only) -->
+      <div style="padding:7px 8px; border-radius:7px; background:rgba(2,6,23,0.45); border:1px solid rgba(148,163,184,0.14); margin-bottom:8px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
+          <span style="font-size:0.72rem; font-weight:700; color:#e2e8f0;">2段目 LoRA <small style="opacity:.7; font-weight:400;">(aidmaNSFWunlock v0.2)</small></span>
+          <span style="font-size:0.65rem; color:var(--text-muted);">aidma_nsfw_unlock_780667.safetensors</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <input type="range" id="sfLiLora2Range" min="0" max="1.5" step="0.05" value="0.50" oninput="sfLocalInpaint_syncNum('lora2', this.value)" style="flex:1;">
+          <input type="number" id="sfLiLora2Input" class="form-input" min="0" max="1.5" step="0.05" value="0.50" oninput="sfLocalInpaint_syncNum('lora2', this.value)" style="width:64px; padding:4px 6px; font-size:0.76rem; text-align:center;">
+        </div>
+        <div class="runpod-lora1-trig-row">
+          <label class="runpod-lora1-trig-label">
+            <input type="checkbox" id="sfLiLora2TrigToggle" checked onchange="sfLocalInpaint_toggleTrig(2, this.checked)">
+            <span>2段トリガー</span>
+          </label>
+          <button type="button" id="sfLiLora2TrigStatus" class="runpod-lora1-trig-status" onclick="sfLocalInpaint_toggleTrig(2, !sfLiState.lora2Trig)" aria-pressed="true">T2 ON</button>
+        </div>
+      </div>
+
+      <!-- Local Seed (Isolated from main Seed lock) -->
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <label style="display:flex; align-items:center; gap:5px; font-size:0.72rem; color:#cbd5e1; cursor:pointer; white-space:nowrap;">
+          <input type="checkbox" id="sfLiSeedLockToggle" onchange="sfLocalInpaint_toggleSeedLock(this.checked)">
+          <span>🔒 Seed固定</span>
+        </label>
+        <input type="number" id="sfLiSeedInput" class="form-input" placeholder="毎回ランダム" oninput="sfLocalInpaint_onSeedInput(this.value)" style="flex:1; min-width:120px; padding:4px 8px; font-size:0.75rem;">
+        <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_randomizeSeed()">🎲 ランダム</button>
+      </div>
+    </div>
+
+    <!-- Collapsible Crop & Stitch Advanced Settings -->
+    <details style="margin-bottom:10px; padding:8px 10px; border-radius:8px; background:rgba(15,23,42,0.4); border:1px solid rgba(148,163,184,0.16);">
+      <summary style="font-size:0.74rem; font-weight:700; color:#cbd5e1; cursor:pointer;">⚙️ Crop &amp; Stitch 詳細設定</summary>
+      <div style="margin-top:8px; display:flex; flex-direction:column; gap:7px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:0.71rem; color:#cbd5e1; min-width:110px;">周囲文脈倍率</span>
+          <input type="range" id="sfLiExpandRange" min="1.2" max="3.5" step="0.1" value="2.2" oninput="sfLocalInpaint_syncNum('expand', this.value)" style="flex:1;">
+          <span id="sfLiExpandVal" style="font-size:0.72rem; font-weight:700; min-width:34px; text-align:right;">2.2</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:0.71rem; color:#cbd5e1; min-width:110px;">境界ブレンド幅</span>
+          <input type="range" id="sfLiBlendRange" min="4" max="48" step="2" value="20" oninput="sfLocalInpaint_syncNum('blend', this.value)" style="flex:1;">
+          <span id="sfLiBlendVal" style="font-size:0.72rem; font-weight:700; min-width:38px; text-align:right;">20px</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <label for="sfLiTargetSizeSelect" style="font-size:0.71rem; color:#cbd5e1; min-width:110px;">切り出し解像度</label>
+          <select id="sfLiTargetSizeSelect" class="form-input" onchange="sfLiState.targetSize = Number(this.value) || 1024" style="flex:1; padding:4px 8px; font-size:0.75rem;">
+            <option value="1024" selected>1024 × 1024 px（推奨・高精細）</option>
+            <option value="768">768 × 768 px（高速）</option>
+          </select>
+        </div>
+      </div>
+    </details>
+
+    <!-- Status & Primary Action Row (Single Cancel Button) -->
+    <div id="sfLiStatusBox" style="display:none; font-size:0.74rem; color:#93c5fd; background:rgba(30,58,138,0.28); border:1px solid rgba(96,165,250,0.35); border-radius:8px; padding:7px 10px; margin-bottom:8px; line-height:1.45;"></div>
+    <div id="sfLiErrorBox" style="display:none; font-size:0.74rem; color:#fca5a5; background:rgba(127,29,29,0.32); border:1px solid rgba(248,113,113,0.4); border-radius:8px; padding:7px 10px; margin-bottom:8px; line-height:1.45;"></div>
+
+    <div style="display:flex; gap:8px; margin-bottom:10px;">
+      <button type="button" id="sfLiRunBtn" class="btn btn-primary" onclick="sfLocalInpaint_run(false)" style="flex:1;">🚀 局部インペイント実行</button>
+      <button type="button" id="sfLiCancelBtn" class="btn btn-danger" onclick="sfLocalInpaint_cancel()" style="display:none; min-width:110px;">⏹ キャンセル</button>
+    </div>
+
+    <!-- Result Comparison Area -->
+    <div id="sfLiResultSection" style="display:none; padding:10px; border-radius:10px; background:rgba(15,23,42,0.6); border:1px solid rgba(56,189,248,0.32);">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+        <span style="font-size:0.78rem; font-weight:700; color:#e2e8f0;">✨ 仕上がり比較 <small style="font-weight:400; color:var(--text-muted);">(長押しでBefore表示)</small></span>
+        <button type="button" id="sfLiCompareToggleBtn" class="btn btn-secondary btn-xs" onclick="sfLocalInpaint_toggleCompare()">🔄 Before / After 切替</button>
+      </div>
+      <div id="sfLiResultImgWrap" style="position:relative; display:flex; align-items:center; justify-content:center; background:#090d16; border-radius:8px; overflow:hidden; margin-bottom:8px; user-select:none; -webkit-user-select:none; touch-action:manipulation;">
+        <img id="sfLiResultImg" src="" alt="result" style="display:block; max-width:100%; max-height:54dvh; width:auto; height:auto; object-fit:contain; pointer-events:none;">
+        <span id="sfLiCompareBadge" style="position:absolute; top:8px; left:8px; font-size:0.68rem; font-weight:800; padding:3px 8px; border-radius:999px; background:rgba(14,165,233,0.9); color:#fff; pointer-events:none;">AFTER</span>
+      </div>
+      <div id="sfLiResultMeta" style="font-size:0.7rem; color:var(--text-muted); margin-bottom:8px; text-align:center;"></div>
+      <div class="btn-grid-2">
+        <button type="button" id="sfLiRerollBtn" class="btn btn-accent" onclick="sfLocalInpaint_run(true)">🎲 別Seedで再生成 (Reroll)</button>
+        <button type="button" id="sfLiSaveGalleryBtn" class="btn btn-primary" onclick="sfLocalInpaint_saveToGallery()">💾 ギャラリーへ保存</button>
+      </div>
     </div>
   </div>
 </div>
@@ -17973,10 +18179,16 @@ button.runpod-lora1-trig-status {
             <div class="vault-rp-lora-input-wrap"><button type="button" class="runpod-lora-step-btn" title="-0.01" onclick="stepVaultRpLoraWeight(3, -0.01)">−</button><input type="number" id="vaultRpLora3Weight" class="form-input" min="0" max="2" step="0.01" value="0.00" oninput="updateVaultModalRunpodSummary()"><button type="button" class="runpod-lora-step-btn" title="+0.01" onclick="stepVaultRpLoraWeight(3, 0.01)">+</button></div>
           </div>
         </div>
-        <label style="display:flex; align-items:center; gap:6px; margin-top:7px; font-size:0.71rem; color:#cbd5e1; cursor:pointer;">
-          <input type="checkbox" id="vaultRpLora1TriggerToggle" onchange="updateVaultModalRunpodSummary()">
-          <span>1段LoRA NSFW を有効にする</span>
-        </label>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:7px;">
+          <label style="display:flex; align-items:center; gap:6px; font-size:0.71rem; color:#cbd5e1; cursor:pointer;">
+            <input type="checkbox" id="vaultRpLora1TriggerToggle" onchange="updateVaultModalRunpodSummary()">
+            <span>1段LoRA NSFW を有効にする</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:6px; font-size:0.71rem; color:#cbd5e1; cursor:pointer;">
+            <input type="checkbox" id="vaultRpLora2TriggerToggle" checked onchange="updateVaultModalRunpodSummary()">
+            <span>2段トリガーを有効にする</span>
+          </label>
+        </div>
         <div class="vault-rp-pulid-wrap">
           <label class="vault-rp-pulid-toggle">
             <input type="checkbox" id="vaultRpSavePulidToggle" checked onchange="onVaultRpSavePulidToggle(this.checked)">
@@ -18511,6 +18723,13 @@ button.runpod-lora1-trig-status {
                       <button type="button" id="inpaintRpLora2DecBtn" class="runpod-lora-step-btn" title="-0.01" aria-label="LoRA2を0.01下げる" disabled onclick="stepRunpodLoraValue('inpaint', 2, -0.01)">−</button>
                           <input type="number" id="inpaintRpLora2Input" class="form-input" min="0" max="2" step="0.01" value="0.00" disabled oninput="onInpaintLoraNumber(2, this.value)" onchange="saveRunpodGenParamsFromInpaint()">
                           <button type="button" id="inpaintRpLora2IncBtn" class="runpod-lora-step-btn" title="+0.01" aria-label="LoRA2を0.01上げる" disabled onclick="stepRunpodLoraValue('inpaint', 2, 0.01)">+</button>
+                    </div>
+                    <div class="runpod-lora1-trig-row">
+                      <label class="runpod-lora1-trig-label">
+                        <input type="checkbox" id="inpaintRpLora2TriggerToggle" checked onchange="toggleRunpodLora2Trigger(this.checked)">
+                        <span>2段トリガー</span>
+                      </label>
+                      <button type="button" id="inpaintRpLora2TriggerStatus" class="runpod-lora1-trig-status" onclick="toggleRunpodLora2Trigger(!(appState.runpodLora2TriggerEnabled !== false))" aria-pressed="true">T2 ON</button>
                     </div>
                   </div>
                   <div class="runpod-lora-row is-off" id="inpaintRpLora3Row">
@@ -19879,6 +20098,7 @@ let appState = {
   runpodLora1Enabled: true,
   runpodLora1TriggerEnabled: false,
   runpodLora2Enabled: false,
+  runpodLora2TriggerEnabled: true,
   runpodLora3Enabled: false,
   runpodLora1Strength: 0.52,
   runpodLora2Strength: 0.00,
@@ -20280,6 +20500,7 @@ function loadSettings() {
   appState.runpodLora1Enabled = parseLoraEnabled('sc_runpodLora1Enabled', appState.runpodLora1Strength > 0);
   appState.runpodLora1TriggerEnabled = safeGetLS('sc_runpodLora1TriggerEnabled', 'false') === 'true';
   appState.runpodLora2Enabled = parseLoraEnabled('sc_runpodLora2Enabled', appState.runpodLora2Strength > 0);
+  appState.runpodLora2TriggerEnabled = safeGetLS('sc_runpodLora2TriggerEnabled', 'true') !== 'false';
   appState.runpodLora3Enabled = parseLoraEnabled('sc_runpodLora3Enabled', appState.runpodLora3Strength > 0);
   if (safeGetLS('sc_runpodRetiredLoraMigrated_v1', '') !== '1') {
     let retiredMigrated = false;
@@ -20493,6 +20714,7 @@ function saveMetaNow() {
   safeSetLS('sc_runpodLora1Enabled', String(!!appState.runpodLora1Enabled));
   safeSetLS('sc_runpodLora1TriggerEnabled', String(appState.runpodLora1TriggerEnabled === true));
   safeSetLS('sc_runpodLora2Enabled', String(!!appState.runpodLora2Enabled));
+  safeSetLS('sc_runpodLora2TriggerEnabled', String(appState.runpodLora2TriggerEnabled !== false));
   safeSetLS('sc_runpodLora3Enabled', String(!!appState.runpodLora3Enabled));
   safeSetLS('sc_runpodLora1Strength', String(appState.runpodLora1Strength ?? 0.80));
   safeSetLS('sc_runpodLora2Strength', String(appState.runpodLora2Strength ?? 0.00));
@@ -22719,6 +22941,7 @@ function isRunpodLoraTriggerAllowed(idx, enabledFlags = null) {
   const effStr = getEffectiveRunpodLoraStrength(idx + 1, true);
   if (!(effStr > 0)) return false;
   if (idx === 0 && appState.runpodLora1TriggerEnabled !== true) return false;
+  if (idx === 1 && appState.runpodLora2TriggerEnabled !== true) return false;
   return true;
 }
 
@@ -22939,7 +23162,7 @@ function finalizeAssembledPromptForProvider(promptText, providerId) {
   return stripRunpodLoraTriggersFromText(out);
 }
 
-function syncRunpodLoraTriggersToText(promptText, enabledFlags = null, lora1TrigAllowedOverride = null) {
+function syncRunpodLoraTriggersToText(promptText, enabledFlags = null, lora1TrigAllowedOverride = null, lora2TrigAllowedOverride = null) {
   const hasExplicitFlags = Array.isArray(enabledFlags);
   const flags = hasExplicitFlags ? enabledFlags : getRunpodLoraEnabledFlags(true);
   const allowTriggerForIdx = (idx) => {
@@ -22952,6 +23175,11 @@ function syncRunpodLoraTriggersToText(promptText, enabledFlags = null, lora1Trig
       if (typeof lora1TrigAllowedOverride === 'boolean') return lora1TrigAllowedOverride;
       if (hasExplicitFlags) return appState.runpodLora1TriggerEnabled === true;
       return isRunpodLoraTriggerAllowed(0, flags);
+    }
+    if (idx === 1) {
+      if (typeof lora2TrigAllowedOverride === 'boolean') return lora2TrigAllowedOverride;
+      if (hasExplicitFlags) return appState.runpodLora2TriggerEnabled === true;
+      return isRunpodLoraTriggerAllowed(1, flags);
     }
     if (hasExplicitFlags) return true;
     return isRunpodLoraTriggerAllowed(idx, flags);
@@ -22990,6 +23218,19 @@ function toggleRunpodLora1Trigger(checked) {
     showToast(appState.runpodLora1TriggerEnabled
       ? '1段LoRA NSFW を ON にしました'
       : '1段LoRA NSFW を OFF にしました（プロンプトにNSFWを混ぜません）');
+  }
+}
+
+function toggleRunpodLora2Trigger(checked) {
+  appState.runpodLora2TriggerEnabled = !!checked;
+  syncOptimizedEnglishPromptForRunpodLora();
+  if (typeof syncRunpodParamInputsUI === 'function') syncRunpodParamInputsUI();
+  if (typeof updatePromptPreview === 'function') updatePromptPreview();
+  if (typeof saveMeta === 'function') saveMeta();
+  if (typeof showToast === 'function') {
+    showToast(appState.runpodLora2TriggerEnabled
+      ? '2段トリガー（aidmaNSFWunlock）を ON にしました'
+      : '2段トリガー（aidmaNSFWunlock）を OFF にしました（2段LoRA有効時でも挿入しません）');
   }
 }
 
@@ -23083,6 +23324,7 @@ function applyRunpodLoraPreset(presetId, context = 'studio') {
     appState.runpodLora1TriggerEnabled = false;
     appState.runpodLora2Enabled = false;
     appState.runpodLora2Strength = 0.00;
+    appState.runpodLora2TriggerEnabled = true;
     appState.runpodLora3Enabled = false;
     appState.runpodLora3Strength = 0.00;
     appState.runpodGuidance = 2.1;
@@ -23243,7 +23485,9 @@ function setRunpodLoraEnabled(idx, checked, { silent = false } = {}) {
     const eff = getEffectiveRunpodLoraStrength(idx);
     const trigNote = idx === 1
       ? (appState.runpodLora1TriggerEnabled === true ? `トリガー: ${def.trigger}` : 'NSFW自動トリガー: OFF')
-      : (def.trigger ? `トリガー: ${def.trigger}` : 'トリガーなし');
+      : idx === 2
+        ? (appState.runpodLora2TriggerEnabled === true ? `トリガー: ${def.trigger}` : '2段トリガー: OFF')
+        : (def.trigger ? `トリガー: ${def.trigger}` : 'トリガーなし');
     showToast(enabled
       ? `${def.label} ON（強度 ${eff.toFixed(2)} / ${trigNote}）`
       : `${def.label} OFF（送信時 0.00 / トリガー解除）`);
@@ -23281,6 +23525,27 @@ function renderRunpodLoraAuxUI() {
       } else {
         st.textContent = 'NSFW ON';
         st.classList.remove('is-off');
+      }
+    }
+  });
+
+  const lora2On = !!appState.runpodLora2Enabled && getEffectiveRunpodLoraStrength(2, true) > 0;
+  const lora2TrigOn = appState.runpodLora2TriggerEnabled === true;
+  ['runpod', 'studioRp', 'refineRp', 'inpaintRp'].forEach(p => {
+    const chk2 = document.getElementById(`${p}Lora2TriggerToggle`);
+    const st2 = document.getElementById(`${p}Lora2TriggerStatus`);
+    if (chk2) chk2.checked = lora2TrigOn;
+    if (st2) {
+      st2.setAttribute('aria-pressed', lora2TrigOn ? 'true' : 'false');
+      if (!lora2On) {
+        st2.textContent = lora2TrigOn ? 'T2 ON (2段OFF)' : 'T2 OFF';
+        st2.classList.add('is-off');
+      } else if (!lora2TrigOn) {
+        st2.textContent = 'T2 OFF';
+        st2.classList.add('is-off');
+      } else {
+        st2.textContent = 'T2 ON';
+        st2.classList.remove('is-off');
       }
     }
   });
@@ -23935,6 +24200,7 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
     denoise: (refImageDataUrl && typeof strength === 'number') ? strength : null,
     loras: effectiveLoraStrengths,
     lora1AutoTrigger: appState.runpodLora1TriggerEnabled === true,
+    lora2AutoTrigger: appState.runpodLora2TriggerEnabled === true,
     pulidMode,
     pulidActive: actualPulidActive,
     pulidWeight: pulidConfig ? pulidConfig.weight : myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85),
@@ -30963,7 +31229,7 @@ function updateStudioButtons() {
   const has = !!(appState.currentResult && appState.currentResult.dataUrl);
   const hasDrafts = !!(appState.draftGrid && appState.draftGrid.items && appState.draftGrid.items.length > 0);
   const busy = appState.isBusy;
-  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'setRef2StudioBtn', 'refineStudioBtn', 'upscaleStudioBtn', 'inpaintStudioBtn', 'studioImg2PromptBtn', 'sendStampFlowBtn', 'nb3Layer_openFromStudioBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn'];
+  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'setRef2StudioBtn', 'refineStudioBtn', 'upscaleStudioBtn', 'inpaintStudioBtn', 'localInpaintStudioBtn', 'studioImg2PromptBtn', 'sendStampFlowBtn', 'nb3Layer_openFromStudioBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn'];
   ids.forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = !has;
@@ -34295,6 +34561,10 @@ async function detailAction(act) {
     openInpaintModal('gallery', hydratedScene);
     return;
   }
+  if (act === 'local_inpaint') {
+    sfLocalInpaint_open('gallery', hydratedScene);
+    return;
+  }
   if (act === 'img2prompt') {
     await analyzeImageToPrompt('gallery', fullDataUrl);
     return;
@@ -37014,6 +37284,7 @@ function sanitizeVaultRunpodParams(raw) {
     return item;
   });
   const lora1AutoTrigger = typeof raw.lora1AutoTrigger === 'boolean' ? raw.lora1AutoTrigger : true;
+  const lora2AutoTrigger = typeof raw.lora2AutoTrigger === 'boolean' ? raw.lora2AutoTrigger : true;
   const pulid = sanitizeVaultRunpodPulid(raw.pulid);
   return {
     steps,
@@ -37021,6 +37292,7 @@ function sanitizeVaultRunpodParams(raw) {
     denoise,
     loras,
     lora1AutoTrigger,
+    lora2AutoTrigger,
     pulid
   };
 }
@@ -37042,6 +37314,7 @@ function captureCurrentRunpodParams(sourceScreen = 'studio') {
       file: getCurrentRunpodLoraSlotFile(i)
     })),
     lora1AutoTrigger: appState.runpodLora1TriggerEnabled === true,
+    lora2AutoTrigger: appState.runpodLora2TriggerEnabled === true,
     pulid: {
       weight: myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85),
       startAt: Number(appState.runpodPulidStartAt ?? 0.0),
@@ -37058,7 +37331,7 @@ function formatVaultRunpodParamsSummary(rp) {
   const parts = [`Steps:${clean.steps}`, `G:${clean.guidance.toFixed(1)}`];
   if (typeof clean.denoise === 'number') parts.push(`D:${clean.denoise.toFixed(2)}`);
   parts.push(`LoRA: ${loraStr}`);
-  parts.push(`1段トリガー:${clean.lora1AutoTrigger ? 'ON' : 'OFF'}`);
+  parts.push(`トリガー 1:${clean.lora1AutoTrigger ? 'ON' : 'OFF'} / 2:${clean.lora2AutoTrigger !== false ? 'ON' : 'OFF'}`);
   if (clean.pulid) {
     parts.push(`PuLID W:${clean.pulid.weight.toFixed(2)} (${clean.pulid.startAt.toFixed(2)}-${clean.pulid.endAt.toFixed(2)}) PG:${clean.pulid.guidance.toFixed(1)}`);
   }
@@ -37082,8 +37355,8 @@ function formatVaultRunpodCardBadges(rp) {
   if (clean.steps !== 25) {
     badges.push(`<span class="vault-rp-badge">${clean.steps}step</span>`);
   }
-  if (!clean.lora1AutoTrigger && clean.loras[0] && clean.loras[0].enabled) {
-    badges.push(`<span class="vault-rp-badge">1段トリガーOFF</span>`);
+  if ((!clean.lora1AutoTrigger && clean.loras[0] && clean.loras[0].enabled) || (clean.lora2AutoTrigger === false && clean.loras[1] && clean.loras[1].enabled)) {
+    badges.push(`<span class="vault-rp-badge">トリガー 1:${clean.lora1AutoTrigger ? 'ON' : 'OFF'} / 2:${clean.lora2AutoTrigger !== false ? 'ON' : 'OFF'}</span>`);
   }
   return `<div class="vault-rp-badge-row">${badges.join('')}</div>`;
 }
@@ -37110,6 +37383,7 @@ function applyVaultRunpodParams(rp, targetContext = 'studio') {
     }
   });
   appState.runpodLora1TriggerEnabled = !!clean.lora1AutoTrigger;
+  appState.runpodLora2TriggerEnabled = clean.lora2AutoTrigger !== false;
 
   // Apply PuLID numerical params when saved; NEVER overwrite appState.runpodPulidMode
   let pulidApplied = false;
@@ -38281,6 +38555,8 @@ function populateVaultModalRunpodEditor(rp, enabled) {
   });
   const t1 = document.getElementById('vaultRpLora1TriggerToggle');
   if (t1) t1.checked = !!clean.lora1AutoTrigger;
+  const t2 = document.getElementById('vaultRpLora2TriggerToggle');
+  if (t2) t2.checked = clean.lora2AutoTrigger !== false;
 
   const fallbackPulid = {
     weight: myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85),
@@ -38349,6 +38625,7 @@ function readVaultModalRunpodParams() {
       file: getCurrentRunpodLoraSlotFile(i)
     })),
     lora1AutoTrigger: !!document.getElementById('vaultRpLora1TriggerToggle')?.checked,
+    lora2AutoTrigger: document.getElementById('vaultRpLora2TriggerToggle') ? !!document.getElementById('vaultRpLora2TriggerToggle').checked : true,
     pulid: readVaultModalPulidDraft()
   });
 }
@@ -38372,6 +38649,7 @@ function updateVaultModalRunpodSummary() {
       file: getCurrentRunpodLoraSlotFile(i)
     })),
     lora1AutoTrigger: !!document.getElementById('vaultRpLora1TriggerToggle')?.checked,
+    lora2AutoTrigger: document.getElementById('vaultRpLora2TriggerToggle') ? !!document.getElementById('vaultRpLora2TriggerToggle').checked : true,
     pulid: readVaultModalPulidDraft()
   });
   sumEl.textContent = formatVaultRunpodParamsSummary(rp);
@@ -38723,6 +39001,7 @@ function exportBackupJson() {
     runpodLora1Enabled: !!appState.runpodLora1Enabled,
     runpodLora1TriggerEnabled: appState.runpodLora1TriggerEnabled === true,
     runpodLora2Enabled: !!appState.runpodLora2Enabled,
+    runpodLora2TriggerEnabled: appState.runpodLora2TriggerEnabled !== false,
     runpodLora3Enabled: !!appState.runpodLora3Enabled,
     runpodLora1Strength: appState.runpodLora1Strength,
     runpodLora2Strength: appState.runpodLora2Strength,
@@ -38858,6 +39137,7 @@ async function importBackupJson(event) {
     if (typeof data.runpodLora1Enabled === 'boolean') appState.runpodLora1Enabled = data.runpodLora1Enabled;
     else if (data.runpodLora1Strength !== undefined) appState.runpodLora1Enabled = appState.runpodLora1Strength > 0;
     if (typeof data.runpodLora1TriggerEnabled === 'boolean') appState.runpodLora1TriggerEnabled = data.runpodLora1TriggerEnabled;
+    if (typeof data.runpodLora2TriggerEnabled === 'boolean') appState.runpodLora2TriggerEnabled = data.runpodLora2TriggerEnabled;
     if (typeof data.runpodLora2Enabled === 'boolean') appState.runpodLora2Enabled = data.runpodLora2Enabled;
     else if (data.runpodLora2Strength !== undefined) appState.runpodLora2Enabled = appState.runpodLora2Strength > 0;
     if (typeof data.runpodLora3Enabled === 'boolean') appState.runpodLora3Enabled = data.runpodLora3Enabled;
@@ -41416,6 +41696,7 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
     denoise,
     loras: loraStrengths,
     lora1AutoTrigger: appState.runpodLora1TriggerEnabled === true,
+    lora2AutoTrigger: appState.runpodLora2TriggerEnabled === true,
     pulidMode: appState.runpodPulidMode || 'auto',
     pulidActive: inpaintPulidActive,
     pulidWeight: pulidConfig ? pulidConfig.weight : myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85),
@@ -54871,6 +55152,7 @@ const beauty_state = {
   rpLora1Strength: 0.52,
   rpLora1TriggerEnabled: false,
   rpLora2Enabled: false,
+  rpLora2TriggerEnabled: true,
   rpLora2Strength: 0.00,
   rpLora3Enabled: false,
   rpLora3Strength: 0.00,
@@ -54919,6 +55201,7 @@ function beauty_copyRunpodParamsFromStudio(force = false) {
     if (v > 0) beauty_state.rpLoraPrevStrengths[i] = v;
   });
   beauty_state.rpLora1TriggerEnabled = appState.runpodLora1TriggerEnabled === true;
+  beauty_state.rpLora2TriggerEnabled = appState.runpodLora2TriggerEnabled !== false;
   beauty_state.rpPulidWeight = typeof myChar_clampPulidWeight === 'function'
     ? myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85)
     : Math.max(0.2, Math.min(1.5, Number(appState.runpodPulidWeight) || 0.85));
@@ -55073,6 +55356,24 @@ function beauty_syncLoraAuxUI() {
       st.classList.remove('is-off');
     }
   }
+  const lora2On = !!beauty_state.rpUseLora && !!beauty_state.rpLora2Enabled && effStrengths[1] > 0;
+  const lora2TrigOn = beauty_state.rpLora2TriggerEnabled !== false;
+  const chk2 = document.getElementById('beauty_rpLora2TriggerToggle');
+  const st2 = document.getElementById('beauty_rpLora2TriggerStatus');
+  if (chk2) chk2.checked = lora2TrigOn;
+  if (st2) {
+    st2.setAttribute('aria-pressed', lora2TrigOn ? 'true' : 'false');
+    if (!lora2On) {
+      st2.textContent = lora2TrigOn ? 'T2 ON (2段OFF)' : 'T2 OFF';
+      st2.classList.add('is-off');
+    } else if (!lora2TrigOn) {
+      st2.textContent = 'T2 OFF';
+      st2.classList.add('is-off');
+    } else {
+      st2.textContent = 'T2 ON';
+      st2.classList.remove('is-off');
+    }
+  }
   const chipsEl = document.getElementById('beauty_rpLoraTriggerChips');
   if (chipsEl) {
     const flags = beauty_getEffectiveLoraFlags();
@@ -55081,6 +55382,7 @@ function beauty_syncLoraAuxUI() {
       RUNPOD_LORA_DEFS.forEach((def, idx) => {
         if (!def.trigger || !flags[idx]) return;
         if (idx === 0 && !lora1TrigOn) return;
+        if (idx === 1 && !lora2TrigOn) return;
         triggers.push(def.trigger);
       });
     }
@@ -55212,6 +55514,14 @@ function beauty_onRpLora1TriggerToggle(checked) {
   showToast(beauty_state.rpLora1TriggerEnabled
     ? '美顔専用 1段LoRA 自動トリガー（NSFW）を ON にしました'
     : '美顔専用 1段LoRA 自動トリガー（NSFW）を OFF にしました');
+}
+
+function beauty_onRpLora2TriggerToggle(checked) {
+  beauty_state.rpLora2TriggerEnabled = !!checked;
+  beauty_syncRunpodParamsUI();
+  showToast(beauty_state.rpLora2TriggerEnabled
+    ? '美顔専用 2段トリガー（aidmaNSFWunlock）を ON にしました'
+    : '美顔専用 2段トリガー（aidmaNSFWunlock）を OFF にしました');
 }
 
 function beauty_onRpLoraSlider(idx, val) {
@@ -56042,7 +56352,7 @@ async function beauty_runRetouchRunPod(baseDataUrl, selectedIds, activeCount, si
   beauty_copyRunpodParamsFromStudio(false);
   const beautyEnabledFlags = beauty_getEffectiveLoraFlags();
   const promptText = typeof syncRunpodLoraTriggersToText === 'function'
-    ? syncRunpodLoraTriggersToText(rawBeautyPrompt, beautyEnabledFlags, beauty_state.rpLora1TriggerEnabled === true)
+    ? syncRunpodLoraTriggersToText(rawBeautyPrompt, beautyEnabledFlags, beauty_state.rpLora1TriggerEnabled === true, beauty_state.rpLora2TriggerEnabled === true)
     : rawBeautyPrompt;
 
   const debugText = document.getElementById('beauty_debugPromptText');
@@ -56126,6 +56436,7 @@ async function beauty_runRetouchRunPod(baseDataUrl, selectedIds, activeCount, si
     denoise,
     loras: loraStrengths,
     lora1AutoTrigger: beauty_state.rpLora1TriggerEnabled === true,
+    lora2AutoTrigger: beauty_state.rpLora2TriggerEnabled === true,
     pulidMode: beauty_state.rpPulidEnabled ? 'on' : 'off',
     pulidActive: !!pulidConfig,
     pulidWeight: pulidConfig ? pulidConfig.weight : (Number(beauty_state.rpPulidWeight) || 0.85),
@@ -57042,6 +57353,9 @@ function beauty_applyPreset(presetId, silent = false) {
   if (typeof c.rpLora1TriggerEnabled === 'boolean') {
     beauty_state.rpLora1TriggerEnabled = c.rpLora1TriggerEnabled;
   }
+  if (typeof c.rpLora2TriggerEnabled === 'boolean') {
+    beauty_state.rpLora2TriggerEnabled = c.rpLora2TriggerEnabled;
+  }
   if (typeof c.rpPulidWeight === 'number' && Number.isFinite(c.rpPulidWeight)) {
     beauty_state.rpPulidWeight = typeof myChar_clampPulidWeight === 'function' ? myChar_clampPulidWeight(c.rpPulidWeight, 0.72) : c.rpPulidWeight;
   }
@@ -57153,6 +57467,7 @@ function beauty_savePresetFromModal() {
       rpLora2File: getCurrentRunpodLoraSlotFile(2),
       rpLora3File: getCurrentRunpodLoraSlotFile(3),
       rpLora1TriggerEnabled: beauty_state.rpLora1TriggerEnabled !== false,
+      rpLora2TriggerEnabled: beauty_state.rpLora2TriggerEnabled !== false,
       rpUsePulid: !!beauty_state.rpUsePulid,
       rpPulidWeight: Number(beauty_state.rpPulidWeight ?? 0.85),
       rpPulidEndAt: Number(beauty_state.rpPulidEndAt ?? 1.0),
@@ -58976,6 +59291,7 @@ function buildRunpodParamsFromScenePreset(p) {
     guidance: p.guidance,
     denoise: null,
     lora1AutoTrigger: false,
+    lora2AutoTrigger: appState.runpodLora2TriggerEnabled !== false,
     loras: [
       { enabled: p.lora1 > 0, weight: p.lora1 },
       { enabled: p.lora2 > 0, weight: p.lora2 },
@@ -59014,6 +59330,7 @@ function applySceneRunpodPreset(presetId, targetContext = 'studio') {
     setChk('vaultRpLora3Toggle', p.lora3 > 0);
     setVal('vaultRpLora3Weight', p.lora3.toFixed(2));
     setChk('vaultRpLora1TriggerToggle', false);
+    setChk('vaultRpLora2TriggerToggle', appState.runpodLora2TriggerEnabled !== false);
     if (!p.keepPulid) {
       setChk('vaultRpSavePulidToggle', true);
       if (typeof onVaultRpSavePulidToggle === 'function') onVaultRpSavePulidToggle(true);
@@ -59364,6 +59681,7 @@ function computeEffectiveVariationRunpodParams() {
         guidance: appState.runpodGuidance || 2.1,
         denoise: null,
         lora1AutoTrigger: !!appState.runpodLora1TriggerEnabled,
+        lora2AutoTrigger: appState.runpodLora2TriggerEnabled !== false,
         loras: [
           { enabled: lk.lora1 > 0, weight: lk.lora1 },
           { enabled: lk.lora2 > 0, weight: lk.lora2 },
@@ -59398,7 +59716,13 @@ function computeEffectiveVariationRunpodParams() {
         endAt: lk.pulidEndAt,
         guidance: typeof lk.pulidGuidance === 'number' ? lk.pulidGuidance : ((base.pulid && typeof base.pulid.guidance === 'number') ? base.pulid.guidance : (appState.runpodPulidGuidance || 2.2))
       };
+      if (typeof base.lora2AutoTrigger !== 'boolean') {
+        base.lora2AutoTrigger = appState.runpodLora2TriggerEnabled !== false;
+      }
     }
+  }
+  if (base && typeof base.lora2AutoTrigger !== 'boolean') {
+    base.lora2AutoTrigger = appState.runpodLora2TriggerEnabled !== false;
   }
   return base;
 }
@@ -63758,6 +64082,7 @@ function buildRunpodGenParamsSnapshot(opts = {}) {
     lora2File: String(opts.lora2File || getCurrentRunpodLoraSlotFile(2)),
     lora3File: String(opts.lora3File || getCurrentRunpodLoraSlotFile(3)),
     lora1AutoTrigger: opts.lora1AutoTrigger !== undefined ? !!opts.lora1AutoTrigger : (appState.runpodLora1TriggerEnabled === true),
+    lora2AutoTrigger: opts.lora2AutoTrigger !== undefined ? !!opts.lora2AutoTrigger : (appState.runpodLora2TriggerEnabled !== false),
     pulidMode: String(opts.pulidMode || appState.runpodPulidMode || 'auto'),
     pulidActive: !!opts.pulidActive,
     pulidWeight: pw,
@@ -63800,9 +64125,10 @@ function formatGenParamsBadgesHtml(gp, fallbackScene = null) {
     const gStr = Number.isFinite(Number(gp.guidance)) ? Number(gp.guidance).toFixed(1) : '2.5';
     const stepsStr = gp.steps || 25;
     const denoisePart = (gp.denoise !== null && gp.denoise !== undefined) ? ` / Denoise:${Number(gp.denoise).toFixed(2)}` : '';
-    const trigStr = gp.lora1AutoTrigger ? 'ON' : 'OFF';
+    const trig1Str = gp.lora1AutoTrigger ? 'ON' : 'OFF';
+    const trig2Str = (gp.lora2AutoTrigger !== false) ? 'ON' : 'OFF';
     chips.push(`<span class="gen-param-chip is-runpod">G:${gStr} / Steps:${stepsStr}${denoisePart}</span>`);
-    chips.push(`<span class="gen-param-chip is-runpod">LoRA ${fmtLora(gp.lora1)}・${fmtLora(gp.lora2)}・${fmtLora(gp.lora3)} / 1段トリガー${trigStr}</span>`);
+    chips.push(`<span class="gen-param-chip is-runpod">LoRA ${fmtLora(gp.lora1)}・${fmtLora(gp.lora2)}・${fmtLora(gp.lora3)} / トリガー 1:${trig1Str} / 2:${trig2Str}</span>`);
     const pState = gp.pulidActive ? 'ON' : 'OFF';
     const pw = Number(gp.pulidWeight ?? 0.85).toFixed(2);
     const ps = Number(gp.pulidStartAt ?? 0).toFixed(2);
@@ -63849,6 +64175,7 @@ function restoreGenParamsToStudio(gp, opts = {}) {
     appState[`runpodLora${i}Strength`] = val;
   });
   appState.runpodLora1TriggerEnabled = !!gp.lora1AutoTrigger;
+  appState.runpodLora2TriggerEnabled = gp.lora2AutoTrigger !== false;
   // IMPORTANT: Never overwrite appState.runpodPulidMode (ON/OFF/Auto) per spec; only restore numeric PuLID params
   if (Number.isFinite(Number(gp.pulidWeight))) {
     appState.runpodPulidWeight = myChar_clampPulidWeight(gp.pulidWeight, 0.85);
@@ -64154,6 +64481,1043 @@ async function runGeminiFaceCropInpaint(sourceDataUrl, painter, promptText, onSt
     engineLabel: `${nb3Out.engineLabel || 'Gemini NB3'} (顔切抜・色合わせフェザー合成)`
   };
 }
+
+
+// ==================== LOCAL INPAINT (CROP & STITCH 2-PASS FOR STANDARD FLUX.1 [dev]) ====================
+const SF_LOCAL_INPAINT_PROMPT_PRESETS = {
+  default: 'close-up photograph, realistic detailed female anatomy, natural soft skin texture, subtle natural shadows, matching ambient lighting',
+  soft: 'close-up photograph, realistic natural female anatomy, delicate soft skin texture, gentle natural shading, seamless warm ambient lighting',
+  detail: 'ultra-detailed macro photograph, hyper-realistic female anatomy, fine natural skin pores and texture, accurate soft shadows, consistent ambient lighting'
+};
+
+const sfLiState = {
+  sourceType: 'studio',
+  sourceScene: null,
+  sourceDataUrl: '',
+  naturalWidth: 0,
+  naturalHeight: 0,
+  brushSize: 56,
+  maskVisible: true,
+  isDrawing: false,
+  lastX: 0,
+  lastY: 0,
+  hasMaskStroke: false,
+  undoStack: [],
+  maskOffscreenCanvas: null,
+  maskOffscreenCtx: null,
+  denoise: 0.55,
+  guidance: 2.2,
+  steps: 28,
+  lora1: 0.50,
+  lora1Trig: false,
+  lora2: 0.50,
+  lora2Trig: true,
+  seedLocked: false,
+  seedValue: null,
+  expandFactor: 2.2,
+  blendPixels: 20,
+  targetSize: 1024,
+  busy: false,
+  abortController: null,
+  resultDataUrl: '',
+  resultGenParams: null,
+  resultPromptSent: '',
+  resultSaved: false,
+  showingBefore: false,
+  pointerBound: false,
+  capsCache: { podBaseUrl: '', checkedAt: 0, caps: null }
+};
+
+function sfLocalInpaint_clamp(v, min, max, fallback, digits = 2) {
+  const n = parseFloat(v);
+  if (!Number.isFinite(n)) return fallback;
+  const clamped = Math.max(min, Math.min(max, n));
+  const factor = Math.pow(10, digits);
+  return Math.round(clamped * factor) / factor;
+}
+
+function sfLocalInpaint_syncTrigUI() {
+  const l1On = sfLiState.lora1 > 0;
+  const chk1 = document.getElementById('sfLiLora1TrigToggle');
+  const st1 = document.getElementById('sfLiLora1TrigStatus');
+  if (chk1) chk1.checked = !!sfLiState.lora1Trig;
+  if (st1) {
+    st1.setAttribute('aria-pressed', sfLiState.lora1Trig ? 'true' : 'false');
+    if (!l1On) {
+      st1.textContent = sfLiState.lora1Trig ? 'NSFW ON (1段OFF)' : 'NSFW OFF';
+      st1.classList.add('is-off');
+    } else if (!sfLiState.lora1Trig) {
+      st1.textContent = 'NSFW OFF';
+      st1.classList.add('is-off');
+    } else {
+      st1.textContent = 'NSFW ON';
+      st1.classList.remove('is-off');
+    }
+  }
+
+  const l2On = sfLiState.lora2 > 0;
+  const chk2 = document.getElementById('sfLiLora2TrigToggle');
+  const st2 = document.getElementById('sfLiLora2TrigStatus');
+  if (chk2) chk2.checked = !!sfLiState.lora2Trig;
+  if (st2) {
+    st2.setAttribute('aria-pressed', sfLiState.lora2Trig ? 'true' : 'false');
+    if (!l2On) {
+      st2.textContent = sfLiState.lora2Trig ? 'T2 ON (2段OFF)' : 'T2 OFF';
+      st2.classList.add('is-off');
+    } else if (!sfLiState.lora2Trig) {
+      st2.textContent = 'T2 OFF';
+      st2.classList.add('is-off');
+    } else {
+      st2.textContent = 'T2 ON';
+      st2.classList.remove('is-off');
+    }
+  }
+}
+
+function sfLocalInpaint_toggleTrig(slot, checked) {
+  if (slot === 1) sfLiState.lora1Trig = !!checked;
+  if (slot === 2) sfLiState.lora2Trig = !!checked;
+  sfLocalInpaint_syncTrigUI();
+}
+
+function sfLocalInpaint_setBrushSize(val) {
+  sfLiState.brushSize = Math.max(12, Math.min(140, Math.round(Number(val) || 56)));
+  const r = document.getElementById('sfLiBrushRange');
+  const l = document.getElementById('sfLiBrushVal');
+  if (r) r.value = String(sfLiState.brushSize);
+  if (l) l.textContent = `${sfLiState.brushSize}px`;
+}
+
+function sfLocalInpaint_syncNum(key, val) {
+  if (key === 'denoise') {
+    sfLiState.denoise = sfLocalInpaint_clamp(val, 0.30, 0.85, 0.55, 2);
+    const r = document.getElementById('sfLiDenoiseRange');
+    const n = document.getElementById('sfLiDenoiseInput');
+    if (r) r.value = sfLiState.denoise.toFixed(2);
+    if (n && document.activeElement !== n) n.value = sfLiState.denoise.toFixed(2);
+  } else if (key === 'guidance') {
+    sfLiState.guidance = sfLocalInpaint_clamp(val, 1.0, 5.0, 2.2, 1);
+  } else if (key === 'steps') {
+    sfLiState.steps = Math.max(10, Math.min(50, Math.round(Number(val) || 28)));
+  } else if (key === 'lora1') {
+    sfLiState.lora1 = sfLocalInpaint_clamp(val, 0, 1.5, 0.50, 2);
+    const r = document.getElementById('sfLiLora1Range');
+    const n = document.getElementById('sfLiLora1Input');
+    if (r) r.value = sfLiState.lora1.toFixed(2);
+    if (n && document.activeElement !== n) n.value = sfLiState.lora1.toFixed(2);
+    sfLocalInpaint_syncTrigUI();
+  } else if (key === 'lora2') {
+    sfLiState.lora2 = sfLocalInpaint_clamp(val, 0, 1.5, 0.50, 2);
+    const r = document.getElementById('sfLiLora2Range');
+    const n = document.getElementById('sfLiLora2Input');
+    if (r) r.value = sfLiState.lora2.toFixed(2);
+    if (n && document.activeElement !== n) n.value = sfLiState.lora2.toFixed(2);
+    sfLocalInpaint_syncTrigUI();
+  } else if (key === 'expand') {
+    sfLiState.expandFactor = sfLocalInpaint_clamp(val, 1.2, 3.5, 2.2, 1);
+    const l = document.getElementById('sfLiExpandVal');
+    if (l) l.textContent = sfLiState.expandFactor.toFixed(1);
+  } else if (key === 'blend') {
+    sfLiState.blendPixels = Math.max(4, Math.min(48, Math.round(Number(val) || 20)));
+    const l = document.getElementById('sfLiBlendVal');
+    if (l) l.textContent = `${sfLiState.blendPixels}px`;
+  }
+}
+
+function sfLocalInpaint_toggleSeedLock(checked) {
+  sfLiState.seedLocked = !!checked;
+  if (sfLiState.seedLocked && !Number.isFinite(Number(sfLiState.seedValue))) {
+    sfLocalInpaint_randomizeSeed();
+  }
+}
+
+function sfLocalInpaint_onSeedInput(val) {
+  const s = String(val || '').trim();
+  if (!s) {
+    sfLiState.seedValue = null;
+    return;
+  }
+  const n = Math.floor(Number(s));
+  sfLiState.seedValue = Number.isFinite(n) && n >= 0 ? n : null;
+}
+
+function sfLocalInpaint_randomizeSeed() {
+  const seed = (typeof generateFreshRandomSeed === 'function')
+    ? generateFreshRandomSeed()
+    : (Math.floor(Math.random() * 9000000000) + 1000000000);
+  sfLiState.seedValue = seed;
+  const inp = document.getElementById('sfLiSeedInput');
+  if (inp) inp.value = String(seed);
+}
+
+function sfLocalInpaint_applyPromptPreset(key) {
+  const el = document.getElementById('sfLiPromptInput');
+  if (!el) return;
+  el.value = SF_LOCAL_INPAINT_PROMPT_PRESETS[key] || SF_LOCAL_INPAINT_PROMPT_PRESETS.default;
+}
+
+function sfLocalInpaint_clearPrompt() {
+  const el = document.getElementById('sfLiPromptInput');
+  if (el) el.value = '';
+}
+
+function sfLocalInpaint_initOffscreenMask(w, h) {
+  const off = document.createElement('canvas');
+  off.width = w;
+  off.height = h;
+  const octx = off.getContext('2d', { willReadFrequently: true });
+  octx.fillStyle = '#000000';
+  octx.fillRect(0, 0, w, h);
+  sfLiState.maskOffscreenCanvas = off;
+  sfLiState.maskOffscreenCtx = octx;
+  sfLiState.undoStack = [];
+  sfLiState.hasMaskStroke = false;
+  const undoBtn = document.getElementById('sfLiUndoBtn');
+  if (undoBtn) undoBtn.disabled = true;
+}
+
+function sfLocalInpaint_renderVisibleMask() {
+  const vis = document.getElementById('sfLiMaskCanvas');
+  const off = sfLiState.maskOffscreenCanvas;
+  if (!vis || !off) return;
+  const vctx = vis.getContext('2d');
+  vctx.clearRect(0, 0, vis.width, vis.height);
+  if (!sfLiState.maskVisible) return;
+  // Convert pure white mask pixels on offscreen B/W canvas into semi-transparent red overlay
+  const octx = sfLiState.maskOffscreenCtx;
+  const srcData = octx.getImageData(0, 0, off.width, off.height);
+  const outData = vctx.createImageData(vis.width, vis.height);
+  const s = srcData.data;
+  const d = outData.data;
+  for (let i = 0; i < s.length; i += 4) {
+    if (s[i] > 127) {
+      d[i] = 239;
+      d[i + 1] = 68;
+      d[i + 2] = 68;
+      d[i + 3] = 138;
+    }
+  }
+  vctx.putImageData(outData, 0, 0);
+}
+
+function sfLocalInpaint_pushUndo() {
+  const off = sfLiState.maskOffscreenCanvas;
+  const octx = sfLiState.maskOffscreenCtx;
+  if (!off || !octx) return;
+  try {
+    sfLiState.undoStack.push(octx.getImageData(0, 0, off.width, off.height));
+    if (sfLiState.undoStack.length > 20) sfLiState.undoStack.shift();
+    const undoBtn = document.getElementById('sfLiUndoBtn');
+    if (undoBtn) undoBtn.disabled = sfLiState.undoStack.length === 0;
+  } catch (_) {}
+}
+
+function sfLocalInpaint_undo() {
+  const octx = sfLiState.maskOffscreenCtx;
+  if (!octx || sfLiState.undoStack.length === 0) return;
+  const prev = sfLiState.undoStack.pop();
+  octx.putImageData(prev, 0, 0);
+  sfLiState.hasMaskStroke = sfLocalInpaint_checkHasWhitePixels();
+  const undoBtn = document.getElementById('sfLiUndoBtn');
+  if (undoBtn) undoBtn.disabled = sfLiState.undoStack.length === 0;
+  sfLocalInpaint_renderVisibleMask();
+}
+
+function sfLocalInpaint_clearMask() {
+  const off = sfLiState.maskOffscreenCanvas;
+  const octx = sfLiState.maskOffscreenCtx;
+  if (!off || !octx) return;
+  sfLocalInpaint_pushUndo();
+  octx.fillStyle = '#000000';
+  octx.fillRect(0, 0, off.width, off.height);
+  sfLiState.hasMaskStroke = false;
+  sfLocalInpaint_renderVisibleMask();
+}
+
+function sfLocalInpaint_toggleMaskVisibility() {
+  sfLiState.maskVisible = !sfLiState.maskVisible;
+  const btn = document.getElementById('sfLiMaskVisBtn');
+  if (btn) {
+    btn.textContent = sfLiState.maskVisible ? '👁 マスク表示 ON' : '🙈 マスク表示 OFF';
+    btn.setAttribute('aria-pressed', sfLiState.maskVisible ? 'true' : 'false');
+  }
+  sfLocalInpaint_renderVisibleMask();
+}
+
+function sfLocalInpaint_checkHasWhitePixels() {
+  const off = sfLiState.maskOffscreenCanvas;
+  const octx = sfLiState.maskOffscreenCtx;
+  if (!off || !octx) return false;
+  const data = octx.getImageData(0, 0, off.width, off.height).data;
+  for (let i = 0; i < data.length; i += 16) {
+    if (data[i] > 127) return true;
+  }
+  return false;
+}
+
+function sfLocalInpaint_getCanvasPoint(e) {
+  const canvas = document.getElementById('sfLiMaskCanvas');
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = rect.width > 0 ? (canvas.width / rect.width) : 1;
+  const scaleY = rect.height > 0 ? (canvas.height / rect.height) : 1;
+  return {
+    x: (e.clientX - rect.left) * scaleX,
+    y: (e.clientY - rect.top) * scaleY
+  };
+}
+
+function sfLocalInpaint_strokeSegment(x0, y0, x1, y1) {
+  const octx = sfLiState.maskOffscreenCtx;
+  const off = sfLiState.maskOffscreenCanvas;
+  if (!octx || !off) return;
+  const refScale = Math.max(off.width, off.height) / 1024;
+  const radius = Math.max(4, sfLiState.brushSize * refScale);
+  octx.save();
+  octx.strokeStyle = '#FFFFFF';
+  octx.fillStyle = '#FFFFFF';
+  octx.lineWidth = radius;
+  octx.lineCap = 'round';
+  octx.lineJoin = 'round';
+  octx.beginPath();
+  octx.moveTo(x0, y0);
+  octx.lineTo(x1, y1);
+  octx.stroke();
+  octx.beginPath();
+  octx.arc(x1, y1, radius * 0.5, 0, Math.PI * 2);
+  octx.fill();
+  octx.restore();
+  sfLiState.hasMaskStroke = true;
+}
+
+function sfLocalInpaint_bindPointerEvents() {
+  if (sfLiState.pointerBound) return;
+  const canvas = document.getElementById('sfLiMaskCanvas');
+  if (canvas) {
+    canvas.addEventListener('pointerdown', (e) => {
+      if (sfLiState.busy) return;
+      e.preventDefault();
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      sfLocalInpaint_pushUndo();
+      const pt = sfLocalInpaint_getCanvasPoint(e);
+      sfLiState.isDrawing = true;
+      sfLiState.lastX = pt.x;
+      sfLiState.lastY = pt.y;
+      sfLocalInpaint_strokeSegment(pt.x, pt.y, pt.x, pt.y);
+      sfLocalInpaint_renderVisibleMask();
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!sfLiState.isDrawing || sfLiState.busy) return;
+      e.preventDefault();
+      const pt = sfLocalInpaint_getCanvasPoint(e);
+      sfLocalInpaint_strokeSegment(sfLiState.lastX, sfLiState.lastY, pt.x, pt.y);
+      sfLiState.lastX = pt.x;
+      sfLiState.lastY = pt.y;
+      sfLocalInpaint_renderVisibleMask();
+    });
+    const endStroke = (e) => {
+      if (!sfLiState.isDrawing) return;
+      e.preventDefault();
+      sfLiState.isDrawing = false;
+      try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      sfLocalInpaint_renderVisibleMask();
+    };
+    canvas.addEventListener('pointerup', endStroke);
+    canvas.addEventListener('pointercancel', endStroke);
+  }
+
+  // Press-and-hold on result image to preview Before
+  const resWrap = document.getElementById('sfLiResultImgWrap');
+  if (resWrap) {
+    const showHoldBefore = () => {
+      if (!sfLiState.resultDataUrl) return;
+      sfLocalInpaint_renderCompareImage(true);
+    };
+    const restoreAfter = () => {
+      if (!sfLiState.resultDataUrl) return;
+      sfLocalInpaint_renderCompareImage(sfLiState.showingBefore);
+    };
+    resWrap.addEventListener('pointerdown', showHoldBefore);
+    resWrap.addEventListener('pointerup', restoreAfter);
+    resWrap.addEventListener('pointercancel', restoreAfter);
+    resWrap.addEventListener('pointerleave', restoreAfter);
+  }
+  sfLiState.pointerBound = true;
+}
+
+function sfLocalInpaint_exportBinaryMaskDataUrl() {
+  const off = sfLiState.maskOffscreenCanvas;
+  const octx = sfLiState.maskOffscreenCtx;
+  if (!off || !octx) return '';
+  const nw = sfLiState.naturalWidth || off.width;
+  const nh = sfLiState.naturalHeight || off.height;
+  const out = document.createElement('canvas');
+  out.width = nw;
+  out.height = nh;
+  const ctx = out.getContext('2d', { willReadFrequently: true });
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, 0, nw, nh);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(off, 0, 0, nw, nh);
+  // Strict binary threshold (#000000 background + pure #FFFFFF mask, alpha 255)
+  const imgData = ctx.getImageData(0, 0, nw, nh);
+  const d = imgData.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const v = d[i] > 127 ? 255 : 0;
+    d[i] = v;
+    d[i + 1] = v;
+    d[i + 2] = v;
+    d[i + 3] = 255;
+  }
+  ctx.putImageData(imgData, 0, 0);
+  return out.toDataURL('image/png');
+}
+
+function sfLocalInpaint_open(sourceType = 'studio', galleryScene = null) {
+  let dataUrl = '';
+  let sceneRef = null;
+  if (sourceType === 'gallery' && galleryScene && galleryScene.dataUrl) {
+    dataUrl = galleryScene.dataUrl;
+    sceneRef = galleryScene;
+  } else if (appState.currentResult && appState.currentResult.dataUrl) {
+    dataUrl = appState.currentResult.dataUrl;
+    sceneRef = appState.currentResult;
+  }
+  if (!dataUrl) {
+    showToast('局部インペイントの対象画像がありません', true);
+    return;
+  }
+
+  sfLiState.sourceType = sourceType;
+  sfLiState.sourceScene = sceneRef;
+  sfLiState.sourceDataUrl = dataUrl;
+  sfLiState.resultDataUrl = '';
+  sfLiState.resultGenParams = null;
+  sfLiState.resultPromptSent = '';
+  sfLiState.resultSaved = false;
+  sfLiState.showingBefore = false;
+  sfLiState.maskVisible = true;
+
+  // Initialize local-pass-only defaults (NEVER copy full-body prompt, NEVER mutate main appState)
+  sfLiState.denoise = 0.55;
+  sfLiState.guidance = 2.2;
+  sfLiState.steps = 28;
+  sfLiState.lora1 = 0.50;
+  sfLiState.lora1Trig = false;
+  sfLiState.lora2 = 0.50;
+  sfLiState.lora2Trig = (appState.runpodLora2TriggerEnabled !== false);
+  sfLiState.seedLocked = false;
+  sfLiState.seedValue = null;
+  sfLiState.expandFactor = 2.2;
+  sfLiState.blendPixels = 20;
+  sfLiState.targetSize = 1024;
+
+  const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  setV('sfLiPromptInput', SF_LOCAL_INPAINT_PROMPT_PRESETS.default);
+  setV('sfLiDenoiseRange', '0.55');
+  setV('sfLiDenoiseInput', '0.55');
+  setV('sfLiGuidanceInput', '2.2');
+  setV('sfLiStepsInput', '28');
+  setV('sfLiLora1Range', '0.50');
+  setV('sfLiLora1Input', '0.50');
+  setV('sfLiLora2Range', '0.50');
+  setV('sfLiLora2Input', '0.50');
+  setV('sfLiSeedInput', '');
+  setV('sfLiExpandRange', '2.2');
+  setV('sfLiBlendRange', '20');
+  setV('sfLiTargetSizeSelect', '1024');
+  const sl = document.getElementById('sfLiSeedLockToggle');
+  if (sl) sl.checked = false;
+  const ev = document.getElementById('sfLiExpandVal');
+  if (ev) ev.textContent = '2.2';
+  const bv = document.getElementById('sfLiBlendVal');
+  if (bv) bv.textContent = '20px';
+  const visBtn = document.getElementById('sfLiMaskVisBtn');
+  if (visBtn) {
+    visBtn.textContent = '👁 マスク表示 ON';
+    visBtn.setAttribute('aria-pressed', 'true');
+  }
+  sfLocalInpaint_setBrushSize(56);
+  sfLocalInpaint_syncTrigUI();
+  sfLocalInpaint_setStatus('', false);
+  sfLocalInpaint_setError('');
+
+  const resSec = document.getElementById('sfLiResultSection');
+  if (resSec) resSec.style.display = 'none';
+
+  const modal = document.getElementById('sfLocalInpaintModal');
+  if (modal) modal.classList.add('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+  sfLocalInpaint_bindPointerEvents();
+
+  const imgEl = document.getElementById('sfLiSourceImg');
+  const canvas = document.getElementById('sfLiMaskCanvas');
+  if (imgEl && canvas) {
+    imgEl.onload = () => {
+      const nw = imgEl.naturalWidth || 1024;
+      const nh = imgEl.naturalHeight || 1024;
+      sfLiState.naturalWidth = nw;
+      sfLiState.naturalHeight = nh;
+      // Use internal canvas resolution capped at 1280px longest side for responsive mobile painting
+      const scale = Math.min(1, 1280 / Math.max(nw, nh));
+      const cw = Math.max(64, Math.round(nw * scale));
+      const ch = Math.max(64, Math.round(nh * scale));
+      canvas.width = cw;
+      canvas.height = ch;
+      sfLocalInpaint_initOffscreenMask(cw, ch);
+      sfLocalInpaint_renderVisibleMask();
+    };
+    imgEl.src = dataUrl;
+  }
+}
+
+function sfLocalInpaint_close() {
+  if (sfLiState.busy) {
+    sfLocalInpaint_cancel();
+  }
+  const modal = document.getElementById('sfLocalInpaintModal');
+  if (modal) modal.classList.remove('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+function sfLocalInpaint_setStatus(msg, show = true) {
+  const el = document.getElementById('sfLiStatusBox');
+  if (!el) return;
+  el.textContent = msg || '';
+  el.style.display = (show && msg) ? 'block' : 'none';
+}
+
+function sfLocalInpaint_setError(msg) {
+  const el = document.getElementById('sfLiErrorBox');
+  if (!el) return;
+  el.textContent = msg || '';
+  el.style.display = msg ? 'block' : 'none';
+}
+
+function sfLocalInpaint_setBusyUI(busy) {
+  sfLiState.busy = !!busy;
+  const runBtn = document.getElementById('sfLiRunBtn');
+  const cancelBtn = document.getElementById('sfLiCancelBtn');
+  const rerollBtn = document.getElementById('sfLiRerollBtn');
+  if (runBtn) runBtn.disabled = !!busy;
+  if (rerollBtn) rerollBtn.disabled = !!busy;
+  if (cancelBtn) cancelBtn.style.display = busy ? 'inline-flex' : 'none';
+}
+
+function sfLocalInpaint_cancel() {
+  if (sfLiState.abortController) {
+    try { sfLiState.abortController.abort(); } catch (_) {}
+  }
+  const podBaseUrl = (typeof getRunPodPodBaseUrl === 'function') ? getRunPodPodBaseUrl() : '';
+  if (podBaseUrl) {
+    fetch(`${podBaseUrl}/interrupt`, { method: 'POST' }).catch(() => {});
+  }
+}
+
+function sfLocalInpaint_buildNodeInputsFromObjectInfo(nodeInfo, overrides = {}) {
+  const inputs = {};
+  const req = (nodeInfo && nodeInfo.input && nodeInfo.input.required) ? nodeInfo.input.required : {};
+  Object.keys(req).forEach(key => {
+    const spec = req[key];
+    if (!Array.isArray(spec) || spec.length === 0) return;
+    const typeOrChoices = spec[0];
+    const meta = (spec.length > 1 && spec[1] && typeof spec[1] === 'object') ? spec[1] : {};
+    if (meta.default !== undefined) {
+      inputs[key] = meta.default;
+    } else if (Array.isArray(typeOrChoices) && typeOrChoices.length > 0) {
+      inputs[key] = typeOrChoices[0];
+    } else if (typeOrChoices === 'BOOLEAN') {
+      inputs[key] = false;
+    } else if (typeOrChoices === 'INT') {
+      inputs[key] = meta.min !== undefined ? meta.min : 0;
+    } else if (typeOrChoices === 'FLOAT') {
+      inputs[key] = meta.min !== undefined ? meta.min : 0.0;
+    } else if (typeOrChoices === 'STRING') {
+      inputs[key] = '';
+    }
+  });
+  const opt = (nodeInfo && nodeInfo.input && nodeInfo.input.optional) ? nodeInfo.input.optional : {};
+  Object.keys(overrides).forEach(k => {
+    if (overrides[k] === undefined) return;
+    if (Object.prototype.hasOwnProperty.call(req, k) || Object.prototype.hasOwnProperty.call(opt, k) || Object.keys(req).length === 0) {
+      inputs[k] = overrides[k];
+    }
+  });
+  return inputs;
+}
+
+function sfLocalInpaint_resolveCropOutputIndices(cropInfo) {
+  const names = Array.isArray(cropInfo && cropInfo.output_name) ? cropInfo.output_name : [];
+  const types = Array.isArray(cropInfo && cropInfo.output) ? cropInfo.output : [];
+  const findIdx = (nameRe, typeStr, fallback) => {
+    for (let i = 0; i < names.length; i++) {
+      if (nameRe.test(String(names[i] || ''))) return i;
+    }
+    for (let i = 0; i < types.length; i++) {
+      if (String(types[i] || '').toUpperCase() === typeStr) return i;
+    }
+    return fallback;
+  };
+  return {
+    stitcherIdx: findIdx(/stitch/i, 'STITCHER', 0),
+    imageIdx: findIdx(/cropped_image|image/i, 'IMAGE', 1),
+    maskIdx: findIdx(/cropped_mask|mask/i, 'MASK', 2)
+  };
+}
+
+async function sfLocalInpaint_detectCropStitchCaps(podBaseUrl, signal = null) {
+  const norm = (typeof normalizeRunPodPodUrl === 'function') ? normalizeRunPodPodUrl(podBaseUrl || '') : String(podBaseUrl || '').replace(/\/+$/, '');
+  const now = Date.now();
+  if (sfLiState.capsCache.podBaseUrl === norm && sfLiState.capsCache.caps && (now - sfLiState.capsCache.checkedAt) < 120000) {
+    return sfLiState.capsCache.caps;
+  }
+  const [cropImpRes, cropLegRes, stitchImpRes, stitchLegRes, diffRes] = await Promise.all([
+    safeFetchJson(`${norm}/object_info/InpaintCropImproved`, { method: 'GET', signal }, 'runpod', 9000).catch(() => null),
+    safeFetchJson(`${norm}/object_info/InpaintCrop`, { method: 'GET', signal }, 'runpod', 9000).catch(() => null),
+    safeFetchJson(`${norm}/object_info/InpaintStitchImproved`, { method: 'GET', signal }, 'runpod', 9000).catch(() => null),
+    safeFetchJson(`${norm}/object_info/InpaintStitch`, { method: 'GET', signal }, 'runpod', 9000).catch(() => null),
+    safeFetchJson(`${norm}/object_info/DifferentialDiffusion`, { method: 'GET', signal }, 'runpod', 8000).catch(() => null)
+  ]);
+
+  const cropClass = (cropImpRes && cropImpRes.InpaintCropImproved)
+    ? 'InpaintCropImproved'
+    : ((cropLegRes && cropLegRes.InpaintCrop) ? 'InpaintCrop' : '');
+  const cropInfo = cropClass === 'InpaintCropImproved'
+    ? cropImpRes.InpaintCropImproved
+    : (cropClass === 'InpaintCrop' ? cropLegRes.InpaintCrop : null);
+
+  const stitchClass = (stitchImpRes && stitchImpRes.InpaintStitchImproved)
+    ? 'InpaintStitchImproved'
+    : ((stitchLegRes && stitchLegRes.InpaintStitch) ? 'InpaintStitch' : '');
+  const stitchInfo = stitchClass === 'InpaintStitchImproved'
+    ? stitchImpRes.InpaintStitchImproved
+    : (stitchClass === 'InpaintStitch' ? stitchLegRes.InpaintStitch : null);
+
+  const hasDifferentialDiffusion = !!(diffRes && diffRes.DifferentialDiffusion && diffRes.DifferentialDiffusion.input && diffRes.DifferentialDiffusion.input.required && diffRes.DifferentialDiffusion.input.required.model);
+
+  const caps = {
+    supported: !!(cropClass && stitchClass),
+    cropClass,
+    cropInfo,
+    stitchClass,
+    stitchInfo,
+    hasDifferentialDiffusion
+  };
+  if (caps.supported) {
+    sfLiState.capsCache = { podBaseUrl: norm, checkedAt: now, caps };
+  }
+  return caps;
+}
+
+function sfLocalInpaint_buildWorkflow(params) {
+  const {
+    srcRef,
+    maskRef,
+    promptText,
+    seed,
+    steps,
+    guidance,
+    denoise,
+    lora1Strength,
+    lora2Strength,
+    expandFactor,
+    blendPixels,
+    targetSize,
+    caps
+  } = params;
+
+  const stack = (typeof RUNPOD_COMFY_STACK !== 'undefined' && RUNPOD_COMFY_STACK)
+    ? RUNPOD_COMFY_STACK
+    : {
+        unet: 'flux1-dev-fp8.safetensors',
+        clipL: 'clip_l.safetensors',
+        t5: 't5xxl_fp8_e4m3fn.safetensors',
+        vae: 'ae.safetensors',
+        loras: ['flux_base_660169.safetensors', 'aidma_nsfw_unlock_780667.safetensors', 'dynamic_elegance_floor_2670754.safetensors']
+      };
+  const unetName = (typeof appState !== 'undefined' && appState.runpodModelId) ? appState.runpodModelId : stack.unet;
+  const cropClass = (caps && caps.cropClass) || 'InpaintCropImproved';
+  const cropInfo = (caps && caps.cropInfo) || null;
+  const stitchClass = (caps && caps.stitchClass) || 'InpaintStitchImproved';
+  const stitchInfo = (caps && caps.stitchInfo) || null;
+  const outIdx = sfLocalInpaint_resolveCropOutputIndices(cropInfo);
+
+  const cropOverrides = {
+    image: ['4', 0],
+    mask: ['6', 0],
+    context_from_mask_extend_factor: expandFactor,
+    context_expand_factor: expandFactor,
+    mask_blend_pixels: blendPixels,
+    mask_fill_holes: true,
+    output_resize_to_target_size: true,
+    output_target_width: targetSize,
+    output_target_height: targetSize,
+    force_width: targetSize,
+    force_height: targetSize
+  };
+  const cropInputs = sfLocalInpaint_buildNodeInputsFromObjectInfo(cropInfo, cropOverrides);
+  if (!cropInputs.image) cropInputs.image = ['4', 0];
+  if (!cropInputs.mask) cropInputs.mask = ['6', 0];
+
+  const stitchOverrides = {
+    stitcher: ['7', outIdx.stitcherIdx],
+    stitch: ['7', outIdx.stitcherIdx],
+    inpainted_image: ['14', 0]
+  };
+  const stitchInputs = sfLocalInpaint_buildNodeInputsFromObjectInfo(stitchInfo, stitchOverrides);
+  if (!stitchInputs.stitcher && !stitchInputs.stitch) stitchInputs.stitcher = ['7', outIdx.stitcherIdx];
+  if (!stitchInputs.inpainted_image) stitchInputs.inpainted_image = ['14', 0];
+
+  // Standard FLUX.1 [dev] Crop & Stitch workflow:
+  // STRICTLY NO InpaintModelConditioning, NO Stage 3 LoRA, NO PuLID nodes
+  const workflow = {
+    '1': {
+      class_type: 'UNETLoader',
+      inputs: { unet_name: unetName, weight_dtype: 'default' }
+    },
+    '2': {
+      class_type: 'DualCLIPLoader',
+      inputs: { clip_name1: stack.clipL, clip_name2: stack.t5, type: 'flux' }
+    },
+    '3': {
+      class_type: 'VAELoader',
+      inputs: { vae_name: stack.vae }
+    },
+    '4': {
+      class_type: 'LoadImage',
+      inputs: { image: srcRef, upload: 'image' }
+    },
+    '5': {
+      class_type: 'LoadImage',
+      inputs: { image: maskRef, upload: 'image' }
+    },
+    '6': {
+      class_type: 'ImageToMask',
+      inputs: { image: ['5', 0], channel: 'red' }
+    },
+    '7': {
+      class_type: cropClass,
+      inputs: cropInputs
+    }
+  };
+
+  // Chain ONLY Stage 1 & Stage 2 LoRAs (skip if <= 0 or empty file; Stage 3 strictly forced OFF)
+  let activeModelRef = ['1', 0];
+  let activeClipRef = ['2', 0];
+  const localLoras = [
+    { file: String((stack.loras && stack.loras[0]) || 'flux_base_660169.safetensors').trim(), str: Number(lora1Strength || 0), nodeId: '21' },
+    { file: String((stack.loras && stack.loras[1]) || 'aidma_nsfw_unlock_780667.safetensors').trim(), str: Number(lora2Strength || 0), nodeId: '22' }
+  ];
+  localLoras.forEach(item => {
+    if (!item.file || !Number.isFinite(item.str) || item.str <= 0) return;
+    workflow[item.nodeId] = {
+      class_type: 'LoraLoader',
+      inputs: {
+        lora_name: item.file,
+        strength_model: item.str,
+        strength_clip: item.str,
+        model: activeModelRef,
+        clip: activeClipRef
+      }
+    };
+    activeModelRef = [item.nodeId, 0];
+    activeClipRef = [item.nodeId, 1];
+  });
+
+  if (caps && caps.hasDifferentialDiffusion) {
+    workflow['16'] = {
+      class_type: 'DifferentialDiffusion',
+      inputs: { model: activeModelRef }
+    };
+    activeModelRef = ['16', 0];
+  }
+
+  workflow['8'] = {
+    class_type: 'CLIPTextEncode',
+    inputs: { text: promptText, clip: activeClipRef }
+  };
+  workflow['9'] = {
+    class_type: 'FluxGuidance',
+    inputs: { conditioning: ['8', 0], guidance }
+  };
+  workflow['10'] = {
+    class_type: 'CLIPTextEncode',
+    inputs: { text: '', clip: activeClipRef }
+  };
+  workflow['11'] = {
+    class_type: 'VAEEncode',
+    inputs: { pixels: ['7', outIdx.imageIdx], vae: ['3', 0] }
+  };
+  workflow['12'] = {
+    class_type: 'SetLatentNoiseMask',
+    inputs: { samples: ['11', 0], mask: ['7', outIdx.maskIdx] }
+  };
+  workflow['13'] = {
+    class_type: 'KSampler',
+    inputs: {
+      seed,
+      steps,
+      cfg: 1.0,
+      sampler_name: 'euler',
+      scheduler: 'simple',
+      denoise,
+      model: activeModelRef,
+      positive: ['9', 0],
+      negative: ['10', 0],
+      latent_image: ['12', 0]
+    }
+  };
+  workflow['14'] = {
+    class_type: 'VAEDecode',
+    inputs: { samples: ['13', 0], vae: ['3', 0] }
+  };
+  workflow['15'] = {
+    class_type: stitchClass,
+    inputs: stitchInputs
+  };
+  workflow['17'] = {
+    class_type: 'SaveImage',
+    inputs: { images: ['15', 0], filename_prefix: 'sceneflow_local_inpaint' }
+  };
+
+  return workflow;
+}
+
+function sfLocalInpaint_renderCompareImage(showBefore) {
+  const img = document.getElementById('sfLiResultImg');
+  const badge = document.getElementById('sfLiCompareBadge');
+  if (!img) return;
+  if (showBefore) {
+    img.src = sfLiState.sourceDataUrl;
+    if (badge) {
+      badge.textContent = 'BEFORE';
+      badge.style.background = 'rgba(100,116,139,0.92)';
+    }
+  } else {
+    img.src = sfLiState.resultDataUrl;
+    if (badge) {
+      badge.textContent = 'AFTER';
+      badge.style.background = 'rgba(14,165,233,0.92)';
+    }
+  }
+}
+
+function sfLocalInpaint_toggleCompare() {
+  if (!sfLiState.resultDataUrl) return;
+  sfLiState.showingBefore = !sfLiState.showingBefore;
+  sfLocalInpaint_renderCompareImage(sfLiState.showingBefore);
+}
+
+async function sfLocalInpaint_run(forceReroll = false) {
+  if (sfLiState.busy) return;
+  sfLocalInpaint_setError('');
+
+  if (!sfLiState.sourceDataUrl) {
+    sfLocalInpaint_setError('元画像が読み込まれていません。');
+    return;
+  }
+  if (!sfLiState.hasMaskStroke || !sfLocalInpaint_checkHasWhitePixels()) {
+    sfLocalInpaint_setError('まず対象箇所を赤いブラシで塗ってマスクを作成してください。');
+    return;
+  }
+
+  const podBaseUrl = (typeof getRunPodPodBaseUrl === 'function') ? getRunPodPodBaseUrl() : '';
+  if (!podBaseUrl) {
+    sfLocalInpaint_setError('設定画面で RunPod Pod の ComfyUI URL（または Pod ID）を登録してください。');
+    return;
+  }
+
+  const rawPrompt = (document.getElementById('sfLiPromptInput')?.value || '').trim();
+  const l1 = sfLocalInpaint_clamp(document.getElementById('sfLiLora1Input')?.value, 0, 1.5, sfLiState.lora1, 2);
+  const l2 = sfLocalInpaint_clamp(document.getElementById('sfLiLora2Input')?.value, 0, 1.5, sfLiState.lora2, 2);
+  const denoise = sfLocalInpaint_clamp(document.getElementById('sfLiDenoiseInput')?.value, 0.30, 0.85, sfLiState.denoise, 2);
+  const guidance = sfLocalInpaint_clamp(document.getElementById('sfLiGuidanceInput')?.value, 1.0, 5.0, sfLiState.guidance, 1);
+  const steps = Math.max(10, Math.min(50, Math.round(Number(document.getElementById('sfLiStepsInput')?.value) || sfLiState.steps || 28)));
+  const targetSize = Number(document.getElementById('sfLiTargetSizeSelect')?.value) || sfLiState.targetSize || 1024;
+  sfLiState.lora1 = l1;
+  sfLiState.lora2 = l2;
+  sfLiState.denoise = denoise;
+  sfLiState.guidance = guidance;
+  sfLiState.steps = steps;
+  sfLiState.targetSize = targetSize;
+
+  // Strict local-only trigger sync (Stage 3 forced false)
+  const localFlags = [l1 > 0, l2 > 0, false];
+  const promptText = (typeof syncRunpodLoraTriggersToText === 'function')
+    ? syncRunpodLoraTriggersToText(rawPrompt, localFlags, !!sfLiState.lora1Trig, !!sfLiState.lora2Trig)
+    : rawPrompt;
+
+  let seed;
+  if (!forceReroll && sfLiState.seedLocked && Number.isFinite(Number(sfLiState.seedValue))) {
+    seed = Math.floor(Number(sfLiState.seedValue));
+  } else {
+    seed = (typeof generateFreshRandomSeed === 'function')
+      ? generateFreshRandomSeed()
+      : (Math.floor(Math.random() * 9000000000) + 1000000000);
+    sfLiState.seedValue = seed;
+    const seedInp = document.getElementById('sfLiSeedInput');
+    if (seedInp) seedInp.value = String(seed);
+  }
+
+  const ac = new AbortController();
+  sfLiState.abortController = ac;
+  sfLocalInpaint_setBusyUI(true);
+
+  try {
+    sfLocalInpaint_setStatus('RunPod ComfyUI の Crop & Stitch ノードを確認中…', true);
+    const caps = await sfLocalInpaint_detectCropStitchCaps(podBaseUrl, ac.signal);
+    if (!caps || !caps.supported) {
+      throw new Error('RunPod側に ComfyUI-Inpaint-CropAndStitch が未導入です（ComfyUI Manager等から ComfyUI-Inpaint-CropAndStitch をインストールして再起動してください）。');
+    }
+
+    sfLocalInpaint_setStatus('元画像と2値白黒マスクを RunPod へアップロード中…', true);
+    const ts = Date.now();
+    const maskDataUrl = sfLocalInpaint_exportBinaryMaskDataUrl();
+    const [srcRef, maskRef] = await Promise.all([
+      uploadImageToRunPodComfy(podBaseUrl, sfLiState.sourceDataUrl, `sceneflow_li_src_${ts}.png`, ac.signal),
+      uploadImageToRunPodComfy(podBaseUrl, maskDataUrl, `sceneflow_li_mask_${ts}.png`, ac.signal)
+    ]);
+
+    const workflow = sfLocalInpaint_buildWorkflow({
+      srcRef,
+      maskRef,
+      promptText,
+      seed,
+      steps,
+      guidance,
+      denoise,
+      lora1Strength: l1,
+      lora2Strength: l2,
+      expandFactor: sfLiState.expandFactor,
+      blendPixels: sfLiState.blendPixels,
+      targetSize,
+      caps
+    });
+
+    sfLocalInpaint_setStatus(`Crop & Stitch 2パス実行中（${caps.cropClass} / ${targetSize}px / D:${denoise.toFixed(2)}）…`, true);
+    const outDataUrl = await executeComfyWorkflowAndFetchImage({
+      podBaseUrl,
+      workflow,
+      clientIdPrefix: 'sceneflow_local_inpaint',
+      maxPolls: 200,
+      pollIntervalMs: 1500,
+      statusLabel: `局部インペイント生成中（D:${denoise.toFixed(2)} / Seed:${seed}）`,
+      fetchStatusLabel: '貼り戻し画像を取得中…',
+      onStatus: (m) => sfLocalInpaint_setStatus(m, true),
+      signal: ac.signal,
+      viewTimeoutMs: 60000,
+      errorPrefix: '局部インペイントエラー',
+      cancelMessage: '局部インペイントをキャンセルしました。'
+    });
+
+    sfLiState.resultDataUrl = outDataUrl;
+    sfLiState.resultPromptSent = promptText;
+    sfLiState.resultSaved = false;
+    sfLiState.showingBefore = false;
+    sfLiState.resultGenParams = buildRunpodGenParamsSnapshot({
+      steps,
+      guidance,
+      denoise,
+      loras: [l1, l2, 0],
+      lora1AutoTrigger: !!sfLiState.lora1Trig,
+      lora2AutoTrigger: !!sfLiState.lora2Trig,
+      pulidMode: 'off',
+      pulidActive: false,
+      seed,
+      width: sfLiState.naturalWidth || 0,
+      height: sfLiState.naturalHeight || 0,
+      actionType: '局部インペイント'
+    });
+
+    const resSec = document.getElementById('sfLiResultSection');
+    if (resSec) resSec.style.display = 'block';
+    sfLocalInpaint_renderCompareImage(false);
+    const metaEl = document.getElementById('sfLiResultMeta');
+    if (metaEl) {
+      metaEl.textContent = `D:${denoise.toFixed(2)} / G:${guidance.toFixed(1)} / ${steps}step / LoRA ${l1.toFixed(2)}・${l2.toFixed(2)}・OFF / トリガー 1:${sfLiState.lora1Trig ? 'ON' : 'OFF'} 2:${sfLiState.lora2Trig ? 'ON' : 'OFF'} / Seed:${seed}`;
+    }
+    const saveBtn = document.getElementById('sfLiSaveGalleryBtn');
+    if (saveBtn) {
+      saveBtn.disabled = false;
+      saveBtn.textContent = '💾 ギャラリーへ保存';
+    }
+    sfLocalInpaint_setStatus('局部インペイントが完了しました（顔・上半身・背景は保持されています）', true);
+    if (typeof showToast === 'function') showToast('🎯 局部インペイントが完了しました');
+  } catch (err) {
+    if (err && (err.name === 'AbortError' || err.isUserCancelled)) {
+      sfLocalInpaint_setStatus('局部インペイントをキャンセルしました。', true);
+    } else {
+      console.error('Local Inpaint error:', err);
+      sfLocalInpaint_setError(err && err.message ? err.message : String(err));
+      sfLocalInpaint_setStatus('', false);
+    }
+  } finally {
+    sfLiState.abortController = null;
+    sfLocalInpaint_setBusyUI(false);
+  }
+}
+
+async function sfLocalInpaint_saveToGallery() {
+  if (!sfLiState.resultDataUrl) return;
+  if (sfLiState.resultSaved) {
+    showToast('すでにギャラリーへ保存済みです');
+    return;
+  }
+  const src = sfLiState.sourceScene || {};
+  const now = Date.now();
+  const baseTitle = String(src.title || 'SceneFlow').replace(/\.png$/i, '');
+  const title = `${baseTitle}_local_inpaint`;
+  const newScene = {
+    id: 'scene_' + now + '_' + Math.random().toString(36).slice(2, 7),
+    title,
+    category: src.category || appState.saveCategory || 'portrait',
+    folderId: src.folderId || (typeof getValidFolderId === 'function' ? getValidFolderId(appState.saveFolderId) : ''),
+    aspectId: src.aspectId || appState.aspectId || '1:1',
+    prompt: sfLiState.resultPromptSent || '',
+    userPrompt: document.getElementById('sfLiPromptInput')?.value.trim() || '',
+    translatedUserPrompt: sfLiState.resultPromptSent || '',
+    negativePrompt: '',
+    provider: 'runpod',
+    model: 'FLUX.1 [dev] (local-inpaint)',
+    modelId: 'FLUX.1 [dev] (local-inpaint)',
+    seed: sfLiState.resultGenParams ? sfLiState.resultGenParams.seed : null,
+    genParams: sfLiState.resultGenParams ? { ...sfLiState.resultGenParams } : null,
+    width: sfLiState.naturalWidth || 0,
+    height: sfLiState.naturalHeight || 0,
+    inpaintedFrom: src.id || (sfLiState.sourceType === 'studio' ? 'studio' : ''),
+    inpaintedFromSourceType: sfLiState.sourceType || 'studio',
+    dataUrl: sfLiState.resultDataUrl,
+    createdAt: now
+  };
+  try {
+    await dbPut(newScene);
+    appState.scenes.unshift(newScene);
+    sfLiState.resultSaved = true;
+    renderGallery();
+    updateStatsUI();
+    const saveBtn = document.getElementById('sfLiSaveGalleryBtn');
+    if (saveBtn) {
+      saveBtn.disabled = true;
+      saveBtn.textContent = '✅ ギャラリー保存済み';
+    }
+    showToast('🎯 局部インペイント結果をギャラリーへ保存しました');
+  } catch (err) {
+    console.error(err);
+    if (typeof showGalleryQuotaError === 'function') {
+      showGalleryQuotaError(err, 'ギャラリー保存に失敗しました');
+    } else {
+      showToast('ギャラリー保存に失敗しました', true);
+    }
+  }
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const m = document.getElementById('sfLocalInpaintModal');
+    if (m && m.classList.contains('open') && !sfLiState.busy) {
+      sfLocalInpaint_close();
+    }
+  }
+});
 
 </script>
 </body>
