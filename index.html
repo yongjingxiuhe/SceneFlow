@@ -17528,36 +17528,61 @@ button.runpod-lora1-trig-status {
 
 
 <!-- ==================== MODAL: LOCAL INPAINT (CROP & STITCH 2-PASS) ==================== -->
-<div id="sfLocalInpaintModal" class="modal-backdrop" style="z-index:280;" onclick="if(event.target===this && !sfLiState.busy) sfLocalInpaint_close()">
+<div id="sfLocalInpaintModal" class="modal-backdrop" style="z-index:280;">
   <div class="modal-box" style="max-width:680px; width:96vw; max-height:92dvh; overflow-y:auto; padding:14px;">
     <div class="modal-header" style="margin-bottom:10px;">
       <h3 style="font-size:0.95rem; margin:0; display:flex; align-items:center; gap:6px;">🎯 Crop &amp; Stitch</h3>
       <button type="button" class="modal-close-btn" onclick="sfLocalInpaint_close()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
 
-    <div style="font-size:0.72rem; color:var(--text-muted); line-height:1.45; margin-bottom:10px; padding:7px 9px; border-radius:8px; background:rgba(15,23,42,0.55); border:1px solid rgba(148,163,184,0.18);">
-      赤く塗った範囲周辺だけを切り出して高解像度再描画し、元画像へシームレスに貼り戻します（顔・上半身・背景は変更しません）。
+    <div style="font-size:0.72rem; color:var(--text-muted); line-height:1.45; margin-bottom:8px; padding:7px 9px; border-radius:8px; background:rgba(15,23,42,0.55); border:1px solid rgba(148,163,184,0.18);">
+      赤く塗った範囲周辺だけを切り出して高解像度再描画し、元画像へシームレスに貼り戻します（顔・上半身・背景は変更しません）。2本指ピンチで最大800%拡大・移動できます。
+    </div>
+
+    <!-- Canvas Zoom Controls (Parity with Inpaint: 100% - 800%) -->
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px; padding:6px 8px; border-radius:8px; background:rgba(15,23,42,0.45); border:1px solid rgba(148,163,184,0.16);">
+      <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+        <button type="button" class="inpaint-tool-btn" onclick="sfLocalInpaint_stepZoom(-1)" title="縮小">－</button>
+        <span class="inpaint-zoom-badge" id="sfLiZoomVal">100%</span>
+        <button type="button" class="inpaint-tool-btn" onclick="sfLocalInpaint_stepZoom(1)" title="拡大">＋</button>
+      </div>
+      <div class="inpaint-tool-group" id="sfLiZoomPresets">
+        <button type="button" class="inpaint-tool-btn inpaint-zoom-preset active" data-sf-li-zoom="1" onclick="sfLocalInpaint_setZoom(1)">1x</button>
+        <button type="button" class="inpaint-tool-btn inpaint-zoom-preset" data-sf-li-zoom="2" onclick="sfLocalInpaint_setZoom(2)">2x</button>
+        <button type="button" class="inpaint-tool-btn inpaint-zoom-preset" data-sf-li-zoom="4" onclick="sfLocalInpaint_setZoom(4)">4x</button>
+        <button type="button" class="inpaint-tool-btn inpaint-zoom-preset" data-sf-li-zoom="8" onclick="sfLocalInpaint_setZoom(8)">8x</button>
+        <button type="button" class="inpaint-tool-btn" onclick="sfLocalInpaint_resetView()" title="表示位置と倍率をリセット">↺</button>
+      </div>
     </div>
 
     <!-- Mask Painting Stage -->
-    <div id="sfLiStageOuter" style="position:relative; width:100%; background:#090d16; border:1px solid rgba(148,163,184,0.22); border-radius:10px; padding:6px; display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
-      <div id="sfLiCanvasWrap" style="position:relative; display:inline-block; max-width:100%; max-height:52dvh; line-height:0;">
+    <div id="sfLiStageOuter" style="position:relative; width:100%; background:#090d16; border:1px solid rgba(148,163,184,0.22); border-radius:10px; padding:6px; display:flex; align-items:center; justify-content:center; margin-bottom:8px; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none;">
+      <div id="sfLiCanvasWrap" style="position:relative; display:inline-block; max-width:100%; max-height:52dvh; line-height:0; transform-origin:center center; will-change:transform;">
         <img id="sfLiSourceImg" src="" alt="source" style="display:block; max-width:100%; max-height:52dvh; width:auto; height:auto; object-fit:contain; pointer-events:none; user-select:none; -webkit-user-select:none; border-radius:6px;">
-        <canvas id="sfLiMaskCanvas" style="position:absolute; inset:0; width:100%; height:100%; touch-action:none; user-select:none; -webkit-user-select:none; cursor:crosshair; border-radius:6px;"></canvas>
+        <canvas id="sfLiMaskCanvas" style="position:absolute; inset:0; width:100%; height:100%; touch-action:none; user-select:none; -webkit-user-select:none; cursor:crosshair; border-radius:6px; opacity:0.54;"></canvas>
       </div>
     </div>
 
-    <!-- Mask Controls -->
-    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; padding:8px; border-radius:8px; background:rgba(15,23,42,0.45); border:1px solid rgba(148,163,184,0.16);">
-      <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:170px;">
-        <span style="font-size:0.72rem; color:#cbd5e1; white-space:nowrap;">ブラシ幅</span>
-        <input type="range" id="sfLiBrushRange" min="12" max="140" step="2" value="56" oninput="sfLocalInpaint_setBrushSize(this.value)" style="flex:1; min-width:80px;">
-        <span id="sfLiBrushVal" style="font-size:0.72rem; font-weight:700; color:#e2e8f0; min-width:34px; text-align:right;">56px</span>
+    <!-- Mask Controls (Tool Toggle + Brush Size + Undo/Clear/Visibility) -->
+    <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px; padding:8px; border-radius:8px; background:rgba(15,23,42,0.45); border:1px solid rgba(148,163,184,0.16);">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+        <div class="inpaint-tool-group">
+          <button type="button" id="sfLiPenBtn" class="inpaint-tool-btn active" onclick="sfLocalInpaint_setTool('pen')" aria-pressed="true">🖌 ブラシ</button>
+          <button type="button" id="sfLiEraserBtn" class="inpaint-tool-btn" onclick="sfLocalInpaint_setTool('eraser')" aria-pressed="false">🧽 消しゴム</button>
+          <button type="button" id="sfLiPanBtn" class="inpaint-tool-btn" onclick="sfLocalInpaint_setTool('pan')" aria-pressed="false">✋ 移動</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" id="sfLiUndoBtn" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_undo()" disabled>↶ 戻す</button>
+          <button type="button" id="sfLiClearBtn" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_clearMask()">🗑 クリア</button>
+          <button type="button" id="sfLiMaskVisBtn" class="btn btn-secondary btn-xs" onclick="sfLocalInpaint_toggleMaskVisibility()" aria-pressed="true">👁 マスク表示 ON</button>
+        </div>
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:6px;">
-        <button type="button" id="sfLiUndoBtn" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_undo()" disabled>↶ 戻す</button>
-        <button type="button" id="sfLiClearBtn" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_clearMask()">🗑 クリア</button>
-        <button type="button" id="sfLiMaskVisBtn" class="btn btn-secondary btn-xs" onclick="sfLocalInpaint_toggleMaskVisibility()" aria-pressed="true">👁 マスク表示 ON</button>
+      <div style="display:flex; align-items:center; gap:6px; width:100%; min-width:0;">
+        <span style="font-size:0.72rem; color:#cbd5e1; white-space:nowrap;">ブラシ幅</span>
+        <div style="flex:1; min-width:80px; display:flex; align-items:center; padding:3px 6px; box-sizing:border-box;">
+          <input type="range" id="sfLiBrushRange" min="8" max="140" step="2" value="56" oninput="sfLocalInpaint_setBrushSize(this.value)" style="width:100%; min-width:0; margin:0;">
+        </div>
+        <span id="sfLiBrushVal" style="font-size:0.72rem; font-weight:700; color:#e2e8f0; min-width:34px; text-align:right; white-space:nowrap;">56px</span>
       </div>
     </div>
 
@@ -17565,14 +17590,41 @@ button.runpod-lora1-trig-status {
     <div style="margin-bottom:10px; padding:9px; border-radius:8px; background:rgba(15,23,42,0.45); border:1px solid rgba(148,163,184,0.16);">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
         <label for="sfLiPromptInput" style="font-size:0.75rem; font-weight:700; color:#e2e8f0;">Crop &amp; Stitch プロンプト <span style="font-weight:400; font-size:0.68rem; color:var(--text-muted);">(全身プロンプト非連動)</span></label>
-        <div style="display:flex; gap:4px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_applyPromptPreset('default')">標準</button>
-          <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_applyPromptPreset('soft')">自然肌</button>
-          <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_applyPromptPreset('detail')">高精細</button>
-          <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_clearPrompt()">クリア</button>
-        </div>
+        <button type="button" id="sfLiCustomEditorToggleBtn" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_toggleCustomEditor()" aria-expanded="false" style="white-space:nowrap; flex-shrink:0;">💾 カスタム枠に保存</button>
+      </div>
+      <div id="sfLiPromptPresetRow" style="display:flex; flex-wrap:nowrap; overflow-x:auto; gap:6px; -webkit-overflow-scrolling:touch; padding-bottom:4px; margin-bottom:6px; scrollbar-width:none;">
+        <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_applyPromptPreset('default')" style="flex:0 0 auto; white-space:nowrap;">標準</button>
+        <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_applyPromptPreset('soft')" style="flex:0 0 auto; white-space:nowrap;">自然肌</button>
+        <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_applyPromptPreset('detail')" style="flex:0 0 auto; white-space:nowrap;">高精細</button>
+        <button type="button" id="sfLiCustomPresetBtn0" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_onCustomPresetClick(0)" style="flex:0 0 auto; white-space:nowrap; opacity:0.55; border-style:dashed;">カスタム1</button>
+        <button type="button" id="sfLiCustomPresetBtn1" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_onCustomPresetClick(1)" style="flex:0 0 auto; white-space:nowrap; opacity:0.55; border-style:dashed;">カスタム2</button>
+        <button type="button" id="sfLiCustomPresetBtn2" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_onCustomPresetClick(2)" style="flex:0 0 auto; white-space:nowrap; opacity:0.55; border-style:dashed;">カスタム3</button>
+        <button type="button" id="sfLiCustomPresetBtn3" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_onCustomPresetClick(3)" style="flex:0 0 auto; white-space:nowrap; opacity:0.55; border-style:dashed;">カスタム4</button>
+        <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_clearPrompt()" style="flex:0 0 auto; white-space:nowrap;">クリア</button>
       </div>
       <textarea id="sfLiPromptInput" class="form-input" rows="2" style="width:100%; font-size:0.76rem; line-height:1.45; resize:vertical;"></textarea>
+
+      <!-- Inline Custom Prompt Slot Save/Edit Panel -->
+      <div id="sfLiCustomEditorPanel" style="display:none; margin-top:8px; padding:8px 9px; border-radius:8px; background:rgba(2,6,23,0.58); border:1px solid rgba(56,189,248,0.32);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px;">
+          <span style="font-size:0.72rem; font-weight:700; color:#bae6fd;">💾 カスタム枠の保存・編集</span>
+          <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_toggleCustomEditor(false)" style="padding:2px 7px;">閉じる</button>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:5px; margin-bottom:7px;">
+          <button type="button" id="sfLiCustomSlotTab0" class="btn btn-primary btn-xs" onclick="sfLocalInpaint_selectCustomSlot(0)" style="justify-content:center; white-space:nowrap;">枠1</button>
+          <button type="button" id="sfLiCustomSlotTab1" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_selectCustomSlot(1)" style="justify-content:center; white-space:nowrap;">枠2</button>
+          <button type="button" id="sfLiCustomSlotTab2" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_selectCustomSlot(2)" style="justify-content:center; white-space:nowrap;">枠3</button>
+          <button type="button" id="sfLiCustomSlotTab3" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_selectCustomSlot(3)" style="justify-content:center; white-space:nowrap;">枠4</button>
+        </div>
+        <div style="margin-bottom:7px;">
+          <input type="text" id="sfLiCustomLabelInput" class="form-input" maxlength="12" placeholder="ボタン表示名（任意・最大12文字／空欄で既定名）" style="width:100%; font-size:0.74rem; padding:5px 8px; box-sizing:border-box;">
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-xs" onclick="sfLocalInpaint_saveCustomSlot()" style="flex:1; min-width:140px; justify-content:center;">現在のプロンプトを保存</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_clearCustomSlot()" style="justify-content:center; white-space:nowrap;">この枠をクリア</button>
+        </div>
+        <div id="sfLiCustomEditorFeedback" style="margin-top:5px; font-size:0.68rem; color:var(--text-muted); line-height:1.4;"></div>
+      </div>
     </div>
 
     <!-- Local-Pass-Only Sampler & LoRA Settings -->
@@ -17590,7 +17642,9 @@ button.runpod-lora1-trig-status {
         <!-- Denoise -->
         <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
           <span style="font-size:0.72rem; color:#cbd5e1; min-width:54px;">Denoise</span>
-          <input type="range" id="sfLiDenoiseRange" min="0.30" max="0.85" step="0.05" value="0.55" oninput="sfLocalInpaint_syncNum('denoise', this.value)" style="flex:1;">
+          <div style="flex:1; min-width:0; display:flex; align-items:center; padding:3px 6px; box-sizing:border-box;">
+            <input type="range" id="sfLiDenoiseRange" min="0.30" max="0.85" step="0.05" value="0.55" oninput="sfLocalInpaint_syncNum('denoise', this.value)" style="width:100%; min-width:0; margin:0;">
+          </div>
           <input type="number" id="sfLiDenoiseInput" class="form-input" min="0.30" max="0.85" step="0.05" value="0.55" oninput="sfLocalInpaint_syncNum('denoise', this.value)" style="width:66px; padding:4px 6px; font-size:0.76rem; text-align:center;">
         </div>
 
@@ -17613,7 +17667,9 @@ button.runpod-lora1-trig-status {
             <span style="font-size:0.65rem; color:var(--text-muted);">flux_base_660169.safetensors</span>
           </div>
           <div style="display:flex; align-items:center; gap:6px;">
-            <input type="range" id="sfLiLora1Range" min="0" max="2" step="0.01" value="0.50" oninput="sfLocalInpaint_syncNum('lora1', this.value)" style="flex:1;">
+            <div style="flex:1; min-width:0; display:flex; align-items:center; padding:3px 6px; box-sizing:border-box;">
+              <input type="range" id="sfLiLora1Range" min="0" max="2" step="0.01" value="0.50" oninput="sfLocalInpaint_syncNum('lora1', this.value)" style="width:100%; min-width:0; margin:0;">
+            </div>
             <input type="number" id="sfLiLora1Input" class="form-input" min="0" max="2" step="0.01" value="0.50" oninput="sfLocalInpaint_syncNum('lora1', this.value)" style="width:64px; padding:4px 6px; font-size:0.76rem; text-align:center;">
           </div>
           <div class="runpod-lora1-trig-row">
@@ -17632,7 +17688,9 @@ button.runpod-lora1-trig-status {
             <span style="font-size:0.65rem; color:var(--text-muted);">aidma_nsfw_unlock_780667.safetensors</span>
           </div>
           <div style="display:flex; align-items:center; gap:6px;">
-            <input type="range" id="sfLiLora2Range" min="0" max="2" step="0.01" value="0.50" oninput="sfLocalInpaint_syncNum('lora2', this.value)" style="flex:1;">
+            <div style="flex:1; min-width:0; display:flex; align-items:center; padding:3px 6px; box-sizing:border-box;">
+              <input type="range" id="sfLiLora2Range" min="0" max="2" step="0.01" value="0.50" oninput="sfLocalInpaint_syncNum('lora2', this.value)" style="width:100%; min-width:0; margin:0;">
+            </div>
             <input type="number" id="sfLiLora2Input" class="form-input" min="0" max="2" step="0.01" value="0.50" oninput="sfLocalInpaint_syncNum('lora2', this.value)" style="width:64px; padding:4px 6px; font-size:0.76rem; text-align:center;">
           </div>
           <div class="runpod-lora1-trig-row">
@@ -17665,14 +17723,18 @@ button.runpod-lora1-trig-status {
             <span style="font-size:0.72rem; color:#cbd5e1; white-space:nowrap;">周囲文脈倍率</span>
             <span id="sfLiExpandVal" style="font-size:0.72rem; font-weight:700; color:#e2e8f0; background:rgba(30,41,59,0.85); border:1px solid rgba(148,163,184,0.3); border-radius:999px; padding:1px 8px; white-space:nowrap; flex-shrink:0;">2.2</span>
           </div>
-          <input type="range" id="sfLiExpandRange" min="1.2" max="3.5" step="0.1" value="2.2" oninput="sfLocalInpaint_syncNum('expand', this.value)" style="width:100%; max-width:100%; min-width:0; box-sizing:border-box; margin:0;">
+          <div style="width:100%; max-width:100%; min-width:0; display:flex; align-items:center; padding:3px 6px; box-sizing:border-box;">
+            <input type="range" id="sfLiExpandRange" min="1.2" max="3.5" step="0.1" value="2.2" oninput="sfLocalInpaint_syncNum('expand', this.value)" style="width:100%; max-width:100%; min-width:0; box-sizing:border-box; margin:0;">
+          </div>
         </div>
         <div style="display:flex; flex-direction:column; gap:4px; box-sizing:border-box; min-width:0; max-width:100%;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; max-width:100%;">
             <span style="font-size:0.72rem; color:#cbd5e1; white-space:nowrap;">境界ブレンド幅</span>
             <span id="sfLiBlendVal" style="font-size:0.72rem; font-weight:700; color:#e2e8f0; background:rgba(30,41,59,0.85); border:1px solid rgba(148,163,184,0.3); border-radius:999px; padding:1px 8px; white-space:nowrap; flex-shrink:0;">20px</span>
           </div>
-          <input type="range" id="sfLiBlendRange" min="4" max="48" step="2" value="20" oninput="sfLocalInpaint_syncNum('blend', this.value)" style="width:100%; max-width:100%; min-width:0; box-sizing:border-box; margin:0;">
+          <div style="width:100%; max-width:100%; min-width:0; display:flex; align-items:center; padding:3px 6px; box-sizing:border-box;">
+            <input type="range" id="sfLiBlendRange" min="4" max="48" step="2" value="20" oninput="sfLocalInpaint_syncNum('blend', this.value)" style="width:100%; max-width:100%; min-width:0; box-sizing:border-box; margin:0;">
+          </div>
         </div>
         <div style="display:flex; flex-direction:column; gap:5px; box-sizing:border-box; min-width:0; max-width:100%;">
           <span style="font-size:0.72rem; color:#cbd5e1;">切り出し解像度</span>
@@ -39074,6 +39136,7 @@ function exportBackupJson() {
       ? String(parseStrictValidSeed(appState.seedValue))
       : '',
     beautyPresets: typeof beauty_loadCustomPresets === 'function' ? beauty_loadCustomPresets() : [],
+    localInpaintCustomPresets: typeof sfLocalInpaint_loadCustomPresets === 'function' ? sfLocalInpaint_loadCustomPresets() : [],
     myStyles: appState.myStyles || [],
     builtinStyleRefs: Object.values(appState.builtinStyleSamples || {}),
     photobookFolders: appState.photobookFolders || [],
@@ -39373,6 +39436,9 @@ async function importBackupJson(event) {
       const cleanPresets = data.beautyPresets.filter(p => p && p.id && p.name && p.config);
       beauty_saveCustomPresets(cleanPresets);
     }
+    if (Array.isArray(data.localInpaintCustomPresets) && typeof sfLocalInpaint_saveCustomPresets === 'function') {
+      sfLocalInpaint_saveCustomPresets(data.localInpaintCustomPresets);
+    }
 
     // Clear stale studio & 2x2 drafts so restored state never collides with old drafts
     await dbDeleteDraft(STUDIO_DRAFT_ID);
@@ -39393,6 +39459,7 @@ async function importBackupJson(event) {
     updateSeedAndBatchUI();
     if (typeof myChar_refreshAllUI === 'function') myChar_refreshAllUI();
     if (typeof beauty_renderPresets === 'function') beauty_renderPresets();
+    if (typeof sfLocalInpaint_renderCustomPresetsUI === 'function') sfLocalInpaint_renderCustomPresetsUI();
     renderMySubjects();
     renderStudioStyleKitBar();
     renderAllChips();
@@ -43378,7 +43445,12 @@ window.addEventListener('keydown', (e) => {
     nb3CostConfirmModal: () => resolveNb3CostConfirm(false),
     nb3Layer_modal: nb3Layer_closeModal,
     refGalleryPickerModal: closeRefGalleryPicker,
-    editModelCostModal: closeEditModelCostModal
+    editModelCostModal: closeEditModelCostModal,
+    sfLocalInpaintModal: () => {
+      if (typeof sfLocalInpaint_isGenerating === 'function' && sfLocalInpaint_isGenerating()) return;
+      if (typeof sfLocalInpaint_hasUnsavedResult === 'function' && sfLocalInpaint_hasUnsavedResult()) return;
+      if (typeof sfLocalInpaint_close === 'function') sfLocalInpaint_close(true);
+    }
   }[topModal.id];
   if (closer) closer();
   else topModal.classList.remove('open');
@@ -64573,21 +64645,43 @@ const SF_LOCAL_INPAINT_PROMPT_PRESETS = {
   detail: 'ultra-detailed macro photograph, hyper-realistic female anatomy, fine natural skin pores and texture, accurate soft shadows, consistent ambient lighting'
 };
 
+const SF_LOCAL_INPAINT_CUSTOM_PRESETS_KEY = 'sf_local_inpaint_custom_presets_v1';
+const SF_LOCAL_INPAINT_ZOOM_STEPS = [1, 1.5, 2, 3, 4, 6, 8];
+
 const sfLiState = {
   sourceType: 'studio',
   sourceScene: null,
   sourceDataUrl: '',
   naturalWidth: 0,
   naturalHeight: 0,
+  tool: 'pen', // 'pen' | 'eraser' | 'pan'
   brushSize: 56,
   maskVisible: true,
   isDrawing: false,
+  drawPointerId: null,
+  drawMoveCount: 0,
   lastX: 0,
   lastY: 0,
   hasMaskStroke: false,
   undoStack: [],
   maskOffscreenCanvas: null,
   maskOffscreenCtx: null,
+  zoom: 1,
+  minZoom: 1,
+  maxZoom: 8,
+  panX: 0,
+  panY: 0,
+  activePointers: new Map(),
+  isPinching: false,
+  pinchStartDist: 0,
+  pinchStartZoom: 1,
+  pinchStartMid: null,
+  pinchStartPan: null,
+  isPanning: false,
+  panPointerId: null,
+  panStart: null,
+  selectedCustomSlot: 0,
+  customEditorOpen: false,
   denoise: 0.55,
   guidance: 2.2,
   steps: 28,
@@ -64610,6 +64704,176 @@ const sfLiState = {
   pointerBound: false,
   capsCache: { podBaseUrl: '', checkedAt: 0, caps: null }
 };
+
+function sfLocalInpaint_isGenerating() {
+  return !!(sfLiState.busy || sfLiState.abortController);
+}
+
+function sfLocalInpaint_hasUnsavedResult() {
+  return !!(sfLiState.resultDataUrl && !sfLiState.resultSaved);
+}
+
+function sfLocalInpaint_sanitizeCustomPresets(raw) {
+  const arr = Array.isArray(raw) ? raw : [];
+  const out = [];
+  for (let i = 0; i < 4; i++) {
+    const item = arr[i] && typeof arr[i] === 'object' ? arr[i] : {};
+    const prompt = typeof item.prompt === 'string' ? item.prompt.trim() : '';
+    const label = prompt && typeof item.label === 'string' ? item.label.trim().slice(0, 12) : '';
+    out.push({ label, prompt });
+  }
+  return out;
+}
+
+function sfLocalInpaint_loadCustomPresets() {
+  try {
+    const rawStr = (typeof safeGetLS === 'function')
+      ? safeGetLS(SF_LOCAL_INPAINT_CUSTOM_PRESETS_KEY, '')
+      : (localStorage.getItem(SF_LOCAL_INPAINT_CUSTOM_PRESETS_KEY) || '');
+    if (!rawStr) return sfLocalInpaint_sanitizeCustomPresets([]);
+    return sfLocalInpaint_sanitizeCustomPresets(JSON.parse(rawStr));
+  } catch (_) {
+    return sfLocalInpaint_sanitizeCustomPresets([]);
+  }
+}
+
+function sfLocalInpaint_saveCustomPresets(list) {
+  const clean = sfLocalInpaint_sanitizeCustomPresets(list);
+  const serialized = JSON.stringify(clean);
+  if (typeof safeSetLS === 'function') {
+    safeSetLS(SF_LOCAL_INPAINT_CUSTOM_PRESETS_KEY, serialized);
+  } else {
+    try { localStorage.setItem(SF_LOCAL_INPAINT_CUSTOM_PRESETS_KEY, serialized); } catch (_) {}
+  }
+  return clean;
+}
+
+function sfLocalInpaint_renderCustomPresetsUI(feedbackMsg = '') {
+  const presets = sfLocalInpaint_loadCustomPresets();
+  for (let i = 0; i < 4; i++) {
+    const slot = presets[i] || { label: '', prompt: '' };
+    const isSaved = !!slot.prompt;
+    const displayName = isSaved ? (slot.label || `カスタム${i + 1}`) : `カスタム${i + 1}`;
+    const btn = document.getElementById(`sfLiCustomPresetBtn${i}`);
+    if (btn) {
+      btn.textContent = displayName;
+      btn.title = isSaved ? `${displayName}: ${slot.prompt.slice(0, 80)}` : `カスタム${i + 1}（未登録・タップして登録）`;
+      btn.style.flex = '0 0 auto';
+      btn.style.whiteSpace = 'nowrap';
+      if (isSaved) {
+        btn.style.opacity = '1';
+        btn.style.borderStyle = 'solid';
+        btn.style.borderColor = 'rgba(56,189,248,0.65)';
+        btn.style.background = 'rgba(14,165,233,0.16)';
+        btn.style.color = '#e0f2fe';
+      } else {
+        btn.style.opacity = '0.55';
+        btn.style.borderStyle = 'dashed';
+        btn.style.borderColor = 'rgba(148,163,184,0.45)';
+        btn.style.background = '';
+        btn.style.color = '';
+      }
+    }
+    const tab = document.getElementById(`sfLiCustomSlotTab${i}`);
+    if (tab) {
+      const selected = sfLiState.selectedCustomSlot === i;
+      tab.classList.toggle('btn-primary', selected);
+      tab.classList.toggle('btn-outline', !selected);
+      tab.textContent = isSaved ? `枠${i + 1} ●` : `枠${i + 1}`;
+    }
+  }
+
+  const labelInp = document.getElementById('sfLiCustomLabelInput');
+  const curSlot = presets[sfLiState.selectedCustomSlot] || { label: '', prompt: '' };
+  if (labelInp && document.activeElement !== labelInp) {
+    labelInp.value = curSlot.label || '';
+  }
+
+  const fb = document.getElementById('sfLiCustomEditorFeedback');
+  if (fb) {
+    if (feedbackMsg) {
+      fb.textContent = feedbackMsg;
+      fb.style.color = '#7dd3fc';
+    } else if (curSlot.prompt) {
+      const preview = curSlot.prompt.length > 48 ? curSlot.prompt.slice(0, 48) + '…' : curSlot.prompt;
+      fb.textContent = `枠${sfLiState.selectedCustomSlot + 1} 登録済み: 「${preview}」`;
+      fb.style.color = '#94a3b8';
+    } else {
+      fb.textContent = `枠${sfLiState.selectedCustomSlot + 1} は未登録です。上の入力欄に文章を書いて「現在のプロンプトを保存」を押してください。`;
+      fb.style.color = '#94a3b8';
+    }
+  }
+}
+
+function sfLocalInpaint_toggleCustomEditor(forceOpen) {
+  const next = typeof forceOpen === 'boolean' ? forceOpen : !sfLiState.customEditorOpen;
+  sfLiState.customEditorOpen = next;
+  const panel = document.getElementById('sfLiCustomEditorPanel');
+  const toggleBtn = document.getElementById('sfLiCustomEditorToggleBtn');
+  if (panel) panel.style.display = next ? 'block' : 'none';
+  if (toggleBtn) toggleBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
+  if (next) {
+    sfLocalInpaint_renderCustomPresetsUI();
+  }
+}
+
+function sfLocalInpaint_selectCustomSlot(idx) {
+  const safeIdx = Math.max(0, Math.min(3, Number(idx) || 0));
+  sfLiState.selectedCustomSlot = safeIdx;
+  const presets = sfLocalInpaint_loadCustomPresets();
+  const labelInp = document.getElementById('sfLiCustomLabelInput');
+  if (labelInp) labelInp.value = (presets[safeIdx] && presets[safeIdx].label) || '';
+  sfLocalInpaint_renderCustomPresetsUI();
+}
+
+function sfLocalInpaint_onCustomPresetClick(idx) {
+  const safeIdx = Math.max(0, Math.min(3, Number(idx) || 0));
+  const presets = sfLocalInpaint_loadCustomPresets();
+  const slot = presets[safeIdx] || { label: '', prompt: '' };
+  if (slot.prompt) {
+    const el = document.getElementById('sfLiPromptInput');
+    if (el) el.value = slot.prompt;
+    if (typeof showToast === 'function') {
+      showToast(`「${slot.label || `カスタム${safeIdx + 1}`}」を適用しました`);
+    }
+  } else {
+    sfLiState.selectedCustomSlot = safeIdx;
+    sfLocalInpaint_toggleCustomEditor(true);
+    const labelInp = document.getElementById('sfLiCustomLabelInput');
+    if (labelInp) labelInp.value = '';
+    sfLocalInpaint_renderCustomPresetsUI(`枠${safeIdx + 1} は未登録です。現在のプロンプトを保存できます。`);
+  }
+}
+
+function sfLocalInpaint_saveCustomSlot() {
+  const promptEl = document.getElementById('sfLiPromptInput');
+  const labelEl = document.getElementById('sfLiCustomLabelInput');
+  const promptText = (promptEl ? promptEl.value : '').trim();
+  if (!promptText) {
+    sfLocalInpaint_renderCustomPresetsUI('⚠️ プロンプト入力欄が空のため保存できません。文章を入力してから保存してください。');
+    if (typeof showToast === 'function') showToast('保存するプロンプトを入力してください', true);
+    return;
+  }
+  const labelText = (labelEl ? labelEl.value : '').trim().slice(0, 12);
+  const idx = Math.max(0, Math.min(3, sfLiState.selectedCustomSlot || 0));
+  const presets = sfLocalInpaint_loadCustomPresets();
+  presets[idx] = { label: labelText, prompt: promptText };
+  sfLocalInpaint_saveCustomPresets(presets);
+  const shownName = labelText || `カスタム${idx + 1}`;
+  sfLocalInpaint_renderCustomPresetsUI(`✅ 枠${idx + 1}（「${shownName}」）へ保存しました。`);
+  if (typeof showToast === 'function') showToast(`カスタム枠「${shownName}」を保存しました`);
+}
+
+function sfLocalInpaint_clearCustomSlot() {
+  const idx = Math.max(0, Math.min(3, sfLiState.selectedCustomSlot || 0));
+  const presets = sfLocalInpaint_loadCustomPresets();
+  presets[idx] = { label: '', prompt: '' };
+  sfLocalInpaint_saveCustomPresets(presets);
+  const labelEl = document.getElementById('sfLiCustomLabelInput');
+  if (labelEl) labelEl.value = '';
+  sfLocalInpaint_renderCustomPresetsUI(`🗑 枠${idx + 1} をクリアして未登録に戻しました。`);
+  if (typeof showToast === 'function') showToast(`カスタム枠${idx + 1}をクリアしました`);
+}
 
 function sfLocalInpaint_clamp(v, min, max, fallback, digits = 2) {
   const n = parseFloat(v);
@@ -64664,7 +64928,7 @@ function sfLocalInpaint_toggleTrig(slot, checked) {
 }
 
 function sfLocalInpaint_setBrushSize(val) {
-  sfLiState.brushSize = Math.max(12, Math.min(140, Math.round(Number(val) || 56)));
+  sfLiState.brushSize = Math.max(8, Math.min(140, Math.round(Number(val) || 56)));
   const r = document.getElementById('sfLiBrushRange');
   const l = document.getElementById('sfLiBrushVal');
   if (r) r.value = String(sfLiState.brushSize);
@@ -64748,51 +65012,144 @@ function sfLocalInpaint_clearPrompt() {
   if (el) el.value = '';
 }
 
+function sfLocalInpaint_setTool(tool) {
+  const next = (tool === 'eraser' || tool === 'pan') ? tool : 'pen';
+  sfLiState.tool = next;
+  const penBtn = document.getElementById('sfLiPenBtn');
+  const eraserBtn = document.getElementById('sfLiEraserBtn');
+  const panBtn = document.getElementById('sfLiPanBtn');
+  if (penBtn) {
+    penBtn.classList.toggle('active', next === 'pen');
+    penBtn.setAttribute('aria-pressed', next === 'pen' ? 'true' : 'false');
+  }
+  if (eraserBtn) {
+    eraserBtn.classList.toggle('active', next === 'eraser');
+    eraserBtn.setAttribute('aria-pressed', next === 'eraser' ? 'true' : 'false');
+  }
+  if (panBtn) {
+    panBtn.classList.toggle('active', next === 'pan');
+    panBtn.setAttribute('aria-pressed', next === 'pan' ? 'true' : 'false');
+  }
+  const canvas = document.getElementById('sfLiMaskCanvas');
+  if (canvas) {
+    canvas.style.cursor = next === 'pan' ? 'grab' : 'crosshair';
+  }
+}
+
+function sfLocalInpaint_clampPan() {
+  const shell = document.getElementById('sfLiStageOuter');
+  const stageWrap = document.getElementById('sfLiCanvasWrap');
+  if (!shell || !stageWrap) return;
+  if (sfLiState.zoom <= 1.001) {
+    sfLiState.panX = 0;
+    sfLiState.panY = 0;
+    return;
+  }
+  const baseW = stageWrap.offsetWidth || shell.clientWidth || 300;
+  const baseH = stageWrap.offsetHeight || shell.clientHeight || 300;
+  const maxX = Math.max(40, (baseW * sfLiState.zoom - baseW) * 0.55 + 48);
+  const maxY = Math.max(40, (baseH * sfLiState.zoom - baseH) * 0.55 + 48);
+  sfLiState.panX = Math.max(-maxX, Math.min(maxX, sfLiState.panX));
+  sfLiState.panY = Math.max(-maxY, Math.min(maxY, sfLiState.panY));
+}
+
+function sfLocalInpaint_applyTransform() {
+  sfLocalInpaint_clampPan();
+  const stageWrap = document.getElementById('sfLiCanvasWrap');
+  if (stageWrap) {
+    stageWrap.style.transform = `translate(${sfLiState.panX.toFixed(1)}px, ${sfLiState.panY.toFixed(1)}px) scale(${sfLiState.zoom.toFixed(3)})`;
+  }
+  const badge = document.getElementById('sfLiZoomVal');
+  if (badge) badge.textContent = `${Math.round(sfLiState.zoom * 100)}%`;
+  document.querySelectorAll('#sfLiZoomPresets .inpaint-zoom-preset').forEach(btn => {
+    const target = Number(btn.dataset.sfLiZoom || 1);
+    btn.classList.toggle('active', Math.abs(sfLiState.zoom - target) < 0.08);
+  });
+}
+
+function sfLocalInpaint_setZoom(nextZoom, anchorClientX, anchorClientY) {
+  const clamped = Math.max(sfLiState.minZoom, Math.min(sfLiState.maxZoom, Number(nextZoom) || 1));
+  if (clamped <= 1.001) {
+    sfLiState.zoom = 1;
+    sfLiState.panX = 0;
+    sfLiState.panY = 0;
+    sfLocalInpaint_applyTransform();
+    return;
+  }
+  const shell = document.getElementById('sfLiStageOuter');
+  if (typeof anchorClientX === 'number' && typeof anchorClientY === 'number' && shell) {
+    const shellRect = shell.getBoundingClientRect();
+    const cx = shellRect.left + shellRect.width / 2;
+    const cy = shellRect.top + shellRect.height / 2;
+    const dx = anchorClientX - cx;
+    const dy = anchorClientY - cy;
+    const ratio = clamped / Math.max(0.01, sfLiState.zoom);
+    sfLiState.panX = dx - (dx - sfLiState.panX) * ratio;
+    sfLiState.panY = dy - (dy - sfLiState.panY) * ratio;
+  }
+  sfLiState.zoom = clamped;
+  sfLocalInpaint_applyTransform();
+}
+
+function sfLocalInpaint_stepZoom(dir) {
+  const cur = sfLiState.zoom || 1;
+  if (dir > 0) {
+    const next = SF_LOCAL_INPAINT_ZOOM_STEPS.find(z => z > cur + 0.05) || sfLiState.maxZoom;
+    sfLocalInpaint_setZoom(next);
+  } else {
+    let prev = sfLiState.minZoom;
+    for (let i = SF_LOCAL_INPAINT_ZOOM_STEPS.length - 1; i >= 0; i--) {
+      if (SF_LOCAL_INPAINT_ZOOM_STEPS[i] < cur - 0.05) {
+        prev = SF_LOCAL_INPAINT_ZOOM_STEPS[i];
+        break;
+      }
+    }
+    sfLocalInpaint_setZoom(prev);
+  }
+}
+
+function sfLocalInpaint_resetView() {
+  sfLiState.zoom = 1;
+  sfLiState.panX = 0;
+  sfLiState.panY = 0;
+  sfLocalInpaint_applyTransform();
+}
+
 function sfLocalInpaint_initOffscreenMask(w, h) {
-  const off = document.createElement('canvas');
-  off.width = w;
-  off.height = h;
-  const octx = off.getContext('2d', { willReadFrequently: true });
-  octx.fillStyle = '#000000';
-  octx.fillRect(0, 0, w, h);
-  sfLiState.maskOffscreenCanvas = off;
-  sfLiState.maskOffscreenCtx = octx;
+  const canvas = document.getElementById('sfLiMaskCanvas');
+  if (canvas) {
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (ctx) ctx.clearRect(0, 0, w, h);
+    sfLiState.maskOffscreenCanvas = canvas;
+    sfLiState.maskOffscreenCtx = ctx;
+  }
   sfLiState.undoStack = [];
   sfLiState.hasMaskStroke = false;
+  sfLiState.isDrawing = false;
+  sfLiState.drawPointerId = null;
+  sfLiState.isPanning = false;
+  sfLiState.panPointerId = null;
+  sfLiState.isPinching = false;
+  sfLiState.activePointers.clear();
   const undoBtn = document.getElementById('sfLiUndoBtn');
   if (undoBtn) undoBtn.disabled = true;
+  sfLocalInpaint_renderVisibleMask();
 }
 
 function sfLocalInpaint_renderVisibleMask() {
   const vis = document.getElementById('sfLiMaskCanvas');
-  const off = sfLiState.maskOffscreenCanvas;
-  if (!vis || !off) return;
-  const vctx = vis.getContext('2d');
-  vctx.clearRect(0, 0, vis.width, vis.height);
-  if (!sfLiState.maskVisible) return;
-  // Convert pure white mask pixels on offscreen B/W canvas into semi-transparent red overlay
-  const octx = sfLiState.maskOffscreenCtx;
-  const srcData = octx.getImageData(0, 0, off.width, off.height);
-  const outData = vctx.createImageData(vis.width, vis.height);
-  const s = srcData.data;
-  const d = outData.data;
-  for (let i = 0; i < s.length; i += 4) {
-    if (s[i] > 127) {
-      d[i] = 239;
-      d[i + 1] = 68;
-      d[i + 2] = 68;
-      d[i + 3] = 138;
-    }
-  }
-  vctx.putImageData(outData, 0, 0);
+  if (!vis) return;
+  vis.style.opacity = sfLiState.maskVisible ? '0.54' : '0';
 }
 
 function sfLocalInpaint_pushUndo() {
-  const off = sfLiState.maskOffscreenCanvas;
-  const octx = sfLiState.maskOffscreenCtx;
-  if (!off || !octx) return;
+  const canvas = sfLiState.maskOffscreenCanvas || document.getElementById('sfLiMaskCanvas');
+  const ctx = sfLiState.maskOffscreenCtx || (canvas ? canvas.getContext('2d', { willReadFrequently: true }) : null);
+  if (!canvas || !ctx || !canvas.width || !canvas.height) return;
   try {
-    sfLiState.undoStack.push(octx.getImageData(0, 0, off.width, off.height));
+    sfLiState.undoStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
     if (sfLiState.undoStack.length > 20) sfLiState.undoStack.shift();
     const undoBtn = document.getElementById('sfLiUndoBtn');
     if (undoBtn) undoBtn.disabled = sfLiState.undoStack.length === 0;
@@ -64800,10 +65157,10 @@ function sfLocalInpaint_pushUndo() {
 }
 
 function sfLocalInpaint_undo() {
-  const octx = sfLiState.maskOffscreenCtx;
-  if (!octx || sfLiState.undoStack.length === 0) return;
+  const ctx = sfLiState.maskOffscreenCtx;
+  if (!ctx || sfLiState.undoStack.length === 0) return;
   const prev = sfLiState.undoStack.pop();
-  octx.putImageData(prev, 0, 0);
+  ctx.putImageData(prev, 0, 0);
   sfLiState.hasMaskStroke = sfLocalInpaint_checkHasWhitePixels();
   const undoBtn = document.getElementById('sfLiUndoBtn');
   if (undoBtn) undoBtn.disabled = sfLiState.undoStack.length === 0;
@@ -64811,12 +65168,13 @@ function sfLocalInpaint_undo() {
 }
 
 function sfLocalInpaint_clearMask() {
-  const off = sfLiState.maskOffscreenCanvas;
-  const octx = sfLiState.maskOffscreenCtx;
-  if (!off || !octx) return;
-  sfLocalInpaint_pushUndo();
-  octx.fillStyle = '#000000';
-  octx.fillRect(0, 0, off.width, off.height);
+  const canvas = sfLiState.maskOffscreenCanvas || document.getElementById('sfLiMaskCanvas');
+  const ctx = sfLiState.maskOffscreenCtx;
+  if (!canvas || !ctx) return;
+  if (sfLocalInpaint_checkHasWhitePixels()) {
+    sfLocalInpaint_pushUndo();
+  }
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
   sfLiState.hasMaskStroke = false;
   sfLocalInpaint_renderVisibleMask();
 }
@@ -64832,11 +65190,11 @@ function sfLocalInpaint_toggleMaskVisibility() {
 }
 
 function sfLocalInpaint_checkHasWhitePixels() {
-  const off = sfLiState.maskOffscreenCanvas;
-  const octx = sfLiState.maskOffscreenCtx;
-  if (!off || !octx) return false;
-  const data = octx.getImageData(0, 0, off.width, off.height).data;
-  for (let i = 0; i < data.length; i += 16) {
+  const canvas = sfLiState.maskOffscreenCanvas || document.getElementById('sfLiMaskCanvas');
+  const ctx = sfLiState.maskOffscreenCtx;
+  if (!canvas || !ctx || !canvas.width || !canvas.height) return false;
+  const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  for (let i = 3; i < data.length; i += 4) {
     if (data[i] > 127) return true;
   }
   return false;
@@ -64853,63 +65211,181 @@ function sfLocalInpaint_getCanvasPoint(e) {
   };
 }
 
+function sfLocalInpaint_getScaledBrushWidth() {
+  const canvas = document.getElementById('sfLiMaskCanvas');
+  if (!canvas) return sfLiState.brushSize;
+  const rect = canvas.getBoundingClientRect();
+  const displayW = rect && rect.width > 10 ? rect.width : canvas.width;
+  const ratio = canvas.width / displayW;
+  return Math.max(1.5, sfLiState.brushSize * ratio);
+}
+
 function sfLocalInpaint_strokeSegment(x0, y0, x1, y1) {
-  const octx = sfLiState.maskOffscreenCtx;
-  const off = sfLiState.maskOffscreenCanvas;
-  if (!octx || !off) return;
-  const refScale = Math.max(off.width, off.height) / 1024;
-  const radius = Math.max(4, sfLiState.brushSize * refScale);
-  octx.save();
-  octx.strokeStyle = '#FFFFFF';
-  octx.fillStyle = '#FFFFFF';
-  octx.lineWidth = radius;
-  octx.lineCap = 'round';
-  octx.lineJoin = 'round';
-  octx.beginPath();
-  octx.moveTo(x0, y0);
-  octx.lineTo(x1, y1);
-  octx.stroke();
-  octx.beginPath();
-  octx.arc(x1, y1, radius * 0.5, 0, Math.PI * 2);
-  octx.fill();
-  octx.restore();
-  sfLiState.hasMaskStroke = true;
+  const ctx = sfLiState.maskOffscreenCtx;
+  const canvas = sfLiState.maskOffscreenCanvas;
+  if (!ctx || !canvas) return;
+  const width = sfLocalInpaint_getScaledBrushWidth();
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = width;
+  if (sfLiState.tool === 'eraser') {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.strokeStyle = 'rgba(0,0,0,1)';
+    ctx.fillStyle = 'rgba(0,0,0,1)';
+  } else {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.strokeStyle = '#ef4444';
+    ctx.fillStyle = '#ef4444';
+  }
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  ctx.lineTo(x1, y1);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x1, y1, width * 0.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  if (sfLiState.tool !== 'eraser') {
+    sfLiState.hasMaskStroke = true;
+  }
+}
+
+function sfLocalInpaint_cancelAccidentalStrokeForPinch() {
+  if (sfLiState.isDrawing) {
+    sfLiState.isDrawing = false;
+    sfLiState.drawPointerId = null;
+    if (sfLiState.drawMoveCount <= 4 && sfLiState.undoStack.length > 0) {
+      const snap = sfLiState.undoStack.pop();
+      if (snap && sfLiState.maskOffscreenCtx) {
+        sfLiState.maskOffscreenCtx.putImageData(snap, 0, 0);
+      }
+      sfLiState.hasMaskStroke = sfLocalInpaint_checkHasWhitePixels();
+      const undoBtn = document.getElementById('sfLiUndoBtn');
+      if (undoBtn) undoBtn.disabled = sfLiState.undoStack.length === 0;
+    }
+  }
 }
 
 function sfLocalInpaint_bindPointerEvents() {
   if (sfLiState.pointerBound) return;
+  const shell = document.getElementById('sfLiStageOuter');
   const canvas = document.getElementById('sfLiMaskCanvas');
-  if (canvas) {
-    canvas.addEventListener('pointerdown', (e) => {
-      if (sfLiState.busy) return;
+  if (shell && canvas) {
+    const getTwoPointers = () => Array.from(sfLiState.activePointers.values()).slice(0, 2);
+
+    shell.addEventListener('pointerdown', (e) => {
+      if (e.button !== undefined && e.button !== 0 && e.button !== 1 && e.pointerType === 'mouse') return;
       e.preventDefault();
-      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      sfLiState.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { shell.setPointerCapture(e.pointerId); } catch (_) {}
+
+      if (sfLiState.activePointers.size >= 2) {
+        sfLocalInpaint_cancelAccidentalStrokeForPinch();
+        sfLiState.isPanning = false;
+        sfLiState.panPointerId = null;
+        const [p1, p2] = getTwoPointers();
+        sfLiState.isPinching = true;
+        sfLiState.pinchStartDist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+        sfLiState.pinchStartZoom = sfLiState.zoom;
+        sfLiState.pinchStartMid = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+        sfLiState.pinchStartPan = { x: sfLiState.panX, y: sfLiState.panY };
+        return;
+      }
+
+      // Single pointer: Pan tool or middle-click drags canvas
+      if (sfLiState.tool === 'pan' || e.button === 1) {
+        sfLiState.isPanning = true;
+        sfLiState.panPointerId = e.pointerId;
+        sfLiState.panStart = { x: e.clientX, y: e.clientY, panX: sfLiState.panX, panY: sfLiState.panY };
+        canvas.style.cursor = 'grabbing';
+        return;
+      }
+
+      if (sfLiState.busy) return;
+      const rect = canvas.getBoundingClientRect();
+      if (e.clientX < rect.left - 8 || e.clientX > rect.right + 8 || e.clientY < rect.top - 8 || e.clientY > rect.bottom + 8) {
+        return;
+      }
       sfLocalInpaint_pushUndo();
       const pt = sfLocalInpaint_getCanvasPoint(e);
       sfLiState.isDrawing = true;
+      sfLiState.drawPointerId = e.pointerId;
+      sfLiState.drawMoveCount = 0;
       sfLiState.lastX = pt.x;
       sfLiState.lastY = pt.y;
       sfLocalInpaint_strokeSegment(pt.x, pt.y, pt.x, pt.y);
-      sfLocalInpaint_renderVisibleMask();
-    });
-    canvas.addEventListener('pointermove', (e) => {
-      if (!sfLiState.isDrawing || sfLiState.busy) return;
+    }, { passive: false });
+
+    shell.addEventListener('pointermove', (e) => {
+      if (sfLiState.activePointers.has(e.pointerId)) {
+        sfLiState.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+      if (sfLiState.isPinching && sfLiState.activePointers.size >= 2) {
+        e.preventDefault();
+        const [p1, p2] = getTwoPointers();
+        const dist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+        const mid = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+        const nextZoom = Math.max(sfLiState.minZoom, Math.min(sfLiState.maxZoom, sfLiState.pinchStartZoom * (dist / sfLiState.pinchStartDist)));
+        const shellRect = shell.getBoundingClientRect();
+        const cx = shellRect.left + shellRect.width / 2;
+        const cy = shellRect.top + shellRect.height / 2;
+        const startDx = sfLiState.pinchStartMid.x - cx;
+        const startDy = sfLiState.pinchStartMid.y - cy;
+        const ratio = nextZoom / Math.max(0.01, sfLiState.pinchStartZoom);
+        sfLiState.panX = (mid.x - cx) - (startDx - sfLiState.pinchStartPan.x) * ratio;
+        sfLiState.panY = (mid.y - cy) - (startDy - sfLiState.pinchStartPan.y) * ratio;
+        sfLiState.zoom = nextZoom;
+        sfLocalInpaint_applyTransform();
+        return;
+      }
+
+      if (sfLiState.isPanning && e.pointerId === sfLiState.panPointerId && sfLiState.panStart) {
+        e.preventDefault();
+        sfLiState.panX = sfLiState.panStart.panX + (e.clientX - sfLiState.panStart.x);
+        sfLiState.panY = sfLiState.panStart.panY + (e.clientY - sfLiState.panStart.y);
+        sfLocalInpaint_applyTransform();
+        return;
+      }
+
+      if (!sfLiState.isDrawing || e.pointerId !== sfLiState.drawPointerId || sfLiState.busy) return;
       e.preventDefault();
+      sfLiState.drawMoveCount += 1;
       const pt = sfLocalInpaint_getCanvasPoint(e);
       sfLocalInpaint_strokeSegment(sfLiState.lastX, sfLiState.lastY, pt.x, pt.y);
       sfLiState.lastX = pt.x;
       sfLiState.lastY = pt.y;
-      sfLocalInpaint_renderVisibleMask();
-    });
-    const endStroke = (e) => {
-      if (!sfLiState.isDrawing) return;
-      e.preventDefault();
-      sfLiState.isDrawing = false;
-      try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
-      sfLocalInpaint_renderVisibleMask();
+    }, { passive: false });
+
+    const endPointer = (e) => {
+      sfLiState.activePointers.delete(e.pointerId);
+      try { shell.releasePointerCapture(e.pointerId); } catch (_) {}
+      if (sfLiState.isPinching && sfLiState.activePointers.size < 2) {
+        sfLiState.isPinching = false;
+        sfLiState.pinchStartMid = null;
+        sfLiState.pinchStartPan = null;
+      }
+      if (sfLiState.isPanning && e.pointerId === sfLiState.panPointerId) {
+        sfLiState.isPanning = false;
+        sfLiState.panPointerId = null;
+        sfLiState.panStart = null;
+        canvas.style.cursor = sfLiState.tool === 'pan' ? 'grab' : 'crosshair';
+      }
+      if (sfLiState.isDrawing && e.pointerId === sfLiState.drawPointerId) {
+        sfLiState.isDrawing = false;
+        sfLiState.drawPointerId = null;
+        if (sfLiState.tool === 'eraser') {
+          sfLiState.hasMaskStroke = sfLocalInpaint_checkHasWhitePixels();
+        }
+      }
     };
-    canvas.addEventListener('pointerup', endStroke);
-    canvas.addEventListener('pointercancel', endStroke);
+    shell.addEventListener('pointerup', endPointer);
+    shell.addEventListener('pointercancel', endPointer);
+    shell.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.2 : (1 / 1.2);
+      sfLocalInpaint_setZoom(sfLiState.zoom * factor, e.clientX, e.clientY);
+    }, { passive: false });
   }
 
   // Press-and-hold on result image to preview Before
@@ -64932,30 +65408,35 @@ function sfLocalInpaint_bindPointerEvents() {
 }
 
 function sfLocalInpaint_exportBinaryMaskDataUrl() {
-  const off = sfLiState.maskOffscreenCanvas;
-  const octx = sfLiState.maskOffscreenCtx;
-  if (!off || !octx) return '';
-  const nw = sfLiState.naturalWidth || off.width;
-  const nh = sfLiState.naturalHeight || off.height;
+  const canvas = sfLiState.maskOffscreenCanvas || document.getElementById('sfLiMaskCanvas');
+  const ctxSrc = sfLiState.maskOffscreenCtx;
+  if (!canvas || !ctxSrc || !canvas.width || !canvas.height) return '';
+  const nw = sfLiState.naturalWidth || canvas.width;
+  const nh = sfLiState.naturalHeight || canvas.height;
+  // Scale transparent mask canvas to natural image dimensions, then strictly binarize alpha > 127
+  const tmp = document.createElement('canvas');
+  tmp.width = nw;
+  tmp.height = nh;
+  const tctx = tmp.getContext('2d', { willReadFrequently: true });
+  tctx.clearRect(0, 0, nw, nh);
+  tctx.imageSmoothingEnabled = false;
+  tctx.drawImage(canvas, 0, 0, nw, nh);
+  const srcData = tctx.getImageData(0, 0, nw, nh).data;
+
   const out = document.createElement('canvas');
   out.width = nw;
   out.height = nh;
-  const ctx = out.getContext('2d', { willReadFrequently: true });
-  ctx.fillStyle = '#000000';
-  ctx.fillRect(0, 0, nw, nh);
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(off, 0, 0, nw, nh);
-  // Strict binary threshold (#000000 background + pure #FFFFFF mask, alpha 255)
-  const imgData = ctx.getImageData(0, 0, nw, nh);
-  const d = imgData.data;
-  for (let i = 0; i < d.length; i += 4) {
-    const v = d[i] > 127 ? 255 : 0;
+  const octx = out.getContext('2d', { willReadFrequently: true });
+  const outImg = octx.createImageData(nw, nh);
+  const d = outImg.data;
+  for (let i = 0; i < srcData.length; i += 4) {
+    const v = srcData[i + 3] > 127 ? 255 : 0;
     d[i] = v;
     d[i + 1] = v;
     d[i + 2] = v;
     d[i + 3] = 255;
   }
-  ctx.putImageData(imgData, 0, 0);
+  octx.putImageData(outImg, 0, 0);
   return out.toDataURL('image/png');
 }
 
@@ -65083,7 +65564,11 @@ function sfLocalInpaint_open(sourceType = 'studio', galleryScene = null) {
     visBtn.textContent = '👁 マスク表示 ON';
     visBtn.setAttribute('aria-pressed', 'true');
   }
+  sfLocalInpaint_setTool('pen');
+  sfLocalInpaint_resetView();
   sfLocalInpaint_setBrushSize(56);
+  sfLocalInpaint_toggleCustomEditor(false);
+  sfLocalInpaint_renderCustomPresetsUI();
   sfLocalInpaint_syncTrigUI();
   sfLocalInpaint_setStatus('', false);
   sfLocalInpaint_setError('');
@@ -65114,14 +65599,22 @@ function sfLocalInpaint_open(sourceType = 'studio', galleryScene = null) {
       canvas.width = cw;
       canvas.height = ch;
       sfLocalInpaint_initOffscreenMask(cw, ch);
+      sfLocalInpaint_resetView();
       sfLocalInpaint_renderVisibleMask();
     };
     imgEl.src = dataUrl;
   }
 }
 
-function sfLocalInpaint_close() {
-  if (sfLiState.busy) {
+function sfLocalInpaint_close(force = false) {
+  if (!force) {
+    if (sfLocalInpaint_isGenerating()) {
+      if (!window.confirm('現在 Crop & Stitch を生成中です。中断して閉じますか？')) return;
+      sfLocalInpaint_cancel();
+    } else if (sfLocalInpaint_hasUnsavedResult()) {
+      if (!window.confirm('生成した画像はまだ保存されていません。このまま閉じますか？')) return;
+    }
+  } else if (sfLocalInpaint_isGenerating()) {
     sfLocalInpaint_cancel();
   }
   const modal = document.getElementById('sfLocalInpaintModal');
@@ -65790,11 +66283,18 @@ async function sfLocalInpaint_saveToGallery() {
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     const m = document.getElementById('sfLocalInpaintModal');
-    if (m && m.classList.contains('open') && !sfLiState.busy) {
-      sfLocalInpaint_close();
+    if (m && m.classList.contains('open')) {
+      if (sfLocalInpaint_isGenerating() || sfLocalInpaint_hasUnsavedResult()) return;
+      sfLocalInpaint_close(true);
     }
   }
 });
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => sfLocalInpaint_renderCustomPresetsUI());
+} else {
+  sfLocalInpaint_renderCustomPresetsUI();
+}
 
 </script>
 </body>
