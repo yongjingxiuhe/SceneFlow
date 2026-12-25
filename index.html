@@ -17576,77 +17576,83 @@ button.runpod-lora1-trig-status {
     </div>
 
     <!-- Local-Pass-Only Sampler & LoRA Settings -->
-    <div style="margin-bottom:10px; padding:9px; border-radius:8px; background:rgba(15,23,42,0.45); border:1px solid rgba(148,163,184,0.16);">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
-        <span style="font-size:0.75rem; font-weight:700; color:#e2e8f0;">Crop &amp; Stitch パラメータ</span>
-        <span style="font-size:0.67rem; font-weight:700; color:#fbbf24; background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.35); border-radius:999px; padding:2px 8px;">🔒 3段LoRA・PuLID 自動OFF</span>
+    <div class="param-lock-box is-locked" data-param-lock-panel="local-inpaint-runpod" onclick="unlockSettingsParamPanel(this, event)" style="margin-bottom:10px; padding:9px; border-radius:8px; background:rgba(15,23,42,0.45); border:1px solid rgba(148,163,184,0.16);">
+      <div class="param-lock-bar" style="margin-bottom:6px;">
+        <span class="param-lock-badge">🔒 ロック中（タップして編集）</span>
+        <button type="button" class="btn btn-outline btn-xs param-lock-toggle" onclick="toggleSettingsParamLock(this, event)">編集する</button>
       </div>
+      <div class="param-lock-body">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+          <span style="font-size:0.75rem; font-weight:700; color:#e2e8f0;">Crop &amp; Stitch パラメータ</span>
+          <span style="font-size:0.67rem; font-weight:700; color:#fbbf24; background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.35); border-radius:999px; padding:2px 8px;">🔒 3段LoRA・PuLID 自動OFF</span>
+        </div>
 
-      <!-- Denoise -->
-      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-        <span style="font-size:0.72rem; color:#cbd5e1; min-width:54px;">Denoise</span>
-        <input type="range" id="sfLiDenoiseRange" min="0.30" max="0.85" step="0.05" value="0.55" oninput="sfLocalInpaint_syncNum('denoise', this.value)" style="flex:1;">
-        <input type="number" id="sfLiDenoiseInput" class="form-input" min="0.30" max="0.85" step="0.05" value="0.55" oninput="sfLocalInpaint_syncNum('denoise', this.value)" style="width:66px; padding:4px 6px; font-size:0.76rem; text-align:center;">
-      </div>
+        <!-- Denoise -->
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+          <span style="font-size:0.72rem; color:#cbd5e1; min-width:54px;">Denoise</span>
+          <input type="range" id="sfLiDenoiseRange" min="0.30" max="0.85" step="0.05" value="0.55" oninput="sfLocalInpaint_syncNum('denoise', this.value)" style="flex:1;">
+          <input type="number" id="sfLiDenoiseInput" class="form-input" min="0.30" max="0.85" step="0.05" value="0.55" oninput="sfLocalInpaint_syncNum('denoise', this.value)" style="width:66px; padding:4px 6px; font-size:0.76rem; text-align:center;">
+        </div>
 
-      <!-- Guidance & Steps -->
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-        <div style="display:flex; align-items:center; gap:6px;">
-          <label for="sfLiGuidanceInput" style="font-size:0.72rem; color:#cbd5e1; white-space:nowrap;">Guidance</label>
-          <input type="number" id="sfLiGuidanceInput" class="form-input" min="1.0" max="5.0" step="0.1" value="2.2" oninput="sfLocalInpaint_syncNum('guidance', this.value)" style="width:100%; padding:4px 6px; font-size:0.76rem; text-align:center;">
+        <!-- Guidance & Steps -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <label for="sfLiGuidanceInput" style="font-size:0.72rem; color:#cbd5e1; white-space:nowrap;">Guidance</label>
+            <input type="number" id="sfLiGuidanceInput" class="form-input" min="1.0" max="5.0" step="0.1" value="2.2" oninput="sfLocalInpaint_syncNum('guidance', this.value)" style="width:100%; padding:4px 6px; font-size:0.76rem; text-align:center;">
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <label for="sfLiStepsInput" style="font-size:0.72rem; color:#cbd5e1; white-space:nowrap;">Steps</label>
+            <input type="number" id="sfLiStepsInput" class="form-input" min="10" max="50" step="1" value="28" oninput="sfLocalInpaint_syncNum('steps', this.value)" style="width:100%; padding:4px 6px; font-size:0.76rem; text-align:center;">
+          </div>
         </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <label for="sfLiStepsInput" style="font-size:0.72rem; color:#cbd5e1; white-space:nowrap;">Steps</label>
-          <input type="number" id="sfLiStepsInput" class="form-input" min="10" max="50" step="1" value="28" oninput="sfLocalInpaint_syncNum('steps', this.value)" style="width:100%; padding:4px 6px; font-size:0.76rem; text-align:center;">
-        </div>
-      </div>
 
-      <!-- Stage 1 LoRA (Local-only) -->
-      <div style="padding:7px 8px; border-radius:7px; background:rgba(2,6,23,0.45); border:1px solid rgba(148,163,184,0.14); margin-bottom:6px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
-          <span style="font-size:0.72rem; font-weight:700; color:#e2e8f0;">1段目 LoRA <small style="opacity:.7; font-weight:400;">(NSFW MASTER)</small></span>
-          <span style="font-size:0.65rem; color:var(--text-muted);">flux_base_660169.safetensors</span>
+        <!-- Stage 1 LoRA (Local-only) -->
+        <div style="padding:7px 8px; border-radius:7px; background:rgba(2,6,23,0.45); border:1px solid rgba(148,163,184,0.14); margin-bottom:6px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:700; color:#e2e8f0;">1段目 LoRA <small style="opacity:.7; font-weight:400;">(NSFW MASTER)</small></span>
+            <span style="font-size:0.65rem; color:var(--text-muted);">flux_base_660169.safetensors</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <input type="range" id="sfLiLora1Range" min="0" max="2" step="0.01" value="0.50" oninput="sfLocalInpaint_syncNum('lora1', this.value)" style="flex:1;">
+            <input type="number" id="sfLiLora1Input" class="form-input" min="0" max="2" step="0.01" value="0.50" oninput="sfLocalInpaint_syncNum('lora1', this.value)" style="width:64px; padding:4px 6px; font-size:0.76rem; text-align:center;">
+          </div>
+          <div class="runpod-lora1-trig-row">
+            <label class="runpod-lora1-trig-label">
+              <input type="checkbox" id="sfLiLora1TrigToggle" onchange="sfLocalInpaint_toggleTrig(1, this.checked)">
+              <span>1段LoRA NSFW</span>
+            </label>
+            <button type="button" id="sfLiLora1TrigStatus" class="runpod-lora1-trig-status is-off" onclick="sfLocalInpaint_toggleTrig(1, !sfLiState.lora1Trig)" aria-pressed="false">NSFW OFF</button>
+          </div>
         </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <input type="range" id="sfLiLora1Range" min="0" max="1.5" step="0.05" value="0.50" oninput="sfLocalInpaint_syncNum('lora1', this.value)" style="flex:1;">
-          <input type="number" id="sfLiLora1Input" class="form-input" min="0" max="1.5" step="0.05" value="0.50" oninput="sfLocalInpaint_syncNum('lora1', this.value)" style="width:64px; padding:4px 6px; font-size:0.76rem; text-align:center;">
+
+        <!-- Stage 2 LoRA (Local-only) -->
+        <div style="padding:7px 8px; border-radius:7px; background:rgba(2,6,23,0.45); border:1px solid rgba(148,163,184,0.14); margin-bottom:8px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:700; color:#e2e8f0;">2段目 LoRA <small style="opacity:.7; font-weight:400;">(aidmaNSFWunlock v0.2)</small></span>
+            <span style="font-size:0.65rem; color:var(--text-muted);">aidma_nsfw_unlock_780667.safetensors</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <input type="range" id="sfLiLora2Range" min="0" max="2" step="0.01" value="0.50" oninput="sfLocalInpaint_syncNum('lora2', this.value)" style="flex:1;">
+            <input type="number" id="sfLiLora2Input" class="form-input" min="0" max="2" step="0.01" value="0.50" oninput="sfLocalInpaint_syncNum('lora2', this.value)" style="width:64px; padding:4px 6px; font-size:0.76rem; text-align:center;">
+          </div>
+          <div class="runpod-lora1-trig-row">
+            <label class="runpod-lora1-trig-label">
+              <input type="checkbox" id="sfLiLora2TrigToggle" checked onchange="sfLocalInpaint_toggleTrig(2, this.checked)">
+              <span>2段トリガー</span>
+            </label>
+            <button type="button" id="sfLiLora2TrigStatus" class="runpod-lora1-trig-status" onclick="sfLocalInpaint_toggleTrig(2, !sfLiState.lora2Trig)" aria-pressed="true">T2 ON</button>
+          </div>
         </div>
-        <div class="runpod-lora1-trig-row">
-          <label class="runpod-lora1-trig-label">
-            <input type="checkbox" id="sfLiLora1TrigToggle" onchange="sfLocalInpaint_toggleTrig(1, this.checked)">
-            <span>1段LoRA NSFW</span>
+
+        <!-- Local Seed (Isolated from main Seed lock) -->
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <label style="display:flex; align-items:center; gap:5px; font-size:0.72rem; color:#cbd5e1; cursor:pointer; white-space:nowrap;">
+            <input type="checkbox" id="sfLiSeedLockToggle" onchange="sfLocalInpaint_toggleSeedLock(this.checked)">
+            <span>🔒 Seed固定</span>
           </label>
-          <button type="button" id="sfLiLora1TrigStatus" class="runpod-lora1-trig-status is-off" onclick="sfLocalInpaint_toggleTrig(1, !sfLiState.lora1Trig)" aria-pressed="false">NSFW OFF</button>
+          <input type="number" id="sfLiSeedInput" class="form-input" placeholder="毎回ランダム" oninput="sfLocalInpaint_onSeedInput(this.value)" style="flex:1; min-width:120px; padding:4px 8px; font-size:0.75rem;">
+          <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_randomizeSeed()">🎲 ランダム</button>
         </div>
-      </div>
-
-      <!-- Stage 2 LoRA (Local-only) -->
-      <div style="padding:7px 8px; border-radius:7px; background:rgba(2,6,23,0.45); border:1px solid rgba(148,163,184,0.14); margin-bottom:8px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
-          <span style="font-size:0.72rem; font-weight:700; color:#e2e8f0;">2段目 LoRA <small style="opacity:.7; font-weight:400;">(aidmaNSFWunlock v0.2)</small></span>
-          <span style="font-size:0.65rem; color:var(--text-muted);">aidma_nsfw_unlock_780667.safetensors</span>
-        </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <input type="range" id="sfLiLora2Range" min="0" max="1.5" step="0.05" value="0.50" oninput="sfLocalInpaint_syncNum('lora2', this.value)" style="flex:1;">
-          <input type="number" id="sfLiLora2Input" class="form-input" min="0" max="1.5" step="0.05" value="0.50" oninput="sfLocalInpaint_syncNum('lora2', this.value)" style="width:64px; padding:4px 6px; font-size:0.76rem; text-align:center;">
-        </div>
-        <div class="runpod-lora1-trig-row">
-          <label class="runpod-lora1-trig-label">
-            <input type="checkbox" id="sfLiLora2TrigToggle" checked onchange="sfLocalInpaint_toggleTrig(2, this.checked)">
-            <span>2段トリガー</span>
-          </label>
-          <button type="button" id="sfLiLora2TrigStatus" class="runpod-lora1-trig-status" onclick="sfLocalInpaint_toggleTrig(2, !sfLiState.lora2Trig)" aria-pressed="true">T2 ON</button>
-        </div>
-      </div>
-
-      <!-- Local Seed (Isolated from main Seed lock) -->
-      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <label style="display:flex; align-items:center; gap:5px; font-size:0.72rem; color:#cbd5e1; cursor:pointer; white-space:nowrap;">
-          <input type="checkbox" id="sfLiSeedLockToggle" onchange="sfLocalInpaint_toggleSeedLock(this.checked)">
-          <span>🔒 Seed固定</span>
-        </label>
-        <input type="number" id="sfLiSeedInput" class="form-input" placeholder="毎回ランダム" oninput="sfLocalInpaint_onSeedInput(this.value)" style="flex:1; min-width:120px; padding:4px 8px; font-size:0.75rem;">
-        <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_randomizeSeed()">🎲 ランダム</button>
       </div>
     </div>
 
@@ -17681,7 +17687,7 @@ button.runpod-lora1-trig-status {
 
     <!-- Status & Primary Action Row (Single Cancel Button) -->
     <div id="sfLiStatusBox" style="display:none; font-size:0.74rem; color:#93c5fd; background:rgba(30,58,138,0.28); border:1px solid rgba(96,165,250,0.35); border-radius:8px; padding:7px 10px; margin-bottom:8px; line-height:1.45;"></div>
-    <div id="sfLiErrorBox" style="display:none; font-size:0.74rem; color:#fca5a5; background:rgba(127,29,29,0.32); border:1px solid rgba(248,113,113,0.4); border-radius:8px; padding:7px 10px; margin-bottom:8px; line-height:1.45;"></div>
+    <div id="sfLiErrorBox" style="display:none; font-size:0.74rem; color:#fca5a5; background:rgba(127,29,29,0.32); border:1px solid rgba(248,113,113,0.4); border-radius:8px; padding:7px 10px; margin-bottom:8px; line-height:1.45; white-space:pre-line;"></div>
 
     <div style="display:flex; gap:8px; margin-bottom:10px;">
       <button type="button" id="sfLiRunBtn" class="btn btn-primary" onclick="sfLocalInpaint_run(false)" style="flex:1;">🚀 Crop &amp; Stitch 実行</button>
@@ -43406,7 +43412,13 @@ const MOBILE_GUARDED_SLIDER_IDS = [
   'beauty_faceSizeSlider',
   'beauty_faceFeatherSlider',
   'tweakStrengthSlider',
-  'inpaintStrengthSlider'
+  'inpaintStrengthSlider',
+  'sfLiBrushRange',
+  'sfLiDenoiseRange',
+  'sfLiLora1Range',
+  'sfLiLora2Range',
+  'sfLiExpandRange',
+  'sfLiBlendRange'
 ];
 
 function initMobileSliderScrollGuards() {
@@ -64671,14 +64683,18 @@ function sfLocalInpaint_syncNum(key, val) {
   } else if (key === 'steps') {
     sfLiState.steps = Math.max(10, Math.min(50, Math.round(Number(val) || 28)));
   } else if (key === 'lora1') {
-    sfLiState.lora1 = sfLocalInpaint_clamp(val, 0, 1.5, 0.50, 2);
+    sfLiState.lora1 = (typeof clampLoraStrength === 'function')
+      ? clampLoraStrength(val, 0.50)
+      : sfLocalInpaint_clamp(val, 0, 2.0, 0.50, 2);
     const r = document.getElementById('sfLiLora1Range');
     const n = document.getElementById('sfLiLora1Input');
     if (r) r.value = sfLiState.lora1.toFixed(2);
     if (n && document.activeElement !== n) n.value = sfLiState.lora1.toFixed(2);
     sfLocalInpaint_syncTrigUI();
   } else if (key === 'lora2') {
-    sfLiState.lora2 = sfLocalInpaint_clamp(val, 0, 1.5, 0.50, 2);
+    sfLiState.lora2 = (typeof clampLoraStrength === 'function')
+      ? clampLoraStrength(val, 0.50)
+      : sfLocalInpaint_clamp(val, 0, 2.0, 0.50, 2);
     const r = document.getElementById('sfLiLora2Range');
     const n = document.getElementById('sfLiLora2Input');
     if (r) r.value = sfLiState.lora2.toFixed(2);
@@ -65078,6 +65094,9 @@ function sfLocalInpaint_open(sourceType = 'studio', galleryScene = null) {
   const modal = document.getElementById('sfLocalInpaintModal');
   if (modal) modal.classList.add('open');
   if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+  if (typeof initMobileSliderScrollGuards === 'function') initMobileSliderScrollGuards();
+  if (typeof clearActiveEditorSlider === 'function') clearActiveEditorSlider();
+  if (typeof setSettingsParamPanelLocked === 'function') setSettingsParamPanelLocked('local-inpaint-runpod', true);
   sfLocalInpaint_bindPointerEvents();
 
   const imgEl = document.getElementById('sfLiSourceImg');
@@ -65195,18 +65214,98 @@ function sfLocalInpaint_resolveCropOutputIndices(cropInfo) {
   };
 }
 
+function sfLocalInpaint_resolveObjectInfoChoice(nodeInfo, inputKey, preferredName, fallbackName) {
+  const req = (nodeInfo && nodeInfo.input && nodeInfo.input.required) ? nodeInfo.input.required : null;
+  const spec = (req && Array.isArray(req[inputKey])) ? req[inputKey] : null;
+  const rawList = (spec && Array.isArray(spec[0])) ? spec[0] : [];
+  const candidates = rawList.filter(v => typeof v === 'string' && v.trim().length > 0);
+
+  const desired = String(preferredName || '').trim();
+  const fallback = String(fallbackName || '').trim();
+
+  if (candidates.length > 0) {
+    const baseOf = (s) => String(s || '').replace(/\\/g, '/').split('/').pop().toLowerCase();
+    const matchTarget = (target) => {
+      if (!target) return '';
+      const exact = candidates.find(c => c === target);
+      if (exact) return exact;
+      const normTarget = target.replace(/\\/g, '/');
+      const suffix = candidates.find(c => {
+        const nc = c.replace(/\\/g, '/');
+        return nc === normTarget || nc.endsWith('/' + normTarget);
+      });
+      if (suffix) return suffix;
+      const targetBase = baseOf(target);
+      if (targetBase) {
+        const byBase = candidates.find(c => baseOf(c) === targetBase);
+        if (byBase) return byBase;
+      }
+      return '';
+    };
+    const hit = matchTarget(desired) || (fallback && fallback !== desired ? matchTarget(fallback) : '');
+    return hit || candidates[0];
+  }
+  return desired || fallback;
+}
+
+function sfLocalInpaint_formatComfyError(err) {
+  const baseMsg = (err && err.message) ? String(err.message).trim() : String(err || '不明なエラー');
+  let parsed = null;
+  if (err && typeof err.rawResponse === 'string' && err.rawResponse.trim().startsWith('{')) {
+    try { parsed = JSON.parse(err.rawResponse); } catch (_) { parsed = null; }
+  }
+  const nodeErrors = (err && err.node_errors && typeof err.node_errors === 'object')
+    ? err.node_errors
+    : ((parsed && parsed.node_errors && typeof parsed.node_errors === 'object') ? parsed.node_errors : null);
+
+  const details = [];
+  if (nodeErrors) {
+    const entries = Object.entries(nodeErrors);
+    for (let i = 0; i < entries.length && details.length < 3; i++) {
+      const [nodeId, nodeEntry] = entries[i];
+      const classType = (nodeEntry && nodeEntry.class_type) ? String(nodeEntry.class_type) : `Node ${nodeId}`;
+      const errs = Array.isArray(nodeEntry && nodeEntry.errors) ? nodeEntry.errors : [];
+      if (errs.length > 0) {
+        for (let j = 0; j < errs.length && details.length < 3; j++) {
+          const item = errs[j] || {};
+          const head = String(item.message || item.type || 'Validation error').trim();
+          const sub = item.details ? String(item.details).trim() : '';
+          let reason = sub ? `${head}: ${sub}` : head;
+          if (reason.length > 220) reason = reason.slice(0, 217) + '…';
+          details.push(`• ${classType}: ${reason}`);
+        }
+      } else if (nodeEntry) {
+        let reason = typeof nodeEntry === 'string' ? nodeEntry : JSON.stringify(nodeEntry);
+        if (reason.length > 220) reason = reason.slice(0, 217) + '…';
+        details.push(`• ${classType}: ${reason}`);
+      }
+    }
+  }
+  if (details.length > 0) {
+    return `${baseMsg}\n${details.join('\n')}`;
+  }
+  const extraDetail = parsed && parsed.error && parsed.error.details ? String(parsed.error.details).trim() : '';
+  if (extraDetail && !baseMsg.includes(extraDetail)) {
+    return `${baseMsg}\n• ${extraDetail.slice(0, 220)}`;
+  }
+  return baseMsg;
+}
+
 async function sfLocalInpaint_detectCropStitchCaps(podBaseUrl, signal = null) {
   const norm = (typeof normalizeRunPodPodUrl === 'function') ? normalizeRunPodPodUrl(podBaseUrl || '') : String(podBaseUrl || '').replace(/\/+$/, '');
   const now = Date.now();
   if (sfLiState.capsCache.podBaseUrl === norm && sfLiState.capsCache.caps && (now - sfLiState.capsCache.checkedAt) < 120000) {
     return sfLiState.capsCache.caps;
   }
-  const [cropImpRes, cropLegRes, stitchImpRes, stitchLegRes, diffRes] = await Promise.all([
+  const [cropImpRes, cropLegRes, stitchImpRes, stitchLegRes, diffRes, unetRes, dualClipRes, vaeRes] = await Promise.all([
     safeFetchJson(`${norm}/object_info/InpaintCropImproved`, { method: 'GET', signal }, 'runpod', 9000).catch(() => null),
     safeFetchJson(`${norm}/object_info/InpaintCrop`, { method: 'GET', signal }, 'runpod', 9000).catch(() => null),
     safeFetchJson(`${norm}/object_info/InpaintStitchImproved`, { method: 'GET', signal }, 'runpod', 9000).catch(() => null),
     safeFetchJson(`${norm}/object_info/InpaintStitch`, { method: 'GET', signal }, 'runpod', 9000).catch(() => null),
-    safeFetchJson(`${norm}/object_info/DifferentialDiffusion`, { method: 'GET', signal }, 'runpod', 8000).catch(() => null)
+    safeFetchJson(`${norm}/object_info/DifferentialDiffusion`, { method: 'GET', signal }, 'runpod', 8000).catch(() => null),
+    safeFetchJson(`${norm}/object_info/UNETLoader`, { method: 'GET', signal }, 'runpod', 8000).catch(() => null),
+    safeFetchJson(`${norm}/object_info/DualCLIPLoader`, { method: 'GET', signal }, 'runpod', 8000).catch(() => null),
+    safeFetchJson(`${norm}/object_info/VAELoader`, { method: 'GET', signal }, 'runpod', 8000).catch(() => null)
   ]);
 
   const cropClass = (cropImpRes && cropImpRes.InpaintCropImproved)
@@ -65224,6 +65323,9 @@ async function sfLocalInpaint_detectCropStitchCaps(podBaseUrl, signal = null) {
     : (stitchClass === 'InpaintStitch' ? stitchLegRes.InpaintStitch : null);
 
   const hasDifferentialDiffusion = !!(diffRes && diffRes.DifferentialDiffusion && diffRes.DifferentialDiffusion.input && diffRes.DifferentialDiffusion.input.required && diffRes.DifferentialDiffusion.input.required.model);
+  const unetInfo = (unetRes && unetRes.UNETLoader) ? unetRes.UNETLoader : null;
+  const dualClipInfo = (dualClipRes && dualClipRes.DualCLIPLoader) ? dualClipRes.DualCLIPLoader : null;
+  const vaeInfo = (vaeRes && vaeRes.VAELoader) ? vaeRes.VAELoader : null;
 
   const caps = {
     supported: !!(cropClass && stitchClass),
@@ -65231,7 +65333,10 @@ async function sfLocalInpaint_detectCropStitchCaps(podBaseUrl, signal = null) {
     cropInfo,
     stitchClass,
     stitchInfo,
-    hasDifferentialDiffusion
+    hasDifferentialDiffusion,
+    unetInfo,
+    dualClipInfo,
+    vaeInfo
   };
   if (caps.supported) {
     sfLiState.capsCache = { podBaseUrl: norm, checkedAt: now, caps };
@@ -65260,12 +65365,49 @@ function sfLocalInpaint_buildWorkflow(params) {
     ? RUNPOD_COMFY_STACK
     : {
         unet: 'flux1-dev-fp8.safetensors',
-        clipL: 'clip_l.safetensors',
-        t5: 't5xxl_fp8_e4m3fn.safetensors',
+        clip1: 'clip_l.safetensors',
+        clip2: 't5xxl_fp8_e4m3fn.safetensors',
+        clipType: 'flux',
         vae: 'ae.safetensors',
         loras: ['flux_base_660169.safetensors', 'aidma_nsfw_unlock_780667.safetensors', 'dynamic_elegance_floor_2670754.safetensors']
       };
-  const unetName = (typeof appState !== 'undefined' && appState.runpodModelId) ? appState.runpodModelId : stack.unet;
+  const rawModelId = (typeof appState !== 'undefined' && appState.runpodModelId)
+    ? String(appState.runpodModelId).trim()
+    : '';
+  const defaultUnet = String(stack.unet || 'flux1-dev-fp8.safetensors').trim();
+  const preferredUnet = (rawModelId && /\.(safetensors|gguf)$/i.test(rawModelId))
+    ? rawModelId
+    : defaultUnet;
+  const unetName = sfLocalInpaint_resolveObjectInfoChoice(
+    caps && caps.unetInfo,
+    'unet_name',
+    preferredUnet,
+    defaultUnet
+  );
+  const clipName1 = sfLocalInpaint_resolveObjectInfoChoice(
+    caps && caps.dualClipInfo,
+    'clip_name1',
+    String(stack.clip1 || 'clip_l.safetensors').trim(),
+    'clip_l.safetensors'
+  );
+  const clipName2 = sfLocalInpaint_resolveObjectInfoChoice(
+    caps && caps.dualClipInfo,
+    'clip_name2',
+    String(stack.clip2 || 't5xxl_fp8_e4m3fn.safetensors').trim(),
+    't5xxl_fp8_e4m3fn.safetensors'
+  );
+  const clipType = sfLocalInpaint_resolveObjectInfoChoice(
+    caps && caps.dualClipInfo,
+    'type',
+    String(stack.clipType || 'flux').trim(),
+    'flux'
+  );
+  const vaeName = sfLocalInpaint_resolveObjectInfoChoice(
+    caps && caps.vaeInfo,
+    'vae_name',
+    String(stack.vae || 'ae.safetensors').trim(),
+    'ae.safetensors'
+  );
   const cropClass = (caps && caps.cropClass) || 'InpaintCropImproved';
   const cropInfo = (caps && caps.cropInfo) || null;
   const stitchClass = (caps && caps.stitchClass) || 'InpaintStitchImproved';
@@ -65307,11 +65449,11 @@ function sfLocalInpaint_buildWorkflow(params) {
     },
     '2': {
       class_type: 'DualCLIPLoader',
-      inputs: { clip_name1: stack.clipL, clip_name2: stack.t5, type: 'flux' }
+      inputs: { clip_name1: clipName1, clip_name2: clipName2, type: clipType }
     },
     '3': {
       class_type: 'VAELoader',
-      inputs: { vae_name: stack.vae }
+      inputs: { vae_name: vaeName }
     },
     '4': {
       class_type: 'LoadImage',
@@ -65458,8 +65600,12 @@ async function sfLocalInpaint_run(forceReroll = false) {
   }
 
   const rawPrompt = (document.getElementById('sfLiPromptInput')?.value || '').trim();
-  const l1 = sfLocalInpaint_clamp(document.getElementById('sfLiLora1Input')?.value, 0, 1.5, sfLiState.lora1, 2);
-  const l2 = sfLocalInpaint_clamp(document.getElementById('sfLiLora2Input')?.value, 0, 1.5, sfLiState.lora2, 2);
+  const l1 = (typeof clampLoraStrength === 'function')
+    ? clampLoraStrength(document.getElementById('sfLiLora1Input')?.value, sfLiState.lora1)
+    : sfLocalInpaint_clamp(document.getElementById('sfLiLora1Input')?.value, 0, 2.0, sfLiState.lora1, 2);
+  const l2 = (typeof clampLoraStrength === 'function')
+    ? clampLoraStrength(document.getElementById('sfLiLora2Input')?.value, sfLiState.lora2)
+    : sfLocalInpaint_clamp(document.getElementById('sfLiLora2Input')?.value, 0, 2.0, sfLiState.lora2, 2);
   const denoise = sfLocalInpaint_clamp(document.getElementById('sfLiDenoiseInput')?.value, 0.30, 0.85, sfLiState.denoise, 2);
   const guidance = sfLocalInpaint_clamp(document.getElementById('sfLiGuidanceInput')?.value, 1.0, 5.0, sfLiState.guidance, 1);
   const steps = Math.max(10, Math.min(50, Math.round(Number(document.getElementById('sfLiStepsInput')?.value) || sfLiState.steps || 28)));
@@ -65578,7 +65724,7 @@ async function sfLocalInpaint_run(forceReroll = false) {
       sfLocalInpaint_setStatus('Crop & Stitch をキャンセルしました。', true);
     } else {
       console.error('Local Inpaint error:', err);
-      sfLocalInpaint_setError(err && err.message ? err.message : String(err));
+      sfLocalInpaint_setError(sfLocalInpaint_formatComfyError(err));
       sfLocalInpaint_setStatus('', false);
     }
   } finally {
