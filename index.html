@@ -17535,8 +17535,9 @@ button.runpod-lora1-trig-status {
       <button type="button" class="modal-close-btn" onclick="sfLocalInpaint_close()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
 
-    <div style="font-size:0.72rem; color:var(--text-muted); line-height:1.45; margin-bottom:8px; padding:7px 9px; border-radius:8px; background:rgba(15,23,42,0.55); border:1px solid rgba(148,163,184,0.18);">
-      赤く塗った範囲周辺だけを切り出して高解像度再描画し、元画像へシームレスに貼り戻します（顔・上半身・背景は変更しません）。2本指ピンチで最大800%拡大・移動できます。
+    <div class="dismissible-tip" data-tip-id="tip_local_inpaint_guide" style="font-size:0.72rem; color:var(--text-muted); line-height:1.45; margin-bottom:8px; padding:7px 9px; border-radius:8px; background:rgba(15,23,42,0.55); border:1px solid rgba(148,163,184,0.18); align-items:flex-start;">
+      <span class="dismissible-tip-text">赤く塗った範囲周辺だけを切り出して高解像度再描画し、元画像へシームレスに貼り戻します（顔・上半身・背景は変更しません）。2本指ピンチで最大800%拡大・移動できます。</span>
+      <button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_local_inpaint_guide')">×</button>
     </div>
 
     <!-- Canvas Zoom Controls (Parity with Inpaint: 100% - 800%) -->
@@ -17602,7 +17603,7 @@ button.runpod-lora1-trig-status {
         <button type="button" id="sfLiCustomPresetBtn3" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_onCustomPresetClick(3)" style="flex:0 0 auto; white-space:nowrap; opacity:0.55; border-style:dashed;">カスタム4</button>
         <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_clearPrompt()" style="flex:0 0 auto; white-space:nowrap;">クリア</button>
       </div>
-      <textarea id="sfLiPromptInput" class="form-input" rows="2" style="width:100%; font-size:0.76rem; line-height:1.45; resize:vertical;"></textarea>
+      <textarea id="sfLiPromptInput" class="form-input" rows="2" oninput="sfLocalInpaint_onPromptInput(this.value)" onchange="sfLocalInpaint_onPromptInput(this.value)" style="width:100%; font-size:0.76rem; line-height:1.45; resize:vertical;"></textarea>
 
       <!-- Inline Custom Prompt Slot Save/Edit Panel -->
       <div id="sfLiCustomEditorPanel" style="display:none; margin-top:8px; padding:8px 9px; border-radius:8px; background:rgba(2,6,23,0.58); border:1px solid rgba(56,189,248,0.32);">
@@ -17643,9 +17644,9 @@ button.runpod-lora1-trig-status {
         <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
           <span style="font-size:0.72rem; color:#cbd5e1; min-width:54px;">Denoise</span>
           <div style="flex:1; min-width:0; display:flex; align-items:center; padding:3px 6px; box-sizing:border-box;">
-            <input type="range" id="sfLiDenoiseRange" min="0.30" max="0.85" step="0.05" value="0.55" oninput="sfLocalInpaint_syncNum('denoise', this.value)" style="width:100%; min-width:0; margin:0;">
+            <input type="range" id="sfLiDenoiseRange" min="0.30" max="0.85" step="0.05" value="0.85" oninput="sfLocalInpaint_syncNum('denoise', this.value)" style="width:100%; min-width:0; margin:0;">
           </div>
-          <input type="number" id="sfLiDenoiseInput" class="form-input" min="0.30" max="0.85" step="0.05" value="0.55" oninput="sfLocalInpaint_syncNum('denoise', this.value)" style="width:66px; padding:4px 6px; font-size:0.76rem; text-align:center;">
+          <input type="number" id="sfLiDenoiseInput" class="form-input" min="0.30" max="0.85" step="0.05" value="0.85" oninput="sfLocalInpaint_syncNum('denoise', this.value)" style="width:66px; padding:4px 6px; font-size:0.76rem; text-align:center;">
         </div>
 
         <!-- Guidance & Steps -->
@@ -22113,6 +22114,9 @@ async function recoverMediaAfterResume() {
       updateStudioButtons();
     } else {
       await restoreDraftSessionIfAvailable();
+    }
+    if (typeof sfLocalInpaint_recoverAfterResume === 'function') {
+      sfLocalInpaint_recoverAfterResume();
     }
   } catch (e) {
     console.warn('Resume recovery failed:', e);
@@ -39137,6 +39141,7 @@ function exportBackupJson() {
       : '',
     beautyPresets: typeof beauty_loadCustomPresets === 'function' ? beauty_loadCustomPresets() : [],
     localInpaintCustomPresets: typeof sfLocalInpaint_loadCustomPresets === 'function' ? sfLocalInpaint_loadCustomPresets() : [],
+    localInpaintSettings: typeof sfLocalInpaint_loadSettings === 'function' ? sfLocalInpaint_loadSettings() : null,
     myStyles: appState.myStyles || [],
     builtinStyleRefs: Object.values(appState.builtinStyleSamples || {}),
     photobookFolders: appState.photobookFolders || [],
@@ -39439,6 +39444,9 @@ async function importBackupJson(event) {
     if (Array.isArray(data.localInpaintCustomPresets) && typeof sfLocalInpaint_saveCustomPresets === 'function') {
       sfLocalInpaint_saveCustomPresets(data.localInpaintCustomPresets);
     }
+    if (data.localInpaintSettings && typeof data.localInpaintSettings === 'object' && typeof sfLocalInpaint_saveSettings === 'function') {
+      sfLocalInpaint_saveSettings(data.localInpaintSettings);
+    }
 
     // Clear stale studio & 2x2 drafts so restored state never collides with old drafts
     await dbDeleteDraft(STUDIO_DRAFT_ID);
@@ -39460,6 +39468,7 @@ async function importBackupJson(event) {
     if (typeof myChar_refreshAllUI === 'function') myChar_refreshAllUI();
     if (typeof beauty_renderPresets === 'function') beauty_renderPresets();
     if (typeof sfLocalInpaint_renderCustomPresetsUI === 'function') sfLocalInpaint_renderCustomPresetsUI();
+    if (typeof sfLocalInpaint_applySettingsToUI === 'function') sfLocalInpaint_applySettingsToUI();
     renderMySubjects();
     renderStudioStyleKitBar();
     renderAllChips();
@@ -64646,6 +64655,21 @@ const SF_LOCAL_INPAINT_PROMPT_PRESETS = {
 };
 
 const SF_LOCAL_INPAINT_CUSTOM_PRESETS_KEY = 'sf_local_inpaint_custom_presets_v1';
+const SF_LOCAL_INPAINT_SETTINGS_KEY = 'sf_local_inpaint_settings_v1';
+const SF_LOCAL_INPAINT_DEFAULT_SETTINGS = Object.freeze({
+  denoise: 0.85,
+  guidance: 2.2,
+  steps: 28,
+  lora1: 0.50,
+  lora1Trig: false,
+  lora2: 0.50,
+  lora2Trig: null, // null = follow appState.runpodLora2TriggerEnabled !== false when unsaved
+  expandFactor: 2.2,
+  blendPixels: 20,
+  targetSize: 1024,
+  brushSize: 56,
+  prompt: SF_LOCAL_INPAINT_PROMPT_PRESETS.default
+});
 const SF_LOCAL_INPAINT_ZOOM_STEPS = [1, 1.5, 2, 3, 4, 6, 8];
 
 const sfLiState = {
@@ -64666,6 +64690,10 @@ const sfLiState = {
   undoStack: [],
   maskOffscreenCanvas: null,
   maskOffscreenCtx: null,
+  maskCanvasWidth: 0,
+  maskCanvasHeight: 0,
+  maskSnapshotImageData: null,
+  maskSnapshotDataUrl: '',
   zoom: 1,
   minZoom: 1,
   maxZoom: 8,
@@ -64682,13 +64710,14 @@ const sfLiState = {
   panStart: null,
   selectedCustomSlot: 0,
   customEditorOpen: false,
-  denoise: 0.55,
+  denoise: 0.85,
   guidance: 2.2,
   steps: 28,
   lora1: 0.50,
   lora1Trig: false,
   lora2: 0.50,
   lora2Trig: true,
+  promptText: SF_LOCAL_INPAINT_PROMPT_PRESETS.default,
   seedLocked: false,
   seedValue: null,
   expandFactor: 2.2,
@@ -64702,8 +64731,126 @@ const sfLiState = {
   resultSaved: false,
   showingBefore: false,
   pointerBound: false,
+  lifecycleBound: false,
   capsCache: { podBaseUrl: '', checkedAt: 0, caps: null }
 };
+
+function sfLocalInpaint_isModalOpen() {
+  const m = document.getElementById('sfLocalInpaintModal');
+  return !!(m && m.classList.contains('open'));
+}
+
+function sfLocalInpaint_sanitizeSettings(raw) {
+  const src = (raw && typeof raw === 'object') ? raw : {};
+  const def = SF_LOCAL_INPAINT_DEFAULT_SETTINGS;
+  const clampNum = (v, min, max, fallback, digits = 2) => {
+    const n = parseFloat(v);
+    if (!Number.isFinite(n)) return fallback;
+    const clamped = Math.max(min, Math.min(max, n));
+    const factor = Math.pow(10, digits);
+    return Math.round(clamped * factor) / factor;
+  };
+  const lora1Val = (typeof clampLoraStrength === 'function')
+    ? clampLoraStrength(src.lora1, def.lora1)
+    : clampNum(src.lora1, 0, 2.0, def.lora1, 2);
+  const lora2Val = (typeof clampLoraStrength === 'function')
+    ? clampLoraStrength(src.lora2, def.lora2)
+    : clampNum(src.lora2, 0, 2.0, def.lora2, 2);
+  const defaultLora2Trig = (typeof appState !== 'undefined' && appState)
+    ? (appState.runpodLora2TriggerEnabled !== false)
+    : true;
+  return {
+    denoise: clampNum(src.denoise, 0.30, 0.85, def.denoise, 2),
+    guidance: clampNum(src.guidance, 1.0, 5.0, def.guidance, 1),
+    steps: Math.max(10, Math.min(50, Math.round(Number(src.steps) || def.steps))),
+    lora1: lora1Val,
+    lora1Trig: typeof src.lora1Trig === 'boolean' ? src.lora1Trig : def.lora1Trig,
+    lora2: lora2Val,
+    lora2Trig: typeof src.lora2Trig === 'boolean' ? src.lora2Trig : defaultLora2Trig,
+    expandFactor: clampNum(src.expandFactor, 1.2, 3.5, def.expandFactor, 1),
+    blendPixels: Math.max(4, Math.min(48, Math.round(Number(src.blendPixels) || def.blendPixels))),
+    targetSize: Number(src.targetSize) === 768 ? 768 : 1024,
+    brushSize: Math.max(8, Math.min(140, Math.round(Number(src.brushSize) || def.brushSize))),
+    prompt: typeof src.prompt === 'string' ? src.prompt : def.prompt
+  };
+}
+
+function sfLocalInpaint_loadSettings() {
+  try {
+    const rawStr = (typeof safeGetLS === 'function') ? safeGetLS(SF_LOCAL_INPAINT_SETTINGS_KEY, '') : '';
+    if (!rawStr) return sfLocalInpaint_sanitizeSettings(null);
+    return sfLocalInpaint_sanitizeSettings(JSON.parse(rawStr));
+  } catch (_) {
+    return sfLocalInpaint_sanitizeSettings(null);
+  }
+}
+
+function sfLocalInpaint_saveSettings(overrideObj = null) {
+  const promptEl = document.getElementById('sfLiPromptInput');
+  const currentPrompt = promptEl ? String(promptEl.value) : String(sfLiState.promptText ?? SF_LOCAL_INPAINT_DEFAULT_SETTINGS.prompt);
+  const payload = overrideObj && typeof overrideObj === 'object'
+    ? sfLocalInpaint_sanitizeSettings(overrideObj)
+    : sfLocalInpaint_sanitizeSettings({
+        denoise: sfLiState.denoise,
+        guidance: sfLiState.guidance,
+        steps: sfLiState.steps,
+        lora1: sfLiState.lora1,
+        lora1Trig: !!sfLiState.lora1Trig,
+        lora2: sfLiState.lora2,
+        lora2Trig: !!sfLiState.lora2Trig,
+        expandFactor: sfLiState.expandFactor,
+        blendPixels: sfLiState.blendPixels,
+        targetSize: sfLiState.targetSize,
+        brushSize: sfLiState.brushSize,
+        prompt: currentPrompt
+      });
+  if (typeof safeSetLS === 'function') {
+    safeSetLS(SF_LOCAL_INPAINT_SETTINGS_KEY, JSON.stringify(payload));
+  }
+  return payload;
+}
+
+function sfLocalInpaint_applySettingsToUI(settingsObj = null) {
+  const s = settingsObj ? sfLocalInpaint_sanitizeSettings(settingsObj) : sfLocalInpaint_loadSettings();
+  sfLiState.denoise = s.denoise;
+  sfLiState.guidance = s.guidance;
+  sfLiState.steps = s.steps;
+  sfLiState.lora1 = s.lora1;
+  sfLiState.lora1Trig = !!s.lora1Trig;
+  sfLiState.lora2 = s.lora2;
+  sfLiState.lora2Trig = !!s.lora2Trig;
+  sfLiState.expandFactor = s.expandFactor;
+  sfLiState.blendPixels = s.blendPixels;
+  sfLiState.targetSize = s.targetSize;
+  sfLiState.brushSize = s.brushSize;
+  sfLiState.promptText = s.prompt;
+
+  const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  setV('sfLiPromptInput', s.prompt);
+  setV('sfLiDenoiseRange', s.denoise.toFixed(2));
+  setV('sfLiDenoiseInput', s.denoise.toFixed(2));
+  setV('sfLiGuidanceInput', s.guidance.toFixed(1));
+  setV('sfLiStepsInput', String(s.steps));
+  setV('sfLiLora1Range', s.lora1.toFixed(2));
+  setV('sfLiLora1Input', s.lora1.toFixed(2));
+  setV('sfLiLora2Range', s.lora2.toFixed(2));
+  setV('sfLiLora2Input', s.lora2.toFixed(2));
+  setV('sfLiExpandRange', s.expandFactor.toFixed(1));
+  setV('sfLiBlendRange', String(s.blendPixels));
+  const ev = document.getElementById('sfLiExpandVal');
+  if (ev) ev.textContent = s.expandFactor.toFixed(1);
+  const bv = document.getElementById('sfLiBlendVal');
+  if (bv) bv.textContent = `${s.blendPixels}px`;
+  sfLocalInpaint_setBrushSize(s.brushSize, true);
+  sfLocalInpaint_setTargetSize(s.targetSize, true);
+  sfLocalInpaint_syncTrigUI();
+  return s;
+}
+
+function sfLocalInpaint_onPromptInput(val) {
+  sfLiState.promptText = String(val ?? '');
+  sfLocalInpaint_saveSettings();
+}
 
 function sfLocalInpaint_isGenerating() {
   return !!(sfLiState.busy || sfLiState.abortController);
@@ -64833,6 +64980,8 @@ function sfLocalInpaint_onCustomPresetClick(idx) {
   if (slot.prompt) {
     const el = document.getElementById('sfLiPromptInput');
     if (el) el.value = slot.prompt;
+    sfLiState.promptText = slot.prompt;
+    sfLocalInpaint_saveSettings();
     if (typeof showToast === 'function') {
       showToast(`「${slot.label || `カスタム${safeIdx + 1}`}」を適用しました`);
     }
@@ -64925,19 +65074,21 @@ function sfLocalInpaint_toggleTrig(slot, checked) {
   if (slot === 1) sfLiState.lora1Trig = !!checked;
   if (slot === 2) sfLiState.lora2Trig = !!checked;
   sfLocalInpaint_syncTrigUI();
+  sfLocalInpaint_saveSettings();
 }
 
-function sfLocalInpaint_setBrushSize(val) {
+function sfLocalInpaint_setBrushSize(val, skipSave = false) {
   sfLiState.brushSize = Math.max(8, Math.min(140, Math.round(Number(val) || 56)));
   const r = document.getElementById('sfLiBrushRange');
   const l = document.getElementById('sfLiBrushVal');
   if (r) r.value = String(sfLiState.brushSize);
   if (l) l.textContent = `${sfLiState.brushSize}px`;
+  if (!skipSave) sfLocalInpaint_saveSettings();
 }
 
 function sfLocalInpaint_syncNum(key, val) {
   if (key === 'denoise') {
-    sfLiState.denoise = sfLocalInpaint_clamp(val, 0.30, 0.85, 0.55, 2);
+    sfLiState.denoise = sfLocalInpaint_clamp(val, 0.30, 0.85, SF_LOCAL_INPAINT_DEFAULT_SETTINGS.denoise, 2);
     const r = document.getElementById('sfLiDenoiseRange');
     const n = document.getElementById('sfLiDenoiseInput');
     if (r) r.value = sfLiState.denoise.toFixed(2);
@@ -64973,6 +65124,7 @@ function sfLocalInpaint_syncNum(key, val) {
     const l = document.getElementById('sfLiBlendVal');
     if (l) l.textContent = `${sfLiState.blendPixels}px`;
   }
+  sfLocalInpaint_saveSettings();
 }
 
 function sfLocalInpaint_toggleSeedLock(checked) {
@@ -65004,12 +65156,17 @@ function sfLocalInpaint_randomizeSeed() {
 function sfLocalInpaint_applyPromptPreset(key) {
   const el = document.getElementById('sfLiPromptInput');
   if (!el) return;
-  el.value = SF_LOCAL_INPAINT_PROMPT_PRESETS[key] || SF_LOCAL_INPAINT_PROMPT_PRESETS.default;
+  const next = SF_LOCAL_INPAINT_PROMPT_PRESETS[key] || SF_LOCAL_INPAINT_PROMPT_PRESETS.default;
+  el.value = next;
+  sfLiState.promptText = next;
+  sfLocalInpaint_saveSettings();
 }
 
 function sfLocalInpaint_clearPrompt() {
   const el = document.getElementById('sfLiPromptInput');
   if (el) el.value = '';
+  sfLiState.promptText = '';
+  sfLocalInpaint_saveSettings();
 }
 
 function sfLocalInpaint_setTool(tool) {
@@ -65115,8 +65272,154 @@ function sfLocalInpaint_resetView() {
   sfLocalInpaint_applyTransform();
 }
 
+function sfLocalInpaint_ensureCanvasContext(forceRecreate = false) {
+  const canvas = document.getElementById('sfLiMaskCanvas');
+  if (!canvas) return null;
+  const targetW = sfLiState.maskCanvasWidth || canvas.width || 0;
+  const targetH = sfLiState.maskCanvasHeight || canvas.height || 0;
+  if (targetW > 0 && targetH > 0 && (forceRecreate || canvas.width !== targetW || canvas.height !== targetH)) {
+    canvas.width = targetW;
+    canvas.height = targetH;
+  }
+  let ctx = sfLiState.maskOffscreenCanvas === canvas ? sfLiState.maskOffscreenCtx : null;
+  if (!ctx || forceRecreate || (typeof ctx.isContextLost === 'function' && ctx.isContextLost())) {
+    if (ctx && typeof ctx.isContextLost === 'function' && ctx.isContextLost() && targetW > 0 && targetH > 0) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    ctx = canvas.getContext('2d', { willReadFrequently: true });
+  }
+  sfLiState.maskOffscreenCanvas = canvas;
+  sfLiState.maskOffscreenCtx = ctx;
+  return ctx;
+}
+
+function sfLocalInpaint_captureMaskSnapshot(onlyIfNonEmpty = false) {
+  const canvas = document.getElementById('sfLiMaskCanvas');
+  const ctx = sfLocalInpaint_ensureCanvasContext(false);
+  if (!canvas || !ctx || !canvas.width || !canvas.height) return;
+  if (typeof ctx.isContextLost === 'function' && ctx.isContextLost()) return;
+  try {
+    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    let hasPixels = false;
+    const d = imgData.data;
+    for (let i = 3; i < d.length; i += 4) {
+      if (d[i] > 127) {
+        hasPixels = true;
+        break;
+      }
+    }
+    if (onlyIfNonEmpty && !hasPixels && sfLiState.hasMaskStroke) {
+      return;
+    }
+    sfLiState.maskSnapshotImageData = hasPixels ? imgData : null;
+    sfLiState.maskSnapshotDataUrl = hasPixels ? canvas.toDataURL('image/png') : '';
+    sfLiState.hasMaskStroke = hasPixels;
+  } catch (_) {}
+}
+
+function sfLocalInpaint_restoreMaskFromSnapshot(force = false) {
+  if (!sfLiState.hasMaskStroke && !sfLiState.maskSnapshotImageData && !sfLiState.maskSnapshotDataUrl) return false;
+  const canvas = document.getElementById('sfLiMaskCanvas');
+  if (!canvas) return false;
+  const ctx = sfLocalInpaint_ensureCanvasContext(force);
+  if (!ctx || !canvas.width || !canvas.height) return false;
+
+  const snapImg = sfLiState.maskSnapshotImageData;
+  if (snapImg && snapImg.width === canvas.width && snapImg.height === canvas.height) {
+    try {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.putImageData(snapImg, 0, 0);
+      sfLocalInpaint_renderVisibleMask();
+      return true;
+    } catch (_) {}
+  }
+
+  if (sfLiState.maskSnapshotDataUrl) {
+    const snapUrl = sfLiState.maskSnapshotDataUrl;
+    const tmpImg = new Image();
+    tmpImg.onload = () => {
+      if (!sfLocalInpaint_isModalOpen()) return;
+      const c2 = document.getElementById('sfLiMaskCanvas');
+      const ctx2 = sfLocalInpaint_ensureCanvasContext(false);
+      if (!c2 || !ctx2 || !c2.width || !c2.height) return;
+      try {
+        ctx2.clearRect(0, 0, c2.width, c2.height);
+        ctx2.drawImage(tmpImg, 0, 0, c2.width, c2.height);
+        sfLocalInpaint_renderVisibleMask();
+      } catch (_) {}
+    };
+    tmpImg.src = snapUrl;
+    return true;
+  }
+  return false;
+}
+
+function sfLocalInpaint_resetPointerState(commitMaskSnapshot = true) {
+  const shell = document.getElementById('sfLiStageOuter');
+  const canvas = document.getElementById('sfLiMaskCanvas');
+  const wasDrawing = !!sfLiState.isDrawing;
+  if (shell && sfLiState.activePointers && sfLiState.activePointers.size > 0) {
+    sfLiState.activePointers.forEach((_, pid) => {
+      try {
+        if (typeof shell.hasPointerCapture === 'function' && shell.hasPointerCapture(pid)) {
+          shell.releasePointerCapture(pid);
+        }
+      } catch (_) {}
+    });
+  }
+  sfLiState.activePointers.clear();
+  sfLiState.isDrawing = false;
+  sfLiState.drawPointerId = null;
+  sfLiState.drawMoveCount = 0;
+  sfLiState.isPinching = false;
+  sfLiState.pinchStartDist = 0;
+  sfLiState.pinchStartMid = null;
+  sfLiState.pinchStartPan = null;
+  sfLiState.isPanning = false;
+  sfLiState.panPointerId = null;
+  sfLiState.panStart = null;
+  if (canvas) {
+    canvas.style.cursor = sfLiState.tool === 'pan' ? 'grab' : 'crosshair';
+  }
+  if (wasDrawing && commitMaskSnapshot) {
+    sfLocalInpaint_captureMaskSnapshot(true);
+  }
+}
+
+function sfLocalInpaint_recoverAfterResume() {
+  if (!sfLocalInpaint_isModalOpen()) return;
+  sfLocalInpaint_resetPointerState(false);
+
+  // Recover source image if Android Chrome evicted its decoded bitmap in background
+  const imgEl = document.getElementById('sfLiSourceImg');
+  if (imgEl && sfLiState.sourceDataUrl) {
+    const needsReload = !imgEl.src || !imgEl.complete || !(imgEl.naturalWidth > 0);
+    if (needsReload) {
+      imgEl.onload = null;
+      imgEl.src = sfLiState.sourceDataUrl;
+    }
+  }
+
+  // Recover mask canvas context & backing store if cleared/lost in background
+  const canvas = document.getElementById('sfLiMaskCanvas');
+  if (canvas && sfLiState.maskCanvasWidth > 0 && sfLiState.maskCanvasHeight > 0) {
+    const prevCtx = sfLiState.maskOffscreenCtx;
+    const wasLost = !prevCtx || (typeof prevCtx.isContextLost === 'function' && prevCtx.isContextLost());
+    const sizeReset = (canvas.width !== sfLiState.maskCanvasWidth || canvas.height !== sfLiState.maskCanvasHeight);
+    sfLocalInpaint_ensureCanvasContext(wasLost || sizeReset);
+    if (sfLiState.hasMaskStroke && (wasLost || sizeReset || !sfLocalInpaint_checkHasWhitePixels())) {
+      sfLocalInpaint_restoreMaskFromSnapshot(wasLost || sizeReset);
+    }
+  }
+  sfLocalInpaint_renderVisibleMask();
+  sfLocalInpaint_applyTransform();
+}
+
 function sfLocalInpaint_initOffscreenMask(w, h) {
   const canvas = document.getElementById('sfLiMaskCanvas');
+  sfLiState.maskCanvasWidth = w;
+  sfLiState.maskCanvasHeight = h;
   if (canvas) {
     canvas.width = w;
     canvas.height = h;
@@ -65127,12 +65430,9 @@ function sfLocalInpaint_initOffscreenMask(w, h) {
   }
   sfLiState.undoStack = [];
   sfLiState.hasMaskStroke = false;
-  sfLiState.isDrawing = false;
-  sfLiState.drawPointerId = null;
-  sfLiState.isPanning = false;
-  sfLiState.panPointerId = null;
-  sfLiState.isPinching = false;
-  sfLiState.activePointers.clear();
+  sfLiState.maskSnapshotImageData = null;
+  sfLiState.maskSnapshotDataUrl = '';
+  sfLocalInpaint_resetPointerState(false);
   const undoBtn = document.getElementById('sfLiUndoBtn');
   if (undoBtn) undoBtn.disabled = true;
   sfLocalInpaint_renderVisibleMask();
@@ -65145,8 +65445,8 @@ function sfLocalInpaint_renderVisibleMask() {
 }
 
 function sfLocalInpaint_pushUndo() {
-  const canvas = sfLiState.maskOffscreenCanvas || document.getElementById('sfLiMaskCanvas');
-  const ctx = sfLiState.maskOffscreenCtx || (canvas ? canvas.getContext('2d', { willReadFrequently: true }) : null);
+  const canvas = document.getElementById('sfLiMaskCanvas') || sfLiState.maskOffscreenCanvas;
+  const ctx = sfLocalInpaint_ensureCanvasContext(false);
   if (!canvas || !ctx || !canvas.width || !canvas.height) return;
   try {
     sfLiState.undoStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
@@ -65157,25 +65457,27 @@ function sfLocalInpaint_pushUndo() {
 }
 
 function sfLocalInpaint_undo() {
-  const ctx = sfLiState.maskOffscreenCtx;
+  const ctx = sfLocalInpaint_ensureCanvasContext(false);
   if (!ctx || sfLiState.undoStack.length === 0) return;
   const prev = sfLiState.undoStack.pop();
   ctx.putImageData(prev, 0, 0);
-  sfLiState.hasMaskStroke = sfLocalInpaint_checkHasWhitePixels();
+  sfLocalInpaint_captureMaskSnapshot(false);
   const undoBtn = document.getElementById('sfLiUndoBtn');
   if (undoBtn) undoBtn.disabled = sfLiState.undoStack.length === 0;
   sfLocalInpaint_renderVisibleMask();
 }
 
 function sfLocalInpaint_clearMask() {
-  const canvas = sfLiState.maskOffscreenCanvas || document.getElementById('sfLiMaskCanvas');
-  const ctx = sfLiState.maskOffscreenCtx;
+  const canvas = document.getElementById('sfLiMaskCanvas') || sfLiState.maskOffscreenCanvas;
+  const ctx = sfLocalInpaint_ensureCanvasContext(false);
   if (!canvas || !ctx) return;
   if (sfLocalInpaint_checkHasWhitePixels()) {
     sfLocalInpaint_pushUndo();
   }
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   sfLiState.hasMaskStroke = false;
+  sfLiState.maskSnapshotImageData = null;
+  sfLiState.maskSnapshotDataUrl = '';
   sfLocalInpaint_renderVisibleMask();
 }
 
@@ -65190,12 +65492,16 @@ function sfLocalInpaint_toggleMaskVisibility() {
 }
 
 function sfLocalInpaint_checkHasWhitePixels() {
-  const canvas = sfLiState.maskOffscreenCanvas || document.getElementById('sfLiMaskCanvas');
-  const ctx = sfLiState.maskOffscreenCtx;
+  const canvas = document.getElementById('sfLiMaskCanvas') || sfLiState.maskOffscreenCanvas;
+  const ctx = sfLocalInpaint_ensureCanvasContext(false);
   if (!canvas || !ctx || !canvas.width || !canvas.height) return false;
-  const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-  for (let i = 3; i < data.length; i += 4) {
-    if (data[i] > 127) return true;
+  try {
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    for (let i = 3; i < data.length; i += 4) {
+      if (data[i] > 127) return true;
+    }
+  } catch (_) {
+    return false;
   }
   return false;
 }
@@ -65221,8 +65527,8 @@ function sfLocalInpaint_getScaledBrushWidth() {
 }
 
 function sfLocalInpaint_strokeSegment(x0, y0, x1, y1) {
-  const ctx = sfLiState.maskOffscreenCtx;
-  const canvas = sfLiState.maskOffscreenCanvas;
+  const canvas = document.getElementById('sfLiMaskCanvas') || sfLiState.maskOffscreenCanvas;
+  const ctx = sfLocalInpaint_ensureCanvasContext(false);
   if (!ctx || !canvas) return;
   const width = sfLocalInpaint_getScaledBrushWidth();
   ctx.save();
@@ -65257,12 +65563,15 @@ function sfLocalInpaint_cancelAccidentalStrokeForPinch() {
     sfLiState.drawPointerId = null;
     if (sfLiState.drawMoveCount <= 4 && sfLiState.undoStack.length > 0) {
       const snap = sfLiState.undoStack.pop();
-      if (snap && sfLiState.maskOffscreenCtx) {
-        sfLiState.maskOffscreenCtx.putImageData(snap, 0, 0);
+      const ctx = sfLocalInpaint_ensureCanvasContext(false);
+      if (snap && ctx) {
+        ctx.putImageData(snap, 0, 0);
       }
-      sfLiState.hasMaskStroke = sfLocalInpaint_checkHasWhitePixels();
+      sfLocalInpaint_captureMaskSnapshot(false);
       const undoBtn = document.getElementById('sfLiUndoBtn');
       if (undoBtn) undoBtn.disabled = sfLiState.undoStack.length === 0;
+    } else {
+      sfLocalInpaint_captureMaskSnapshot(true);
     }
   }
 }
@@ -65306,6 +65615,10 @@ function sfLocalInpaint_bindPointerEvents() {
       const rect = canvas.getBoundingClientRect();
       if (e.clientX < rect.left - 8 || e.clientX > rect.right + 8 || e.clientY < rect.top - 8 || e.clientY > rect.bottom + 8) {
         return;
+      }
+      // If canvas backing store was evicted while backgrounded, synchronously restore before pushing undo & drawing
+      if (sfLiState.hasMaskStroke && !sfLocalInpaint_checkHasWhitePixels()) {
+        sfLocalInpaint_restoreMaskFromSnapshot(false);
       }
       sfLocalInpaint_pushUndo();
       const pt = sfLocalInpaint_getCanvasPoint(e);
@@ -65374,18 +65687,81 @@ function sfLocalInpaint_bindPointerEvents() {
       if (sfLiState.isDrawing && e.pointerId === sfLiState.drawPointerId) {
         sfLiState.isDrawing = false;
         sfLiState.drawPointerId = null;
-        if (sfLiState.tool === 'eraser') {
-          sfLiState.hasMaskStroke = sfLocalInpaint_checkHasWhitePixels();
-        }
+        sfLocalInpaint_captureMaskSnapshot(false);
       }
     };
     shell.addEventListener('pointerup', endPointer);
     shell.addEventListener('pointercancel', endPointer);
+    shell.addEventListener('lostpointercapture', endPointer);
+    shell.addEventListener('touchcancel', () => sfLocalInpaint_resetPointerState(true), { passive: true });
+    canvas.addEventListener('contextlost', (e) => {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      sfLocalInpaint_resetPointerState(false);
+    });
+    canvas.addEventListener('contextrestored', () => {
+      sfLocalInpaint_recoverAfterResume();
+    });
     shell.addEventListener('wheel', (e) => {
       e.preventDefault();
       const factor = e.deltaY < 0 ? 1.2 : (1 / 1.2);
       sfLocalInpaint_setZoom(sfLiState.zoom * factor, e.clientX, e.clientY);
     }, { passive: false });
+  }
+
+  if (!sfLiState.lifecycleBound) {
+    sfLiState.lifecycleBound = true;
+    const onGlobalPointerEnd = (e) => {
+      if (!sfLocalInpaint_isModalOpen()) return;
+      if (sfLiState.activePointers.has(e.pointerId) || e.pointerId === sfLiState.drawPointerId || e.pointerId === sfLiState.panPointerId) {
+        const wasDrawing = sfLiState.isDrawing && e.pointerId === sfLiState.drawPointerId;
+        sfLiState.activePointers.delete(e.pointerId);
+        if (sfLiState.isPinching && sfLiState.activePointers.size < 2) {
+          sfLiState.isPinching = false;
+          sfLiState.pinchStartMid = null;
+          sfLiState.pinchStartPan = null;
+        }
+        if (sfLiState.isPanning && e.pointerId === sfLiState.panPointerId) {
+          sfLiState.isPanning = false;
+          sfLiState.panPointerId = null;
+          sfLiState.panStart = null;
+        }
+        if (wasDrawing) {
+          sfLiState.isDrawing = false;
+          sfLiState.drawPointerId = null;
+          sfLocalInpaint_captureMaskSnapshot(false);
+        }
+      }
+    };
+    window.addEventListener('pointerup', onGlobalPointerEnd, { passive: true });
+    window.addEventListener('pointercancel', onGlobalPointerEnd, { passive: true });
+    window.addEventListener('blur', () => {
+      if (sfLocalInpaint_isModalOpen()) sfLocalInpaint_resetPointerState(true);
+    });
+    window.addEventListener('pagehide', () => {
+      if (sfLocalInpaint_isModalOpen()) {
+        sfLocalInpaint_resetPointerState(true);
+        sfLocalInpaint_captureMaskSnapshot(true);
+      }
+    });
+    window.addEventListener('pageshow', () => {
+      if (sfLocalInpaint_isModalOpen()) {
+        sfLocalInpaint_recoverAfterResume();
+      }
+    });
+    window.addEventListener('focus', () => {
+      if (sfLocalInpaint_isModalOpen()) {
+        sfLocalInpaint_recoverAfterResume();
+      }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!sfLocalInpaint_isModalOpen()) return;
+      if (document.visibilityState === 'hidden') {
+        sfLocalInpaint_resetPointerState(true);
+        sfLocalInpaint_captureMaskSnapshot(true);
+      } else if (document.visibilityState === 'visible') {
+        sfLocalInpaint_recoverAfterResume();
+      }
+    });
   }
 
   // Press-and-hold on result image to preview Before
@@ -65408,9 +65784,12 @@ function sfLocalInpaint_bindPointerEvents() {
 }
 
 function sfLocalInpaint_exportBinaryMaskDataUrl() {
-  const canvas = sfLiState.maskOffscreenCanvas || document.getElementById('sfLiMaskCanvas');
-  const ctxSrc = sfLiState.maskOffscreenCtx;
+  const canvas = document.getElementById('sfLiMaskCanvas') || sfLiState.maskOffscreenCanvas;
+  const ctxSrc = sfLocalInpaint_ensureCanvasContext(false);
   if (!canvas || !ctxSrc || !canvas.width || !canvas.height) return '';
+  if (sfLiState.hasMaskStroke && !sfLocalInpaint_checkHasWhitePixels()) {
+    sfLocalInpaint_restoreMaskFromSnapshot(false);
+  }
   const nw = sfLiState.naturalWidth || canvas.width;
   const nh = sfLiState.naturalHeight || canvas.height;
   // Scale transparent mask canvas to natural image dimensions, then strictly binarize alpha > 127
@@ -65440,7 +65819,7 @@ function sfLocalInpaint_exportBinaryMaskDataUrl() {
   return out.toDataURL('image/png');
 }
 
-function sfLocalInpaint_setTargetSize(size) {
+function sfLocalInpaint_setTargetSize(size, skipSave = false) {
   const val = Number(size) === 768 ? 768 : 1024;
   sfLiState.targetSize = val;
   const hiddenEl = document.getElementById('sfLiTargetSizeSelect');
@@ -65459,6 +65838,7 @@ function sfLocalInpaint_setTargetSize(size) {
     b768.classList.toggle('btn-outline', !active);
     b768.setAttribute('aria-pressed', active ? 'true' : 'false');
   }
+  if (!skipSave) sfLocalInpaint_saveSettings();
 }
 
 async function openEditorLocalInpaint() {
@@ -65525,40 +65905,15 @@ function sfLocalInpaint_open(sourceType = 'studio', galleryScene = null) {
   sfLiState.showingBefore = false;
   sfLiState.maskVisible = true;
 
-  // Initialize local-pass-only defaults (NEVER copy full-body prompt, NEVER mutate main appState)
-  sfLiState.denoise = 0.55;
-  sfLiState.guidance = 2.2;
-  sfLiState.steps = 28;
-  sfLiState.lora1 = 0.50;
-  sfLiState.lora1Trig = false;
-  sfLiState.lora2 = 0.50;
-  sfLiState.lora2Trig = (appState.runpodLora2TriggerEnabled !== false);
+  // Restore persisted local-pass settings (NEVER copy full-body prompt, NEVER mutate main appState)
   sfLiState.seedLocked = false;
   sfLiState.seedValue = null;
-  sfLiState.expandFactor = 2.2;
-  sfLiState.blendPixels = 20;
-  sfLiState.targetSize = 1024;
+  sfLocalInpaint_applySettingsToUI();
 
-  const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-  setV('sfLiPromptInput', SF_LOCAL_INPAINT_PROMPT_PRESETS.default);
-  setV('sfLiDenoiseRange', '0.55');
-  setV('sfLiDenoiseInput', '0.55');
-  setV('sfLiGuidanceInput', '2.2');
-  setV('sfLiStepsInput', '28');
-  setV('sfLiLora1Range', '0.50');
-  setV('sfLiLora1Input', '0.50');
-  setV('sfLiLora2Range', '0.50');
-  setV('sfLiLora2Input', '0.50');
-  setV('sfLiSeedInput', '');
-  setV('sfLiExpandRange', '2.2');
-  setV('sfLiBlendRange', '20');
-  sfLocalInpaint_setTargetSize(1024);
+  const seedInp = document.getElementById('sfLiSeedInput');
+  if (seedInp) seedInp.value = '';
   const sl = document.getElementById('sfLiSeedLockToggle');
   if (sl) sl.checked = false;
-  const ev = document.getElementById('sfLiExpandVal');
-  if (ev) ev.textContent = '2.2';
-  const bv = document.getElementById('sfLiBlendVal');
-  if (bv) bv.textContent = '20px';
   const visBtn = document.getElementById('sfLiMaskVisBtn');
   if (visBtn) {
     visBtn.textContent = '👁 マスク表示 ON';
@@ -65566,10 +65921,9 @@ function sfLocalInpaint_open(sourceType = 'studio', galleryScene = null) {
   }
   sfLocalInpaint_setTool('pen');
   sfLocalInpaint_resetView();
-  sfLocalInpaint_setBrushSize(56);
   sfLocalInpaint_toggleCustomEditor(false);
   sfLocalInpaint_renderCustomPresetsUI();
-  sfLocalInpaint_syncTrigUI();
+  if (typeof applyDismissedTipsUI === 'function') applyDismissedTipsUI();
   sfLocalInpaint_setStatus('', false);
   sfLocalInpaint_setError('');
 
@@ -65587,7 +65941,11 @@ function sfLocalInpaint_open(sourceType = 'studio', galleryScene = null) {
   const imgEl = document.getElementById('sfLiSourceImg');
   const canvas = document.getElementById('sfLiMaskCanvas');
   if (imgEl && canvas) {
-    imgEl.onload = () => {
+    let initializedThisOpen = false;
+    const initFromLoadedImage = () => {
+      if (initializedThisOpen) return;
+      initializedThisOpen = true;
+      imgEl.onload = null;
       const nw = imgEl.naturalWidth || 1024;
       const nh = imgEl.naturalHeight || 1024;
       sfLiState.naturalWidth = nw;
@@ -65602,7 +65960,11 @@ function sfLocalInpaint_open(sourceType = 'studio', galleryScene = null) {
       sfLocalInpaint_resetView();
       sfLocalInpaint_renderVisibleMask();
     };
+    imgEl.onload = initFromLoadedImage;
     imgEl.src = dataUrl;
+    if (imgEl.complete && imgEl.naturalWidth > 0) {
+      initFromLoadedImage();
+    }
   }
 }
 
@@ -65617,6 +65979,9 @@ function sfLocalInpaint_close(force = false) {
   } else if (sfLocalInpaint_isGenerating()) {
     sfLocalInpaint_cancel();
   }
+  sfLocalInpaint_resetPointerState(false);
+  sfLiState.maskSnapshotImageData = null;
+  sfLiState.maskSnapshotDataUrl = '';
   const modal = document.getElementById('sfLocalInpaintModal');
   if (modal) modal.classList.remove('open');
   if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
@@ -66081,6 +66446,9 @@ async function sfLocalInpaint_run(forceReroll = false) {
     sfLocalInpaint_setError('元画像が読み込まれていません。');
     return;
   }
+  if (sfLiState.hasMaskStroke && !sfLocalInpaint_checkHasWhitePixels()) {
+    sfLocalInpaint_restoreMaskFromSnapshot(false);
+  }
   if (!sfLiState.hasMaskStroke || !sfLocalInpaint_checkHasWhitePixels()) {
     sfLocalInpaint_setError('まず対象箇所を赤いブラシで塗ってマスクを作成してください。');
     return;
@@ -66099,7 +66467,7 @@ async function sfLocalInpaint_run(forceReroll = false) {
   const l2 = (typeof clampLoraStrength === 'function')
     ? clampLoraStrength(document.getElementById('sfLiLora2Input')?.value, sfLiState.lora2)
     : sfLocalInpaint_clamp(document.getElementById('sfLiLora2Input')?.value, 0, 2.0, sfLiState.lora2, 2);
-  const denoise = sfLocalInpaint_clamp(document.getElementById('sfLiDenoiseInput')?.value, 0.30, 0.85, sfLiState.denoise, 2);
+  const denoise = sfLocalInpaint_clamp(document.getElementById('sfLiDenoiseInput')?.value, 0.30, 0.85, sfLiState.denoise || SF_LOCAL_INPAINT_DEFAULT_SETTINGS.denoise, 2);
   const guidance = sfLocalInpaint_clamp(document.getElementById('sfLiGuidanceInput')?.value, 1.0, 5.0, sfLiState.guidance, 1);
   const steps = Math.max(10, Math.min(50, Math.round(Number(document.getElementById('sfLiStepsInput')?.value) || sfLiState.steps || 28)));
   const targetSize = Number(document.getElementById('sfLiTargetSizeSelect')?.value) || sfLiState.targetSize || 1024;
@@ -66109,6 +66477,8 @@ async function sfLocalInpaint_run(forceReroll = false) {
   sfLiState.guidance = guidance;
   sfLiState.steps = steps;
   sfLiState.targetSize = targetSize;
+  sfLiState.promptText = rawPrompt;
+  sfLocalInpaint_saveSettings();
 
   // Strict local-only trigger sync (Stage 3 forced false)
   const localFlags = [l1 > 0, l2 > 0, false];
@@ -66290,10 +66660,14 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => sfLocalInpaint_renderCustomPresetsUI());
-} else {
+const sfLocalInpaint_initOnReady = () => {
   sfLocalInpaint_renderCustomPresetsUI();
+  sfLocalInpaint_applySettingsToUI();
+};
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', sfLocalInpaint_initOnReady);
+} else {
+  sfLocalInpaint_initOnReady();
 }
 
 </script>
