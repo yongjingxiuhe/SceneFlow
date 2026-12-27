@@ -15612,8 +15612,7 @@ button.runpod-lora1-trig-status {
             <button type="button" id="setRefStudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsSubjectRef()" disabled>👤 キャラ固定にセット</button>
             <button type="button" id="refineStudioBtn" class="btn btn-accent" onclick="openRefinePanelFromStudio()" disabled title="現在のプレビュー画像を1K〜8K（異プロバイダ含む）で高解像度清書">★ 高解像度清書</button>
             <button type="button" id="upscaleStudioBtn" class="btn btn-accent upscale-launch-btn" onclick="openHybridUpscaleModal('studio')" disabled title="RunPod / fal.ai / Gemini (Nano Banana 3) 対応">⬆ アップスケール</button>
-            <button type="button" id="inpaintStudioBtn" class="btn btn-accent" onclick="openInpaintModal('studio')" disabled>🖌 部分修正</button>
-            <button type="button" id="localInpaintStudioBtn" class="btn btn-accent" onclick="sfLocalInpaint_open('studio')" disabled title="指定範囲を切り出して拡大再描画→元画像へシームレス貼り戻し">🎯 Crop &amp; Stitch</button>
+            <button type="button" id="inpaintStudioBtn" class="btn btn-accent" onclick="sfInpaintChoice_open('studio')" disabled style="grid-column: 1 / -1;" title="NB3マスク限定修正 / Crop &amp; Stitch / 全体1パス修正から選択">🖌 部分修正</button>
             <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
             <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" onclick="sendCurrentToStampFlow()" disabled>StampFlowへ送る</button>
             <button type="button" id="nb3Layer_openFromStudioBtn" class="btn btn-outline nb3Layer_launchBtn" onclick="nb3Layer_openModal('studio')" disabled title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
@@ -16517,8 +16516,7 @@ button.runpod-lora1-trig-status {
               <button type="button" id="editorSetRefBtn" class="btn btn-outline" onclick="useEditorImageAsRef()" disabled>👤 キャラ固定に反映</button>
               <button type="button" id="editorRefineExportBtn" class="btn btn-accent" onclick="openRefinePanelFromEditor()" disabled title="現在の編集後画像を1K〜8K（異プロバイダ含む）で高解像度清書">★ 高解像度清書</button>
               <button type="button" id="editorUpscaleExportBtn" class="btn btn-accent upscale-launch-btn" onclick="openHybridUpscaleModal('editor')" disabled title="現在の現像調整を反映した状態で統一アップスケールを開く">⬆ アップスケール</button>
-              <button type="button" id="editorInpaintExportBtn" class="btn btn-accent" onclick="openEditorInpaint()" disabled title="現在の編集後画像に対して部分修正（インペイント）を実行">🖌 部分修正</button>
-              <button type="button" id="editorLocalInpaintExportBtn" class="btn btn-accent" onclick="openEditorLocalInpaint()" disabled title="現在の編集後画像の指定範囲を切り出して拡大再描画→元画像へシームレス貼り戻し">🎯 Crop &amp; Stitch</button>
+              <button type="button" id="editorInpaintExportBtn" class="btn btn-accent" onclick="openEditorInpaint()" disabled style="grid-column: 1 / -1;" title="NB3マスク限定修正 / Crop &amp; Stitch / 全体1パス修正から選択">🖌 部分修正</button>
               <button type="button" id="editorImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('editor')" disabled>🔍 プロンプト作成</button>
               <button type="button" id="editorSendStampFlowBtn" class="btn btn-secondary" onclick="sendEditorToStampFlow()" disabled>StampFlowへ送る</button>
               <button type="button" id="nb3Layer_openFromEditorBtn" class="btn btn-outline nb3Layer_launchBtn" onclick="nb3Layer_openModal('editor')" title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
@@ -17118,8 +17116,7 @@ button.runpod-lora1-trig-status {
       <button type="button" class="btn btn-primary" onclick="detailAction('open_adjust')" style="grid-column: 1 / -1;">画像補正で開く</button>
       <button type="button" class="btn btn-accent" onclick="detailAction('refine')" style="grid-column: 1 / -1;">★ 高解像度清書 (1K〜8K / 異プロバイダ対応)</button>
       <button type="button" class="btn btn-accent upscale-launch-btn" onclick="detailAction('upscale')" style="grid-column: 1 / -1;">⬆ アップスケール (RunPod / fal.ai / Gemini)</button>
-      <button type="button" class="btn btn-accent" onclick="detailAction('inpaint')" style="grid-column: 1 / -1;">🖌 部分修正 (インペイント)</button>
-      <button type="button" class="btn btn-accent" onclick="detailAction('local_inpaint')" style="grid-column: 1 / -1;">🎯 Crop &amp; Stitch</button>
+      <button type="button" class="btn btn-accent" onclick="detailAction('inpaint')" style="grid-column: 1 / -1;" title="NB3マスク限定修正 / Crop &amp; Stitch / 全体1パス修正から選択">🖌 部分修正</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('use_style_ref')">🎨 画風にセット</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('use_subject_ref')">👤 キャラ固定にセット</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('add_mychar')" style="grid-column: 1 / -1;">👤 マイキャラに追加</button>
@@ -17576,6 +17573,7 @@ button.runpod-lora1-trig-status {
           <button type="button" id="sfLiUndoBtn" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_undo()" disabled>↶ 戻す</button>
           <button type="button" id="sfLiClearBtn" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_clearMask()">🗑 クリア</button>
           <button type="button" id="sfLiMaskVisBtn" class="btn btn-secondary btn-xs" onclick="sfLocalInpaint_toggleMaskVisibility()" aria-pressed="true">👁 マスク表示 ON</button>
+          <button type="button" id="sfLiFullscreenBtn" class="btn btn-secondary btn-xs" onclick="openInpaintFullscreenEditor('local')" title="全画面で精密にマスクを描画">⛶ 全画面で塗る</button>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:6px; width:100%; min-width:0;">
@@ -17594,9 +17592,9 @@ button.runpod-lora1-trig-status {
         <button type="button" id="sfLiCustomEditorToggleBtn" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_toggleCustomEditor()" aria-expanded="false" style="white-space:nowrap; flex-shrink:0;">💾 カスタム枠に保存</button>
       </div>
       <div id="sfLiPromptPresetRow" style="display:flex; flex-wrap:nowrap; overflow-x:auto; gap:6px; -webkit-overflow-scrolling:touch; padding-bottom:4px; margin-bottom:6px; scrollbar-width:none;">
-        <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_applyPromptPreset('default')" style="flex:0 0 auto; white-space:nowrap;">標準</button>
-        <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_applyPromptPreset('soft')" style="flex:0 0 auto; white-space:nowrap;">自然肌</button>
-        <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_applyPromptPreset('detail')" style="flex:0 0 auto; white-space:nowrap;">高精細</button>
+        <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_applyPromptPreset('intimate')" style="flex:0 0 auto; white-space:nowrap;" title="局部プロンプトを適用（1段・2段LoRA自動ON）">局部</button>
+        <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_applyPromptPreset('hands')" style="flex:0 0 auto; white-space:nowrap;" title="手・指プロンプトを適用（2段LoRA自動OFF）">手・指</button>
+        <button type="button" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_applyPromptPreset('face')" style="flex:0 0 auto; white-space:nowrap;" title="顔・表情プロンプトを適用（2段LoRA自動OFF）">顔・表情</button>
         <button type="button" id="sfLiCustomPresetBtn0" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_onCustomPresetClick(0)" style="flex:0 0 auto; white-space:nowrap; opacity:0.55; border-style:dashed;">カスタム1</button>
         <button type="button" id="sfLiCustomPresetBtn1" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_onCustomPresetClick(1)" style="flex:0 0 auto; white-space:nowrap; opacity:0.55; border-style:dashed;">カスタム2</button>
         <button type="button" id="sfLiCustomPresetBtn2" class="btn btn-outline btn-xs" onclick="sfLocalInpaint_onCustomPresetClick(2)" style="flex:0 0 auto; white-space:nowrap; opacity:0.55; border-style:dashed;">カスタム3</button>
@@ -17662,9 +17660,13 @@ button.runpod-lora1-trig-status {
         </div>
 
         <!-- Stage 1 LoRA (Local-only) -->
-        <div style="padding:7px 8px; border-radius:7px; background:rgba(2,6,23,0.45); border:1px solid rgba(148,163,184,0.14); margin-bottom:6px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
-            <span style="font-size:0.72rem; font-weight:700; color:#e2e8f0;">1段目 LoRA <small style="opacity:.7; font-weight:400;">(NSFW MASTER)</small></span>
+        <div id="sfLiLora1Row" class="runpod-lora-row" style="padding:7px 8px; border-radius:7px; background:rgba(2,6,23,0.45); border:1px solid rgba(148,163,184,0.14); margin-bottom:6px;">
+          <div class="inpaint-rp-lora-head" style="margin-bottom:5px;">
+            <label class="inpaint-rp-lora-toggle" style="font-size:0.72rem; font-weight:700; color:#e2e8f0; cursor:pointer;">
+              <input type="checkbox" id="sfLiLora1EnabledToggle" checked onchange="sfLocalInpaint_toggleLoraEnabled(1, this.checked)">
+              <span>1段目 LoRA <small style="opacity:.7; font-weight:400;">(NSFW MASTER)</small></span>
+            </label>
+            <span class="runpod-lora-off-tag">OFF (ノード除外)</span>
             <span style="font-size:0.65rem; color:var(--text-muted);">flux_base_660169.safetensors</span>
           </div>
           <div style="display:flex; align-items:center; gap:6px;">
@@ -17683,9 +17685,13 @@ button.runpod-lora1-trig-status {
         </div>
 
         <!-- Stage 2 LoRA (Local-only) -->
-        <div style="padding:7px 8px; border-radius:7px; background:rgba(2,6,23,0.45); border:1px solid rgba(148,163,184,0.14); margin-bottom:8px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
-            <span style="font-size:0.72rem; font-weight:700; color:#e2e8f0;">2段目 LoRA <small style="opacity:.7; font-weight:400;">(aidmaNSFWunlock v0.2)</small></span>
+        <div id="sfLiLora2Row" class="runpod-lora-row" style="padding:7px 8px; border-radius:7px; background:rgba(2,6,23,0.45); border:1px solid rgba(148,163,184,0.14); margin-bottom:8px;">
+          <div class="inpaint-rp-lora-head" style="margin-bottom:5px;">
+            <label class="inpaint-rp-lora-toggle" style="font-size:0.72rem; font-weight:700; color:#e2e8f0; cursor:pointer;">
+              <input type="checkbox" id="sfLiLora2EnabledToggle" checked onchange="sfLocalInpaint_toggleLoraEnabled(2, this.checked)">
+              <span>2段目 LoRA <small style="opacity:.7; font-weight:400;">(aidmaNSFWunlock v0.2)</small></span>
+            </label>
+            <span class="runpod-lora-off-tag">OFF (ノード除外)</span>
             <span style="font-size:0.65rem; color:var(--text-muted);">aidma_nsfw_unlock_780667.safetensors</span>
           </div>
           <div style="display:flex; align-items:center; gap:6px;">
@@ -17772,6 +17778,31 @@ button.runpod-lora1-trig-status {
         <button type="button" id="sfLiRerollBtn" class="btn btn-accent" onclick="sfLocalInpaint_run(true)">🎲 別Seedで再生成 (Reroll)</button>
         <button type="button" id="sfLiSaveGalleryBtn" class="btn btn-primary" onclick="sfLocalInpaint_saveToGallery()">💾 ギャラリーへ保存</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: INPAINT MODE CHOICE HUB (3択ハブ) ==================== -->
+<div id="sfInpaintChoiceModal" class="modal-backdrop" style="z-index:278;" onclick="if(event.target===this) sfInpaintChoice_close()">
+  <div class="modal-box" style="max-width:460px;">
+    <div class="modal-header">
+      <h3 style="margin:0; font-size:0.95rem;">🖌 部分修正モードを選択</h3>
+      <button type="button" class="modal-close-btn" onclick="sfInpaintChoice_close()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
+    </div>
+    <div class="studio-decompose-choice-list">
+      <button type="button" class="studio-decompose-choice-btn is-recommended" onclick="sfInpaintChoice_select('nb3_mask')">
+        <span class="studio-decompose-choice-title">✨ NB3 マスク限定修正</span>
+        <span class="studio-decompose-choice-desc">指・足・小物・表情の修正（RunPod不要・造形に最強）</span>
+      </button>
+      <button type="button" class="studio-decompose-choice-btn" onclick="sfInpaintChoice_select('crop_stitch')">
+        <span class="studio-decompose-choice-title">🎯 Crop &amp; Stitch（拡大修正）</span>
+        <span class="studio-decompose-choice-desc">局部・小さい顔や指を高精細に描き直す（RunPod FLUX）</span>
+      </button>
+      <button type="button" class="studio-decompose-choice-btn" onclick="sfInpaintChoice_select('full_pass')">
+        <span class="studio-decompose-choice-title">🖌 全体1パス修正（広範囲）</span>
+        <span class="studio-decompose-choice-desc">背景や衣装など広い面積を馴染ませて変更（RunPod / NB3）</span>
+      </button>
+      <button type="button" class="btn btn-outline" style="width:100%; margin-top:2px;" onclick="sfInpaintChoice_close()">キャンセル</button>
     </div>
   </div>
 </div>
@@ -18557,34 +18588,65 @@ button.runpod-lora1-trig-status {
 </div>
 
 <!-- ==================== MODAL: INPAINTING (部分修正) ==================== -->
-<div id="inpaintModal" class="modal-backdrop" style="z-index:236;" onclick="if(event.target===this) closeInpaintModal()">
+<div id="inpaintModal" class="modal-backdrop" style="z-index:236;">
   <div class="modal-box" style="max-width:720px;">
     <div class="modal-header">
-      <div class="modal-title">🖌️ 部分修正</div>
+      <div class="modal-title" id="inpaintModalTitle">🖌️ 部分修正</div>
       <button type="button" class="modal-close-btn" onclick="closeInpaintModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
     </div>
-    <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+    <div class="modal-body" style="display:flex; flex-direction:column; gap:10px;">
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
         <span class="inpaint-meta-badge" id="inpaintSourceMeta">対象画像: 読込中…</span>
         <div class="dismissible-tip" data-tip-id="tip_inpaint_guide" style="font-size:0.72rem; color:var(--text-muted); align-items:center;">
-          <span class="dismissible-tip-text">赤いブラシで修正したい部分だけ塗ってください（2本指ピンチ／ホイールで最大800%拡大・移動対応）</span>
+          <span class="dismissible-tip-text">開いた直後から赤いブラシで修正したい部分だけ塗れます（2本指ピンチ／ホイールで最大800%拡大・移動対応）</span>
           <button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_inpaint_guide')">×</button>
         </div>
       </div>
 
-      <div class="inpaint-canvas-shell inpaint-preview-tap-shell" id="inpaintCanvasShell" onclick="openInpaintFullscreenEditor()" title="タップして全画面でマスクを描画">
+      <!-- Inline Zoom Controls (Unified 100% - 800%) -->
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; padding:6px 8px; border-radius:8px; background:rgba(15,23,42,0.45); border:1px solid rgba(148,163,184,0.16);">
+        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+          <button type="button" class="inpaint-tool-btn" onclick="stepInpaintZoom(-1)" title="縮小">－</button>
+          <span class="inpaint-zoom-badge" id="inpaintInlineZoomVal">100%</span>
+          <button type="button" class="inpaint-tool-btn" onclick="stepInpaintZoom(1)" title="拡大">＋</button>
+        </div>
+        <div class="inpaint-tool-group" id="inpaintInlineZoomPresets">
+          <button type="button" class="inpaint-tool-btn inpaint-zoom-preset active" data-inpaint-zoom="1" onclick="setInpaintCanvasZoom(1)">1x</button>
+          <button type="button" class="inpaint-tool-btn inpaint-zoom-preset" data-inpaint-zoom="2" onclick="setInpaintCanvasZoom(2)">2x</button>
+          <button type="button" class="inpaint-tool-btn inpaint-zoom-preset" data-inpaint-zoom="4" onclick="setInpaintCanvasZoom(4)">4x</button>
+          <button type="button" class="inpaint-tool-btn inpaint-zoom-preset" data-inpaint-zoom="8" onclick="setInpaintCanvasZoom(8)">8x</button>
+          <button type="button" class="inpaint-tool-btn" onclick="resetInpaintCanvasView()" title="表示位置と倍率をリセット">↺</button>
+        </div>
+      </div>
+
+      <div class="inpaint-canvas-shell" id="inpaintCanvasShell">
         <div class="inpaint-stage-wrap" id="inpaintStageWrap">
           <img id="inpaintBaseImg" class="inpaint-base-img" alt="inpaint source" draggable="false">
           <canvas id="inpaintMaskCanvas"></canvas>
         </div>
-        <span class="inpaint-preview-tap-pill">⛶ 画像タップで全画面拡大して塗る（最大800%）</span>
       </div>
 
-      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
-        <button type="button" class="btn btn-secondary btn-sm" onclick="openInpaintFullscreenEditor()" style="flex:1; min-width:160px;">⛶ 全画面でマスクを塗る（最大800%）</button>
-        <div class="inpaint-tool-group">
-          <button type="button" id="inpaintUndoBtnInline" class="inpaint-tool-btn" onclick="undoInpaintMask()" disabled>↩ 1手戻す</button>
-          <button type="button" class="inpaint-tool-btn" onclick="clearInpaintMask()">🗑 全消去</button>
+      <!-- Inline Mask Controls (Unified with Crop & Stitch) -->
+      <div style="display:flex; flex-direction:column; gap:8px; padding:8px; border-radius:8px; background:rgba(15,23,42,0.45); border:1px solid rgba(148,163,184,0.16);">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+          <div class="inpaint-tool-group">
+            <button type="button" id="inpaintInlinePenBtn" class="inpaint-tool-btn active" onclick="setInpaintTool('pen')" aria-pressed="true">🖌 ブラシ</button>
+            <button type="button" id="inpaintInlineEraserBtn" class="inpaint-tool-btn" onclick="setInpaintTool('eraser')" aria-pressed="false">🧽 消しゴム</button>
+            <button type="button" id="inpaintInlinePanBtn" class="inpaint-tool-btn" onclick="setInpaintTool('pan')" aria-pressed="false">✋ 移動</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" id="inpaintUndoBtnInline" class="btn btn-outline btn-xs" onclick="undoInpaintMask()" disabled>↶ 戻す</button>
+            <button type="button" class="btn btn-outline btn-xs" onclick="clearInpaintMask()">🗑 クリア</button>
+            <button type="button" id="inpaintInlineMaskVisBtn" class="btn btn-secondary btn-xs" onclick="toggleInpaintMaskVisibility()" aria-pressed="true">👁 マスク表示 ON</button>
+            <button type="button" class="btn btn-secondary btn-xs" onclick="openInpaintFullscreenEditor('inpaint')" title="全画面で精密にマスクを描画">⛶ 全画面で塗る</button>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; width:100%; min-width:0;">
+          <span style="font-size:0.72rem; color:#cbd5e1; white-space:nowrap;">ブラシ幅</span>
+          <div style="flex:1; min-width:80px; display:flex; align-items:center; padding:3px 6px; box-sizing:border-box;">
+            <input type="range" id="inpaintInlineBrushRange" min="8" max="160" step="2" value="40" oninput="onInpaintBrushSliderInput(this.value)" style="width:100%; min-width:0; margin:0;">
+          </div>
+          <span id="inpaintInlineBrushVal" style="font-size:0.72rem; font-weight:700; color:#e2e8f0; min-width:36px; text-align:right; white-space:nowrap;">40px</span>
         </div>
       </div>
 
@@ -18692,10 +18754,34 @@ button.runpod-lora1-trig-status {
         <label class="inpaint-strict-label" for="inpaintFaceCropToggle">
           <input type="checkbox" id="inpaintFaceCropToggle" checked onchange="onInpaintFaceCropChange(this.checked)">
           <span>
-            <strong style="color:#93c5fd;">🔒 顔周辺だけ切り抜いて送信＆元解像度でフェザー合成（フィルター回避・衣装保護）</strong><br>
-            <span style="font-size:0.7rem; color:var(--text-muted);">Gemini NB3＋マスク指定時に有効：マスク範囲＋上左右40%・下18%の顔周辺のみ送信し、自動色合わせ後に元解像度画像へ滑らかに合成します（衣装・体型・背景は100%無劣化）。</span>
+            <strong style="color:#93c5fd;">🔒 マスク周辺だけ切り抜いて送信＆元解像度でフェザー合成（フィルター回避・非マスク保護）</strong><br>
+            <span style="font-size:0.7rem; color:var(--text-muted);">Gemini NB3＋マスク指定時に有効：マスク範囲周辺のみ切り抜いて送信し、自動色合わせ後に元解像度画像へ滑らかに合成します（マスク外は100%無劣化）。</span>
           </span>
         </label>
+      </div>
+
+      <!-- NB3 Feathered Alpha Compositing Slider (All NB3 Mask Routes) -->
+      <div id="inpaintNb3FeatherBox" class="param-lock-box is-locked" data-param-lock-panel="inpaint-nb3-feather" onclick="unlockSettingsParamPanel(this, event)" style="padding:8px 10px; border-radius:8px; background:rgba(15,23,42,0.45); border:1px solid rgba(56,189,248,0.28);">
+        <div class="param-lock-bar" style="margin-bottom:5px;">
+          <span class="param-lock-badge">🔒 ロック中（タップして編集）</span>
+          <button type="button" class="btn btn-outline btn-xs param-lock-toggle" onclick="toggleSettingsParamLock(this, event)">編集する</button>
+        </div>
+        <div class="param-lock-body">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
+            <span style="font-size:0.74rem; font-weight:700; color:#bae6fd;">🫧 境界フェザー幅（NB3 自動フェザー合成）</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span id="inpaintNb3FeatherVal" style="font-size:0.72rem; font-weight:700; color:#e0f2fe; background:rgba(30,41,59,0.85); border:1px solid rgba(56,189,248,0.35); border-radius:999px; padding:1px 8px; white-space:nowrap;">自動 (推奨)</span>
+              <button type="button" id="inpaintNb3FeatherAutoBtn" class="btn btn-primary btn-xs" onclick="setInpaintNb3FeatherAuto()" aria-pressed="true" style="padding:2px 8px; white-space:nowrap;">↺ 自動</button>
+            </div>
+          </div>
+          <div style="width:100%; min-width:0; display:flex; align-items:center; padding:3px 6px; box-sizing:border-box;">
+            <input type="range" id="inpaintNb3FeatherSlider" min="2" max="48" step="2" value="14" oninput="onInpaintNb3FeatherSliderInput(this.value)" style="width:100%; min-width:0; margin:0; accent-color:#38bdf8;">
+          </div>
+          <div class="dismissible-tip" data-tip-id="tip_inpaint_nb3_feather" style="font-size:0.69rem; color:var(--text-muted); margin-top:4px;">
+            <span class="dismissible-tip-text">※ マスク中心は100%生成結果を採用し、境界のみ滑らかにぼかして元画像へ馴染ませます（マスク外は100%無劣化）。自動時は画像サイズに応じ約12〜16px基準で最適化します。</span>
+            <button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_inpaint_nb3_feather')">×</button>
+          </div>
+        </div>
       </div>
 
       <div class="inpaint-strength-box is-dimmed" id="inpaintStrengthBox">
@@ -18703,7 +18789,9 @@ button.runpod-lora1-trig-status {
           <label for="inpaintStrengthSlider" style="font-size:0.76rem; font-weight:700; color:var(--text);">描き変え強度（Denoise / Strength）</label>
           <span style="font-size:0.78rem; font-weight:700; color:#c4b5fd;" id="inpaintStrengthVal">0.80</span>
         </div>
-        <input type="range" id="inpaintStrengthSlider" min="0.40" max="1.00" step="0.01" value="0.80" style="width:100%; accent-color:#8b5cf6;" oninput="onInpaintStrengthInput(this.value)">
+        <div style="width:100%; min-width:0; display:flex; align-items:center; padding:3px 6px; box-sizing:border-box;">
+          <input type="range" id="inpaintStrengthSlider" min="0.40" max="1.00" step="0.01" value="0.80" style="width:100%; min-width:0; margin:0; accent-color:#8b5cf6;" oninput="onInpaintStrengthInput(this.value)">
+        </div>
         <div class="dismissible-tip" data-tip-id="tip_inpaint_strength" style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;" id="inpaintStrengthHint">
           <span class="dismissible-tip-text">※ RunPod / fal.ai 実行時に有効（値が大きいほど元画像を大きく描き変えます）。Gemini / Alibaba は自動最適化されます。</span>
           <button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_inpaint_strength')">×</button>
@@ -18942,7 +19030,7 @@ button.runpod-lora1-trig-status {
 </div>
 
 <!-- ==================== MODAL: INPAINT FULLSCREEN MASK EDITOR ==================== -->
-<div id="inpaintFsModal" class="inpaint-fs-modal" role="dialog" aria-modal="true" aria-label="部分修正 全画面マスク編集">
+<div id="inpaintFsModal" class="inpaint-fs-modal" style="z-index:295;" role="dialog" aria-modal="true" aria-label="部分修正 全画面マスク編集">
   <div class="inpaint-fs-header">
     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
       <span style="font-size:0.82rem; font-weight:800; color:var(--text);">🖌 マスク描画</span>
@@ -18976,11 +19064,14 @@ button.runpod-lora1-trig-status {
       </div>
       <div class="inpaint-brush-slider-wrap">
         <span>太さ: <strong id="inpaintBrushSizeVal" style="color:var(--text);">40</strong>px</span>
-        <input type="range" id="inpaintBrushSizeSlider" min="8" max="160" step="2" value="40" oninput="onInpaintBrushSliderInput(this.value)">
+        <div style="flex:1; min-width:80px; display:flex; align-items:center; padding:2px 4px; box-sizing:border-box;">
+          <input type="range" id="inpaintBrushSizeSlider" min="8" max="160" step="2" value="40" oninput="onInpaintBrushSliderInput(this.value)" style="width:100%; min-width:0; margin:0;">
+        </div>
       </div>
       <div class="inpaint-tool-group">
-        <button type="button" id="inpaintUndoBtn" class="inpaint-tool-btn" onclick="undoInpaintMask()" disabled>↩ 戻す</button>
-        <button type="button" id="inpaintClearBtn" class="inpaint-tool-btn" onclick="clearInpaintMask()">🗑 全消去</button>
+        <button type="button" id="inpaintUndoBtn" class="inpaint-tool-btn" onclick="undoInpaintMask()" disabled>↶ 戻す</button>
+        <button type="button" id="inpaintClearBtn" class="inpaint-tool-btn" onclick="clearInpaintMask()">🗑 クリア</button>
+        <button type="button" id="inpaintFsMaskVisBtn" class="inpaint-tool-btn active" onclick="toggleInpaintMaskVisibility()" aria-pressed="true">👁 ON</button>
       </div>
     </div>
   </div>
@@ -31315,7 +31406,7 @@ function updateStudioButtons() {
   const has = !!(appState.currentResult && appState.currentResult.dataUrl);
   const hasDrafts = !!(appState.draftGrid && appState.draftGrid.items && appState.draftGrid.items.length > 0);
   const busy = appState.isBusy;
-  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'setRef2StudioBtn', 'refineStudioBtn', 'upscaleStudioBtn', 'inpaintStudioBtn', 'localInpaintStudioBtn', 'studioImg2PromptBtn', 'sendStampFlowBtn', 'nb3Layer_openFromStudioBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn'];
+  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'setRef2StudioBtn', 'refineStudioBtn', 'upscaleStudioBtn', 'inpaintStudioBtn', 'studioImg2PromptBtn', 'sendStampFlowBtn', 'nb3Layer_openFromStudioBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn'];
   ids.forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = !has;
@@ -31332,7 +31423,7 @@ function updateEditorButtons() {
     'editorSaveGalleryBtn', 'editorCopyBtn', 'editorSavePngBtn', 'editorSaveJpgBtn',
     'editorShareBtn', 'editorSetRefBtn', 'editorSetStyleRefBtn', 'editorImg2PromptBtn', 'editorSendStampFlowBtn',
     'editorOpenInpaintBtn', 'editorRefineExportBtn', 'editorUpscaleExportBtn',
-    'editorInpaintExportBtn', 'editorLocalInpaintExportBtn',
+    'editorInpaintExportBtn',
     'compareBeforeBtn', 'autoEnhanceEditorBtn', 'clearEditorImageBtn'
   ];
   ids.forEach(id => {
@@ -34645,7 +34736,7 @@ async function detailAction(act) {
     return;
   }
   if (act === 'inpaint') {
-    openInpaintModal('gallery', hydratedScene);
+    sfInpaintChoice_open('gallery', hydratedScene);
     return;
   }
   if (act === 'local_inpaint') {
@@ -39116,6 +39207,7 @@ function exportBackupJson() {
     devToolOrder: loadDevToolOrder(),
     dismissedTips: loadDismissedTips(),
     inpaintStrictMask: appState.inpaintStrictMask !== false,
+    inpaintNb3FeatherPx: (typeof safeGetLS === 'function') ? safeGetLS('sc_inpaintNb3FeatherPx', 'auto') : 'auto',
     favorites: appState.favorites,
     mySubjects: appState.mySubjects,
     customCategories: appState.customCategories,
@@ -39311,6 +39403,12 @@ async function importBackupJson(event) {
     if (typeof data.inpaintStrictMask === 'boolean') {
       appState.inpaintStrictMask = data.inpaintStrictMask;
       safeSetLS('sc_inpaintStrictMask', appState.inpaintStrictMask ? '1' : '0');
+    }
+    if (data.inpaintNb3FeatherPx !== undefined && data.inpaintNb3FeatherPx !== null) {
+      const fv = String(data.inpaintNb3FeatherPx);
+      safeSetLS('sc_inpaintNb3FeatherPx', fv === 'auto' ? 'auto' : String(Math.max(2, Math.min(48, Math.round(Number(fv) || 14)))));
+      if (typeof loadNb3FeatherSettings === 'function') loadNb3FeatherSettings();
+      if (typeof syncNb3FeatherUI === 'function') syncNb3FeatherUI();
     }
     if (data.favorites && typeof data.favorites === 'object') appState.favorites = { ...appState.favorites, ...data.favorites };
     if (Array.isArray(data.mySubjects)) {
@@ -40283,12 +40381,194 @@ function closeHybridUpscaleModal() {
 /* ==========================================================================
    INPAINTING (部分修正 — Gemini / RunPod ComfyUI / fal.ai / Alibaba Cloud)
    ========================================================================== */
+let sfInpaintFsOwner = ''; // '' | 'inpaint' | 'local'
+
+function computeAutoNb3FeatherPx(imgW, imgH, maskBox = null) {
+  const baseEdge = Math.max(64, Math.min(Number(imgW) || 1024, Number(imgH) || 1024));
+  let rec = Math.round(baseEdge * 0.014);
+  if (maskBox && maskBox.width && maskBox.height) {
+    const mEdge = Math.min(maskBox.width, maskBox.height);
+    if (mEdge < 120) rec = Math.min(rec, Math.max(8, Math.round(mEdge * 0.14)));
+  }
+  return Math.max(10, Math.min(24, rec));
+}
+
+function getEffectiveNb3FeatherPx(imgW, imgH, maskBox = null) {
+  const mode = appState.inpaintNb3FeatherMode || 'auto';
+  if (mode === 'manual') {
+    const manual = Math.round(Number(appState.inpaintNb3FeatherPx));
+    if (Number.isFinite(manual) && manual >= 0) {
+      return Math.max(0, Math.min(48, manual));
+    }
+  }
+  return computeAutoNb3FeatherPx(imgW, imgH, maskBox);
+}
+
+function loadNb3FeatherSettings() {
+  const saved = (typeof safeGetLS === 'function') ? safeGetLS('sc_inpaintNb3FeatherPx', 'auto') : 'auto';
+  if (saved === 'auto' || saved === '' || saved === null || saved === undefined) {
+    appState.inpaintNb3FeatherMode = 'auto';
+    appState.inpaintNb3FeatherPx = 14;
+  } else {
+    const n = Math.max(2, Math.min(48, Math.round(Number(saved) || 14)));
+    appState.inpaintNb3FeatherMode = 'manual';
+    appState.inpaintNb3FeatherPx = n;
+  }
+}
+
+function syncNb3FeatherUI() {
+  const isAuto = (appState.inpaintNb3FeatherMode || 'auto') === 'auto';
+  const src = appState.inpaintSource;
+  const autoPx = computeAutoNb3FeatherPx(src?.width || 1024, src?.height || 1024);
+  const displayPx = isAuto ? autoPx : Math.max(2, Math.min(48, Math.round(Number(appState.inpaintNb3FeatherPx) || 14)));
+  const slider = document.getElementById('inpaintNb3FeatherSlider');
+  if (slider) slider.value = String(displayPx);
+  const valEl = document.getElementById('inpaintNb3FeatherVal');
+  if (valEl) valEl.textContent = isAuto ? `自動 (約${autoPx}px)` : `${displayPx}px`;
+  const autoBtn = document.getElementById('inpaintNb3FeatherAutoBtn');
+  if (autoBtn) {
+    autoBtn.classList.toggle('btn-primary', isAuto);
+    autoBtn.classList.toggle('btn-outline', !isAuto);
+    autoBtn.setAttribute('aria-pressed', isAuto ? 'true' : 'false');
+  }
+}
+
+function onInpaintNb3FeatherSliderInput(val) {
+  const n = Math.max(2, Math.min(48, Math.round(Number(val) || 14)));
+  appState.inpaintNb3FeatherMode = 'manual';
+  appState.inpaintNb3FeatherPx = n;
+  if (typeof safeSetLS === 'function') safeSetLS('sc_inpaintNb3FeatherPx', String(n));
+  syncNb3FeatherUI();
+}
+
+function setInpaintNb3FeatherAuto() {
+  appState.inpaintNb3FeatherMode = 'auto';
+  if (typeof safeSetLS === 'function') safeSetLS('sc_inpaintNb3FeatherPx', 'auto');
+  syncNb3FeatherUI();
+}
+
+// Fast exact 2-pass Chamfer/Euclidean outward smoothstep feathering:
+// - Painted mask core (alpha > 127): strictly 255 (100% generated result)
+// - Feather zone (0 < dist < featherPx): C1 smoothstep fade (3t^2 - 2t^3)
+// - Outside feather zone (dist >= featherPx): strictly 0 (100% original image, 0px change)
+// - Optional cropRect clamp: guarantees alpha === 0 at non-image-border crop edges (zero rectangular seam)
+function buildExactFeatheredAlphaBytes(binaryMaskBytes, w, h, featherPx, cropRect = null, fullW = 0, fullH = 0) {
+  const total = w * h;
+  const out = new Uint8Array(total);
+  const r = Math.max(0, Math.min(64, Math.round(Number(featherPx) || 0)));
+  if (r <= 0) {
+    for (let i = 0; i < total; i++) out[i] = binaryMaskBytes[i] ? 255 : 0;
+    return out;
+  }
+
+  // Compute outward Euclidean distance from binaryMaskBytes using 2-pass chamfer (exact-like 3-4 / 1-sqrt2)
+  const INF = 1e6;
+  const dist = new Float32Array(total);
+  for (let i = 0; i < total; i++) {
+    dist[i] = binaryMaskBytes[i] ? 0 : INF;
+  }
+  const SQRT2 = 1.41421356;
+  // Forward pass (top-left to bottom-right)
+  for (let y = 0; y < h; y++) {
+    const row = y * w;
+    for (let x = 0; x < w; x++) {
+      const idx = row + x;
+      let d = dist[idx];
+      if (d === 0) continue;
+      if (x > 0) {
+        const dl = dist[idx - 1] + 1;
+        if (dl < d) d = dl;
+      }
+      if (y > 0) {
+        const du = dist[idx - w] + 1;
+        if (du < d) d = du;
+        if (x > 0) {
+          const dul = dist[idx - w - 1] + SQRT2;
+          if (dul < d) d = dul;
+        }
+        if (x + 1 < w) {
+          const dur = dist[idx - w + 1] + SQRT2;
+          if (dur < d) d = dur;
+        }
+      }
+      dist[idx] = d;
+    }
+  }
+  // Backward pass (bottom-right to top-left)
+  for (let y = h - 1; y >= 0; y--) {
+    const row = y * w;
+    for (let x = w - 1; x >= 0; x--) {
+      const idx = row + x;
+      let d = dist[idx];
+      if (d === 0) continue;
+      if (x + 1 < w) {
+        const dr = dist[idx + 1] + 1;
+        if (dr < d) d = dr;
+      }
+      if (y + 1 < h) {
+        const dd = dist[idx + w] + 1;
+        if (dd < d) d = dd;
+        if (x + 1 < w) {
+          const ddr = dist[idx + w + 1] + SQRT2;
+          if (ddr < d) d = ddr;
+        }
+        if (x > 0) {
+          const ddl = dist[idx + w - 1] + SQRT2;
+          if (ddl < d) d = ddl;
+        }
+      }
+      dist[idx] = d;
+    }
+  }
+
+  const clampLeft = cropRect && cropRect.x > 0;
+  const clampTop = cropRect && cropRect.y > 0;
+  const clampRight = cropRect && fullW > 0 && (cropRect.x + cropRect.w) < fullW;
+  const clampBottom = cropRect && fullH > 0 && (cropRect.y + cropRect.h) < fullH;
+  const edgeFade = Math.max(6, Math.min(r, 16));
+
+  for (let y = 0; y < h; y++) {
+    const row = y * w;
+    for (let x = 0; x < w; x++) {
+      const idx = row + x;
+      const d = dist[idx];
+      if (d >= r) {
+        out[idx] = 0;
+        continue;
+      }
+      let alphaF;
+      if (d <= 0) {
+        alphaF = 1;
+      } else {
+        const t = 1 - (d / r);
+        alphaF = t * t * (3 - 2 * t);
+      }
+      if (cropRect) {
+        let edgeFactor = 1;
+        if (clampLeft && x < edgeFade) edgeFactor = Math.min(edgeFactor, x / edgeFade);
+        if (clampTop && y < edgeFade) edgeFactor = Math.min(edgeFactor, y / edgeFade);
+        if (clampRight && (w - 1 - x) < edgeFade) edgeFactor = Math.min(edgeFactor, (w - 1 - x) / edgeFade);
+        if (clampBottom && (h - 1 - y) < edgeFade) edgeFactor = Math.min(edgeFactor, (h - 1 - y) / edgeFade);
+        if (edgeFactor < 1) {
+          const ef = Math.max(0, edgeFactor);
+          alphaF *= (ef * ef * (3 - 2 * ef));
+        }
+      }
+      out[idx] = Math.max(0, Math.min(255, Math.round(alphaF * 255)));
+    }
+  }
+  return out;
+}
+
 class InpaintMaskPainter {
   constructor(canvasId) {
     this.canvas = document.getElementById(canvasId);
-    this.shell = document.getElementById('inpaintFsViewport') || document.getElementById('inpaintCanvasShell');
+    this.inlineShell = document.getElementById('inpaintCanvasShell');
+    this.fsShell = document.getElementById('inpaintFsViewport');
+    this.shell = this.inlineShell || this.fsShell;
     this.stageWrap = document.getElementById('inpaintStageWrap');
     this.isFullscreen = false;
+    this.maskVisible = true;
     this.ctx = this.canvas ? this.canvas.getContext('2d', { willReadFrequently: true }) : null;
     this.tool = 'pen'; // 'pen' | 'eraser' | 'pan'
     this.brushSize = 40;
@@ -40297,9 +40577,12 @@ class InpaintMaskPainter {
     this.drawMoveCount = 0;
     this.lastPt = null;
     this.undoStack = [];
-    this.maxUndo = 10;
+    this.maxUndo = 15;
     this.naturalWidth = 1024;
     this.naturalHeight = 1024;
+    this.hasMaskStroke = false;
+    this.maskSnapshotImageData = null;
+    this.maskSnapshotDataUrl = '';
     this.zoom = 1;
     this.minZoom = 1;
     this.maxZoom = 8;
@@ -40314,36 +40597,131 @@ class InpaintMaskPainter {
     this.isPanning = false;
     this.panPointerId = null;
     this.panStart = null;
+    this._lifecycleBound = false;
     this._bindEvents();
   }
 
+  _isModalOpen() {
+    const m = document.getElementById('inpaintModal');
+    return !!(m && m.classList.contains('open'));
+  }
+
+  _ensureCtx(forceRecreate = false) {
+    if (!this.canvas) return null;
+    if (!this.ctx || forceRecreate) {
+      this.ctx = this.canvas.getContext('2d', { willReadFrequently: true });
+    }
+    return this.ctx;
+  }
+
   initForImage(width, height) {
-    if (!this.canvas || !this.ctx) return;
+    if (!this.canvas) return;
+    const ctx = this._ensureCtx(true);
+    if (!ctx) return;
     this.naturalWidth = Math.max(1, Math.round(width || 1024));
     this.naturalHeight = Math.max(1, Math.round(height || 1024));
     this.canvas.width = this.naturalWidth;
     this.canvas.height = this.naturalHeight;
-    this.ctx.clearRect(0, 0, this.naturalWidth, this.naturalHeight);
+    ctx.clearRect(0, 0, this.naturalWidth, this.naturalHeight);
     this.undoStack = [];
-    this.isDrawing = false;
-    this.drawPointerId = null;
-    this.isPanning = false;
-    this.isPinching = false;
-    this.activePointers.clear();
-    this.lastPt = null;
+    this.hasMaskStroke = false;
+    this.maskSnapshotImageData = null;
+    this.maskSnapshotDataUrl = '';
+    this.maskVisible = true;
+    this.canvas.style.opacity = '0.52';
+    this.resetPointerState(false);
     this.resetView();
     this._updateUndoBtn();
   }
 
+  captureSnapshot(onlyIfNonEmpty = false) {
+    const ctx = this._ensureCtx(false);
+    if (!ctx || !this.canvas || !this.canvas.width || !this.canvas.height) return;
+    try {
+      const hasPix = this.hasPainted();
+      if (onlyIfNonEmpty && !hasPix) return;
+      this.hasMaskStroke = hasPix;
+      if (!hasPix) {
+        this.maskSnapshotImageData = null;
+        this.maskSnapshotDataUrl = '';
+        return;
+      }
+      this.maskSnapshotImageData = ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+      try {
+        this.maskSnapshotDataUrl = this.canvas.toDataURL('image/png');
+      } catch (_) {}
+    } catch (_) {}
+  }
+
+  restoreFromSnapshot(force = false) {
+    if (!this.canvas || !this.naturalWidth || !this.naturalHeight) return;
+    const ctx = this._ensureCtx(force);
+    if (!ctx) return;
+    if (this.canvas.width !== this.naturalWidth || this.canvas.height !== this.naturalHeight) {
+      this.canvas.width = this.naturalWidth;
+      this.canvas.height = this.naturalHeight;
+    }
+    if (!force && this.hasPainted()) return;
+    if (this.maskSnapshotImageData && this.maskSnapshotImageData.width === this.canvas.width && this.maskSnapshotImageData.height === this.canvas.height) {
+      try {
+        ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        ctx.putImageData(this.maskSnapshotImageData, 0, 0);
+        return;
+      } catch (_) {}
+    }
+    if (this.maskSnapshotDataUrl) {
+      const img = new Image();
+      img.onload = () => {
+        if (!this._isModalOpen()) return;
+        const c2 = this._ensureCtx(false);
+        if (!c2) return;
+        c2.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        c2.drawImage(img, 0, 0, this.canvas.width, this.canvas.height);
+      };
+      img.src = this.maskSnapshotDataUrl;
+    }
+  }
+
+  resetPointerState(commitSnapshot = true) {
+    const wasDrawing = this.isDrawing;
+    this.activePointers.clear();
+    this.isDrawing = false;
+    this.drawPointerId = null;
+    this.drawMoveCount = 0;
+    this.lastPt = null;
+    this.isPinching = false;
+    this.pinchStartDist = 0;
+    this.pinchStartMid = null;
+    this.pinchStartPan = null;
+    this.isPanning = false;
+    this.panPointerId = null;
+    this.panStart = null;
+    if (this.inlineShell) this.inlineShell.classList.remove('is-panning');
+    if (this.fsShell) this.fsShell.classList.remove('is-panning');
+    if (commitSnapshot && wasDrawing) {
+      this.captureSnapshot(false);
+    }
+  }
+
+  recoverAfterResume() {
+    if (!this._isModalOpen()) return;
+    this.resetPointerState(false);
+    if (this.hasMaskStroke && !this.hasPainted()) {
+      this.restoreFromSnapshot(true);
+    }
+    this._applyTransform();
+  }
+
   _clampPan() {
-    if (!this.shell || !this.stageWrap) return;
+    const activeShell = this.isFullscreen ? this.fsShell : this.inlineShell;
+    if (!activeShell || !this.stageWrap) return;
     if (this.zoom <= 1.001) {
       this.panX = 0;
       this.panY = 0;
       return;
     }
-    const baseW = this.stageWrap.offsetWidth || this.shell.clientWidth || 300;
-    const baseH = this.stageWrap.offsetHeight || this.shell.clientHeight || 300;
+    const baseW = this.stageWrap.offsetWidth || activeShell.clientWidth || 300;
+    const baseH = this.stageWrap.offsetHeight || activeShell.clientHeight || 300;
     const maxX = Math.max(40, (baseW * this.zoom - baseW) * 0.55 + 48);
     const maxY = Math.max(40, (baseH * this.zoom - baseH) * 0.55 + 48);
     this.panX = Math.max(-maxX, Math.min(maxX, this.panX));
@@ -40355,15 +40733,25 @@ class InpaintMaskPainter {
     if (this.stageWrap) {
       this.stageWrap.style.transform = `translate(${this.panX.toFixed(1)}px, ${this.panY.toFixed(1)}px) scale(${this.zoom.toFixed(3)})`;
     }
-    const badge = document.getElementById('inpaintZoomVal');
-    if (badge) badge.textContent = `${Math.round(this.zoom * 100)}%`;
-    document.querySelectorAll('#inpaintZoomPresets .inpaint-zoom-preset').forEach(btn => {
+    const pct = `${Math.round(this.zoom * 100)}%`;
+    const badgeInline = document.getElementById('inpaintInlineZoomVal');
+    if (badgeInline) badgeInline.textContent = pct;
+    document.querySelectorAll('#inpaintInlineZoomPresets .inpaint-zoom-preset').forEach(btn => {
       const target = Number(btn.dataset.inpaintZoom || 1);
       btn.classList.toggle('active', Math.abs(this.zoom - target) < 0.08);
     });
+    if (sfInpaintFsOwner === 'inpaint') {
+      const badgeFs = document.getElementById('inpaintZoomVal');
+      if (badgeFs) badgeFs.textContent = pct;
+      document.querySelectorAll('#inpaintZoomPresets .inpaint-zoom-preset').forEach(btn => {
+        const target = Number(btn.dataset.inpaintZoom || 1);
+        btn.classList.toggle('active', Math.abs(this.zoom - target) < 0.08);
+      });
+    }
   }
 
   setZoom(nextZoom, anchorClientX, anchorClientY) {
+    const activeShell = this.isFullscreen ? this.fsShell : this.inlineShell;
     const clamped = Math.max(this.minZoom, Math.min(this.maxZoom, Number(nextZoom) || 1));
     if (clamped <= 1.001) {
       this.zoom = 1;
@@ -40372,8 +40760,8 @@ class InpaintMaskPainter {
       this._applyTransform();
       return;
     }
-    if (typeof anchorClientX === 'number' && typeof anchorClientY === 'number' && this.shell) {
-      const shellRect = this.shell.getBoundingClientRect();
+    if (typeof anchorClientX === 'number' && typeof anchorClientY === 'number' && activeShell) {
+      const shellRect = activeShell.getBoundingClientRect();
       const cx = shellRect.left + shellRect.width / 2;
       const cy = shellRect.top + shellRect.height / 2;
       const dx = anchorClientX - cx;
@@ -40401,20 +40789,26 @@ class InpaintMaskPainter {
       if (this.drawMoveCount <= 4 && this.undoStack.length > 0) {
         const snap = this.undoStack.pop();
         if (snap && this.ctx) this.ctx.putImageData(snap, 0, 0);
+        this.captureSnapshot(false);
         this._updateUndoBtn();
       }
     }
   }
 
-  _bindEvents() {
-    const target = this.shell || this.canvas;
+  _bindTarget(target, isFsTarget) {
     if (!target || !this.canvas) return;
-
+    const isActiveTarget = () => {
+      if (!this._isModalOpen()) return false;
+      if (isFsTarget) return this.isFullscreen && sfInpaintFsOwner === 'inpaint';
+      return !this.isFullscreen;
+    };
     const getTwoPointers = () => Array.from(this.activePointers.values()).slice(0, 2);
 
     const onDown = (e) => {
+      if (!isActiveTarget()) return;
       if (e.button !== undefined && e.button !== 0 && e.button !== 1 && e.pointerType === 'mouse') return;
       e.preventDefault();
+      this.shell = target;
       this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       try { target.setPointerCapture(e.pointerId); } catch (_) {}
 
@@ -40422,7 +40816,7 @@ class InpaintMaskPainter {
         this._cancelAccidentalStrokeForPinch();
         this.isPanning = false;
         this.panPointerId = null;
-        if (this.shell) this.shell.classList.remove('is-panning');
+        target.classList.remove('is-panning');
         const [p1, p2] = getTwoPointers();
         this.isPinching = true;
         this.pinchStartDist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
@@ -40432,19 +40826,21 @@ class InpaintMaskPainter {
         return;
       }
 
-      // Single pointer: Pan tool or middle-click drags canvas
       if (this.tool === 'pan' || e.button === 1) {
         this.isPanning = true;
         this.panPointerId = e.pointerId;
         this.panStart = { x: e.clientX, y: e.clientY, panX: this.panX, panY: this.panY };
-        if (this.shell) this.shell.classList.add('is-panning');
+        target.classList.add('is-panning');
         return;
       }
 
-      // Single pointer on canvas: draw mask
+      if (appState.inpaintBusy) return;
       const rect = this.canvas.getBoundingClientRect();
       if (e.clientX < rect.left - 8 || e.clientX > rect.right + 8 || e.clientY < rect.top - 8 || e.clientY > rect.bottom + 8) {
         return;
+      }
+      if (this.hasMaskStroke && !this.hasPainted()) {
+        this.restoreFromSnapshot(false);
       }
       this._pushUndoSnapshot();
       this.isDrawing = true;
@@ -40456,6 +40852,7 @@ class InpaintMaskPainter {
     };
 
     const onMove = (e) => {
+      if (!isActiveTarget()) return;
       if (this.activePointers.has(e.pointerId)) {
         this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       }
@@ -40465,16 +40862,14 @@ class InpaintMaskPainter {
         const dist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
         const mid = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
         const nextZoom = Math.max(this.minZoom, Math.min(this.maxZoom, this.pinchStartZoom * (dist / this.pinchStartDist)));
-        if (this.shell) {
-          const shellRect = this.shell.getBoundingClientRect();
-          const cx = shellRect.left + shellRect.width / 2;
-          const cy = shellRect.top + shellRect.height / 2;
-          const startDx = this.pinchStartMid.x - cx;
-          const startDy = this.pinchStartMid.y - cy;
-          const ratio = nextZoom / Math.max(0.01, this.pinchStartZoom);
-          this.panX = (mid.x - cx) - (startDx - this.pinchStartPan.x) * ratio;
-          this.panY = (mid.y - cy) - (startDy - this.pinchStartPan.y) * ratio;
-        }
+        const shellRect = target.getBoundingClientRect();
+        const cx = shellRect.left + shellRect.width / 2;
+        const cy = shellRect.top + shellRect.height / 2;
+        const startDx = this.pinchStartMid.x - cx;
+        const startDy = this.pinchStartMid.y - cy;
+        const ratio = nextZoom / Math.max(0.01, this.pinchStartZoom);
+        this.panX = (mid.x - cx) - (startDx - this.pinchStartPan.x) * ratio;
+        this.panY = (mid.y - cy) - (startDy - this.pinchStartPan.y) * ratio;
         this.zoom = nextZoom;
         this._applyTransform();
         return;
@@ -40488,7 +40883,7 @@ class InpaintMaskPainter {
         return;
       }
 
-      if (!this.isDrawing || e.pointerId !== this.drawPointerId) return;
+      if (!this.isDrawing || e.pointerId !== this.drawPointerId || appState.inpaintBusy) return;
       e.preventDefault();
       this.drawMoveCount += 1;
       const pt = this._getCanvasPoint(e);
@@ -40497,6 +40892,7 @@ class InpaintMaskPainter {
     };
 
     const onUp = (e) => {
+      if (!this.activePointers.has(e.pointerId) && e.pointerId !== this.drawPointerId && e.pointerId !== this.panPointerId) return;
       this.activePointers.delete(e.pointerId);
       try { target.releasePointerCapture(e.pointerId); } catch (_) {}
       if (this.isPinching && this.activePointers.size < 2) {
@@ -40508,17 +40904,19 @@ class InpaintMaskPainter {
         this.isPanning = false;
         this.panPointerId = null;
         this.panStart = null;
-        if (this.shell) this.shell.classList.remove('is-panning');
+        target.classList.remove('is-panning');
       }
       if (this.isDrawing && e.pointerId === this.drawPointerId) {
         this.isDrawing = false;
         this.drawPointerId = null;
         this.lastPt = null;
+        this.captureSnapshot(false);
         if (typeof myChar_updateInpaintMaskBadge === 'function') myChar_updateInpaintMaskBadge();
       }
     };
 
     const onWheel = (e) => {
+      if (!isActiveTarget()) return;
       e.preventDefault();
       const factor = e.deltaY < 0 ? 1.2 : (1 / 1.2);
       this.setZoom(this.zoom * factor, e.clientX, e.clientY);
@@ -40528,7 +40926,78 @@ class InpaintMaskPainter {
     target.addEventListener('pointermove', onMove, { passive: false });
     target.addEventListener('pointerup', onUp);
     target.addEventListener('pointercancel', onUp);
+    target.addEventListener('lostpointercapture', onUp);
+    target.addEventListener('touchcancel', () => this.resetPointerState(true), { passive: true });
     target.addEventListener('wheel', onWheel, { passive: false });
+  }
+
+  _bindEvents() {
+    if (this.inlineShell) this._bindTarget(this.inlineShell, false);
+    if (this.fsShell) this._bindTarget(this.fsShell, true);
+    if (this.canvas) {
+      this.canvas.addEventListener('contextlost', (e) => {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        this.resetPointerState(false);
+      });
+      this.canvas.addEventListener('contextrestored', () => {
+        this.recoverAfterResume();
+      });
+    }
+    if (!this._lifecycleBound) {
+      this._lifecycleBound = true;
+      const onGlobalEnd = (e) => {
+        if (!this._isModalOpen()) return;
+        if (this.activePointers.has(e.pointerId) || e.pointerId === this.drawPointerId || e.pointerId === this.panPointerId) {
+          const wasDrawing = this.isDrawing && e.pointerId === this.drawPointerId;
+          this.activePointers.delete(e.pointerId);
+          if (this.isPinching && this.activePointers.size < 2) {
+            this.isPinching = false;
+            this.pinchStartMid = null;
+            this.pinchStartPan = null;
+          }
+          if (this.isPanning && e.pointerId === this.panPointerId) {
+            this.isPanning = false;
+            this.panPointerId = null;
+            this.panStart = null;
+            if (this.inlineShell) this.inlineShell.classList.remove('is-panning');
+            if (this.fsShell) this.fsShell.classList.remove('is-panning');
+          }
+          if (wasDrawing) {
+            this.isDrawing = false;
+            this.drawPointerId = null;
+            this.lastPt = null;
+            this.captureSnapshot(false);
+            if (typeof myChar_updateInpaintMaskBadge === 'function') myChar_updateInpaintMaskBadge();
+          }
+        }
+      };
+      window.addEventListener('pointerup', onGlobalEnd, { passive: true });
+      window.addEventListener('pointercancel', onGlobalEnd, { passive: true });
+      window.addEventListener('blur', () => {
+        if (this._isModalOpen()) this.resetPointerState(true);
+      });
+      window.addEventListener('pagehide', () => {
+        if (this._isModalOpen()) {
+          this.resetPointerState(true);
+          this.captureSnapshot(true);
+        }
+      });
+      window.addEventListener('pageshow', () => {
+        if (this._isModalOpen()) this.recoverAfterResume();
+      });
+      window.addEventListener('focus', () => {
+        if (this._isModalOpen()) this.recoverAfterResume();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!this._isModalOpen()) return;
+        if (document.visibilityState === 'hidden') {
+          this.resetPointerState(true);
+          this.captureSnapshot(true);
+        } else if (document.visibilityState === 'visible') {
+          this.recoverAfterResume();
+        }
+      });
+    }
   }
 
   _getCanvasPoint(e) {
@@ -40549,8 +41018,8 @@ class InpaintMaskPainter {
   }
 
   _strokeSegment(p1, p2) {
-    if (!this.ctx) return;
-    const ctx = this.ctx;
+    const ctx = this._ensureCtx(false);
+    if (!ctx) return;
     ctx.save();
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -40561,6 +41030,7 @@ class InpaintMaskPainter {
     } else {
       ctx.globalCompositeOperation = 'source-over';
       ctx.strokeStyle = '#ef4444';
+      this.hasMaskStroke = true;
     }
     ctx.beginPath();
     ctx.moveTo(p1.x, p1.y);
@@ -40570,9 +41040,10 @@ class InpaintMaskPainter {
   }
 
   _pushUndoSnapshot() {
-    if (!this.ctx || !this.canvas.width || !this.canvas.height) return;
+    const ctx = this._ensureCtx(false);
+    if (!ctx || !this.canvas.width || !this.canvas.height) return;
     try {
-      const snap = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+      const snap = ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
       this.undoStack.push(snap);
       if (this.undoStack.length > this.maxUndo) {
         this.undoStack.shift();
@@ -40582,56 +41053,67 @@ class InpaintMaskPainter {
   }
 
   undo() {
-    if (!this.ctx || !this.undoStack.length) return;
+    const ctx = this._ensureCtx(false);
+    if (!ctx || !this.undoStack.length) return;
     const prev = this.undoStack.pop();
     if (prev) {
-      this.ctx.putImageData(prev, 0, 0);
+      ctx.putImageData(prev, 0, 0);
     }
+    this.captureSnapshot(false);
     this._updateUndoBtn();
   }
 
   clear() {
-    if (!this.ctx) return;
+    const ctx = this._ensureCtx(false);
+    if (!ctx) return;
     if (this.hasPainted()) {
       this._pushUndoSnapshot();
     }
-    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    this.hasMaskStroke = false;
+    this.maskSnapshotImageData = null;
+    this.maskSnapshotDataUrl = '';
     this._updateUndoBtn();
   }
 
   _updateUndoBtn() {
     const disabled = this.undoStack.length === 0;
-    const btn = document.getElementById('inpaintUndoBtn');
-    if (btn) btn.disabled = disabled;
     const btnInline = document.getElementById('inpaintUndoBtnInline');
     if (btnInline) btnInline.disabled = disabled;
+    if (sfInpaintFsOwner === 'inpaint' || sfInpaintFsOwner === '') {
+      const btn = document.getElementById('inpaintUndoBtn');
+      if (btn) btn.disabled = disabled;
+    }
     if (typeof myChar_updateInpaintMaskBadge === 'function') myChar_updateInpaintMaskBadge();
   }
 
   hasPainted() {
-    if (!this.ctx || !this.canvas.width || !this.canvas.height) return false;
-    const data = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height).data;
+    const ctx = this._ensureCtx(false);
+    if (!ctx || !this.canvas.width || !this.canvas.height) return false;
+    const data = ctx.getImageData(0, 0, this.canvas.width, this.canvas.height).data;
     for (let i = 3; i < data.length; i += 4) {
-      if (data[i] > 10) return true;
+      if (data[i] > 127) return true;
     }
     return false;
   }
 
   releaseResources() {
     this.undoStack = [];
-    this.activePointers.clear();
-    this.isDrawing = false;
-    this.isPanning = false;
-    this.isPinching = false;
+    this.hasMaskStroke = false;
+    this.maskSnapshotImageData = null;
+    this.maskSnapshotDataUrl = '';
+    this.resetPointerState(false);
     releaseCanvas(this.canvas);
     this._updateUndoBtn();
   }
 
   exportBinaryMaskDataUrl() {
-    if (!this.ctx || !this.canvas.width || !this.canvas.height) return '';
+    const ctx = this._ensureCtx(false);
+    if (!ctx || !this.canvas.width || !this.canvas.height) return '';
+    if (this.hasMaskStroke && !this.hasPainted()) this.restoreFromSnapshot(false);
     const w = this.canvas.width;
     const h = this.canvas.height;
-    const srcData = this.ctx.getImageData(0, 0, w, h).data;
+    const srcData = ctx.getImageData(0, 0, w, h).data;
     const outCanvas = document.createElement('canvas');
     try {
       outCanvas.width = w;
@@ -40640,7 +41122,7 @@ class InpaintMaskPainter {
       const outImg = outCtx.createImageData(w, h);
       const dst = outImg.data;
       for (let i = 0; i < srcData.length; i += 4) {
-        const val = srcData[i + 3] > 10 ? 255 : 0;
+        const val = srcData[i + 3] > 127 ? 255 : 0;
         dst[i] = val;
         dst[i + 1] = val;
         dst[i + 2] = val;
@@ -40653,40 +41135,76 @@ class InpaintMaskPainter {
     }
   }
 
-  exportFeatheredAlphaMaskCanvas(featherPx = 4) {
-    const w = this.canvas.width;
-    const h = this.canvas.height;
-    const rawCanvas = document.createElement('canvas');
-    try {
-      rawCanvas.width = w;
-      rawCanvas.height = h;
-      const rawCtx = rawCanvas.getContext('2d');
-      const srcData = this.ctx.getImageData(0, 0, w, h).data;
-      const maskImg = rawCtx.createImageData(w, h);
-      const dst = maskImg.data;
-      for (let i = 0; i < srcData.length; i += 4) {
-        const on = srcData[i + 3] > 10;
-        dst[i] = 255;
-        dst[i + 1] = 255;
-        dst[i + 2] = 255;
-        dst[i + 3] = on ? 255 : 0;
-      }
-      rawCtx.putImageData(maskImg, 0, 0);
+  exportFeatheredAlphaMaskCanvas(featherPx = 14, targetW = 0, targetH = 0, cropRect = null) {
+    const ctx = this._ensureCtx(false);
+    if (this.hasMaskStroke && !this.hasPainted()) this.restoreFromSnapshot(false);
+    const w = Math.max(1, Math.round(targetW || this.canvas.width));
+    const h = Math.max(1, Math.round(targetH || this.canvas.height));
 
-      const outCanvas = document.createElement('canvas');
-      outCanvas.width = w;
-      outCanvas.height = h;
-      const outCtx = outCanvas.getContext('2d');
-      const blur = Math.max(0, Math.min(10, Number(featherPx) || 0));
-      if (blur > 0 && 'filter' in outCtx) {
-        outCtx.filter = `blur(${blur}px)`;
+    // Step 1: Sample binary mask at target resolution (alpha > 127)
+    const sampleCanvas = document.createElement('canvas');
+    sampleCanvas.width = w;
+    sampleCanvas.height = h;
+    const sCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+    sCtx.imageSmoothingEnabled = true;
+    sCtx.imageSmoothingQuality = 'high';
+    sCtx.clearRect(0, 0, w, h);
+    sCtx.drawImage(this.canvas, 0, 0, w, h);
+    const sData = sCtx.getImageData(0, 0, w, h).data;
+    releaseCanvas(sampleCanvas);
+
+    // If cropRect is specified, build feathered alpha directly in crop coordinates for speed & crop-edge clamping
+    if (cropRect && cropRect.w > 0 && cropRect.h > 0) {
+      const cw = cropRect.w;
+      const ch = cropRect.h;
+      const binBytes = new Uint8Array(cw * ch);
+      for (let cy = 0; cy < ch; cy++) {
+        const sy = cropRect.y + cy;
+        for (let cx = 0; cx < cw; cx++) {
+          const sx = cropRect.x + cx;
+          if (sx >= 0 && sx < w && sy >= 0 && sy < h) {
+            binBytes[cy * cw + cx] = sData[(sy * w + sx) * 4 + 3] > 127 ? 1 : 0;
+          }
+        }
       }
-      outCtx.drawImage(rawCanvas, 0, 0);
-      outCtx.filter = 'none';
+      const alphaBytes = buildExactFeatheredAlphaBytes(binBytes, cw, ch, featherPx, cropRect, w, h);
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = cw;
+      outCanvas.height = ch;
+      const outCtx = outCanvas.getContext('2d', { willReadFrequently: true });
+      const outImg = outCtx.createImageData(cw, ch);
+      const dst = outImg.data;
+      for (let i = 0; i < alphaBytes.length; i++) {
+        const p = i * 4;
+        dst[p] = 255;
+        dst[p + 1] = 255;
+        dst[p + 2] = 255;
+        dst[p + 3] = alphaBytes[i];
+      }
+      outCtx.putImageData(outImg, 0, 0);
       return outCanvas;
-    } finally {
-      releaseCanvas(rawCanvas);
     }
+
+    const binBytes = new Uint8Array(w * h);
+    for (let i = 0; i < binBytes.length; i++) {
+      binBytes[i] = sData[i * 4 + 3] > 127 ? 1 : 0;
+    }
+    const alphaBytes = buildExactFeatheredAlphaBytes(binBytes, w, h, featherPx, null, w, h);
+    const outCanvas = document.createElement('canvas');
+    outCanvas.width = w;
+    outCanvas.height = h;
+    const outCtx = outCanvas.getContext('2d', { willReadFrequently: true });
+    const outImg = outCtx.createImageData(w, h);
+    const dst = outImg.data;
+    for (let i = 0; i < alphaBytes.length; i++) {
+      const p = i * 4;
+      dst[p] = 255;
+      dst[p + 1] = 255;
+      dst[p + 2] = 255;
+      dst[p + 3] = alphaBytes[i];
+    }
+    outCtx.putImageData(outImg, 0, 0);
+    return outCanvas;
   }
 }
 
@@ -40733,12 +41251,14 @@ function blendInpaintPixelsLinear(origData, genData, maskData, outData) {
   }
 }
 
-async function compositeInpaintStrictMask(origDataUrl, genDataUrl, painter) {
+async function compositeInpaintStrictMask(origDataUrl, genDataUrl, painter, customFeatherPx = null) {
   const [origImg, genImg] = await Promise.all([loadImage(origDataUrl), loadImage(genDataUrl)]);
   const w = origImg.naturalWidth || origImg.width;
   const h = origImg.naturalHeight || origImg.height;
-  const featherPx = Math.max(2, Math.min(6, Math.round(Math.min(w, h) * 0.0035)));
-  const maskCanvas = painter.exportFeatheredAlphaMaskCanvas(featherPx);
+  const featherPx = (customFeatherPx !== null && customFeatherPx !== undefined && Number.isFinite(Number(customFeatherPx)))
+    ? Math.max(0, Math.min(48, Math.round(Number(customFeatherPx))))
+    : getEffectiveNb3FeatherPx(w, h);
+  const maskCanvas = painter.exportFeatheredAlphaMaskCanvas(featherPx, w, h, null);
   const origCanvas = document.createElement('canvas');
   const genCanvas = document.createElement('canvas');
   const scaledMaskCanvas = document.createElement('canvas');
@@ -40795,43 +41315,180 @@ function ensureInpaintPainter() {
   return inpaintMaskPainter;
 }
 
+function syncInpaintFsModalControls() {
+  const isLocal = sfInpaintFsOwner === 'local';
+  const tool = isLocal ? sfLiState.tool : ensureInpaintPainter().tool;
+  const brush = isLocal ? sfLiState.brushSize : ensureInpaintPainter().brushSize;
+  const zoom = isLocal ? sfLiState.zoom : ensureInpaintPainter().zoom;
+  const undoDisabled = isLocal ? (sfLiState.undoStack.length === 0) : (ensureInpaintPainter().undoStack.length === 0);
+  const maskVisible = isLocal ? !!sfLiState.maskVisible : !!ensureInpaintPainter().maskVisible;
+
+  const penBtn = document.getElementById('inpaintPenBtn');
+  const eraserBtn = document.getElementById('inpaintEraserBtn');
+  const panBtn = document.getElementById('inpaintPanBtn');
+  const vp = document.getElementById('inpaintFsViewport');
+  if (penBtn) penBtn.classList.toggle('active', tool === 'pen');
+  if (eraserBtn) eraserBtn.classList.toggle('eraser-active', tool === 'eraser');
+  if (panBtn) panBtn.classList.toggle('pan-active', tool === 'pan');
+  if (vp) vp.classList.toggle('is-pan-mode', tool === 'pan');
+
+  const slider = document.getElementById('inpaintBrushSizeSlider');
+  if (slider) {
+    slider.max = isLocal ? '140' : '160';
+    slider.value = String(brush);
+  }
+  const valEl = document.getElementById('inpaintBrushSizeVal');
+  if (valEl) valEl.textContent = String(brush);
+  const smBtn = document.getElementById('inpaintBrushSmBtn');
+  const mdBtn = document.getElementById('inpaintBrushMdBtn');
+  const lgBtn = document.getElementById('inpaintBrushLgBtn');
+  if (smBtn) smBtn.classList.toggle('active', brush <= 24);
+  if (mdBtn) mdBtn.classList.toggle('active', brush > 24 && brush <= 60);
+  if (lgBtn) lgBtn.classList.toggle('active', brush > 60);
+
+  const undoBtn = document.getElementById('inpaintUndoBtn');
+  if (undoBtn) undoBtn.disabled = undoDisabled;
+
+  const visBtn = document.getElementById('inpaintFsMaskVisBtn');
+  if (visBtn) {
+    visBtn.textContent = maskVisible ? '👁 ON' : '👁 OFF';
+    visBtn.classList.toggle('active', maskVisible);
+    visBtn.setAttribute('aria-pressed', maskVisible ? 'true' : 'false');
+  }
+
+  const badge = document.getElementById('inpaintZoomVal');
+  if (badge) badge.textContent = `${Math.round(zoom * 100)}%`;
+  document.querySelectorAll('#inpaintZoomPresets .inpaint-zoom-preset').forEach(btn => {
+    const target = Number(btn.dataset.inpaintZoom || 1);
+    btn.classList.toggle('active', Math.abs(zoom - target) < 0.08);
+  });
+}
+
 function setInpaintTool(tool) {
+  if (sfInpaintFsOwner === 'local') {
+    sfLocalInpaint_setTool(tool);
+    syncInpaintFsModalControls();
+    return;
+  }
   const painter = ensureInpaintPainter();
   painter.tool = (tool === 'eraser' || tool === 'pan') ? tool : 'pen';
   const penBtn = document.getElementById('inpaintPenBtn');
   const eraserBtn = document.getElementById('inpaintEraserBtn');
   const panBtn = document.getElementById('inpaintPanBtn');
+  const penInline = document.getElementById('inpaintInlinePenBtn');
+  const eraserInline = document.getElementById('inpaintInlineEraserBtn');
+  const panInline = document.getElementById('inpaintInlinePanBtn');
   const vp = document.getElementById('inpaintFsViewport');
+  const inlineShell = document.getElementById('inpaintCanvasShell');
   if (penBtn) penBtn.classList.toggle('active', painter.tool === 'pen');
   if (eraserBtn) eraserBtn.classList.toggle('eraser-active', painter.tool === 'eraser');
   if (panBtn) panBtn.classList.toggle('pan-active', painter.tool === 'pan');
+  if (penInline) {
+    penInline.classList.toggle('active', painter.tool === 'pen');
+    penInline.setAttribute('aria-pressed', painter.tool === 'pen' ? 'true' : 'false');
+  }
+  if (eraserInline) {
+    eraserInline.classList.toggle('eraser-active', painter.tool === 'eraser');
+    eraserInline.setAttribute('aria-pressed', painter.tool === 'eraser' ? 'true' : 'false');
+  }
+  if (panInline) {
+    panInline.classList.toggle('pan-active', painter.tool === 'pan');
+    panInline.setAttribute('aria-pressed', painter.tool === 'pan' ? 'true' : 'false');
+  }
   if (vp) vp.classList.toggle('is-pan-mode', painter.tool === 'pan');
+  if (inlineShell) inlineShell.classList.toggle('is-pan-mode', painter.tool === 'pan');
 }
 
-function openInpaintFullscreenEditor() {
-  if (appState.inpaintBusy) return;
+function toggleInpaintMaskVisibility() {
+  if (sfInpaintFsOwner === 'local') {
+    sfLocalInpaint_toggleMaskVisibility();
+    syncInpaintFsModalControls();
+    return;
+  }
+  const painter = ensureInpaintPainter();
+  painter.maskVisible = !painter.maskVisible;
+  if (painter.canvas) {
+    painter.canvas.style.opacity = painter.maskVisible ? '0.52' : '0';
+  }
+  const inlineBtn = document.getElementById('inpaintInlineMaskVisBtn');
+  if (inlineBtn) {
+    inlineBtn.textContent = painter.maskVisible ? '👁 マスク表示 ON' : '👁 マスク表示 OFF';
+    inlineBtn.setAttribute('aria-pressed', painter.maskVisible ? 'true' : 'false');
+  }
+  const fsBtn = document.getElementById('inpaintFsMaskVisBtn');
+  if (fsBtn) {
+    fsBtn.textContent = painter.maskVisible ? '👁 ON' : '👁 OFF';
+    fsBtn.classList.toggle('active', painter.maskVisible);
+    fsBtn.setAttribute('aria-pressed', painter.maskVisible ? 'true' : 'false');
+  }
+}
+
+function openInpaintFullscreenEditor(owner = 'inpaint') {
   const fsModal = document.getElementById('inpaintFsModal');
   const vp = document.getElementById('inpaintFsViewport');
+  if (!fsModal || !vp) return;
+
+  if (owner === 'local') {
+    if (sfLiState.busy) return;
+    const wrap = document.getElementById('sfLiCanvasWrap');
+    const img = document.getElementById('sfLiSourceImg');
+    if (!wrap) return;
+    sfLocalInpaint_resetPointerState(true);
+    sfInpaintFsOwner = 'local';
+    wrap.style.maxHeight = 'calc(100dvh - 168px)';
+    if (img) {
+      img.style.maxWidth = '96vw';
+      img.style.maxHeight = 'calc(100dvh - 168px)';
+    }
+    vp.appendChild(wrap);
+    fsModal.classList.add('open');
+    sfLocalInpaint_resetView();
+    sfLocalInpaint_renderVisibleMask();
+    syncInpaintFsModalControls();
+    return;
+  }
+
+  if (appState.inpaintBusy) return;
   const stageWrap = document.getElementById('inpaintStageWrap');
-  if (!fsModal || !vp || !stageWrap) return;
+  if (!stageWrap) return;
   const painter = ensureInpaintPainter();
+  painter.resetPointerState(true);
+  sfInpaintFsOwner = 'inpaint';
   vp.appendChild(stageWrap);
   painter.shell = vp;
   painter.isFullscreen = true;
   fsModal.classList.add('open');
   painter.resetView();
+  syncInpaintFsModalControls();
 }
 
 function closeInpaintFullscreenEditor() {
   const fsModal = document.getElementById('inpaintFsModal');
+  if (sfInpaintFsOwner === 'local') {
+    const outer = document.getElementById('sfLiStageOuter');
+    const wrap = document.getElementById('sfLiCanvasWrap');
+    const img = document.getElementById('sfLiSourceImg');
+    sfLocalInpaint_resetPointerState(true);
+    sfInpaintFsOwner = '';
+    if (wrap) wrap.style.maxHeight = '52dvh';
+    if (img) {
+      img.style.maxWidth = '100%';
+      img.style.maxHeight = '52dvh';
+    }
+    if (outer && wrap) outer.appendChild(wrap);
+    if (fsModal) fsModal.classList.remove('open');
+    sfLocalInpaint_resetView();
+    sfLocalInpaint_renderVisibleMask();
+    return;
+  }
+
   const previewShell = document.getElementById('inpaintCanvasShell');
   const stageWrap = document.getElementById('inpaintStageWrap');
   const painter = ensureInpaintPainter();
+  painter.resetPointerState(true);
   painter.isFullscreen = false;
-  painter.isDrawing = false;
-  painter.isPanning = false;
-  painter.isPinching = false;
-  painter.activePointers.clear();
+  painter.shell = previewShell;
+  sfInpaintFsOwner = '';
   painter.resetView();
   if (previewShell && stageWrap) {
     previewShell.insertBefore(stageWrap, previewShell.firstChild);
@@ -40840,10 +41497,20 @@ function closeInpaintFullscreenEditor() {
 }
 
 function setInpaintCanvasZoom(level) {
+  if (sfInpaintFsOwner === 'local') {
+    sfLocalInpaint_setZoom(level);
+    syncInpaintFsModalControls();
+    return;
+  }
   ensureInpaintPainter().setZoom(level);
 }
 
 function stepInpaintZoom(dir) {
+  if (sfInpaintFsOwner === 'local') {
+    sfLocalInpaint_stepZoom(dir);
+    syncInpaintFsModalControls();
+    return;
+  }
   const painter = ensureInpaintPainter();
   const stops = [1, 1.5, 2, 3, 4, 6, 8];
   const cur = painter.zoom;
@@ -40857,6 +41524,11 @@ function stepInpaintZoom(dir) {
 }
 
 function resetInpaintCanvasView() {
+  if (sfInpaintFsOwner === 'local') {
+    sfLocalInpaint_resetView();
+    syncInpaintFsModalControls();
+    return;
+  }
   ensureInpaintPainter().resetView();
 }
 
@@ -40869,16 +41541,25 @@ function setInpaintBrushSizePreset(preset) {
   const map = { sm: 18, md: 40, lg: 84 };
   const val = map[preset] || 40;
   onInpaintBrushSliderInput(val);
-  const slider = document.getElementById('inpaintBrushSizeSlider');
-  if (slider) slider.value = String(val);
 }
 
 function onInpaintBrushSliderInput(val) {
-  const size = Math.max(8, Math.min(160, Number(val) || 40));
+  if (sfInpaintFsOwner === 'local') {
+    sfLocalInpaint_setBrushSize(val);
+    syncInpaintFsModalControls();
+    return;
+  }
+  const size = Math.max(8, Math.min(160, Math.round(Number(val) || 40)));
   const painter = ensureInpaintPainter();
   painter.brushSize = size;
   const valEl = document.getElementById('inpaintBrushSizeVal');
   if (valEl) valEl.textContent = String(size);
+  const inlineValEl = document.getElementById('inpaintInlineBrushVal');
+  if (inlineValEl) inlineValEl.textContent = `${size}px`;
+  const sliderFs = document.getElementById('inpaintBrushSizeSlider');
+  if (sliderFs) sliderFs.value = String(size);
+  const sliderInline = document.getElementById('inpaintInlineBrushRange');
+  if (sliderInline) sliderInline.value = String(size);
   const smBtn = document.getElementById('inpaintBrushSmBtn');
   const mdBtn = document.getElementById('inpaintBrushMdBtn');
   const lgBtn = document.getElementById('inpaintBrushLgBtn');
@@ -40888,16 +41569,28 @@ function onInpaintBrushSliderInput(val) {
 }
 
 function undoInpaintMask() {
+  if (sfInpaintFsOwner === 'local') {
+    sfLocalInpaint_undo();
+    syncInpaintFsModalControls();
+    return;
+  }
   ensureInpaintPainter().undo();
 }
 
 function clearInpaintMask() {
+  if (sfInpaintFsOwner === 'local') {
+    sfLocalInpaint_clearMask();
+    syncInpaintFsModalControls();
+    return;
+  }
   ensureInpaintPainter().clear();
 }
 
 function selectInpaintEngine(engine) {
   const _fcBox = document.getElementById('inpaintFaceCropBox');
   if (_fcBox) _fcBox.style.display = (engine === 'gemini') ? 'block' : 'none';
+  const _nb3FBox = document.getElementById('inpaintNb3FeatherBox');
+  if (_nb3FBox) _nb3FBox.style.display = (engine === 'gemini') ? 'block' : 'none';
   const valid = ['gemini', 'runpod', 'fal', 'alibaba'];
   appState.inpaintEngine = valid.includes(engine) ? engine : 'gemini';
   document.querySelectorAll('#inpaintEngineGrid .inpaint-engine-card').forEach(btn => {
@@ -41036,7 +41729,7 @@ function openRefSlotInpaint(slot) {
     return;
   }
   const rawLabel = (isStyle ? appState.refImage2Label : appState.refImageLabel) || slotLabel;
-  openInpaintModal('reference', {
+  sfInpaintChoice_open('reference', {
     refSlot: isStyle ? 'style' : 'subject',
     dataUrl,
     label: rawLabel,
@@ -41182,10 +41875,18 @@ async function openInpaintModal(sourceType, sceneObj) {
   appState.inpaintBusy = false;
 
   const baseImgEl = document.getElementById('inpaintBaseImg');
-  if (baseImgEl) baseImgEl.src = src.dataUrl;
+  if (baseImgEl) {
+    baseImgEl.onload = () => { baseImgEl.onload = null; };
+    baseImgEl.src = src.dataUrl;
+  }
 
   const painter = ensureInpaintPainter();
   painter.initForImage(src.width, src.height);
+  const inlineVisBtn = document.getElementById('inpaintInlineMaskVisBtn');
+  if (inlineVisBtn) {
+    inlineVisBtn.textContent = '👁 マスク表示 ON';
+    inlineVisBtn.setAttribute('aria-pressed', 'true');
+  }
   if (typeof myChar_updateInpaintMaskBadge === 'function') myChar_updateInpaintMaskBadge();
   setInpaintTool('pen');
   setInpaintBrushSizePreset('md');
@@ -41230,6 +41931,11 @@ async function openInpaintModal(sourceType, sceneObj) {
   const strictToggle = document.getElementById('inpaintStrictMaskToggle');
   if (strictToggle) strictToggle.checked = appState.inpaintStrictMask;
 
+  loadNb3FeatherSettings();
+  syncNb3FeatherUI();
+  const fcToggle = document.getElementById('inpaintFaceCropToggle');
+  if (fcToggle) fcToggle.checked = (appState.inpaintFaceCrop !== false);
+
   selectInpaintEngine(appState.inpaintEngine || 'gemini');
   onInpaintStrengthInput(appState.inpaintStrength || 0.80);
   const strengthSlider = document.getElementById('inpaintStrengthSlider');
@@ -41242,12 +41948,27 @@ async function openInpaintModal(sourceType, sceneObj) {
 
   const modal = document.getElementById('inpaintModal');
   if (modal) modal.classList.add('open');
+  if (typeof initMobileSliderScrollGuards === 'function') initMobileSliderScrollGuards();
+  if (typeof clearActiveEditorSlider === 'function') clearActiveEditorSlider();
+  if (typeof setSettingsParamPanelLocked === 'function') setSettingsParamPanelLocked('inpaint-nb3-feather', true);
+  if (typeof applyDismissedTipsUI === 'function') applyDismissedTipsUI();
 }
 
-function closeInpaintModal() {
-  if (appState.inpaintBusy) {
-    showToast('部分修正の実行中です。完了までお待ちください');
-    return;
+function hasUnsavedInpaintResult() {
+  const res = appState.inpaintResult;
+  return !!(res && res.dataUrl && !res.saved && !res.appliedToRef && !res.appliedToEditor);
+}
+
+function closeInpaintModal(force = false) {
+  if (!force) {
+    if (appState.inpaintBusy) {
+      if (!window.confirm('現在部分修正を生成中です。中断して閉じますか？')) return;
+      if (typeof cancelInpaintExecution === 'function') cancelInpaintExecution();
+    } else if (hasUnsavedInpaintResult()) {
+      if (!window.confirm('生成した画像はまだ保存されていません。このまま閉じますか？')) return;
+    }
+  } else if (appState.inpaintBusy) {
+    if (typeof cancelInpaintExecution === 'function') cancelInpaintExecution();
   }
   if (document.getElementById('inpaintFsModal')?.classList.contains('open')) {
     closeInpaintFullscreenEditor();
@@ -42235,8 +42956,8 @@ async function executeInpaint() {
     }
 
     let finalDataUrl = out.dataUrl;
-    if (!usedFaceCropComposite && appState.inpaintStrictMask && hasMask) {
-      setInpaintStatus('マスク外を厳密保護して合成中…', true);
+    if (!usedFaceCropComposite && hasMask && (engine === 'gemini' || appState.inpaintStrictMask)) {
+      setInpaintStatus(engine === 'gemini' ? 'NB3 境界フェザー合成中（マスク外を100%保護）…' : 'マスク外を厳密保護して合成中…', true);
       finalDataUrl = await compositeInpaintStrictMask(src.dataUrl, out.dataUrl, painter);
     }
     out.dataUrl = finalDataUrl;
@@ -42599,6 +43320,7 @@ async function applyInpaintedToEditor(opts = {}) {
       } : null,
       switchToEditor: !keepModalOpen
     });
+    res.appliedToEditor = true;
     if (typeof updateEditorExportAccSummary === 'function') updateEditorExportAccSummary();
     if (keepModalOpen) {
       if (applyEdBtn) {
@@ -42606,7 +43328,7 @@ async function applyInpaintedToEditor(opts = {}) {
         applyEdBtn.textContent = '✓ 編集画面へ反映済（閉じる）';
       }
     } else {
-      closeInpaintModal();
+      closeInpaintModal(true);
       showToast(`部分修正の結果を「画像編集」タブに反映しました（${outW}×${outH}px）`);
     }
   } catch (e) {
@@ -43444,7 +44166,15 @@ window.addEventListener('keydown', (e) => {
     img2PromptModal: closeImg2PromptModal,
     aiErrorModal: closeAiErrorModal,
     modelPickerModal: closeModelPickerModal,
-    inpaintModal: closeInpaintModal,
+    sfInpaintChoiceModal: () => { if (typeof sfInpaintChoice_close === 'function') sfInpaintChoice_close(); },
+    inpaintModal: () => {
+      if (document.getElementById('inpaintFsModal')?.classList.contains('open')) {
+        closeInpaintFullscreenEditor();
+        return;
+      }
+      if (appState.inpaintBusy || (typeof hasUnsavedInpaintResult === 'function' && hasUnsavedInpaintResult())) return;
+      closeInpaintModal(true);
+    },
     hybridUpscaleModal: closeHybridUpscaleModal,
     abCompareModal: closeAbCompareModal,
     myChar_modal: myChar_closeModal,
@@ -43494,6 +44224,8 @@ const MOBILE_GUARDED_SLIDER_IDS = [
   'beauty_faceFeatherSlider',
   'tweakStrengthSlider',
   'inpaintStrengthSlider',
+  'inpaintInlineBrushRange',
+  'inpaintNb3FeatherSlider',
   'sfLiBrushRange',
   'sfLiDenoiseRange',
   'sfLiLora1Range',
@@ -44618,7 +45350,7 @@ function openDraftSlotInpaint(idx) {
   const g = appState.draftGrid;
   const slot = g?.items?.[idx];
   if (!slot || !slot.dataUrl) return;
-  openInpaintModal('generated', {
+  sfInpaintChoice_open('generated', {
     dataUrl: slot.dataUrl,
     width: slot.width || 0,
     height: slot.height || 0,
@@ -55052,9 +55784,11 @@ async function openEditorInpaint() {
     const img = await loadImage(effectiveDataUrl);
     const w = (eff && eff.width) || img.naturalWidth || img.width || appState.editorResult.width || 0;
     const h = (eff && eff.height) || img.naturalHeight || img.height || appState.editorResult.height || 0;
-    await openInpaintModal({
+    sfInpaintChoice_open('editor', {
       sourceType: 'editor',
+      id: appState.editorResult.sourceSceneId || '',
       sourceId: appState.editorResult.sourceSceneId || '',
+      folderId: appState.editorSaveFolderId || appState.editorResult.folderId || '',
       dataUrl: effectiveDataUrl,
       width: w,
       height: h,
@@ -64596,20 +65330,13 @@ async function runGeminiFaceCropInpaint(sourceDataUrl, painter, promptText, onSt
   gcCtx.imageSmoothingQuality = 'high';
   drawImageCenterCover(gcCtx, genCropImg, cropRect.w, cropRect.h);
 
-  // Prepare feathered mask on full resolution
-  const featherPx = Math.max(4, Math.min(14, Math.round(maskBox.width * 0.045)));
-  const rawFeatheredMask = painter.exportFeatheredAlphaMaskCanvas(featherPx);
-  const fullFeatherCanvas = document.createElement('canvas');
-  fullFeatherCanvas.width = imgW;
-  fullFeatherCanvas.height = imgH;
+  // Prepare exact EDT feathered mask strictly inside cropRect (100% core, smooth contour, zero crop-edge seam)
+  const featherPx = getEffectiveNb3FeatherPx(imgW, imgH, maskBox);
+  const fullFeatherCanvas = painter.exportFeatheredAlphaMaskCanvas(featherPx, imgW, imgH, cropRect);
   const ffCtx = fullFeatherCanvas.getContext('2d', { willReadFrequently: true });
-  ffCtx.imageSmoothingEnabled = true;
-  ffCtx.imageSmoothingQuality = 'high';
-  ffCtx.drawImage(rawFeatheredMask, 0, 0, imgW, imgH);
-  releaseCanvas(rawFeatheredMask);
 
-  // Extract crop-aligned mask alpha bytes for color match
-  const cropMaskAlphaData = ffCtx.getImageData(cropRect.x, cropRect.y, cropRect.w, cropRect.h).data;
+  // Extract crop-aligned mask alpha bytes for color match & linear compositing
+  const cropMaskAlphaData = ffCtx.getImageData(0, 0, cropRect.w, cropRect.h).data;
   const maskAlphaBytes = new Uint8Array(cropRect.w * cropRect.h);
   for (let p = 0; p < maskAlphaBytes.length; p++) {
     maskAlphaBytes[p] = cropMaskAlphaData[p * 4 + 3];
@@ -64649,9 +65376,10 @@ async function runGeminiFaceCropInpaint(sourceDataUrl, painter, promptText, onSt
 
 // ==================== LOCAL INPAINT (CROP & STITCH 2-PASS FOR STANDARD FLUX.1 [dev]) ====================
 const SF_LOCAL_INPAINT_PROMPT_PRESETS = {
-  default: 'close-up photograph, realistic detailed female anatomy, natural soft skin texture, subtle natural shadows, matching ambient lighting',
-  soft: 'close-up photograph, realistic natural female anatomy, delicate soft skin texture, gentle natural shading, seamless warm ambient lighting',
-  detail: 'ultra-detailed macro photograph, hyper-realistic female anatomy, fine natural skin pores and texture, accurate soft shadows, consistent ambient lighting'
+  intimate: 'clean fair realistic human skin texture, completely hairless smooth skin, uniform neutral fair beige skin tone, calm balanced complexion, fine natural pores, subtle anatomical details, soft diffused neutral daylight seamlessly matching the surrounding skin, clean and fresh appearance, sharp micro-focus, DSLR 85mm lens',
+  hands: 'natural realistic human hand and five fingers, accurate anatomy and natural joint proportions, clean natural fingernails, realistic skin texture with fine pores, soft diffused lighting seamlessly matching the surrounding skin tone and environment, sharp focus, DSLR 85mm lens',
+  face: 'natural realistic human face and refined facial features, balanced natural expression, clear realistic eyes, authentic fair skin texture with fine natural pores, soft diffused lighting seamlessly matching the surrounding skin tone and environment, sharp focus, DSLR 85mm lens',
+  default: 'clean fair realistic human skin texture, completely hairless smooth skin, uniform neutral fair beige skin tone, calm balanced complexion, fine natural pores, subtle anatomical details, soft diffused neutral daylight seamlessly matching the surrounding skin, clean and fresh appearance, sharp micro-focus, DSLR 85mm lens'
 };
 
 const SF_LOCAL_INPAINT_CUSTOM_PRESETS_KEY = 'sf_local_inpaint_custom_presets_v1';
@@ -64660,15 +65388,17 @@ const SF_LOCAL_INPAINT_DEFAULT_SETTINGS = Object.freeze({
   denoise: 0.85,
   guidance: 2.2,
   steps: 28,
+  lora1Enabled: true,
   lora1: 0.50,
   lora1Trig: false,
+  lora2Enabled: true,
   lora2: 0.50,
   lora2Trig: null, // null = follow appState.runpodLora2TriggerEnabled !== false when unsaved
   expandFactor: 2.2,
   blendPixels: 20,
   targetSize: 1024,
   brushSize: 56,
-  prompt: SF_LOCAL_INPAINT_PROMPT_PRESETS.default
+  prompt: SF_LOCAL_INPAINT_PROMPT_PRESETS.intimate
 });
 const SF_LOCAL_INPAINT_ZOOM_STEPS = [1, 1.5, 2, 3, 4, 6, 8];
 
@@ -64713,11 +65443,13 @@ const sfLiState = {
   denoise: 0.85,
   guidance: 2.2,
   steps: 28,
+  lora1Enabled: true,
   lora1: 0.50,
   lora1Trig: false,
+  lora2Enabled: true,
   lora2: 0.50,
   lora2Trig: true,
-  promptText: SF_LOCAL_INPAINT_PROMPT_PRESETS.default,
+  promptText: SF_LOCAL_INPAINT_PROMPT_PRESETS.intimate,
   seedLocked: false,
   seedValue: null,
   expandFactor: 2.2,
@@ -64763,8 +65495,10 @@ function sfLocalInpaint_sanitizeSettings(raw) {
     denoise: clampNum(src.denoise, 0.30, 0.85, def.denoise, 2),
     guidance: clampNum(src.guidance, 1.0, 5.0, def.guidance, 1),
     steps: Math.max(10, Math.min(50, Math.round(Number(src.steps) || def.steps))),
+    lora1Enabled: typeof src.lora1Enabled === 'boolean' ? src.lora1Enabled : def.lora1Enabled,
     lora1: lora1Val,
     lora1Trig: typeof src.lora1Trig === 'boolean' ? src.lora1Trig : def.lora1Trig,
+    lora2Enabled: typeof src.lora2Enabled === 'boolean' ? src.lora2Enabled : def.lora2Enabled,
     lora2: lora2Val,
     lora2Trig: typeof src.lora2Trig === 'boolean' ? src.lora2Trig : defaultLora2Trig,
     expandFactor: clampNum(src.expandFactor, 1.2, 3.5, def.expandFactor, 1),
@@ -64794,8 +65528,10 @@ function sfLocalInpaint_saveSettings(overrideObj = null) {
         denoise: sfLiState.denoise,
         guidance: sfLiState.guidance,
         steps: sfLiState.steps,
+        lora1Enabled: sfLiState.lora1Enabled !== false,
         lora1: sfLiState.lora1,
         lora1Trig: !!sfLiState.lora1Trig,
+        lora2Enabled: sfLiState.lora2Enabled !== false,
         lora2: sfLiState.lora2,
         lora2Trig: !!sfLiState.lora2Trig,
         expandFactor: sfLiState.expandFactor,
@@ -64815,8 +65551,10 @@ function sfLocalInpaint_applySettingsToUI(settingsObj = null) {
   sfLiState.denoise = s.denoise;
   sfLiState.guidance = s.guidance;
   sfLiState.steps = s.steps;
+  sfLiState.lora1Enabled = s.lora1Enabled !== false;
   sfLiState.lora1 = s.lora1;
   sfLiState.lora1Trig = !!s.lora1Trig;
+  sfLiState.lora2Enabled = s.lora2Enabled !== false;
   sfLiState.lora2 = s.lora2;
   sfLiState.lora2Trig = !!s.lora2Trig;
   sfLiState.expandFactor = s.expandFactor;
@@ -65032,8 +65770,37 @@ function sfLocalInpaint_clamp(v, min, max, fallback, digits = 2) {
   return Math.round(clamped * factor) / factor;
 }
 
+function sfLocalInpaint_syncLoraMasterUI() {
+  const e1 = sfLiState.lora1Enabled !== false;
+  const e2 = sfLiState.lora2Enabled !== false;
+  const row1 = document.getElementById('sfLiLora1Row');
+  const row2 = document.getElementById('sfLiLora2Row');
+  const tog1 = document.getElementById('sfLiLora1EnabledToggle');
+  const tog2 = document.getElementById('sfLiLora2EnabledToggle');
+  const r1 = document.getElementById('sfLiLora1Range');
+  const n1 = document.getElementById('sfLiLora1Input');
+  const r2 = document.getElementById('sfLiLora2Range');
+  const n2 = document.getElementById('sfLiLora2Input');
+  if (row1) row1.classList.toggle('is-off', !e1);
+  if (row2) row2.classList.toggle('is-off', !e2);
+  if (tog1) tog1.checked = e1;
+  if (tog2) tog2.checked = e2;
+  if (r1) r1.disabled = !e1;
+  if (n1) n1.disabled = !e1;
+  if (r2) r2.disabled = !e2;
+  if (n2) n2.disabled = !e2;
+}
+
+function sfLocalInpaint_toggleLoraEnabled(slot, checked, skipSave = false) {
+  if (slot === 1) sfLiState.lora1Enabled = !!checked;
+  if (slot === 2) sfLiState.lora2Enabled = !!checked;
+  sfLocalInpaint_syncTrigUI();
+  if (!skipSave) sfLocalInpaint_saveSettings();
+}
+
 function sfLocalInpaint_syncTrigUI() {
-  const l1On = sfLiState.lora1 > 0;
+  sfLocalInpaint_syncLoraMasterUI();
+  const l1On = (sfLiState.lora1Enabled !== false) && sfLiState.lora1 > 0;
   const chk1 = document.getElementById('sfLiLora1TrigToggle');
   const st1 = document.getElementById('sfLiLora1TrigStatus');
   if (chk1) chk1.checked = !!sfLiState.lora1Trig;
@@ -65051,7 +65818,7 @@ function sfLocalInpaint_syncTrigUI() {
     }
   }
 
-  const l2On = sfLiState.lora2 > 0;
+  const l2On = (sfLiState.lora2Enabled !== false) && sfLiState.lora2 > 0;
   const chk2 = document.getElementById('sfLiLora2TrigToggle');
   const st2 = document.getElementById('sfLiLora2TrigStatus');
   if (chk2) chk2.checked = !!sfLiState.lora2Trig;
@@ -65156,9 +65923,18 @@ function sfLocalInpaint_randomizeSeed() {
 function sfLocalInpaint_applyPromptPreset(key) {
   const el = document.getElementById('sfLiPromptInput');
   if (!el) return;
-  const next = SF_LOCAL_INPAINT_PROMPT_PRESETS[key] || SF_LOCAL_INPAINT_PROMPT_PRESETS.default;
+  const next = SF_LOCAL_INPAINT_PROMPT_PRESETS[key] || SF_LOCAL_INPAINT_PROMPT_PRESETS.intimate;
   el.value = next;
   sfLiState.promptText = next;
+  // Auto-link LoRA master switches without overwriting saved slider values
+  if (key === 'intimate') {
+    sfLiState.lora1Enabled = true;
+    sfLiState.lora2Enabled = true;
+    sfLocalInpaint_syncTrigUI();
+  } else if (key === 'hands' || key === 'face') {
+    sfLiState.lora2Enabled = false;
+    sfLocalInpaint_syncTrigUI();
+  }
   sfLocalInpaint_saveSettings();
 }
 
@@ -65222,6 +65998,9 @@ function sfLocalInpaint_applyTransform() {
     const target = Number(btn.dataset.sfLiZoom || 1);
     btn.classList.toggle('active', Math.abs(sfLiState.zoom - target) < 0.08);
   });
+  if (sfInpaintFsOwner === 'local' && typeof syncInpaintFsModalControls === 'function') {
+    syncInpaintFsModalControls();
+  }
 }
 
 function sfLocalInpaint_setZoom(nextZoom, anchorClientX, anchorClientY) {
@@ -65453,6 +66232,10 @@ function sfLocalInpaint_pushUndo() {
     if (sfLiState.undoStack.length > 20) sfLiState.undoStack.shift();
     const undoBtn = document.getElementById('sfLiUndoBtn');
     if (undoBtn) undoBtn.disabled = sfLiState.undoStack.length === 0;
+    if (sfInpaintFsOwner === 'local') {
+      const fsUndo = document.getElementById('inpaintUndoBtn');
+      if (fsUndo) fsUndo.disabled = sfLiState.undoStack.length === 0;
+    }
   } catch (_) {}
 }
 
@@ -65578,12 +66361,20 @@ function sfLocalInpaint_cancelAccidentalStrokeForPinch() {
 
 function sfLocalInpaint_bindPointerEvents() {
   if (sfLiState.pointerBound) return;
-  const shell = document.getElementById('sfLiStageOuter');
+  const stageOuter = document.getElementById('sfLiStageOuter');
+  const fsViewport = document.getElementById('inpaintFsViewport');
   const canvas = document.getElementById('sfLiMaskCanvas');
-  if (shell && canvas) {
+  const bindLocalShell = (shell, isFsTarget) => {
+    if (!shell || !canvas) return;
+    const isActiveTarget = () => {
+      if (!sfLocalInpaint_isModalOpen()) return false;
+      if (isFsTarget) return sfInpaintFsOwner === 'local';
+      return sfInpaintFsOwner !== 'local';
+    };
     const getTwoPointers = () => Array.from(sfLiState.activePointers.values()).slice(0, 2);
 
     shell.addEventListener('pointerdown', (e) => {
+      if (!isActiveTarget()) return;
       if (e.button !== undefined && e.button !== 0 && e.button !== 1 && e.pointerType === 'mouse') return;
       e.preventDefault();
       sfLiState.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -65631,6 +66422,7 @@ function sfLocalInpaint_bindPointerEvents() {
     }, { passive: false });
 
     shell.addEventListener('pointermove', (e) => {
+      if (!isActiveTarget()) return;
       if (sfLiState.activePointers.has(e.pointerId)) {
         sfLiState.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       }
@@ -65702,10 +66494,15 @@ function sfLocalInpaint_bindPointerEvents() {
       sfLocalInpaint_recoverAfterResume();
     });
     shell.addEventListener('wheel', (e) => {
+      if (!isActiveTarget()) return;
       e.preventDefault();
       const factor = e.deltaY < 0 ? 1.2 : (1 / 1.2);
       sfLocalInpaint_setZoom(sfLiState.zoom * factor, e.clientX, e.clientY);
     }, { passive: false });
+  };
+  if (stageOuter && canvas) {
+    bindLocalShell(stageOuter, false);
+    if (fsViewport) bindLocalShell(fsViewport, true);
   }
 
   if (!sfLiState.lifecycleBound) {
@@ -65883,7 +66680,7 @@ async function openEditorLocalInpaint() {
 function sfLocalInpaint_open(sourceType = 'studio', galleryScene = null) {
   let dataUrl = '';
   let sceneRef = null;
-  if ((sourceType === 'gallery' || sourceType === 'editor') && galleryScene && galleryScene.dataUrl) {
+  if (galleryScene && galleryScene.dataUrl) {
     dataUrl = galleryScene.dataUrl;
     sceneRef = galleryScene;
   } else if (appState.currentResult && appState.currentResult.dataUrl) {
@@ -65978,6 +66775,9 @@ function sfLocalInpaint_close(force = false) {
     }
   } else if (sfLocalInpaint_isGenerating()) {
     sfLocalInpaint_cancel();
+  }
+  if (sfInpaintFsOwner === 'local' && document.getElementById('inpaintFsModal')?.classList.contains('open')) {
+    closeInpaintFullscreenEditor();
   }
   sfLocalInpaint_resetPointerState(false);
   sfLiState.maskSnapshotImageData = null;
@@ -66480,10 +67280,14 @@ async function sfLocalInpaint_run(forceReroll = false) {
   sfLiState.promptText = rawPrompt;
   sfLocalInpaint_saveSettings();
 
-  // Strict local-only trigger sync (Stage 3 forced false)
-  const localFlags = [l1 > 0, l2 > 0, false];
+  // Master ON/OFF switch enforcement: OFF bypasses LoRA node AND blocks trigger injection (including aidmaNSFWunlock)
+  const effectiveL1 = (sfLiState.lora1Enabled !== false) ? l1 : 0;
+  const effectiveL2 = (sfLiState.lora2Enabled !== false) ? l2 : 0;
+  const localFlags = [effectiveL1 > 0, effectiveL2 > 0, false];
+  const effectiveL1Trig = (sfLiState.lora1Enabled !== false) && effectiveL1 > 0 && !!sfLiState.lora1Trig;
+  const effectiveL2Trig = (sfLiState.lora2Enabled !== false) && effectiveL2 > 0 && !!sfLiState.lora2Trig;
   const promptText = (typeof syncRunpodLoraTriggersToText === 'function')
-    ? syncRunpodLoraTriggersToText(rawPrompt, localFlags, !!sfLiState.lora1Trig, !!sfLiState.lora2Trig)
+    ? syncRunpodLoraTriggersToText(rawPrompt, localFlags, effectiveL1Trig, effectiveL2Trig)
     : rawPrompt;
 
   let seed;
@@ -66525,8 +67329,8 @@ async function sfLocalInpaint_run(forceReroll = false) {
       steps,
       guidance,
       denoise,
-      lora1Strength: l1,
-      lora2Strength: l2,
+      lora1Strength: effectiveL1,
+      lora2Strength: effectiveL2,
       expandFactor: sfLiState.expandFactor,
       blendPixels: sfLiState.blendPixels,
       targetSize,
@@ -66650,8 +67454,69 @@ async function sfLocalInpaint_saveToGallery() {
   }
 }
 
+// ==================== INPAINT 3-CHOICE HUB CONTROLLER ====================
+const sfInpaintChoiceState = {
+  sourceType: 'studio',
+  sceneObj: null
+};
+
+function sfInpaintChoice_open(sourceType = 'studio', sceneObj = null) {
+  if (sourceType === 'studio' && (!appState.currentResult || !appState.currentResult.dataUrl)) {
+    showToast('部分修正する画像がありません', true);
+    return;
+  }
+  sfInpaintChoiceState.sourceType = sourceType || 'studio';
+  sfInpaintChoiceState.sceneObj = sceneObj || null;
+  const modal = document.getElementById('sfInpaintChoiceModal');
+  if (modal) modal.classList.add('open');
+}
+
+function sfInpaintChoice_close() {
+  const modal = document.getElementById('sfInpaintChoiceModal');
+  if (modal) modal.classList.remove('open');
+}
+
+async function sfInpaintChoice_select(mode) {
+  const srcType = sfInpaintChoiceState.sourceType || 'studio';
+  const sceneObj = sfInpaintChoiceState.sceneObj || null;
+  sfInpaintChoice_close();
+
+  if (mode === 'crop_stitch') {
+    sfLocalInpaint_open(srcType, sceneObj);
+    return;
+  }
+
+  if (mode === 'nb3_mask') {
+    appState.inpaintEngine = 'gemini';
+    appState.inpaintFaceCrop = true;
+  } else if (mode === 'full_pass') {
+    appState.inpaintFaceCrop = false;
+  }
+
+  if (srcType === 'editor' && sceneObj) {
+    await openInpaintModal(sceneObj);
+  } else {
+    await openInpaintModal(srcType, sceneObj);
+  }
+
+  if (mode === 'nb3_mask') {
+    selectInpaintEngine('gemini');
+    appState.inpaintFaceCrop = true;
+    const fc = document.getElementById('inpaintFaceCropToggle');
+    if (fc) fc.checked = true;
+  } else if (mode === 'full_pass') {
+    appState.inpaintFaceCrop = false;
+    const fc = document.getElementById('inpaintFaceCropToggle');
+    if (fc) fc.checked = false;
+  }
+}
+
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
+    if (document.getElementById('inpaintFsModal')?.classList.contains('open')) {
+      closeInpaintFullscreenEditor();
+      return;
+    }
     const m = document.getElementById('sfLocalInpaintModal');
     if (m && m.classList.contains('open')) {
       if (sfLocalInpaint_isGenerating() || sfLocalInpaint_hasUnsavedResult()) return;
