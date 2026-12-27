@@ -15160,9 +15160,14 @@ button.runpod-lora1-trig-status {
               <span class="model-picker-trigger-caret" aria-hidden="true">▾</span>
             </button>
           </div>
-          <div class="gen-cost-bar">
-            <span id="genCostEstimateLabel">概算コスト（選択モデル連動）</span>
-            <span id="genCostEstimateBadge" class="gen-cost-val">概算: 約$0.025/枚</span>
+          <div class="gen-cost-bar" style="gap:6px; padding:4px 8px; flex-wrap:nowrap;">
+            <div id="batchCountSeg" class="batch-seg" role="group" aria-label="生成枚数" style="padding:2px; gap:1px;">
+              <button type="button" data-batch="1" class="active" onclick="selectBatchCount(1)" style="padding:4px 7px; font-size:0.71rem;">1枚</button>
+              <button type="button" data-batch="2" onclick="selectBatchCount(2)" style="padding:4px 7px; font-size:0.71rem;">2枚</button>
+              <button type="button" data-batch="4" onclick="selectBatchCount(4)" style="padding:4px 7px; font-size:0.71rem;">4枚</button>
+            </div>
+            <span id="genCostEstimateLabel" style="display:none; white-space:nowrap; flex-shrink:0; font-size:0.7rem;">4枚ドラフト</span>
+            <span id="genCostEstimateBadge" class="gen-cost-val" style="margin-left:auto; font-size:0.7rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; text-align:right;">概算: 約$0.025/枚</span>
           </div>
           <div id="seedLockedStatusBadge" class="seed-locked-banner" role="status" aria-live="polite" hidden>
             <span class="seed-locked-banner-text">🔒 Seed固定中: <strong id="seedLockedStatusVal">-</strong></span>
@@ -15174,16 +15179,6 @@ button.runpod-lora1-trig-status {
             </button>
           </div>
           <!-- 2×2ドラフト中止ボタンはプレビュー側 #draftCancelBar (#cancelDraftGridBtn) に一本化 -->
-          <div class="gen-secondary-row">
-            <div id="batchCountSeg" class="batch-seg" role="group" aria-label="生成枚数">
-              <button type="button" data-batch="1" class="active" onclick="selectBatchCount(1)">1枚</button>
-              <button type="button" data-batch="2" onclick="selectBatchCount(2)">2枚</button>
-              <button type="button" data-batch="4" onclick="selectBatchCount(4)">4枚</button>
-            </div>
-            <button type="button" id="tweakSeedBtn" class="btn btn-tweak-subtle" onclick="openTweakModal()" disabled title="プロンプト・変化強度・Seed・スタイル設定を指定して構図維持で微調整します">
-              🎯 構図維持で微調整
-            </button>
-          </div>
         </div>
 
         <div id="apiKeyWarn" class="warn-banner">
@@ -15585,37 +15580,66 @@ button.runpod-lora1-trig-status {
           <div id="sessionHistoryStrip" class="session-history-strip"></div>
         </div>
 
-        <div id="studioResultControlsWrap" style="display:none;">
-          <div class="control-row" style="margin-bottom:8px;">
-            <label>保存カテゴリ</label>
-            <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openCategoryModal('studio')">
-              <span id="studioSaveCatLabel">PC壁紙</span>
-              <span class="caret">▾</span>
-            </button>
-          </div>
-          <div class="control-row" style="margin-bottom:10px;">
-            <label>保存先フォルダ</label>
-            <button type="button" class="trigger-btn" style="flex:1; justify-content:space-between;" onclick="openPhotobookFolderPickerModal('studio')">
-              <span id="studioSaveFolderLabel">🖼 通常ギャラリー</span>
-              <span class="caret">▾</span>
-            </button>
+        <div id="studioResultControlsWrap" style="display:none; overflow:visible;">
+          <!-- ブロック①：作り込み・仕上げ（2列×3行） -->
+          <div style="border:1px solid var(--border); border-radius:var(--radius-sm); background:rgba(11,15,25,0.32); padding:8px; margin-bottom:8px; overflow:visible;">
+            <div style="font-size:0.7rem; font-weight:800; color:var(--text-muted); margin-bottom:6px; letter-spacing:0.02em;">作り込み・仕上げ</div>
+            <div class="btn-grid-2" style="gap:6px;">
+              <button type="button" id="varyStudioBtn" class="btn btn-secondary" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="executeVaryGeneration()" disabled title="現在のプレビュー画像を元に3枚のバリエーションを直列で自動生成します">🎲 Vary（自動3枚）</button>
+              <button type="button" id="tweakSeedBtn" class="btn btn-tweak-subtle" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="openTweakModal()" disabled title="プロンプト・変化強度・Seed・スタイル設定を指定して構図維持で微調整します">🎯 構図維持で微調整</button>
+              <button type="button" id="inpaintStudioBtn" class="btn btn-accent" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="sfInpaintChoice_open('studio')" disabled title="NB3マスク限定修正 / Crop &amp; Stitch / 全体1パス修正から選択">🖌️ 部分修正</button>
+              <button type="button" id="openInEditorBtn" class="btn btn-accent" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="openCurrentStudioInEditor()" disabled>🎨 画像編集で開く</button>
+              <button type="button" id="refineStudioBtn" class="btn btn-accent" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="openRefinePanelFromStudio()" disabled title="現在のプレビュー画像を1K〜8K（異プロバイダ含む）で高解像度清書">★ 高解像度清書</button>
+              <button type="button" id="upscaleStudioBtn" class="btn btn-accent upscale-launch-btn" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="openHybridUpscaleModal('studio')" disabled title="RunPod / fal.ai / Gemini (Nano Banana 3) 対応">⬆ アップスケール</button>
+            </div>
           </div>
 
-          <div class="btn-grid-2">
-            <button type="button" id="openInEditorBtn" class="btn btn-accent" onclick="openCurrentStudioInEditor()" disabled>画像編集で開く</button>
-            <button type="button" id="saveGalleryBtn" class="btn btn-primary" onclick="saveCurrentToGallery(false)" disabled>ギャラリー新規保存</button>
-            <button type="button" id="copyStudioBtn" class="btn btn-secondary" onclick="copyCurrentImage()" disabled>クリップボードコピー</button>
-            <button type="button" id="shareStudioBtn" class="btn btn-outline" onclick="shareCurrentImage()" disabled>OS共有</button>
-            <button type="button" id="savePngBtn" class="btn btn-outline" onclick="downloadCurrentImage('png')" disabled>PNG保存</button>
-            <button type="button" id="saveJpgBtn" class="btn btn-outline" onclick="downloadCurrentImage('jpg')" disabled>JPG保存</button>
-            <button type="button" id="setRef2StudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsStyleRef()" disabled>🎨 画風にセット</button>
-            <button type="button" id="setRefStudioBtn" class="btn btn-outline" onclick="useCurrentStudioAsSubjectRef()" disabled>👤 キャラ固定にセット</button>
-            <button type="button" id="refineStudioBtn" class="btn btn-accent" onclick="openRefinePanelFromStudio()" disabled title="現在のプレビュー画像を1K〜8K（異プロバイダ含む）で高解像度清書">★ 高解像度清書</button>
-            <button type="button" id="upscaleStudioBtn" class="btn btn-accent upscale-launch-btn" onclick="openHybridUpscaleModal('studio')" disabled title="RunPod / fal.ai / Gemini (Nano Banana 3) 対応">⬆ アップスケール</button>
-            <button type="button" id="inpaintStudioBtn" class="btn btn-accent" onclick="sfInpaintChoice_open('studio')" disabled style="grid-column: 1 / -1;" title="NB3マスク限定修正 / Crop &amp; Stitch / 全体1パス修正から選択">🖌 部分修正</button>
-            <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
-            <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" onclick="sendCurrentToStampFlow()" disabled>StampFlowへ送る</button>
-            <button type="button" id="nb3Layer_openFromStudioBtn" class="btn btn-outline nb3Layer_launchBtn" onclick="nb3Layer_openModal('studio')" disabled title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
+          <!-- ブロック②：保存・書き出し（1枠に集約・圧縮） -->
+          <div style="border:1px solid var(--border); border-radius:var(--radius-sm); background:rgba(11,15,25,0.32); padding:8px; margin-bottom:8px; overflow:visible;">
+            <div style="font-size:0.7rem; font-weight:800; color:var(--text-muted); margin-bottom:6px; letter-spacing:0.02em;">保存・書き出し</div>
+            <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; margin-bottom:7px;">
+              <div style="min-width:0; display:flex; flex-direction:column; gap:3px;">
+                <span style="font-size:0.65rem; font-weight:700; color:var(--text-muted);">保存カテゴリ</span>
+                <button type="button" class="trigger-btn" style="width:100%; min-width:0; justify-content:space-between; padding:6px 8px; font-size:0.72rem;" onclick="openCategoryModal('studio')">
+                  <span id="studioSaveCatLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;">PC壁紙</span>
+                  <span class="caret" style="flex-shrink:0;">▾</span>
+                </button>
+              </div>
+              <div style="min-width:0; display:flex; flex-direction:column; gap:3px;">
+                <span style="font-size:0.65rem; font-weight:700; color:var(--text-muted);">保存先フォルダ</span>
+                <button type="button" class="trigger-btn" style="width:100%; min-width:0; justify-content:space-between; padding:6px 8px; font-size:0.72rem;" onclick="openPhotobookFolderPickerModal('studio')">
+                  <span id="studioSaveFolderLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;">🖼 通常ギャラリー</span>
+                  <span class="caret" style="flex-shrink:0;">▾</span>
+                </button>
+              </div>
+            </div>
+            <button type="button" id="saveGalleryBtn" class="btn btn-primary" style="width:100%; min-height:38px; margin-bottom:7px; font-size:0.78rem;" onclick="saveCurrentToGallery(false)" disabled>ギャラリー新規保存</button>
+            <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px; width:100%;">
+              <button type="button" id="copyStudioBtn" class="btn btn-secondary" style="width:100%; min-width:0; min-height:34px; padding:6px 2px; font-size:0.69rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" onclick="copyCurrentImage()" disabled>コピー</button>
+              <button type="button" id="shareStudioBtn" class="btn btn-outline" style="width:100%; min-width:0; min-height:34px; padding:6px 2px; font-size:0.69rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" onclick="shareCurrentImage()" disabled>OS共有</button>
+              <button type="button" id="savePngBtn" class="btn btn-outline" style="width:100%; min-width:0; min-height:34px; padding:6px 2px; font-size:0.69rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" onclick="downloadCurrentImage('png')" disabled>PNG保存</button>
+              <button type="button" id="saveJpgBtn" class="btn btn-outline" style="width:100%; min-width:0; min-height:34px; padding:6px 2px; font-size:0.69rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" onclick="downloadCurrentImage('jpg')" disabled>JPG保存</button>
+            </div>
+          </div>
+
+          <!-- ブロック③：再利用・ツール連携（折りたたみアコーディオン） -->
+          <div id="studioReuseToolsAcc" class="studio-acc-sec collapsed" style="margin-bottom:0; overflow:visible;">
+            <div class="studio-acc-head" id="studioReuseToolsAccHead" role="button" tabindex="0" aria-expanded="false" onclick="toggleStudioReuseToolsAcc()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleStudioReuseToolsAcc();}" style="padding:7px 10px;">
+              <div class="studio-acc-left">
+                <span class="studio-acc-caret">▾</span>
+                <span class="studio-acc-title" style="font-size:0.73rem;">再利用・ツール連携</span>
+              </div>
+              <span id="studioReuseToolsAccHint" style="font-size:0.65rem; color:var(--text-muted); white-space:nowrap;">画風・キャラ・外部連携</span>
+            </div>
+            <div class="studio-acc-body" style="padding:8px; overflow:visible;">
+              <div class="btn-grid-2" style="gap:6px;">
+                <button type="button" id="setRef2StudioBtn" class="btn btn-outline" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="useCurrentStudioAsStyleRef()" disabled>🎨 画風にセット</button>
+                <button type="button" id="setRefStudioBtn" class="btn btn-outline" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="useCurrentStudioAsSubjectRef()" disabled>👤 キャラ固定にセット</button>
+                <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
+                <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="sendCurrentToStampFlow()" disabled>StampFlowへ送る</button>
+                <button type="button" id="nb3Layer_openFromStudioBtn" class="btn btn-outline nb3Layer_launchBtn" style="grid-column: 1 / -1; padding:7px 8px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="nb3Layer_openModal('studio')" disabled title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -29193,7 +29217,8 @@ function setBusyState(busy, activeBtnId = null, label = '生成中…') {
   appState.isBusy = !!busy;
   const genBtn = document.getElementById('generateBtn');
   const tweakBtn = document.getElementById('tweakSeedBtn');
-  [genBtn, tweakBtn].forEach(btn => {
+  const varyBtn = document.getElementById('varyStudioBtn');
+  [genBtn, tweakBtn, varyBtn].forEach(btn => {
     if (!btn) return;
     if (busy) {
       btn.disabled = true;
@@ -29654,6 +29679,261 @@ async function executeTweakGeneration() {
       showToast('構図維持の微調整を中止しました');
     } else {
       showApiErrorAlert(err, { title: '構図維持の微調整に失敗しました', providerId: pid, modelId: modelObj.id });
+    }
+  } finally {
+    if (appState.singleGenAbortController === abortCtrl) {
+      appState.singleGenAbortController = null;
+    }
+    updateSingleGenCancelButtonUI(false);
+    loading.classList.remove('active');
+    setBusyState(false);
+    updateStudioButtons();
+  }
+}
+
+const STUDIO_REUSE_TOOLS_ACC_LS_KEY = 'sc_studioReuseToolsAccOpen';
+
+function applyStudioReuseToolsAccUI(isOpen) {
+  const acc = document.getElementById('studioReuseToolsAcc');
+  const head = document.getElementById('studioReuseToolsAccHead');
+  if (!acc) return;
+  acc.classList.toggle('collapsed', !isOpen);
+  if (head) head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+
+function toggleStudioReuseToolsAcc() {
+  const acc = document.getElementById('studioReuseToolsAcc');
+  if (!acc) return;
+  const nextOpen = acc.classList.contains('collapsed');
+  applyStudioReuseToolsAccUI(nextOpen);
+  safeSetLS(STUDIO_REUSE_TOOLS_ACC_LS_KEY, nextOpen ? '1' : '0');
+  if (typeof commitStudioLayoutAfterDomUpdate === 'function') {
+    commitStudioLayoutAfterDomUpdate();
+  }
+}
+
+function initStudioReuseToolsAcc() {
+  const saved = safeGetLS(STUDIO_REUSE_TOOLS_ACC_LS_KEY, '0');
+  applyStudioReuseToolsAccUI(saved === '1');
+}
+
+const VARY_DENOISE_STEPS = [0.30, 0.45, 0.60];
+const VARY_API_VARIATION_HINTS = [
+  'Strictly preserve the exact composition, framing, and main subject of the reference image, introducing only subtle variations in facial expression, gaze, and soft lighting nuances.',
+  'Keep the core composition, camera framing, and main subject identity of the reference image while introducing natural, gentle variations in expression, lighting atmosphere, and fine details.',
+  'Maintain the recognizable subject and overall composition of the reference image while creating a fresher variation with noticeably nuanced lighting, mood, expression, and micro-details.'
+];
+
+async function executeVaryGeneration() {
+  if (appState.isBusy) return;
+  if (!appState.currentResult || !appState.currentResult.dataUrl) {
+    showToast('先に画像を生成してください');
+    return;
+  }
+
+  const pid = getActiveProviderId();
+  const apiKey = getActiveApiKey(pid);
+  const cfgErr = getProviderConfigError(pid);
+  if (cfgErr) {
+    updateProviderStudioUI();
+    showToast(cfgErr, true);
+    return;
+  }
+
+  const modelObj = getActiveModelObj(pid);
+  const totalCount = VARY_DENOISE_STEPS.length;
+
+  // 商用API選択時は誤タップによる課金防止のため1回確認ダイアログを表示（RunPodは即開始）
+  if (pid !== 'runpod') {
+    const unitCost = getModelUnitCost(modelObj);
+    const totalCost = unitCost * totalCount;
+    const costText = totalCost >= 0.01 ? totalCost.toFixed(2) : totalCost.toFixed(3);
+    const isNb3 = pid === 'gemini' && isNanoBanana3Model(modelObj?.id);
+    const resNote = isNb3 ? ` [${appState.geminiImageSize || '1K'}]` : '';
+    const ok = await showInPageConfirmDialog(
+      '🎲 Vary（自動3枚）の確認',
+      `[${getActiveProviderMeta(pid).name}] ${modelObj.name}${resNote} で3枚生成しますか？（概算 $${costText}）`,
+      '3枚生成を開始'
+    );
+    if (!ok) return;
+  }
+
+  const sourceResult = appState.currentResult;
+  const aspect = ASPECT_PRESETS.find(a => a.id === sourceResult.aspectId) || getActiveAspect();
+  const negativePrompt = (document.getElementById('negativePromptInput')?.value || '').trim() || (sourceResult.negativePrompt || '');
+  const loading = document.getElementById('studioLoading');
+  const loadingText = document.getElementById('studioLoadingText');
+
+  const abortCtrl = new AbortController();
+  appState.singleGenAbortController = abortCtrl;
+  setBusyState(true, 'varyStudioBtn', `Vary (1/${totalCount})…`);
+  loading.classList.add('active');
+  updateSingleGenCancelButtonUI(true);
+
+  let succeeded = 0;
+  try {
+    // 現在のスタジオプロンプト（空の場合は元画像のプロンプト）を取得
+    const enOverrideText = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
+    const rawUserText = (document.getElementById('scenePromptInput')?.value || '').trim();
+    let basePrompt = '';
+    let effectiveNegativePrompt = negativePrompt;
+
+    if (enOverrideText || rawUserText) {
+      loadingText.textContent = `Vary (1/${totalCount}) プロンプトを準備中…`;
+      const built = await buildFinalPromptForGeneration((msg) => {
+        loadingText.textContent = `Vary (1/${totalCount}) ${msg}`;
+      }, { pid, modelId: modelObj.id });
+      basePrompt = (built && built.prompt) ? built.prompt.trim() : '';
+      if (built && built.translatedNegativeText) {
+        effectiveNegativePrompt = built.translatedNegativeText;
+      }
+    }
+    if (!basePrompt) {
+      basePrompt = String(sourceResult.prompt || sourceResult.translatedUserPrompt || sourceResult.userPrompt || '').trim();
+      if ((pid === 'runpod' || pid === 'fal') && basePrompt && needsEnglishTranslation(basePrompt) && typeof translateUserPromptToEnglish === 'function') {
+        loadingText.textContent = `Vary (1/${totalCount}) プロンプトを英語へ翻訳中…`;
+        basePrompt = await translateUserPromptToEnglish(basePrompt, {
+          onStatus: (m) => { loadingText.textContent = `Vary (1/${totalCount}) ${m}`; },
+          signal: abortCtrl.signal
+        });
+      }
+    }
+    if (!basePrompt) {
+      basePrompt = 'Subtle artistic variation preserving composition and subject';
+    }
+
+    if (abortCtrl.signal.aborted) {
+      throw createUserCancelledError(pid, 'Vary生成を中止しました');
+    }
+
+    // 画風参照サンプル画像があれば補助参照として維持
+    let secondaryRef = null;
+    const st = getSelectedStyleTag();
+    if (st && appState.styleTagUseSampleImg !== false) {
+      const sampleImg = getEffectiveStyleTagSampleImage(st);
+      if (sampleImg) secondaryRef = sampleImg;
+    }
+
+    for (let i = 0; i < totalCount; i++) {
+      if (abortCtrl.signal.aborted) {
+        throw createUserCancelledError(pid, 'Vary生成を中止しました');
+      }
+
+      const stepNum = i + 1;
+      const denoise = VARY_DENOISE_STEPS[i];
+      const iterSeed = generateFreshRandomSeed();
+      const varyBtnEl = document.getElementById('varyStudioBtn');
+      if (varyBtnEl && varyBtnEl.classList.contains('is-busy')) {
+        varyBtnEl.innerHTML = `<span class="btn-mini-spinner"></span><span>Vary (${stepNum}/${totalCount})…</span>`;
+      }
+
+      const stepLabel = pid === 'runpod'
+        ? `Vary (${stepNum}/${totalCount}) Denoise ${denoise.toFixed(2)}`
+        : `Vary (${stepNum}/${totalCount})`;
+      loadingText.textContent = `${stepLabel} — [${getActiveProviderMeta(pid).name}] ${modelObj.name} で生成中…`;
+      const onStatus = (msg) => { loadingText.textContent = `${stepLabel} — ${msg}`; };
+
+      const iterPrompt = (pid === 'runpod')
+        ? basePrompt
+        : `${VARY_API_VARIATION_HINTS[i]} ${basePrompt}`.trim();
+
+      const dataUrl = await callSingleProviderImage({
+        pid,
+        modelId: modelObj.id,
+        apiKey,
+        prompt: iterPrompt,
+        negativePrompt: effectiveNegativePrompt,
+        refImageDataUrl: sourceResult.dataUrl,
+        refImage2DataUrl: secondaryRef,
+        seed: iterSeed,
+        aspect,
+        strength: denoise,
+        onStatus,
+        signal: abortCtrl.signal
+      });
+
+      if (abortCtrl.signal.aborted) {
+        throw createUserCancelledError(pid, 'Vary生成を中止しました');
+      }
+
+      const img = await loadImage(dataUrl);
+      const isAlphaPng = (pid === 'gemini' && isNanoBanana3Model(modelObj.id) && appState.geminiTransparentBg && dataUrl.startsWith('data:image/png'))
+        || await detectImageHasAlpha(dataUrl);
+      appState.genCount += 1;
+      appState.estCost += getModelUnitCost(modelObj);
+      saveMeta();
+      updateStatsUI();
+
+      const createdAtTs = Date.now();
+      const autoFnBase = await resolveUnifiedAutoFilenameBaseAsync({
+        explicitBase: sourceResult.filenameBase ? `${sourceResult.filenameBase}_vary${stepNum}` : '',
+        sentEnglishPrompt: iterPrompt,
+        finalPrompt: iterPrompt,
+        userPrompt: rawUserText || sourceResult.userPrompt || ''
+      });
+      const dlStem = autoFnBase ? `${autoFnBase}_${formatFilenameTimestamp(createdAtTs)}` : '';
+      const resolvedPngName = dlStem ? `${dlStem}.png` : '';
+      const genRecord = {
+        id: 'gen_' + createdAtTs + '_vary' + stepNum + '_' + Math.random().toString(36).slice(2, 5),
+        dataUrl,
+        isTransparent: !!isAlphaPng,
+        width: img.naturalWidth || img.width,
+        height: img.naturalHeight || img.height,
+        aspectId: aspect.id,
+        prompt: iterPrompt,
+        userPrompt: (rawUserText || sourceResult.userPrompt || '') + ` [Vary ${stepNum}/${totalCount}${pid === 'runpod' ? ` / Denoise ${denoise.toFixed(2)}` : ''}]`,
+        translatedUserPrompt: iterPrompt,
+        negativePrompt: effectiveNegativePrompt,
+        seed: pid === 'gemini' ? null : iterSeed,
+        seedLabel: pid === 'gemini' ? 'ランダム（Seed非対応）' : undefined,
+        provider: getActiveProviderMeta(pid).name,
+        model: modelObj.name,
+        hasStyleRef: !!secondaryRef,
+        hasSubjectRef: true,
+        filenameBase: autoFnBase,
+        downloadFilename: dlStem,
+        filename: resolvedPngName,
+        runpodGuidance: (pid === 'runpod' && appState.lastRunpodGuidanceInfo) ? appState.lastRunpodGuidanceInfo.value : undefined,
+        runpodGuidanceMode: (pid === 'runpod' && appState.lastRunpodGuidanceInfo) ? (appState.lastRunpodGuidanceInfo.isPulid ? 'pulid' : 'normal') : undefined,
+        genParams: (pid === 'runpod' && appState.lastRunpodGenParams)
+          ? { ...appState.lastRunpodGenParams, denoise: Number(denoise.toFixed(2)), width: img.naturalWidth || img.width || appState.lastRunpodGenParams.width, height: img.naturalHeight || img.height || appState.lastRunpodGenParams.height, actionType: `Vary (${stepNum}/${totalCount})` }
+          : buildGenericGenParamsSnapshot({ provider: getActiveProviderMeta(pid).name, model: modelObj.name, seed: pid === 'gemini' ? null : iterSeed, width: img.naturalWidth || img.width, height: img.naturalHeight || img.height, denoise: Number(denoise.toFixed(2)), actionType: `Vary (${stepNum}/${totalCount})` }),
+        createdAt: createdAtTs,
+        sourceSceneId: sourceResult.id || null,
+        title: resolvedPngName || ''
+      };
+
+      appState.currentResult = genRecord;
+      appState.sessionHistory.unshift(genRecord);
+      if (appState.sessionHistory.length > 12) appState.sessionHistory.length = 12;
+      succeeded++;
+
+      appState.previewTab = 'single';
+      autoSuggestSaveCategory();
+      renderStudioPreviewStage();
+      updateStudioPreviewTabsUI();
+      renderSessionHistory();
+      updateStudioButtons();
+    }
+
+    saveStudioDraftNow();
+    showToast(`🎲 Vary（自動${succeeded}枚）が完了しました！履歴ストリップで比較できます`);
+  } catch (err) {
+    console.error(err);
+    const isAborted = Boolean((err && err.isUserCancelled) || abortCtrl.signal.aborted);
+    if (isAborted) {
+      if (succeeded > 0) saveStudioDraftNow();
+      showToast(succeeded > 0
+        ? `Vary生成を中止しました（完了済み ${succeeded}枚は履歴に残しました）`
+        : 'Vary生成を中止しました');
+    } else {
+      if (succeeded > 0) {
+        saveStudioDraftNow();
+        showToast(`Vary ${succeeded}/${totalCount}枚生成後にエラー: ` + (err.message || '通信失敗'));
+      } else {
+        showToast('Vary生成エラー: ' + (err.message || '通信に失敗しました'), true);
+      }
+      showAiErrorModal('Vary生成エラー', err);
     }
   } finally {
     if (appState.singleGenAbortController === abortCtrl) {
@@ -31415,6 +31695,8 @@ function updateStudioButtons() {
   if (clrBtn) clrBtn.disabled = busy || (!has && !hasDrafts);
   const tweak = document.getElementById('tweakSeedBtn');
   if (tweak) tweak.disabled = busy || !has;
+  const varyBtn = document.getElementById('varyStudioBtn');
+  if (varyBtn) varyBtn.disabled = busy || !has;
 }
 
 function updateEditorButtons() {
@@ -36033,8 +36315,11 @@ function updateGenCostEstimateUI() {
     const unit = resolved ? (isDraftNb3 ? getOperationUnitCost('nb3', { imageSize: appState.geminiImageSize || '1K' }) : resolved.unitCost) : getOperationUnitCost('draftFallback');
     const total = unit * 4;
     const resTag = isDraftNb3 ? ` [${appState.geminiImageSize || '1K'}]` : '';
-    if (label) label.textContent = `4枚ドラフト合計概算${resTag}`;
-    badge.textContent = `約${formatUnitCost(unit)} × 4枚 = 合計 ${formatUnitCost(total)}${(isDraftNb3 && appState.geminiImageSize === '4K') ? ' ⚠️' : ''}`;
+    if (label) {
+      label.style.display = '';
+      label.textContent = `4枚ドラフト${resTag}`;
+    }
+    badge.textContent = `概算: 約${formatUnitCost(total)} (×4)${(isDraftNb3 && appState.geminiImageSize === '4K') ? ' ⚠️' : ''}`;
     const hint = document.getElementById('draftModelCostHint');
     if (hint && resolved) {
       const configured = isProviderConfigured(resolved.pid);
@@ -36043,17 +36328,20 @@ function updateGenCostEstimateUI() {
     }
     return;
   }
-  if (label) label.textContent = '概算コスト（選択モデル連動）';
+  if (label) {
+    label.style.display = 'none';
+    label.textContent = '概算';
+  }
   const pid = getActiveProviderId();
   const m = getActiveModelObj(pid);
   const isNb3 = pid === 'gemini' && isNanoBanana3Model(m?.id);
   const unit = getModelUnitCost(m);
   const count = [1, 2, 4].includes(appState.batchCount) ? appState.batchCount : 1;
-  const tag = isNb3 ? ` [${appState.geminiImageSize || '1K'}${appState.geminiTransparentBg ? '・透過PNG' : ''}]` : '';
+  const tag = isNb3 ? ` [${appState.geminiImageSize || '1K'}${appState.geminiTransparentBg ? '透過' : ''}]` : '';
   if (count <= 1) {
     badge.textContent = `概算: 約${formatUnitCost(unit)}/枚${tag}`;
   } else {
-    badge.textContent = `概算: 約${formatUnitCost(unit)}/枚 × ${count} = ${formatUnitCost(unit * count)}${tag}`;
+    badge.textContent = `概算: 約${formatUnitCost(unit * count)} (${count}枚)${tag}`;
   }
 }
 
@@ -67528,6 +67816,7 @@ window.addEventListener('keydown', (e) => {
 const sfLocalInpaint_initOnReady = () => {
   sfLocalInpaint_renderCustomPresetsUI();
   sfLocalInpaint_applySettingsToUI();
+  if (typeof initStudioReuseToolsAcc === 'function') initStudioReuseToolsAcc();
 };
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', sfLocalInpaint_initOnReady);
