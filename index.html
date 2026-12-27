@@ -14219,6 +14219,171 @@ button.runpod-lora1-trig-status {
     touch-action: manipulation;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
   }
+
+  /* === Unified Serial Generation Queue UI (Android Chrome Safe) === */
+  .sf-queue-wrap {
+    display: none;
+    margin: 6px 0 8px 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .sf-queue-wrap.visible {
+    display: block;
+  }
+  .sf-queue-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 1px solid rgba(139, 92, 246, 0.38);
+    border-radius: var(--radius-sm);
+    background: rgba(15, 23, 42, 0.78);
+    color: var(--text);
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+    box-sizing: border-box;
+    touch-action: manipulation;
+  }
+  .sf-queue-bar-text {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sf-queue-chevron {
+    flex: 0 0 auto;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+  .sf-queue-panel {
+    margin-top: 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: rgba(11, 15, 25, 0.82);
+    padding: 8px;
+    box-sizing: border-box;
+  }
+  .sf-queue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sf-queue-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 7px;
+    background: rgba(30, 41, 59, 0.48);
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  .sf-queue-item.is-active {
+    border-color: rgba(139, 92, 246, 0.45);
+    background: rgba(88, 28, 135, 0.18);
+  }
+  .sf-queue-item-main {
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sf-queue-item-top {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .sf-queue-badge {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.64rem;
+    font-weight: 800;
+    line-height: 1.3;
+    background: rgba(139, 92, 246, 0.24);
+    color: #ddd6fe;
+    flex: 0 0 auto;
+  }
+  .sf-queue-badge.is-waiting {
+    background: rgba(148, 163, 184, 0.2);
+    color: var(--text-muted);
+  }
+  .sf-queue-badge.is-error {
+    background: rgba(239, 68, 68, 0.22);
+    color: #fca5a5;
+  }
+  .sf-queue-item-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .sf-queue-item-sub {
+    font-size: 0.66rem;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sf-queue-cancel-btn {
+    flex: 0 0 auto;
+    min-width: 30px;
+    min-height: 30px;
+    padding: 0 8px;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    border-radius: 6px;
+    background: rgba(127, 29, 29, 0.32);
+    color: #fecaca;
+    font-size: 0.78rem;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sf-queue-footer {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sf-queue-hint {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .sf-queue-clear-btn {
+    flex: 0 0 auto;
+    min-height: 30px;
+    padding: 4px 10px;
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    border-radius: 6px;
+    background: rgba(127, 29, 29, 0.35);
+    color: #fecaca;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
 </style>
 </head>
 <body>
@@ -15569,6 +15734,15 @@ button.runpod-lora1-trig-status {
         <div id="studioMetaPillRow" class="meta-pill-row" style="display:none;">
           <span id="studioImageMeta"></span>
           <span id="studioProviderMeta" style="font-size:0.7rem;"></span>
+        </div>
+
+        <!-- Unified Generation Queue Status Bar & Collapsible List (Normal Flow) -->
+        <div id="studioQueueWrap" class="sf-queue-wrap" aria-live="polite">
+          <button type="button" id="studioQueueBar" class="sf-queue-bar" onclick="sfGenQueue_togglePanel()" aria-expanded="false">
+            <span id="studioQueueBarText" class="sf-queue-bar-text"></span>
+            <span id="studioQueueBarChevron" class="sf-queue-chevron">▼</span>
+          </button>
+          <div id="studioQueuePanel" class="sf-queue-panel" style="display:none;"></div>
         </div>
 
         <!-- Session Generation History Strip (Max 6) -->
@@ -24298,9 +24472,12 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
     throw createUserCancelledError('runpod', 'ComfyUI 生成をユーザー操作により中断しました。');
   }
 
+  const _qRpSnap = (typeof sfGenQueue_getActiveRunpodSnap === 'function') ? sfGenQueue_getActiveRunpodSnap() : null;
   let pulidConfig = null;
-  const pulidMode = appState.runpodPulidMode || 'auto';
-  const pulidStatus = isPulidActuallyActive('studio', { faceImageAvailable: !!myCharFaceDataUrl });
+  const pulidMode = _qRpSnap ? (_qRpSnap.pulidMode || 'auto') : (appState.runpodPulidMode || 'auto');
+  const pulidStatus = _qRpSnap
+    ? { active: (pulidMode === 'on' || (pulidMode === 'auto' && !!myCharFaceDataUrl)) && !!myCharFaceDataUrl }
+    : isPulidActuallyActive('studio', { faceImageAvailable: !!myCharFaceDataUrl });
   if (pulidStatus.active && myCharFaceDataUrl) {
     if (onStatus) onStatus('RunPod Pod の PuLID-Flux 対応を確認中…');
     const caps = await myChar_detectRunpodPulidCapabilities(podBaseUrl, signal);
@@ -24316,10 +24493,10 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
       pulidConfig = {
         faceImageName: faceName,
         pulidFile: myChar_resolvePulidModelFile(caps),
-        weight: myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85),
-        startAt: appState.runpodPulidStartAt ?? 0.0,
-        endAt: appState.runpodPulidEndAt ?? 1.0,
-        provider: appState.runpodPulidProvider || 'CUDA',
+        weight: myChar_clampPulidWeight(_qRpSnap ? _qRpSnap.pulidWeight : appState.runpodPulidWeight, 0.85),
+        startAt: _qRpSnap ? (_qRpSnap.pulidStartAt ?? 0.0) : (appState.runpodPulidStartAt ?? 0.0),
+        endAt: _qRpSnap ? (_qRpSnap.pulidEndAt ?? 1.0) : (appState.runpodPulidEndAt ?? 1.0),
+        provider: _qRpSnap ? (_qRpSnap.pulidProvider || 'CUDA') : (appState.runpodPulidProvider || 'CUDA'),
         caps
       };
     } else if (pulidMode === 'on') {
@@ -24345,9 +24522,23 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
     }
   }
 
-  effectivePrompt = syncRunpodLoraTriggersToText(effectivePrompt);
-  const effectiveLoraStrengths = getEffectiveRunpodLoraStrengths(true);
-  const effGuid = resolveRunpodEffectiveGuidance(!!(pulidStatus.active && pulidConfig && pulidConfig.faceImageName));
+  const effectiveLoraStrengths = _qRpSnap && Array.isArray(_qRpSnap.loras)
+    ? _qRpSnap.loras.slice(0, 3)
+    : getEffectiveRunpodLoraStrengths(true);
+  effectivePrompt = _qRpSnap
+    ? syncRunpodLoraTriggersToText(
+        effectivePrompt,
+        [effectiveLoraStrengths[0] > 0, effectiveLoraStrengths[1] > 0, effectiveLoraStrengths[2] > 0],
+        !!_qRpSnap.lora1TriggerEnabled,
+        !!_qRpSnap.lora2TriggerEnabled
+      )
+    : syncRunpodLoraTriggersToText(effectivePrompt);
+  const _isPulidActuallyOn = !!(pulidStatus.active && pulidConfig && pulidConfig.faceImageName);
+  const effGuid = _qRpSnap
+    ? (_isPulidActuallyOn
+        ? { value: myChar_clampPulidGuidance(_qRpSnap.pulidGuidance, 2.2), isPulid: true }
+        : { value: (Number.isFinite(Number(_qRpSnap.guidance)) ? Math.round(Number(_qRpSnap.guidance) * 10) / 10 : 2.5), isPulid: false })
+    : resolveRunpodEffectiveGuidance(_isPulidActuallyOn);
   appState.lastRunpodGuidanceInfo = effGuid;
   const activeLoraCount = effectiveLoraStrengths.filter(v => v > 0).length;
   const loraStatusSeg = activeLoraCount > 0 ? ` + LoRA×${activeLoraCount}` : '';
@@ -24372,7 +24563,7 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
       width: dims.width,
       height: dims.height,
       seed,
-      steps: appState.runpodSteps || 25,
+      steps: (_qRpSnap ? _qRpSnap.steps : appState.runpodSteps) || 25,
       guidance: effGuid.value,
       modelId,
       loraStrengths: effectiveLoraStrengths,
@@ -24386,7 +24577,7 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
       width: dims.width,
       height: dims.height,
       seed,
-      steps: appState.runpodSteps || 25,
+      steps: (_qRpSnap ? _qRpSnap.steps : appState.runpodSteps) || 25,
       guidance: effGuid.value,
       modelId,
       loraStrengths: effectiveLoraStrengths,
@@ -24396,18 +24587,18 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
 
   const actualPulidActive = !!(pulidStatus.active && pulidConfig && pulidConfig.faceImageName);
   appState.lastRunpodGenParams = buildRunpodGenParamsSnapshot({
-    steps: appState.runpodSteps || 25,
+    steps: (_qRpSnap ? _qRpSnap.steps : appState.runpodSteps) || 25,
     guidance: effGuid.value,
     denoise: (refImageDataUrl && typeof strength === 'number') ? strength : null,
     loras: effectiveLoraStrengths,
-    lora1AutoTrigger: appState.runpodLora1TriggerEnabled === true,
-    lora2AutoTrigger: appState.runpodLora2TriggerEnabled === true,
+    lora1AutoTrigger: _qRpSnap ? (_qRpSnap.lora1TriggerEnabled === true) : (appState.runpodLora1TriggerEnabled === true),
+    lora2AutoTrigger: _qRpSnap ? (_qRpSnap.lora2TriggerEnabled === true) : (appState.runpodLora2TriggerEnabled === true),
     pulidMode,
     pulidActive: actualPulidActive,
-    pulidWeight: pulidConfig ? pulidConfig.weight : myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85),
-    pulidStartAt: pulidConfig ? pulidConfig.startAt : (appState.runpodPulidStartAt ?? 0.0),
-    pulidEndAt: pulidConfig ? pulidConfig.endAt : (appState.runpodPulidEndAt ?? 1.0),
-    pulidGuidance: myChar_clampPulidGuidance(appState.runpodPulidGuidance, 2.2),
+    pulidWeight: pulidConfig ? pulidConfig.weight : myChar_clampPulidWeight(_qRpSnap ? _qRpSnap.pulidWeight : appState.runpodPulidWeight, 0.85),
+    pulidStartAt: pulidConfig ? pulidConfig.startAt : (_qRpSnap ? (_qRpSnap.pulidStartAt ?? 0.0) : (appState.runpodPulidStartAt ?? 0.0)),
+    pulidEndAt: pulidConfig ? pulidConfig.endAt : (_qRpSnap ? (_qRpSnap.pulidEndAt ?? 1.0) : (appState.runpodPulidEndAt ?? 1.0)),
+    pulidGuidance: myChar_clampPulidGuidance(_qRpSnap ? _qRpSnap.pulidGuidance : appState.runpodPulidGuidance, 2.2),
     seed,
     width: dims.width,
     height: dims.height,
@@ -29064,11 +29255,15 @@ async function copyFinalComposedPrompt() {
 }
 
 async function buildFinalPromptForGeneration(onStatus, targetOverride = null) {
-  const enOverrideText = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
-  const rawUserText = (document.getElementById('scenePromptInput')?.value || '').trim();
-  const rawNegText = (document.getElementById('negativePromptInput')?.value || '').trim();
-  const activeSubj = appState.activeSubjectId ? appState.mySubjects.find(s => s.id === appState.activeSubjectId) : null;
-  const rawSubjText = activeSubj && activeSubj.prompt ? String(activeSubj.prompt).trim() : '';
+  const snap = (targetOverride && targetOverride.snapshot) ? targetOverride.snapshot : null;
+  const enOverrideText = snap ? String(snap.enOverrideText || '').trim() : (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
+  const rawUserText = snap ? String(snap.rawUserText || '').trim() : (document.getElementById('scenePromptInput')?.value || '').trim();
+  const rawNegText = snap ? String(snap.rawNegText || '').trim() : (document.getElementById('negativePromptInput')?.value || '').trim();
+  const activeSubjId = snap ? snap.activeSubjectId : appState.activeSubjectId;
+  const activeSubj = activeSubjId ? appState.mySubjects.find(s => s.id === activeSubjId) : null;
+  const rawSubjText = snap && typeof snap.rawSubjText === 'string'
+    ? snap.rawSubjText.trim()
+    : (activeSubj && activeSubj.prompt ? String(activeSubj.prompt).trim() : '');
 
   const translatedUserText = enOverrideText
     ? enOverrideText
@@ -29218,30 +29413,24 @@ function setBusyState(busy, activeBtnId = null, label = '生成中…') {
   const genBtn = document.getElementById('generateBtn');
   const tweakBtn = document.getElementById('tweakSeedBtn');
   const varyBtn = document.getElementById('varyStudioBtn');
+  // 共通生成キュー導入により、実行中も次のジョブ投入・履歴切替・プロンプト編集を可能にするためボタンをロックしない
   [genBtn, tweakBtn, varyBtn].forEach(btn => {
     if (!btn) return;
-    if (busy) {
-      btn.disabled = true;
-      if (btn.id === activeBtnId) {
-        if (btn.dataset.origHtml === undefined) btn.dataset.origHtml = btn.innerHTML;
-        btn.classList.add('is-busy');
-        btn.innerHTML = `<span class="btn-mini-spinner"></span><span>${escapeHtml(label)}</span>`;
-      }
-    } else {
-      btn.classList.remove('is-busy');
-      if (btn.dataset.origHtml !== undefined) {
-        btn.innerHTML = btn.dataset.origHtml;
-        delete btn.dataset.origHtml;
-      }
-      btn.disabled = false;
+    btn.classList.remove('is-busy');
+    if (btn.dataset.origHtml !== undefined) {
+      btn.innerHTML = btn.dataset.origHtml;
+      delete btn.dataset.origHtml;
     }
   });
-  if (!busy && typeof updateGenerateButtonUI === 'function') {
+  if (typeof updateGenerateButtonUI === 'function') {
     updateGenerateButtonUI();
   }
+  updateStudioButtons();
   if (!busy) {
-    updateStudioButtons();
     updateProviderStudioUI();
+  }
+  if (typeof sfGenQueue_renderUI === 'function') {
+    sfGenQueue_renderUI();
   }
 }
 
@@ -29280,8 +29469,33 @@ async function cancelSingleGeneration() {
   const loadingText = document.getElementById('studioLoadingText');
   if (loadingText) loadingText.textContent = '生成を中止しています…';
 
+  if (typeof sfGenQueue !== 'undefined' && sfGenQueue.activeJob) {
+    sfGenQueue.activeJob.cancelled = true;
+    if (sfGenQueue.activeJob.abortController) {
+      try { sfGenQueue.activeJob.abortController.abort(); } catch (_) {}
+    }
+  }
   if (appState.singleGenAbortController) {
     try { appState.singleGenAbortController.abort(); } catch (_) {}
+  }
+  if (appState.draftAbortController) {
+    appState.draftCancelled = true;
+    try { appState.draftAbortController.abort(); } catch (_) {}
+  }
+  if (appState.inpaintAbortController) {
+    try { appState.inpaintAbortController.abort(); } catch (_) {}
+  }
+  if (appState.upscaleAbortController) {
+    try { appState.upscaleAbortController.abort(); } catch (_) {}
+  }
+  if (typeof sfLiState !== 'undefined' && sfLiState && sfLiState.abortController) {
+    try { sfLiState.abortController.abort(); } catch (_) {}
+  }
+  if (typeof beauty_state !== 'undefined' && beauty_state && beauty_state.abortController) {
+    try { beauty_state.abortController.abort(); } catch (_) {}
+  }
+  if (typeof myChar_state !== 'undefined' && myChar_state && myChar_state.editorAbortCtrl) {
+    try { myChar_state.editorAbortCtrl.abort(); } catch (_) {}
   }
   if (Array.isArray(appState.activeRunpodJobs) && appState.activeRunpodJobs.some(j => !j.cancelled)) {
     try { await cancelActiveRunpodJobs(); } catch (_) {}
@@ -29344,7 +29558,6 @@ function renderTweakStudioTagsPreview() {
 }
 
 function openTweakModal() {
-  if (appState.isBusy) return;
   if (!appState.currentResult || !appState.currentResult.dataUrl) {
     showToast('先に画像を生成してください');
     return;
@@ -29502,49 +29715,94 @@ function buildStudioStyleAndChipSnippetsForTweak() {
   return snippets;
 }
 
-async function executeTweakGeneration() {
-  if (appState.isBusy) return;
-  if (!appState.currentResult || !appState.currentResult.dataUrl) {
-    showToast('先に画像を生成してください');
+async function executeTweakGeneration(queuedJob = null) {
+  let pid, apiKey, sourceResult, basePromptRaw, instructionRaw, applyStudioSettings, tweakStrength, seedMode, targetSeed, aspect, modelObj, negativePrompt, studioSnippetsSnap, secondaryRefSnap;
+
+  if (!queuedJob) {
+    if (!appState.currentResult || !appState.currentResult.dataUrl) {
+      showToast('先に画像を生成してください');
+      return;
+    }
+    pid = getActiveProviderId();
+    apiKey = getActiveApiKey(pid);
+    const cfgErr = getProviderConfigError(pid);
+    if (cfgErr) {
+      updateProviderStudioUI();
+      showToast(cfgErr, true);
+      return;
+    }
+    syncTweakDraftState();
+    modelObj = getActiveModelObj(pid);
+    if (!(await sfGenQueue_confirmCommercialCostBeforeEnqueue({
+      pid,
+      modelObj,
+      count: 1,
+      title: '🎯 構図維持で微調整の確認'
+    }))) return;
+
+    sourceResult = { ...appState.currentResult };
+    const tweakEnOverride = (document.getElementById('tweakEnPromptInput')?.value || '').trim();
+    basePromptRaw = tweakEnOverride || (document.getElementById('tweakBasePromptInput')?.value || '').trim();
+    instructionRaw = tweakEnOverride ? '' : (document.getElementById('tweakInstructionInput')?.value || '').trim();
+    applyStudioSettings = document.getElementById('tweakApplyStudioSettingsToggle')?.checked !== false;
+    tweakStrength = Math.max(0.25, Math.min(0.75, Number(document.getElementById('tweakStrengthSlider')?.value) || 0.45));
+    seedMode = (appState.tweakDraft && appState.tweakDraft.seedMode === 'random') ? 'random' : 'keep';
+    const _srcTweakSeed = parseStrictValidSeed(sourceResult.seed);
+    targetSeed = (seedMode === 'keep' && _srcTweakSeed !== null) ? _srcTweakSeed : generateFreshRandomSeed();
+    aspect = ASPECT_PRESETS.find(a => a.id === sourceResult.aspectId) || getActiveAspect();
+    negativePrompt = (document.getElementById('negativePromptInput')?.value || '').trim();
+    studioSnippetsSnap = applyStudioSettings ? buildStudioStyleAndChipSnippetsForTweak() : [];
+    secondaryRefSnap = null;
+    if (applyStudioSettings) {
+      const st = getSelectedStyleTag();
+      if (st && appState.styleTagUseSampleImg !== false) {
+        const sampleImg = getEffectiveStyleTagSampleImage(st);
+        if (sampleImg) secondaryRefSnap = sampleImg;
+      }
+    }
+    const snap = {
+      pid, apiKey, modelObj, aspect, sourceResult,
+      sourceImageDataUrl: sourceResult.dataUrl,
+      basePromptRaw, instructionRaw, applyStudioSettings, tweakStrength, seedMode, targetSeed, negativePrompt,
+      studioSnippets: studioSnippetsSnap,
+      secondaryRef: secondaryRefSnap,
+      runpodParams: sfGenQueue_captureRunpodSnapshot()
+    };
+    const enq = sfGenQueue_enqueue({
+      type: 'tweak',
+      typeLabel: '微調整',
+      providerId: pid,
+      providerLabel: getActiveProviderMeta(pid).name,
+      summary: instructionRaw || basePromptRaw || `強度 ${tweakStrength.toFixed(2)}`,
+      snapshot: snap,
+      runFn: (job) => executeTweakGeneration(job)
+    });
+    if (enq) closeTweakModal();
     return;
   }
 
-  const pid = getActiveProviderId();
-  const apiKey = getActiveApiKey(pid);
-  const cfgErr = getProviderConfigError(pid);
-  if (cfgErr) {
-    updateProviderStudioUI();
-    showToast(cfgErr, true);
-    return;
-  }
+  const snap = queuedJob.snapshot;
+  pid = snap.pid;
+  apiKey = snap.apiKey;
+  modelObj = snap.modelObj;
+  aspect = snap.aspect;
+  sourceResult = snap.sourceResult;
+  basePromptRaw = snap.basePromptRaw;
+  instructionRaw = snap.instructionRaw;
+  applyStudioSettings = snap.applyStudioSettings;
+  tweakStrength = snap.tweakStrength;
+  seedMode = snap.seedMode;
+  targetSeed = snap.targetSeed;
+  negativePrompt = snap.negativePrompt;
+  studioSnippetsSnap = snap.studioSnippets || [];
+  secondaryRefSnap = snap.secondaryRef || null;
 
-  syncTweakDraftState();
-  const sourceResult = appState.currentResult;
-  const tweakEnOverride = (document.getElementById('tweakEnPromptInput')?.value || '').trim();
-  const basePromptRaw = tweakEnOverride || (document.getElementById('tweakBasePromptInput')?.value || '').trim();
-  const instructionRaw = tweakEnOverride ? '' : (document.getElementById('tweakInstructionInput')?.value || '').trim();
-  const applyStudioSettings = document.getElementById('tweakApplyStudioSettingsToggle')?.checked !== false;
-  const tweakStrength = Math.max(0.25, Math.min(0.75, Number(document.getElementById('tweakStrengthSlider')?.value) || 0.45));
-  const seedMode = (appState.tweakDraft && appState.tweakDraft.seedMode === 'random') ? 'random' : 'keep';
-
-  const _srcTweakSeed = parseStrictValidSeed(sourceResult.seed);
-  const targetSeed = (seedMode === 'keep' && _srcTweakSeed !== null)
-    ? _srcTweakSeed
-    : generateFreshRandomSeed();
-  // 微調整のSeedはこの1リクエスト内のローカル変数のみで使用し、スタジオ共通のSeed設定には書き戻さない
-
-  closeTweakModal();
-
-  const aspect = ASPECT_PRESETS.find(a => a.id === sourceResult.aspectId) || getActiveAspect();
-  const modelObj = getActiveModelObj(pid);
-  const negativePrompt = (document.getElementById('negativePromptInput')?.value || '').trim();
   const loading = document.getElementById('studioLoading');
   const loadingText = document.getElementById('studioLoadingText');
-
-  const abortCtrl = new AbortController();
+  const abortCtrl = queuedJob.abortController || new AbortController();
   appState.singleGenAbortController = abortCtrl;
   setBusyState(true, 'tweakSeedBtn', '微調整生成中…');
-  loading.classList.add('active');
+  if (loading) loading.classList.add('active');
   updateSingleGenCancelButtonUI(true);
 
   try {
@@ -29569,7 +29827,7 @@ async function executeTweakGeneration() {
     if (baseEn) parts.push(baseEn);
     if (instEn) parts.push(`Requested adjustment: ${instEn}`);
     if (applyStudioSettings) {
-      const studioSnippets = buildStudioStyleAndChipSnippetsForTweak();
+      const studioSnippets = studioSnippetsSnap;
       studioSnippets.forEach(snip => {
         if (!isStyleSnippetAlreadyPresent(parts.join(', '), snip)) {
           parts.push(snip);
@@ -29591,15 +29849,7 @@ async function executeTweakGeneration() {
     const onStatus = (msg) => { loadingText.textContent = msg; };
     loadingText.textContent = `[${getActiveProviderMeta(pid).name}] ${modelObj.name} で構図維持の微調整を実行中…`;
 
-    // Secondary reference image (e.g. Style Tag sample image if enabled)
-    let secondaryRef = null;
-    if (applyStudioSettings) {
-      const st = getSelectedStyleTag();
-      if (st && appState.styleTagUseSampleImg !== false) {
-        const sampleImg = getEffectiveStyleTagSampleImage(st);
-        if (sampleImg) secondaryRef = sampleImg;
-      }
-    }
+    const secondaryRef = secondaryRefSnap;
 
     const dataUrl = await callSingleProviderImage({
       pid,
@@ -29660,25 +29910,18 @@ async function executeTweakGeneration() {
       sourceSceneId: sourceResult.id || null,
       title: resolvedPngName || ''
     };
-    appState.currentResult = genRecord;
-    appState.sessionHistory.unshift(genRecord);
-    if (appState.sessionHistory.length > 12) appState.sessionHistory.length = 12;
-
-    appState.previewTab = 'single';
-    autoSuggestSaveCategory();
-    renderStudioPreviewStage();
-    updateStudioPreviewTabsUI();
-    renderSessionHistory();
-    updateStudioButtons();
-    saveStudioDraftNow();
-    showToast(`🎯 構図維持の微調整が完了しました（強度 ${tweakStrength.toFixed(2)} / Seed ${targetSeed}）`);
+    sfGenQueue_recordStudioResult(genRecord, {
+      toastMsg: `🎯 構図維持の微調整が完了しました（強度 ${tweakStrength.toFixed(2)} / Seed ${targetSeed}）`
+    });
   } catch (err) {
     console.error(err);
     const isAborted = Boolean((err && err.isUserCancelled) || abortCtrl.signal.aborted);
     if (isAborted) {
       showToast('構図維持の微調整を中止しました');
+    } else if (sfGenQueue_hasWaitingJobs()) {
+      sfGenQueue_recordNonBlockingError('構図維持で微調整', err);
     } else {
-      showApiErrorAlert(err, { title: '構図維持の微調整に失敗しました', providerId: pid, modelId: modelObj.id });
+      showAiErrorModal('構図維持の微調整エラー', err);
     }
   } finally {
     if (appState.singleGenAbortController === abortCtrl) {
@@ -29724,57 +29967,87 @@ const VARY_API_VARIATION_HINTS = [
   'Maintain the recognizable subject and overall composition of the reference image while creating a fresher variation with noticeably nuanced lighting, mood, expression, and micro-details.'
 ];
 
-async function executeVaryGeneration() {
-  if (appState.isBusy) return;
-  if (!appState.currentResult || !appState.currentResult.dataUrl) {
-    showToast('先に画像を生成してください');
+async function executeVaryGeneration(queuedJob = null) {
+  let pid, apiKey, sourceResult, sourceImageDataUrl, modelObj, totalCount, aspect, negativePrompt, enOverrideText, rawUserText, secondaryRefSnap, promptSnap;
+
+  if (!queuedJob) {
+    if (!appState.currentResult || !appState.currentResult.dataUrl) {
+      showToast('先に画像を生成してください');
+      return;
+    }
+    pid = getActiveProviderId();
+    apiKey = getActiveApiKey(pid);
+    const cfgErr = getProviderConfigError(pid);
+    if (cfgErr) {
+      updateProviderStudioUI();
+      showToast(cfgErr, true);
+      return;
+    }
+    modelObj = getActiveModelObj(pid);
+    totalCount = VARY_DENOISE_STEPS.length;
+    if (!(await sfGenQueue_confirmCommercialCostBeforeEnqueue({
+      pid,
+      modelObj,
+      count: totalCount,
+      title: '🎲 Vary（自動3枚）の確認'
+    }))) return;
+
+    sourceResult = { ...appState.currentResult };
+    sourceImageDataUrl = sourceResult.dataUrl;
+    aspect = ASPECT_PRESETS.find(a => a.id === sourceResult.aspectId) || getActiveAspect();
+    negativePrompt = (document.getElementById('negativePromptInput')?.value || '').trim() || (sourceResult.negativePrompt || '');
+    enOverrideText = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
+    rawUserText = (document.getElementById('scenePromptInput')?.value || '').trim();
+    promptSnap = sfGenQueue_captureStudioPromptSnapshot(pid, modelObj.id);
+    secondaryRefSnap = null;
+    const st = getSelectedStyleTag();
+    if (st && appState.styleTagUseSampleImg !== false) {
+      const sampleImg = getEffectiveStyleTagSampleImage(st);
+      if (sampleImg) secondaryRefSnap = sampleImg;
+    }
+    sfGenQueue_enqueue({
+      type: 'vary',
+      typeLabel: 'Vary (3枚)',
+      providerId: pid,
+      providerLabel: getActiveProviderMeta(pid).name,
+      summary: rawUserText || enOverrideText || sourceResult.userPrompt || 'バリエーション3枚',
+      snapshot: {
+        pid, apiKey, modelObj, totalCount, aspect, sourceResult, sourceImageDataUrl,
+        negativePrompt, enOverrideText, rawUserText,
+        promptSnap,
+        secondaryRef: secondaryRefSnap,
+        runpodParams: sfGenQueue_captureRunpodSnapshot()
+      },
+      runFn: (job) => executeVaryGeneration(job)
+    });
     return;
   }
 
-  const pid = getActiveProviderId();
-  const apiKey = getActiveApiKey(pid);
-  const cfgErr = getProviderConfigError(pid);
-  if (cfgErr) {
-    updateProviderStudioUI();
-    showToast(cfgErr, true);
-    return;
-  }
+  const snap = queuedJob.snapshot;
+  pid = snap.pid;
+  apiKey = snap.apiKey;
+  modelObj = snap.modelObj;
+  totalCount = snap.totalCount || VARY_DENOISE_STEPS.length;
+  aspect = snap.aspect;
+  sourceResult = snap.sourceResult;
+  sourceImageDataUrl = snap.sourceImageDataUrl;
+  negativePrompt = snap.negativePrompt;
+  enOverrideText = snap.enOverrideText;
+  rawUserText = snap.rawUserText;
+  promptSnap = snap.promptSnap || null;
+  secondaryRefSnap = snap.secondaryRef || null;
 
-  const modelObj = getActiveModelObj(pid);
-  const totalCount = VARY_DENOISE_STEPS.length;
-
-  // 商用API選択時は誤タップによる課金防止のため1回確認ダイアログを表示（RunPodは即開始）
-  if (pid !== 'runpod') {
-    const unitCost = getModelUnitCost(modelObj);
-    const totalCost = unitCost * totalCount;
-    const costText = totalCost >= 0.01 ? totalCost.toFixed(2) : totalCost.toFixed(3);
-    const isNb3 = pid === 'gemini' && isNanoBanana3Model(modelObj?.id);
-    const resNote = isNb3 ? ` [${appState.geminiImageSize || '1K'}]` : '';
-    const ok = await showInPageConfirmDialog(
-      '🎲 Vary（自動3枚）の確認',
-      `[${getActiveProviderMeta(pid).name}] ${modelObj.name}${resNote} で3枚生成しますか？（概算 $${costText}）`,
-      '3枚生成を開始'
-    );
-    if (!ok) return;
-  }
-
-  const sourceResult = appState.currentResult;
-  const aspect = ASPECT_PRESETS.find(a => a.id === sourceResult.aspectId) || getActiveAspect();
-  const negativePrompt = (document.getElementById('negativePromptInput')?.value || '').trim() || (sourceResult.negativePrompt || '');
   const loading = document.getElementById('studioLoading');
   const loadingText = document.getElementById('studioLoadingText');
 
-  const abortCtrl = new AbortController();
+  const abortCtrl = queuedJob.abortController || new AbortController();
   appState.singleGenAbortController = abortCtrl;
   setBusyState(true, 'varyStudioBtn', `Vary (1/${totalCount})…`);
-  loading.classList.add('active');
+  if (loading) loading.classList.add('active');
   updateSingleGenCancelButtonUI(true);
 
   let succeeded = 0;
   try {
-    // 現在のスタジオプロンプト（空の場合は元画像のプロンプト）を取得
-    const enOverrideText = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
-    const rawUserText = (document.getElementById('scenePromptInput')?.value || '').trim();
     let basePrompt = '';
     let effectiveNegativePrompt = negativePrompt;
 
@@ -29782,7 +30055,7 @@ async function executeVaryGeneration() {
       loadingText.textContent = `Vary (1/${totalCount}) プロンプトを準備中…`;
       const built = await buildFinalPromptForGeneration((msg) => {
         loadingText.textContent = `Vary (1/${totalCount}) ${msg}`;
-      }, { pid, modelId: modelObj.id });
+      }, { pid, modelId: modelObj.id, snapshot: promptSnap });
       basePrompt = (built && built.prompt) ? built.prompt.trim() : '';
       if (built && built.translatedNegativeText) {
         effectiveNegativePrompt = built.translatedNegativeText;
@@ -29806,14 +30079,9 @@ async function executeVaryGeneration() {
       throw createUserCancelledError(pid, 'Vary生成を中止しました');
     }
 
-    // 画風参照サンプル画像があれば補助参照として維持
-    let secondaryRef = null;
-    const st = getSelectedStyleTag();
-    if (st && appState.styleTagUseSampleImg !== false) {
-      const sampleImg = getEffectiveStyleTagSampleImage(st);
-      if (sampleImg) secondaryRef = sampleImg;
-    }
+    const secondaryRef = secondaryRefSnap;
 
+    const usedVarySeeds = new Set();
     for (let i = 0; i < totalCount; i++) {
       if (abortCtrl.signal.aborted) {
         throw createUserCancelledError(pid, 'Vary生成を中止しました');
@@ -29821,7 +30089,11 @@ async function executeVaryGeneration() {
 
       const stepNum = i + 1;
       const denoise = VARY_DENOISE_STEPS[i];
-      const iterSeed = generateFreshRandomSeed();
+      let iterSeed = generateFreshRandomSeed();
+      while (usedVarySeeds.has(iterSeed)) {
+        iterSeed = generateFreshRandomSeed();
+      }
+      usedVarySeeds.add(iterSeed);
       const varyBtnEl = document.getElementById('varyStudioBtn');
       if (varyBtnEl && varyBtnEl.classList.contains('is-busy')) {
         varyBtnEl.innerHTML = `<span class="btn-mini-spinner"></span><span>Vary (${stepNum}/${totalCount})…</span>`;
@@ -29830,8 +30102,15 @@ async function executeVaryGeneration() {
       const stepLabel = pid === 'runpod'
         ? `Vary (${stepNum}/${totalCount}) Denoise ${denoise.toFixed(2)}`
         : `Vary (${stepNum}/${totalCount})`;
+      if (queuedJob) {
+        queuedJob.progressLabel = `Vary (${stepNum}/${totalCount})`;
+        sfGenQueue_renderUI();
+      }
       loadingText.textContent = `${stepLabel} — [${getActiveProviderMeta(pid).name}] ${modelObj.name} で生成中…`;
-      const onStatus = (msg) => { loadingText.textContent = `${stepLabel} — ${msg}`; };
+      const onStatus = (msg) => {
+        if (abortCtrl.signal.aborted) return;
+        loadingText.textContent = `${stepLabel} — ${msg}`;
+      };
 
       const iterPrompt = (pid === 'runpod')
         ? basePrompt
@@ -29843,7 +30122,7 @@ async function executeVaryGeneration() {
         apiKey,
         prompt: iterPrompt,
         negativePrompt: effectiveNegativePrompt,
-        refImageDataUrl: sourceResult.dataUrl,
+        refImageDataUrl: sourceImageDataUrl,
         refImage2DataUrl: secondaryRef,
         seed: iterSeed,
         aspect,
@@ -29857,12 +30136,14 @@ async function executeVaryGeneration() {
       }
 
       const img = await loadImage(dataUrl);
+      if (abortCtrl.signal.aborted) {
+        throw createUserCancelledError(pid, 'Vary生成を中止しました');
+      }
       const isAlphaPng = (pid === 'gemini' && isNanoBanana3Model(modelObj.id) && appState.geminiTransparentBg && dataUrl.startsWith('data:image/png'))
         || await detectImageHasAlpha(dataUrl);
-      appState.genCount += 1;
-      appState.estCost += getModelUnitCost(modelObj);
-      saveMeta();
-      updateStatsUI();
+      if (abortCtrl.signal.aborted) {
+        throw createUserCancelledError(pid, 'Vary生成を中止しました');
+      }
 
       const createdAtTs = Date.now();
       const autoFnBase = await resolveUnifiedAutoFilenameBaseAsync({
@@ -29871,6 +30152,15 @@ async function executeVaryGeneration() {
         finalPrompt: iterPrompt,
         userPrompt: rawUserText || sourceResult.userPrompt || ''
       });
+      if (abortCtrl.signal.aborted) {
+        throw createUserCancelledError(pid, 'Vary生成を中止しました');
+      }
+
+      appState.genCount += 1;
+      appState.estCost += getModelUnitCost(modelObj);
+      saveMeta();
+      updateStatsUI();
+
       const dlStem = autoFnBase ? `${autoFnBase}_${formatFilenameTimestamp(createdAtTs)}` : '';
       const resolvedPngName = dlStem ? `${dlStem}.png` : '';
       const genRecord = {
@@ -29903,17 +30193,8 @@ async function executeVaryGeneration() {
         title: resolvedPngName || ''
       };
 
-      appState.currentResult = genRecord;
-      appState.sessionHistory.unshift(genRecord);
-      if (appState.sessionHistory.length > 12) appState.sessionHistory.length = 12;
       succeeded++;
-
-      appState.previewTab = 'single';
-      autoSuggestSaveCategory();
-      renderStudioPreviewStage();
-      updateStudioPreviewTabsUI();
-      renderSessionHistory();
-      updateStudioButtons();
+      sfGenQueue_recordStudioResult(genRecord, { silentToast: true });
     }
 
     saveStudioDraftNow();
@@ -29926,6 +30207,9 @@ async function executeVaryGeneration() {
       showToast(succeeded > 0
         ? `Vary生成を中止しました（完了済み ${succeeded}枚は履歴に残しました）`
         : 'Vary生成を中止しました');
+    } else if (sfGenQueue_hasWaitingJobs()) {
+      if (succeeded > 0) saveStudioDraftNow();
+      sfGenQueue_recordNonBlockingError(`Vary (${succeeded}/${totalCount})`, err);
     } else {
       if (succeeded > 0) {
         saveStudioDraftNow();
@@ -29946,62 +30230,96 @@ async function executeVaryGeneration() {
   }
 }
 
-async function generateScene(seedOverride = null, triggerBtnId = null) {
-  if (appState.isBusy) return;
-  if (seedOverride === null && !triggerBtnId && appState.genMode === 'draft4') {
-    return generateDraftGrid();
-  }
-  const pid = getActiveProviderId();
-  const apiKey = getActiveApiKey(pid);
-  const cfgErr = getProviderConfigError(pid);
-  if (cfgErr) {
-    updateProviderStudioUI();
-    showToast(cfgErr, true);
-    return;
-  }
+async function generateScene(seedOverride = null, triggerBtnId = null, queuedJob = null) {
+  let pid, apiKey, enOverrideText, explicitFilenameBaseSnapshot, userText, negativePrompt, aspect, modelObj, totalCount, _useFixedSeedSeries, baseSeed, activeBtnId, promptSnap, refBundleSnap, geminiImageSizeSnap, geminiTransparentBgSnap;
 
-  const enOverrideText = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
-  const explicitFilenameBaseSnapshot = enOverrideText ? sanitizeSnakeFilename(appState.generatedFilenameBase || '', 40) : '';
-  const userText = (document.getElementById('scenePromptInput').value || '').trim();
-  const hasChip = appState.selectedPortraitIdx !== null || appState.selectedLandscapeIdx !== null || appState.selectedObjectIdxs.length > 0 || appState.selectedCameraIdxs.length > 0 || appState.selectedCompositionIdxs.length > 0 || !!appState.activeSubjectId || !!appState.selectedStyleTagId || !!(typeof myChar_getSelected === 'function' && myChar_getSelected('studio'));
-  if (!userText && !enOverrideText && !hasChip && !appState.refImageDataUrl && !appState.refImage2DataUrl) {
-    showToast('プロンプトを入力するか、チップ・参照画像を選択してください');
-    return;
-  }
-
-  const negativePrompt = (document.getElementById('negativePromptInput')?.value || '').trim();
-  const aspect = getActiveAspect();
-  const modelObj = getActiveModelObj(pid);
-  const totalCount = [1, 2, 4].includes(appState.batchCount) ? appState.batchCount : 1;
-  if (pid === 'gemini' && isNanoBanana3Model(modelObj.id)) {
-    const nb3Size = appState.geminiImageSize || '1K';
-    if (totalCount > 1 && (nb3Size === '2K' || nb3Size === '4K')) {
-      const unitC = getNb3ResolutionCost(nb3Size);
-      const totalC = unitC * totalCount;
-      const ok = await showInPageConfirmDialog('⚠️ コスト確認', 
-        `Nano Banana 3（${nb3Size}）で ${totalCount}枚連続生成を実行します。\n` +
-        `概算コスト: 約$${unitC.toFixed(3)} × ${totalCount}枚 = 合計 約$${totalC.toFixed(3)}\n\n` +
-        `このまま生成を実行しますか？`
-      );
-      if (!ok) return;
+  if (!queuedJob) {
+    if (seedOverride === null && !triggerBtnId && appState.genMode === 'draft4') {
+      return generateDraftGrid();
     }
+    pid = getActiveProviderId();
+    apiKey = getActiveApiKey(pid);
+    const cfgErr = getProviderConfigError(pid);
+    if (cfgErr) {
+      updateProviderStudioUI();
+      showToast(cfgErr, true);
+      return;
+    }
+    enOverrideText = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
+    explicitFilenameBaseSnapshot = enOverrideText ? sanitizeSnakeFilename(appState.generatedFilenameBase || '', 40) : '';
+    userText = (document.getElementById('scenePromptInput').value || '').trim();
+    const hasChip = appState.selectedPortraitIdx !== null || appState.selectedLandscapeIdx !== null || appState.selectedObjectIdxs.length > 0 || appState.selectedCameraIdxs.length > 0 || appState.selectedCompositionIdxs.length > 0 || !!appState.activeSubjectId || !!appState.selectedStyleTagId || !!(typeof myChar_getSelected === 'function' && myChar_getSelected('studio'));
+    if (!userText && !enOverrideText && !hasChip && !appState.refImageDataUrl && !appState.refImage2DataUrl) {
+      showToast('プロンプトを入力するか、チップ・参照画像を選択してください');
+      return;
+    }
+    negativePrompt = (document.getElementById('negativePromptInput')?.value || '').trim();
+    aspect = getActiveAspect();
+    modelObj = getActiveModelObj(pid);
+    totalCount = [1, 2, 4].includes(appState.batchCount) ? appState.batchCount : 1;
+
+    if (!(await sfGenQueue_confirmCommercialCostBeforeEnqueue({
+      pid,
+      modelObj,
+      count: totalCount,
+      title: totalCount > 1 ? `🖼️ 通常生成（${totalCount}枚）の確認` : '🖼️ 画像生成の確認'
+    }))) return;
+
+    const _parsedSeedOverride = parseStrictValidSeed(seedOverride);
+    _useFixedSeedSeries = (_parsedSeedOverride !== null) || (appState.seedLocked === true);
+    baseSeed = (_parsedSeedOverride !== null) ? _parsedSeedOverride : resolveBaseSeedForGeneration();
+    activeBtnId = triggerBtnId || 'generateBtn';
+    promptSnap = sfGenQueue_captureStudioPromptSnapshot(pid, modelObj.id);
+    refBundleSnap = resolveRefPayloadForModel(pid, modelObj.id);
+    geminiImageSizeSnap = appState.geminiImageSize || '1K';
+    geminiTransparentBgSnap = !!appState.geminiTransparentBg;
+
+    sfGenQueue_enqueue({
+      type: 'normal',
+      typeLabel: totalCount > 1 ? `通常 (${totalCount}枚)` : '通常生成',
+      providerId: pid,
+      providerLabel: getActiveProviderMeta(pid).name,
+      summary: userText || enOverrideText || 'チップ・参照画像生成',
+      snapshot: {
+        pid, apiKey, enOverrideText, explicitFilenameBaseSnapshot, userText, negativePrompt,
+        aspect, modelObj, totalCount, _useFixedSeedSeries, baseSeed, activeBtnId,
+        promptSnap, refBundle: refBundleSnap,
+        geminiImageSize: geminiImageSizeSnap,
+        geminiTransparentBg: geminiTransparentBgSnap,
+        runpodParams: sfGenQueue_captureRunpodSnapshot()
+      },
+      runFn: (job) => generateScene(seedOverride, triggerBtnId, job)
+    });
+    return;
   }
-  const _parsedSeedOverride = parseStrictValidSeed(seedOverride);
-  const _useFixedSeedSeries = (_parsedSeedOverride !== null) || (appState.seedLocked === true);
-  const baseSeed = (_parsedSeedOverride !== null)
-    ? _parsedSeedOverride
-    : resolveBaseSeedForGeneration();
+
+  const snap = queuedJob.snapshot;
+  pid = snap.pid;
+  apiKey = snap.apiKey;
+  enOverrideText = snap.enOverrideText;
+  explicitFilenameBaseSnapshot = snap.explicitFilenameBaseSnapshot;
+  userText = snap.userText;
+  negativePrompt = snap.negativePrompt;
+  aspect = snap.aspect;
+  modelObj = snap.modelObj;
+  totalCount = snap.totalCount;
+  _useFixedSeedSeries = snap._useFixedSeedSeries;
+  baseSeed = snap.baseSeed;
+  activeBtnId = snap.activeBtnId;
+  promptSnap = snap.promptSnap;
+  refBundleSnap = snap.refBundle;
+  geminiImageSizeSnap = snap.geminiImageSize || '1K';
+  geminiTransparentBgSnap = !!snap.geminiTransparentBg;
+
   const loading = document.getElementById('studioLoading');
   const loadingText = document.getElementById('studioLoadingText');
-
-  const activeBtnId = triggerBtnId || 'generateBtn';
   const busyLabel = totalCount > 1
     ? `連続生成中 (1/${totalCount})…`
     : (activeBtnId === 'tweakSeedBtn' ? '微調整生成中…' : '生成中…');
-  const singleAbortCtrl = new AbortController();
+  const singleAbortCtrl = queuedJob.abortController || new AbortController();
   appState.singleGenAbortController = singleAbortCtrl;
   setBusyState(true, activeBtnId, busyLabel);
-  loading.classList.add('active');
+  if (loading) loading.classList.add('active');
   updateSingleGenCancelButtonUI(true);
 
   let succeeded = 0;
@@ -30011,9 +30329,9 @@ async function generateScene(seedOverride = null, triggerBtnId = null) {
       : '送信プロンプトを組み立て中…';
     const built = await buildFinalPromptForGeneration((msg) => {
       loadingText.textContent = msg;
-    }, { pid, modelId: modelObj.id });
+    }, { pid, modelId: modelObj.id, snapshot: promptSnap });
     const effectiveNegativePrompt = built.translatedNegativeText || negativePrompt;
-    const refBundle = resolveRefPayloadForModel(pid, modelObj.id);
+    const refBundle = refBundleSnap || resolveRefPayloadForModel(pid, modelObj.id);
     const myCharApplied = myChar_applyToStudioRequest({
       pid,
       modelId: modelObj.id,
@@ -30030,6 +30348,10 @@ async function generateScene(seedOverride = null, triggerBtnId = null) {
         ? (i === 0 ? baseSeed : (((baseSeed + i) % 2147483646) + 1))
         : (i === 0 ? baseSeed : generateFreshRandomSeed());
       const prefix = totalCount > 1 ? `(${i + 1}/${totalCount}) ` : '';
+      if (queuedJob && totalCount > 1) {
+        queuedJob.progressLabel = `通常 (${i + 1}/${totalCount})`;
+        sfGenQueue_renderUI();
+      }
       loadingText.textContent = `${prefix}[${getActiveProviderMeta(pid).name}] ${modelObj.name} で生成中…`;
       const onStatus = (msg) => { loadingText.textContent = `${prefix}${msg}`; };
 
@@ -30055,8 +30377,8 @@ async function generateScene(seedOverride = null, triggerBtnId = null) {
             refImage2DataUrl: refBundle.ref2,
             extraRefImages: myCharExtraRefs,
             aspectRatio: aspect?.id,
-            imageSize: useNb3 ? (appState.geminiImageSize || '1K') : undefined,
-            transparentBg: useNb3 ? !!appState.geminiTransparentBg : false,
+            imageSize: useNb3 ? geminiImageSizeSnap : undefined,
+            transparentBg: useNb3 ? geminiTransparentBgSnap : false,
             signal: singleAbortCtrl.signal
           });
         } catch (gemErr) {
@@ -30131,21 +30453,12 @@ async function generateScene(seedOverride = null, triggerBtnId = null) {
         sourceSceneId: null,
         title: resolvedPngName || ''
       };
-      appState.currentResult = genRecord;
-      appState.sessionHistory.unshift(genRecord);
-      if (appState.sessionHistory.length > 12) appState.sessionHistory.length = 12;
       succeeded++;
-
-      appState.previewTab = 'single';
-      autoSuggestSaveCategory();
-      renderStudioPreviewStage();
-      updateStudioPreviewTabsUI();
-      renderSessionHistory();
-      updateStudioButtons();
+      sfGenQueue_recordStudioResult(genRecord, { silentToast: true });
     }
 
     saveStudioDraftNow();
-    if (window.innerWidth < 820) {
+    if (window.innerWidth < 820 && sfGenQueue_isSafeToUpdateStudioPreview()) {
       setTimeout(() => document.getElementById('studioPreviewPanel')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
     }
     showToast(totalCount > 1 ? `${succeeded}枚の画像を連続生成しました！履歴ストリップで比較できます` : '画像を生成しました！');
@@ -30153,7 +30466,10 @@ async function generateScene(seedOverride = null, triggerBtnId = null) {
     console.error(err);
     if (Boolean((err && err.isUserCancelled) || singleAbortCtrl.signal.aborted)) {
       if (succeeded > 0) saveStudioDraftNow();
-      showToast('生成を中止しました');
+      showToast(succeeded > 0 ? `生成を中止しました（完了済み ${succeeded}枚を履歴に保持）` : '生成を中止しました');
+    } else if (sfGenQueue_hasWaitingJobs()) {
+      if (succeeded > 0) saveStudioDraftNow();
+      sfGenQueue_recordNonBlockingError('通常生成', err);
     } else {
       if (succeeded > 0) {
         saveStudioDraftNow();
@@ -31694,9 +32010,9 @@ function updateStudioButtons() {
   const clrBtn = document.getElementById('clearStudioPreviewBtn');
   if (clrBtn) clrBtn.disabled = busy || (!has && !hasDrafts);
   const tweak = document.getElementById('tweakSeedBtn');
-  if (tweak) tweak.disabled = busy || !has;
+  if (tweak) tweak.disabled = !has;
   const varyBtn = document.getElementById('varyStudioBtn');
-  if (varyBtn) varyBtn.disabled = busy || !has;
+  if (varyBtn) varyBtn.disabled = !has;
 }
 
 function updateEditorButtons() {
@@ -36385,7 +36701,7 @@ function updateProviderStudioUI() {
 
 function updateGenerateButtonUI() {
   const genBtn = document.getElementById('generateBtn');
-  if (!genBtn || appState.isBusy) return;
+  if (!genBtn) return;
   let mainLabel = '';
   let modelSub = '';
   if (appState.genMode === 'draft4') {
@@ -42737,10 +43053,13 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
     }
   }
 
+  const _qRpSnap = (typeof sfGenQueue_getActiveRunpodSnap === 'function') ? sfGenQueue_getActiveRunpodSnap() : null;
   let pulidConfig = null;
-  const pulidMode = appState.runpodPulidMode || 'auto';
+  const pulidMode = _qRpSnap ? (_qRpSnap.pulidMode || 'auto') : (appState.runpodPulidMode || 'auto');
   const faceDataUrl = inpaintMyChar?.images?.[0]?.dataUrl || '';
-  const inpaintPulidStatus = isPulidActuallyActive('inpaint', { faceImageAvailable: !!(inpaintMyChar && faceDataUrl) });
+  const inpaintPulidStatus = _qRpSnap
+    ? { active: (pulidMode === 'on' || (pulidMode === 'auto' && !!(inpaintMyChar && faceDataUrl))) && !!(inpaintMyChar && faceDataUrl) }
+    : isPulidActuallyActive('inpaint', { faceImageAvailable: !!(inpaintMyChar && faceDataUrl) });
   if (inpaintPulidStatus.active && faceDataUrl) {
     if (onStatus) onStatus('RunPod Pod の PuLID-Flux 対応を確認中…');
     const caps = await myChar_detectRunpodPulidCapabilities(podBaseUrl, signal);
@@ -42756,10 +43075,10 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
       pulidConfig = {
         faceImageName: faceRef,
         pulidFile: myChar_resolvePulidModelFile(caps),
-        weight: myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85),
-        startAt: appState.runpodPulidStartAt ?? 0.0,
-        endAt: appState.runpodPulidEndAt ?? 1.0,
-        provider: appState.runpodPulidProvider || 'CUDA',
+        weight: myChar_clampPulidWeight(_qRpSnap ? _qRpSnap.pulidWeight : appState.runpodPulidWeight, 0.85),
+        startAt: _qRpSnap ? (_qRpSnap.pulidStartAt ?? 0.0) : (appState.runpodPulidStartAt ?? 0.0),
+        endAt: _qRpSnap ? (_qRpSnap.pulidEndAt ?? 1.0) : (appState.runpodPulidEndAt ?? 1.0),
+        provider: _qRpSnap ? (_qRpSnap.pulidProvider || 'CUDA') : (appState.runpodPulidProvider || 'CUDA'),
         caps
       };
     } else if (pulidMode === 'on') {
@@ -42771,22 +43090,27 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
   const srcRef = await uploadImageToRunPodComfy(podBaseUrl, sourceDataUrl, `sceneflow_inp_src_${ts}.png`, signal);
   const maskRef = await uploadImageToRunPodComfy(podBaseUrl, maskDataUrl, `sceneflow_inp_mask_${ts}.png`, signal);
 
-  const rawModelId = String(appState.runpodModelId || '').trim();
+  const rawModelId = _qRpSnap ? String(_qRpSnap.modelId || '').trim() : String(appState.runpodModelId || '').trim();
   const unetName = (rawModelId && /\.(safetensors|gguf)$/i.test(rawModelId))
     ? rawModelId
     : ((typeof RUNPOD_COMFY_STACK !== 'undefined' && RUNPOD_COMFY_STACK.unet) || 'flux1-dev-fp8.safetensors');
   const clipL = (typeof RUNPOD_COMFY_STACK !== 'undefined' && (RUNPOD_COMFY_STACK.clip1 || RUNPOD_COMFY_STACK.clipL)) || 'clip_l.safetensors';
   const t5Name = (typeof RUNPOD_COMFY_STACK !== 'undefined' && (RUNPOD_COMFY_STACK.clip2 || RUNPOD_COMFY_STACK.t5)) || 't5xxl_fp8_e4m3fn.safetensors';
   const vaeName = (typeof RUNPOD_COMFY_STACK !== 'undefined' && RUNPOD_COMFY_STACK.vae) || 'ae.safetensors';
-  const steps = Math.max(1, Math.min(60, Math.round(Number(appState.runpodSteps) || 25)));
-  const effGuid = resolveRunpodEffectiveGuidance(!!(inpaintPulidStatus.active && pulidConfig && pulidConfig.faceImageName));
+  const steps = Math.max(1, Math.min(60, Math.round(Number(_qRpSnap ? _qRpSnap.steps : appState.runpodSteps) || 25)));
+  const _inpaintPulidOn = !!(inpaintPulidStatus.active && pulidConfig && pulidConfig.faceImageName);
+  const effGuid = _qRpSnap
+    ? (_inpaintPulidOn
+        ? { value: myChar_clampPulidGuidance(_qRpSnap.pulidGuidance, 2.2), isPulid: true }
+        : { value: (Number.isFinite(Number(_qRpSnap.guidance)) ? Math.round(Number(_qRpSnap.guidance) * 10) / 10 : 2.5), isPulid: false })
+    : resolveRunpodEffectiveGuidance(_inpaintPulidOn);
   appState.lastRunpodGuidanceInfo = effGuid;
   const guidance = effGuid.value;
   const denoise = Math.max(0.40, Math.min(1.00, Number(strength) || 0.80));
   const seed = generateFreshRandomSeed();
   const inpaintPulidActive = !!(pulidConfig && pulidConfig.faceImageName);
 
-  // Read RunPod 3-stage FLUX LoRA settings from Settings panel
+  // Read RunPod 3-stage FLUX LoRA settings from active snapshot or Settings panel
   const loraNames = (typeof RUNPOD_COMFY_STACK !== 'undefined' && Array.isArray(RUNPOD_COMFY_STACK.loras))
     ? RUNPOD_COMFY_STACK.loras
     : [
@@ -42794,21 +43118,30 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
         'aidma_nsfw_unlock_780667.safetensors',
         'dynamic_elegance_floor_2670754.safetensors'
       ];
-  effectivePrompt = syncRunpodLoraTriggersToText(effectivePrompt);
-  const loraStrengths = getEffectiveRunpodLoraStrengths(true);
+  const loraStrengths = (_qRpSnap && Array.isArray(_qRpSnap.loras))
+    ? _qRpSnap.loras.slice(0, 3)
+    : getEffectiveRunpodLoraStrengths(true);
+  effectivePrompt = _qRpSnap
+    ? syncRunpodLoraTriggersToText(
+        effectivePrompt,
+        [loraStrengths[0] > 0, loraStrengths[1] > 0, loraStrengths[2] > 0],
+        !!_qRpSnap.lora1TriggerEnabled,
+        !!_qRpSnap.lora2TriggerEnabled
+      )
+    : syncRunpodLoraTriggersToText(effectivePrompt);
   appState.lastRunpodGenParams = buildRunpodGenParamsSnapshot({
-    steps: appState.runpodSteps || 25,
+    steps,
     guidance,
     denoise,
     loras: loraStrengths,
-    lora1AutoTrigger: appState.runpodLora1TriggerEnabled === true,
-    lora2AutoTrigger: appState.runpodLora2TriggerEnabled === true,
-    pulidMode: appState.runpodPulidMode || 'auto',
+    lora1AutoTrigger: _qRpSnap ? (_qRpSnap.lora1TriggerEnabled === true) : (appState.runpodLora1TriggerEnabled === true),
+    lora2AutoTrigger: _qRpSnap ? (_qRpSnap.lora2TriggerEnabled === true) : (appState.runpodLora2TriggerEnabled === true),
+    pulidMode,
     pulidActive: inpaintPulidActive,
-    pulidWeight: pulidConfig ? pulidConfig.weight : myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85),
-    pulidStartAt: pulidConfig ? pulidConfig.startAt : (appState.runpodPulidStartAt ?? 0.0),
-    pulidEndAt: pulidConfig ? pulidConfig.endAt : (appState.runpodPulidEndAt ?? 1.0),
-    pulidGuidance: myChar_clampPulidGuidance(appState.runpodPulidGuidance, 2.2),
+    pulidWeight: pulidConfig ? pulidConfig.weight : myChar_clampPulidWeight(_qRpSnap ? _qRpSnap.pulidWeight : appState.runpodPulidWeight, 0.85),
+    pulidStartAt: pulidConfig ? pulidConfig.startAt : (_qRpSnap ? (_qRpSnap.pulidStartAt ?? 0.0) : (appState.runpodPulidStartAt ?? 0.0)),
+    pulidEndAt: pulidConfig ? pulidConfig.endAt : (_qRpSnap ? (_qRpSnap.pulidEndAt ?? 1.0) : (appState.runpodPulidEndAt ?? 1.0)),
+    pulidGuidance: myChar_clampPulidGuidance(_qRpSnap ? _qRpSnap.pulidGuidance : appState.runpodPulidGuidance, 2.2),
     seed,
     width: (appState.inpaintSource && appState.inpaintSource.width) || 0,
     height: (appState.inpaintSource && appState.inpaintSource.height) || 0,
@@ -43168,59 +43501,111 @@ async function runAlibabaInpaint(sourceDataUrl, maskDataUrl, promptText, onStatu
   };
 }
 
-async function executeInpaint() {
-  if (appState.inpaintBusy) return;
-  const src = appState.inpaintSource;
-  if (!src || !src.dataUrl) {
-    showToast('対象画像がありません', true);
+async function executeInpaint(queuedJob = null) {
+  let src, engine, isNb3GeminiInpaint, hasMask, rawPrompt, strength, maskDataUrl, faceCropEnabled, strictMask, isProtectedInpaintEn, inpaintMyCharId;
+
+  if (!queuedJob) {
+    src = appState.inpaintSource ? { ...appState.inpaintSource } : null;
+    if (!src || !src.dataUrl) {
+      showToast('対象画像がありません', true);
+      return;
+    }
+    engine = appState.inpaintEngine || 'gemini';
+    isNb3GeminiInpaint = engine === 'gemini' && isNanoBanana3Model(appState.geminiModelId || 'gemini-nano-banana-3');
+    const painter = ensureInpaintPainter();
+    hasMask = painter.hasPainted();
+    if (!hasMask && !isNb3GeminiInpaint) {
+      setInpaintError('修正したい箇所を赤いブラシで塗ってから実行してください。');
+      showToast('マスクが塗られていません', true);
+      return;
+    }
+    const inpaintEnOverride = (document.getElementById('inpaintEnPromptInput')?.value || '').trim();
+    rawPrompt = inpaintEnOverride || (document.getElementById('inpaintPromptInput')?.value || '').trim();
+    const selMyChar = myChar_getSelected('inpaint');
+    inpaintMyCharId = selMyChar ? selMyChar.id : '';
+    if (!rawPrompt && !inpaintMyCharId) {
+      setInpaintError('修正指示プロンプトを入力してください（例：自然な笑顔に変える）。');
+      showToast('修正指示を入力してください', true);
+      return;
+    }
+
+    const estModelObj = engine === 'gemini'
+      ? getActiveModelObj('gemini')
+      : (engine === 'fal' ? getActiveModelObj('fal') : (engine === 'alibaba' ? getActiveModelObj('alibaba') : { name: 'RunPod FLUX', unitCost: 0 }));
+    if (!(await sfGenQueue_confirmCommercialCostBeforeEnqueue({
+      pid: engine,
+      modelObj: estModelObj,
+      count: 1,
+      title: '🖌️ 部分修正の確認'
+    }))) return;
+
+    strength = appState.inpaintStrength || 0.80;
+    maskDataUrl = hasMask ? painter.exportBinaryMaskDataUrl() : null;
+    faceCropEnabled = (appState.inpaintFaceCrop !== false);
+    strictMask = !!appState.inpaintStrictMask;
+    isProtectedInpaintEn = !!(appState.inpaintPromptProtected && appState.inpaintProtectedPromptValue && rawPrompt === appState.inpaintProtectedPromptValue);
+
+    const modeBadge = (engine === 'gemini' && isNb3GeminiInpaint && hasMask && faceCropEnabled)
+      ? 'NB3マスク修正'
+      : '部分修正';
+    const enq = sfGenQueue_enqueue({
+      type: 'inpaint',
+      typeLabel: modeBadge,
+      providerId: engine,
+      providerLabel: (AI_PROVIDERS[engine]?.name || engine),
+      summary: rawPrompt || '部分修正',
+      snapshot: {
+        src, engine, isNb3GeminiInpaint, hasMask, rawPrompt, strength, maskDataUrl,
+        faceCropEnabled, strictMask, isProtectedInpaintEn, inpaintMyCharId,
+        runpodParams: sfGenQueue_captureRunpodSnapshot()
+      },
+      runFn: (job) => executeInpaint(job)
+    });
+    if (enq) {
+      closeInpaintModal(true);
+    }
     return;
   }
 
-  const engine = appState.inpaintEngine || 'gemini';
-  const isNb3GeminiInpaint = engine === 'gemini' && isNanoBanana3Model(appState.geminiModelId || 'gemini-nano-banana-3');
-  const painter = ensureInpaintPainter();
-  const hasMask = painter.hasPainted();
-  if (!hasMask && !isNb3GeminiInpaint) {
-    setInpaintError('修正したい箇所を赤いブラシで塗ってから実行してください。');
-    showToast('マスクが塗られていません', true);
-    return;
-  }
+  const snap = queuedJob.snapshot;
+  src = snap.src;
+  engine = snap.engine;
+  isNb3GeminiInpaint = snap.isNb3GeminiInpaint;
+  hasMask = snap.hasMask;
+  rawPrompt = snap.rawPrompt;
+  strength = snap.strength;
+  maskDataUrl = snap.maskDataUrl;
+  faceCropEnabled = snap.faceCropEnabled;
+  strictMask = snap.strictMask;
+  isProtectedInpaintEn = snap.isProtectedInpaintEn;
+  inpaintMyCharId = snap.inpaintMyCharId || '';
 
-  const inpaintEnOverride = (document.getElementById('inpaintEnPromptInput')?.value || '').trim();
-  const rawPrompt = inpaintEnOverride || (document.getElementById('inpaintPromptInput')?.value || '').trim();
-  const hasInpaintMyChar = !!myChar_getSelected('inpaint');
-  if (!rawPrompt && !hasInpaintMyChar) {
-    setInpaintError('修正指示プロンプトを入力してください（例：自然な笑顔に変える）。');
-    showToast('修正指示を入力してください', true);
-    return;
-  }
-
-  const strength = appState.inpaintStrength || 0.80;
-  const maskDataUrl = hasMask ? painter.exportBinaryMaskDataUrl() : null;
-
-  const execBtn = document.getElementById('inpaintExecBtn');
-  const cancelBtn = document.getElementById('inpaintCancelBtn');
-  const resultArea = document.getElementById('inpaintResultArea');
-  const inpaintAbortCtrl = new AbortController();
+  const loading = document.getElementById('studioLoading');
+  const loadingText = document.getElementById('studioLoadingText');
+  const inpaintAbortCtrl = queuedJob.abortController || new AbortController();
   appState.inpaintAbortController = inpaintAbortCtrl;
+  appState.singleGenAbortController = inpaintAbortCtrl;
   appState.inpaintBusy = true;
-  if (execBtn) {
-    execBtn.disabled = true;
-    execBtn.textContent = '部分修正を実行中…';
-  }
-  if (cancelBtn) {
-    cancelBtn.style.display = 'inline-flex';
-    cancelBtn.disabled = false;
-  }
-  setInpaintError('');
-  setInpaintStatus('準備中…', true);
-  if (resultArea) resultArea.style.display = 'none';
+  setBusyState(true, null, '部分修正中…');
+  if (loading && (!src.sourceType || src.sourceType === 'studio')) loading.classList.add('active');
+  updateSingleGenCancelButtonUI(true);
 
+  const reportInpaintStatus = (m) => {
+    if (loadingText) loadingText.textContent = `[部分修正] ${m}`;
+  };
+  const prevInpaintCharId = (typeof myChar_state !== 'undefined' && myChar_state) ? myChar_state.inpaintSelectedId : '';
+  if (typeof myChar_state !== 'undefined' && myChar_state && inpaintMyCharId) {
+    myChar_state.inpaintSelectedId = inpaintMyCharId;
+  }
+
+  let snapshotPainter = null;
   try {
+    if (hasMask && maskDataUrl) {
+      snapshotPainter = await sfGenQueue_createSnapshotPainter(maskDataUrl);
+    }
     let promptForEngine = rawPrompt;
-    const isProtectedInpaintEn = !!(appState.inpaintPromptProtected && appState.inpaintProtectedPromptValue && rawPrompt === appState.inpaintProtectedPromptValue);
     if (!isProtectedInpaintEn && (engine === 'runpod' || engine === 'fal') && typeof needsEnglishTranslation === 'function' && needsEnglishTranslation(rawPrompt)) {
-      setInpaintStatus('修正指示を英語へ自動翻訳中…', true);
+      reportInpaintStatus('修正指示を英語へ自動翻訳中…');
       promptForEngine = await translateInpaintPromptToEnglishRaw(rawPrompt, engine);
     }
     if (inpaintAbortCtrl.signal.aborted) {
@@ -43229,24 +43614,23 @@ async function executeInpaint() {
 
     let out;
     let usedFaceCropComposite = false;
-    const faceCropEnabled = (appState.inpaintFaceCrop !== false);
-    if (engine === 'gemini' && isNb3GeminiInpaint && hasMask && faceCropEnabled) {
-      out = await runGeminiFaceCropInpaint(src.dataUrl, painter, promptForEngine, (m) => setInpaintStatus(m, true), inpaintAbortCtrl.signal);
+    if (engine === 'gemini' && isNb3GeminiInpaint && hasMask && faceCropEnabled && snapshotPainter) {
+      out = await runGeminiFaceCropInpaint(src.dataUrl, snapshotPainter, promptForEngine, reportInpaintStatus, inpaintAbortCtrl.signal);
       usedFaceCropComposite = true;
     } else if (engine === 'gemini') {
-      out = await runGeminiInpaint(src.dataUrl, maskDataUrl, promptForEngine, (m) => setInpaintStatus(m, true), inpaintAbortCtrl.signal);
+      out = await runGeminiInpaint(src.dataUrl, maskDataUrl, promptForEngine, reportInpaintStatus, inpaintAbortCtrl.signal);
     } else if (engine === 'runpod') {
-      out = await runRunPodComfyInpaint(src.dataUrl, maskDataUrl, promptForEngine, strength, (m) => setInpaintStatus(m, true), inpaintAbortCtrl.signal);
+      out = await runRunPodComfyInpaint(src.dataUrl, maskDataUrl, promptForEngine, strength, reportInpaintStatus, inpaintAbortCtrl.signal);
     } else if (engine === 'fal') {
-      out = await runFalInpaint(src.dataUrl, maskDataUrl, promptForEngine, strength, (m) => setInpaintStatus(m, true), inpaintAbortCtrl.signal);
+      out = await runFalInpaint(src.dataUrl, maskDataUrl, promptForEngine, strength, reportInpaintStatus, inpaintAbortCtrl.signal);
     } else {
-      out = await runAlibabaInpaint(src.dataUrl, maskDataUrl, promptForEngine, (m) => setInpaintStatus(m, true), inpaintAbortCtrl.signal);
+      out = await runAlibabaInpaint(src.dataUrl, maskDataUrl, promptForEngine, reportInpaintStatus, inpaintAbortCtrl.signal);
     }
 
     let finalDataUrl = out.dataUrl;
-    if (!usedFaceCropComposite && hasMask && (engine === 'gemini' || appState.inpaintStrictMask)) {
-      setInpaintStatus(engine === 'gemini' ? 'NB3 境界フェザー合成中（マスク外を100%保護）…' : 'マスク外を厳密保護して合成中…', true);
-      finalDataUrl = await compositeInpaintStrictMask(src.dataUrl, out.dataUrl, painter);
+    if (!usedFaceCropComposite && hasMask && snapshotPainter && (engine === 'gemini' || strictMask)) {
+      reportInpaintStatus(engine === 'gemini' ? 'NB3 境界フェザー合成中（マスク外を100%保護）…' : 'マスク外を厳密保護して合成中…');
+      finalDataUrl = await compositeInpaintStrictMask(src.dataUrl, out.dataUrl, snapshotPainter);
     }
     out.dataUrl = finalDataUrl;
 
@@ -43294,114 +43678,56 @@ async function executeInpaint() {
       saved: false
     };
 
-    ensureAbControllers();
-    inpaintAbController.setImages({
-      leftSrc: src.dataUrl,
-      rightSrc: out.dataUrl,
-      leftLabel: 'Before (元画像)',
-      rightLabel: 'After (部分修正)'
-    });
-    setInpaintAbZoom(1);
-
-    const metaEl = document.getElementById('inpaintResultMeta');
-    if (metaEl) {
-      const sizeText = formatFileSize(estimateDataUrlBytes(out.dataUrl));
-      const costNote = out.costDelta > 0 ? ` / コスト +$${out.costDelta.toFixed(3)}` : ' / 無料';
-      metaEl.textContent = `${out.engineLabel}: ${outW}×${outH}px (${sizeText}${costNote})`;
-    }
-
-    const saveBtn = document.getElementById('inpaintSaveGalleryBtn');
-    if (saveBtn) {
-      saveBtn.disabled = false;
-      saveBtn.textContent = 'ギャラリーに保存';
-    }
-    const applyRefBtn = document.getElementById('inpaintApplyRefBtn');
-    if (applyRefBtn) {
-      const showApply = src.sourceType === 'reference';
-      applyRefBtn.style.display = showApply ? 'inline-flex' : 'none';
-      applyRefBtn.disabled = false;
-      if (showApply) {
-        applyRefBtn.textContent = src.refSlot === 'style'
-          ? '🎨 画風参照に反映（差し替え）'
-          : '👤 キャラ固定に反映（差し替え）';
-      }
-    }
-    const applyEdBtn = document.getElementById('inpaintApplyEditorBtn');
-    if (applyEdBtn) {
-      const showEd = src.sourceType === 'editor';
-      applyEdBtn.style.display = showEd ? 'inline-flex' : 'none';
-      applyEdBtn.disabled = false;
-      applyEdBtn.textContent = '🎨 編集画像に反映（差し替え）';
-    }
     if (src.sourceType === 'editor') {
       await applyInpaintedToEditor({ keepModalOpen: true });
-    }
-
-    // 1. 先にステータス表示を消去して上部レイアウトの収縮によるガタつきを防止
-    setInpaintStatus('', false);
-    // 2. Before/After両画像のデコード完了を待機してから結果領域を表示（高さ確定後の描画でジャンプ防止）
-    const waitImgDecoded = (imgEl) => {
-      if (!imgEl || !imgEl.src) return Promise.resolve();
-      if (imgEl.complete && imgEl.naturalWidth > 0) {
-        return typeof imgEl.decode === 'function' ? imgEl.decode().catch(() => {}) : Promise.resolve();
-      }
-      return new Promise(resolve => {
-        const done = () => {
-          imgEl.removeEventListener('load', done);
-          imgEl.removeEventListener('error', done);
-          if (typeof imgEl.decode === 'function') {
-            imgEl.decode().catch(() => {}).finally(resolve);
-          } else {
-            resolve();
-          }
-        };
-        imgEl.addEventListener('load', done, { once: true });
-        imgEl.addEventListener('error', done, { once: true });
-        setTimeout(resolve, 1500);
-      });
-    };
-    await Promise.all([
-      waitImgDecoded(document.getElementById('inpaintAbLeftImg')),
-      waitImgDecoded(document.getElementById('inpaintAbRightImg'))
-    ]);
-    if (resultArea) {
-      resultArea.style.display = 'block';
-      // 3. レイアウト確定後（2フレーム後）に比較エリアへ滑らかにスクロール
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          const modalBox = document.querySelector('#inpaintModal .modal-box');
-          if (modalBox && resultArea) {
-            const boxRect = modalBox.getBoundingClientRect();
-            const resRect = resultArea.getBoundingClientRect();
-            const targetTop = Math.max(0, modalBox.scrollTop + (resRect.top - boxRect.top) - 12);
-            modalBox.scrollTo({ top: targetTop, behavior: 'smooth' });
-          } else if (resultArea && typeof resultArea.scrollIntoView === 'function') {
-            resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      });
-    }
-    showToast('部分修正が完了しました！スライダーで比較できます');
-  } catch (err) {
-    setInpaintStatus('', false);
-    if (Boolean((err && err.isUserCancelled) || inpaintAbortCtrl.signal.aborted)) {
-      setInpaintError('');
-      showToast('部分修正を中断しました');
+      showToast('🖌️ 部分修正が完了し、画像編集タブへ反映しました');
     } else {
-      setInpaintError(err?.message || String(err));
-      showToast('部分修正に失敗しました', true);
+      const studioGenRecord = {
+        id: 'gen_' + nowTs + '_inpaint_' + Math.random().toString(36).slice(2, 5),
+        dataUrl: out.dataUrl,
+        isTransparent: false,
+        width: outW,
+        height: outH,
+        aspectId: src.aspectId || appState.aspectId || '1:1',
+        prompt: promptForEngine || src.prompt || '',
+        userPrompt: (src.userPrompt ? `${src.userPrompt} / ` : '') + `部分修正: ${rawPrompt}`,
+        translatedUserPrompt: promptForEngine,
+        negativePrompt: src.negativePrompt || '',
+        seed: null,
+        provider: out.providerId || engine,
+        model: out.modelLabel || out.engineLabel || engine,
+        filenameBase,
+        downloadFilename: dlStem,
+        filename: downloadFilename,
+        genParams: inpaintGenParams,
+        createdAt: nowTs,
+        sourceSceneId: src.id || null,
+        title: downloadFilename
+      };
+      sfGenQueue_recordStudioResult(studioGenRecord, {
+        toastMsg: '🖌️ 部分修正が完了しました（履歴に追加）'
+      });
+    }
+  } catch (err) {
+    if (Boolean((err && err.isUserCancelled) || inpaintAbortCtrl.signal.aborted)) {
+      showToast('部分修正を中断しました');
+    } else if (sfGenQueue_hasWaitingJobs()) {
+      sfGenQueue_recordNonBlockingError('部分修正', err);
+    } else {
+      showToast('部分修正に失敗しました: ' + (err?.message || String(err)), true);
+      showAiErrorModal('部分修正エラー', err);
     }
   } finally {
+    if (snapshotPainter && typeof snapshotPainter.release === 'function') snapshotPainter.release();
+    if (typeof myChar_state !== 'undefined' && myChar_state && !document.getElementById('inpaintModal')?.classList.contains('open')) {
+      myChar_state.inpaintSelectedId = prevInpaintCharId || '';
+    }
     appState.inpaintBusy = false;
-    appState.inpaintAbortController = null;
-    if (cancelBtn) {
-      cancelBtn.style.display = 'none';
-      cancelBtn.disabled = false;
-    }
-    if (execBtn) {
-      execBtn.disabled = false;
-      execBtn.textContent = '🖌 部分修正を実行';
-    }
+    if (appState.inpaintAbortController === inpaintAbortCtrl) appState.inpaintAbortController = null;
+    if (appState.singleGenAbortController === inpaintAbortCtrl) appState.singleGenAbortController = null;
+    updateSingleGenCancelButtonUI(false);
+    if (loading) loading.classList.remove('active');
+    setBusyState(false);
   }
 }
 
@@ -44151,81 +44477,104 @@ async function runGeminiNanoBanana3Upscale(dataUrl, targetTier, onStatus, signal
   };
 }
 
-async function executeHybridUpscale() {
-  if (appState.upscaleBusy) return;
-  const src = appState.upscaleSource;
-  if (!src || !src.dataUrl) {
-    showToast('元画像が見つかりません', 'error');
+async function executeHybridUpscale(queuedJob = null) {
+  let src, engine, scale, geminiTier;
+
+  if (!queuedJob) {
+    src = appState.upscaleSource ? { ...appState.upscaleSource } : null;
+    if (!src || !src.dataUrl) {
+      showToast('元画像が見つかりません', 'error');
+      return;
+    }
+    engine = appState.upscaleEngine === 'gemini' ? 'gemini' : (appState.upscaleEngine === 'fal' ? 'fal' : 'runpod');
+    scale = appState.upscaleScale === 8 ? 8 : (appState.upscaleScale === 4 ? 4 : 2);
+    geminiTier = appState.upscaleGeminiTier || '2K';
+
+    const srcLongEdge = Math.max(Number(src.width) || 0, Number(src.height) || 0);
+    const srcBytes = estimateDataUrlBytes(src.dataUrl);
+    const targetApproxLong = engine === 'gemini'
+      ? (geminiTier === '8K' ? 8192 : (geminiTier === '4K' ? 4096 : 2048))
+      : (srcLongEdge * scale);
+    const isAlreadyHighRes = srcLongEdge > 3072 || srcBytes > 8 * 1024 * 1024;
+    if (isAlreadyHighRes) {
+      const sizeMb = (srcBytes / (1024 * 1024)).toFixed(1);
+      const redundancyNote = targetApproxLong <= srcLongEdge * 1.15
+        ? '・元画像がすでに目標解像度と同等以上です。\n'
+        : '';
+      const okLarge = await showInPageConfirmDialog(
+        '⚠️ 高解像度画像の再アップスケール確認',
+        `元画像はすでに高解像度・大容量です（${src.width}×${src.height}px / 約${sizeMb}MB）。\n\n` +
+        redundancyNote +
+        `・このまま再アップスケールすると、プロキシ容量上限（HTTP 413）やブラウザ／GPU のメモリ不足（OOM）で失敗する可能性があります。\n` +
+        `・続行しますか？`,
+        'このまま実行'
+      );
+      if (!okLarge) return;
+    }
+
+    if (engine === 'gemini' && geminiTier === '8K') {
+      const twoStep = isInputBelow2KTier(src.width, src.height);
+      const estCost = twoStep ? (getNb3ResolutionCost('2K') + getNb3ResolutionCost('8K')) : getNb3ResolutionCost('8K');
+      const ok = await showInPageConfirmDialog('⚠️ コスト確認',
+        `⚠️ 8Kアップスケールの確認\n\n` +
+        `Nano Banana 3 で 8K アップスケールを実行します。\n` +
+        `概算コスト: 約$${estCost.toFixed(3)}${twoStep ? '（1K→2K→8Kの2段階処理）' : ''}\n` +
+        `処理に数分かかる場合があります。実行しますか？`
+      );
+      if (!ok) return;
+    } else if (engine !== 'runpod') {
+      const estCost = engine === 'gemini' ? getNb3ResolutionCost(geminiTier) : 0.01;
+      if (!(await sfGenQueue_confirmCommercialCostBeforeEnqueue({
+        pid: engine,
+        modelObj: { name: engine === 'gemini' ? `Nano Banana 3 (${geminiTier})` : `fal-ai/esrgan (${scale}x)`, unitCost: estCost },
+        count: 1,
+        title: '⬆ アップスケールの確認',
+        overrideUnitCost: estCost
+      }))) return;
+    }
+
+    const scaleTag = engine === 'gemini' ? geminiTier : `${scale}x`;
+    const enq = sfGenQueue_enqueue({
+      type: 'upscale',
+      typeLabel: `拡大 (${scaleTag})`,
+      providerId: engine,
+      providerLabel: engine === 'runpod' ? 'RunPod' : (engine === 'gemini' ? 'Gemini' : 'fal.ai'),
+      summary: src.title || `${scaleTag} アップスケール`,
+      snapshot: { src, engine, scale, geminiTier },
+      runFn: (job) => executeHybridUpscale(job)
+    });
+    if (enq) {
+      document.getElementById('hybridUpscaleModal')?.classList.remove('open');
+    }
     return;
   }
 
-  const engine = appState.upscaleEngine === 'gemini' ? 'gemini' : (appState.upscaleEngine === 'fal' ? 'fal' : 'runpod');
-  const scale = appState.upscaleScale === 8 ? 8 : (appState.upscaleScale === 4 ? 4 : 2);
-  const geminiTier = appState.upscaleGeminiTier || '2K';
+  const snap = queuedJob.snapshot;
+  src = snap.src;
+  engine = snap.engine;
+  scale = snap.scale;
+  geminiTier = snap.geminiTier;
 
-  // P3-02: Guard against re-upscaling already 4K/8K-class large images (proxy 413 / OOM / redundant cost)
-  const srcLongEdge = Math.max(Number(src.width) || 0, Number(src.height) || 0);
-  const srcBytes = estimateDataUrlBytes(src.dataUrl);
-  const targetApproxLong = engine === 'gemini'
-    ? (geminiTier === '8K' ? 8192 : (geminiTier === '4K' ? 4096 : 2048))
-    : (srcLongEdge * scale);
-  const isAlreadyHighRes = srcLongEdge > 3072 || srcBytes > 8 * 1024 * 1024;
-  if (isAlreadyHighRes) {
-    const sizeMb = (srcBytes / (1024 * 1024)).toFixed(1);
-    const redundancyNote = targetApproxLong <= srcLongEdge * 1.15
-      ? '・元画像がすでに目標解像度と同等以上です。\n'
-      : '';
-    const okLarge = await showInPageConfirmDialog(
-      '⚠️ 高解像度画像の再アップスケール確認',
-      `元画像はすでに高解像度・大容量です（${src.width}×${src.height}px / 約${sizeMb}MB）。
-
-` +
-      redundancyNote +
-      `・このまま再アップスケールすると、プロキシ容量上限（HTTP 413）やブラウザ／GPU のメモリ不足（OOM）で失敗する可能性があります。
-` +
-      `・続行しますか？`,
-      'このまま実行'
-    );
-    if (!okLarge) return;
-  }
-
-  if (engine === 'gemini' && geminiTier === '8K') {
-    const twoStep = isInputBelow2KTier(src.width, src.height);
-    const estCost = twoStep ? (getNb3ResolutionCost('2K') + getNb3ResolutionCost('8K')) : getNb3ResolutionCost('8K');
-    const ok = await showInPageConfirmDialog('⚠️ コスト確認', 
-      `⚠️ 8Kアップスケールの確認\n\n` +
-      `Nano Banana 3 で 8K アップスケールを実行します。\n` +
-      `概算コスト: 約$${estCost.toFixed(3)}${twoStep ? '（1K→2K→8Kの2段階処理）' : ''}\n` +
-      `処理に数分かかる場合があります。実行しますか？`
-    );
-    if (!ok) return;
-  }
-
-  const execBtn = document.getElementById('runUpscaleExecBtn');
-  const cancelBtn = document.getElementById('upscaleCancelBtn');
-  const resultArea = document.getElementById('upscaleResultArea');
-  const upscaleAbortCtrl = new AbortController();
+  const loading = document.getElementById('studioLoading');
+  const loadingText = document.getElementById('studioLoadingText');
+  const upscaleAbortCtrl = queuedJob.abortController || new AbortController();
   appState.upscaleAbortController = upscaleAbortCtrl;
-
+  appState.singleGenAbortController = upscaleAbortCtrl;
   appState.upscaleBusy = true;
-  if (execBtn) {
-    execBtn.disabled = true;
-    execBtn.textContent = 'アップスケール実行中…';
-  }
-  if (cancelBtn) {
-    cancelBtn.style.display = 'inline-flex';
-    cancelBtn.disabled = false;
-  }
-  setUpscaleError('');
-  setUpscaleStatus('準備中…', true);
-  if (resultArea) resultArea.style.display = 'none';
+  setBusyState(true, null, 'アップスケール中…');
+  if (loading && (!src.sourceType || src.sourceType === 'studio')) loading.classList.add('active');
+  updateSingleGenCancelButtonUI(true);
+
+  const reportUpStatus = (msg) => {
+    if (loadingText) loadingText.textContent = `[アップスケール] ${msg}`;
+  };
 
   try {
     const out = engine === 'gemini'
-      ? await runGeminiNanoBanana3Upscale(src.dataUrl, geminiTier, (msg) => setUpscaleStatus(msg, true), upscaleAbortCtrl.signal)
+      ? await runGeminiNanoBanana3Upscale(src.dataUrl, geminiTier, reportUpStatus, upscaleAbortCtrl.signal)
       : (engine === 'fal'
-        ? await runFalEsrganUpscale(src.dataUrl, scale, (msg) => setUpscaleStatus(msg, true), upscaleAbortCtrl.signal)
-        : await runRunPodComfyUpscale(src.dataUrl, scale, (msg) => setUpscaleStatus(msg, true), upscaleAbortCtrl.signal));
+        ? await runFalEsrganUpscale(src.dataUrl, scale, reportUpStatus, upscaleAbortCtrl.signal)
+        : await runRunPodComfyUpscale(src.dataUrl, scale, reportUpStatus, upscaleAbortCtrl.signal));
 
     const outImg = await loadImage(out.dataUrl);
     const outW = outImg.naturalWidth || outImg.width || 0;
@@ -44284,31 +44633,56 @@ async function executeHybridUpscale() {
       applyEdBtn.textContent = '✅ 編集画像に適用（編集画面へ反映）';
     }
 
-    if (resultArea) resultArea.style.display = 'block';
-    setUpscaleStatus('', false);
-    showToast(`アップスケール (${scaleTag}) が完了しました！`);
-  } catch (err) {
-    setUpscaleStatus('', false);
-    if (Boolean((err && err.isUserCancelled) || upscaleAbortCtrl.signal.aborted)) {
-      setUpscaleError('');
-      showToast('アップスケールを中止しました');
+    if (src.sourceType === 'editor' && typeof loadEditorImageFromDataUrl === 'function') {
+      await loadEditorImageFromDataUrl(out.dataUrl, {
+        title: downloadFilename,
+        sourceSceneId: src.id || null,
+        preserveAdjust: false
+      });
+      showToast(`⬆ アップスケール (${scaleTag}) が完了し、画像編集タブへ反映しました`);
     } else {
-      setUpscaleError(err?.message || String(err));
-      showToast('アップスケールに失敗しました', 'error');
+      const nowTs = Date.now();
+      const upRecord = {
+        id: 'gen_' + nowTs + '_up_' + Math.random().toString(36).slice(2, 5),
+        dataUrl: out.dataUrl,
+        isTransparent: false,
+        width: outW,
+        height: outH,
+        aspectId: src.aspectId || appState.aspectId || '1:1',
+        prompt: src.prompt || '',
+        userPrompt: (src.userPrompt ? `${src.userPrompt} ` : '') + `[アップスケール ${scaleTag}]`,
+        translatedUserPrompt: src.translatedUserPrompt || '',
+        negativePrompt: src.negativePrompt || '',
+        seed: src.seed || null,
+        provider: engine === 'runpod' ? 'RunPod' : (engine === 'gemini' ? 'Gemini' : 'fal.ai'),
+        model: out.engineLabel || engine,
+        filenameBase,
+        downloadFilename: downloadFilename.replace(/\.png$/i, ''),
+        filename: downloadFilename,
+        createdAt: nowTs,
+        sourceSceneId: src.id || null,
+        title: downloadFilename
+      };
+      sfGenQueue_recordStudioResult(upRecord, {
+        toastMsg: `⬆ アップスケール (${scaleTag}) が完了しました（履歴に追加）`
+      });
+    }
+  } catch (err) {
+    if (Boolean((err && err.isUserCancelled) || upscaleAbortCtrl.signal.aborted)) {
+      showToast('アップスケールを中止しました');
+    } else if (sfGenQueue_hasWaitingJobs()) {
+      sfGenQueue_recordNonBlockingError('アップスケール', err);
+    } else {
+      showToast('アップスケールに失敗しました: ' + (err?.message || String(err)), 'error');
+      showAiErrorModal('アップスケールエラー', err);
     }
   } finally {
     appState.upscaleBusy = false;
-    if (appState.upscaleAbortController === upscaleAbortCtrl) {
-      appState.upscaleAbortController = null;
-    }
-    if (cancelBtn) {
-      cancelBtn.style.display = 'none';
-      cancelBtn.disabled = false;
-    }
-    if (execBtn) {
-      execBtn.disabled = false;
-      updateUpscaleDimPreview();
-    }
+    if (appState.upscaleAbortController === upscaleAbortCtrl) appState.upscaleAbortController = null;
+    if (appState.singleGenAbortController === upscaleAbortCtrl) appState.singleGenAbortController = null;
+    updateSingleGenCancelButtonUI(false);
+    if (loading) loading.classList.remove('active');
+    setBusyState(false);
   }
 }
 
@@ -45112,53 +45486,76 @@ function cancelDraftGridGeneration() {
   renderDraftGrid();
 }
 
-async function generateDraftGrid() {
-  if (appState.isBusy) return;
-  const resolved = resolveCuratedModelByKey('draft', appState.draftModelKey) || resolveCuratedModelByKey('draft', pickDefaultDraftModelKey());
-  if (!resolved) {
-    showToast('利用可能なドラフトモデルが見つかりません', true);
-    return;
-  }
-  const pid = resolved.pid;
-  const apiKey = getActiveApiKey(pid);
-  const draftCfgErr = getProviderConfigError(pid);
-  if (draftCfgErr) {
-    showToast(draftCfgErr, true);
-    return;
-  }
+async function generateDraftGrid(queuedJob = null) {
+  let resolved, pid, apiKey, enOverrideText, userText, negativePrompt, aspect, seeds, promptSnap, draftRefBundleSnap;
 
-  const enOverrideText = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
-  const userText = (document.getElementById('scenePromptInput').value || '').trim();
-  const hasChip = appState.selectedPortraitIdx !== null || appState.selectedLandscapeIdx !== null || appState.selectedObjectIdxs.length > 0 || appState.selectedCameraIdxs.length > 0 || appState.selectedCompositionIdxs.length > 0 || !!appState.activeSubjectId || !!appState.selectedStyleTagId || !!(typeof myChar_getSelected === 'function' && myChar_getSelected('studio'));
-  if (!userText && !enOverrideText && !hasChip && !appState.refImageDataUrl && !appState.refImage2DataUrl) {
-    showToast('プロンプトを入力するか、チップ・参照画像を選択してください');
-    return;
-  }
-
-  if (pid === 'gemini' && isNanoBanana3Model(resolved.model?.id)) {
-    const nb3Size = appState.geminiImageSize || '1K';
-    if (nb3Size === '2K' || nb3Size === '4K') {
-      const unitC = getNb3ResolutionCost(nb3Size);
-      const totalC = unitC * 4;
-      const ok = await showInPageConfirmDialog('⚠️ コスト確認', 
-        `⚠️ 高額課金防止の確認\n\n` +
-        `4枚ドラフト比較を Nano Banana 3（${nb3Size}）で実行します。\n` +
-        `概算コスト: 約$${unitC.toFixed(3)} × 4枚 = 合計 約$${totalC.toFixed(3)}\n\n` +
-        `※ ドラフト比較は通常 1K（合計約$0.136）をおすすめします。このまま ${nb3Size} で4枚生成しますか？`
-      );
-      if (!ok) return;
+  if (!queuedJob) {
+    resolved = resolveCuratedModelByKey('draft', appState.draftModelKey) || resolveCuratedModelByKey('draft', pickDefaultDraftModelKey());
+    if (!resolved) {
+      showToast('利用可能なドラフトモデルが見つかりません', true);
+      return;
     }
+    pid = resolved.pid;
+    apiKey = getActiveApiKey(pid);
+    const draftCfgErr = getProviderConfigError(pid);
+    if (draftCfgErr) {
+      showToast(draftCfgErr, true);
+      return;
+    }
+    enOverrideText = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
+    userText = (document.getElementById('scenePromptInput').value || '').trim();
+    const hasChip = appState.selectedPortraitIdx !== null || appState.selectedLandscapeIdx !== null || appState.selectedObjectIdxs.length > 0 || appState.selectedCameraIdxs.length > 0 || appState.selectedCompositionIdxs.length > 0 || !!appState.activeSubjectId || !!appState.selectedStyleTagId || !!(typeof myChar_getSelected === 'function' && myChar_getSelected('studio'));
+    if (!userText && !enOverrideText && !hasChip && !appState.refImageDataUrl && !appState.refImage2DataUrl) {
+      showToast('プロンプトを入力するか、チップ・参照画像を選択してください');
+      return;
+    }
+    if (!(await sfGenQueue_confirmCommercialCostBeforeEnqueue({
+      pid,
+      modelObj: resolved.model,
+      count: 4,
+      title: '⚡ 4枚ドラフト比較の確認'
+    }))) return;
+
+    negativePrompt = (document.getElementById('negativePromptInput')?.value || '').trim();
+    aspect = getActiveAspect();
+    const _draftSeedSet = new Set();
+    while (_draftSeedSet.size < 4) _draftSeedSet.add(generateFreshRandomSeed());
+    seeds = Array.from(_draftSeedSet);
+    promptSnap = sfGenQueue_captureStudioPromptSnapshot(pid, resolved.model.id);
+    draftRefBundleSnap = resolveRefPayloadForModel(pid, resolved.model.id);
+
+    sfGenQueue_enqueue({
+      type: 'draft4',
+      typeLabel: '4枚ドラフト',
+      providerId: pid,
+      providerLabel: AI_PROVIDERS[pid]?.name || pid,
+      summary: userText || enOverrideText || '4枚ドラフト比較',
+      snapshot: {
+        resolved, pid, apiKey, enOverrideText, userText, negativePrompt, aspect, seeds,
+        promptSnap, draftRefBundle: draftRefBundleSnap,
+        runpodParams: sfGenQueue_captureRunpodSnapshot()
+      },
+      runFn: (job) => generateDraftGrid(job)
+    });
+    return;
   }
 
-  const negativePrompt = (document.getElementById('negativePromptInput')?.value || '').trim();
-  const aspect = getActiveAspect();
-  const _draftSeedSet = new Set();
-  while (_draftSeedSet.size < 4) _draftSeedSet.add(generateFreshRandomSeed());
-  const seeds = Array.from(_draftSeedSet);
+  const snap = queuedJob.snapshot;
+  resolved = snap.resolved;
+  pid = snap.pid;
+  apiKey = snap.apiKey;
+  enOverrideText = snap.enOverrideText;
+  userText = snap.userText;
+  negativePrompt = snap.negativePrompt;
+  aspect = snap.aspect;
+  seeds = snap.seeds;
+  promptSnap = snap.promptSnap;
+  draftRefBundleSnap = snap.draftRefBundle;
 
-  const abortController = new AbortController();
+  const abortController = queuedJob.abortController || new AbortController();
   const signal = abortController.signal;
   appState.draftAbortController = abortController;
+  appState.singleGenAbortController = abortController;
   appState.draftCancelled = false;
   appState.isDraftGenerating = true;
 
@@ -45212,14 +45609,14 @@ async function generateDraftGrid() {
   try {
     const built = await buildFinalPromptForGeneration((m) => {
       updateDraftCancelUI(true, m);
-    }, { pid, modelId: resolved.model.id });
+    }, { pid, modelId: resolved.model.id, snapshot: promptSnap });
     if (appState.draftCancelled || signal.aborted) {
       throw createUserCancelledError(pid);
     }
 
     const prompt = built.prompt;
     const effectiveNegativePrompt = built.translatedNegativeText || negativePrompt;
-    const draftRefBundle = resolveRefPayloadForModel(pid, resolved.model.id);
+    const draftRefBundle = draftRefBundleSnap || resolveRefPayloadForModel(pid, resolved.model.id);
     appState.draftGrid.ref1 = draftRefBundle.ref1;
     appState.draftGrid.ref2 = draftRefBundle.ref2;
     appState.draftGrid.hasStyleRef = !!draftRefBundle.hasStyleRef;
@@ -45434,14 +45831,20 @@ async function generateDraftGrid() {
         err.modelName = err.modelName || resolved.model.name;
       }
       await saveDraftSessionNow();
-      showToast('ドラフト生成エラー: ' + (err.message || '通信に失敗しました'), true);
-      showAiErrorModal('ドラフト生成エラー', err);
+      if (typeof sfGenQueue_hasWaitingJobs === 'function' && sfGenQueue_hasWaitingJobs()) {
+        sfGenQueue_recordNonBlockingError('4枚ドラフト', err);
+      } else {
+        showToast('ドラフト生成エラー: ' + (err.message || '通信に失敗しました'), true);
+        showAiErrorModal('ドラフト生成エラー', err);
+      }
     }
   } finally {
     appState.isDraftGenerating = false;
     appState.draftAbortController = null;
+    if (appState.singleGenAbortController === abortController) appState.singleGenAbortController = null;
     appState.draftCancelled = false;
     updateDraftCancelUI(false);
+    updateSingleGenCancelButtonUI(false);
     setBusyState(false);
     renderDraftGrid();
     updateStudioPreviewTabsUI();
@@ -46662,7 +47065,12 @@ async function persistRefinedResultToStudioAndGallery({ dataUrl, src, resolved, 
     title: refineFilename || ''
   };
 
-  appState.currentResult = genRecord;
+  const _canUpdateRefinePreview = (typeof sfGenQueue_isSafeToUpdateStudioPreview === 'function')
+    ? sfGenQueue_isSafeToUpdateStudioPreview()
+    : true;
+  if (_canUpdateRefinePreview || !appState.currentResult) {
+    appState.currentResult = genRecord;
+  }
   appState.sessionHistory.unshift(genRecord);
   if (appState.sessionHistory.length > 12) appState.sessionHistory.length = 12;
 
@@ -46702,80 +47110,116 @@ async function persistRefinedResultToStudioAndGallery({ dataUrl, src, resolved, 
     showGalleryQuotaError(dbErr, '高解像度画像のギャラリー保存に失敗しました（プレビューからPNG/JPG保存可能です）');
   }
 
-  autoSuggestSaveCategory();
-  renderStudioPreviewStage();
+  if (_canUpdateRefinePreview) {
+    autoSuggestSaveCategory();
+    renderStudioPreviewStage();
+    updateStudioPreviewTabsUI();
+  }
   renderSessionHistory();
-  updateStudioPreviewTabsUI();
   updateStudioButtons();
   try { await saveStudioDraftNow(); } catch (_) {}
   return genRecord;
 }
 
-async function executeRefine() {
-  if (appState.isBusy) return;
-  const src = getActiveRefineSourceInfo();
-  if (!src || !src.dataUrl) {
-    showToast('清書する画像を選択してください', true);
-    return;
-  }
-  const resolved = resolveCuratedModelByKey('refine', appState.refineModelKey) || resolveCuratedModelByKey('refine', pickDefaultRefineModelKey());
-  if (!resolved) {
-    showToast('本命モデルが見つかりません', true);
-    return;
-  }
-  const pid = resolved.pid;
-  const apiKey = getActiveApiKey(pid);
-  const refineCfgErr = getProviderConfigError(pid);
-  if (refineCfgErr) {
-    showToast(refineCfgErr, true);
+async function executeRefine(queuedJob = null) {
+  let src, resolved, pid, apiKey, tweakText, mode, strength, aspect, tier, applyMyChar, plan, isProtectedRefineEn;
+
+  if (!queuedJob) {
+    const rawSrc = getActiveRefineSourceInfo();
+    if (!rawSrc || !rawSrc.dataUrl) {
+      showToast('清書する画像を選択してください', true);
+      return;
+    }
+    resolved = resolveCuratedModelByKey('refine', appState.refineModelKey) || resolveCuratedModelByKey('refine', pickDefaultRefineModelKey());
+    if (!resolved) {
+      showToast('本命モデルが見つかりません', true);
+      return;
+    }
+    pid = resolved.pid;
+    apiKey = getActiveApiKey(pid);
+    const refineCfgErr = getProviderConfigError(pid);
+    if (refineCfgErr) {
+      showToast(refineCfgErr, true);
+      return;
+    }
+    const refineEnOverride = (document.getElementById('refineEnPromptInput')?.value || '').trim();
+    tweakText = refineEnOverride || (document.getElementById('refinePromptInput')?.value || '').trim();
+    mode = appState.refineMode;
+    strength = appState.refineStrength ?? 0.55;
+    aspect = rawSrc.aspect || getActiveAspect();
+    tier = appState.refineResolution || '1K';
+    const activeMyChar = myChar_getSelected('studio');
+    applyMyChar = !!(activeMyChar && appState.refineApplyMyChar !== false);
+    plan = planRefinePipeline({
+      pid,
+      modelId: resolved.model.id,
+      tier,
+      postUpscaler: appState.refinePostUpscaler || 'auto',
+      mode,
+      hasMyChar: applyMyChar,
+      aspect,
+      unitCost: resolved.unitCost
+    });
+    if (plan.is2Stage && !plan.upscalerConfigured) {
+      showToast(`後段アップスケーラー（${getPostUpscalerDisplayName(plan.effectiveUpscaler)}）の設定が未完了です。設定画面で登録するか、別の拡大先を選んでください。`, true);
+      return;
+    }
+    if (plan.warn8K) {
+      const confirmMsg = `8K高解像度清書を実行します。\n\n` +
+        `・処理フロー: ${plan.flowText}\n` +
+        `・目標サイズ: 約${plan.targetDims.width}×${plan.targetDims.height}px (${plan.targetDims.megapixels}MP)\n` +
+        `・目安費用: 約${formatUnitCost(plan.estCost)} / 枚\n` +
+        `・所要時間: 最大3〜5分（ファイルサイズも大きくなります）\n\n` +
+        `※2段階処理中にStep 2で失敗・中止した場合も、Step 1の清書画像は破棄せず保持されます。`;
+      const ok = await showInPageConfirmDialog('⚠️ 8K 高解像度清書の確認', confirmMsg, '8K清書を実行');
+      if (!ok) return;
+    } else if (!(await sfGenQueue_confirmCommercialCostBeforeEnqueue({
+      pid,
+      modelObj: { ...resolved.model, unitCost: plan.estCost },
+      count: 1,
+      title: `★ 高解像度清書 (${plan.tier}) の確認`,
+      overrideUnitCost: plan.estCost
+    }))) {
+      return;
+    }
+
+    src = { ...rawSrc };
+    isProtectedRefineEn = !!(appState.refinePromptProtected && appState.refineProtectedPromptValue && tweakText && tweakText === appState.refineProtectedPromptValue);
+    const enq = sfGenQueue_enqueue({
+      type: 'refine',
+      typeLabel: `清書 (${plan.tier})`,
+      providerId: pid,
+      providerLabel: AI_PROVIDERS[pid]?.name || pid,
+      summary: tweakText || src.label || `高解像度清書 ${plan.tier}`,
+      snapshot: {
+        src, resolved, pid, apiKey, tweakText, mode, strength, aspect, tier, applyMyChar, plan, isProtectedRefineEn,
+        runpodParams: sfGenQueue_captureRunpodSnapshot()
+      },
+      runFn: (job) => executeRefine(job)
+    });
+    if (enq && typeof closeRefinePanel === 'function') {
+      closeRefinePanel();
+    }
     return;
   }
 
-  const refineEnOverride = (document.getElementById('refineEnPromptInput')?.value || '').trim();
-  const tweakText = refineEnOverride || (document.getElementById('refinePromptInput')?.value || '').trim();
-  const mode = appState.refineMode;
-  const strength = appState.refineStrength ?? 0.55;
-  const aspect = src.aspect || getActiveAspect();
-  const tier = appState.refineResolution || '1K';
-  const activeMyChar = myChar_getSelected('studio');
-  const applyMyChar = !!(activeMyChar && appState.refineApplyMyChar !== false);
-
-  const plan = planRefinePipeline({
-    pid,
-    modelId: resolved.model.id,
-    tier,
-    postUpscaler: appState.refinePostUpscaler || 'auto',
-    mode,
-    hasMyChar: applyMyChar,
-    aspect,
-    unitCost: resolved.unitCost
-  });
-
-  if (plan.is2Stage && !plan.upscalerConfigured) {
-    showToast(`後段アップスケーラー（${getPostUpscalerDisplayName(plan.effectiveUpscaler)}）の設定が未完了です。設定画面で登録するか、別の拡大先を選んでください。`, true);
-    return;
-  }
-
-  // 8K Guard Confirmation Dialog
-  if (plan.warn8K) {
-    const confirmMsg = `8K高解像度清書を実行します。\n\n` +
-      `・処理フロー: ${plan.flowText}\n` +
-      `・目標サイズ: 約${plan.targetDims.width}×${plan.targetDims.height}px (${plan.targetDims.megapixels}MP)\n` +
-      `・目安費用: 約${formatUnitCost(plan.estCost)} / 枚\n` +
-      `・所要時間: 最大3〜5分（ファイルサイズも大きくなります）\n\n` +
-      `※2段階処理中にStep 2で失敗・中止した場合も、Step 1の清書画像は破棄せず保持されます。`;
-    const ok = await showInPageConfirmDialog('⚠️ 8K 高解像度清書の確認', confirmMsg, '8K清書を実行');
-    if (!ok) return;
-  }
+  const snap = queuedJob.snapshot;
+  src = snap.src;
+  resolved = snap.resolved;
+  pid = snap.pid;
+  apiKey = snap.apiKey;
+  tweakText = snap.tweakText;
+  mode = snap.mode;
+  strength = snap.strength;
+  aspect = snap.aspect;
+  tier = snap.tier;
+  applyMyChar = snap.applyMyChar;
+  plan = snap.plan;
+  isProtectedRefineEn = snap.isProtectedRefineEn;
 
   const refineBtn = document.getElementById('executeRefineBtn');
   const origBtnText = refineBtn ? refineBtn.textContent : '';
-  if (refineBtn) {
-    refineBtn.disabled = true;
-    refineBtn.textContent = `★ ${plan.clampedTo2K ? '2K' : plan.tier} 清書中…`;
-  }
-
-  const abortController = new AbortController();
+  const abortController = queuedJob.abortController || new AbortController();
   appState.singleGenAbortController = abortController;
   const signal = abortController.signal;
 
@@ -46790,7 +47234,7 @@ async function executeRefine() {
   try {
     let basePrompt = src.prompt || tweakText;
     const isEnglishRequiredRefine = (pid === 'runpod' || pid === 'fal');
-    const isProtectedRefineEn = !!(appState.refinePromptProtected && appState.refineProtectedPromptValue && tweakText && tweakText === appState.refineProtectedPromptValue);
+    // isProtectedRefineEn is captured at enqueue time
     if (isProtectedRefineEn) {
       basePrompt = tweakText;
     } else if (tweakText && (tweakText !== src.userPrompt && tweakText !== src.prompt || (isEnglishRequiredRefine && needsEnglishTranslation(tweakText)))) {
@@ -47001,8 +47445,12 @@ async function executeRefine() {
           showToast(`Step 2（${step2Tier}拡大）を中止しました。完了済みのStep 1（${plan.step1Tier}清書）画像を保持しています。`);
           return;
         }
-        showToast(`Step 2（${step2Tier}拡大）でエラーが発生しましたが、Step 1（${plan.step1Tier}清書）画像を保持しました。`, true);
-        showAiErrorModal(`清書 Step 2（${step2Tier}拡大）エラー — Step 1画像は保持済み`, step2Err);
+        if (typeof sfGenQueue_hasWaitingJobs === 'function' && sfGenQueue_hasWaitingJobs()) {
+          sfGenQueue_recordNonBlockingError(`清書 Step 2（${step2Tier}拡大）`, step2Err);
+        } else {
+          showToast(`Step 2（${step2Tier}拡大）でエラーが発生しましたが、Step 1（${plan.step1Tier}清書）画像を保持しました。`, true);
+          showAiErrorModal(`清書 Step 2（${step2Tier}拡大）エラー — Step 1画像は保持済み`, step2Err);
+        }
         return;
       }
     }
@@ -47042,8 +47490,12 @@ async function executeRefine() {
       appState.previewTab = 'draft4';
       updateStudioPreviewTabsUI();
     }
-    showToast('清書エラー: ' + (err.message || '通信に失敗しました'), true);
-    showAiErrorModal('清書（Refine）エラー', err);
+    if (sfGenQueue_hasWaitingJobs()) {
+      sfGenQueue_recordNonBlockingError('高解像度清書', err);
+    } else {
+      showToast('清書エラー: ' + (err.message || '通信に失敗しました'), true);
+      showAiErrorModal('清書（Refine）エラー', err);
+    }
   } finally {
     if (appState.singleGenAbortController === abortController) {
       appState.singleGenAbortController = null;
@@ -54295,7 +54747,36 @@ function myChar_setEditorError(msg) {
   el.classList.toggle('visible', !!msg);
 }
 
-async function myChar_runEditorComposite() {
+async function myChar_runEditorComposite(queuedJob = null) {
+  if (!queuedJob) {
+    if (myChar_state.editorBusy) return;
+    const char = myChar_getSelected('editor');
+    if (!char) {
+      showToast('先にマイキャラを選択してください', true);
+      return;
+    }
+    if (!appState.editorResult || !appState.editorResult.dataUrl) {
+      showToast('先に画像編集タブへ対象写真を読み込んでください', true);
+      return;
+    }
+    const estModelObj = getActiveModelObj('gemini');
+    if (!(await sfGenQueue_confirmCommercialCostBeforeEnqueue({
+      pid: 'gemini',
+      modelObj: estModelObj,
+      count: 1,
+      title: '👤 編集タブ キャラ合成の確認'
+    }))) return;
+    sfGenQueue_enqueue({
+      type: 'editor_mychar',
+      typeLabel: '編集:キャラ合成',
+      providerId: 'gemini',
+      providerLabel: 'Gemini',
+      summary: char.name || 'キャラ合成（編集タブ）',
+      snapshot: {},
+      runFn: (job) => myChar_runEditorComposite(job)
+    });
+    return;
+  }
   if (myChar_state.editorBusy) return;
   const char = myChar_getSelected('editor');
   if (!char) {
@@ -54321,8 +54802,10 @@ async function myChar_runEditorComposite() {
   const execBtn = document.getElementById('myChar_editorExecBtn');
   const cancelBtn = document.getElementById('myChar_editorCancelBtn');
   const resultArea = document.getElementById('myChar_editorResultArea');
-  const abortCtrl = new AbortController();
+  const abortCtrl = (queuedJob && queuedJob.abortController) ? queuedJob.abortController : new AbortController();
   myChar_state.editorAbortCtrl = abortCtrl;
+  appState.singleGenAbortController = abortCtrl;
+  updateSingleGenCancelButtonUI(true);
 
   myChar_state.editorBusy = true;
   if (execBtn) { execBtn.disabled = true; execBtn.textContent = '合成・差し替えを実行中…'; }
@@ -54464,6 +54947,8 @@ async function myChar_runEditorComposite() {
     }
   } finally {
     if (myChar_state.editorAbortCtrl === abortCtrl) myChar_state.editorAbortCtrl = null;
+    if (appState.singleGenAbortController === abortCtrl) appState.singleGenAbortController = null;
+    updateSingleGenCancelButtonUI(false);
     myChar_state.editorBusy = false;
     if (execBtn) { execBtn.disabled = false; execBtn.textContent = '👤 マイキャラ合成を実行'; }
     if (cancelBtn) cancelBtn.style.display = 'none';
@@ -58058,7 +58543,34 @@ async function beauty_prepareApiInputImage(baseDataUrl, maxSide = 2048) {
   return { mimeType: baseMatch[1], data: baseMatch[2] };
 }
 
-async function beauty_runRetouch() {
+async function beauty_runRetouch(queuedJob = null) {
+  if (!queuedJob) {
+    if (beauty_state.busy || beauty_state.diagnosing) return;
+    if (!appState.editorResult || !appState.editorResult.dataUrl) {
+      showToast('先に画像編集タブへ対象写真を読み込んでください', true);
+      return;
+    }
+    const useRunPod = (beauty_state.engine === 'runpod');
+    if (!useRunPod) {
+      const estModelObj = getActiveModelObj('gemini');
+      if (!(await sfGenQueue_confirmCommercialCostBeforeEnqueue({
+        pid: 'gemini',
+        modelObj: estModelObj,
+        count: 1,
+        title: '✨ 美顔・スタイル補正の確認'
+      }))) return;
+    }
+    sfGenQueue_enqueue({
+      type: 'editor_beauty',
+      typeLabel: '編集:美顔補正',
+      providerId: useRunPod ? 'runpod' : 'gemini',
+      providerLabel: useRunPod ? 'RunPod' : 'Gemini',
+      summary: '美顔・スタイル補正（編集タブ）',
+      snapshot: { runpodParams: sfGenQueue_captureRunpodSnapshot() },
+      runFn: (job) => beauty_runRetouch(job)
+    });
+    return;
+  }
   if (beauty_state.busy || beauty_state.diagnosing) return;
   if (!appState.editorResult || !appState.editorResult.dataUrl) {
     showToast('先に画像編集タブへ対象写真を読み込んでください', true);
@@ -58092,8 +58604,10 @@ async function beauty_runRetouch() {
   const execBtn = document.getElementById('beauty_execBtn');
   const cancelBtn = document.getElementById('beauty_cancelBtn');
   const resultArea = document.getElementById('beauty_resultArea');
-  const beautyAbortCtrl = new AbortController();
+  const beautyAbortCtrl = (queuedJob && queuedJob.abortController) ? queuedJob.abortController : new AbortController();
   beauty_state.abortController = beautyAbortCtrl;
+  appState.singleGenAbortController = beautyAbortCtrl;
+  updateSingleGenCancelButtonUI(true);
 
   beauty_state.busy = true;
   if (execBtn) { execBtn.disabled = true; execBtn.textContent = '✨ 美顔・スタイル補正を実行中…'; }
@@ -58255,6 +58769,10 @@ async function beauty_runRetouch() {
     if (beauty_state.abortController === beautyAbortCtrl) {
       beauty_state.abortController = null;
     }
+    if (appState.singleGenAbortController === beautyAbortCtrl) {
+      appState.singleGenAbortController = null;
+    }
+    updateSingleGenCancelButtonUI(false);
     if (cancelBtn) {
       cancelBtn.style.display = 'none';
       cancelBtn.disabled = false;
@@ -67526,86 +68044,146 @@ function sfLocalInpaint_toggleCompare() {
   sfLocalInpaint_renderCompareImage(sfLiState.showingBefore);
 }
 
-async function sfLocalInpaint_run(forceReroll = false) {
-  if (sfLiState.busy) return;
-  sfLocalInpaint_setError('');
+async function sfLocalInpaint_run(forceReroll = false, queuedJob = null) {
+  let podBaseUrl, sourceDataUrl, sourceType, sourceScene, naturalWidth, naturalHeight, maskDataUrl, rawPrompt, promptText, l1, l2, effectiveL1, effectiveL2, lora1Trig, lora2Trig, denoise, guidance, steps, targetSize, expandFactor, blendPixels, seed;
 
-  if (!sfLiState.sourceDataUrl) {
-    sfLocalInpaint_setError('元画像が読み込まれていません。');
+  if (!queuedJob) {
+    sfLocalInpaint_setError('');
+    if (!sfLiState.sourceDataUrl) {
+      sfLocalInpaint_setError('元画像が読み込まれていません。');
+      return;
+    }
+    if (sfLiState.hasMaskStroke && !sfLocalInpaint_checkHasWhitePixels()) {
+      sfLocalInpaint_restoreMaskFromSnapshot(false);
+    }
+    if (!sfLiState.hasMaskStroke || !sfLocalInpaint_checkHasWhitePixels()) {
+      sfLocalInpaint_setError('まず対象箇所を赤いブラシで塗ってマスクを作成してください。');
+      return;
+    }
+    podBaseUrl = (typeof getRunPodPodBaseUrl === 'function') ? getRunPodPodBaseUrl() : '';
+    if (!podBaseUrl) {
+      sfLocalInpaint_setError('設定画面で RunPod Pod の ComfyUI URL（または Pod ID）を登録してください。');
+      return;
+    }
+
+    rawPrompt = (document.getElementById('sfLiPromptInput')?.value || '').trim();
+    l1 = (typeof clampLoraStrength === 'function')
+      ? clampLoraStrength(document.getElementById('sfLiLora1Input')?.value, sfLiState.lora1)
+      : sfLocalInpaint_clamp(document.getElementById('sfLiLora1Input')?.value, 0, 2.0, sfLiState.lora1, 2);
+    l2 = (typeof clampLoraStrength === 'function')
+      ? clampLoraStrength(document.getElementById('sfLiLora2Input')?.value, sfLiState.lora2)
+      : sfLocalInpaint_clamp(document.getElementById('sfLiLora2Input')?.value, 0, 2.0, sfLiState.lora2, 2);
+    denoise = sfLocalInpaint_clamp(document.getElementById('sfLiDenoiseInput')?.value, 0.30, 0.85, sfLiState.denoise || SF_LOCAL_INPAINT_DEFAULT_SETTINGS.denoise, 2);
+    guidance = sfLocalInpaint_clamp(document.getElementById('sfLiGuidanceInput')?.value, 1.0, 5.0, sfLiState.guidance, 1);
+    steps = Math.max(10, Math.min(50, Math.round(Number(document.getElementById('sfLiStepsInput')?.value) || sfLiState.steps || 28)));
+    targetSize = Number(document.getElementById('sfLiTargetSizeSelect')?.value) || sfLiState.targetSize || 1024;
+    sfLiState.lora1 = l1;
+    sfLiState.lora2 = l2;
+    sfLiState.denoise = denoise;
+    sfLiState.guidance = guidance;
+    sfLiState.steps = steps;
+    sfLiState.targetSize = targetSize;
+    sfLiState.promptText = rawPrompt;
+    sfLocalInpaint_saveSettings();
+
+    effectiveL1 = (sfLiState.lora1Enabled !== false) ? l1 : 0;
+    effectiveL2 = (sfLiState.lora2Enabled !== false) ? l2 : 0;
+    const localFlags = [effectiveL1 > 0, effectiveL2 > 0, false];
+    const effectiveL1Trig = (sfLiState.lora1Enabled !== false) && effectiveL1 > 0 && !!sfLiState.lora1Trig;
+    const effectiveL2Trig = (sfLiState.lora2Enabled !== false) && effectiveL2 > 0 && !!sfLiState.lora2Trig;
+    promptText = (typeof syncRunpodLoraTriggersToText === 'function')
+      ? syncRunpodLoraTriggersToText(rawPrompt, localFlags, effectiveL1Trig, effectiveL2Trig)
+      : rawPrompt;
+    lora1Trig = !!sfLiState.lora1Trig;
+    lora2Trig = !!sfLiState.lora2Trig;
+
+    if (!forceReroll && sfLiState.seedLocked && Number.isFinite(Number(sfLiState.seedValue))) {
+      seed = Math.floor(Number(sfLiState.seedValue));
+    } else {
+      seed = (typeof generateFreshRandomSeed === 'function')
+        ? generateFreshRandomSeed()
+        : (Math.floor(Math.random() * 9000000000) + 1000000000);
+      sfLiState.seedValue = seed;
+      const seedInp = document.getElementById('sfLiSeedInput');
+      if (seedInp) seedInp.value = String(seed);
+    }
+
+    sourceDataUrl = sfLiState.sourceDataUrl;
+    sourceType = sfLiState.sourceType || 'studio';
+    sourceScene = sfLiState.sourceScene ? { ...sfLiState.sourceScene } : null;
+    naturalWidth = sfLiState.naturalWidth || 0;
+    naturalHeight = sfLiState.naturalHeight || 0;
+    expandFactor = sfLiState.expandFactor;
+    blendPixels = sfLiState.blendPixels;
+    maskDataUrl = sfLocalInpaint_exportBinaryMaskDataUrl();
+
+    const enq = sfGenQueue_enqueue({
+      type: 'crop_stitch',
+      typeLabel: 'Crop & Stitch',
+      providerId: 'runpod',
+      providerLabel: 'RunPod',
+      summary: rawPrompt || `D:${denoise.toFixed(2)} / ${targetSize}px`,
+      snapshot: {
+        podBaseUrl, sourceDataUrl, sourceType, sourceScene, naturalWidth, naturalHeight, maskDataUrl,
+        rawPrompt, promptText, l1, l2, effectiveL1, effectiveL2, lora1Trig, lora2Trig,
+        denoise, guidance, steps, targetSize, expandFactor, blendPixels, seed
+      },
+      runFn: (job) => sfLocalInpaint_run(forceReroll, job)
+    });
+    if (enq) {
+      sfLocalInpaint_close(true);
+    }
     return;
   }
-  if (sfLiState.hasMaskStroke && !sfLocalInpaint_checkHasWhitePixels()) {
-    sfLocalInpaint_restoreMaskFromSnapshot(false);
-  }
-  if (!sfLiState.hasMaskStroke || !sfLocalInpaint_checkHasWhitePixels()) {
-    sfLocalInpaint_setError('まず対象箇所を赤いブラシで塗ってマスクを作成してください。');
-    return;
-  }
 
-  const podBaseUrl = (typeof getRunPodPodBaseUrl === 'function') ? getRunPodPodBaseUrl() : '';
-  if (!podBaseUrl) {
-    sfLocalInpaint_setError('設定画面で RunPod Pod の ComfyUI URL（または Pod ID）を登録してください。');
-    return;
-  }
+  const snap = queuedJob.snapshot;
+  podBaseUrl = snap.podBaseUrl;
+  sourceDataUrl = snap.sourceDataUrl;
+  sourceType = snap.sourceType || 'studio';
+  sourceScene = snap.sourceScene || null;
+  naturalWidth = snap.naturalWidth || 0;
+  naturalHeight = snap.naturalHeight || 0;
+  maskDataUrl = snap.maskDataUrl;
+  rawPrompt = snap.rawPrompt;
+  promptText = snap.promptText;
+  l1 = snap.l1;
+  l2 = snap.l2;
+  effectiveL1 = snap.effectiveL1;
+  effectiveL2 = snap.effectiveL2;
+  lora1Trig = snap.lora1Trig;
+  lora2Trig = snap.lora2Trig;
+  denoise = snap.denoise;
+  guidance = snap.guidance;
+  steps = snap.steps;
+  targetSize = snap.targetSize;
+  expandFactor = snap.expandFactor;
+  blendPixels = snap.blendPixels;
+  seed = snap.seed;
 
-  const rawPrompt = (document.getElementById('sfLiPromptInput')?.value || '').trim();
-  const l1 = (typeof clampLoraStrength === 'function')
-    ? clampLoraStrength(document.getElementById('sfLiLora1Input')?.value, sfLiState.lora1)
-    : sfLocalInpaint_clamp(document.getElementById('sfLiLora1Input')?.value, 0, 2.0, sfLiState.lora1, 2);
-  const l2 = (typeof clampLoraStrength === 'function')
-    ? clampLoraStrength(document.getElementById('sfLiLora2Input')?.value, sfLiState.lora2)
-    : sfLocalInpaint_clamp(document.getElementById('sfLiLora2Input')?.value, 0, 2.0, sfLiState.lora2, 2);
-  const denoise = sfLocalInpaint_clamp(document.getElementById('sfLiDenoiseInput')?.value, 0.30, 0.85, sfLiState.denoise || SF_LOCAL_INPAINT_DEFAULT_SETTINGS.denoise, 2);
-  const guidance = sfLocalInpaint_clamp(document.getElementById('sfLiGuidanceInput')?.value, 1.0, 5.0, sfLiState.guidance, 1);
-  const steps = Math.max(10, Math.min(50, Math.round(Number(document.getElementById('sfLiStepsInput')?.value) || sfLiState.steps || 28)));
-  const targetSize = Number(document.getElementById('sfLiTargetSizeSelect')?.value) || sfLiState.targetSize || 1024;
-  sfLiState.lora1 = l1;
-  sfLiState.lora2 = l2;
-  sfLiState.denoise = denoise;
-  sfLiState.guidance = guidance;
-  sfLiState.steps = steps;
-  sfLiState.targetSize = targetSize;
-  sfLiState.promptText = rawPrompt;
-  sfLocalInpaint_saveSettings();
-
-  // Master ON/OFF switch enforcement: OFF bypasses LoRA node AND blocks trigger injection (including aidmaNSFWunlock)
-  const effectiveL1 = (sfLiState.lora1Enabled !== false) ? l1 : 0;
-  const effectiveL2 = (sfLiState.lora2Enabled !== false) ? l2 : 0;
-  const localFlags = [effectiveL1 > 0, effectiveL2 > 0, false];
-  const effectiveL1Trig = (sfLiState.lora1Enabled !== false) && effectiveL1 > 0 && !!sfLiState.lora1Trig;
-  const effectiveL2Trig = (sfLiState.lora2Enabled !== false) && effectiveL2 > 0 && !!sfLiState.lora2Trig;
-  const promptText = (typeof syncRunpodLoraTriggersToText === 'function')
-    ? syncRunpodLoraTriggersToText(rawPrompt, localFlags, effectiveL1Trig, effectiveL2Trig)
-    : rawPrompt;
-
-  let seed;
-  if (!forceReroll && sfLiState.seedLocked && Number.isFinite(Number(sfLiState.seedValue))) {
-    seed = Math.floor(Number(sfLiState.seedValue));
-  } else {
-    seed = (typeof generateFreshRandomSeed === 'function')
-      ? generateFreshRandomSeed()
-      : (Math.floor(Math.random() * 9000000000) + 1000000000);
-    sfLiState.seedValue = seed;
-    const seedInp = document.getElementById('sfLiSeedInput');
-    if (seedInp) seedInp.value = String(seed);
-  }
-
-  const ac = new AbortController();
+  const loading = document.getElementById('studioLoading');
+  const loadingText = document.getElementById('studioLoadingText');
+  const ac = queuedJob.abortController || new AbortController();
   sfLiState.abortController = ac;
-  sfLocalInpaint_setBusyUI(true);
+  appState.singleGenAbortController = ac;
+  setBusyState(true, null, 'Crop & Stitch中…');
+  if (loading && sourceType === 'studio') loading.classList.add('active');
+  updateSingleGenCancelButtonUI(true);
+
+  const reportCsStatus = (m) => {
+    if (loadingText) loadingText.textContent = `[Crop & Stitch] ${m}`;
+  };
 
   try {
-    sfLocalInpaint_setStatus('RunPod ComfyUI の Crop & Stitch ノードを確認中…', true);
+    reportCsStatus('RunPod ComfyUI の Crop & Stitch ノードを確認中…');
     const caps = await sfLocalInpaint_detectCropStitchCaps(podBaseUrl, ac.signal);
     if (!caps || !caps.supported) {
       throw new Error('RunPod側に ComfyUI-Inpaint-CropAndStitch が未導入です（ComfyUI Manager等から ComfyUI-Inpaint-CropAndStitch をインストールして再起動してください）。');
     }
 
-    sfLocalInpaint_setStatus('元画像と2値白黒マスクを RunPod へアップロード中…', true);
+    reportCsStatus('元画像と2値白黒マスクを RunPod へアップロード中…');
     const ts = Date.now();
-    const maskDataUrl = sfLocalInpaint_exportBinaryMaskDataUrl();
     const [srcRef, maskRef] = await Promise.all([
-      uploadImageToRunPodComfy(podBaseUrl, sfLiState.sourceDataUrl, `sceneflow_li_src_${ts}.png`, ac.signal),
+      uploadImageToRunPodComfy(podBaseUrl, sourceDataUrl, `sceneflow_li_src_${ts}.png`, ac.signal),
       uploadImageToRunPodComfy(podBaseUrl, maskDataUrl, `sceneflow_li_mask_${ts}.png`, ac.signal)
     ]);
 
@@ -67619,13 +68197,13 @@ async function sfLocalInpaint_run(forceReroll = false) {
       denoise,
       lora1Strength: effectiveL1,
       lora2Strength: effectiveL2,
-      expandFactor: sfLiState.expandFactor,
-      blendPixels: sfLiState.blendPixels,
+      expandFactor,
+      blendPixels,
       targetSize,
       caps
     });
 
-    sfLocalInpaint_setStatus(`Crop & Stitch 2パス実行中（${caps.cropClass} / ${targetSize}px / D:${denoise.toFixed(2)}）…`, true);
+    reportCsStatus(`Crop & Stitch 2パス実行中（${caps.cropClass} / ${targetSize}px / D:${denoise.toFixed(2)}）…`);
     const outDataUrl = await executeComfyWorkflowAndFetchImage({
       podBaseUrl,
       workflow,
@@ -67634,57 +68212,86 @@ async function sfLocalInpaint_run(forceReroll = false) {
       pollIntervalMs: 1500,
       statusLabel: `Crop & Stitch 生成中（D:${denoise.toFixed(2)} / Seed:${seed}）`,
       fetchStatusLabel: '貼り戻し画像を取得中…',
-      onStatus: (m) => sfLocalInpaint_setStatus(m, true),
+      onStatus: reportCsStatus,
       signal: ac.signal,
       viewTimeoutMs: 60000,
       errorPrefix: 'Crop & Stitch エラー',
       cancelMessage: 'Crop & Stitch をキャンセルしました。'
     });
 
-    sfLiState.resultDataUrl = outDataUrl;
-    sfLiState.resultPromptSent = promptText;
-    sfLiState.resultSaved = false;
-    sfLiState.showingBefore = false;
-    sfLiState.resultGenParams = buildRunpodGenParamsSnapshot({
+    const outImg = await loadImage(outDataUrl);
+    const outW = outImg.naturalWidth || outImg.width || naturalWidth || 0;
+    const outH = outImg.naturalHeight || outImg.height || naturalHeight || 0;
+    const nowTs = Date.now();
+    const csGenParams = buildRunpodGenParamsSnapshot({
       steps,
       guidance,
       denoise,
       loras: [l1, l2, 0],
-      lora1AutoTrigger: !!sfLiState.lora1Trig,
-      lora2AutoTrigger: !!sfLiState.lora2Trig,
+      lora1AutoTrigger: !!lora1Trig,
+      lora2AutoTrigger: !!lora2Trig,
       pulidMode: 'off',
       pulidActive: false,
       seed,
-      width: sfLiState.naturalWidth || 0,
-      height: sfLiState.naturalHeight || 0,
+      width: outW,
+      height: outH,
       actionType: 'Crop & Stitch'
     });
 
-    const resSec = document.getElementById('sfLiResultSection');
-    if (resSec) resSec.style.display = 'block';
-    sfLocalInpaint_renderCompareImage(false);
-    const metaEl = document.getElementById('sfLiResultMeta');
-    if (metaEl) {
-      metaEl.textContent = `D:${denoise.toFixed(2)} / G:${guidance.toFixed(1)} / ${steps}step / LoRA ${l1.toFixed(2)}・${l2.toFixed(2)}・OFF / トリガー 1:${sfLiState.lora1Trig ? 'ON' : 'OFF'} 2:${sfLiState.lora2Trig ? 'ON' : 'OFF'} / Seed:${seed}`;
+    const baseTitle = String((sourceScene && sourceScene.title) || 'SceneFlow').replace(/\.png$/i, '');
+    const fnBase = `${baseTitle}_local_inpaint`;
+    const dlStem = `${fnBase}_${formatFilenameTimestamp(nowTs)}`;
+    const genRecord = {
+      id: 'gen_' + nowTs + '_cs_' + Math.random().toString(36).slice(2, 5),
+      dataUrl: outDataUrl,
+      isTransparent: false,
+      width: outW,
+      height: outH,
+      aspectId: (sourceScene && sourceScene.aspectId) || appState.aspectId || '1:1',
+      prompt: promptText,
+      userPrompt: rawPrompt ? `Crop & Stitch: ${rawPrompt}` : 'Crop & Stitch 部分修正',
+      translatedUserPrompt: promptText,
+      negativePrompt: '',
+      seed,
+      provider: 'RunPod',
+      model: 'FLUX.1 [dev] (local-inpaint)',
+      filenameBase: fnBase,
+      downloadFilename: dlStem,
+      filename: `${dlStem}.png`,
+      genParams: csGenParams,
+      createdAt: nowTs,
+      sourceSceneId: (sourceScene && sourceScene.id) || null,
+      title: `${dlStem}.png`
+    };
+
+    if (sourceType === 'editor' && typeof loadEditorImageFromDataUrl === 'function') {
+      await loadEditorImageFromDataUrl(outDataUrl, {
+        title: `${baseTitle}_local_inpaint.png`,
+        sourceSceneId: (sourceScene && sourceScene.id) || null,
+        preserveAdjust: false
+      });
+      showToast('🎯 Crop & Stitch が完了し、画像編集タブへ反映しました');
+    } else {
+      sfGenQueue_recordStudioResult(genRecord, {
+        toastMsg: '🎯 Crop & Stitch が完了しました（履歴に追加）'
+      });
     }
-    const saveBtn = document.getElementById('sfLiSaveGalleryBtn');
-    if (saveBtn) {
-      saveBtn.disabled = false;
-      saveBtn.textContent = '💾 ギャラリーへ保存';
-    }
-    sfLocalInpaint_setStatus('Crop & Stitch が完了しました（顔・上半身・背景は保持されています）', true);
-    if (typeof showToast === 'function') showToast('🎯 Crop & Stitch が完了しました');
   } catch (err) {
     if (err && (err.name === 'AbortError' || err.isUserCancelled)) {
-      sfLocalInpaint_setStatus('Crop & Stitch をキャンセルしました。', true);
+      showToast('Crop & Stitch を中止しました');
+    } else if (sfGenQueue_hasWaitingJobs()) {
+      sfGenQueue_recordNonBlockingError('Crop & Stitch', err);
     } else {
       console.error('Local Inpaint error:', err);
-      sfLocalInpaint_setError(sfLocalInpaint_formatComfyError(err));
-      sfLocalInpaint_setStatus('', false);
+      showToast('Crop & Stitch エラー: ' + sfLocalInpaint_formatComfyError(err), true);
+      showAiErrorModal('Crop & Stitch エラー', err);
     }
   } finally {
-    sfLiState.abortController = null;
-    sfLocalInpaint_setBusyUI(false);
+    if (sfLiState.abortController === ac) sfLiState.abortController = null;
+    if (appState.singleGenAbortController === ac) appState.singleGenAbortController = null;
+    updateSingleGenCancelButtonUI(false);
+    if (loading) loading.classList.remove('active');
+    setBusyState(false);
   }
 }
 
@@ -67824,6 +68431,457 @@ if (document.readyState === 'loading') {
   sfLocalInpaint_initOnReady();
 }
 
+
+// ==================== UNIFIED SERIAL FIFO GENERATION QUEUE (CONCURRENCY = 1, MEMORY-ONLY) ====================
+const SF_GEN_QUEUE_MAX_WAITING = 5;
+const SF_GEN_QUEUE_DEBOUNCE_MS = 400;
+
+const sfGenQueue = {
+  activeJob: null,
+  waiting: [],
+  notices: [],
+  expanded: false,
+  processing: false,
+  seq: 0,
+  lastEnqueueAt: {}
+};
+
+function sfGenQueue_hasWaitingJobs() {
+  return Array.isArray(sfGenQueue.waiting) && sfGenQueue.waiting.length > 0;
+}
+
+function sfGenQueue_getActiveRunpodSnap() {
+  return (sfGenQueue.activeJob && sfGenQueue.activeJob.snapshot && sfGenQueue.activeJob.snapshot.runpodParams)
+    ? sfGenQueue.activeJob.snapshot.runpodParams
+    : null;
+}
+
+function sfGenQueue_captureRunpodSnapshot() {
+  const loras = (typeof getEffectiveRunpodLoraStrengths === 'function')
+    ? getEffectiveRunpodLoraStrengths(true)
+    : [0, 0, 0];
+  return {
+    steps: appState.runpodSteps || 25,
+    guidance: appState.runpodGuidance ?? 2.5,
+    pulidGuidance: appState.runpodPulidGuidance ?? 2.2,
+    loras: Array.isArray(loras) ? loras.slice(0, 3) : [0, 0, 0],
+    lora1TriggerEnabled: appState.runpodLora1TriggerEnabled === true,
+    lora2TriggerEnabled: appState.runpodLora2TriggerEnabled === true,
+    pulidMode: appState.runpodPulidMode || 'auto',
+    pulidWeight: appState.runpodPulidWeight ?? 0.85,
+    pulidStartAt: appState.runpodPulidStartAt ?? 0.0,
+    pulidEndAt: appState.runpodPulidEndAt ?? 1.0,
+    pulidProvider: appState.runpodPulidProvider || 'CUDA',
+    modelId: String(appState.runpodModelId || '').trim()
+  };
+}
+
+function sfGenQueue_captureStudioPromptSnapshot(pid, modelId) {
+  const activeSubj = appState.activeSubjectId
+    ? (appState.mySubjects || []).find(s => s.id === appState.activeSubjectId)
+    : null;
+  return {
+    enOverrideText: (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim(),
+    rawUserText: (document.getElementById('scenePromptInput')?.value || '').trim(),
+    rawNegText: (document.getElementById('negativePromptInput')?.value || '').trim(),
+    activeSubjectId: appState.activeSubjectId || null,
+    rawSubjText: activeSubj && activeSubj.prompt ? String(activeSubj.prompt).trim() : '',
+    pid,
+    modelId
+  };
+}
+
+async function sfGenQueue_confirmCommercialCostBeforeEnqueue({ pid, modelObj, count = 1, title = '生成の確認', overrideUnitCost = null }) {
+  if (pid === 'runpod') return true;
+  const safeCount = Math.max(1, Number(count) || 1);
+  const unitCost = (overrideUnitCost !== null && overrideUnitCost !== undefined && Number.isFinite(Number(overrideUnitCost)))
+    ? Number(overrideUnitCost)
+    : (typeof getModelUnitCost === 'function' && modelObj ? getModelUnitCost(modelObj) : 0);
+  const totalCost = unitCost * safeCount;
+  const costText = totalCost >= 0.01 ? totalCost.toFixed(2) : totalCost.toFixed(3);
+  const provName = (typeof getActiveProviderMeta === 'function' && AI_PROVIDERS[pid])
+    ? AI_PROVIDERS[pid].name
+    : String(pid || 'API');
+  const modelName = (modelObj && modelObj.name) ? modelObj.name : '';
+  const isNb3 = pid === 'gemini' && modelObj && typeof isNanoBanana3Model === 'function' && isNanoBanana3Model(modelObj.id);
+  const resNote = isNb3 ? ` [${appState.geminiImageSize || '1K'}]` : '';
+  const queueNote = sfGenQueue.processing
+    ? `\n（現在実行中のジョブがあるため、待機キュー #${sfGenQueue.waiting.length + 1} に追加されます）`
+    : '';
+  return await showInPageConfirmDialog(
+    title,
+    `[${provName}] ${modelName}${resNote} で${safeCount}枚生成しますか？（概算 $${costText}）${queueNote}`,
+    sfGenQueue.processing ? 'キューに追加' : '生成を開始'
+  );
+}
+
+async function sfGenQueue_createSnapshotPainter(binaryMaskDataUrl) {
+  const maskImg = await loadImage(binaryMaskDataUrl);
+  const baseW = maskImg.naturalWidth || maskImg.width || 1;
+  const baseH = maskImg.naturalHeight || maskImg.height || 1;
+  return {
+    hasPainted: () => Boolean(binaryMaskDataUrl),
+    exportBinaryMaskDataUrl: () => binaryMaskDataUrl,
+    exportFeatheredAlphaMaskCanvas: (featherPx = 0, targetW = null, targetH = null, cropRect = null) => {
+      const w = Math.max(1, Math.round(Number(targetW) || baseW));
+      const h = Math.max(1, Math.round(Number(targetH) || baseH));
+      const fullCanvas = document.createElement('canvas');
+      fullCanvas.width = w;
+      fullCanvas.height = h;
+      const fctx = fullCanvas.getContext('2d', { willReadFrequently: true });
+      fctx.clearRect(0, 0, w, h);
+      fctx.drawImage(maskImg, 0, 0, w, h);
+      const imgData = fctx.getImageData(0, 0, w, h);
+      const d = imgData.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const lum = d[i];
+        d[i] = 255;
+        d[i + 1] = 255;
+        d[i + 2] = 255;
+        d[i + 3] = lum > 127 ? 255 : 0;
+      }
+      fctx.putImageData(imgData, 0, 0);
+
+      const blurR = Math.max(0, Math.min(48, Math.round(Number(featherPx) || 0)));
+      let sourceForCrop = fullCanvas;
+      let blurredCanvas = null;
+      if (blurR > 0) {
+        blurredCanvas = document.createElement('canvas');
+        blurredCanvas.width = w;
+        blurredCanvas.height = h;
+        const bctx = blurredCanvas.getContext('2d', { willReadFrequently: true });
+        bctx.clearRect(0, 0, w, h);
+        try { bctx.filter = `blur(${blurR}px)`; } catch (_) {}
+        bctx.drawImage(fullCanvas, 0, 0, w, h);
+        try { bctx.filter = 'none'; } catch (_) {}
+        releaseCanvas(fullCanvas);
+        sourceForCrop = blurredCanvas;
+      }
+
+      if (cropRect && cropRect.w > 0 && cropRect.h > 0) {
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = cropRect.w;
+        outCanvas.height = cropRect.h;
+        const octx = outCanvas.getContext('2d', { willReadFrequently: true });
+        octx.clearRect(0, 0, cropRect.w, cropRect.h);
+        octx.drawImage(sourceForCrop, cropRect.x, cropRect.y, cropRect.w, cropRect.h, 0, 0, cropRect.w, cropRect.h);
+        releaseCanvas(sourceForCrop);
+        return outCanvas;
+      }
+      return sourceForCrop;
+    },
+    release: () => {
+      try { maskImg.src = ''; } catch (_) {}
+    }
+  };
+}
+
+function sfGenQueue_isSafeToUpdateStudioPreview() {
+  const studioView = document.getElementById('view-studio');
+  if (studioView && !studioView.classList.contains('active')) return false;
+  const openModal = document.querySelector('.modal-overlay.open, .sf-li-modal.open, .sf-inpaint-fs-modal.open, #tweakComposeModal.open, #inpaintModal.open, #hybridUpscaleModal.open, #sfLocalInpaintModal.open');
+  if (openModal) return false;
+  return true;
+}
+
+function sfGenQueue_recordStudioResult(genRecord, options = {}) {
+  if (!genRecord) return;
+  appState.sessionHistory.unshift(genRecord);
+  if (appState.sessionHistory.length > 12) appState.sessionHistory.length = 12;
+
+  const canUpdatePreview = sfGenQueue_isSafeToUpdateStudioPreview();
+  if (canUpdatePreview) {
+    appState.currentResult = genRecord;
+    appState.previewTab = 'single';
+    if (typeof autoSuggestSaveCategory === 'function') autoSuggestSaveCategory();
+    if (typeof renderStudioPreviewStage === 'function') renderStudioPreviewStage();
+    if (typeof updateStudioPreviewTabsUI === 'function') updateStudioPreviewTabsUI();
+    if (typeof renderSessionHistory === 'function') renderSessionHistory();
+    if (typeof updateStudioButtons === 'function') updateStudioButtons();
+    if (typeof saveStudioDraftNow === 'function') saveStudioDraftNow();
+    if (!options.silentToast && options.toastMsg) {
+      showToast(options.toastMsg);
+    }
+  } else {
+    if (!appState.currentResult) {
+      appState.currentResult = genRecord;
+    }
+    if (typeof renderSessionHistory === 'function') renderSessionHistory();
+    if (typeof updateStudioButtons === 'function') updateStudioButtons();
+    if (typeof saveStudioDraftNow === 'function') saveStudioDraftNow();
+    if (!options.silentToast) {
+      showToast(options.toastMsg || '✅ バックグラウンド生成が完了しました（履歴に追加）');
+    }
+  }
+}
+
+function sfGenQueue_recordNonBlockingError(jobLabel, err) {
+  const msg = (err && err.message) ? err.message : String(err || '通信失敗');
+  sfGenQueue.notices.unshift({
+    id: 'err_' + Date.now(),
+    label: jobLabel,
+    message: msg
+  });
+  if (sfGenQueue.notices.length > 2) sfGenQueue.notices.length = 2;
+  showToast(`⚠️ ${jobLabel}が失敗（次の待機ジョブを続行します）: ${msg}`, true);
+  sfGenQueue_renderUI();
+}
+
+function sfGenQueue_releaseJobMemory(job) {
+  if (!job) return;
+  try {
+    if (job.snapshot && typeof job.snapshot === 'object') {
+      const s = job.snapshot;
+      s.sourceImageDataUrl = null;
+      s.sourceDataUrl = null;
+      s.maskDataUrl = null;
+      s.secondaryRef = null;
+      if (s.sourceResult && typeof s.sourceResult === 'object') s.sourceResult.dataUrl = null;
+      if (s.src && typeof s.src === 'object') {
+        s.src.dataUrl = null;
+        s.src.ref1 = null;
+        s.src.ref2 = null;
+      }
+      if (s.refBundle && typeof s.refBundle === 'object') {
+        s.refBundle.ref1 = null;
+        s.refBundle.ref2 = null;
+      }
+      if (s.draftRefBundle && typeof s.draftRefBundle === 'object') {
+        s.draftRefBundle.ref1 = null;
+        s.draftRefBundle.ref2 = null;
+      }
+    }
+    job.snapshot = null;
+    job.runFn = null;
+    job.abortController = null;
+  } catch (_) {}
+}
+
+function sfGenQueue_enqueue(jobSpec) {
+  const now = Date.now();
+  const key = String(jobSpec.type || 'gen');
+  if (sfGenQueue.lastEnqueueAt[key] && (now - sfGenQueue.lastEnqueueAt[key]) < SF_GEN_QUEUE_DEBOUNCE_MS) {
+    return null;
+  }
+  if (sfGenQueue.waiting.length >= SF_GEN_QUEUE_MAX_WAITING) {
+    showToast(`待機キューが上限（${SF_GEN_QUEUE_MAX_WAITING}件）です`, true);
+    return null;
+  }
+  sfGenQueue.lastEnqueueAt[key] = now;
+  const job = {
+    id: 'qjob_' + (++sfGenQueue.seq) + '_' + now,
+    type: key,
+    typeLabel: jobSpec.typeLabel || '生成',
+    providerId: jobSpec.providerId || '',
+    providerLabel: jobSpec.providerLabel || '',
+    summary: String(jobSpec.summary || '').trim().slice(0, 48),
+    progressLabel: '',
+    snapshot: jobSpec.snapshot || {},
+    runFn: jobSpec.runFn,
+    abortController: null,
+    cancelled: false,
+    createdAt: now
+  };
+  sfGenQueue.waiting.push(job);
+  if (sfGenQueue.processing) {
+    showToast(`📋 キューに追加しました（待機 #${sfGenQueue.waiting.length}）`);
+    sfGenQueue_renderUI();
+  } else {
+    sfGenQueue_processNext();
+  }
+  return job;
+}
+
+async function sfGenQueue_processNext() {
+  if (sfGenQueue.processing) return;
+  sfGenQueue.processing = true;
+  try {
+    while (sfGenQueue.waiting.length > 0) {
+      const job = sfGenQueue.waiting.shift();
+      if (!job || job.cancelled || typeof job.runFn !== 'function') {
+        sfGenQueue_releaseJobMemory(job);
+        continue;
+      }
+      job.abortController = new AbortController();
+      sfGenQueue.activeJob = job;
+      sfGenQueue_renderUI();
+      try {
+        await job.runFn(job);
+      } catch (err) {
+        console.error('sfGenQueue job uncaught error:', err);
+      } finally {
+        sfGenQueue_releaseJobMemory(job);
+        sfGenQueue.activeJob = null;
+        sfGenQueue_renderUI();
+      }
+    }
+  } finally {
+    sfGenQueue.processing = false;
+    sfGenQueue.activeJob = null;
+    appState.singleGenAbortController = null;
+    if (typeof updateSingleGenCancelButtonUI === 'function') updateSingleGenCancelButtonUI(false);
+    const loading = document.getElementById('studioLoading');
+    if (loading) loading.classList.remove('active');
+    setBusyState(false);
+    sfGenQueue_renderUI();
+  }
+}
+
+function sfGenQueue_cancelWaitingJob(jobId) {
+  const idx = sfGenQueue.waiting.findIndex(j => j && j.id === jobId);
+  if (idx === -1) return;
+  const [removed] = sfGenQueue.waiting.splice(idx, 1);
+  if (removed) {
+    removed.cancelled = true;
+    sfGenQueue_releaseJobMemory(removed);
+  }
+  showToast('待機中のジョブを取り消しました');
+  sfGenQueue_renderUI();
+  if (typeof commitStudioLayoutAfterDomUpdate === 'function') {
+    commitStudioLayoutAfterDomUpdate(document.getElementById('studioQueueWrap'));
+  }
+}
+
+function sfGenQueue_cancelAllWaiting() {
+  if (!sfGenQueue.waiting.length) return;
+  const count = sfGenQueue.waiting.length;
+  while (sfGenQueue.waiting.length > 0) {
+    const j = sfGenQueue.waiting.pop();
+    if (j) {
+      j.cancelled = true;
+      sfGenQueue_releaseJobMemory(j);
+    }
+  }
+  showToast(`待機中のジョブ ${count}件をすべて取り消しました`);
+  sfGenQueue_renderUI();
+  if (typeof commitStudioLayoutAfterDomUpdate === 'function') {
+    commitStudioLayoutAfterDomUpdate(document.getElementById('studioQueueWrap'));
+  }
+}
+
+function sfGenQueue_dismissNotices() {
+  sfGenQueue.notices.length = 0;
+  sfGenQueue_renderUI();
+  if (typeof commitStudioLayoutAfterDomUpdate === 'function') {
+    commitStudioLayoutAfterDomUpdate(document.getElementById('studioQueueWrap'));
+  }
+}
+
+function sfGenQueue_togglePanel() {
+  sfGenQueue.expanded = !sfGenQueue.expanded;
+  sfGenQueue_renderUI();
+  if (typeof commitStudioLayoutAfterDomUpdate === 'function') {
+    commitStudioLayoutAfterDomUpdate(document.getElementById('studioQueueWrap'));
+  }
+}
+
+function sfGenQueue_renderUI() {
+  const wrap = document.getElementById('studioQueueWrap');
+  const bar = document.getElementById('studioQueueBar');
+  const barText = document.getElementById('studioQueueBarText');
+  const chevron = document.getElementById('studioQueueBarChevron');
+  const panel = document.getElementById('studioQueuePanel');
+  if (!wrap || !bar || !barText || !panel) return;
+
+  const hasActive = !!sfGenQueue.activeJob;
+  const waitCount = sfGenQueue.waiting.length;
+  const noticeCount = sfGenQueue.notices.length;
+  const shouldShow = (waitCount > 0) || (noticeCount > 0);
+  const wasVisible = wrap.classList.contains('visible');
+
+  if (!shouldShow) {
+    wrap.classList.remove('visible');
+    panel.style.display = 'none';
+    sfGenQueue.expanded = false;
+    bar.setAttribute('aria-expanded', 'false');
+    if (wasVisible && typeof commitStudioLayoutAfterDomUpdate === 'function') {
+      commitStudioLayoutAfterDomUpdate(wrap);
+    }
+    return;
+  }
+
+  wrap.classList.add('visible');
+  if (waitCount > 0) {
+    barText.textContent = `📋 キュー：実行中 ${hasActive ? 1 : 0} / 待機 ${waitCount}（タップで一覧）`;
+  } else {
+    barText.textContent = `⚠️ キュー通知：エラー ${noticeCount}件（タップで確認）`;
+  }
+  if (chevron) chevron.textContent = sfGenQueue.expanded ? '▲' : '▼';
+  bar.setAttribute('aria-expanded', sfGenQueue.expanded ? 'true' : 'false');
+
+  if (!sfGenQueue.expanded) {
+    panel.style.display = 'none';
+    if (!wasVisible && typeof commitStudioLayoutAfterDomUpdate === 'function') {
+      commitStudioLayoutAfterDomUpdate(wrap);
+    }
+    return;
+  }
+
+  const rows = [];
+  if (sfGenQueue.activeJob) {
+    const aj = sfGenQueue.activeJob;
+    const statusTitle = aj.progressLabel || aj.typeLabel;
+    rows.push(
+      `<div class="sf-queue-item is-active">` +
+        `<div class="sf-queue-item-main">` +
+          `<div class="sf-queue-item-top">` +
+            `<span class="sf-queue-badge">実行中</span>` +
+            `<span class="sf-queue-item-title">${escapeHtml(statusTitle)}${aj.providerLabel ? ` [${escapeHtml(aj.providerLabel)}]` : ''}</span>` +
+          `</div>` +
+          `<div class="sf-queue-item-sub">${escapeHtml(aj.summary || '実行中…')}</div>` +
+        `</div>` +
+      `</div>`
+    );
+  }
+  sfGenQueue.waiting.forEach((wj, idx) => {
+    rows.push(
+      `<div class="sf-queue-item">` +
+        `<div class="sf-queue-item-main">` +
+          `<div class="sf-queue-item-top">` +
+            `<span class="sf-queue-badge is-waiting">#${idx + 1}</span>` +
+            `<span class="sf-queue-item-title">${escapeHtml(wj.typeLabel)}${wj.providerLabel ? ` [${escapeHtml(wj.providerLabel)}]` : ''}</span>` +
+          `</div>` +
+          `<div class="sf-queue-item-sub">${escapeHtml(wj.summary || '待機中')}</div>` +
+        `</div>` +
+        `<button type="button" class="sf-queue-cancel-btn" onclick="sfGenQueue_cancelWaitingJob('${escapeHtml(wj.id)}')" aria-label="待機ジョブを取消">×</button>` +
+      `</div>`
+    );
+  });
+  sfGenQueue.notices.forEach((n) => {
+    rows.push(
+      `<div class="sf-queue-item">` +
+        `<div class="sf-queue-item-main">` +
+          `<div class="sf-queue-item-top">` +
+            `<span class="sf-queue-badge is-error">失敗</span>` +
+            `<span class="sf-queue-item-title">${escapeHtml(n.label)}</span>` +
+          `</div>` +
+          `<div class="sf-queue-item-sub">${escapeHtml(n.message)}</div>` +
+        `</div>` +
+      `</div>`
+    );
+  });
+
+  let footerHtml = '';
+  if (waitCount > 0) {
+    footerHtml =
+      `<div class="sf-queue-footer">` +
+        `<span class="sf-queue-hint">実行中の中止はプレビュー上の「× 生成を中止」を使用</span>` +
+        `<button type="button" class="sf-queue-clear-btn" onclick="sfGenQueue_cancelAllWaiting()">待機をすべて取消</button>` +
+      `</div>`;
+  } else if (noticeCount > 0) {
+    footerHtml =
+      `<div class="sf-queue-footer">` +
+        `<span class="sf-queue-hint">直近のキューエラー通知</span>` +
+        `<button type="button" class="sf-queue-clear-btn" onclick="sfGenQueue_dismissNotices()">通知を閉じる</button>` +
+      `</div>`;
+  }
+
+  panel.innerHTML = `<div class="sf-queue-list">${rows.join('')}</div>${footerHtml}`;
+  panel.style.display = 'block';
+  if (!wasVisible && typeof commitStudioLayoutAfterDomUpdate === 'function') {
+    commitStudioLayoutAfterDomUpdate(wrap);
+  }
+}
 </script>
 </body>
 </html>
