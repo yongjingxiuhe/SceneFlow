@@ -15080,10 +15080,10 @@ button.runpod-lora1-trig-status {
               <div class="btn-grid-2" style="gap:6px;">
                 <button type="button" id="setRef2StudioBtn" class="btn btn-outline" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="useCurrentStudioAsStyleRef()" disabled>🎨 画風にセット</button>
                 <button type="button" id="setRefStudioBtn" class="btn btn-outline" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="useCurrentStudioAsSubjectRef()" disabled>👤 キャラ固定にセット</button>
-                <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
                 <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="sendCurrentToStampFlow()" disabled>StampFlowへ送る</button>
                 <button type="button" id="sendMotionFlowBtn" class="btn btn-secondary" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="sendCurrentToMotionFlow()" disabled title="MotionFlowへ送って動画化">🎬 MotionFlow</button>
-                <button type="button" id="nb3Layer_openFromStudioBtn" class="btn btn-outline nb3Layer_launchBtn" style="padding:7px 4px; font-size:0.7rem; min-height:36px; white-space:nowrap;" onclick="nb3Layer_openModal('studio')" disabled title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
+                <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" style="grid-column: 1 / -1; padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
+                <button type="button" id="nb3Layer_openFromStudioBtn" class="btn btn-outline nb3Layer_launchBtn" style="grid-column: 1 / -1; padding:7px 8px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="nb3Layer_openModal('studio')" disabled title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
               </div>
             </div>
           </div>
@@ -15986,10 +15986,11 @@ button.runpod-lora1-trig-status {
               <button type="button" id="editorSetRefBtn" class="btn btn-outline" onclick="useEditorImageAsRef()" disabled>👤 キャラ固定に反映</button>
               <button type="button" id="editorRefineExportBtn" class="btn btn-accent" onclick="openRefinePanelFromEditor()" disabled title="現在の編集後画像を1K〜8K（異プロバイダ含む）で高解像度清書">★ 高解像度清書</button>
               <button type="button" id="editorUpscaleExportBtn" class="btn btn-accent upscale-launch-btn" onclick="openHybridUpscaleModal('editor')" disabled title="現在の現像調整を反映した状態で統一アップスケールを開く">⬆ アップスケール</button>
-              <button type="button" id="editorInpaintExportBtn" class="btn btn-accent" onclick="openEditorInpaint()" disabled style="grid-column: 1 / -1;" title="NB3マスク限定修正 / Crop &amp; Stitch / 全体1パス修正から選択">🖌 部分修正</button>
+              <button type="button" id="editorInpaintExportBtn" class="btn btn-accent" onclick="openEditorInpaint()" disabled title="NB3マスク限定修正 / Crop &amp; Stitch / 全体1パス修正から選択">🖌 部分修正</button>
               <button type="button" id="editorImg2PromptBtn" class="btn btn-accent" onclick="analyzeImageToPrompt('editor')" disabled>🔍 プロンプト作成</button>
               <button type="button" id="editorSendStampFlowBtn" class="btn btn-secondary" onclick="sendEditorToStampFlow()" disabled>StampFlowへ送る</button>
-              <button type="button" id="nb3Layer_openFromEditorBtn" class="btn btn-outline nb3Layer_launchBtn" onclick="nb3Layer_openModal('editor')" title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
+              <button type="button" id="editorSendMotionFlowBtn" class="btn btn-secondary" onclick="sendEditorToMotionFlow()" disabled title="MotionFlowへ送って動画化">🎬 MotionFlow</button>
+              <button type="button" id="nb3Layer_openFromEditorBtn" class="btn btn-outline nb3Layer_launchBtn" style="grid-column: 1 / -1;" onclick="nb3Layer_openModal('editor')" title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
             </div>
           </div>
         </div>
@@ -16591,7 +16592,7 @@ button.runpod-lora1-trig-status {
       <button type="button" class="btn btn-secondary" onclick="detailAction('use_subject_ref')">👤 キャラ固定にセット</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('add_mychar')" style="grid-column: 1 / -1;">👤 マイキャラに追加</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('send_stampflow')">StampFlowへ送る</button>
-      <button type="button" id="detailSendMotionFlowBtn" class="btn btn-secondary" onclick="detailAction('send_motionflow')" title="MotionFlowへ送って動画化">🎬 動画化</button>
+      <button type="button" id="detailSendMotionFlowBtn" class="btn btn-secondary" onclick="detailAction('send_motionflow')" title="MotionFlowへ送って動画化">🎬 MotionFlow</button>
       <button type="button" class="btn btn-outline" onclick="detailAction('copy')">コピー</button>
       <button type="button" class="btn btn-outline" onclick="detailAction('share')">OS共有</button>
       <button type="button" class="btn btn-outline" onclick="detailAction('png')">PNG保存</button>
@@ -20581,7 +20582,7 @@ async function sendCurrentToStampFlow() {
   }
 }
 // ==================== MOTIONFLOW BRIDGE (flow_bridge_db v1) ====================
-const MOTIONFLOW_BASE_URL = "https://yongjingxiuhe.github.io/motionflow/";
+const MOTIONFLOW_BASE_URL = "https://yongjingxiuhe.github.io/MotionFlow/";
 function openMotionFlowBridgeDB() {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open("flow_bridge_db", 1);
@@ -31276,7 +31277,7 @@ function updateEditorButtons() {
   const has = !!(appState.editorResult && appState.editorResult.dataUrl && appState.adjustSourceImg);
   const ids = [
     'editorSaveGalleryBtn', 'editorCopyBtn', 'editorSavePngBtn', 'editorSaveJpgBtn',
-    'editorShareBtn', 'editorSetRefBtn', 'editorSetStyleRefBtn', 'editorImg2PromptBtn', 'editorSendStampFlowBtn',
+    'editorShareBtn', 'editorSetRefBtn', 'editorSetStyleRefBtn', 'editorImg2PromptBtn', 'editorSendStampFlowBtn', 'editorSendMotionFlowBtn',
     'editorOpenInpaintBtn', 'editorRefineExportBtn', 'editorUpscaleExportBtn',
     'editorInpaintExportBtn',
     'compareBeforeBtn', 'autoEnhanceEditorBtn', 'clearEditorImageBtn'
@@ -33793,6 +33794,24 @@ async function sendEditorToStampFlow() {
     await sendToStampFlow(eff.dataUrl, title);
   } catch (e) {
     showToast('送信画像の準備に失敗しました: ' + (e.message || e), true);
+  }
+}
+
+async function sendEditorToMotionFlow() {
+  const r = appState.editorResult;
+  if (!r || !r.dataUrl) { showToast('送信する画像がありません', true); return; }
+  let preWin = null;
+  try { preWin = window.open("", "_blank"); } catch (_) {}
+  try {
+    const eff = await getEffectiveEditorImage('png');
+    const src = (eff && (eff.blob || eff.dataUrl)) || r.dataUrl;
+    const myChar = typeof myChar_getSelected === 'function' ? myChar_getSelected('editor') : null;
+    const characterTag = (myChar && myChar.name) || r.characterTag || r.subjectName || (r.genParams && r.genParams.myCharName) || '';
+    const promptSummary = r.prompt || r.userPrompt || r.englishPrompt || r.title || '';
+    await sendImageToMotionFlow(src, { promptSummary, characterTag, preWin });
+  } catch (e) {
+    if (preWin && !preWin.closed) { try { preWin.close(); } catch (_) {} }
+    showToast('送信画像の準備に失敗しました: ' + (e && e.message ? e.message : e), true);
   }
 }
 
