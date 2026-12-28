@@ -15082,7 +15082,8 @@ button.runpod-lora1-trig-status {
                 <button type="button" id="setRefStudioBtn" class="btn btn-outline" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="useCurrentStudioAsSubjectRef()" disabled>👤 キャラ固定にセット</button>
                 <button type="button" id="studioImg2PromptBtn" class="btn btn-accent" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="analyzeImageToPrompt('studio')" disabled>🔍 プロンプト作成</button>
                 <button type="button" id="sendStampFlowBtn" class="btn btn-secondary" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="sendCurrentToStampFlow()" disabled>StampFlowへ送る</button>
-                <button type="button" id="nb3Layer_openFromStudioBtn" class="btn btn-outline nb3Layer_launchBtn" style="grid-column: 1 / -1; padding:7px 8px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="nb3Layer_openModal('studio')" disabled title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
+                <button type="button" id="sendMotionFlowBtn" class="btn btn-secondary" style="padding:7px 6px; font-size:0.72rem; min-height:36px; white-space:nowrap;" onclick="sendCurrentToMotionFlow()" disabled title="MotionFlowへ送って動画化">🎬 MotionFlow</button>
+                <button type="button" id="nb3Layer_openFromStudioBtn" class="btn btn-outline nb3Layer_launchBtn" style="padding:7px 4px; font-size:0.7rem; min-height:36px; white-space:nowrap;" onclick="nb3Layer_openModal('studio')" disabled title="ラスターレイヤー分解・編集可能SVG生成">🧩 レイヤー分解 / SVG化</button>
               </div>
             </div>
           </div>
@@ -16589,7 +16590,8 @@ button.runpod-lora1-trig-status {
       <button type="button" class="btn btn-secondary" onclick="detailAction('use_style_ref')">🎨 画風にセット</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('use_subject_ref')">👤 キャラ固定にセット</button>
       <button type="button" class="btn btn-secondary" onclick="detailAction('add_mychar')" style="grid-column: 1 / -1;">👤 マイキャラに追加</button>
-      <button type="button" class="btn btn-secondary" onclick="detailAction('send_stampflow')" style="grid-column: 1 / -1;">StampFlowへ送る</button>
+      <button type="button" class="btn btn-secondary" onclick="detailAction('send_stampflow')">StampFlowへ送る</button>
+      <button type="button" id="detailSendMotionFlowBtn" class="btn btn-secondary" onclick="detailAction('send_motionflow')" title="MotionFlowへ送って動画化">🎬 動画化</button>
       <button type="button" class="btn btn-outline" onclick="detailAction('copy')">コピー</button>
       <button type="button" class="btn btn-outline" onclick="detailAction('share')">OS共有</button>
       <button type="button" class="btn btn-outline" onclick="detailAction('png')">PNG保存</button>
@@ -20577,6 +20579,153 @@ async function sendCurrentToStampFlow() {
   } catch (e) {
     showToast('送信画像の準備に失敗しました: ' + (e.message || e), true);
   }
+}
+// ==================== MOTIONFLOW BRIDGE (flow_bridge_db v1) ====================
+const MOTIONFLOW_BASE_URL = "https://yongjingxiuhe.github.io/motionflow/";
+function openMotionFlowBridgeDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open("flow_bridge_db", 1);
+    req.onupgradeneeded = () => {
+      const bdb = req.result;
+      if (!bdb.objectStoreNames.contains("scene_to_motion")) bdb.createObjectStore("scene_to_motion", { keyPath: "id" });
+      if (!bdb.objectStoreNames.contains("motion_clips")) bdb.createObjectStore("motion_clips", { keyPath: "id" });
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error || new Error("flow_bridge_dbを開けませんでした"));
+    req.onblocked = () => reject(new Error("flow_bridge_dbがブロックされています"));
+  });
+}
+async function putMotionFlowBridgeRecord(record) {
+  const bdb = await openMotionFlowBridgeDB();
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const done = (err) => { if (settled) return; settled = true; try { bdb.close(); } catch (_) {} err ? reject(err) : resolve(record); };
+    try {
+      const tx = bdb.transaction("scene_to_motion", "readwrite");
+      const store = tx.objectStore("scene_to_motion");
+      store.put(record);
+      const allReq = store.getAll();
+      allReq.onsuccess = () => {
+        const rows = Array.isArray(allReq.result) ? allReq.result : [];
+        if (rows.length > 5) {
+          rows.sort((a, b) => (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0));
+          for (let i = 0; i < rows.length - 5; i++) {
+            if (rows[i] && rows[i].id && rows[i].id !== record.id) store.delete(rows[i].id);
+          }
+        }
+      };
+      tx.oncomplete = () => done(null);
+      tx.onerror = () => done(tx.error || new Error("flow_bridge_db書き込みエラー"));
+      tx.onabort = () => done(tx.error || new Error("flow_bridge_dbトランザクション中断"));
+    } catch (e) { done(e); }
+  });
+}
+async function motionFlowSourceToBlob(source) {
+  if (source instanceof Blob) return source;
+  if (typeof source === "string" && source) {
+    const res = await fetch(source);
+    if (!res.ok) throw new Error("画像データの取得に失敗しました");
+    return await res.blob();
+  }
+  if (source instanceof HTMLCanvasElement) {
+    return await new Promise((res, rej) => source.toBlob(b => (b ? res(b) : rej(new Error("Canvas変換失敗"))), "image/png"));
+  }
+  if (source instanceof HTMLImageElement) {
+    if (source.src && (source.src.startsWith("data:") || source.src.startsWith("blob:"))) {
+      const res = await fetch(source.src);
+      if (res.ok) return await res.blob();
+    }
+    const c = document.createElement("canvas");
+    try {
+      c.width = source.naturalWidth || source.width || 1;
+      c.height = source.naturalHeight || source.height || 1;
+      c.getContext("2d").drawImage(source, 0, 0);
+      return await new Promise((res, rej) => c.toBlob(b => (b ? res(b) : rej(new Error("画像変換失敗"))), "image/png"));
+    } finally { releaseCanvas(c); }
+  }
+  throw new Error("未対応の画像形式です");
+}
+async function getMotionFlowBlobDims(blob) {
+  if (typeof createImageBitmap === "function") {
+    try {
+      const bmp = await createImageBitmap(blob);
+      try { return { width: bmp.width, height: bmp.height }; } finally { try { bmp.close(); } catch (_) {} }
+    } catch (_) {}
+  }
+  const objUrl = URL.createObjectURL(blob);
+  try {
+    return await new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve({ width: img.naturalWidth || img.width || 0, height: img.naturalHeight || img.height || 0 });
+      img.onerror = () => reject(new Error("画像サイズの取得に失敗しました"));
+      img.src = objUrl;
+    });
+  } finally { URL.revokeObjectURL(objUrl); }
+}
+function calcMotionFlowAspectRatio(w, h) {
+  if (!w || !h) return "1:1";
+  const r = w / h, presets = [["9:16", 9/16], ["2:3", 2/3], ["3:4", 3/4], ["4:5", 4/5], ["1:1", 1], ["5:4", 5/4], ["4:3", 4/3], ["3:2", 3/2], ["16:9", 16/9]];
+  let best = null, bestDiff = Infinity;
+  for (const [label, val] of presets) {
+    const diff = Math.abs(r - val) / val;
+    if (diff < bestDiff) { bestDiff = diff; best = label; }
+  }
+  return bestDiff <= 0.05 ? best : `${w}:${h}`;
+}
+function showMotionFlowOpenToast(targetUrl) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.innerHTML = "";
+  el.classList.remove("error");
+  el.classList.add("has-action", "show");
+  const msgSpan = document.createElement("span");
+  msgSpan.textContent = "MotionFlowへ送信しました";
+  const link = document.createElement("a");
+  link.className = "toast-action-btn";
+  link.href = targetUrl; link.target = "_blank"; link.rel = "noopener";
+  link.style.textDecoration = "none";
+  link.textContent = "MotionFlowを開く";
+  link.addEventListener("click", () => { clearTimeout(toastTimer); el.classList.remove("show", "has-action"); });
+  el.appendChild(msgSpan); el.appendChild(link);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show", "has-action"), 8000);
+}
+async function sendImageToMotionFlow(source, meta = {}) {
+  if (!source) { showToast("送信する画像がありません", true); return false; }
+  let preWin = (meta && Object.prototype.hasOwnProperty.call(meta, "preWin")) ? meta.preWin : undefined;
+  if (preWin === undefined) { try { preWin = window.open("", "_blank"); } catch (_) { preWin = null; } }
+  try {
+    const blob = await motionFlowSourceToBlob(source);
+    const dims = await getMotionFlowBlobDims(blob);
+    const record = {
+      id: "s2m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+      imageBlob: blob, width: dims.width, height: dims.height,
+      aspectRatio: calcMotionFlowAspectRatio(dims.width, dims.height),
+      promptSummary: String((meta && meta.promptSummary) || "").replace(/\s+/g, " ").trim().slice(0, 300),
+      characterTag: String((meta && meta.characterTag) || "").replace(/\s+/g, " ").trim().slice(0, 80),
+      createdAt: Date.now()
+    };
+    await putMotionFlowBridgeRecord(record);
+    const targetUrl = `${MOTIONFLOW_BASE_URL}?bridge=${encodeURIComponent(record.id)}`;
+    let navigated = false;
+    if (preWin && !preWin.closed) { try { preWin.location.replace(targetUrl); navigated = true; } catch (_) {} }
+    if (navigated) { showToast("MotionFlowへ送信しました"); }
+    else { try { window.open(targetUrl, "_blank"); } catch (_) {} showMotionFlowOpenToast(targetUrl); }
+    return true;
+  } catch (e) {
+    if (preWin && !preWin.closed) { try { preWin.close(); } catch (_) {} }
+    showToast("MotionFlowへの送信に失敗しました: " + (e && e.message ? e.message : e), true);
+    return false;
+  }
+}
+function sendCurrentToMotionFlow() {
+  const r = appState.currentResult;
+  if (!r || !r.dataUrl) { showToast("送信する画像がありません", true); return; }
+  const myChar = typeof myChar_getSelected === "function" ? myChar_getSelected("studio") : null;
+  const activeSubj = appState.activeSubjectId && Array.isArray(appState.mySubjects) ? appState.mySubjects.find(s => s && s.id === appState.activeSubjectId) : null;
+  const characterTag = (myChar && myChar.name) || (activeSubj && activeSubj.name) || r.characterTag || r.subjectName || "";
+  const promptSummary = r.prompt || r.userPrompt || r.englishPrompt || r.title || "";
+  sendImageToMotionFlow(r.dataUrl, { promptSummary, characterTag });
 }
 
 
@@ -31110,7 +31259,7 @@ function updateStudioButtons() {
   const has = !!(appState.currentResult && appState.currentResult.dataUrl);
   const hasDrafts = !!(appState.draftGrid && appState.draftGrid.items && appState.draftGrid.items.length > 0);
   const busy = appState.isBusy;
-  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'setRef2StudioBtn', 'refineStudioBtn', 'upscaleStudioBtn', 'inpaintStudioBtn', 'studioImg2PromptBtn', 'sendStampFlowBtn', 'nb3Layer_openFromStudioBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn'];
+  const ids = ['openInEditorBtn', 'saveGalleryBtn', 'copyStudioBtn', 'savePngBtn', 'saveJpgBtn', 'shareStudioBtn', 'setRefStudioBtn', 'setRef2StudioBtn', 'refineStudioBtn', 'upscaleStudioBtn', 'inpaintStudioBtn', 'studioImg2PromptBtn', 'sendStampFlowBtn', 'sendMotionFlowBtn', 'nb3Layer_openFromStudioBtn', 'useCurrentAsRefBtn', 'useCurrentAsRef2Btn'];
   ids.forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = !has;
@@ -34304,6 +34453,20 @@ async function detailAction(act) {
   }
   const scene = appState.scenes.find(x => x.id === appState.detailSceneId);
   if (!scene) return;
+  if (act === 'send_motionflow') {
+    let preWin = null;
+    try { preWin = window.open("", "_blank"); } catch (_) {}
+    const src = (await getSceneFullBlob(scene.id)) || (await getSceneFullDataUrl(scene.id));
+    if (!src) {
+      if (preWin && !preWin.closed) { try { preWin.close(); } catch (_) {} }
+      showToast('原寸画像の読み込みに失敗しました', true);
+      return;
+    }
+    const promptSummary = scene.prompt || scene.userPrompt || scene.englishPrompt || scene.title || '';
+    const characterTag = scene.characterTag || scene.subjectName || (scene.genParams && scene.genParams.myCharName) || '';
+    if (await sendImageToMotionFlow(src, { promptSummary, characterTag, preWin })) closeDetailModal();
+    return;
+  }
   if (act === 'open_adjust') {
     await openSceneInAdjustMode(scene.id);
     return;
