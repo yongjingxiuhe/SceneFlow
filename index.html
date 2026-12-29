@@ -1605,8 +1605,32 @@
   }
   .stack-toggle-btn.off { color: var(--text-muted); }
 
-  /* Spot Chips */
+  /* Spot Chips & Skin Tone Subgroup (Zero prohibited CSS) */
   .spot-chip-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .adjust-subgroup {
+    margin-top: 6px; padding: 7px 8px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--surface-2);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .adjust-subgroup-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    margin-bottom: 2px;
+  }
+  .adjust-subgroup-title {
+    font-size: 0.71rem; font-weight: 800; color: var(--text);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .adjust-subgroup-hint {
+    font-size: 0.63rem; font-weight: 600; color: var(--text-muted);
+  }
+  .spot-toggle-row {
+    display: flex; align-items: center; gap: 6px; margin-bottom: 2px;
+  }
+  .spot-skin-toggle-btn {
+    width: 100%; justify-content: center; text-align: center;
+    padding: 6px 8px; font-size: 0.71rem; font-weight: 700;
+  }
 
   /* My Subjects Strip */
   .my-subjects-strip {
@@ -15273,6 +15297,27 @@ button.runpod-lora1-trig-status {
               <input type="range" id="adjCenterBright" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('centerBrightness', this.value)">
               <span id="adjCenterBrightVal" class="adjust-slider-val">0</span>
             </div>
+            <div class="adjust-subgroup">
+              <div class="adjust-subgroup-head">
+                <div class="adjust-subgroup-title"><span>肌トーン（全体）</span><span class="adjust-subgroup-hint">肌色領域へ自動なじみ</span></div>
+                <button type="button" class="btn btn-outline btn-xs" onclick="resetSkinToneGlobal()">戻す</button>
+              </div>
+              <div class="adjust-slider-row">
+                <label for="adjSkinBrightness">肌 明るさ</label>
+                <input type="range" id="adjSkinBrightness" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('skinBrightness', this.value)">
+                <span id="adjSkinBrightnessVal" class="adjust-slider-val">0</span>
+              </div>
+              <div class="adjust-slider-row">
+                <label for="adjSkinHue">肌 色味</label>
+                <input type="range" id="adjSkinHue" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('skinHue', this.value)">
+                <span id="adjSkinHueVal" class="adjust-slider-val">0</span>
+              </div>
+              <div class="adjust-slider-row">
+                <label for="adjSkinSaturation">肌 彩度</label>
+                <input type="range" id="adjSkinSaturation" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('skinSaturation', this.value)">
+                <span id="adjSkinSaturationVal" class="adjust-slider-val">0</span>
+              </div>
+            </div>
           </div>
           </div>
 
@@ -15358,6 +15403,9 @@ button.runpod-lora1-trig-status {
             </div>
             <div id="selectiveSpotList" class="spot-chip-row"></div>
             <div id="selectiveSpotSliders" style="display:none; flex-direction:column; gap:5px;">
+              <div class="spot-toggle-row">
+                <button type="button" id="adjSpotSkinOnlyBtn" class="btn btn-outline btn-xs spot-skin-toggle-btn" onclick="toggleSelectedSpotSkinOnly()">肌色のみに適用（スキンマスク連動）: OFF</button>
+              </div>
               <div class="adjust-slider-row">
                 <label for="adjSpotBright">明るさ</label>
                 <input type="range" id="adjSpotBright" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onSelectiveSliderInput('brightness', this.value)">
@@ -15374,9 +15422,34 @@ button.runpod-lora1-trig-status {
                 <span id="adjSpotSatVal" class="adjust-slider-val">0</span>
               </div>
               <div class="adjust-slider-row">
+                <label for="adjSpotTemp">色温度</label>
+                <input type="range" id="adjSpotTemp" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onSelectiveSliderInput('temperature', this.value)">
+                <span id="adjSpotTempVal" class="adjust-slider-val">0</span>
+              </div>
+              <div class="adjust-slider-row">
+                <label for="adjSpotTint">ティント</label>
+                <input type="range" id="adjSpotTint" class="adjust-range" min="-50" max="50" value="0" onpointerdown="onAdjustSliderStart()" oninput="onSelectiveSliderInput('tint', this.value)">
+                <span id="adjSpotTintVal" class="adjust-slider-val">0</span>
+              </div>
+              <div class="adjust-slider-row">
+                <label for="adjSpotHue">色相微調整</label>
+                <input type="range" id="adjSpotHue" class="adjust-range" min="-15" max="15" value="0" onpointerdown="onAdjustSliderStart()" oninput="onSelectiveSliderInput('hue', this.value)">
+                <span id="adjSpotHueVal" class="adjust-slider-val">0°</span>
+              </div>
+              <div class="adjust-slider-row">
                 <label for="adjSpotRadius">影響半径</label>
                 <input type="range" id="adjSpotRadius" class="adjust-range" min="10" max="60" value="28" onpointerdown="onAdjustSliderStart()" oninput="onSelectiveSliderInput('radius', this.value)">
                 <span id="adjSpotRadiusVal" class="adjust-slider-val">28%</span>
+              </div>
+              <div class="adjust-slider-row">
+                <label for="adjSpotAspect">縦横比</label>
+                <input type="range" id="adjSpotAspect" class="adjust-range" min="50" max="150" value="100" onpointerdown="onAdjustSliderStart()" oninput="onSelectiveSliderInput('aspect', this.value)">
+                <span id="adjSpotAspectVal" class="adjust-slider-val">100%</span>
+              </div>
+              <div class="adjust-slider-row">
+                <label for="adjSpotFeather">ぼかし</label>
+                <input type="range" id="adjSpotFeather" class="adjust-range" min="20" max="100" value="65" onpointerdown="onAdjustSliderStart()" oninput="onSelectiveSliderInput('feather', this.value)">
+                <span id="adjSpotFeatherVal" class="adjust-slider-val">65%</span>
               </div>
               <div style="display:flex; justify-content:flex-end;">
                 <button type="button" class="btn btn-danger btn-xs" onclick="deleteSelectedSpot()">このスポットを削除</button>
@@ -19595,17 +19668,17 @@ const SORT_OPTIONS = [
 ];
 
 const DEVELOP_PRESETS = [
-  { id: 'none',        label: 'なし（リセット）',            values: { brightness: 100, contrast: 100, saturation: 100, ambience: 0,  highlights: 0,  shadows: 0,  temperature: 0,   fade: 0,  vignette: 0,  grain: 0,  structure: 0,  sharpness: 0,  dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
-  { id: 'clear',       label: 'クリア・鮮明',               values: { brightness: 104, contrast: 112, saturation: 112, ambience: 12, highlights: -6, shadows: 10, temperature: 4,   fade: 0,  vignette: 10, grain: 0,  structure: 24, sharpness: 35, dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
-  { id: 'film35',      label: '35mmフィルム',               values: { brightness: 102, contrast: 106, saturation: 92,  ambience: 6,  highlights: -8, shadows: 8,  temperature: 10,  fade: 18, vignette: 26, grain: 32, structure: 8,  sharpness: 10, dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
-  { id: 'teal_orange', label: 'シネマ・ティール＆オレンジ', values: { brightness: 98,  contrast: 118, saturation: 114, ambience: 14, highlights: -10,shadows: 6,  temperature: -8,  fade: 10, vignette: 34, grain: 14, structure: 18, sharpness: 20, dramaStrength: 18, dramaSat: -6,  splitTone: 'teal_orange' } },
-  { id: 'mono',        label: 'モノクロ',                   values: { brightness: 102, contrast: 122, saturation: 0,   ambience: 16, highlights: -6, shadows: 10, temperature: 0,   fade: 12, vignette: 28, grain: 24, structure: 26, sharpness: 25, dramaStrength: 20, dramaSat: 0,   splitTone: '' } },
-  { id: 'pastel',      label: 'ソフト・パステル',           values: { brightness: 108, contrast: 88,  saturation: 86,  ambience: -6, highlights: 10, shadows: 18, temperature: 6,   fade: 24, vignette: 8,  grain: 6,  structure: 0,  sharpness: 0,  dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
-  { id: 'golden',      label: '暖色ゴールデン',             values: { brightness: 105, contrast: 108, saturation: 116, ambience: 10, highlights: 6,  shadows: 10, temperature: 28,  fade: 8,  vignette: 22, grain: 10, structure: 10, sharpness: 15, dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
-  { id: 'dramatic',    label: 'ドラマチック現像',           values: { brightness: 96,  contrast: 120, saturation: 94,  ambience: 26, highlights: -18,shadows: 14, temperature: -4,  fade: 4,  vignette: 36, grain: 12, structure: 36, sharpness: 22, dramaStrength: 58, dramaSat: -14, splitTone: '' } },
-  { id: 'noir',        label: 'ノワール（重厚白黒）',       values: { brightness: 96,  contrast: 134, saturation: 0,   vibrance: 0,   whites: 14,  blacks: -20, ambience: 18, highlights: -8, shadows: -6, temperature: 0,   tint: 0,  fade: 4,  vignette: 48, centerBrightness: 8,  grain: 28, structure: 34, sharpness: 26, dramaStrength: 36, dramaSat: 0,   splitTone: '' } },
-  { id: 'vintage_fade',label: 'ヴィンテージ退色',           values: { brightness: 104, contrast: 92,  saturation: 78,  vibrance: -14, whites: -8,  blacks: 12,  ambience: 4,  highlights: -10,shadows: 14, temperature: 16,  tint: 6,  fade: 34, vignette: 24, centerBrightness: 4,  grain: 26, structure: 6,  sharpness: 6,  dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
-  { id: 'neon_night',  label: 'ネオンナイト',               values: { brightness: 98,  contrast: 122, saturation: 124, vibrance: 34,  whites: 10,  blacks: -14, ambience: 16, highlights: 6,  shadows: 4,  temperature: -16, tint: 18, fade: 6,  vignette: 32, centerBrightness: 6,  grain: 12, structure: 22, sharpness: 22, dramaStrength: 24, dramaSat: 8,   splitTone: 'teal_orange' } }
+  { id: 'none',        label: 'なし（リセット）',            values: { brightness: 100, contrast: 100, saturation: 100, vibrance: 0,  whites: 0,  blacks: 0,   ambience: 0,  highlights: 0,   shadows: 0,  temperature: 0,   tint: 0,  fade: 0,  vignette: 0,  centerBrightness: 0, skinBrightness: 0, skinHue: 0, skinSaturation: 0, grain: 0,  structure: 0,  sharpness: 0,  dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
+  { id: 'clear',       label: 'クリア・鮮明',               values: { brightness: 103, contrast: 108, saturation: 106, vibrance: 10, ambience: 10, highlights: -8,  shadows: 8,  temperature: 3,   fade: 0,  vignette: 10, grain: 0,  structure: 20, sharpness: 28, dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
+  { id: 'film35',      label: '35mmフィルム',               values: { brightness: 101, contrast: 105, saturation: 92,  ambience: 6,  highlights: -10, shadows: 8,  temperature: 8,   fade: 16, vignette: 24, grain: 28, structure: 8,  sharpness: 10, dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
+  { id: 'teal_orange', label: 'シネマ・ティール＆オレンジ', values: { brightness: 99,  contrast: 112, saturation: 106, vibrance: 8,  ambience: 10, highlights: -12, shadows: 6,  temperature: -6,  fade: 8,  vignette: 30, grain: 14, structure: 16, sharpness: 18, dramaStrength: 16, dramaSat: -6,  splitTone: 'teal_orange' } },
+  { id: 'mono',        label: 'モノクロ',                   values: { brightness: 101, contrast: 116, saturation: 0,   ambience: 12, highlights: -8,  shadows: 8,  temperature: 0,   fade: 10, vignette: 26, grain: 22, structure: 22, sharpness: 22, dramaStrength: 18, dramaSat: 0,   splitTone: '' } },
+  { id: 'pastel',      label: 'ソフト・パステル',           values: { brightness: 106, contrast: 90,  saturation: 88,  ambience: -4, highlights: -6,  shadows: 14, temperature: 5,   fade: 22, vignette: 8,  grain: 6,  structure: 0,  sharpness: 0,  dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
+  { id: 'golden',      label: '暖色ゴールデン',             values: { brightness: 103, contrast: 106, saturation: 108, vibrance: 10, ambience: 8,  highlights: -6,  shadows: 8,  temperature: 20,  fade: 8,  vignette: 20, grain: 10, structure: 10, sharpness: 14, dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
+  { id: 'dramatic',    label: 'ドラマチック現像',           values: { brightness: 97,  contrast: 114, saturation: 94,  ambience: 18, highlights: -16, shadows: 12, temperature: -4,  fade: 4,  vignette: 32, grain: 12, structure: 28, sharpness: 20, dramaStrength: 45, dramaSat: -12, splitTone: '' } },
+  { id: 'noir',        label: 'ノワール（重厚白黒）',       values: { brightness: 97,  contrast: 124, saturation: 0,   vibrance: 0,  whites: 10, blacks: -16, ambience: 12, highlights: -10, shadows: -4, temperature: 0,   tint: 0,  fade: 4,  vignette: 42, centerBrightness: 6,  grain: 24, structure: 28, sharpness: 22, dramaStrength: 30, dramaSat: 0,   splitTone: '' } },
+  { id: 'vintage_fade',label: 'ヴィンテージ退色',           values: { brightness: 103, contrast: 94,  saturation: 80,  vibrance: -10, whites: -8, blacks: 10,  ambience: 4,  highlights: -10, shadows: 12, temperature: 12,  tint: 4,  fade: 30, vignette: 22, centerBrightness: 4,  grain: 24, structure: 6,  sharpness: 6,  dramaStrength: 0,  dramaSat: 0,   splitTone: '' } },
+  { id: 'neon_night',  label: 'ネオンナイト',               values: { brightness: 98,  contrast: 114, saturation: 114, vibrance: 24, whites: 8,  blacks: -12, ambience: 12, highlights: -4,  shadows: 4,  temperature: -12, tint: 14, fade: 6,  vignette: 28, centerBrightness: 6,  grain: 12, structure: 18, sharpness: 20, dramaStrength: 20, dramaSat: 6,   splitTone: 'teal_orange' } }
 ];
 
 const FRAME_STYLE_OPTIONS = [
@@ -19641,6 +19714,9 @@ function createDefaultAdjust() {
     fade: 0,
     vignette: 0,
     centerBrightness: 0,
+    skinBrightness: 0,
+    skinHue: 0,
+    skinSaturation: 0,
     structure: 0,
     sharpness: 0,
     grain: 0,
@@ -19675,6 +19751,9 @@ function normalizeAdjustState(raw) {
   const def = createDefaultAdjust();
   if (!raw || typeof raw !== 'object') return def;
   const out = { ...def, ...raw };
+  out.skinBrightness = Math.max(-50, Math.min(50, Number(out.skinBrightness) || 0));
+  out.skinHue = Math.max(-50, Math.min(50, Number(out.skinHue) || 0));
+  out.skinSaturation = Math.max(-50, Math.min(50, Number(out.skinSaturation) || 0));
   out.spots = Array.isArray(raw.spots) ? raw.spots.map(s => ({
     id: String(s.id || ('sp_' + Math.random().toString(36).slice(2, 8))),
     x: Math.max(0.02, Math.min(0.98, Number(s.x) || 0.5)),
@@ -19682,7 +19761,13 @@ function normalizeAdjustState(raw) {
     radius: Math.max(10, Math.min(60, Number(s.radius) || 28)),
     brightness: Math.max(-50, Math.min(50, Number(s.brightness) || 0)),
     contrast: Math.max(-50, Math.min(50, Number(s.contrast) || 0)),
-    saturation: Math.max(-50, Math.min(50, Number(s.saturation) || 0))
+    saturation: Math.max(-50, Math.min(50, Number(s.saturation) || 0)),
+    temperature: Math.max(-50, Math.min(50, Number(s.temperature) || 0)),
+    tint: Math.max(-50, Math.min(50, Number(s.tint) || 0)),
+    hue: Math.max(-15, Math.min(15, Number(s.hue) || 0)),
+    aspect: Math.max(50, Math.min(150, s.aspect !== undefined ? (Number(s.aspect) || 100) : 100)),
+    feather: Math.max(20, Math.min(100, s.feather !== undefined ? (Number(s.feather) || 65) : 65)),
+    skinOnly: !!s.skinOnly
   })) : [];
   out.disabledTools = (raw.disabledTools && typeof raw.disabledTools === 'object') ? { ...raw.disabledTools } : {};
   return out;
@@ -31674,7 +31759,9 @@ function isToolModified(adj, toolKey) {
       (adj.vibrance || 0) !== 0 || (adj.whites || 0) !== 0 || (adj.blacks || 0) !== 0 ||
       (adj.ambience || 0) !== 0 || (adj.highlights || 0) !== 0 || (adj.shadows || 0) !== 0 ||
       (adj.temperature || 0) !== 0 || (adj.tint || 0) !== 0 || (adj.fade || 0) !== 0 ||
-      (adj.vignette || 0) !== 0 || (adj.centerBrightness || 0) !== 0 || !!adj.splitTone;
+      (adj.vignette || 0) !== 0 || (adj.centerBrightness || 0) !== 0 ||
+      (adj.skinBrightness || 0) !== 0 || (adj.skinHue || 0) !== 0 || (adj.skinSaturation || 0) !== 0 ||
+      !!adj.splitTone;
   }
   if (toolKey === 'detail') return (adj.structure || 0) > 0 || (adj.sharpness || 0) > 0 || (adj.grain || 0) > 0;
   if (toolKey === 'drama') return (adj.dramaStrength || 0) > 0 || (adj.dramaSat || 0) !== 0;
@@ -31767,6 +31854,52 @@ function computeAdjustedGeometry(imgW, imgH, adj = appState.adjust) {
   return { rotW, rotH, cropX, cropY, cropW, cropH, slackX, slackY };
 }
 
+/* --- Precomputed sRGB <-> Linear Float32 LUTs & Continuous Skin Mask --- */
+const DEV_SRGB_TO_LIN = (() => {
+  const lut = new Float32Array(256);
+  for (let i = 0; i < 256; i++) {
+    const s = i / 255;
+    lut[i] = s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  }
+  return lut;
+})();
+
+const DEV_LIN_TO_SRGB_SIZE = 4096;
+const DEV_LIN_TO_SRGB_MAX = DEV_LIN_TO_SRGB_SIZE - 1;
+const DEV_LIN_TO_SRGB = (() => {
+  const lut = new Uint8Array(DEV_LIN_TO_SRGB_SIZE);
+  for (let i = 0; i < DEV_LIN_TO_SRGB_SIZE; i++) {
+    const l = i / DEV_LIN_TO_SRGB_MAX;
+    const s = l <= 0.0031308 ? l * 12.92 : 1.055 * Math.pow(l, 1 / 2.4) - 0.055;
+    lut[i] = Math.max(0, Math.min(255, Math.round(s * 255)));
+  }
+  return lut;
+})();
+
+function devSmoothstep(edge0, edge1, x) {
+  const t = (x - edge0) / (edge1 - edge0);
+  if (t <= 0) return 0;
+  if (t >= 1) return 1;
+  return t * t * (3 - 2 * t);
+}
+
+// Continuous soft skin weight (0.0..1.0) in YCbCr elliptical skin space.
+// Zero hard if-thresholds and zero heap allocations for smooth mobile hot-loop performance.
+function getSkinWeightLinear(rLin, gLin, bLin) {
+  const rs = DEV_LIN_TO_SRGB[rLin <= 0 ? 0 : (rLin >= 1 ? DEV_LIN_TO_SRGB_MAX : (rLin * DEV_LIN_TO_SRGB_MAX + 0.5) | 0)];
+  const gs = DEV_LIN_TO_SRGB[gLin <= 0 ? 0 : (gLin >= 1 ? DEV_LIN_TO_SRGB_MAX : (gLin * DEV_LIN_TO_SRGB_MAX + 0.5) | 0)];
+  const bs = DEV_LIN_TO_SRGB[bLin <= 0 ? 0 : (bLin >= 1 ? DEV_LIN_TO_SRGB_MAX : (bLin * DEV_LIN_TO_SRGB_MAX + 0.5) | 0)];
+  const y = 0.299 * rs + 0.587 * gs + 0.114 * bs;
+  const cb = 128 - 0.168736 * rs - 0.331264 * gs + 0.5 * bs;
+  const cr = 128 + 0.5 * rs - 0.418688 * gs - 0.081312 * bs;
+  const dCb = (cb - 108) / 14.5;
+  const dCr = (cr - 150) / 16.5;
+  const wEllipse = Math.exp(-0.55 * (dCb * dCb + dCr * dCr));
+  const wWarm = devSmoothstep(6, 20, cr - cb);
+  const wLuma = devSmoothstep(18, 52, y) * (1 - devSmoothstep(235, 253, y));
+  return wEllipse * wWarm * wLuma;
+}
+
 function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) {
   const srcW = img.naturalWidth || img.width;
   const srcH = img.naturalHeight || img.height;
@@ -31799,443 +31932,708 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
   const gradOn = isToolEnabled(adj, 'grad');
   const frameOn = isToolEnabled(adj, 'frame');
 
-  // Step 1: 90° Rotation & Flip
-  const rotCanvas = document.createElement('canvas');
-  const scaledRotW = Math.max(1, Math.round(geom.rotW * scale));
-  const scaledRotH = Math.max(1, Math.round(geom.rotH * scale));
-  rotCanvas.width = scaledRotW;
-  rotCanvas.height = scaledRotH;
-  const rctx = rotCanvas.getContext('2d');
-  rctx.imageSmoothingEnabled = true;
-  rctx.imageSmoothingQuality = 'high';
-  rctx.save();
-  rctx.translate(scaledRotW / 2, scaledRotH / 2);
-  if (cropOn && adj.rotation) rctx.rotate((adj.rotation * Math.PI) / 180);
-  if (cropOn && adj.flipX) rctx.scale(-1, 1);
-  const drawW = Math.max(1, Math.round(srcW * scale));
-  const drawH = Math.max(1, Math.round(srcH * scale));
-  rctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
-  rctx.restore();
+  let rotCanvas = null;
+  let tiltCanvas = null;
+  let outCanvas = null;
+  let framed = null;
 
-  // Step 1.5: Fine Tilt Straighten (-15°..+15°) with Inscribed Auto-Zoom (no black corners)
-  const tiltDeg = cropOn ? (Number(adj.tilt) || 0) : 0;
-  let sourceForCrop = rotCanvas;
-  if (tiltDeg !== 0) {
-    const rad = Math.abs(tiltDeg) * Math.PI / 180;
-    const sinA = Math.sin(rad);
-    const cosA = Math.cos(rad);
-    const zoom = Math.max(
-      (scaledRotW * cosA + scaledRotH * sinA) / Math.max(1, scaledRotW),
-      (scaledRotW * sinA + scaledRotH * cosA) / Math.max(1, scaledRotH)
-    );
-    const tiltCanvas = document.createElement('canvas');
-    tiltCanvas.width = scaledRotW;
-    tiltCanvas.height = scaledRotH;
-    const tctx = tiltCanvas.getContext('2d');
-    tctx.imageSmoothingEnabled = true;
-    tctx.imageSmoothingQuality = 'high';
-    tctx.save();
-    tctx.translate(scaledRotW / 2, scaledRotH / 2);
-    tctx.rotate((tiltDeg * Math.PI) / 180);
-    tctx.scale(zoom, zoom);
-    tctx.drawImage(rotCanvas, -scaledRotW / 2, -scaledRotH / 2);
-    tctx.restore();
-    sourceForCrop = tiltCanvas;
-  }
+  try {
+    // Step 1: 90° Rotation & Flip
+    rotCanvas = document.createElement('canvas');
+    const scaledRotW = Math.max(1, Math.round(geom.rotW * scale));
+    const scaledRotH = Math.max(1, Math.round(geom.rotH * scale));
+    rotCanvas.width = scaledRotW;
+    rotCanvas.height = scaledRotH;
+    const rctx = rotCanvas.getContext('2d');
+    rctx.imageSmoothingEnabled = true;
+    rctx.imageSmoothingQuality = 'high';
+    rctx.save();
+    rctx.translate(scaledRotW / 2, scaledRotH / 2);
+    if (cropOn && adj.rotation) rctx.rotate((adj.rotation * Math.PI) / 180);
+    if (cropOn && adj.flipX) rctx.scale(-1, 1);
+    const drawW = Math.max(1, Math.round(srcW * scale));
+    const drawH = Math.max(1, Math.round(srcH * scale));
+    rctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+    rctx.restore();
 
-  // Step 2: Crop + Hardware-Accelerated Base Filter
-  const outCanvas = document.createElement('canvas');
-  outCanvas.width = outW;
-  outCanvas.height = outH;
-  const ctx = outCanvas.getContext('2d', { willReadFrequently: true });
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
-  const br = tuneOn && adj.brightness !== undefined ? adj.brightness : 100;
-  const ct = tuneOn && adj.contrast !== undefined ? adj.contrast : 100;
-  const sat = tuneOn && adj.saturation !== undefined ? adj.saturation : 100;
-  ctx.filter = `brightness(${br}%) contrast(${ct}%) saturate(${sat}%)`;
-  const sx = Math.round(geom.cropX * scale);
-  const sy = Math.round(geom.cropY * scale);
-  const sw = Math.min(scaledRotW - sx, Math.max(1, Math.round(geom.cropW * scale)));
-  const sh = Math.min(scaledRotH - sy, Math.max(1, Math.round(geom.cropH * scale)));
-  ctx.drawImage(sourceForCrop, sx, sy, sw, sh, 0, 0, outW, outH);
-  ctx.filter = 'none';
+    // Step 1.5: Fine Tilt Straighten (-15°..+15°) with Inscribed Auto-Zoom (no black corners)
+    const tiltDeg = cropOn ? (Number(adj.tilt) || 0) : 0;
+    let sourceForCrop = rotCanvas;
+    if (tiltDeg !== 0) {
+      const rad = Math.abs(tiltDeg) * Math.PI / 180;
+      const sinA = Math.sin(rad);
+      const cosA = Math.cos(rad);
+      const zoom = Math.max(
+        (scaledRotW * cosA + scaledRotH * sinA) / Math.max(1, scaledRotW),
+        (scaledRotW * sinA + scaledRotH * cosA) / Math.max(1, scaledRotH)
+      );
+      tiltCanvas = document.createElement('canvas');
+      tiltCanvas.width = scaledRotW;
+      tiltCanvas.height = scaledRotH;
+      const tctx = tiltCanvas.getContext('2d');
+      tctx.imageSmoothingEnabled = true;
+      tctx.imageSmoothingQuality = 'high';
+      tctx.save();
+      tctx.translate(scaledRotW / 2, scaledRotH / 2);
+      tctx.rotate((tiltDeg * Math.PI) / 180);
+      tctx.scale(zoom, zoom);
+      tctx.drawImage(rotCanvas, -scaledRotW / 2, -scaledRotH / 2);
+      tctx.restore();
+      sourceForCrop = tiltCanvas;
+    }
 
-  // Step 3: Pixel-level Develop Pipeline
-  const vib = tuneOn ? (adj.vibrance || 0) : 0;
-  const whites = tuneOn ? (adj.whites || 0) : 0;
-  const blacks = tuneOn ? (adj.blacks || 0) : 0;
-  const amb = tuneOn ? (adj.ambience || 0) : 0;
-  const hi = tuneOn ? (adj.highlights || 0) : 0;
-  const shd = tuneOn ? (adj.shadows || 0) : 0;
-  const temp = tuneOn ? (adj.temperature || 0) : 0;
-  const tint = tuneOn ? (adj.tint || 0) : 0;
-  const fade = tuneOn ? (adj.fade || 0) : 0;
-  const splitTone = tuneOn ? (adj.splitTone || '') : '';
-  const struct = detailOn ? (adj.structure || 0) : 0;
-  const sharp = detailOn ? (adj.sharpness || 0) : 0;
-  const grain = detailOn ? (adj.grain || 0) : 0;
-  const dramaStr = dramaOn ? (adj.dramaStrength || 0) : 0;
-  const dramaSat = dramaOn ? (adj.dramaSat || 0) : 0;
-  const gExp = gradOn ? (adj.gradExposure || 0) : 0;
-  const gSat = gradOn ? (adj.gradSat || 0) : 0;
-  const gTemp = gradOn ? (adj.gradTemp || 0) : 0;
-  const hasGrad = gExp !== 0 || gSat !== 0 || gTemp !== 0;
-  const activeSpots = (selectiveOn && Array.isArray(adj.spots))
-    ? adj.spots.filter(sp => sp.brightness !== 0 || sp.contrast !== 0 || sp.saturation !== 0)
-    : [];
+    // Step 2: Crop Only (Abolished ctx.filter 8-bit pre-baking; unified into Single-Pass Linear Float32)
+    outCanvas = document.createElement('canvas');
+    outCanvas.width = outW;
+    outCanvas.height = outH;
+    const ctx = outCanvas.getContext('2d', { willReadFrequently: true });
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.filter = 'none';
+    const sx = Math.round(geom.cropX * scale);
+    const sy = Math.round(geom.cropY * scale);
+    const sw = Math.min(scaledRotW - sx, Math.max(1, Math.round(geom.cropW * scale)));
+    const sh = Math.min(scaledRotH - sy, Math.max(1, Math.round(geom.cropH * scale)));
+    ctx.drawImage(sourceForCrop, sx, sy, sw, sh, 0, 0, outW, outH);
 
-  const needsPixelPass = vib !== 0 || whites !== 0 || blacks !== 0 || amb !== 0 || hi !== 0 || shd !== 0 || temp !== 0 || tint !== 0 || fade > 0 || !!splitTone ||
-    struct > 0 || sharp > 0 || grain > 0 || dramaStr > 0 || dramaSat !== 0 || hasGrad || activeSpots.length > 0;
+    // Step 3: Single-Pass Linear Float32 Develop Pipeline
+    const br = tuneOn && adj.brightness !== undefined ? adj.brightness : 100;
+    const ct = tuneOn && adj.contrast !== undefined ? adj.contrast : 100;
+    const sat = tuneOn && adj.saturation !== undefined ? adj.saturation : 100;
+    const vib = tuneOn ? (adj.vibrance || 0) : 0;
+    const whites = tuneOn ? (adj.whites || 0) : 0;
+    const blacks = tuneOn ? (adj.blacks || 0) : 0;
+    const amb = tuneOn ? (adj.ambience || 0) : 0;
+    const hi = tuneOn ? (adj.highlights || 0) : 0;
+    const shd = tuneOn ? (adj.shadows || 0) : 0;
+    const temp = tuneOn ? (adj.temperature || 0) : 0;
+    const tint = tuneOn ? (adj.tint || 0) : 0;
+    const fade = tuneOn ? (adj.fade || 0) : 0;
+    const splitTone = tuneOn ? (adj.splitTone || '') : '';
+    const skinBr = tuneOn ? (adj.skinBrightness || 0) : 0;
+    const skinHue = tuneOn ? (adj.skinHue || 0) : 0;
+    const skinSat = tuneOn ? (adj.skinSaturation || 0) : 0;
+    const hasGlobalSkin = skinBr !== 0 || skinHue !== 0 || skinSat !== 0;
 
-  if (needsPixelPass) {
-    const imgData = ctx.getImageData(0, 0, outW, outH);
-    const d = imgData.data;
+    const struct = detailOn ? (adj.structure || 0) : 0;
+    const sharp = detailOn ? (adj.sharpness || 0) : 0;
+    const grain = detailOn ? (adj.grain || 0) : 0;
+    const dramaStr = dramaOn ? (adj.dramaStrength || 0) : 0;
+    const dramaSat = dramaOn ? (adj.dramaSat || 0) : 0;
+    const gExp = gradOn ? (adj.gradExposure || 0) : 0;
+    const gSat = gradOn ? (adj.gradSat || 0) : 0;
+    const gTemp = gradOn ? (adj.gradTemp || 0) : 0;
+    const hasGrad = gExp !== 0 || gSat !== 0 || gTemp !== 0;
+    const activeSpots = (selectiveOn && Array.isArray(adj.spots))
+      ? adj.spots.filter(sp =>
+          (sp.brightness || 0) !== 0 || (sp.contrast || 0) !== 0 || (sp.saturation || 0) !== 0 ||
+          (sp.temperature || 0) !== 0 || (sp.tint || 0) !== 0 || (sp.hue || 0) !== 0
+        )
+      : [];
 
-    // 3a. Structure (5x5 local detail) + Sharpness (3x3 unsharp mask)
-    if ((sharp > 0 || struct > 0) && outW >= 5 && outH >= 5) {
-      const copy = new Uint8ClampedArray(d);
-      const sharpAmt = (sharp / 100) * 1.15;
-      const structAmt = (struct / 100) * 0.92;
-      const rowBytes = outW * 4;
-      const r2 = rowBytes * 2;
-      for (let y = 2; y < outH - 2; y++) {
-        const rowOff = y * rowBytes;
-        for (let x = 2; x < outW - 2; x++) {
-          const idx = rowOff + x * 4;
-          for (let c = 0; c < 3; c++) {
-            const center = copy[idx + c];
-            let val = center;
-            if (sharp > 0) {
-              const blur3 = (copy[idx - rowBytes + c] + copy[idx + rowBytes + c] + copy[idx - 4 + c] + copy[idx + 4 + c]) * 0.25;
-              val += (center - blur3) * sharpAmt;
+    const hasColorPass = br !== 100 || ct !== 100 || sat !== 100 || vib !== 0 || whites !== 0 || blacks !== 0 ||
+      amb !== 0 || hi !== 0 || shd !== 0 || temp !== 0 || tint !== 0 || fade > 0 || !!splitTone ||
+      hasGlobalSkin || grain > 0 || dramaStr > 0 || dramaSat !== 0 || hasGrad || activeSpots.length > 0;
+    const hasDetailPass = (sharp > 0 || struct > 0) && outW >= 5 && outH >= 5;
+
+    if (hasColorPass || hasDetailPass) {
+      const imgData = ctx.getImageData(0, 0, outW, outH);
+      const d = imgData.data;
+
+      if (hasColorPass) {
+        // Precompute scalar parameters outside hot pixel loop
+        const expGain = br !== 100 ? Math.pow(2, ((br - 100) / 50) * 1.15) : 1;
+        const ctExp = ct !== 100 ? 1 + ((ct - 100) / 50) * 0.55 : 1;
+        const satBase = sat / 100;
+        const hasWB = temp !== 0 || tint !== 0;
+        let wbR = 1, wbG = 1, wbB = 1;
+        if (hasWB) {
+          const tN = temp / 50;
+          const tiN = tint / 50;
+          wbR = Math.pow(2, tN * 0.28 + tiN * 0.14);
+          wbG = Math.pow(2, -tiN * 0.22);
+          wbB = Math.pow(2, -tN * 0.30 + tiN * 0.14);
+          const wbNorm = 1 / (0.2126 * wbR + 0.7152 * wbG + 0.0722 * wbB);
+          wbR *= wbNorm; wbG *= wbNorm; wbB *= wbNorm;
+        }
+        const hasTone = hi !== 0 || shd !== 0 || whites !== 0 || blacks !== 0 || amb !== 0;
+        const hiNorm = hi / 50;
+        const shdNorm = shd / 50;
+        const wNorm = whites / 50;
+        const bNorm = blacks / 50;
+        const ambNorm = amb / 50;
+        const toeLiftBase = Math.max(0, shd * 0.00018 + blacks * 0.00022);
+
+        const dramaAmt = dramaStr / 100;
+        const dramaSatFactor = 1 + (dramaSat / 100) * 0.85 - dramaAmt * 0.18;
+        const fadeLift = (fade / 50) * 0.045;
+        const fadeScale = 1 - fadeLift * 0.88;
+        const grainAmp = grain * 0.36;
+        let seed = 133791;
+
+        // Precompute Linear Gradient ND
+        const gRad = ((adj.gradAngle || 0) * Math.PI) / 180;
+        const gDx = Math.sin(gRad);
+        const gDy = Math.cos(gRad);
+        const gPosNorm = ((adj.gradPos !== undefined ? adj.gradPos : 50) - 50) / 100;
+        const gHalfBand = Math.max(0.05, ((adj.gradFeather || 40) / 100) * 0.5);
+        const invOutW = 1 / Math.max(1, outW);
+        const invOutH = 1 / Math.max(1, outH);
+
+        // Precompute Selective Spots in flat typed arrays (zero per-pixel object allocation)
+        const spotCount = activeSpots.length;
+        const maxDim = Math.max(outW, outH);
+        const spPx = new Float32Array(spotCount);
+        const spPy = new Float32Array(spotCount);
+        const spInvRx = new Float32Array(spotCount);
+        const spInvRy = new Float32Array(spotCount);
+        const spInner = new Float32Array(spotCount);
+        const spInvFall = new Float32Array(spotCount);
+        const spBr = new Float32Array(spotCount);
+        const spCt = new Float32Array(spotCount);
+        const spSat = new Float32Array(spotCount);
+        const spTemp = new Float32Array(spotCount);
+        const spTint = new Float32Array(spotCount);
+        const spHueRad = new Float32Array(spotCount);
+        const spSkinOnly = new Uint8Array(spotCount);
+        for (let s = 0; s < spotCount; s++) {
+          const sp = activeSpots[s];
+          const radPx = Math.max(1, (sp.radius / 100) * maxDim);
+          const asp = Math.max(50, Math.min(150, sp.aspect !== undefined ? Number(sp.aspect) : 100)) / 100;
+          const rx = Math.max(1, radPx * asp);
+          const ry = radPx;
+          const fth = Math.max(20, Math.min(100, sp.feather !== undefined ? Number(sp.feather) : 65)) / 100;
+          const inner = 1 - fth;
+          spPx[s] = sp.x * outW;
+          spPy[s] = sp.y * outH;
+          spInvRx[s] = 1 / rx;
+          spInvRy[s] = 1 / ry;
+          spInner[s] = inner;
+          spInvFall[s] = 1 / Math.max(0.05, 1 - inner);
+          spBr[s] = (sp.brightness || 0) / 50;
+          spCt[s] = (sp.contrast || 0) / 50;
+          spSat[s] = (sp.saturation || 0) / 50;
+          spTemp[s] = (sp.temperature || 0) / 50;
+          spTint[s] = (sp.tint || 0) / 50;
+          spHueRad[s] = ((sp.hue || 0) * Math.PI) / 180;
+          spSkinOnly[s] = sp.skinOnly ? 1 : 0;
+        }
+
+        const INV_SQRT3 = 0.57735026919;
+        const ONE_THIRD = 0.33333333333;
+
+        for (let i = 0; i < d.length; i += 4) {
+          // 1. sRGB 8-bit -> Linear Float32 via LUT
+          let r = DEV_SRGB_TO_LIN[d[i]];
+          let g = DEV_SRGB_TO_LIN[d[i + 1]];
+          let b = DEV_SRGB_TO_LIN[d[i + 2]];
+
+          // 2. White Balance (Temperature & Tint: luminance-preserving Linear RGB gains)
+          if (hasWB) {
+            const y0 = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            r *= wbR; g *= wbG; b *= wbB;
+            const y1 = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            if (y1 > 1e-6) {
+              const s = y0 / y1;
+              r *= s; g *= s; b *= s;
             }
-            if (struct > 0) {
-              const blur5 = (
-                copy[idx - r2 + c] + copy[idx + r2 + c] + copy[idx - 8 + c] + copy[idx + 8 + c] +
-                copy[idx - rowBytes - 4 + c] + copy[idx - rowBytes + 4 + c] +
-                copy[idx + rowBytes - 4 + c] + copy[idx + rowBytes + 4 + c]
-              ) * 0.125;
-              val += (center - blur5) * structAmt;
+          }
+
+          // 3. Exposure-equivalent Brightness (Linear multiplier; unclamped > 1.0)
+          if (br !== 100) {
+            r *= expGain; g *= expGain; b *= expGain;
+          }
+
+          // 4. Highlights, Shadows, Whites, Blacks & C1-continuous Ambience (luminance-ratio scaling)
+          if (hasTone) {
+            const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            const yClamped = y <= 0 ? 0 : (y >= 1 ? 1 : y);
+            const pL = DEV_LIN_TO_SRGB[(yClamped * DEV_LIN_TO_SRGB_MAX + 0.5) | 0] / 255;
+            let toneEV = 0;
+            let shMask = 0;
+            let midBell = 0;
+            if (hi !== 0) {
+              toneEV += hiNorm * 0.85 * devSmoothstep(0.45, 1.0, pL);
             }
-            d[idx + c] = val < 0 ? 0 : (val > 255 ? 255 : val);
+            if (shd !== 0 || toeLiftBase > 0) {
+              shMask = 1 - devSmoothstep(0.0, 0.55, pL);
+              if (shd !== 0) toneEV += shdNorm * 1.05 * shMask;
+            }
+            if (whites !== 0) {
+              toneEV += wNorm * 0.70 * devSmoothstep(0.65, 1.0, pL);
+            }
+            if (blacks !== 0) {
+              toneEV += bNorm * 0.90 * (1 - devSmoothstep(0.0, 0.35, pL));
+            }
+            if (amb !== 0) {
+              midBell = 4 * pL * (1 - pL);
+              // C1-continuous shadow-biased midtone lift (zero discontinuity at 0.5)
+              toneEV += ambNorm * 0.28 * midBell * (1.25 - 0.5 * pL);
+            }
+            const tScale = Math.pow(2, toneEV);
+            const toe = toeLiftBase > 0 ? toeLiftBase * shMask : 0;
+            r = r * tScale + toe;
+            g = g * tScale + toe;
+            b = b * tScale + toe;
+
+            const yNew = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            // Subtle skin-protected vibrance on Ambience
+            if (amb !== 0 && midBell > 0.001) {
+              const swAmb = getSkinWeightLinear(r, g, b);
+              const ambVib = 1 + ambNorm * 0.16 * midBell * (1 - 0.65 * swAmb);
+              r = yNew + (r - yNew) * ambVib;
+              g = yNew + (g - yNew) * ambVib;
+              b = yNew + (b - yNew) * ambVib;
+              if (r < 0) r = 0; if (g < 0) g = 0; if (b < 0) b = 0;
+            }
+            // Gentle highlight saturation roll-off to prevent R-first clipping & solarization
+            if (yNew > 0.82) {
+              const desat = Math.min(0.45, (yNew - 0.82) * 0.55);
+              r += (yNew - r) * desat;
+              g += (yNew - g) * desat;
+              b += (yNew - b) * desat;
+            }
+          }
+
+          // 5. Contrast (Luminance-pivoted log S-curve around 18% mid-gray, preserving RGB ratios)
+          if (ct !== 100) {
+            const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            if (y > 1e-6) {
+              const yNew = 0.18 * Math.pow(y / 0.18, ctExp);
+              const s = yNew / y;
+              r *= s; g *= s; b *= s;
+            }
+          }
+
+          // 6. Drama (Luminance-based continuous S-curve + saturation)
+          if (dramaStr > 0 || dramaSat !== 0) {
+            let y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            if (dramaStr > 0 && y > 1e-6) {
+              const yC = y >= 1 ? 1 : y;
+              const pL = DEV_LIN_TO_SRGB[(yC * DEV_LIN_TO_SRGB_MAX + 0.5) | 0] / 255;
+              const pNew = Math.max(0, Math.min(1, pL + dramaAmt * 0.28 * (pL * (1 - pL) * (pL - 0.5) * 4)));
+              const yNew = DEV_SRGB_TO_LIN[(pNew * 255 + 0.5) | 0];
+              const s = yNew / y;
+              r *= s; g *= s; b *= s;
+              y = yNew;
+            }
+            if (dramaSatFactor !== 1) {
+              r = y + (r - y) * dramaSatFactor;
+              g = y + (g - y) * dramaSatFactor;
+              b = y + (b - y) * dramaSatFactor;
+              if (r < 0) r = 0; if (g < 0) g = 0; if (b < 0) b = 0;
+            }
+          }
+
+          // 7. Saturation & Skin-Protected Vibrance (Rec.709 Y-preserving)
+          if (sat !== 100 || vib !== 0) {
+            const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            let totalSat = satBase;
+            if (vib !== 0) {
+              const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
+              const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
+              const satNow = mx > 1e-5 ? Math.min(1, (mx - mn) / mx) : 0;
+              const skinProt = vib > 0 ? (1 - 0.68 * getSkinWeightLinear(r, g, b)) : 1;
+              totalSat *= (1 + (vib / 100) * (1 - satNow * 0.72) * skinProt * 0.95);
+            }
+            r = y + (r - y) * totalSat;
+            g = y + (g - y) * totalSat;
+            b = y + (b - y) * totalSat;
+            if (r < 0) r = 0; if (g < 0) g = 0; if (b < 0) b = 0;
+          }
+
+          // 8. Global Skin Tone Subgroup ("肌トーン（全体）": continuous skin mask)
+          if (hasGlobalSkin) {
+            const sw = getSkinWeightLinear(r, g, b);
+            if (sw > 0.001) {
+              if (skinBr !== 0) {
+                const sbGain = Math.pow(2, (skinBr / 50) * 0.48 * sw);
+                r *= sbGain; g *= sbGain; b *= sbGain;
+              }
+              if (skinHue !== 0) {
+                const hAmt = (skinHue / 50) * 0.14 * sw;
+                const y0 = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                r *= Math.pow(2, -hAmt * 0.35);
+                g *= Math.pow(2, hAmt * 0.55);
+                b *= Math.pow(2, -hAmt * 0.95);
+                const y1 = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                if (y1 > 1e-6) {
+                  const s = y0 / y1;
+                  r *= s; g *= s; b *= s;
+                }
+              }
+              if (skinSat !== 0) {
+                const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                const ss = 1 + (skinSat / 50) * 0.45 * sw;
+                r = y + (r - y) * ss;
+                g = y + (g - y) * ss;
+                b = y + (b - y) * ss;
+                if (r < 0) r = 0; if (g < 0) g = 0; if (b < 0) b = 0;
+              }
+            }
+          }
+
+          // 9. Linear Gradient ND Filter (Linear space)
+          if (hasGrad) {
+            const pIdx = i >> 2;
+            const nx = (pIdx % outW) * invOutW - 0.5;
+            const ny = ((pIdx - (pIdx % outW)) / outW) * invOutH - 0.5;
+            const proj = nx * gDx + ny * gDy;
+            const dist = (gPosNorm - proj) / gHalfBand;
+            let gw = 0;
+            if (dist >= 1) gw = 1;
+            else if (dist > -1) {
+              const u = (dist + 1) * 0.5;
+              gw = u * u * (3 - 2 * u);
+            }
+            if (gw > 0.001) {
+              if (gExp !== 0) {
+                const eg = Math.pow(2, (gExp / 50) * 1.1 * gw);
+                r *= eg; g *= eg; b *= eg;
+              }
+              if (gSat !== 0) {
+                const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                const sf = 1 + (gSat / 100) * 1.1 * gw;
+                r = y + (r - y) * sf;
+                g = y + (g - y) * sf;
+                b = y + (b - y) * sf;
+                if (r < 0) r = 0; if (g < 0) g = 0; if (b < 0) b = 0;
+              }
+              if (gTemp !== 0) {
+                const y0 = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                const gt = (gTemp / 50) * gw;
+                r *= Math.pow(2, gt * 0.28);
+                b *= Math.pow(2, -gt * 0.30);
+                const y1 = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                if (y1 > 1e-6) {
+                  const s = y0 / y1;
+                  r *= s; g *= s; b *= s;
+                }
+              }
+            }
+          }
+
+          // 10. Split-Tone (Teal & Orange in Linear space)
+          if (splitTone === 'teal_orange') {
+            const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            const yC = y <= 0 ? 0 : (y >= 1 ? 1 : y);
+            const pL = DEV_LIN_TO_SRGB[(yC * DEV_LIN_TO_SRGB_MAX + 0.5) | 0] / 255;
+            const shW = 1 - devSmoothstep(0.0, 0.52, pL);
+            const hiW = devSmoothstep(0.42, 1.0, pL);
+            r *= (1 + hiW * 0.14 - shW * 0.14);
+            g *= (1 + hiW * 0.03 + shW * 0.04);
+            b *= (1 - hiW * 0.14 + shW * 0.18);
+          }
+
+          // 11. Selective Spots (Elliptical aspect, C2 smootherstep feather, WB/Tint/Hue, Skin Mask)
+          if (spotCount > 0) {
+            const pIdx = i >> 2;
+            const px = pIdx % outW;
+            const py = (pIdx - px) / outW;
+            let cachedSw = -1;
+            for (let s = 0; s < spotCount; s++) {
+              const dx = (px - spPx[s]) * spInvRx[s];
+              const dy = (py - spPy[s]) * spInvRy[s];
+              const distSq = dx * dx + dy * dy;
+              if (distSq < 1) {
+                const dist = Math.sqrt(distSq);
+                let w = 1;
+                if (dist > spInner[s]) {
+                  const u = (1 - dist) * spInvFall[s];
+                  w = u <= 0 ? 0 : (u >= 1 ? 1 : u * u * u * (u * (u * 6 - 15) + 10));
+                }
+                if (spSkinOnly[s]) {
+                  if (cachedSw < 0) cachedSw = getSkinWeightLinear(r, g, b);
+                  w *= cachedSw;
+                }
+                if (w > 0.001) {
+                  if (spBr[s] !== 0) {
+                    const sg = Math.pow(2, spBr[s] * 0.75 * w);
+                    r *= sg; g *= sg; b *= sg;
+                  }
+                  if (spCt[s] !== 0) {
+                    const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                    if (y > 1e-6) {
+                      const yNew = 0.18 * Math.pow(y / 0.18, 1 + spCt[s] * 0.55 * w);
+                      const sc = yNew / y;
+                      r *= sc; g *= sc; b *= sc;
+                    }
+                  }
+                  if (spTemp[s] !== 0 || spTint[s] !== 0) {
+                    const y0 = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                    const tN = spTemp[s] * w;
+                    const tiN = spTint[s] * w;
+                    r *= Math.pow(2, tN * 0.28 + tiN * 0.14);
+                    g *= Math.pow(2, -tiN * 0.22);
+                    b *= Math.pow(2, -tN * 0.30 + tiN * 0.14);
+                    const y1 = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                    if (y1 > 1e-6) {
+                      const sc = y0 / y1;
+                      r *= sc; g *= sc; b *= sc;
+                    }
+                  }
+                  if (spHueRad[s] !== 0) {
+                    const y0 = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                    const ang = spHueRad[s] * w;
+                    const cosA = Math.cos(ang);
+                    const sinA = Math.sin(ang);
+                    const oneMinus = (1 - cosA) * ONE_THIRD;
+                    const s3 = sinA * INV_SQRT3;
+                    const nr = r * (cosA + oneMinus) + g * (oneMinus - s3) + b * (oneMinus + s3);
+                    const ng = r * (oneMinus + s3) + g * (cosA + oneMinus) + b * (oneMinus - s3);
+                    const nb = r * (oneMinus - s3) + g * (oneMinus + s3) + b * (cosA + oneMinus);
+                    r = nr < 0 ? 0 : nr;
+                    g = ng < 0 ? 0 : ng;
+                    b = nb < 0 ? 0 : nb;
+                    const y1 = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                    if (y1 > 1e-6) {
+                      const sc = y0 / y1;
+                      r *= sc; g *= sc; b *= sc;
+                    }
+                  }
+                  if (spSat[s] !== 0) {
+                    const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                    const sf = 1 + spSat[s] * 0.85 * w;
+                    r = y + (r - y) * sf;
+                    g = y + (g - y) * sf;
+                    b = y + (b - y) * sf;
+                    if (r < 0) r = 0; if (g < 0) g = 0; if (b < 0) b = 0;
+                  }
+                }
+              }
+            }
+          }
+
+          // 12. Fade (matte black floor lift)
+          if (fade > 0) {
+            r = fadeLift + r * fadeScale;
+            g = fadeLift + g * fadeScale;
+            b = fadeLift + b * fadeScale;
+          }
+
+          // 13. Smooth Highlight Roll-Off (C1 soft-knee above 0.86; preserves hue & prevents R-clipping)
+          if (r < 0) r = 0;
+          if (g < 0) g = 0;
+          if (b < 0) b = 0;
+          const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
+          if (maxC > 0.86) {
+            const over = maxC - 0.86;
+            const targetMax = 0.86 + 0.14 * (over / (0.14 + over));
+            const sRoll = targetMax / maxC;
+            r *= sRoll; g *= sRoll; b *= sRoll;
+            if (maxC > 1.0) {
+              const desat = Math.min(0.32, (maxC - 1.0) * 0.22);
+              r += (targetMax - r) * desat;
+              g += (targetMax - g) * desat;
+              b += (targetMax - b) * desat;
+            }
+          }
+
+          // 14. Linear Float32 -> sRGB 8-bit (single final conversion via LUT)
+          let sr = DEV_LIN_TO_SRGB[r <= 0 ? 0 : (r >= 1 ? DEV_LIN_TO_SRGB_MAX : (r * DEV_LIN_TO_SRGB_MAX + 0.5) | 0)];
+          let sg = DEV_LIN_TO_SRGB[g <= 0 ? 0 : (g >= 1 ? DEV_LIN_TO_SRGB_MAX : (g * DEV_LIN_TO_SRGB_MAX + 0.5) | 0)];
+          let sb = DEV_LIN_TO_SRGB[b <= 0 ? 0 : (b >= 1 ? DEV_LIN_TO_SRGB_MAX : (b * DEV_LIN_TO_SRGB_MAX + 0.5) | 0)];
+
+          // 15. Organic Film Grain (subtle luminance-weighted sRGB grain)
+          if (grain > 0) {
+            seed = (seed * 1664525 + 1013904223) | 0;
+            const n = (((seed >>> 16) & 0xffff) / 32768 - 1) * grainAmp;
+            sr = sr + n; sg = sg + n; sb = sb + n;
+          }
+
+          d[i]     = sr < 0 ? 0 : (sr > 255 ? 255 : sr);
+          d[i + 1] = sg < 0 ? 0 : (sg > 255 ? 255 : sg);
+          d[i + 2] = sb < 0 ? 0 : (sb > 255 ? 255 : sb);
+        }
+      }
+
+      // 3b. Luminance-only Detail (Sharpness + Structure) with resolution-ratio scaling & noise coring
+      if (hasDetailPass) {
+        const totalPx = outW * outH;
+        const yBuf = new Float32Array(totalPx);
+        for (let p = 0, i = 0; p < totalPx; p++, i += 4) {
+          yBuf[p] = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+        }
+        const resRatio = Math.max(outW, outH) / 860;
+        const step1 = Math.max(1, Math.min(4, Math.round(resRatio)));
+        const step2 = Math.max(2, Math.min(8, Math.round(resRatio * 2.1)));
+        const margin = Math.max(step1, step2);
+        const sharpAmt = (sharp / 100) * 0.95;
+        const structAmt = (struct / 100) * 0.72;
+        const coring = 2.8; // Noise coring threshold to protect smooth skin
+
+        if (outW > margin * 2 && outH > margin * 2) {
+          for (let y = margin; y < outH - margin; y++) {
+            const row = y * outW;
+            const up1 = (y - step1) * outW;
+            const dn1 = (y + step1) * outW;
+            const up2 = (y - step2) * outW;
+            const dn2 = (y + step2) * outW;
+            for (let x = margin; x < outW - margin; x++) {
+              const p = row + x;
+              const yc = yBuf[p];
+              let dy = 0;
+              if (sharp > 0) {
+                const blur1 = (yBuf[up1 + x] + yBuf[dn1 + x] + yBuf[row + x - step1] + yBuf[row + x + step1]) * 0.25;
+                const diff1 = yc - blur1;
+                const a1 = diff1 < 0 ? -diff1 : diff1;
+                if (a1 > coring) {
+                  dy += (diff1 > 0 ? (a1 - coring) : -(a1 - coring)) * sharpAmt;
+                }
+              }
+              if (struct > 0) {
+                const blur2 = (
+                  yBuf[up2 + x] + yBuf[dn2 + x] + yBuf[row + x - step2] + yBuf[row + x + step2] +
+                  yBuf[up1 + x - step1] + yBuf[up1 + x + step1] + yBuf[dn1 + x - step1] + yBuf[dn1 + x + step1]
+                ) * 0.125;
+                const diff2 = yc - blur2;
+                const a2 = diff2 < 0 ? -diff2 : diff2;
+                if (a2 > coring * 1.2) {
+                  dy += (diff2 > 0 ? (a2 - coring * 1.2) : -(a2 - coring * 1.2)) * structAmt;
+                }
+              }
+              if (dy !== 0) {
+                // Soft headroom taper near black/white to prevent halo clipping
+                const headroom = Math.min(yc, 255 - yc) / 64;
+                const damp = headroom >= 1 ? 1 : headroom;
+                const dFinal = dy * damp;
+                const idx = p << 2;
+                const nr = d[idx] + dFinal;
+                const ng = d[idx + 1] + dFinal;
+                const nb = d[idx + 2] + dFinal;
+                d[idx]     = nr < 0 ? 0 : (nr > 255 ? 255 : nr);
+                d[idx + 1] = ng < 0 ? 0 : (ng > 255 ? 255 : ng);
+                d[idx + 2] = nb < 0 ? 0 : (nb > 255 ? 255 : nb);
+              }
+            }
           }
         }
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    // Step 4: Lens Blur (Radial Focus Blur) with guaranteed blurCanvas release
+    const blurStr = blurOn ? (adj.blurStrength || 0) : 0;
+    if (blurStr > 0) {
+      let blurCanvas = null;
+      try {
+        const blurPx = Math.max(1, Math.round((blurStr / 100) * Math.max(outW, outH) * 0.018));
+        blurCanvas = document.createElement('canvas');
+        blurCanvas.width = outW;
+        blurCanvas.height = outH;
+        const bctx = blurCanvas.getContext('2d');
+        bctx.filter = `blur(${blurPx}px)`;
+        bctx.drawImage(outCanvas, 0, 0);
+        bctx.filter = 'none';
+
+        // Radial transparency hole at focus center so center stays razor sharp
+        const fx = (adj.focusX !== undefined ? adj.focusX : 0.5) * outW;
+        const fy = (adj.focusY !== undefined ? adj.focusY : 0.5) * outH;
+        const maxR = Math.hypot(Math.max(fx, outW - fx), Math.max(fy, outH - fy));
+        const trans = Math.max(10, Math.min(100, adj.blurTransition || 45)) / 100;
+        const innerR = Math.max(1, maxR * (0.14 + trans * 0.14));
+        const outerR = Math.max(innerR + 4, maxR * (0.34 + trans * 0.52));
+
+        bctx.globalCompositeOperation = 'destination-in';
+        const maskGrad = bctx.createRadialGradient(fx, fy, innerR, fx, fy, outerR);
+        maskGrad.addColorStop(0, 'rgba(0,0,0,0)');
+        maskGrad.addColorStop(1, 'rgba(0,0,0,1)');
+        bctx.fillStyle = maskGrad;
+        bctx.fillRect(0, 0, outW, outH);
+        bctx.globalCompositeOperation = 'source-over';
+
+        ctx.drawImage(blurCanvas, 0, 0);
+      } finally {
+        releaseCanvas(blurCanvas);
       }
     }
 
-    // 3b. Tone, Ambience, Highlights/Shadows, Drama, Temperature, Tint, Fade, Grain
-    const rShift = temp * 0.85 + tint * 0.34;
-    const gShift = temp * 0.16 - tint * 0.78;
-    const bShift = -temp * 0.80 + tint * 0.34;
-    const lift = fade * 1.12;
-    const fadeScale = 1 - (lift / 255) * 0.88;
-    const grainAmp = grain * 0.42;
-    const dramaAmt = dramaStr / 100;
-    const dramaSatFactor = 1 + (dramaSat / 100) * 1.1 - dramaAmt * 0.22;
-    const ambFactor = amb / 50;
-    let seed = 133791;
-
-    // Precompute spot pixel coordinates
-    const maxDim = Math.max(outW, outH);
-    const spotPre = activeSpots.map(sp => ({
-      px: sp.x * outW,
-      py: sp.y * outH,
-      radSq: Math.pow((sp.radius / 100) * maxDim, 2),
-      invRad: 1 / Math.max(1, (sp.radius / 100) * maxDim),
-      br: sp.brightness * 1.4,
-      ct: 1 + (sp.contrast / 100) * 1.1,
-      sat: 1 + (sp.saturation / 100) * 1.4
-    }));
-
-    // Precompute linear gradient ND parameters
-    const gRad = ((adj.gradAngle || 0) * Math.PI) / 180;
-    const gDx = Math.sin(gRad);
-    const gDy = Math.cos(gRad);
-    const gPosNorm = ((adj.gradPos !== undefined ? adj.gradPos : 50) - 50) / 100;
-    const gHalfBand = Math.max(0.05, ((adj.gradFeather || 40) / 100) * 0.5);
-    const invOutW = 1 / Math.max(1, outW);
-    const invOutH = 1 / Math.max(1, outH);
-
-    for (let i = 0; i < d.length; i += 4) {
-      let r = d[i];
-      let g = d[i + 1];
-      let b = d[i + 2];
-
-      // Highlights, Shadows, Whites, Blacks & Ambience
-      if (hi !== 0 || shd !== 0 || whites !== 0 || blacks !== 0 || amb !== 0) {
-        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-        let delta = 0;
-        if (hi !== 0) {
-          const hiMask = lum > 0.5 ? Math.pow((lum - 0.5) * 2, 1.35) : 0;
-          delta += hi * 1.35 * hiMask;
-        }
-        if (shd !== 0) {
-          const shMask = lum < 0.5 ? Math.pow((0.5 - lum) * 2, 1.35) : 0;
-          delta += shd * 1.35 * shMask;
-        }
-        if (whites !== 0) {
-          const wMask = lum > 0.62 ? Math.pow((lum - 0.62) / 0.38, 1.45) : 0;
-          delta += whites * 1.45 * wMask;
-        }
-        if (blacks !== 0) {
-          const bMask = lum < 0.38 ? Math.pow((0.38 - lum) / 0.38, 1.45) : 0;
-          delta += blacks * 1.45 * bMask;
-        }
-        if (amb !== 0) {
-          const midBell = 4 * lum * (1 - lum);
-          delta += ambFactor * 26 * midBell * (lum >= 0.5 ? 0.65 : -0.45);
-          // Subtle vibrance boost on ambience
-          const avg = (r + g + b) / 3;
-          const vib = 1 + ambFactor * 0.22 * midBell;
-          r = avg + (r - avg) * vib;
-          g = avg + (g - avg) * vib;
-          b = avg + (b - avg) * vib;
-        }
-        r += delta; g += delta; b += delta;
-      }
-
-      // Drama (Punchy S-curve contrast + moody saturation)
-      if (dramaStr > 0 || dramaSat !== 0) {
-        if (dramaStr > 0) {
-          const nr = Math.max(0, Math.min(1, r / 255));
-          const ng = Math.max(0, Math.min(1, g / 255));
-          const nb = Math.max(0, Math.min(1, b / 255));
-          const sc = (v) => v + dramaAmt * 0.42 * (v * (1 - v) * (v - 0.5) * 4);
-          r = sc(nr) * 255;
-          g = sc(ng) * 255;
-          b = sc(nb) * 255;
-        }
-        const gray = 0.299 * r + 0.587 * g + 0.114 * b;
-        r = gray + (r - gray) * dramaSatFactor;
-        g = gray + (g - gray) * dramaSatFactor;
-        b = gray + (b - gray) * dramaSatFactor;
-      }
-
-      // Vibrance (smart saturation: boosts muted colors more than already saturated ones)
-      if (vib !== 0) {
-        const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
-        const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
-        const satNow = mx > 0 ? (mx - mn) / 255 : 0;
-        const avg = (r + g + b) / 3;
-        const amt = (vib / 100) * (1 - satNow * 0.72) * 1.15;
-        r = avg + (r - avg) * (1 + amt);
-        g = avg + (g - avg) * (1 + amt);
-        b = avg + (b - avg) * (1 + amt);
-      }
-
-      // Linear Gradient ND Filter
-      if (hasGrad) {
-        const pIdx = i >> 2;
-        const nx = (pIdx % outW) * invOutW - 0.5;
-        const ny = ((pIdx - (pIdx % outW)) / outW) * invOutH - 0.5;
-        const proj = nx * gDx + ny * gDy;
-        // proj < gPosNorm is the affected side (for angle=0, top half has ny < 0)
-        const dist = (gPosNorm - proj) / gHalfBand;
-        let gw = 0;
-        if (dist >= 1) gw = 1;
-        else if (dist > -1) {
-          const u = (dist + 1) * 0.5;
-          gw = u * u * (3 - 2 * u);
-        }
-        if (gw > 0.001) {
-          if (gExp !== 0) {
-            const eAdd = gExp * 1.75 * gw;
-            r += eAdd; g += eAdd; b += eAdd;
-          }
-          if (gSat !== 0) {
-            const gr = 0.299 * r + 0.587 * g + 0.114 * b;
-            const sf = 1 + (gSat / 100) * 1.3 * gw;
-            r = gr + (r - gr) * sf;
-            g = gr + (g - gr) * sf;
-            b = gr + (b - gr) * sf;
-          }
-          if (gTemp !== 0) {
-            r += gTemp * 0.85 * gw;
-            g += gTemp * 0.16 * gw;
-            b -= gTemp * 0.80 * gw;
-          }
+    // Step 5: Radial Vignette & Center Brightness
+    const vig = tuneOn ? (adj.vignette || 0) : 0;
+    const cBr = tuneOn ? (adj.centerBrightness || 0) : 0;
+    if (vig > 0 || cBr !== 0) {
+      const cx = outW / 2;
+      const cy = outH / 2;
+      const outerR = Math.hypot(cx, cy);
+      if (cBr !== 0) {
+        const cGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, outerR * 0.72);
+        if (cBr > 0) {
+          const a = ((cBr / 50) * 0.34).toFixed(3);
+          cGrad.addColorStop(0, `rgba(255,255,255,${a})`);
+          cGrad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          ctx.fillStyle = cGrad;
+          ctx.fillRect(0, 0, outW, outH);
+          ctx.restore();
+        } else {
+          const a = ((Math.abs(cBr) / 50) * 0.42).toFixed(3);
+          cGrad.addColorStop(0, `rgba(0,0,0,${a})`);
+          cGrad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = cGrad;
+          ctx.fillRect(0, 0, outW, outH);
         }
       }
-
-      // Temperature & Tint
-      if (temp !== 0 || tint !== 0) {
-        r += rShift; g += gShift; b += bShift;
-      }
-
-      // Split-Tone (Teal & Orange)
-      if (splitTone === 'teal_orange') {
-        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-        const shW = Math.max(0, 1 - lum * 1.85);
-        const hiW = Math.max(0, (lum - 0.42) * 1.72);
-        r += hiW * 20 - shW * 16;
-        g += hiW * 6 + shW * 7;
-        b += -hiW * 16 + shW * 22;
-      }
-
-      // Selective Spots
-      if (spotPre.length) {
-        const pIdx = i >> 2;
-        const px = pIdx % outW;
-        const py = (pIdx - px) / outW;
-        for (let s = 0; s < spotPre.length; s++) {
-          const sp = spotPre[s];
-          const dx = px - sp.px;
-          const dy = py - sp.py;
-          const distSq = dx * dx + dy * dy;
-          if (distSq < sp.radSq) {
-            const t = 1 - Math.sqrt(distSq) * sp.invRad;
-            const w = t * t * (3 - 2 * t); // smoothstep falloff
-            if (sp.br !== 0) {
-              const bAdd = sp.br * w;
-              r += bAdd; g += bAdd; b += bAdd;
-            }
-            if (sp.ct !== 1) {
-              const cf = 1 + (sp.ct - 1) * w;
-              r = 128 + (r - 128) * cf;
-              g = 128 + (g - 128) * cf;
-              b = 128 + (b - 128) * cf;
-            }
-            if (sp.sat !== 1) {
-              const sf = 1 + (sp.sat - 1) * w;
-              const gr = 0.299 * r + 0.587 * g + 0.114 * b;
-              r = gr + (r - gr) * sf;
-              g = gr + (g - gr) * sf;
-              b = gr + (b - gr) * sf;
-            }
-          }
-        }
-      }
-
-      // Fade
-      if (fade > 0) {
-        r = lift + r * fadeScale;
-        g = lift + g * fadeScale;
-        b = lift + b * fadeScale;
-      }
-
-      // Film Grain
-      if (grain > 0) {
-        seed = (seed * 1664525 + 1013904223) | 0;
-        const n = (((seed >>> 16) & 0xffff) / 32768 - 1) * grainAmp;
-        r += n; g += n; b += n;
-      }
-
-      d[i]     = r < 0 ? 0 : (r > 255 ? 255 : r);
-      d[i + 1] = g < 0 ? 0 : (g > 255 ? 255 : g);
-      d[i + 2] = b < 0 ? 0 : (b > 255 ? 255 : b);
-    }
-
-    ctx.putImageData(imgData, 0, 0);
-  }
-
-  // Step 4: Lens Blur (Radial Focus Blur)
-  const blurStr = blurOn ? (adj.blurStrength || 0) : 0;
-  if (blurStr > 0) {
-    const blurPx = Math.max(1, Math.round((blurStr / 100) * Math.max(outW, outH) * 0.018));
-    const blurCanvas = document.createElement('canvas');
-    blurCanvas.width = outW;
-    blurCanvas.height = outH;
-    const bctx = blurCanvas.getContext('2d');
-    bctx.filter = `blur(${blurPx}px)`;
-    bctx.drawImage(outCanvas, 0, 0);
-    bctx.filter = 'none';
-
-    // Radial transparency hole at focus center so center stays razor sharp
-    const fx = (adj.focusX !== undefined ? adj.focusX : 0.5) * outW;
-    const fy = (adj.focusY !== undefined ? adj.focusY : 0.5) * outH;
-    const maxR = Math.hypot(Math.max(fx, outW - fx), Math.max(fy, outH - fy));
-    const trans = Math.max(10, Math.min(100, adj.blurTransition || 45)) / 100;
-    const innerR = Math.max(1, maxR * (0.14 + trans * 0.14));
-    const outerR = Math.max(innerR + 4, maxR * (0.34 + trans * 0.52));
-
-    bctx.globalCompositeOperation = 'destination-in';
-    const maskGrad = bctx.createRadialGradient(fx, fy, innerR, fx, fy, outerR);
-    maskGrad.addColorStop(0, 'rgba(0,0,0,0)');
-    maskGrad.addColorStop(1, 'rgba(0,0,0,1)');
-    bctx.fillStyle = maskGrad;
-    bctx.fillRect(0, 0, outW, outH);
-    bctx.globalCompositeOperation = 'source-over';
-
-    ctx.drawImage(blurCanvas, 0, 0);
-  }
-
-  // Step 5: Radial Vignette & Center Brightness
-  const vig = tuneOn ? (adj.vignette || 0) : 0;
-  const cBr = tuneOn ? (adj.centerBrightness || 0) : 0;
-  if (vig > 0 || cBr !== 0) {
-    const cx = outW / 2;
-    const cy = outH / 2;
-    const outerR = Math.hypot(cx, cy);
-    if (cBr !== 0) {
-      const cGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, outerR * 0.72);
-      if (cBr > 0) {
-        const a = ((cBr / 50) * 0.34).toFixed(3);
-        cGrad.addColorStop(0, `rgba(255,255,255,${a})`);
-        cGrad.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.save();
-        ctx.globalCompositeOperation = 'screen';
-        ctx.fillStyle = cGrad;
+      if (vig > 0) {
+        const innerR = outerR * (0.48 - (vig / 100) * 0.14);
+        const grad = ctx.createRadialGradient(cx, cy, Math.max(1, innerR), cx, cy, outerR);
+        grad.addColorStop(0, 'rgba(0,0,0,0)');
+        grad.addColorStop(0.65, `rgba(0,0,0,${((vig / 100) * 0.24).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(0,0,0,${((vig / 100) * 0.78).toFixed(3)})`);
+        ctx.fillStyle = grad;
         ctx.fillRect(0, 0, outW, outH);
-        ctx.restore();
-      } else {
-        const a = ((Math.abs(cBr) / 50) * 0.42).toFixed(3);
-        cGrad.addColorStop(0, `rgba(0,0,0,${a})`);
-        cGrad.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = cGrad;
-        ctx.fillRect(0, 0, outW, outH);
       }
     }
-    if (vig > 0) {
-      const innerR = outerR * (0.48 - (vig / 100) * 0.14);
-      const grad = ctx.createRadialGradient(cx, cy, Math.max(1, innerR), cx, cy, outerR);
-      grad.addColorStop(0, 'rgba(0,0,0,0)');
-      grad.addColorStop(0.65, `rgba(0,0,0,${((vig / 100) * 0.24).toFixed(3)})`);
-      grad.addColorStop(1, `rgba(0,0,0,${((vig / 100) * 0.78).toFixed(3)})`);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, outW, outH);
-    }
-  }
 
-  // Step 6: Frame (Border)
-  const fStyle = frameOn ? (adj.frameStyle || 'none') : 'none';
-  if (fStyle !== 'none') {
-    const fPct = Math.max(1, Math.min(20, Number(adj.frameWidth) || 6)) / 100;
-    const pad = Math.max(2, Math.round(Math.min(outW, outH) * fPct));
-    const padBottom = fStyle === 'polaroid' ? Math.round(pad * 2.8) : pad;
-    const framed = document.createElement('canvas');
-    framed.width = outW + pad * 2;
-    framed.height = outH + pad + padBottom;
-    const fctx = framed.getContext('2d');
-    fctx.fillStyle = fStyle === 'black' ? '#090b10' : '#f8fafc';
-    fctx.fillRect(0, 0, framed.width, framed.height);
-    fctx.drawImage(outCanvas, pad, pad);
-    if (fStyle === 'white' || fStyle === 'polaroid') {
-      fctx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
-      fctx.lineWidth = Math.max(1, Math.round(pad * 0.04));
-      fctx.strokeRect(pad, pad, outW, outH);
+    // Step 6: Frame (Border)
+    const fStyle = frameOn ? (adj.frameStyle || 'none') : 'none';
+    if (fStyle !== 'none') {
+      const fPct = Math.max(1, Math.min(20, Number(adj.frameWidth) || 6)) / 100;
+      const pad = Math.max(2, Math.round(Math.min(outW, outH) * fPct));
+      const padBottom = fStyle === 'polaroid' ? Math.round(pad * 2.8) : pad;
+      framed = document.createElement('canvas');
+      framed.width = outW + pad * 2;
+      framed.height = outH + pad + padBottom;
+      const fctx = framed.getContext('2d');
+      fctx.fillStyle = fStyle === 'black' ? '#090b10' : '#f8fafc';
+      fctx.fillRect(0, 0, framed.width, framed.height);
+      fctx.drawImage(outCanvas, pad, pad);
+      if (fStyle === 'white' || fStyle === 'polaroid') {
+        fctx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
+        fctx.lineWidth = Math.max(1, Math.round(pad * 0.04));
+        fctx.strokeRect(pad, pad, outW, outH);
+      }
+      releaseCanvas(outCanvas);
+      outCanvas = null;
+      const fullPad = Math.max(2, Math.round(Math.min(geom.cropW, geom.cropH) * fPct));
+      const fullPadBottom = fStyle === 'polaroid' ? Math.round(fullPad * 2.8) : fullPad;
+      const resultFramed = framed;
+      framed = null;
+      return {
+        canvas: resultFramed,
+        width: clamped ? resultFramed.width : (geom.cropW + fullPad * 2),
+        height: clamped ? resultFramed.height : (geom.cropH + fullPad + fullPadBottom),
+        clamped
+      };
     }
-    releaseCanvas(rotCanvas);
-    if (sourceForCrop !== rotCanvas) releaseCanvas(sourceForCrop);
-    releaseCanvas(outCanvas);
-    const fullPad = Math.max(2, Math.round(Math.min(geom.cropW, geom.cropH) * fPct));
-    const fullPadBottom = fStyle === 'polaroid' ? Math.round(fullPad * 2.8) : fullPad;
+
+    const resultCanvas = outCanvas;
+    outCanvas = null;
     return {
-      canvas: framed,
-      width: clamped ? framed.width : (geom.cropW + fullPad * 2),
-      height: clamped ? framed.height : (geom.cropH + fullPad + fullPadBottom),
+      canvas: resultCanvas,
+      width: clamped ? outW : geom.cropW,
+      height: clamped ? outH : geom.cropH,
       clamped
     };
+  } catch (err) {
+    releaseCanvas(outCanvas);
+    releaseCanvas(framed);
+    throw err;
+  } finally {
+    releaseCanvas(rotCanvas);
+    releaseCanvas(tiltCanvas);
   }
-
-  releaseCanvas(rotCanvas);
-  if (sourceForCrop !== rotCanvas) releaseCanvas(sourceForCrop);
-  return {
-    canvas: outCanvas,
-    width: clamped ? outW : geom.cropW,
-    height: clamped ? outH : geom.cropH,
-    clamped
-  };
 }
 
 let adjustRafId = null;
@@ -32487,15 +32885,19 @@ function renderEditorPreviewStage() {
   }
   if (!isComparing) {
     const res = renderAdjustedCanvas(img, appState.adjust, 860);
-    adjCanvas.width = res.canvas.width;
-    adjCanvas.height = res.canvas.height;
-    const actx = adjCanvas.getContext('2d');
-    actx.clearRect(0, 0, adjCanvas.width, adjCanvas.height);
-    actx.drawImage(res.canvas, 0, 0);
-    previewImg.style.display = 'none';
-    adjCanvas.style.display = 'block';
-    stage.style.aspectRatio = `${res.width} / ${res.height}`;
-    stage.classList.toggle('ratio-portrait', res.height > res.width);
+    try {
+      adjCanvas.width = res.canvas.width;
+      adjCanvas.height = res.canvas.height;
+      const actx = adjCanvas.getContext('2d');
+      actx.clearRect(0, 0, adjCanvas.width, adjCanvas.height);
+      actx.drawImage(res.canvas, 0, 0);
+      previewImg.style.display = 'none';
+      adjCanvas.style.display = 'block';
+      stage.style.aspectRatio = `${res.width} / ${res.height}`;
+      stage.classList.toggle('ratio-portrait', res.height > res.width);
+    } finally {
+      releaseCanvas(res.canvas);
+    }
   } else if (showingPreComposite) {
     previewImg.src = beforeComp.dataUrl;
     adjCanvas.style.display = 'none';
@@ -32534,6 +32936,73 @@ function renderEditorPreviewStage() {
   updateEditorExportAccSummary();
 }
 
+function computeSafeAutoEnhanceParams(hist, total, meanSat) {
+  const pct = (ratio) => {
+    const thr = total * ratio;
+    let acc = 0;
+    for (let i = 0; i < 256; i++) {
+      acc += hist[i];
+      if (acc >= thr) return i;
+    }
+    return 255;
+  };
+  const p1 = pct(0.01);
+  const p5 = pct(0.05);
+  const p50 = pct(0.50);
+  const p95 = pct(0.95);
+  const p99 = pct(0.99);
+  const dynRange = Math.max(20, p95 - p5);
+
+  // Deadband-based convergence: already well-exposed photos stay near 0
+  let targetBright = 100;
+  if (p50 < 112) {
+    targetBright = Math.round(Math.min(112, 100 + (112 - p50) * 0.18));
+  } else if (p50 > 148) {
+    targetBright = Math.round(Math.max(92, 100 - (p50 - 148) * 0.16));
+  }
+
+  let targetContrast = 100;
+  if (dynRange < 155) {
+    targetContrast = Math.round(Math.min(112, 100 + (155 - dynRange) * 0.10));
+  } else if (dynRange > 225 && p1 < 6 && p99 > 249) {
+    targetContrast = Math.round(Math.max(95, 100 - (dynRange - 225) * 0.14));
+  }
+
+  let targetHighlights = 0;
+  if (p99 > 246 && p95 > 222) {
+    targetHighlights = Math.round(Math.max(-14, -((p95 - 222) * 0.35 + (p99 - 246) * 0.5)));
+  }
+
+  let targetShadows = 0;
+  if (p5 < 24 && p50 < 118) {
+    targetShadows = Math.round(Math.min(16, (24 - p5) * 0.45 + (118 - p50) * 0.12));
+  }
+
+  let targetAmbience = 0;
+  if (dynRange < 135 && p50 < 112) {
+    targetAmbience = Math.round(Math.min(8, (135 - dynRange) * 0.12));
+  }
+
+  // Prefer skin-protected vibrance for muted photos; gently calm oversaturated ones
+  let targetSat = 100;
+  let targetVib = 0;
+  if (meanSat < 0.22) {
+    targetVib = Math.round(Math.min(18, (0.22 - meanSat) * 90));
+  } else if (meanSat > 0.55) {
+    targetSat = Math.round(Math.max(92, 100 - (meanSat - 0.55) * 32));
+  }
+
+  return {
+    brightness: targetBright,
+    contrast: targetContrast,
+    saturation: targetSat,
+    vibrance: targetVib,
+    highlights: targetHighlights,
+    shadows: targetShadows,
+    ambience: targetAmbience
+  };
+}
+
 function autoEnhanceEditorImage() {
   if (!appState.adjustSourceImg) {
     showToast('先に編集する画像を読み込んでください');
@@ -32543,59 +33012,46 @@ function autoEnhanceEditorImage() {
   let c = null;
   try {
     const img = appState.adjustSourceImg;
+    const srcW = img.naturalWidth || img.width || 160;
+    const srcH = img.naturalHeight || img.height || 160;
+    const sc = Math.min(1, 160 / Math.max(1, srcW, srcH));
+    const sw = Math.max(1, Math.round(srcW * sc));
+    const sh = Math.max(1, Math.round(srcH * sc));
     c = document.createElement('canvas');
-    c.width = 128;
-    c.height = 128;
+    c.width = sw;
+    c.height = sh;
     const ctx = c.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(img, 0, 0, 128, 128);
-    const data = ctx.getImageData(0, 0, 128, 128).data;
+    ctx.drawImage(img, 0, 0, sw, sh);
+    const data = ctx.getImageData(0, 0, sw, sh).data;
     const hist = new Uint32Array(256);
-    let lumSum = 0;
     let satSum = 0;
-    const total = 128 * 128;
+    const total = sw * sh;
     for (let i = 0; i < data.length; i += 4) {
       const r = data[i], g = data[i + 1], b = data[i + 2];
-      const lum = Math.min(255, Math.max(0, Math.round(0.299 * r + 0.587 * g + 0.114 * b)));
+      const lum = Math.min(255, Math.max(0, Math.round(0.2126 * r + 0.7152 * g + 0.0722 * b)));
       hist[lum]++;
-      lumSum += lum;
-      const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
+      const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
       satSum += mx > 0 ? (mx - mn) / mx : 0;
     }
-    const meanLum = lumSum / total;
-    const meanSat = satSum / total;
-    let acc = 0, p2 = 0, p98 = 255;
-    for (let i = 0; i < 256; i++) {
-      acc += hist[i];
-      if (acc >= total * 0.02) { p2 = i; break; }
-    }
-    acc = 0;
-    for (let i = 255; i >= 0; i--) {
-      acc += hist[i];
-      if (acc >= total * 0.02) { p98 = i; break; }
-    }
-    const dynRange = Math.max(30, p98 - p2);
+    const res = computeSafeAutoEnhanceParams(hist, total, satSum / Math.max(1, total));
 
-    // Balanced, natural auto-develop values
-    const targetBright = Math.round(Math.max(92, Math.min(116, 100 + (126 - meanLum) * 0.18)));
-    const targetContrast = Math.round(Math.max(102, Math.min(118, 104 + Math.max(0, (215 - dynRange) * 0.09))));
-    const targetSat = Math.round(Math.max(102, Math.min(118, 106 + Math.max(0, (0.38 - meanSat) * 28))));
-    const targetShadows = meanLum < 118 ? Math.round(Math.min(24, (118 - meanLum) * 0.35 + 8)) : 10;
-    const targetHighlights = p98 > 240 ? -10 : -4;
-    const targetAmbience = 12;
-
-    appState.adjust.brightness = targetBright;
-    appState.adjust.contrast = targetContrast;
-    appState.adjust.saturation = targetSat;
-    appState.adjust.shadows = targetShadows;
-    appState.adjust.highlights = targetHighlights;
-    appState.adjust.ambience = targetAmbience;
+    appState.adjust.brightness = res.brightness;
+    appState.adjust.contrast = res.contrast;
+    appState.adjust.saturation = res.saturation;
+    appState.adjust.vibrance = res.vibrance;
+    appState.adjust.shadows = res.shadows;
+    appState.adjust.highlights = res.highlights;
+    appState.adjust.ambience = res.ambience;
     appState.adjust.preset = 'custom';
     delete appState.adjust.disabledTools.tune;
 
     syncAdjustControlsUI();
     renderEditorPreviewStage();
     scheduleDraftSave(500);
-    showToast('自動補正（オート）を適用しました');
+    const isMinimal = res.brightness === 100 && res.contrast === 100 && res.saturation === 100 &&
+      res.vibrance === 0 && res.shadows === 0 && res.highlights === 0 && res.ambience === 0;
+    showToast(isMinimal ? '元画像のバランスが良好なため微調整のみにしました' : '自動補正（オート）を適用しました');
   } catch (err) {
     showToast('自動補正の計算に失敗しました');
   } finally {
@@ -32881,7 +33337,7 @@ function resetSingleTool(toolKey) {
     appState.adjust.preset = 'none';
     appState.adjust.splitTone = '';
   } else if (toolKey === 'tune') {
-    ['brightness', 'contrast', 'saturation', 'vibrance', 'whites', 'blacks', 'ambience', 'highlights', 'shadows', 'temperature', 'tint', 'fade', 'vignette', 'centerBrightness', 'splitTone'].forEach(k => { appState.adjust[k] = def[k]; });
+    ['brightness', 'contrast', 'saturation', 'vibrance', 'whites', 'blacks', 'ambience', 'highlights', 'shadows', 'temperature', 'tint', 'fade', 'vignette', 'centerBrightness', 'skinBrightness', 'skinHue', 'skinSaturation', 'splitTone'].forEach(k => { appState.adjust[k] = def[k]; });
   } else if (toolKey === 'grad') {
     ['gradAngle', 'gradPos', 'gradFeather', 'gradExposure', 'gradSat', 'gradTemp'].forEach(k => { appState.adjust[k] = def[k]; });
   } else if (toolKey === 'frame') {
@@ -32958,7 +33414,7 @@ function onAdjustSliderInput(key, rawVal) {
   const val = key === 'tilt' ? parseFloat(rawVal) : parseInt(rawVal, 10);
   if (isNaN(val)) return;
   appState.adjust[key] = val;
-  if (['brightness', 'contrast', 'saturation', 'vibrance', 'whites', 'blacks', 'ambience', 'highlights', 'shadows', 'temperature', 'tint', 'fade', 'vignette', 'centerBrightness'].includes(key)) {
+  if (['brightness', 'contrast', 'saturation', 'vibrance', 'whites', 'blacks', 'ambience', 'highlights', 'shadows', 'temperature', 'tint', 'fade', 'vignette', 'centerBrightness', 'skinBrightness', 'skinHue', 'skinSaturation'].includes(key)) {
     delete appState.adjust.disabledTools.tune;
     appState.adjust.preset = 'custom';
     appState.adjust.splitTone = '';
@@ -32980,6 +33436,17 @@ function onAdjustSliderInput(key, rawVal) {
   renderEditStackUI();
   scheduleAdjustPreviewRender();
   scheduleDraftSave(600);
+}
+
+function resetSkinToneGlobal() {
+  pushAdjustUndo();
+  appState.adjust.skinBrightness = 0;
+  appState.adjust.skinHue = 0;
+  appState.adjust.skinSaturation = 0;
+  syncAdjustControlsUI();
+  renderEditorPreviewStage();
+  scheduleDraftSave(500);
+  showToast('肌トーン（全体）をリセットしました');
 }
 
 function resetFocusCenter() {
@@ -33007,7 +33474,13 @@ function addSelectiveSpot(nx = 0.5, ny = 0.5) {
     radius: 28,
     brightness: 12,
     contrast: 0,
-    saturation: 0
+    saturation: 0,
+    temperature: 0,
+    tint: 0,
+    hue: 0,
+    aspect: 100,
+    feather: 65,
+    skinOnly: false
   });
   appState.adjust.selectedSpotId = id;
   delete appState.adjust.disabledTools.selective;
@@ -33070,17 +33543,57 @@ function renderSelectiveSpotsUI() {
   syncSelectiveSpotSliders();
 }
 
+function toggleSelectedSpotSkinOnly() {
+  const sp = (appState.adjust.spots || []).find(s => s.id === appState.adjust.selectedSpotId);
+  if (!sp) return;
+  pushAdjustUndo();
+  sp.skinOnly = !sp.skinOnly;
+  delete appState.adjust.disabledTools.selective;
+  syncSelectiveSpotSliders();
+  renderEditStackUI();
+  renderEditorPreviewStage();
+  scheduleDraftSave(500);
+}
+
 function syncSelectiveSpotSliders() {
   const sp = (appState.adjust.spots || []).find(s => s.id === appState.adjust.selectedSpotId);
   if (!sp) return;
-  document.getElementById('adjSpotBright').value = sp.brightness;
-  document.getElementById('adjSpotContrast').value = sp.contrast;
-  document.getElementById('adjSpotSat').value = sp.saturation;
-  document.getElementById('adjSpotRadius').value = sp.radius;
-  document.getElementById('adjSpotBrightVal').textContent = sp.brightness > 0 ? `+${sp.brightness}` : String(sp.brightness);
-  document.getElementById('adjSpotContrastVal').textContent = sp.contrast > 0 ? `+${sp.contrast}` : String(sp.contrast);
-  document.getElementById('adjSpotSatVal').textContent = sp.saturation > 0 ? `+${sp.saturation}` : String(sp.saturation);
-  document.getElementById('adjSpotRadiusVal').textContent = `${sp.radius}%`;
+  const fmtS = (v) => v > 0 ? `+${v}` : String(v);
+  const br = sp.brightness || 0;
+  const ct = sp.contrast || 0;
+  const sat = sp.saturation || 0;
+  const temp = sp.temperature || 0;
+  const tint = sp.tint || 0;
+  const hue = sp.hue || 0;
+  const rad = sp.radius !== undefined ? sp.radius : 28;
+  const asp = sp.aspect !== undefined ? sp.aspect : 100;
+  const fth = sp.feather !== undefined ? sp.feather : 65;
+
+  document.getElementById('adjSpotBright').value = br;
+  document.getElementById('adjSpotContrast').value = ct;
+  document.getElementById('adjSpotSat').value = sat;
+  document.getElementById('adjSpotTemp').value = temp;
+  document.getElementById('adjSpotTint').value = tint;
+  document.getElementById('adjSpotHue').value = hue;
+  document.getElementById('adjSpotRadius').value = rad;
+  document.getElementById('adjSpotAspect').value = asp;
+  document.getElementById('adjSpotFeather').value = fth;
+
+  document.getElementById('adjSpotBrightVal').textContent = fmtS(br);
+  document.getElementById('adjSpotContrastVal').textContent = fmtS(ct);
+  document.getElementById('adjSpotSatVal').textContent = fmtS(sat);
+  document.getElementById('adjSpotTempVal').textContent = fmtS(temp);
+  document.getElementById('adjSpotTintVal').textContent = fmtS(tint);
+  document.getElementById('adjSpotHueVal').textContent = `${fmtS(hue)}°`;
+  document.getElementById('adjSpotRadiusVal').textContent = `${rad}%`;
+  document.getElementById('adjSpotAspectVal').textContent = `${asp}%`;
+  document.getElementById('adjSpotFeatherVal').textContent = `${fth}%`;
+
+  const skinBtn = document.getElementById('adjSpotSkinOnlyBtn');
+  if (skinBtn) {
+    skinBtn.classList.toggle('active-toggle', !!sp.skinOnly);
+    skinBtn.textContent = `肌色のみに適用（スキンマスク連動）: ${sp.skinOnly ? 'ON' : 'OFF'}`;
+  }
 }
 
 function applyDevelopPreset(presetId) {
@@ -33277,6 +33790,9 @@ function syncAdjustSliderLabels() {
   document.getElementById('adjBlacksVal').textContent = fmtSigned(a.blacks || 0);
   document.getElementById('adjVignetteVal').textContent = `${a.vignette || 0}%`;
   document.getElementById('adjCenterBrightVal').textContent = fmtSigned(a.centerBrightness || 0);
+  document.getElementById('adjSkinBrightnessVal').textContent = fmtSigned(a.skinBrightness || 0);
+  document.getElementById('adjSkinHueVal').textContent = fmtSigned(a.skinHue || 0);
+  document.getElementById('adjSkinSaturationVal').textContent = fmtSigned(a.skinSaturation || 0);
   document.getElementById('adjGradAngleVal').textContent = `${a.gradAngle || 0}°`;
   document.getElementById('adjGradPosVal').textContent = `${a.gradPos !== undefined ? a.gradPos : 50}%`;
   document.getElementById('adjGradFeatherVal').textContent = `${a.gradFeather || 40}%`;
@@ -33313,6 +33829,9 @@ function syncAdjustControlsUI() {
   document.getElementById('adjBlacks').value = a.blacks || 0;
   document.getElementById('adjVignette').value = a.vignette || 0;
   document.getElementById('adjCenterBright').value = a.centerBrightness || 0;
+  document.getElementById('adjSkinBrightness').value = a.skinBrightness || 0;
+  document.getElementById('adjSkinHue').value = a.skinHue || 0;
+  document.getElementById('adjSkinSaturation').value = a.skinSaturation || 0;
   document.getElementById('adjGradAngle').value = a.gradAngle || 0;
   document.getElementById('adjGradPos').value = a.gradPos !== undefined ? a.gradPos : 50;
   document.getElementById('adjGradFeather').value = a.gradFeather || 40;
@@ -33500,7 +34019,13 @@ function openEditorPreviewLightbox() {
   if (!appState.editorResult) return;
   if (appState.adjustSourceImg && hasActiveAdjustments(appState.adjust) && !(appState.adjustComparing || appState.adjustHoldComparing)) {
     const rendered = renderAdjustedCanvas(appState.adjustSourceImg, appState.adjust, 1920);
-    openLightbox(rendered.canvas.toDataURL('image/png'));
+    let dataUrl = '';
+    try {
+      dataUrl = rendered.canvas.toDataURL('image/png');
+    } finally {
+      releaseCanvas(rendered.canvas);
+    }
+    openLightbox(dataUrl);
   } else {
     openLightbox(appState.editorResult.dataUrl);
   }
