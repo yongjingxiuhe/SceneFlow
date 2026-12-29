@@ -23921,7 +23921,7 @@ async function executeComfyWorkflowAndFetchImage({
   }
 }
 
-async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDataUrl = null, strength = null, myCharFaceDataUrl = null, overrideDims = null, onStatus, signal = null }) {
+async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDataUrl = null, strength = null, myCharFaceDataUrl = null, overrideDims = null, uploadCache = null, onStatus, signal = null }) {
   const podBaseUrl = getRunPodPodBaseUrl();
   if (!podBaseUrl) {
     throw new Error('設定画面で RunPod Pod の ComfyUI URL（または Pod ID）を登録してください。');
@@ -23943,8 +23943,17 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
       throw createUserCancelledError('runpod', 'ComfyUI 生成をユーザー操作により中断しました。');
     }
     if (caps.supported) {
-      if (onStatus) onStatus('顔固定の参照画像を RunPod (PuLID-Flux) へアップロード中…');
-      const faceName = await uploadImageToRunPodComfy(podBaseUrl, myCharFaceDataUrl, `sceneflow_mychar_${Date.now()}.png`, signal);
+      let faceName = (uploadCache && uploadCache.faceImageName && uploadCache.faceSource === myCharFaceDataUrl)
+        ? uploadCache.faceImageName
+        : null;
+      if (!faceName) {
+        if (onStatus) onStatus('顔固定の参照画像を RunPod (PuLID-Flux) へアップロード中…');
+        faceName = await uploadImageToRunPodComfy(podBaseUrl, myCharFaceDataUrl, `sceneflow_mychar_${Date.now()}.jpg`, { format: 'jpeg', quality: 0.92, signal });
+        if (uploadCache) {
+          uploadCache.faceImageName = faceName;
+          uploadCache.faceSource = myCharFaceDataUrl;
+        }
+      }
       if (signal && signal.aborted) {
         throw createUserCancelledError('runpod', 'ComfyUI 生成をユーザー操作により中断しました。');
       }
@@ -24011,8 +24020,17 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
     : getRunPodDimensions(aspect);
   let workflow;
   if (refImageDataUrl && typeof strength === 'number') {
-    if (onStatus) onStatus('RunPod (ComfyUI) へ元画像をアップロード中…');
-    const uploadedName = await uploadImageToRunPodComfy(podBaseUrl, refImageDataUrl, `sceneflow_tweak_${Date.now()}.png`, signal);
+    let uploadedName = (uploadCache && uploadCache.sourceImageName && uploadCache.sourceImage === refImageDataUrl)
+      ? uploadCache.sourceImageName
+      : null;
+    if (!uploadedName) {
+      if (onStatus) onStatus('RunPod (ComfyUI) へ元画像をアップロード中…');
+      uploadedName = await uploadImageToRunPodComfy(podBaseUrl, refImageDataUrl, `sceneflow_tweak_${Date.now()}.jpg`, { format: 'jpeg', quality: 0.92, signal });
+      if (uploadCache) {
+        uploadCache.sourceImageName = uploadedName;
+        uploadCache.sourceImage = refImageDataUrl;
+      }
+    }
     if (signal && signal.aborted) {
       throw createUserCancelledError('runpod', 'ComfyUI 生成をユーザー操作により中断しました。');
     }
@@ -24021,7 +24039,7 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
       width: dims.width,
       height: dims.height,
       seed,
-      steps: (_qRpSnap ? _qRpSnap.steps : appState.runpodSteps) || 25,
+      steps: (_qRpSnap ? _qRpSnap.steps : appState.runpodSteps) || 28,
       guidance: effGuid.value,
       modelId,
       loraStrengths: effectiveLoraStrengths,
@@ -24035,7 +24053,7 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
       width: dims.width,
       height: dims.height,
       seed,
-      steps: (_qRpSnap ? _qRpSnap.steps : appState.runpodSteps) || 25,
+      steps: (_qRpSnap ? _qRpSnap.steps : appState.runpodSteps) || 28,
       guidance: effGuid.value,
       modelId,
       loraStrengths: effectiveLoraStrengths,
@@ -24045,7 +24063,7 @@ async function callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDa
 
   const actualPulidActive = !!(pulidStatus.active && pulidConfig && pulidConfig.faceImageName);
   appState.lastRunpodGenParams = buildRunpodGenParamsSnapshot({
-    steps: (_qRpSnap ? _qRpSnap.steps : appState.runpodSteps) || 25,
+    steps: (_qRpSnap ? _qRpSnap.steps : appState.runpodSteps) || 28,
     guidance: effGuid.value,
     denoise: (refImageDataUrl && typeof strength === 'number') ? strength : null,
     loras: effectiveLoraStrengths,
@@ -24171,8 +24189,8 @@ function buildRunPodComfyImg2ImgWorkflow({ prompt, width, height, seed, steps, g
   return wf;
 }
 
-async function callRunPodApi({ modelId, prompt, seed, aspect, refImageDataUrl = null, strength = null, myCharFaceDataUrl = null, overrideDims = null, onStatus, signal = null }) {
-  return await callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDataUrl, strength, myCharFaceDataUrl, overrideDims, onStatus, signal });
+async function callRunPodApi({ modelId, prompt, seed, aspect, refImageDataUrl = null, strength = null, myCharFaceDataUrl = null, overrideDims = null, uploadCache = null, onStatus, signal = null }) {
+  return await callRunPodPodComfyApi({ modelId, prompt, seed, aspect, refImageDataUrl, strength, myCharFaceDataUrl, overrideDims, uploadCache, onStatus, signal });
 }
 
 let activeImg2PromptAbortCtrl = null;
@@ -28807,10 +28825,12 @@ async function cancelSingleGeneration() {
   if (typeof sfGenQueue !== 'undefined' && sfGenQueue.activeJob) {
     sfGenQueue.activeJob.cancelled = true;
     if (sfGenQueue.activeJob.abortController) {
+      sfGenQueue.activeJob.abortController._userCancelled = true;
       try { sfGenQueue.activeJob.abortController.abort(); } catch (_) {}
     }
   }
   if (appState.singleGenAbortController) {
+    appState.singleGenAbortController._userCancelled = true;
     try { appState.singleGenAbortController.abort(); } catch (_) {}
   }
   if (appState.draftAbortController) {
@@ -28818,6 +28838,7 @@ async function cancelSingleGeneration() {
     try { appState.draftAbortController.abort(); } catch (_) {}
   }
   if (appState.inpaintAbortController) {
+    appState.inpaintAbortController._userCancelled = true;
     try { appState.inpaintAbortController.abort(); } catch (_) {}
   }
   if (appState.upscaleAbortController) {
@@ -29420,6 +29441,9 @@ async function executeVaryGeneration(queuedJob = null) {
     const secondaryRef = secondaryRefSnap;
 
     const usedVarySeeds = new Set();
+    const varyUploadCache = (pid === 'runpod')
+      ? { sourceImage: null, sourceImageName: null, faceSource: null, faceImageName: null }
+      : null;
     for (let i = 0; i < totalCount; i++) {
       if (abortCtrl.signal.aborted) {
         throw createUserCancelledError(pid, 'Vary生成を中止しました');
@@ -29432,10 +29456,6 @@ async function executeVaryGeneration(queuedJob = null) {
         iterSeed = generateFreshRandomSeed();
       }
       usedVarySeeds.add(iterSeed);
-      const varyBtnEl = document.getElementById('varyStudioBtn');
-      if (varyBtnEl && varyBtnEl.classList.contains('is-busy')) {
-        varyBtnEl.innerHTML = `<span class="btn-mini-spinner"></span><span>Vary (${stepNum}/${totalCount})…</span>`;
-      }
 
       const stepLabel = pid === 'runpod'
         ? `Vary (${stepNum}/${totalCount}) Denoise ${denoise.toFixed(2)}`
@@ -29465,6 +29485,7 @@ async function executeVaryGeneration(queuedJob = null) {
         seed: iterSeed,
         aspect,
         strength: denoise,
+        runpodUploadCache: varyUploadCache,
         onStatus,
         signal: abortCtrl.signal
       });
@@ -31525,12 +31546,20 @@ function decodeDataUrlDirectToBlob(dataUrl) {
   }
 }
 
-async function dataUrlToFormatBlob(dataUrl, format = 'png') {
-  if (format !== 'jpg' && typeof dataUrl === 'string' && dataUrl.startsWith('data:image/png;base64,')) {
+async function dataUrlToFormatBlob(dataUrl, format = 'png', options = {}) {
+  const fmt = String(format || 'png').toLowerCase();
+  const isJpeg = (fmt === 'jpg' || fmt === 'jpeg');
+  const jpegQuality = (options && typeof options.quality === 'number' && Number.isFinite(options.quality))
+    ? Math.max(0.5, Math.min(1.0, options.quality))
+    : 0.94;
+  const jpegBgColor = (options && typeof options.bgColor === 'string' && options.bgColor)
+    ? options.bgColor
+    : '#ffffff';
+  if (!isJpeg && typeof dataUrl === 'string' && dataUrl.startsWith('data:image/png;base64,')) {
     const direct = decodeDataUrlDirectToBlob(dataUrl);
     if (direct) return direct;
   }
-  if (format === 'jpg' && typeof dataUrl === 'string' && dataUrl.startsWith('data:image/jpeg;base64,')) {
+  if (isJpeg && typeof dataUrl === 'string' && dataUrl.startsWith('data:image/jpeg;base64,')) {
     const direct = decodeDataUrlDirectToBlob(dataUrl);
     if (direct) return direct;
   }
@@ -31547,7 +31576,7 @@ async function dataUrlToFormatBlob(dataUrl, format = 'png') {
   if (isMobileCanvasConstrainedEnv() && (w * h > MAX_MOBILE_CANVAS_PIXELS)) {
     const direct = decodeDataUrlDirectToBlob(dataUrl);
     if (direct) {
-      if (format === 'jpg' && !direct.type.includes('jpeg')) {
+      if (isJpeg && !direct.type.includes('jpeg')) {
         showToast('8K級の高画素画像のためモバイルCanvas上限を回避し、元データ（PNG）で出力します');
       }
       return direct;
@@ -31560,11 +31589,11 @@ async function dataUrlToFormatBlob(dataUrl, format = 'png') {
     c.height = h;
     const ctx = c.getContext('2d');
     if (!ctx) throw new Error('Canvasコンテキストの確保に失敗しました');
-    if (format === 'jpg') {
-      ctx.fillStyle = '#000000';
+    if (isJpeg) {
+      ctx.fillStyle = jpegBgColor;
       ctx.fillRect(0, 0, c.width, c.height);
       ctx.drawImage(img, 0, 0);
-      const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.94));
+      const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', jpegQuality));
       if (blob && blob.size > 0) return blob;
     } else {
       ctx.clearRect(0, 0, c.width, c.height);
@@ -31574,7 +31603,7 @@ async function dataUrlToFormatBlob(dataUrl, format = 'png') {
     }
     const fallback = decodeDataUrlDirectToBlob(dataUrl);
     if (fallback) {
-      if (format === 'jpg') showToast('高画素画像のJPG変換に失敗したため元データで保存します');
+      if (isJpeg) showToast('高画素画像のJPG変換に失敗したため元データで保存します');
       return fallback;
     }
     throw new Error('画像データの変換に失敗しました');
@@ -35697,10 +35726,12 @@ function showAiErrorModal(title, err) {
   document.getElementById('aiErrorModalTitle').textContent = title || 'AIエラー詳細';
   document.getElementById('aiErrorDetailPre').textContent = formatAiErrorDetail(title, err);
   document.getElementById('aiErrorModal').classList.add('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
 }
 
 function closeAiErrorModal() {
   document.getElementById('aiErrorModal').classList.remove('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
 }
 
 async function copyAiErrorDetail() {
@@ -41987,7 +42018,8 @@ function hasUnsavedInpaintResult() {
   return !!(res && res.dataUrl && !res.saved && !res.appliedToRef && !res.appliedToEditor);
 }
 
-function closeInpaintModal(force = false) {
+function closeInpaintModal(force = false, options = {}) {
+  const keepRunning = Boolean(options && options.keepRunning);
   if (!force) {
     if (appState.inpaintBusy) {
       if (!window.confirm('現在部分修正を生成中です。中断して閉じますか？')) return;
@@ -41995,7 +42027,7 @@ function closeInpaintModal(force = false) {
     } else if (hasUnsavedInpaintResult()) {
       if (!window.confirm('生成した画像はまだ保存されていません。このまま閉じますか？')) return;
     }
-  } else if (appState.inpaintBusy) {
+  } else if (appState.inpaintBusy && !keepRunning) {
     if (typeof cancelInpaintExecution === 'function') cancelInpaintExecution();
   }
   if (document.getElementById('inpaintFsModal')?.classList.contains('open')) {
@@ -42004,7 +42036,7 @@ function closeInpaintModal(force = false) {
   if (inpaintMaskPainter && typeof inpaintMaskPainter.releaseResources === 'function') {
     inpaintMaskPainter.releaseResources();
   }
-  if (typeof myChar_state !== 'undefined' && myChar_state) {
+  if (!keepRunning && typeof myChar_state !== 'undefined' && myChar_state) {
     myChar_state.inpaintSelectedId = '';
     if (typeof myChar_syncBarVisuals === 'function') myChar_syncBarVisuals('inpaint', '');
   }
@@ -42349,16 +42381,43 @@ async function runGeminiInpaint(sourceDataUrl, maskDataUrl, promptText, onStatus
     };
   }
 
-  const data = await safeFetchJson(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(reqBody),
-    signal
-  }, 'gemini', 150000);
+  const reqBodyJson = JSON.stringify(reqBody);
+  const payloadBytes = reqBodyJson.length;
+  const payloadMb = (payloadBytes / (1024 * 1024)).toFixed(2);
+  const reqStartedAt = Date.now();
+  let data;
+  try {
+    data = await safeFetchJson(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: reqBodyJson,
+      signal
+    }, 'gemini', 150000);
+  } catch (fetchErr) {
+    if (fetchErr && typeof fetchErr === 'object' && !fetchErr.isUserCancelled) {
+      const elapsedMs = Date.now() - reqStartedAt;
+      const diagHeader = `[Gemini Inpaint Diag] elapsedMs=${elapsedMs} / 150000, payloadBytes=${payloadBytes} (${payloadMb} MB), model=${modelId}`;
+      fetchErr.rawResponse = fetchErr.rawResponse ? `${diagHeader}\n${fetchErr.rawResponse}` : diagHeader;
+    }
+    throw fetchErr;
+  }
 
   const imgPart = extractGeminiImagePart(data);
   if (!imgPart) {
-    throw buildGeminiNoImageError(data, 'Gemini から修正画像が返されませんでした');
+    const noImgErr = buildGeminiNoImageError(data, 'Gemini から修正画像が返されませんでした');
+    const elapsedMs = Date.now() - reqStartedAt;
+    noImgErr.requestUrl = sanitizeErrorUrl(applyCorsProxyForProvider(endpoint, 'gemini'));
+    const safetyRatings = data?.candidates?.[0]?.safetyRatings || data?.promptFeedback?.safetyRatings || null;
+    const safetyStr = Array.isArray(safetyRatings) && safetyRatings.length
+      ? safetyRatings.map(r => `${r.category || '?'}:${r.probability || '?'}`).join(', ')
+      : 'none';
+    const diagHeader = [
+      `[Gemini Inpaint Diag] elapsedMs=${elapsedMs}, payloadBytes=${payloadBytes} (${payloadMb} MB), model=${modelId}`,
+      `finishReason=${noImgErr.finishReason || 'none'}, blockReason=${noImgErr.blockReason || 'none'}`,
+      `safetyRatings=${safetyStr}`
+    ].join('\n');
+    noImgErr.rawResponse = noImgErr.rawResponse ? `${diagHeader}\n${noImgErr.rawResponse}` : diagHeader;
+    throw noImgErr;
   }
 
   const mime = imgPart.mimeType || imgPart.mime_type || 'image/png';
@@ -42381,62 +42440,193 @@ async function runGeminiInpaint(sourceDataUrl, maskDataUrl, promptText, onStatus
   };
 }
 
-async function uploadImageToRunPodComfy(podBaseUrl, dataUrl, filename, signal = null, timeoutMs = 45000) {
+async function uploadImageToRunPodComfy(podBaseUrl, dataUrl, filename, signalOrOptions = null, optionsOrTimeout = null) {
+  let opts = {};
+  let signal = null;
+  if (signalOrOptions && typeof signalOrOptions === 'object' && !('aborted' in signalOrOptions)) {
+    opts = signalOrOptions;
+    signal = opts.signal || null;
+  } else {
+    signal = signalOrOptions || null;
+    if (optionsOrTimeout && typeof optionsOrTimeout === 'object') {
+      opts = optionsOrTimeout;
+      if (!signal && opts.signal) signal = opts.signal;
+    } else if (typeof optionsOrTimeout === 'number') {
+      opts = { timeoutMs: optionsOrTimeout };
+    }
+  }
+
+  const requestedFormat = String(opts.format || 'png').toLowerCase();
+  const quality = (typeof opts.quality === 'number' && Number.isFinite(opts.quality))
+    ? Math.max(0.5, Math.min(1.0, opts.quality))
+    : 0.92;
+  const effectiveTimeoutMs = Math.max(5000, Number(opts.timeoutMs) || 90000);
+  const maxRetries = Number.isInteger(opts.maxRetries) ? Math.max(0, opts.maxRetries) : 1;
+  const maxAttempts = 1 + maxRetries;
+  const uploadUrl = `${podBaseUrl}/upload/image`;
+
   if (signal && signal.aborted) {
     throw createUserCancelledError('runpod', '画像アップロードをユーザー操作により中断しました。');
   }
-  const randSuffix = Math.random().toString(36).slice(2, 7);
-  const safeFilename = String(filename || `sceneflow_${Date.now()}.png`).replace(/(\.[a-z0-9]+)$/i, `_${randSuffix}$1`);
-  const blob = await dataUrlToFormatBlob(dataUrl, 'png');
-  const formData = new FormData();
-  formData.append('image', blob, safeFilename);
-  formData.append('type', 'input');
-  formData.append('overwrite', 'true');
 
-  const reqCtrl = new AbortController();
-  let timedOut = false;
-  const onParentAbort = () => {
-    try { reqCtrl.abort(); } catch (_) {}
-  };
-  if (signal) {
-    if (signal.aborted) onParentAbort();
-    else signal.addEventListener('abort', onParentAbort, { once: true });
+  let resolvedFormat = 'png';
+  if (requestedFormat === 'auto') {
+    const hasAlpha = await detectImageHasAlpha(dataUrl);
+    resolvedFormat = hasAlpha ? 'png' : 'jpeg';
+  } else if (requestedFormat === 'jpeg' || requestedFormat === 'jpg') {
+    resolvedFormat = 'jpeg';
+  } else {
+    resolvedFormat = 'png';
   }
-  const timerId = setTimeout(() => {
-    timedOut = true;
-    try { reqCtrl.abort(); } catch (_) {}
-  }, Math.max(5000, Number(timeoutMs) || 45000));
 
-  let res;
-  try {
-    res = await fetch(`${podBaseUrl}/upload/image`, {
-      method: 'POST',
-      body: formData,
-      signal: reqCtrl.signal
-    });
-  } catch (netErr) {
+  if (signal && signal.aborted) {
+    throw createUserCancelledError('runpod', '画像アップロードをユーザー操作により中断しました。');
+  }
+
+  const blob = await dataUrlToFormatBlob(
+    dataUrl,
+    resolvedFormat === 'jpeg' ? 'jpg' : 'png',
+    { quality, bgColor: '#ffffff' }
+  );
+  const actualMime = (blob && blob.type) ? blob.type : (resolvedFormat === 'jpeg' ? 'image/jpeg' : 'image/png');
+  const actualExt = actualMime.includes('jpeg') ? '.jpg' : '.png';
+  const blobBytes = blob ? blob.size : 0;
+  const blobMb = (blobBytes / (1024 * 1024)).toFixed(2);
+
+  const randSuffix = Math.random().toString(36).slice(2, 7);
+  const rawName = String(filename || `sceneflow_${Date.now()}${actualExt}`);
+  const stem = rawName.replace(/\.[a-z0-9]+$/i, '');
+  const safeFilename = `${stem}_${randSuffix}${actualExt}`;
+
+  const attachDiag = (err, { httpStatus, apiCode, elapsedMs, attempt, origErr = null, bodyPreview = '' }) => {
+    err.providerId = 'runpod';
+    err.requestUrl = uploadUrl;
+    err.httpStatus = httpStatus;
+    err.apiCode = apiCode || '';
+    err.apiMessage = err.message;
+    const origLine = origErr
+      ? `${origErr.name || 'Error'}: ${origErr.message || String(origErr)}`
+      : 'none';
+    const diagLines = [
+      `format: ${resolvedFormat} (requested: ${requestedFormat})`,
+      `mime: ${actualMime}`,
+      `bytes: ${blobBytes} (${blobMb} MB)`,
+      `filename: ${safeFilename}`,
+      `elapsedMs: ${elapsedMs} / ${effectiveTimeoutMs}`,
+      `attempt: ${attempt} / ${maxAttempts}`,
+      `origError: ${origLine}`
+    ];
+    if (bodyPreview) {
+      diagLines.push(`responseBody(300): ${String(bodyPreview).slice(0, 300)}`);
+    }
+    err.rawResponse = diagLines.join('\n');
+    return err;
+  };
+
+  const waitRetryDelay = (ms) => new Promise((resolve, reject) => {
+    if (signal && signal.aborted) {
+      reject(createUserCancelledError('runpod', '画像アップロードをユーザー操作により中断しました。'));
+      return;
+    }
+    let tid = null;
+    const onAbort = () => {
+      if (tid) clearTimeout(tid);
+      reject(createUserCancelledError('runpod', '画像アップロードをユーザー操作により中断しました。'));
+    };
+    if (signal) signal.addEventListener('abort', onAbort, { once: true });
+    tid = setTimeout(() => {
+      if (signal) signal.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+  });
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     if (signal && signal.aborted) {
       throw createUserCancelledError('runpod', '画像アップロードをユーザー操作により中断しました。');
     }
-    if (timedOut) {
-      throw new Error(`RunPod ComfyUI (/upload/image) のアップロードがタイムアウトしました（${Math.round((Number(timeoutMs) || 45000) / 1000)}秒）。`);
+    const formData = new FormData();
+    formData.append('image', blob, safeFilename);
+    formData.append('type', 'input');
+    formData.append('overwrite', 'true');
+
+    const reqCtrl = new AbortController();
+    let timedOut = false;
+    const onParentAbort = () => {
+      try { reqCtrl.abort(); } catch (_) {}
+    };
+    if (signal) {
+      if (signal.aborted) onParentAbort();
+      else signal.addEventListener('abort', onParentAbort, { once: true });
     }
-    throw new Error(`RunPod ComfyUI (/upload/image) への接続に失敗しました。Pod が起動中か確認してください。（${netErr.message || netErr}）`);
-  } finally {
-    clearTimeout(timerId);
-    if (signal) signal.removeEventListener('abort', onParentAbort);
+    const startedAt = Date.now();
+    const timerId = setTimeout(() => {
+      timedOut = true;
+      try { reqCtrl.abort(); } catch (_) {}
+    }, effectiveTimeoutMs);
+
+    let res = null;
+    let text = '';
+    try {
+      res = await fetch(uploadUrl, {
+        method: 'POST',
+        body: formData,
+        signal: reqCtrl.signal
+      });
+      text = await res.text();
+    } catch (netErr) {
+      const elapsedMs = Date.now() - startedAt;
+      if (signal && signal.aborted) {
+        throw createUserCancelledError('runpod', '画像アップロードをユーザー操作により中断しました。');
+      }
+      if (attempt < maxAttempts) {
+        await waitRetryDelay(1500);
+        continue;
+      }
+      if (timedOut) {
+        throw attachDiag(
+          new Error(`RunPod ComfyUI (/upload/image) のアップロードがタイムアウトしました（${Math.round(effectiveTimeoutMs / 1000)}秒）。`),
+          { httpStatus: 'TIMEOUT', apiCode: 'UPLOAD_TIMEOUT', elapsedMs, attempt, origErr: netErr }
+        );
+      }
+      throw attachDiag(
+        new Error(`RunPod ComfyUI (/upload/image) への接続に失敗しました。Pod が起動中か確認してください。（${netErr.message || netErr}）`),
+        { httpStatus: 'Network / CORS Error', apiCode: 'UPLOAD_NETWORK_ERROR', elapsedMs, attempt, origErr: netErr }
+      );
+    } finally {
+      clearTimeout(timerId);
+      if (signal) signal.removeEventListener('abort', onParentAbort);
+    }
+
+    const elapsedMs = Date.now() - startedAt;
+    const statusLabel = `${res.status}${res.statusText ? ' ' + res.statusText : ''}`;
+
+    if (!res.ok) {
+      if (res.status >= 500 && res.status < 600 && attempt < maxAttempts) {
+        await waitRetryDelay(1500);
+        continue;
+      }
+      throw attachDiag(
+        new Error(`ComfyUI 画像アップロード失敗 (HTTP ${statusLabel}): ${text.slice(0, 240)}`),
+        { httpStatus: statusLabel, apiCode: `UPLOAD_HTTP_${res.status}`, elapsedMs, attempt, bodyPreview: text }
+      );
+    }
+
+    let parsed = null;
+    let parseErrObj = null;
+    try {
+      parsed = JSON.parse(text);
+    } catch (parseErr) {
+      parseErrObj = parseErr;
+      console.warn('[RunPod] /upload/image response JSON.parse failed:', parseErr, 'raw:', text.slice(0, 240));
+    }
+    if (!parsed || typeof parsed !== 'object' || !parsed.name) {
+      throw attachDiag(
+        new Error(`ComfyUI 画像アップロード応答の解析に失敗しました (HTTP ${statusLabel}): ${text.slice(0, 240)}`),
+        { httpStatus: statusLabel, apiCode: 'UPLOAD_JSON_PARSE_ERROR', elapsedMs, attempt, origErr: parseErrObj, bodyPreview: text }
+      );
+    }
+    return parsed.subfolder ? `${parsed.subfolder}/${parsed.name}` : parsed.name;
   }
-  const text = await res.text();
-  let parsed = null;
-  try {
-    parsed = JSON.parse(text);
-  } catch (parseErr) {
-    console.warn('[RunPod] /upload/image response JSON.parse failed:', parseErr, 'raw:', text.slice(0, 240));
-  }
-  if (!res.ok || !parsed || typeof parsed !== 'object' || !parsed.name) {
-    throw new Error(`ComfyUI 画像アップロード失敗 (HTTP ${res.status}): ${text.slice(0, 240)}`);
-  }
-  return parsed.subfolder ? `${parsed.subfolder}/${parsed.name}` : parsed.name;
 }
 
 const runpodInpaintBlendCapsCache = {
@@ -42525,7 +42715,7 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
     }
     if (caps.supported) {
       if (onStatus) onStatus(`マイキャラ「${inpaintMyChar.name}」の顔写真をアップロード中…`);
-      const faceRef = await uploadImageToRunPodComfy(podBaseUrl, faceDataUrl, `sceneflow_inp_face_${ts}.png`, signal);
+      const faceRef = await uploadImageToRunPodComfy(podBaseUrl, faceDataUrl, `sceneflow_inp_face_${ts}.jpg`, { format: 'jpeg', quality: 0.92, signal });
       if (signal && signal.aborted) {
         throw createUserCancelledError('runpod', '部分修正をユーザー操作により中断しました。');
       }
@@ -42544,8 +42734,8 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
   }
 
   if (onStatus) onStatus('RunPod (ComfyUI) へ元画像とマスクをアップロード中…');
-  const srcRef = await uploadImageToRunPodComfy(podBaseUrl, sourceDataUrl, `sceneflow_inp_src_${ts}.png`, signal);
-  const maskRef = await uploadImageToRunPodComfy(podBaseUrl, maskDataUrl, `sceneflow_inp_mask_${ts}.png`, signal);
+  const srcRef = await uploadImageToRunPodComfy(podBaseUrl, sourceDataUrl, `sceneflow_inp_src_${ts}.jpg`, { format: 'jpeg', quality: 0.92, signal });
+  const maskRef = await uploadImageToRunPodComfy(podBaseUrl, maskDataUrl, `sceneflow_inp_mask_${ts}.png`, { format: 'png', signal });
 
   const rawModelId = _qRpSnap ? String(_qRpSnap.modelId || '').trim() : String(appState.runpodModelId || '').trim();
   const unetName = (rawModelId && /\.(safetensors|gguf)$/i.test(rawModelId))
@@ -43028,7 +43218,7 @@ async function executeInpaint(queuedJob = null) {
       runFn: (job) => executeInpaint(job)
     });
     if (enq) {
-      closeInpaintModal(true);
+      closeInpaintModal(true, { keepRunning: true });
     }
     return;
   }
@@ -43203,7 +43393,12 @@ async function executeInpaint(queuedJob = null) {
       });
     }
   } catch (err) {
-    if (Boolean((err && err.isUserCancelled) || inpaintAbortCtrl.signal.aborted)) {
+    const isExplicitUserCancel = Boolean(
+      (err && err.isUserCancelled) ||
+      (inpaintAbortCtrl && inpaintAbortCtrl._userCancelled) ||
+      (queuedJob && queuedJob.cancelled)
+    );
+    if (isExplicitUserCancel) {
       showToast('部分修正を中断しました');
     } else if (sfGenQueue_hasWaitingJobs()) {
       sfGenQueue_recordNonBlockingError('部分修正', err);
@@ -43232,6 +43427,7 @@ async function cancelInpaintExecution() {
   const cancelBtn = document.getElementById('inpaintCancelBtn');
   if (cancelBtn) cancelBtn.disabled = true;
   if (appState.inpaintAbortController) {
+    appState.inpaintAbortController._userCancelled = true;
     try { appState.inpaintAbortController.abort(); } catch (_) {}
   }
   setInpaintStatus('部分修正を中断中…', true);
@@ -43670,7 +43866,7 @@ async function runRunPodComfyUpscaleCore({
     throw createUserCancelledError('runpod', cancelMessage);
   }
   if (onStatus) onStatus(uploadLabel);
-  const uploadedImageRef = await uploadImageToRunPodComfy(podBaseUrl, dataUrl, `${uploadPrefix}_${Date.now()}.png`, signal);
+  const uploadedImageRef = await uploadImageToRunPodComfy(podBaseUrl, dataUrl, `${uploadPrefix}_${Date.now()}.png`, { format: 'auto', quality: 0.92, signal });
   if (signal && signal.aborted) {
     throw createUserCancelledError('runpod', cancelMessage);
   }
@@ -44941,7 +45137,7 @@ function updateStudioPreviewTabsUI() {
   }
 }
 
-async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, strength, applyMyChar = true, pulidFaceDataUrlOverride = undefined, overrideImageSize = null, overrideAlibabaSize = null, overrideFalDims = null, overrideRunpodDims = null, timeoutMs = null, onStatus, signal = null }) {
+async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, seed, aspect, strength, applyMyChar = true, pulidFaceDataUrlOverride = undefined, overrideImageSize = null, overrideAlibabaSize = null, overrideFalDims = null, overrideRunpodDims = null, runpodUploadCache = null, timeoutMs = null, onStatus, signal = null }) {
   try {
     const myCharApplied = applyMyChar
       ? myChar_applyToStudioRequest({
@@ -44989,6 +45185,7 @@ async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativeP
         strength,
         myCharFaceDataUrl: resolvedRunpodFace,
         overrideDims: overrideRunpodDims,
+        uploadCache: runpodUploadCache,
         onStatus,
         signal
       });
@@ -57687,7 +57884,7 @@ async function beauty_runRetouchRunPod(baseDataUrl, selectedIds, activeCount, si
   if (debugDetails) debugDetails.open = false;
 
   beauty_setStatus('RunPod ComfyUI へ元画像をアップロード中…');
-  const uploadedName = await uploadImageToRunPodComfy(podBaseUrl, baseDataUrl, `sceneflow_beauty_${Date.now()}.png`, signal);
+  const uploadedName = await uploadImageToRunPodComfy(podBaseUrl, baseDataUrl, `sceneflow_beauty_${Date.now()}.jpg`, { format: 'jpeg', quality: 0.92, signal });
 
   let pulidConfig = null;
   if (effRpUsePulid && typeof myChar_detectRunpodPulidCapabilities === 'function') {
@@ -67941,8 +68138,8 @@ async function sfLocalInpaint_run(forceReroll = false, queuedJob = null) {
     reportCsStatus('元画像と2値白黒マスクを RunPod へアップロード中…');
     const ts = Date.now();
     const [srcRef, maskRef] = await Promise.all([
-      uploadImageToRunPodComfy(podBaseUrl, sourceDataUrl, `sceneflow_li_src_${ts}.png`, ac.signal),
-      uploadImageToRunPodComfy(podBaseUrl, maskDataUrl, `sceneflow_li_mask_${ts}.png`, ac.signal)
+      uploadImageToRunPodComfy(podBaseUrl, sourceDataUrl, `sceneflow_li_src_${ts}.jpg`, { format: 'jpeg', quality: 0.92, signal: ac.signal }),
+      uploadImageToRunPodComfy(podBaseUrl, maskDataUrl, `sceneflow_li_mask_${ts}.png`, { format: 'png', signal: ac.signal })
     ]);
 
     const workflow = sfLocalInpaint_buildWorkflow({
