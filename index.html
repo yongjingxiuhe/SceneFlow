@@ -1450,7 +1450,76 @@
     box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
   }
   .crop-ratio-grid {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
+  }
+  .crop-mode-action-row {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+  }
+  .crop-mode-action-row .btn {
+    width: 100%; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  /* Interactive Direct-Drag Crop Frame Overlay (Zero prohibited CSS) */
+  .crop-overlay-layer {
+    position: absolute; inset: 0; z-index: 7; display: none;
+    pointer-events: none; user-select: none; -webkit-user-select: none;
+  }
+  .crop-overlay-layer.active {
+    display: block; pointer-events: auto; touch-action: none;
+  }
+  .crop-mask {
+    position: absolute; background: rgba(0, 0, 0, 0.58); pointer-events: none;
+  }
+  .crop-frame-box {
+    position: absolute; box-sizing: border-box;
+    border: 2px solid rgba(255, 255, 255, 0.96);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.65);
+    cursor: move; touch-action: none; pointer-events: auto;
+  }
+  .crop-grid-lines {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .crop-grid-v1, .crop-grid-v2, .crop-grid-h1, .crop-grid-h2 {
+    position: absolute; background: rgba(255, 255, 255, 0.36); pointer-events: none;
+  }
+  .crop-overlay-layer.is-dragging .crop-grid-v1,
+  .crop-overlay-layer.is-dragging .crop-grid-v2,
+  .crop-overlay-layer.is-dragging .crop-grid-h1,
+  .crop-overlay-layer.is-dragging .crop-grid-h2 {
+    background: rgba(255, 255, 255, 0.72);
+  }
+  .crop-grid-v1 { left: 33.3333%; top: 0; bottom: 0; width: 1px; }
+  .crop-grid-v2 { left: 66.6667%; top: 0; bottom: 0; width: 1px; }
+  .crop-grid-h1 { top: 33.3333%; left: 0; right: 0; height: 1px; }
+  .crop-grid-h2 { top: 66.6667%; left: 0; right: 0; height: 1px; }
+  .crop-handle {
+    position: absolute; width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    touch-action: none; pointer-events: auto; z-index: 3;
+  }
+  .crop-handle-nw { left: -16px; top: -16px; cursor: nwse-resize; }
+  .crop-handle-ne { right: -16px; top: -16px; cursor: nesw-resize; }
+  .crop-handle-sw { left: -16px; bottom: -16px; cursor: nesw-resize; }
+  .crop-handle-se { right: -16px; bottom: -16px; cursor: nwse-resize; }
+  .crop-handle-nw span, .crop-handle-ne span, .crop-handle-sw span, .crop-handle-se span {
+    display: block; width: 18px; height: 18px; box-sizing: border-box; pointer-events: none;
+  }
+  .crop-handle-nw span { border-top: 3.5px solid #ffffff; border-left: 3.5px solid #ffffff; box-shadow: -1px -1px 0 rgba(0,0,0,0.65); }
+  .crop-handle-ne span { border-top: 3.5px solid #ffffff; border-right: 3.5px solid #ffffff; box-shadow: 1px -1px 0 rgba(0,0,0,0.65); }
+  .crop-handle-sw span { border-bottom: 3.5px solid #ffffff; border-left: 3.5px solid #ffffff; box-shadow: -1px 1px 0 rgba(0,0,0,0.65); }
+  .crop-handle-se span { border-bottom: 3.5px solid #ffffff; border-right: 3.5px solid #ffffff; box-shadow: 1px 1px 0 rgba(0,0,0,0.65); }
+  .crop-edge-handle { display: none; }
+  .crop-overlay-layer.is-free-mode .crop-edge-handle { display: flex; }
+  .crop-handle-n { top: -16px; left: 50%; transform: translateX(-50%); width: 42px; height: 32px; cursor: ns-resize; }
+  .crop-handle-s { bottom: -16px; left: 50%; transform: translateX(-50%); width: 42px; height: 32px; cursor: ns-resize; }
+  .crop-handle-w { left: -16px; top: 50%; transform: translateY(-50%); width: 32px; height: 42px; cursor: ew-resize; }
+  .crop-handle-e { right: -16px; top: 50%; transform: translateY(-50%); width: 32px; height: 42px; cursor: ew-resize; }
+  .crop-handle-n span, .crop-handle-s span {
+    display: block; width: 22px; height: 4px; border-radius: 999px;
+    background: #ffffff; box-shadow: 0 0 0 1px rgba(0,0,0,0.65); pointer-events: none;
+  }
+  .crop-handle-w span, .crop-handle-e span {
+    display: block; width: 4px; height: 22px; border-radius: 999px;
+    background: #ffffff; box-shadow: 0 0 0 1px rgba(0,0,0,0.65); pointer-events: none;
   }
   .crop-ratio-btn {
     border: 1px solid var(--border); background: var(--surface-2);
@@ -14312,6 +14381,7 @@ button.runpod-lora1-trig-status {
                       <button type="button" id="addStudioPartFromVaultBtn" class="btn btn-secondary btn-xs" onclick="openPartsVaultPicker('add_to_studio')" title="パーツ庫から英語パーツを選んで即追加（API待機なし）">＋ 🧩 パーツ追加</button>
                       <button type="button" id="bulkSaveStudioPartsBtn" class="btn btn-outline btn-xs btn-bulk-parts-save" onclick="bulkSaveStudioPartsToVault()" style="display:none;" title="有効な未保管の分解パーツをまとめてパーツ庫へ保管（既存・類似は自動スキップ）">💾 一括保管 (0)</button>
                       <button type="button" id="reconcileStudioPartsBtn" class="btn btn-outline btn-xs" onclick="reconcileStudioPartsWithGemini(this)" style="display:none;" title="手動実行：ベース本文とONパーツ間の古い描写・矛盾をGemini 1回で自然に馴染ませる">✨ 矛盾馴染ませ</button>
+                      <button type="button" id="clearStudioPartsBtn" class="btn btn-outline btn-xs" onclick="clearStudioDecomposedPartsOnly()" style="display:none;" title="確認編集欄の分解・AI補完パーツだけをすべてクリア（ベース本文は維持）">🗑️ パーツをクリア</button>
                       <button type="button" id="resetPromptSubtractionBtn" class="btn btn-outline btn-xs" onclick="resetPromptSubtraction()" style="display:none;" title="除外した要素をすべて元に戻す">↺ 引き算リセット</button>
                       <button type="button" id="fluxCompressStudioBtn" class="btn btn-outline btn-xs" onclick="compressStudioPromptForFlux(this)" style="display:none;" title="FLUX最適文字数（850〜1050文字）へ意味・動き・LoRAアンカーを保ったまま圧縮＆優先順自動整列（ワンタップで元に戻せます）">🗜️ FLUX圧縮</button>
                       <button type="button" id="nb3MildStudioBtn" class="btn btn-outline btn-xs" onclick="mildConvertStudioPromptForNb3(this)" style="display:none;" title="構図・動き・光・レンズを保ったままNB3向けに安全な表現へ一時変換（保管庫の元データは保護されます）">🛡️ NB3マイルド化</button>
@@ -15135,6 +15205,28 @@ button.runpod-lora1-trig-status {
               <div id="focusReticle" class="focus-reticle"></div>
               <div id="spotPinsContainer"></div>
             </div>
+            <div id="cropOverlayLayer" class="crop-overlay-layer" aria-label="切り抜き枠操作">
+              <div id="cropMaskTop" class="crop-mask"></div>
+              <div id="cropMaskBottom" class="crop-mask"></div>
+              <div id="cropMaskLeft" class="crop-mask"></div>
+              <div id="cropMaskRight" class="crop-mask"></div>
+              <div id="cropFrameBox" class="crop-frame-box" data-crop-action="move">
+                <div class="crop-grid-lines">
+                  <span class="crop-grid-v1"></span>
+                  <span class="crop-grid-v2"></span>
+                  <span class="crop-grid-h1"></span>
+                  <span class="crop-grid-h2"></span>
+                </div>
+                <div class="crop-handle crop-handle-nw" data-crop-action="nw"><span></span></div>
+                <div class="crop-handle crop-handle-ne" data-crop-action="ne"><span></span></div>
+                <div class="crop-handle crop-handle-sw" data-crop-action="sw"><span></span></div>
+                <div class="crop-handle crop-handle-se" data-crop-action="se"><span></span></div>
+                <div class="crop-handle crop-edge-handle crop-handle-n" data-crop-action="n"><span></span></div>
+                <div class="crop-handle crop-edge-handle crop-handle-s" data-crop-action="s"><span></span></div>
+                <div class="crop-handle crop-edge-handle crop-handle-w" data-crop-action="w"><span></span></div>
+                <div class="crop-handle crop-edge-handle crop-handle-e" data-crop-action="e"><span></span></div>
+              </div>
+            </div>
             <div id="stageTapHint" class="stage-tap-hint"></div>
             <label id="editorEmpty" for="adjustEmptyFileInput" class="preview-empty editor-empty-tap file-picker-btn" onclick="event.stopPropagation()">
               <span>📷 ここをタップして端末から写真を取り込む（HEIC対応）</span>
@@ -15527,6 +15619,15 @@ button.runpod-lora1-trig-status {
             </div>
             <div class="adjust-section-body">
             <div id="cropRatioGrid" class="crop-ratio-grid"></div>
+            <div class="crop-mode-action-row">
+              <button type="button" id="adjCropPreviewModeBtn" class="btn btn-outline btn-xs active-toggle" onclick="toggleCropPreviewMode()">✂ 枠編集中（確認へ）</button>
+              <button type="button" id="adjCropResetBtn" class="btn btn-outline btn-xs" onclick="resetSingleTool('crop')">↺ 切抜をリセット</button>
+            </div>
+            <div id="cropZoomRow" class="adjust-slider-row">
+              <label for="adjCropZoom">拡大（ズーム）</label>
+              <input type="range" id="adjCropZoom" class="adjust-range" min="100" max="300" step="1" value="100" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('cropZoom', this.value)">
+              <span id="adjCropZoomVal" class="adjust-slider-val">100%</span>
+            </div>
             <div class="adjust-slider-row">
               <label for="adjTilt">傾き補正</label>
               <input type="range" id="adjTilt" class="adjust-range" min="-15" max="15" step="0.5" value="0" onpointerdown="onAdjustSliderStart()" oninput="onAdjustSliderInput('tilt', this.value)">
@@ -19690,12 +19791,43 @@ const FRAME_STYLE_OPTIONS = [
 
 const CROP_RATIO_OPTIONS = [
   { id: 'orig', label: '元比率',  ratioVal: null },
-  { id: '16:9', label: '16:9',    ratioVal: 16 / 9 },
+  { id: 'free', label: '自由',    ratioVal: null },
   { id: '9:16', label: '9:16',    ratioVal: 9 / 16 },
   { id: '3:4',  label: '3:4',     ratioVal: 3 / 4 },
-  { id: '21:9', label: '21:9',    ratioVal: 21 / 9 },
-  { id: '1:1',  label: '1:1',     ratioVal: 1 }
+  { id: '16:9', label: '16:9',    ratioVal: 16 / 9 },
+  { id: '1:1',  label: '1:1',     ratioVal: 1 },
+  { id: '21:9', label: '21:9',    ratioVal: 21 / 9 }
 ];
+
+const CROP_FREE_MIN_SIZE = 0.12;
+const CROP_ZOOM_MIN = 1.0;
+const CROP_ZOOM_MAX = 3.0;
+
+function clampFreeRect(rect) {
+  if (!rect || typeof rect !== 'object') return { x: 0, y: 0, w: 1, h: 1 };
+  let w = Number(rect.w);
+  let h = Number(rect.h);
+  let x = Number(rect.x);
+  let y = Number(rect.y);
+  if (!Number.isFinite(w)) w = 1;
+  if (!Number.isFinite(h)) h = 1;
+  if (!Number.isFinite(x)) x = 0;
+  if (!Number.isFinite(y)) y = 0;
+  w = Math.max(CROP_FREE_MIN_SIZE, Math.min(1, w));
+  h = Math.max(CROP_FREE_MIN_SIZE, Math.min(1, h));
+  x = Math.max(0, Math.min(1 - w, x));
+  y = Math.max(0, Math.min(1 - h, y));
+  const r6 = (v) => Math.round(v * 1e6) / 1e6;
+  return { x: r6(x), y: r6(y), w: r6(w), h: r6(h) };
+}
+
+function clampCropZoom(val) {
+  let z = Number(val);
+  if (!Number.isFinite(z) || z <= 0) return CROP_ZOOM_MIN;
+  if (z > 10) z = z / 100;
+  z = Math.max(CROP_ZOOM_MIN, Math.min(CROP_ZOOM_MAX, z));
+  return Math.round(z * 100) / 100;
+}
 
 function createDefaultAdjust() {
   return {
@@ -19738,6 +19870,8 @@ function createDefaultAdjust() {
     frameWidth: 6,
     splitTone: '',
     cropRatio: 'orig',
+    cropZoom: 1.0,
+    freeRect: null,
     cropOffsetX: 0,
     cropOffsetY: 0,
     flipX: false,
@@ -19769,6 +19903,15 @@ function normalizeAdjustState(raw) {
     feather: Math.max(20, Math.min(100, s.feather !== undefined ? (Number(s.feather) || 65) : 65)),
     skinOnly: !!s.skinOnly
   })) : [];
+  out.cropRatio = CROP_RATIO_OPTIONS.some(o => o.id === out.cropRatio) ? out.cropRatio : 'orig';
+  out.cropZoom = clampCropZoom(raw.cropZoom !== undefined ? raw.cropZoom : (raw.zoom !== undefined ? raw.zoom : 1.0));
+  if (raw.freeRect && typeof raw.freeRect === 'object') {
+    out.freeRect = clampFreeRect(raw.freeRect);
+  } else {
+    out.freeRect = out.cropRatio === 'free' ? { x: 0, y: 0, w: 1, h: 1 } : null;
+  }
+  out.cropOffsetX = Math.max(-100, Math.min(100, Number(out.cropOffsetX) || 0));
+  out.cropOffsetY = Math.max(-100, Math.min(100, Number(out.cropOffsetY) || 0));
   out.disabledTools = (raw.disabledTools && typeof raw.disabledTools === 'object') ? { ...raw.disabledTools } : {};
   return out;
 }
@@ -21906,9 +22049,13 @@ async function clearStudioDraftManual() {
   if (pi) pi.value = '';
   const eEl = document.getElementById('optimizedEnglishPromptInput');
   if (eEl) eEl.value = '';
+  appState.studioLoadedVaultId = null;
   appState.optimizedEnglishPrompt = '';
+  appState.optimizedEnglishPromptProtected = false;
+  appState.englishPromptComposeMode = 'compose';
   appState.generatedFilenameBase = '';
   appState.englishPromptBoxOpen = false;
+  if (typeof resetStudioPromptDecomposedState === 'function') resetStudioPromptDecomposedState({ resetJaBox: true });
   if (typeof clearLoadedVaultBadge === 'function') clearLoadedVaultBadge(true);
   syncEnglishPromptBoxUI();
   const ni = document.getElementById('negativePromptInput');
@@ -24793,8 +24940,7 @@ async function callImg2PromptGeminiStructured(dataUrl, options, onStatus, signal
       }],
       safetySettings: typeof GEMINI_RELAXED_SAFETY_SETTINGS !== 'undefined' ? GEMINI_RELAXED_SAFETY_SETTINGS : undefined,
       generationConfig: {
-        responseMimeType: 'application/json',
-        temperature: 0.3
+        responseMimeType: 'application/json'
       }
     }),
     signal
@@ -25229,14 +25375,16 @@ function applyImg2PromptToStudio(withSettings = true) {
     return;
   }
 
-  // Clear residual chips & conflicting UI options cleanly
+  // Clear residual chips, previous decomposed parts & conflicting UI options cleanly
+  if (typeof resetStudioPromptDecomposedState === 'function') {
+    resetStudioPromptDecomposedState({ resetJaBox: false });
+  }
   if (typeof clearResidualStudioChipsSilently === 'function') clearResidualStudioChipsSilently();
-  if (typeof autoExcludeConflictingUiPartsForDecomposedPrompt === 'function') autoExcludeConflictingUiPartsForDecomposedPrompt();
+  if (enabledEnh.length > 0 && typeof autoExcludeConflictingUiPartsForDecomposedPrompt === 'function') {
+    autoExcludeConflictingUiPartsForDecomposedPrompt();
+  }
 
   appState.studioLoadedVaultId = null;
-  appState.aiSuggestedOptions = { realismMode: null, chips: [], fluxRealismMode: null, nb3VisualEnhance: null };
-  appState.lastOptimizedSourcePrompt = '';
-  appState.lastOptimizedRawEnglish = '';
   appState.generatedFilenameBase = typeof deriveEnglishFilenameBase === 'function'
     ? deriveEnglishFilenameBase(combinedEn || baseEn, res.titleJa || '', 40)
     : 'scene_repro';
@@ -25547,8 +25695,7 @@ async function callProviderTextTranslation(pid, trimmedText, onStatus, mode = 'p
         contents: [{
           parts: [{ text: `${sysInst}\n\nText:\n${trimmedText}` }]
         }],
-        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: { temperature: 0.15 }
+        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS
       }),
       signal
     }, 'gemini');
@@ -25815,7 +25962,7 @@ async function generateEnglishFilenameViaGemini(promptText) {
       body: JSON.stringify({
         contents: [{ parts: [{ text: instruction }] }],
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: { temperature: 0.2, maxOutputTokens: 32 }
+        generationConfig: { maxOutputTokens: 32 }
       })
     }, 'gemini', 12000);
     const raw = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(' ').trim();
@@ -26407,6 +26554,11 @@ function parseOptimizedPromptJsonResponse(rawText) {
     if (parsed) return parsed;
   }
 
+  // Guard: never fall back to raw JSON / metadata leakage as a prompt
+  if (typeof detectPromptJsonLeakage === 'function' && detectPromptJsonLeakage(text).leaked) {
+    return { prompt: '', filename: '', fallbackUsed: true, parseError: true };
+  }
+
   // Fallback: extract plain text as prompt and derive snake_case filename
   const fallbackPrompt = cleanTranslatedPromptOutput(text);
   const fallbackFile = deriveEnglishFilenameBase(fallbackPrompt, '', 40);
@@ -26532,6 +26684,40 @@ function onOptimizedEnglishPromptInput() {
   updatePromptPreview();
 }
 
+function resetStudioPromptDecomposedState(opts = {}) {
+  const preserveJa = !!opts.preserveJa;
+  const resetJaBox = !!opts.resetJaBox;
+  const preserveExcludedUi = !!opts.preserveExcludedUi;
+  appState.aiEnhancements = [];
+  appState.aiSuggestedOptions = { realismMode: null, chips: [], fluxRealismMode: null, nb3VisualEnhance: null };
+  if (!preserveExcludedUi) {
+    appState.excludedUiParts = {};
+  }
+  appState.lastOptimizedSourcePrompt = '';
+  appState.lastOptimizedRawEnglish = '';
+  appState.reconciledPromptHash = '';
+  if (!preserveJa) {
+    appState.optimizedEnglishJaTranslation = '';
+  }
+  if (typeof clearStudioTransformSnapshots === 'function') clearStudioTransformSnapshots();
+  if (resetJaBox && typeof renderEnJaTranslationBox === 'function') {
+    renderEnJaTranslationBox('studioEnJaTransBox', '', '英語化すると、ここにベース本文の日本語訳が自動表示されます');
+  }
+}
+
+function clearStudioDecomposedPartsOnly() {
+  const count = (Array.isArray(appState.aiEnhancements) ? appState.aiEnhancements : []).filter(e => e && String(e.textEn || '').trim()).length;
+  appState.aiEnhancements = [];
+  appState.reconciledPromptHash = '';
+  if (typeof clearStudioTransformSnapshots === 'function') clearStudioTransformSnapshots();
+  if (typeof syncEnglishPromptBoxUI === 'function') syncEnglishPromptBoxUI();
+  if (typeof updatePromptPreview === 'function') updatePromptPreview();
+  if (typeof saveStudioDraftNow === 'function') saveStudioDraftNow();
+  if (count > 0) {
+    showToast(`🗑️ 分解パーツ（${count}件）をすべてクリアしました`);
+  }
+}
+
 function clearEnglishPromptBox() {
   setTimeout(() => { if (typeof renderRealismModes === 'function') renderRealismModes(); }, 0);
   const ta = document.getElementById('optimizedEnglishPromptInput');
@@ -26546,17 +26732,8 @@ function clearEnglishPromptBox() {
   appState.optimizedEnglishPrompt = '';
   appState.optimizedEnglishPromptProtected = false;
   appState.englishPromptComposeMode = 'compose';
-  appState.aiEnhancements = [];
-  appState.aiSuggestedOptions = { realismMode: null, chips: [], fluxRealismMode: null, nb3VisualEnhance: null };
-  appState.excludedUiParts = {};
-  appState.lastOptimizedSourcePrompt = '';
-  appState.lastOptimizedRawEnglish = '';
-  appState.optimizedEnglishJaTranslation = '';
   appState.generatedFilenameBase = '';
-  if (typeof clearStudioTransformSnapshots === 'function') clearStudioTransformSnapshots();
-  if (typeof renderEnJaTranslationBox === 'function') {
-    renderEnJaTranslationBox('studioEnJaTransBox', '', '英語化すると、ここにベース本文の日本語訳が自動表示されます');
-  }
+  resetStudioPromptDecomposedState({ resetJaBox: true });
   if (typeof clearLoadedVaultBadge === 'function') clearLoadedVaultBadge(true);
   if (typeof renderAllChips === 'function') renderAllChips();
   if (typeof renderRealismModes === 'function') renderRealismModes();
@@ -26640,53 +26817,195 @@ function buildStructuredOptimizeInstruction(pid, modelId = '', isAnime = false, 
     '5. "aiEnhancements": array of 3 to 6 modular, independent visual enhancement parts (covering framing/composition, expression/pose, lighting/time, background details, skin/material texture, camera/lens/film look as appropriate) that elevate the prompt into a stunning image WITHOUT duplicating "baseEnglish". Each item MUST be:',
     '   { "id": "enh_1", "categoryJa": "距離・構図|目線・表情|ポーズ・体の向き|光・時間帯|衣装・生地感|背景ディテール|肌・質感・エフェクト|カメラ・画質", "summaryJa": "short clear Japanese summary (8-22 chars)", "textEn": "concise English phrase ready to append", "enabled": true }',
     fluxPhotoRealismGuidance,
-    '6. Output ONLY valid JSON matching the exact schema below. No markdown fences, no commentary.',
+    '6. CRITICAL RFC 8259 STRICT JSON REQUIREMENT: Output ONLY a single strict RFC 8259 compliant JSON object matching the schema below. EVERY property key (including "baseEnglish", "baseJapanese", "filename", "recommendedOptions", "realismMode", "nb3VisualEnhance", "aiEnhancements", "id", "categoryJa", "summaryJa", "textEn", "enabled") and EVERY string value MUST be enclosed in double quotes ("). NEVER omit double quotes around keys (never write summaryJa: or textEn:), NEVER include trailing commas, and NEVER include markdown code fences (```json) or any preamble/commentary.',
     '{"baseEnglish":"...","baseJapanese":"...","filename":"...","recommendedOptions":{"realismMode":null,"nb3VisualEnhance":null},"aiEnhancements":[{"id":"enh_1","categoryJa":"...","summaryJa":"...","textEn":"...","enabled":true}]}'
   ].filter(Boolean).join('\n');
 }
 
-function parseStructuredOptimizeResponse(rawOut, fallbackRawInput = '') {
-  const rawStr = String(rawOut || '').trim();
-  let obj = null;
-  let fallbackUsed = false;
+function detectPromptJsonLeakage(text) {
+  const s = String(text || '').trim();
+  if (!s) return { leaked: false, reason: '', matchedKey: '' };
+  const metaKeyRe = /(?:"|'|\b)(baseEnglish|baseJapanese|aiEnhancements|categoryJa|summaryJa|recommendedOptions|nb3VisualEnhance|ja_translation)(?:"|')?\s*:/;
+  const metaMatch = s.match(metaKeyRe);
+  if (metaMatch) {
+    return {
+      leaked: true,
+      reason: `未解析のJSONメタキー（${metaMatch[1]}）を検知しました`,
+      matchedKey: metaMatch[1]
+    };
+  }
+  if (/^(?:```(?:json)?\s*)?\{[\s\S]*"(?:textEn|filename|prompt|english)"\s*:/i.test(s)) {
+    return {
+      leaked: true,
+      reason: '未解析の生JSONオブジェクト形式を検知しました',
+      matchedKey: 'json_object'
+    };
+  }
+  if (/^\{\s*"[^"]{1,40}"\s*:\s*"/.test(s) && s.includes('}')) {
+    return {
+      leaked: true,
+      reason: '先頭がJSONオブジェクト形式（{...}）になっています',
+      matchedKey: 'leading_json_brace'
+    };
+  }
+  return { leaked: false, reason: '', matchedKey: '' };
+}
 
-  const tryParse = (s) => {
+function repairMalformedOptimizeJson(candidate) {
+  let src = String(candidate || '')
+    .replace(/^[\uFEFF\u200B]+/, '')
+    .trim();
+  if (!src) return '';
+
+  // Tokenize string literals so we NEVER corrupt colons or commas inside valid strings
+  const tokens = [];
+  let i = 0;
+  const n = src.length;
+  while (i < n) {
+    const ch = src[i];
+    if (ch === '"') {
+      let j = i + 1;
+      let escaped = false;
+      while (j < n) {
+        const c = src[j];
+        if (escaped) {
+          escaped = false;
+        } else if (c === '\\') {
+          escaped = true;
+        } else if (c === '"') {
+          j++;
+          break;
+        }
+        j++;
+      }
+      tokens.push({ type: 'str', val: src.slice(i, j) });
+      i = j;
+    } else {
+      let j = i + 1;
+      while (j < n && src[j] !== '"') j++;
+      let code = src.slice(i, j);
+      // Normalize accidental curly quotes outside strings
+      code = code.replace(/[“”]/g, '"');
+      // Quote unquoted object property keys preceded by { or , (e.g. summaryJa:, categoryJa:, textEn:, enabled:)
+      code = code.replace(/([{,]\s*)([A-Za-z_$][A-Za-z0-9_$-]*)(\s*:)/g, '$1"$2"$3');
+      // Also handle unquoted key immediately at the start of a code chunk right after a string or brace if preceded by whitespace/comma
+      code = code.replace(/(^\s*,\s*)([A-Za-z_$][A-Za-z0-9_$-]*)(\s*:)/g, '$1"$2"$3');
+      tokens.push({ type: 'code', val: code });
+      i = j;
+    }
+  }
+
+  let rebuilt = tokens.map(t => t.val).join('');
+  // Remove trailing commas before } or ] (safe pass outside strings)
+  let out = '';
+  let inStr = false;
+  let esc = false;
+  for (let k = 0; k < rebuilt.length; k++) {
+    const c = rebuilt[k];
+    if (inStr) {
+      out += c;
+      if (esc) esc = false;
+      else if (c === '\\') esc = true;
+      else if (c === '"') inStr = false;
+    } else {
+      if (c === '"') {
+        inStr = true;
+        out += c;
+      } else if (c === ',') {
+        let m = k + 1;
+        while (m < rebuilt.length && /\s/.test(rebuilt[m])) m++;
+        if (rebuilt[m] === '}' || rebuilt[m] === ']') {
+          continue; // drop trailing comma
+        }
+        out += c;
+      } else {
+        out += c;
+      }
+    }
+  }
+  return out.trim();
+}
+
+function parseOptimizeJsonSafely(rawOut) {
+  const rawStr = String(rawOut || '').trim();
+  const excerpt = rawStr.replace(/\s+/g, ' ').slice(0, 220);
+  if (!rawStr) {
+    return {
+      ok: false,
+      repaired: false,
+      error: '最適化レスポンスが空でした',
+      rawExcerpt: ''
+    };
+  }
+
+  const tryParseObj = (s) => {
     try {
       const p = JSON.parse(s);
-      return (p && typeof p === 'object') ? p : null;
+      return (p && typeof p === 'object' && !Array.isArray(p)) ? p : null;
     } catch (_) {
       return null;
     }
   };
 
-  const cleaned = rawStr.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-  obj = tryParse(cleaned);
+  // Step (a): strip markdown code fences and try direct parse, then first '{' to last '}'
+  const cleaned = rawStr
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+
+  let obj = tryParseObj(cleaned);
+  let repaired = false;
+  let extracted = cleaned;
   if (!obj) {
     const start = cleaned.indexOf('{');
     const end = cleaned.lastIndexOf('}');
     if (start !== -1 && end > start) {
-      obj = tryParse(cleaned.slice(start, end + 1));
+      extracted = cleaned.slice(start, end + 1);
+      obj = tryParseObj(extracted);
+    }
+  }
+
+  // Step (b): safe fault-tolerant repair for unquoted keys & trailing commas
+  if (!obj) {
+    const fixed = repairMalformedOptimizeJson(extracted);
+    if (fixed) {
+      obj = tryParseObj(fixed);
+      if (obj) repaired = true;
     }
   }
 
   if (!obj) {
-    fallbackUsed = true;
-    const legacy = typeof parseOptimizedPromptJsonResponse === 'function'
-      ? parseOptimizedPromptJsonResponse(rawStr)
-      : { prompt: cleaned.replace(/^["'`]+|["'`]+$/g, '').trim(), filename: '', jaTranslation: '' };
     return {
-      baseEnglish: legacy.prompt || '',
-      baseJapanese: legacy.jaTranslation || fallbackRawInput || '',
-      filename: sanitizeSnakeFilename(legacy.filename || '', 40),
-      recommendedOptions: { realismMode: null, chips: [], fluxRealismMode: null, nb3VisualEnhance: null },
-      aiEnhancements: [],
-      fallbackUsed: true
+      ok: false,
+      repaired: false,
+      error: '最適化レスポンスの解析に失敗しました（再試行してください）',
+      rawExcerpt: excerpt
     };
   }
 
+  // Step (c): normalize fields cleanly
   const baseEnglish = String(obj.baseEnglish || obj.prompt || obj.english || '').trim();
-  const baseJapanese = String(obj.baseJapanese || obj.jaTranslation || obj.ja || '').trim();
+  const baseJapanese = String(obj.baseJapanese || obj.jaTranslation || obj.ja_translation || obj.ja || '').trim();
   const filename = sanitizeSnakeFilename(obj.filename || obj.file_name || '', 40);
+
+  if (!baseEnglish) {
+    return {
+      ok: false,
+      repaired,
+      error: '最適化レスポンスからベース英語プロンプト（baseEnglish）を取得できませんでした',
+      rawExcerpt: excerpt
+    };
+  }
+
+  const leakCheck = detectPromptJsonLeakage(baseEnglish);
+  if (leakCheck.leaked) {
+    return {
+      ok: false,
+      repaired,
+      error: `最適化レスポンスの解析に失敗しました（${leakCheck.reason}）`,
+      rawExcerpt: excerpt
+    };
+  }
 
   const rawRec = (obj.recommendedOptions && typeof obj.recommendedOptions === 'object') ? obj.recommendedOptions : {};
   const recommendedOptions = {
@@ -26696,13 +27015,15 @@ function parseStructuredOptimizeResponse(rawOut, fallbackRawInput = '') {
     nb3VisualEnhance: ['off', 'standard', 'strong'].includes(rawRec.nb3VisualEnhance) ? rawRec.nb3VisualEnhance : null
   };
 
-  const rawEnh = Array.isArray(obj.aiEnhancements) ? obj.aiEnhancements : [];
+  const rawEnh = Array.isArray(obj.aiEnhancements)
+    ? obj.aiEnhancements
+    : (Array.isArray(obj.enhancements) ? obj.enhancements : []);
   const seenEn = new Set();
   const aiEnhancements = [];
   rawEnh.forEach((item, idx) => {
     if (!item || typeof item !== 'object') return;
     const textEn = String(item.textEn || item.text || '').trim();
-    if (!textEn) return;
+    if (!textEn || detectPromptJsonLeakage(textEn).leaked) return;
     const key = textEn.toLowerCase();
     if (seenEn.has(key)) return;
     seenEn.add(key);
@@ -26716,12 +27037,36 @@ function parseStructuredOptimizeResponse(rawOut, fallbackRawInput = '') {
   });
 
   return {
+    ok: true,
+    repaired,
     baseEnglish,
     baseJapanese,
     filename,
     recommendedOptions,
     aiEnhancements: aiEnhancements.slice(0, 6),
-    fallbackUsed
+    fallbackUsed: repaired
+  };
+}
+
+function parseStructuredOptimizeResponse(rawOut, fallbackRawInput = '') {
+  const safeRes = parseOptimizeJsonSafely(rawOut);
+  if (!safeRes.ok) {
+    return {
+      ok: false,
+      baseEnglish: '',
+      baseJapanese: '',
+      filename: '',
+      recommendedOptions: { realismMode: null, chips: [], fluxRealismMode: null, nb3VisualEnhance: null },
+      aiEnhancements: [],
+      fallbackUsed: false,
+      repaired: false,
+      error: safeRes.error || '最適化レスポンスの解析に失敗しました（再試行してください）',
+      rawExcerpt: safeRes.rawExcerpt || ''
+    };
+  }
+  return {
+    ...safeRes,
+    baseJapanese: safeRes.baseJapanese || fallbackRawInput || ''
   };
 }
 
@@ -26818,21 +27163,33 @@ async function optimizePromptToEnglish() {
 
   try {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
-    const data = await safeFetchJson(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: sysInst }] },
-        contents: [{
-          parts: [{ text: contextParts.join('\n') }]
-        }],
-        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: {
-          temperature: 0.3,
-          responseMimeType: 'application/json'
-        }
-      })
-    }, 'gemini', 45000);
+    const buildOptReqBody = (useJsonMime) => ({
+      systemInstruction: { parts: [{ text: sysInst }] },
+      contents: [{
+        parts: [{ text: contextParts.join('\n') }]
+      }],
+      safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+      ...(useJsonMime ? { generationConfig: { responseMimeType: 'application/json' } } : {})
+    });
+    let data;
+    try {
+      data = await safeFetchJson(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(buildOptReqBody(true))
+      }, 'gemini', 45000);
+    } catch (mimeErr) {
+      const mTxt = String(mimeErr?.apiMessage || mimeErr?.message || '');
+      if (/responseMimeType|response_mime_type|JSON mode|mime.?type/i.test(mTxt)) {
+        data = await safeFetchJson(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(buildOptReqBody(false))
+        }, 'gemini', 45000);
+      } else {
+        throw mimeErr;
+      }
+    }
 
     const blockReason = data?.promptFeedback?.blockReason || '';
     const finishReason = data?.candidates?.[0]?.finishReason || '';
@@ -26853,8 +27210,14 @@ async function optimizePromptToEnglish() {
     }
 
     const parsed = parseStructuredOptimizeResponse(rawOut, rawPrompt);
-    if (!parsed.baseEnglish) {
-      throw new Error('最適化プロンプトが空でした。入力を見直して再度お試しください。');
+    if (!parsed.ok || !parsed.baseEnglish) {
+      const parseErr = new Error(parsed.error || '最適化レスポンスの解析に失敗しました（再試行してください）');
+      parseErr.providerId = 'gemini';
+      parseErr.httpStatus = 'JSON_PARSE_ERROR';
+      parseErr.rawResponse = parsed.rawExcerpt
+        ? `【先頭抜粋】${parsed.rawExcerpt}\n\n【受信テキスト全文】\n${rawOut}`
+        : rawOut;
+      throw parseErr;
     }
 
     // Add Gemini API translation token cost to existing cost counter
@@ -27129,8 +27492,14 @@ function buildPromptParts(options = {}) {
   const noAnthroRequested = /擬人化禁止|擬人化なし|擬人化しない|anthropomorph/i.test(rawNegText + ' ' + rawUserText);
 
   const hasEnBox = !!(options.hasEnOverride ?? (enOverrideText.length > 0));
-  const composeMode = (appState.englishPromptComposeMode === 'raw_only' && hasEnBox) ? 'raw_only' : 'compose';
+  const effectiveComposeSetting = typeof options.composeModeOverride === 'string'
+    ? options.composeModeOverride
+    : appState.englishPromptComposeMode;
+  const composeMode = (effectiveComposeSetting === 'raw_only' && hasEnBox) ? 'raw_only' : 'compose';
   const isRawOnly = composeMode === 'raw_only';
+  const sourceAiEnhancements = Array.isArray(options.aiEnhancementsOverride)
+    ? options.aiEnhancementsOverride
+    : (Array.isArray(appState.aiEnhancements) ? appState.aiEnhancements : []);
 
   let primaryUserText = '';
   if (typeof options.translatedUserText === 'string') {
@@ -27167,7 +27536,9 @@ function buildPromptParts(options = {}) {
 
   const aiSug = appState.aiSuggestedOptions || {};
   const aiSugChips = Array.isArray(aiSug.chips) ? aiSug.chips : [];
-  const excludedMap = appState.excludedUiParts || {};
+  const excludedMap = (options.excludedUiPartsOverride && typeof options.excludedUiPartsOverride === 'object')
+    ? options.excludedUiPartsOverride
+    : (appState.excludedUiParts || {});
 
   const parts = []; // Structured items for both Subtraction Panel & final prompt assembly
   const segments = []; // Exact ordered strings for finalPrompt
@@ -27189,8 +27560,8 @@ function buildPromptParts(options = {}) {
   }
 
   // 2. Base user prompt (with duplication sanitize guard against enabled AI enhancements)
-  const activeEnhForDedup = (!isRawOnly && Array.isArray(appState.aiEnhancements))
-    ? appState.aiEnhancements.filter(e => e && e.enabled !== false && String(e.textEn || '').trim())
+  const activeEnhForDedup = (!isRawOnly && Array.isArray(sourceAiEnhancements))
+    ? sourceAiEnhancements.filter(e => e && e.enabled !== false && String(e.textEn || '').trim())
     : [];
   const effectiveBaseUserText = (primaryUserText && activeEnhForDedup.length > 0 && typeof stripDuplicatedClausesFromBase === 'function')
     ? stripDuplicatedClausesFromBase(primaryUserText, activeEnhForDedup)
@@ -27212,9 +27583,9 @@ function buildPromptParts(options = {}) {
   }
 
   // 3. AI Enhancement parts (ONLY in compose mode, with inter-part deduplication guard for final assembly)
-  if (!isRawOnly && Array.isArray(appState.aiEnhancements) && appState.aiEnhancements.length > 0) {
+  if (!isRawOnly && Array.isArray(sourceAiEnhancements) && sourceAiEnhancements.length > 0) {
     const pushedEnhTexts = [];
-    appState.aiEnhancements.forEach((enh, idx) => {
+    sourceAiEnhancements.forEach((enh, idx) => {
       if (!enh || !enh.textEn) return;
       const on = enh.enabled !== false;
       const sent = ensurePromptSentenceEnd(enh.textEn);
@@ -28173,7 +28544,7 @@ async function compressStudioPromptForFlux(btnEl) {
         contents: [{ role: 'user', parts: [{ text: `Current structured prompt (${beforeLen} chars):
 ${userPayload}` }] }],
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: { temperature: 0.2, maxOutputTokens: 2048, responseMimeType: 'application/json' }
+        generationConfig: { maxOutputTokens: 2048, responseMimeType: 'application/json' }
       })
     });
 
@@ -28329,7 +28700,7 @@ async function mildConvertStudioPromptForNb3(btnEl) {
         contents: [{ role: 'user', parts: [{ text: `Structured prompt to make NB3-safe:
 ${userPayload}` }] }],
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: { temperature: 0.25, maxOutputTokens: 2048, responseMimeType: 'application/json' }
+        generationConfig: { maxOutputTokens: 2048, responseMimeType: 'application/json' }
       })
     });
 
@@ -28473,11 +28844,15 @@ function renderPromptSubtractionPanel(partsResult = null) {
     renderStudioOptionContentBars();
   }
 
+  const clearPartsBtn = document.getElementById('clearStudioPartsBtn');
+  const totalAiEnhCount = (Array.isArray(appState.aiEnhancements) ? appState.aiEnhancements : []).filter(e => e && String(e.textEn || '').trim()).length;
+
   if (res.mode === 'raw_only') {
     if (countEl) countEl.textContent = 'スキップ中';
     if (resetBtn) resetBtn.style.display = 'none';
     if (exclUiBtn) exclUiBtn.style.display = 'none';
     if (reconcileBtn) reconcileBtn.style.display = 'none';
+    if (clearPartsBtn) clearPartsBtn.style.display = 'none';
     const bulkSaveStudioBtn = document.getElementById('bulkSaveStudioPartsBtn');
     if (bulkSaveStudioBtn) bulkSaveStudioBtn.style.display = 'none';
     const fluxCompBtnRaw = document.getElementById('fluxCompressStudioBtn');
@@ -28505,6 +28880,9 @@ function renderPromptSubtractionPanel(partsResult = null) {
   }
   const activeAiEnhItems = items.filter(p => p.enabled && p.category === 'ai_enh' && p.textEn);
   const activeAiEnhCount = activeAiEnhItems.length;
+  if (clearPartsBtn) {
+    clearPartsBtn.style.display = totalAiEnhCount > 0 ? 'inline-flex' : 'none';
+  }
   if (reconcileBtn) {
     reconcileBtn.style.display = activeAiEnhCount > 0 ? 'inline-flex' : 'none';
   }
@@ -28715,8 +29093,22 @@ async function buildFinalPromptForGeneration(onStatus, targetOverride = null) {
     hasEnOverride: !!enOverrideText,
     forPreview: false,
     targetProviderId: targetOverride?.pid,
-    targetModelId: targetOverride?.modelId
+    targetModelId: targetOverride?.modelId,
+    aiEnhancementsOverride: (snap && Array.isArray(snap.aiEnhancements)) ? snap.aiEnhancements : undefined,
+    composeModeOverride: (snap && typeof snap.englishPromptComposeMode === 'string') ? snap.englishPromptComposeMode : undefined,
+    excludedUiPartsOverride: (snap && snap.excludedUiParts && typeof snap.excludedUiParts === 'object') ? snap.excludedUiParts : undefined
   });
+
+  if (typeof detectPromptJsonLeakage === 'function') {
+    const leak = detectPromptJsonLeakage(prompt);
+    if (leak.leaked) {
+      const leakErr = new Error(`送信プロンプトに未解析のJSON断片や日本語メタ情報が混入しているため送信をブロックしました（${leak.reason}）。英語確認欄の内容を確認するか、再最適化してください。`);
+      leakErr.httpStatus = 'PROMPT_SANITY_BLOCK';
+      leakErr.rawResponse = String(prompt || '').slice(0, 600);
+      throw leakErr;
+    }
+  }
+
   return { prompt, rawUserText, translatedUserText, translatedNegativeText };
 }
 
@@ -28797,15 +29189,31 @@ function clearPromptField(inputId) {
   }
   updatePromptCharCounts();
   if (inputId === 'scenePromptInput' || inputId === 'negativePromptInput') {
+    let clearedPartsCount = 0;
     if (inputId === 'scenePromptInput') {
+      const enVal = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
+      clearedPartsCount = (Array.isArray(appState.aiEnhancements) ? appState.aiEnhancements : []).filter(e => e && String(e.textEn || '').trim()).length;
+      appState.studioLoadedVaultId = null;
+      if (typeof resetStudioPromptDecomposedState === 'function') {
+        resetStudioPromptDecomposedState({ preserveJa: !!enVal, resetJaBox: !enVal });
+      }
       if (typeof clearLoadedVaultBadge === 'function') clearLoadedVaultBadge(true);
+      if (typeof syncEnglishPromptBoxUI === 'function') syncEnglishPromptBoxUI();
     }
     updatePromptPreview();
     saveStudioDraftNow();
     if (inputId === 'scenePromptInput') {
       const enVal = (document.getElementById('optimizedEnglishPromptInput')?.value || '').trim();
       if (enVal) {
-        showToast('英語確認欄が優先送信ONのまま残っています（不要なら英語欄もクリアしてください）');
+        showToast(clearedPartsCount > 0
+          ? `分解パーツ(${clearedPartsCount}件)をクリアしました。英語確認欄は残っています（不要なら英語欄もクリアしてください）`
+          : '英語確認欄が優先送信ONのまま残っています（不要なら英語欄もクリアしてください）');
+        return;
+      }
+      if (hadText || clearedPartsCount > 0) {
+        showToast(clearedPartsCount > 0
+          ? `プロンプトと分解パーツ(${clearedPartsCount}件)をクリアしました`
+          : 'プロンプトをクリアしました');
         return;
       }
     }
@@ -29125,7 +29533,7 @@ async function translateTweakPromptWithGemini() {
         systemInstruction: { parts: [{ text: sysInst }] },
         contents: [{ role: 'user', parts: [{ text: userMsg }] }],
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: { temperature: 0.35, maxOutputTokens: 640, responseMimeType: 'application/json' }
+        generationConfig: { maxOutputTokens: 640, responseMimeType: 'application/json' }
       })
     }, 'gemini', 30000);
 
@@ -31225,6 +31633,8 @@ async function loadImageIntoEditor(options = {}) {
   appState.adjustUndoStack = [];
   appState.adjustComparing = false;
   appState.adjustHoldComparing = false;
+  appState.cropPreviewMode = 'edit';
+  if (typeof cancelActiveCropDrag === 'function') cancelActiveCropDrag();
   if (options.preserveBeforeComposite && options.preserveBeforeComposite.dataUrl) {
     appState.editorBeforeComposite = { ...options.preserveBeforeComposite };
   } else if (!options.keepBeforeComposite) {
@@ -31353,6 +31763,8 @@ async function clearEditorImage() {
   appState.upscaleBackup = null;
   appState.adjustComparing = false;
   appState.adjustHoldComparing = false;
+  appState.cropPreviewMode = 'edit';
+  if (typeof cancelActiveCropDrag === 'function') cancelActiveCropDrag();
   if (typeof beauty_resetComparisonState === 'function') beauty_resetComparisonState();
   syncAdjustControlsUI();
   renderEditorPreviewStage();
@@ -31769,7 +32181,11 @@ function isToolModified(adj, toolKey) {
   if (toolKey === 'selective') return Array.isArray(adj.spots) && adj.spots.length > 0;
   if (toolKey === 'grad') return (adj.gradExposure || 0) !== 0 || (adj.gradSat || 0) !== 0 || (adj.gradTemp || 0) !== 0;
   if (toolKey === 'frame') return !!adj.frameStyle && adj.frameStyle !== 'none';
-  if (toolKey === 'crop') return (adj.cropRatio && adj.cropRatio !== 'orig') || !!adj.flipX || ((adj.rotation || 0) % 360) !== 0 || (Number(adj.tilt) || 0) !== 0;
+  if (toolKey === 'crop') {
+    const hasFreeCrop = adj.cropRatio === 'free' && adj.freeRect && (adj.freeRect.w < 0.999 || adj.freeRect.h < 0.999);
+    const hasZoom = clampCropZoom(adj.cropZoom) > 1.001;
+    return (adj.cropRatio && adj.cropRatio !== 'orig') || hasZoom || hasFreeCrop || !!adj.flipX || ((adj.rotation || 0) % 360) !== 0 || (Number(adj.tilt) || 0) !== 0;
+  }
   return false;
 }
 
@@ -31803,11 +32219,14 @@ function getActiveEditStack(adj = appState.adjust) {
   }
   if (isToolModified(adj, 'crop')) {
     const parts = [];
-    if (adj.cropRatio && adj.cropRatio !== 'orig') parts.push(adj.cropRatio);
+    if (adj.cropRatio === 'free') parts.push('自由');
+    else if (adj.cropRatio && adj.cropRatio !== 'orig') parts.push(adj.cropRatio);
+    const zPct = Math.round(clampCropZoom(adj.cropZoom) * 100);
+    if (zPct > 100) parts.push(`${zPct}%`);
     if (adj.flipX) parts.push('反転');
     if (adj.rotation % 360) parts.push(`${adj.rotation}°`);
     if (Number(adj.tilt) || 0) parts.push(`傾き${Number(adj.tilt) > 0 ? '+' : ''}${adj.tilt}°`);
-    stack.push({ key: 'crop', label: `切り抜き & 回転（${parts.join('・')}）`, enabled: isToolEnabled(adj, 'crop') });
+    stack.push({ key: 'crop', label: `切り抜き & 回転（${parts.join('・') || '調整済'}）`, enabled: isToolEnabled(adj, 'crop') });
   }
   return stack;
 }
@@ -31821,37 +32240,90 @@ function hasAnyAdjustmentData(adj = appState.adjust) {
 }
 
 function getEffectiveAspectLabel(adj = appState.adjust) {
-  if (adj && isToolEnabled(adj, 'crop') && adj.cropRatio && adj.cropRatio !== 'orig') return adj.cropRatio;
+  if (adj && isToolEnabled(adj, 'crop') && adj.cropRatio && adj.cropRatio !== 'orig') {
+    return adj.cropRatio === 'free' ? '自由' : adj.cropRatio;
+  }
   return (appState.editorResult && appState.editorResult.aspectId) || appState.aspectId || '16:9';
 }
 
 function computeAdjustedGeometry(imgW, imgH, adj = appState.adjust) {
+  const safeW = Math.max(1, Number(imgW) || 1);
+  const safeH = Math.max(1, Number(imgH) || 1);
   const cropOn = isToolEnabled(adj, 'crop');
   const rotDeg = cropOn ? (adj.rotation || 0) : 0;
   const rot90 = (rotDeg % 180) !== 0;
-  const rotW = rot90 ? imgH : imgW;
-  const rotH = rot90 ? imgW : imgH;
-  const opt = cropOn ? CROP_RATIO_OPTIONS.find(o => o.id === adj.cropRatio) : null;
-  if (!opt || !opt.ratioVal) {
-    return { rotW, rotH, cropX: 0, cropY: 0, cropW: rotW, cropH: rotH, slackX: 0, slackY: 0 };
+  const rotW = rot90 ? safeH : safeW;
+  const rotH = rot90 ? safeW : safeH;
+  if (!cropOn) {
+    return {
+      rotW, rotH, cropX: 0, cropY: 0, cropW: rotW, cropH: rotH,
+      slackX: 0, slackY: 0, zoom: 1,
+      normRect: { x: 0, y: 0, w: 1, h: 1 }
+    };
   }
-  const targetRatio = opt.ratioVal;
-  const curRatio = rotW / rotH;
-  let cropW, cropH;
-  if (curRatio > targetRatio) {
-    cropH = rotH;
-    cropW = Math.max(1, Math.round(rotH * targetRatio));
-  } else {
-    cropW = rotW;
-    cropH = Math.max(1, Math.round(rotW / targetRatio));
+  if (adj.cropRatio === 'free') {
+    const fr = clampFreeRect(adj.freeRect);
+    const cropW = Math.max(1, Math.min(rotW, Math.round(fr.w * rotW)));
+    const cropH = Math.max(1, Math.min(rotH, Math.round(fr.h * rotH)));
+    const slackX = Math.max(0, rotW - cropW);
+    const slackY = Math.max(0, rotH - cropH);
+    const cropX = Math.max(0, Math.min(slackX, Math.round(fr.x * rotW)));
+    const cropY = Math.max(0, Math.min(slackY, Math.round(fr.y * rotH)));
+    const effZoom = clampCropZoom(1 / Math.max(fr.w, fr.h));
+    return { rotW, rotH, cropX, cropY, cropW, cropH, slackX, slackY, zoom: effZoom, normRect: fr };
   }
+  const opt = CROP_RATIO_OPTIONS.find(o => o.id === adj.cropRatio) || null;
+  const zoom = clampCropZoom(adj.cropZoom);
+  let baseW = rotW;
+  let baseH = rotH;
+  if (opt && opt.ratioVal) {
+    const targetRatio = opt.ratioVal;
+    const curRatio = rotW / rotH;
+    if (curRatio > targetRatio) {
+      baseH = rotH;
+      baseW = rotH * targetRatio;
+    } else {
+      baseW = rotW;
+      baseH = rotW / targetRatio;
+    }
+  }
+  const cropW = Math.max(1, Math.min(rotW, Math.round(baseW / zoom)));
+  const cropH = Math.max(1, Math.min(rotH, Math.round(baseH / zoom)));
   const slackX = Math.max(0, rotW - cropW);
   const slackY = Math.max(0, rotH - cropH);
-  const ox = Math.max(-100, Math.min(100, adj.cropOffsetX || 0)) / 100;
-  const oy = Math.max(-100, Math.min(100, adj.cropOffsetY || 0)) / 100;
-  const cropX = Math.round((slackX / 2) + (slackX / 2) * ox);
-  const cropY = Math.round((slackY / 2) + (slackY / 2) * oy);
-  return { rotW, rotH, cropX, cropY, cropW, cropH, slackX, slackY };
+  const ox = Math.max(-100, Math.min(100, Number(adj.cropOffsetX) || 0)) / 100;
+  const oy = Math.max(-100, Math.min(100, Number(adj.cropOffsetY) || 0)) / 100;
+  const cropX = Math.max(0, Math.min(slackX, Math.round((slackX / 2) + (slackX / 2) * ox)));
+  const cropY = Math.max(0, Math.min(slackY, Math.round((slackY / 2) + (slackY / 2) * oy)));
+  const normRect = {
+    x: cropX / rotW,
+    y: cropY / rotH,
+    w: cropW / rotW,
+    h: cropH / rotH
+  };
+  return { rotW, rotH, cropX, cropY, cropW, cropH, slackX, slackY, zoom, normRect };
+}
+
+function getFixedBaseNormSize(rotW, rotH, ratioId) {
+  const opt = CROP_RATIO_OPTIONS.find(o => o.id === ratioId);
+  if (!opt || !opt.ratioVal) return { baseW: 1, baseH: 1 };
+  const targetRatio = opt.ratioVal;
+  const curRatio = rotW / rotH;
+  if (curRatio > targetRatio) {
+    return { baseW: (rotH * targetRatio) / rotW, baseH: 1 };
+  }
+  return { baseW: 1, baseH: (rotW / targetRatio) / rotH };
+}
+
+function syncFreeRectToSliders(adj) {
+  if (!adj || adj.cropRatio !== 'free') return;
+  const fr = clampFreeRect(adj.freeRect);
+  adj.freeRect = fr;
+  adj.cropZoom = clampCropZoom(1 / Math.max(fr.w, fr.h));
+  const sx = 1 - fr.w;
+  const sy = 1 - fr.h;
+  adj.cropOffsetX = sx > 0.001 ? Math.max(-100, Math.min(100, Math.round(((fr.x - sx / 2) / (sx / 2)) * 100))) : 0;
+  adj.cropOffsetY = sy > 0.001 ? Math.max(-100, Math.min(100, Math.round(((fr.y - sy / 2) / (sy / 2)) * 100))) : 0;
 }
 
 /* --- Precomputed sRGB <-> Linear Float32 LUTs & Continuous Skin Mask --- */
@@ -31900,10 +32372,14 @@ function getSkinWeightLinear(rLin, gLin, bLin) {
   return wEllipse * wWarm * wLuma;
 }
 
-function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) {
+function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null, opts = null) {
   const srcW = img.naturalWidth || img.width;
   const srcH = img.naturalHeight || img.height;
-  const geom = computeAdjustedGeometry(srcW, srcH, adj);
+  const skipCrop = !!(opts && opts.skipCrop);
+  const baseGeom = computeAdjustedGeometry(srcW, srcH, adj);
+  const geom = skipCrop
+    ? { ...baseGeom, cropX: 0, cropY: 0, cropW: baseGeom.rotW, cropH: baseGeom.rotH, slackX: 0, slackY: 0 }
+    : baseGeom;
 
   let outW = geom.cropW;
   let outH = geom.cropH;
@@ -32587,7 +33063,7 @@ function renderAdjustedCanvas(img, adj = appState.adjust, maxPreviewDim = null) 
     }
 
     // Step 6: Frame (Border)
-    const fStyle = frameOn ? (adj.frameStyle || 'none') : 'none';
+    const fStyle = (!skipCrop && frameOn) ? (adj.frameStyle || 'none') : 'none';
     if (fStyle !== 'none') {
       const fPct = Math.max(1, Math.min(20, Number(adj.frameWidth) || 6)) / 100;
       const pad = Math.max(2, Math.round(Math.min(outW, outH) * fPct));
@@ -32645,6 +33121,317 @@ function scheduleAdjustPreviewRender() {
   });
 }
 
+let cropDragState = null;
+let cropOverlayRafId = null;
+let cropSuppressClickUntil = 0;
+let cropOverlayBound = false;
+
+function isCropEditOverlayActive() {
+  if (appState.view !== 'editor') return false;
+  if (!appState.editorResult || !appState.adjustSourceImg) return false;
+  if (appState.adjustComparing || appState.adjustHoldComparing) return false;
+  if (appState.activeAdjustTool !== 'crop') return false;
+  if (appState.cropPreviewMode === 'result') return false;
+  return true;
+}
+
+function getRenderedCanvasStageRect() {
+  const stage = document.getElementById('editorPreviewStage');
+  const canvas = document.getElementById('adjustPreviewCanvas');
+  if (!stage || !canvas) return null;
+  const sRect = stage.getBoundingClientRect();
+  const cRect = canvas.getBoundingClientRect();
+  if (sRect.width <= 0 || sRect.height <= 0 || cRect.width <= 0 || cRect.height <= 0) return null;
+  const cw = canvas.width || 1;
+  const ch = canvas.height || 1;
+  const cRatio = cw / ch;
+  const boxRatio = cRect.width / cRect.height;
+  let drawW = cRect.width;
+  let drawH = cRect.height;
+  let padX = 0;
+  let padY = 0;
+  if (boxRatio > cRatio) {
+    drawW = cRect.height * cRatio;
+    padX = (cRect.width - drawW) / 2;
+  } else {
+    drawH = cRect.width / cRatio;
+    padY = (cRect.height - drawH) / 2;
+  }
+  return {
+    left: (cRect.left - sRect.left) + padX,
+    top: (cRect.top - sRect.top) + padY,
+    width: drawW,
+    height: drawH,
+    stageW: sRect.width,
+    stageH: sRect.height
+  };
+}
+
+function syncCropOverlayBox() {
+  const overlay = document.getElementById('cropOverlayLayer');
+  const frameBox = document.getElementById('cropFrameBox');
+  const mTop = document.getElementById('cropMaskTop');
+  const mBot = document.getElementById('cropMaskBottom');
+  const mLeft = document.getElementById('cropMaskLeft');
+  const mRight = document.getElementById('cropMaskRight');
+  if (!overlay || !frameBox || !mTop || !mBot || !mLeft || !mRight) return;
+
+  if (!isCropEditOverlayActive()) {
+    overlay.classList.remove('active', 'is-free-mode', 'is-dragging');
+    return;
+  }
+
+  const img = appState.adjustSourceImg;
+  const geom = computeAdjustedGeometry(img.naturalWidth || img.width, img.naturalHeight || img.height, appState.adjust);
+  const box = getRenderedCanvasStageRect();
+  if (!box || box.width <= 2 || box.height <= 2) {
+    overlay.classList.remove('active');
+    return;
+  }
+
+  const nr = geom.normRect || { x: 0, y: 0, w: 1, h: 1 };
+  const fx = box.left + nr.x * box.width;
+  const fy = box.top + nr.y * box.height;
+  const fw = Math.max(8, nr.w * box.width);
+  const fh = Math.max(8, nr.h * box.height);
+
+  overlay.classList.add('active');
+  overlay.classList.toggle('is-free-mode', appState.adjust.cropRatio === 'free');
+
+  frameBox.style.left = `${fx.toFixed(1)}px`;
+  frameBox.style.top = `${fy.toFixed(1)}px`;
+  frameBox.style.width = `${fw.toFixed(1)}px`;
+  frameBox.style.height = `${fh.toFixed(1)}px`;
+
+  mTop.style.left = '0px';
+  mTop.style.top = '0px';
+  mTop.style.width = `${box.stageW.toFixed(1)}px`;
+  mTop.style.height = `${Math.max(0, fy).toFixed(1)}px`;
+
+  const bottomTop = fy + fh;
+  mBot.style.left = '0px';
+  mBot.style.top = `${bottomTop.toFixed(1)}px`;
+  mBot.style.width = `${box.stageW.toFixed(1)}px`;
+  mBot.style.height = `${Math.max(0, box.stageH - bottomTop).toFixed(1)}px`;
+
+  mLeft.style.left = '0px';
+  mLeft.style.top = `${fy.toFixed(1)}px`;
+  mLeft.style.width = `${Math.max(0, fx).toFixed(1)}px`;
+  mLeft.style.height = `${fh.toFixed(1)}px`;
+
+  const rightLeft = fx + fw;
+  mRight.style.left = `${rightLeft.toFixed(1)}px`;
+  mRight.style.top = `${fy.toFixed(1)}px`;
+  mRight.style.width = `${Math.max(0, box.stageW - rightLeft).toFixed(1)}px`;
+  mRight.style.height = `${fh.toFixed(1)}px`;
+}
+
+function cancelActiveCropDrag() {
+  if (cropOverlayRafId) {
+    cancelAnimationFrame(cropOverlayRafId);
+    cropOverlayRafId = null;
+  }
+  cropDragState = null;
+  const overlay = document.getElementById('cropOverlayLayer');
+  if (overlay) overlay.classList.remove('is-dragging');
+}
+
+function updateCropLiveMetricsUI() {
+  if (!appState.adjustSourceImg || !appState.editorResult) return;
+  const img = appState.adjustSourceImg;
+  const r = appState.editorResult;
+  const geom = computeAdjustedGeometry(img.naturalWidth || img.width, img.naturalHeight || img.height, appState.adjust);
+  const dimNote = document.getElementById('adjCropDimNote');
+  if (dimNote) dimNote.textContent = `${geom.cropW}×${geom.cropH}px`;
+  const effAspectId = getEffectiveAspectLabel(appState.adjust);
+  const metaEl = document.getElementById('editorImageMeta');
+  if (metaEl) {
+    const activeAdj = hasActiveAdjustments(appState.adjust);
+    const adjTag = activeAdj ? '・現像適用中' : '';
+    metaEl.textContent = (geom.cropW !== r.width || geom.cropH !== r.height)
+      ? `${r.width}×${r.height} → ${geom.cropW}×${geom.cropH}px (${effAspectId})${adjTag}`
+      : `${r.width}×${r.height}px (${effAspectId})${adjTag}`;
+  }
+  const zoomEl = document.getElementById('adjCropZoom');
+  const cxEl = document.getElementById('adjCropX');
+  const cyEl = document.getElementById('adjCropY');
+  if (zoomEl) zoomEl.value = Math.round(clampCropZoom(appState.adjust.cropZoom) * 100);
+  if (cxEl) cxEl.value = appState.adjust.cropOffsetX || 0;
+  if (cyEl) cyEl.value = appState.adjust.cropOffsetY || 0;
+  syncAdjustSliderLabels();
+  updateCropOffsetUI();
+  updateEditorExportAccSummary();
+}
+
+function applyDraggedNormRectToAdjust(rect, rotW, rotH) {
+  const adj = appState.adjust;
+  if (adj.cropRatio === 'free') {
+    adj.freeRect = clampFreeRect(rect);
+    syncFreeRectToSliders(adj);
+  } else {
+    const base = getFixedBaseNormSize(rotW, rotH, adj.cropRatio);
+    const newZoom = clampCropZoom(base.baseW / Math.max(0.01, rect.w));
+    adj.cropZoom = newZoom;
+    const nw = Math.min(1, base.baseW / newZoom);
+    const nh = Math.min(1, base.baseH / newZoom);
+    const sx = 1 - nw;
+    const sy = 1 - nh;
+    const clampedX = Math.max(0, Math.min(sx, rect.x));
+    const clampedY = Math.max(0, Math.min(sy, rect.y));
+    adj.cropOffsetX = sx > 0.001 ? Math.max(-100, Math.min(100, Math.round(((clampedX - sx / 2) / (sx / 2)) * 100))) : 0;
+    adj.cropOffsetY = sy > 0.001 ? Math.max(-100, Math.min(100, Math.round(((clampedY - sy / 2) / (sy / 2)) * 100))) : 0;
+  }
+  delete adj.disabledTools.crop;
+}
+
+function computeDraggedCropRect(state, dx, dy) {
+  const s = state.startRect;
+  const act = state.action;
+  if (act === 'move') {
+    return {
+      x: Math.max(0, Math.min(1 - s.w, s.x + dx)),
+      y: Math.max(0, Math.min(1 - s.h, s.y + dy)),
+      w: s.w,
+      h: s.h
+    };
+  }
+  if (state.isFree) {
+    let left = s.x;
+    let top = s.y;
+    let right = s.x + s.w;
+    let bottom = s.y + s.h;
+    if (act.includes('w')) left = Math.max(0, Math.min(right - CROP_FREE_MIN_SIZE, s.x + dx));
+    if (act.includes('e')) right = Math.min(1, Math.max(left + CROP_FREE_MIN_SIZE, s.x + s.w + dx));
+    if (act.includes('n')) top = Math.max(0, Math.min(bottom - CROP_FREE_MIN_SIZE, s.y + dy));
+    if (act.includes('s')) bottom = Math.min(1, Math.max(top + CROP_FREE_MIN_SIZE, s.y + s.h + dy));
+    return clampFreeRect({ x: left, y: top, w: right - left, h: bottom - top });
+  }
+  // Fixed-aspect corner resize: anchor opposite corner & maintain exact aspect ratio
+  const base = state.baseNorm;
+  const minW = base.baseW / CROP_ZOOM_MAX;
+  const maxW = base.baseW;
+  const aspectWH = base.baseW / Math.max(1e-6, base.baseH);
+  const anchorX = act.includes('w') ? (s.x + s.w) : s.x;
+  const anchorY = act.includes('n') ? (s.y + s.h) : s.y;
+  const rawW = act.includes('w') ? (s.w - dx) : (s.w + dx);
+  const rawH = act.includes('n') ? (s.h - dy) : (s.h + dy);
+  const candW1 = rawW;
+  const candW2 = rawH * aspectWH;
+  const desiredW = Math.abs(dx) >= Math.abs(dy) ? candW1 : candW2;
+  const availW = act.includes('w') ? anchorX : (1 - anchorX);
+  const availH = act.includes('n') ? anchorY : (1 - anchorY);
+  const maxWByBounds = Math.min(maxW, availW, availH * aspectWH);
+  const newW = Math.max(minW, Math.min(maxWByBounds, desiredW));
+  const newH = newW / aspectWH;
+  const newX = act.includes('w') ? (anchorX - newW) : anchorX;
+  const newY = act.includes('n') ? (anchorY - newH) : anchorY;
+  return {
+    x: Math.max(0, Math.min(1 - newW, newX)),
+    y: Math.max(0, Math.min(1 - newH, newY)),
+    w: newW,
+    h: newH
+  };
+}
+
+function initCropOverlayInteractions() {
+  if (cropOverlayBound) return;
+  const overlay = document.getElementById('cropOverlayLayer');
+  if (!overlay) return;
+  cropOverlayBound = true;
+
+  overlay.addEventListener('pointerdown', (e) => {
+    if (!isCropEditOverlayActive()) return;
+    const target = e.target.closest('[data-crop-action]');
+    if (!target) return;
+    const action = target.dataset.cropAction;
+    const img = appState.adjustSourceImg;
+    const box = getRenderedCanvasStageRect();
+    if (!img || !box || box.width <= 2 || box.height <= 2) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const geom = computeAdjustedGeometry(img.naturalWidth || img.width, img.naturalHeight || img.height, appState.adjust);
+    cropDragState = {
+      pointerId: e.pointerId,
+      action,
+      startClientX: e.clientX,
+      startClientY: e.clientY,
+      startRect: { ...geom.normRect },
+      box,
+      rotW: geom.rotW,
+      rotH: geom.rotH,
+      isFree: appState.adjust.cropRatio === 'free',
+      baseNorm: getFixedBaseNormSize(geom.rotW, geom.rotH, appState.adjust.cropRatio),
+      hasMoved: false
+    };
+    overlay.classList.add('is-dragging');
+    try { overlay.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+
+  overlay.addEventListener('pointermove', (e) => {
+    if (!cropDragState || e.pointerId !== cropDragState.pointerId) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dxPx = e.clientX - cropDragState.startClientX;
+    const dyPx = e.clientY - cropDragState.startClientY;
+    if (!cropDragState.hasMoved && Math.hypot(dxPx, dyPx) < 2) return;
+    if (!cropDragState.hasMoved) {
+      cropDragState.hasMoved = true;
+      pushAdjustUndo();
+    }
+    const dx = dxPx / cropDragState.box.width;
+    const dy = dyPx / cropDragState.box.height;
+    const nextRect = computeDraggedCropRect(cropDragState, dx, dy);
+    applyDraggedNormRectToAdjust(nextRect, cropDragState.rotW, cropDragState.rotH);
+    if (!cropOverlayRafId) {
+      cropOverlayRafId = requestAnimationFrame(() => {
+        cropOverlayRafId = null;
+        syncCropOverlayBox();
+        updateCropLiveMetricsUI();
+      });
+    }
+  });
+
+  const endDrag = (e) => {
+    if (!cropDragState || e.pointerId !== cropDragState.pointerId) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const moved = cropDragState.hasMoved;
+    try { overlay.releasePointerCapture(e.pointerId); } catch (_) {}
+    cancelActiveCropDrag();
+    cropSuppressClickUntil = Date.now() + 350;
+    if (moved) {
+      syncCropOverlayBox();
+      updateCropLiveMetricsUI();
+      renderEditStackUI();
+      updateEditorButtons();
+      scheduleDraftSave(500);
+    }
+  };
+  overlay.addEventListener('pointerup', endDrag);
+  overlay.addEventListener('pointercancel', endDrag);
+  window.addEventListener('resize', () => {
+    if (isCropEditOverlayActive()) {
+      requestAnimationFrame(() => syncCropOverlayBox());
+    }
+  });
+}
+
+function toggleCropPreviewMode() {
+  if (!appState.adjustSourceImg) return;
+  cancelActiveCropDrag();
+  appState.cropPreviewMode = appState.cropPreviewMode === 'result' ? 'edit' : 'result';
+  updateCropPreviewModeBtnUI();
+  renderEditorPreviewStage();
+}
+
+function updateCropPreviewModeBtnUI() {
+  const btn = document.getElementById('adjCropPreviewModeBtn');
+  if (!btn) return;
+  const isEdit = appState.cropPreviewMode !== 'result';
+  btn.classList.toggle('active-toggle', isEdit);
+  btn.textContent = isEdit ? '✂ 枠編集中（確認へ）' : '👁 仕上り確認中（枠へ）';
+}
+
 function updateStageInteractiveOverlay() {
   const layer = document.getElementById('stageInteractLayer');
   const reticle = document.getElementById('focusReticle');
@@ -32653,9 +33440,27 @@ function updateStageInteractiveOverlay() {
   const canvas = document.getElementById('adjustPreviewCanvas');
   if (!layer || !reticle || !pinsEl || !hint) return;
 
+  initCropOverlayInteractions();
+
   const has = !!(appState.editorResult && appState.adjustSourceImg);
   const inAdjust = has && !(appState.adjustComparing || appState.adjustHoldComparing);
   const tool = appState.activeAdjustTool;
+
+  if (isCropEditOverlayActive()) {
+    layer.classList.remove('active');
+    reticle.style.display = 'none';
+    pinsEl.innerHTML = '';
+    if (canvas) canvas.style.cursor = 'default';
+    hint.textContent = appState.adjust.cropRatio === 'free'
+      ? '角・辺ドラッグで自由調整 / 枠内ドラッグで移動'
+      : '角ドラッグで拡大縮小 / 枠内ドラッグで位置調整';
+    hint.classList.add('visible');
+    syncCropOverlayBox();
+    return;
+  } else {
+    const cropOv = document.getElementById('cropOverlayLayer');
+    if (cropOv) cropOv.classList.remove('active', 'is-free-mode', 'is-dragging');
+  }
 
   if (!inAdjust || (tool !== 'blur' && tool !== 'selective')) {
     layer.classList.remove('active');
@@ -32751,6 +33556,7 @@ function toggleAdjustSection(panelId) {
 
 function handleAdjustCanvasClick(e) {
   if (!appState.editorResult) return;
+  if (Date.now() < cropSuppressClickUntil || isCropEditOverlayActive()) return;
   const inAdjust = !(appState.adjustComparing || appState.adjustHoldComparing);
   if (inAdjust && (appState.activeAdjustTool === 'blur' || appState.activeAdjustTool === 'selective')) {
     const canvas = document.getElementById('adjustPreviewCanvas');
@@ -32883,8 +33689,9 @@ function renderEditorPreviewStage() {
   if (cmpBadge) {
     cmpBadge.textContent = showingPreComposite ? `比較中（${beforeComp.label || '合成前'}）` : '補正前 (Before)';
   }
+  const cropEditMode = isCropEditOverlayActive();
   if (!isComparing) {
-    const res = renderAdjustedCanvas(img, appState.adjust, 860);
+    const res = renderAdjustedCanvas(img, appState.adjust, 860, cropEditMode ? { skipCrop: true } : null);
     try {
       adjCanvas.width = res.canvas.width;
       adjCanvas.height = res.canvas.height;
@@ -32930,8 +33737,12 @@ function renderEditorPreviewStage() {
   const dimNote = document.getElementById('adjCropDimNote');
   if (dimNote) dimNote.textContent = `${geom.cropW}×${geom.cropH}px`;
 
+  updateCropPreviewModeBtnUI();
   updateCropOffsetUI();
   updateStageInteractiveOverlay();
+  if (cropEditMode) {
+    requestAnimationFrame(() => syncCropOverlayBox());
+  }
   updateEditorButtons();
   updateEditorExportAccSummary();
 }
@@ -33242,8 +34053,15 @@ function selectAdjustTool(toolKey, silent = false) {
       return;
     }
   }
+  const prevTool = appState.activeAdjustTool;
   const valid = DEFAULT_DEV_TOOL_ORDER;
   appState.activeAdjustTool = valid.includes(toolKey) ? toolKey : 'look';
+  if (prevTool !== appState.activeAdjustTool) {
+    cancelActiveCropDrag();
+    if (appState.activeAdjustTool === 'crop') {
+      appState.cropPreviewMode = 'edit';
+    }
+  }
   document.querySelectorAll('#snapseedToolGrid .snapseed-tool-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.tool === appState.activeAdjustTool);
   });
@@ -33252,8 +34070,13 @@ function selectAdjustTool(toolKey, silent = false) {
   });
   if (appState.activeAdjustTool === 'stack') renderEditStackUI();
   if (appState.activeAdjustTool === 'upscale') updateUpscalePanelUI();
+  updateCropPreviewModeBtnUI();
   clearActiveEditorSlider();
-  updateStageInteractiveOverlay();
+  if ((prevTool === 'crop' || appState.activeAdjustTool === 'crop') && prevTool !== appState.activeAdjustTool && appState.adjustSourceImg) {
+    renderEditorPreviewStage();
+  } else {
+    updateStageInteractiveOverlay();
+  }
   if (!silent) scheduleDraftSave(500);
 }
 
@@ -33352,7 +34175,7 @@ function resetSingleTool(toolKey) {
     appState.adjust.spots = [];
     appState.adjust.selectedSpotId = null;
   } else if (toolKey === 'crop') {
-    ['cropRatio', 'cropOffsetX', 'cropOffsetY', 'flipX', 'rotation', 'tilt'].forEach(k => { appState.adjust[k] = def[k]; });
+    ['cropRatio', 'cropZoom', 'freeRect', 'cropOffsetX', 'cropOffsetY', 'flipX', 'rotation', 'tilt'].forEach(k => { appState.adjust[k] = def[k]; });
   }
   delete appState.adjust.disabledTools[toolKey];
   syncAdjustControlsUI();
@@ -33413,6 +34236,64 @@ function onAdjustSliderStart() {
 function onAdjustSliderInput(key, rawVal) {
   const val = key === 'tilt' ? parseFloat(rawVal) : parseInt(rawVal, 10);
   if (isNaN(val)) return;
+  if (key === 'cropZoom') {
+    const newZoom = clampCropZoom(val / 100);
+    appState.adjust.cropZoom = newZoom;
+    if (appState.adjust.cropRatio === 'free') {
+      const fr = clampFreeRect(appState.adjust.freeRect);
+      const scaleToMax = Math.min(1 / fr.w, 1 / fr.h);
+      const maxW = fr.w * scaleToMax;
+      const maxH = fr.h * scaleToMax;
+      const cx = fr.x + fr.w / 2;
+      const cy = fr.y + fr.h / 2;
+      let nw = maxW / newZoom;
+      let nh = maxH / newZoom;
+      if (nw < CROP_FREE_MIN_SIZE || nh < CROP_FREE_MIN_SIZE) {
+        const up = Math.max(CROP_FREE_MIN_SIZE / nw, CROP_FREE_MIN_SIZE / nh);
+        nw = Math.min(1, nw * up);
+        nh = Math.min(1, nh * up);
+      }
+      const nx = Math.max(0, Math.min(1 - nw, cx - nw / 2));
+      const ny = Math.max(0, Math.min(1 - nh, cy - nh / 2));
+      appState.adjust.freeRect = clampFreeRect({ x: nx, y: ny, w: nw, h: nh });
+      syncFreeRectToSliders(appState.adjust);
+    }
+    delete appState.adjust.disabledTools.crop;
+    syncAdjustSliderLabels();
+    updateCropOffsetUI();
+    renderEditStackUI();
+    if (isCropEditOverlayActive()) {
+      syncCropOverlayBox();
+      updateCropLiveMetricsUI();
+    } else {
+      scheduleAdjustPreviewRender();
+    }
+    scheduleDraftSave(600);
+    return;
+  }
+  if ((key === 'cropOffsetX' || key === 'cropOffsetY') && appState.adjust.cropRatio === 'free') {
+    appState.adjust[key] = Math.max(-100, Math.min(100, val));
+    const fr = clampFreeRect(appState.adjust.freeRect);
+    if (key === 'cropOffsetX') {
+      const sx = 1 - fr.w;
+      if (sx > 0.001) fr.x = (sx / 2) + (sx / 2) * (appState.adjust.cropOffsetX / 100);
+    } else {
+      const sy = 1 - fr.h;
+      if (sy > 0.001) fr.y = (sy / 2) + (sy / 2) * (appState.adjust.cropOffsetY / 100);
+    }
+    appState.adjust.freeRect = clampFreeRect(fr);
+    delete appState.adjust.disabledTools.crop;
+    syncAdjustSliderLabels();
+    renderEditStackUI();
+    if (isCropEditOverlayActive()) {
+      syncCropOverlayBox();
+      updateCropLiveMetricsUI();
+    } else {
+      scheduleAdjustPreviewRender();
+    }
+    scheduleDraftSave(600);
+    return;
+  }
   appState.adjust[key] = val;
   if (['brightness', 'contrast', 'saturation', 'vibrance', 'whites', 'blacks', 'ambience', 'highlights', 'shadows', 'temperature', 'tint', 'fade', 'vignette', 'centerBrightness', 'skinBrightness', 'skinHue', 'skinSaturation'].includes(key)) {
     delete appState.adjust.disabledTools.tune;
@@ -33434,7 +34315,12 @@ function onAdjustSliderInput(key, rawVal) {
   }
   syncAdjustSliderLabels();
   renderEditStackUI();
-  scheduleAdjustPreviewRender();
+  if ((key === 'cropOffsetX' || key === 'cropOffsetY') && isCropEditOverlayActive()) {
+    syncCropOverlayBox();
+    updateCropLiveMetricsUI();
+  } else {
+    scheduleAdjustPreviewRender();
+  }
   scheduleDraftSave(600);
 }
 
@@ -33673,9 +34559,35 @@ function setAdjustCropRatio(ratioId) {
   if (!CROP_RATIO_OPTIONS.some(o => o.id === ratioId)) return;
   if (appState.adjust.cropRatio === ratioId) return;
   pushAdjustUndo();
-  appState.adjust.cropRatio = ratioId;
-  appState.adjust.cropOffsetX = 0;
-  appState.adjust.cropOffsetY = 0;
+  const img = appState.adjustSourceImg;
+  const imgW = img ? (img.naturalWidth || img.width || 1000) : 1000;
+  const imgH = img ? (img.naturalHeight || img.height || 1000) : 1000;
+  const prevGeom = computeAdjustedGeometry(imgW, imgH, appState.adjust);
+  const prevRect = prevGeom.normRect || { x: 0, y: 0, w: 1, h: 1 };
+  const prevCx = prevRect.x + prevRect.w / 2;
+  const prevCy = prevRect.y + prevRect.h / 2;
+  const wasFree = appState.adjust.cropRatio === 'free';
+
+  if (ratioId === 'free') {
+    appState.adjust.cropRatio = 'free';
+    appState.adjust.freeRect = clampFreeRect(prevRect);
+    syncFreeRectToSliders(appState.adjust);
+  } else {
+    appState.adjust.cropRatio = ratioId;
+    if (wasFree) {
+      appState.adjust.cropZoom = 1.0;
+      const base = getFixedBaseNormSize(prevGeom.rotW, prevGeom.rotH, ratioId);
+      const sx = 1 - base.baseW;
+      const sy = 1 - base.baseH;
+      const nx = Math.max(0, Math.min(sx, prevCx - base.baseW / 2));
+      const ny = Math.max(0, Math.min(sy, prevCy - base.baseH / 2));
+      appState.adjust.cropOffsetX = sx > 0.001 ? Math.max(-100, Math.min(100, Math.round(((nx - sx / 2) / (sx / 2)) * 100))) : 0;
+      appState.adjust.cropOffsetY = sy > 0.001 ? Math.max(-100, Math.min(100, Math.round(((ny - sy / 2) / (sy / 2)) * 100))) : 0;
+    } else {
+      appState.adjust.cropOffsetX = 0;
+      appState.adjust.cropOffsetY = 0;
+    }
+  }
   delete appState.adjust.disabledTools.crop;
   syncAdjustControlsUI();
   renderEditorPreviewStage();
@@ -33685,6 +34597,13 @@ function setAdjustCropRatio(ratioId) {
 function toggleAdjustFlip() {
   pushAdjustUndo();
   appState.adjust.flipX = !appState.adjust.flipX;
+  if (appState.adjust.cropRatio === 'free' && appState.adjust.freeRect) {
+    const fr = clampFreeRect(appState.adjust.freeRect);
+    appState.adjust.freeRect = clampFreeRect({ x: 1 - fr.x - fr.w, y: fr.y, w: fr.w, h: fr.h });
+    syncFreeRectToSliders(appState.adjust);
+  } else if (appState.adjust.cropOffsetX) {
+    appState.adjust.cropOffsetX = -appState.adjust.cropOffsetX;
+  }
   delete appState.adjust.disabledTools.crop;
   syncAdjustControlsUI();
   renderEditorPreviewStage();
@@ -33694,8 +34613,14 @@ function toggleAdjustFlip() {
 function rotateAdjust90() {
   pushAdjustUndo();
   appState.adjust.rotation = ((appState.adjust.rotation || 0) + 90) % 360;
-  appState.adjust.cropOffsetX = 0;
-  appState.adjust.cropOffsetY = 0;
+  if (appState.adjust.cropRatio === 'free' && appState.adjust.freeRect) {
+    const fr = clampFreeRect(appState.adjust.freeRect);
+    appState.adjust.freeRect = clampFreeRect({ x: 1 - (fr.y + fr.h), y: fr.x, w: fr.h, h: fr.w });
+    syncFreeRectToSliders(appState.adjust);
+  } else {
+    appState.adjust.cropOffsetX = 0;
+    appState.adjust.cropOffsetY = 0;
+  }
   delete appState.adjust.disabledTools.crop;
   syncAdjustControlsUI();
   renderEditorPreviewStage();
@@ -33762,7 +34687,7 @@ function updateCropOffsetUI() {
   const rowX = document.getElementById('cropOffsetXRow');
   const rowY = document.getElementById('cropOffsetYRow');
   if (!rowX || !rowY) return;
-  if (!appState.adjustSourceImg || appState.adjust.cropRatio === 'orig' || !isToolEnabled(appState.adjust, 'crop')) {
+  if (!appState.adjustSourceImg || !isToolEnabled(appState.adjust, 'crop')) {
     rowX.classList.add('is-disabled');
     rowY.classList.add('is-disabled');
     return;
@@ -33807,6 +34732,8 @@ function syncAdjustSliderLabels() {
   document.getElementById('adjDramaSatVal').textContent = fmtSigned(a.dramaSat || 0);
   document.getElementById('adjBlurStrengthVal').textContent = `${a.blurStrength || 0}%`;
   document.getElementById('adjBlurTransitionVal').textContent = `${a.blurTransition || 45}%`;
+  const zValEl = document.getElementById('adjCropZoomVal');
+  if (zValEl) zValEl.textContent = `${Math.round(clampCropZoom(a.cropZoom) * 100)}%`;
   const tVal = Number(a.tilt) || 0;
   document.getElementById('adjTiltVal').textContent = `${tVal > 0 ? '+' : ''}${tVal}°`;
   document.getElementById('adjCropXVal').textContent = `${(a.cropOffsetX || 0) > 0 ? '+' : ''}${a.cropOffsetX || 0}%`;
@@ -33846,6 +34773,8 @@ function syncAdjustControlsUI() {
   document.getElementById('adjDramaSat').value = a.dramaSat || 0;
   document.getElementById('adjBlurStrength').value = a.blurStrength || 0;
   document.getElementById('adjBlurTransition').value = a.blurTransition || 45;
+  const zInput = document.getElementById('adjCropZoom');
+  if (zInput) zInput.value = Math.round(clampCropZoom(a.cropZoom) * 100);
   document.getElementById('adjTilt').value = Number(a.tilt) || 0;
   document.getElementById('adjCropX').value = a.cropOffsetX || 0;
   document.getElementById('adjCropY').value = a.cropOffsetY || 0;
@@ -33855,6 +34784,7 @@ function syncAdjustControlsUI() {
   renderCropRatioUI();
   renderSelectiveSpotsUI();
   renderEditStackUI();
+  updateCropPreviewModeBtnUI();
   updateCropOffsetUI();
   updateCompareBtnUI();
   const flipBtn = document.getElementById('adjFlipBtn');
@@ -35063,8 +35993,14 @@ async function detailAction(act) {
       promptEl.value = scene.userPrompt || scene.prompt;
       const enEl = document.getElementById('optimizedEnglishPromptInput');
       if (enEl) enEl.value = '';
+      appState.studioLoadedVaultId = null;
       appState.optimizedEnglishPrompt = '';
+      appState.optimizedEnglishPromptProtected = false;
+      appState.englishPromptComposeMode = 'compose';
       appState.generatedFilenameBase = '';
+      if (typeof resetStudioPromptDecomposedState === 'function') {
+        resetStudioPromptDecomposedState({ resetJaBox: true });
+      }
       if (typeof clearLoadedVaultBadge === 'function') clearLoadedVaultBadge(true);
       if (typeof syncEnglishPromptBoxUI === 'function') syncEnglishPromptBoxUI();
     }
@@ -38594,10 +39530,17 @@ function applyVaultPromptToStudio(id, opts = {}) {
   const hasMatchingDecomposed = !!(dec && (!dec.sourceHash || dec.sourceHash === chosenHash));
 
   appState.studioLoadedVaultId = item.id;
-  appState.aiSuggestedOptions = { realismMode: null, chips: [], fluxRealismMode: null, nb3VisualEnhance: null };
-  appState.excludedUiParts = {};
-  appState.lastOptimizedSourcePrompt = '';
-  appState.lastOptimizedRawEnglish = '';
+  if (typeof resetStudioPromptDecomposedState === 'function') {
+    resetStudioPromptDecomposedState({ resetJaBox: false });
+  } else {
+    appState.aiEnhancements = [];
+    appState.aiSuggestedOptions = { realismMode: null, chips: [], fluxRealismMode: null, nb3VisualEnhance: null };
+    appState.excludedUiParts = {};
+    appState.lastOptimizedSourcePrompt = '';
+    appState.lastOptimizedRawEnglish = '';
+    appState.reconciledPromptHash = '';
+    appState.optimizedEnglishJaTranslation = '';
+  }
   appState.generatedFilenameBase = deriveEnglishFilenameBase(chosenEn, item.memoJa || '', 40);
   appState.englishPromptBoxOpen = true;
 
@@ -38619,12 +39562,13 @@ function applyVaultPromptToStudio(id, opts = {}) {
       renderEnJaTranslationBox('studioEnJaTransBox', dec.baseJapanese || '');
     }
   } else {
-    // Un-decomposed (or prompt changed): default to raw_only (compose OFF) to prevent residual chip collision
+    // Un-decomposed (or prompt changed): guarantee zero residual decomposed parts and reset metadata
     if (enEl) enEl.value = chosenEn;
     appState.optimizedEnglishPrompt = chosenEn;
     appState.optimizedEnglishPromptProtected = true;
     appState.englishPromptComposeMode = 'raw_only';
     appState.aiEnhancements = [];
+    appState.reconciledPromptHash = '';
     const activeProvKey = getActiveProviderVariantKey();
     const resolvedJa = (item.jaVariants && item.jaVariants[activeProvKey])
       ? String(item.jaVariants[activeProvKey]).trim()
@@ -40246,6 +41190,9 @@ function switchView(viewName, opts = {}) {
   if (typeof syncPartsVaultBulkBarUI === 'function') syncPartsVaultBulkBarUI();
   if (typeof scheduleViewportTapGuard === 'function') scheduleViewportTapGuard();
   if (prevView === 'editor' && viewName !== 'editor') {
+    if (typeof cancelActiveCropDrag === 'function') cancelActiveCropDrag();
+    const cropOv = document.getElementById('cropOverlayLayer');
+    if (cropOv) cropOv.classList.remove('active', 'is-free-mode', 'is-dragging');
     if (typeof beauty_releaseOffscreenCaches === 'function') beauty_releaseOffscreenCaches();
   }
   if (prevView === 'gallery' && viewName !== 'gallery') {
@@ -48281,17 +49228,17 @@ function applyVaultGenToStudio() {
   const baseEnToSet = hasDec ? dec.baseEnglish : promptEn;
   const baseJaToSet = hasDec ? (dec.baseJapanese || vaultGenState.promptJa || '') : (vaultGenState.promptJa || '');
 
+  if (typeof resetStudioPromptDecomposedState === 'function') {
+    resetStudioPromptDecomposedState({ resetJaBox: false });
+  }
   if (enEl) enEl.value = baseEnToSet;
+  appState.studioLoadedVaultId = null;
   appState.optimizedEnglishPrompt = baseEnToSet;
   appState.optimizedEnglishPromptProtected = !hasDec;
   appState.englishPromptComposeMode = hasDec ? 'compose' : 'raw_only';
   appState.aiEnhancements = hasDec
     ? dec.enhancements.map(e => ({ ...e, enabled: true, fromVaultDecompose: true }))
     : [];
-  appState.aiSuggestedOptions = { realismMode: null, chips: [], fluxRealismMode: null, nb3VisualEnhance: null };
-  appState.excludedUiParts = {};
-  appState.lastOptimizedSourcePrompt = '';
-  appState.lastOptimizedRawEnglish = '';
   appState.optimizedEnglishJaTranslation = baseJaToSet;
   appState.generatedFilenameBase = deriveEnglishFilenameBase(promptEn, baseJaToSet, 40);
   appState.englishPromptBoxOpen = true;
@@ -48372,7 +49319,7 @@ async function translateRefineTextViaGeminiFallback(text, pid) {
       systemInstruction: { parts: [{ text: sysInst }] },
       contents: [{ parts: [{ text }] }],
       safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-      generationConfig: { temperature: 0.25, maxOutputTokens: 400 }
+      generationConfig: { maxOutputTokens: 400 }
     })
   }, 'gemini', 35000);
   const out = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
@@ -48446,7 +49393,7 @@ async function enhanceRefinePromptWithGemini() {
         systemInstruction: { parts: [{ text: sysInst }] },
         contents: [{ parts: [{ text: userMsg }] }],
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: { temperature: 0.45, maxOutputTokens: 700, responseMimeType: 'application/json' }
+        generationConfig: { maxOutputTokens: 700, responseMimeType: 'application/json' }
       })
     }, 'gemini', 45000);
 
@@ -50193,7 +51140,7 @@ async function callPromptOptimizationTextLLM({ systemPrompt, userPrompt, tempera
   const runGemini = async () => {
     if (typeof onProviderStart === 'function') onProviderStart('gemini');
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`;
-    const genCfg = { temperature, maxOutputTokens };
+    const genCfg = { maxOutputTokens };
     if (jsonMode) genCfg.responseMimeType = 'application/json';
     try {
       const data = await safeFetchJson(endpoint, {
@@ -51766,7 +52713,6 @@ async function extractStyleFromMyStyleImage() {
         }],
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
         generationConfig: {
-          temperature: 0.25,
           maxOutputTokens: 350,
           responseMimeType: 'application/json'
         }
@@ -54853,7 +55799,7 @@ async function myChar_extractIdentityProfile(silent = false) {
       body: JSON.stringify({
         contents: [{ parts }],
         safetySettings: typeof GEMINI_RELAXED_SAFETY_SETTINGS !== 'undefined' ? GEMINI_RELAXED_SAFETY_SETTINGS : undefined,
-        generationConfig: { temperature: 0.2, maxOutputTokens: 320 }
+        generationConfig: { maxOutputTokens: 320 }
       })
     }, 'gemini', 45000);
 
@@ -57962,7 +58908,6 @@ async function beauty_runAutoDiagnose() {
       }],
       safetySettings: typeof GEMINI_RELAXED_SAFETY_SETTINGS !== 'undefined' ? GEMINI_RELAXED_SAFETY_SETTINGS : undefined,
       generationConfig: {
-        temperature: 0.15,
         responseMimeType: 'application/json'
       }
     };
@@ -58211,7 +59156,6 @@ async function beauty_getSceneDescriptionForFlux(baseDataUrl, signal = null) {
       }],
       safetySettings: typeof GEMINI_RELAXED_SAFETY_SETTINGS !== 'undefined' ? GEMINI_RELAXED_SAFETY_SETTINGS : undefined,
       generationConfig: {
-        temperature: 0.2,
         responseMimeType: 'application/json'
       }
     };
@@ -62307,7 +63251,6 @@ async function rewriteVaultVariationWithGemini(opts = {}) {
         contents: [{ role: 'user', parts: [{ text: userText }] }],
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
         generationConfig: {
-          temperature: 0.25,
           maxOutputTokens: 2048,
           responseMimeType: 'application/json'
         }
@@ -62905,7 +63848,7 @@ async function regenerateJaTranslationForEnglishBox(enInputId, jaBoxId, btnId, c
         systemInstruction: { parts: [{ text: sysInst }] },
         contents: [{ role: 'user', parts: [{ text: enText }] }],
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: { temperature: 0.2, maxOutputTokens: 500 }
+        generationConfig: { maxOutputTokens: 500 }
       })
     }, 'gemini', 25000);
 
@@ -63175,7 +64118,6 @@ async function decomposeCurrentPromptToParts(opts = {}) {
           contents: [{ role: 'user', parts: [{ text: rawEn }] }],
           safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
           generationConfig: {
-            temperature: 0.2,
             maxOutputTokens: 1600,
             responseMimeType: 'application/json'
           }
@@ -63423,7 +64365,7 @@ async function translateFinalComposedPromptToJapanese() {
         systemInstruction: { parts: [{ text: sysInst }] },
         contents: [{ role: 'user', parts: [{ text: finalEn }] }],
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: { temperature: 0.2, maxOutputTokens: 900 }
+        generationConfig: { maxOutputTokens: 900 }
       })
     }, 'gemini', 28000);
 
@@ -63988,7 +64930,6 @@ async function runGeminiDecomposePromptText(rawEn) {
       contents: [{ role: 'user', parts: [{ text }] }],
       safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
       generationConfig: {
-        temperature: 0.2,
         maxOutputTokens: 1600,
         responseMimeType: 'application/json'
       }
@@ -64121,7 +65062,6 @@ async function runGeminiDiffDecomposePromptText(rawEn, existingDec) {
       contents: [{ role: 'user', parts: [{ text: userSections.join('\n\n') }] }],
       safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
       generationConfig: {
-        temperature: 0.2,
         maxOutputTokens: 2048,
         responseMimeType: 'application/json'
       }
@@ -64573,7 +65513,7 @@ async function generatePartEnWithGemini(btnEl) {
         systemInstruction: { parts: [{ text: sysInst }] },
         contents: [{ role: 'user', parts: [{ text: `Category: ${catVal}\nMemo: ${seed}` }] }],
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: { temperature: 0.35, maxOutputTokens: 512, responseMimeType: 'application/json' }
+        generationConfig: { maxOutputTokens: 512, responseMimeType: 'application/json' }
       })
     }, 'gemini', 25000);
     const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
@@ -64991,7 +65931,7 @@ async function regenStudioPartJa(btnEl) {
         systemInstruction: { parts: [{ text: sysInst }] },
         contents: [{ role: 'user', parts: [{ text: enVal }] }],
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: { temperature: 0.2, maxOutputTokens: 320, responseMimeType: 'application/json' }
+        generationConfig: { maxOutputTokens: 320, responseMimeType: 'application/json' }
       })
     }, 'gemini', 20000);
     const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
@@ -65099,7 +66039,7 @@ async function reconcileStudioPartsWithGemini(btnEl) {
         systemInstruction: { parts: [{ text: sysInst }] },
         contents: [{ role: 'user', parts: [{ text: userPayload }] }],
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: { temperature: 0.15, maxOutputTokens: 1600, responseMimeType: 'application/json' }
+        generationConfig: { maxOutputTokens: 1600, responseMimeType: 'application/json' }
       })
     }, 'gemini', 30000);
     const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
@@ -66037,7 +66977,6 @@ async function startPartsAiCleanupScan() {
           contents: [{ role: 'user', parts: [{ text: `CATEGORY: ${cat}\nPARTS (${items.length}):\n${JSON.stringify(payloadItems)}` }] }],
           safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
           generationConfig: {
-            temperature: 0.2,
             maxOutputTokens: 2048,
             responseMimeType: 'application/json'
           }
@@ -68991,6 +69930,9 @@ function sfGenQueue_captureStudioPromptSnapshot(pid, modelId) {
     rawNegText: (document.getElementById('negativePromptInput')?.value || '').trim(),
     activeSubjectId: appState.activeSubjectId || null,
     rawSubjText: activeSubj && activeSubj.prompt ? String(activeSubj.prompt).trim() : '',
+    aiEnhancements: Array.isArray(appState.aiEnhancements) ? appState.aiEnhancements.map(e => ({ ...e })) : [],
+    englishPromptComposeMode: appState.englishPromptComposeMode || 'compose',
+    excludedUiParts: appState.excludedUiParts ? JSON.parse(JSON.stringify(appState.excludedUiParts)) : {},
     pid,
     modelId
   };
