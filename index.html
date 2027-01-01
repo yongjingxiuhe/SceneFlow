@@ -4893,6 +4893,134 @@ white-space: nowrap;
 .nb3-options-card.visible {
   display: flex;
 }
+/* ===== Qwen-Image 3.5 Options & MyChar Send-Count Selector ===== */
+.qwen35-options-card {
+  display: none;
+  margin-top: 8px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.10), rgba(14, 165, 233, 0.08));
+  border: 1px solid rgba(129, 140, 248, 0.38);
+  flex-direction: column;
+  gap: 8px;
+}
+.qwen35-options-card.visible {
+  display: flex;
+}
+.qwen35-options-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #a5b4fc;
+}
+.qwen35-options-pill {
+  font-size: 0.63rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(129, 140, 248, 0.16);
+  border: 1px solid rgba(129, 140, 248, 0.40);
+  color: #c7d2fe;
+}
+.qwen35-toggle-item {
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: rgba(15, 23, 42, 0.52);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+.qwen35-inline-warn {
+  display: none;
+  margin-top: 4px;
+  font-size: 0.67rem;
+  color: #fbbf24;
+  line-height: 1.35;
+}
+.qwen35-inline-warn.visible {
+  display: block;
+}
+.neg-unsupported-notice {
+  display: none;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(245, 158, 11, 0.10);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  font-size: 0.72rem;
+  color: #fde68a;
+  line-height: 1.4;
+}
+.neg-unsupported-notice.visible {
+  display: block;
+}
+.myChar_refCountBox {
+  display: none;
+  padding: 7px 10px 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.38);
+  flex-direction: column;
+  gap: 6px;
+}
+.myChar_refCountBox.visible {
+  display: flex;
+}
+.myChar_refCountHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.myChar_refCountTitle {
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+.myChar_refCountLimit {
+  font-size: 0.66rem;
+  color: #94a3b8;
+}
+.myChar_refCountBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.myChar_refCountBtn {
+  min-width: 34px;
+  min-height: 30px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.72);
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+.myChar_refCountBtn.active {
+  background: rgba(56, 189, 248, 0.24);
+  border-color: rgba(56, 189, 248, 0.85);
+  color: #e0f2fe;
+}
+.myChar_refCountCostLine {
+  font-size: 0.70rem;
+  font-weight: 700;
+  color: #7dd3fc;
+  line-height: 1.35;
+}
+.myChar_refCountGuardNote {
+  display: none;
+  font-size: 0.66rem;
+  color: #fbbf24;
+  line-height: 1.3;
+}
+.myChar_refCountGuardNote.visible {
+  display: block;
+}
 .nb3-options-head {
   display: flex;
   align-items: center;
@@ -14276,6 +14404,15 @@ button.runpod-lora1-trig-status {
               <button type="button" class="btn btn-secondary btn-xs" onclick="myChar_openModal('studio')">管理</button>
             </div>
           </div>
+          <div id="myChar_studioRefCountBox" class="myChar_refCountBox" aria-label="マイキャラ参照の送信枚数設定">
+            <div class="myChar_refCountHead">
+              <span class="myChar_refCountTitle">📷 マイキャラ参照の送信枚数</span>
+              <span id="myChar_studioRefCountLimit" class="myChar_refCountLimit">上限 1枚</span>
+            </div>
+            <div id="myChar_studioRefCountBtns" class="myChar_refCountBtns" role="radiogroup" aria-label="送信枚数を選択"></div>
+            <div id="myChar_studioRefCountCost" class="myChar_refCountCostLine">現在 1枚送信（参照追加コスト目安: +$0.008）</div>
+            <div id="myChar_studioRefCountGuard" class="myChar_refCountGuardNote"></div>
+          </div>
           <div id="myChar_studioNotice" class="myChar_notice">※複数枚顔参照はNano Banana 3選択時に有効です（他モデルでは外見プロファイルのみ反映）</div>
         </div>
 
@@ -14600,7 +14737,7 @@ button.runpod-lora1-trig-status {
               </div>
             </div>
 
-            <details class="prompt-preview-box" style="margin-top:8px;">
+            <details id="negativePromptDetails" class="prompt-preview-box" style="margin-top:8px;">
               <summary>ネガティブプロンプト（除外したい要素・任意）</summary>
               <div id="negativePresetChips" class="neg-chip-bar"></div>
               <div class="prompt-input-toolbar" style="margin-top:6px;">
@@ -14612,6 +14749,9 @@ button.runpod-lora1-trig-status {
                 <span class="prompt-resize-grip" role="separator" aria-label="枠の高さを調整" title="ドラッグして高さを調整"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="11" y1="3" x2="3" y2="11"/><line x1="11" y1="7" x2="7" y2="11"/></svg></span>
               </div>
             </details>
+            <div id="negativePromptUnsupportedNotice" class="neg-unsupported-notice" role="status" aria-live="polite">
+              ⚠️ ネガティブプロンプト：Qwen-Image 3.5 は非対応のため送信されません
+            </div>
 
             <div id="seedControlRow" class="seed-control-row is-unlocked">
               <label for="seedInput">Seed値</label>
@@ -14666,6 +14806,38 @@ button.runpod-lora1-trig-status {
                       <span class="slider"></span>
                     </label>
                   </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="qwen35StudioOptionsCard" class="qwen35-options-card" aria-label="Qwen-Image 3.5 専用設定">
+              <div class="qwen35-options-head">
+                <span>✨ Qwen-Image 3.5 専用オプション</span>
+                <span class="qwen35-options-pill">排他切替（併用不可）</span>
+              </div>
+              <div class="qwen35-toggle-item">
+                <div class="toggle-row" style="margin-top:0; padding:2px 0; border-bottom:none;">
+                  <span class="toggle-label-stack">
+                    <span>連続編集・一貫性維持（consistent_edit）</span>
+                    <span class="toggle-sub-hint">元画像の構図・背景・顔を維持したまま部分修正や連続リテイクを行う際にON（マイキャラ参照で別シーンを新規生成する際はOFF推奨）</span>
+                  </span>
+                  <label class="switch">
+                    <input type="checkbox" id="qwen35ConsistentEditToggle" onchange="onQwen35ConsistentEditToggle(this.checked)">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div id="qwen35ConsistentEditRefWarn" class="qwen35-inline-warn">※参照画像が1枚以上ある場合のみAPIへ送信されます（現在0枚）</div>
+              </div>
+              <div class="qwen35-toggle-item">
+                <div class="toggle-row" style="margin-top:0; padding:2px 0; border-bottom:none;">
+                  <span class="toggle-label-stack">
+                    <span>背景透過 PNG 出力（force_rgba）</span>
+                    <span class="toggle-sub-hint">背景を透過した PNG 形式で出力（切り抜き素材向け）</span>
+                  </span>
+                  <label class="switch">
+                    <input type="checkbox" id="qwen35ForceRgbaToggle" onchange="onQwen35ForceRgbaToggle(this.checked)">
+                    <span class="slider"></span>
+                  </label>
                 </div>
               </div>
             </div>
@@ -19395,8 +19567,9 @@ const ALIBABA_REGIONS = {
 };
 
 const DEFAULT_ALIBABA_MODELS = [
-  { id: 'qwen-image-3.0',       name: 'Qwen-Image 3.0',       desc: '最新標準モデル（高精細・自然な描写・参照画像対応）', estCost: 0.025, recommended: true,  useCaseBadge: '🔤 文字・デザイン' },
-  { id: 'qwen-image-3.0-pro',   name: 'Qwen-Image 3.0 Pro',   desc: '最高画質・繊細な光と質感表現向け',                     estCost: 0.045, recommended: true,  useCaseBadge: '🎨 最高質感・デザイン' },
+  { id: 'qwen-image-3.5',       name: 'Qwen-Image 3.5',       desc: '最新標準・連続編集/透過PNG対応（参照最大10枚）',       estCost: 0.012, recommended: true,  useCaseBadge: '✨ 最新標準・透過/編集' },
+  { id: 'qwen-image-3.0',       name: 'Qwen-Image 3.0',       desc: '高精細・自然な描写・参照画像対応（参照最大3枚）',      estCost: 0.025, recommended: true,  useCaseBadge: '🔤 文字・デザイン' },
+  { id: 'qwen-image-3.0-pro',   name: 'Qwen-Image 3.0 Pro',   desc: '最高画質・繊細な光と質感表現向け（参照最大3枚）',      estCost: 0.045, recommended: true,  useCaseBadge: '🎨 最高質感・デザイン' },
   { id: 'qwen-image-2.1-turbo', name: 'Qwen-Image 2.1 Turbo', desc: '高速・低コスト生成向け',                               estCost: 0.015, recommended: false, useCaseBadge: '⚡ 高速・低コスト' },
   { id: 'qwen-image-2.1-pro',   name: 'Qwen-Image 2.1 Pro',   desc: '高精細バランス型モデル',                               estCost: 0.035, recommended: false, useCaseBadge: '⚖ バランス高精細' }
 ];
@@ -19958,6 +20131,9 @@ let appState = {
   alibabaRegion: 'cn',
   alibabaBaseUrl: '',
   alibabaPromptExtend: false,
+  alibabaQwen35ConsistentEdit: false,
+  alibabaQwen35ForceRgba: false,
+  myCharRefCountByProvider: { alibaba: 1, gemini: 4 },
   alibabaModels: [],
   alibabaModelId: DEFAULT_ALIBABA_MODELS[0].id,
 
@@ -20349,6 +20525,20 @@ function loadSettings() {
   appState.alibabaRegion = ALIBABA_REGIONS[reg] ? reg : 'cn';
   appState.alibabaBaseUrl = normalizeAlibabaBaseUrl(safeGetLS('sc_alibabaBaseUrl', ''));
   appState.alibabaPromptExtend = safeGetLS('sc_alibabaPromptExtend', 'false') === 'true';
+  const savedQ35Ce = safeGetLS('sc_alibabaQwen35ConsistentEdit', 'false') === 'true';
+  const savedQ35Rgba = safeGetLS('sc_alibabaQwen35ForceRgba', 'false') === 'true';
+  appState.alibabaQwen35ConsistentEdit = savedQ35Ce;
+  appState.alibabaQwen35ForceRgba = savedQ35Ce ? false : savedQ35Rgba;
+  try {
+    const rawRc = safeGetLS('sc_myCharRefCountByProvider', '');
+    const parsedRc = rawRc ? JSON.parse(rawRc) : null;
+    appState.myCharRefCountByProvider = {
+      alibaba: (parsedRc && Number.isFinite(Number(parsedRc.alibaba)) && Number(parsedRc.alibaba) >= 1) ? Math.floor(Number(parsedRc.alibaba)) : 1,
+      gemini: (parsedRc && Number.isFinite(Number(parsedRc.gemini)) && Number(parsedRc.gemini) >= 1) ? Math.floor(Number(parsedRc.gemini)) : 4
+    };
+  } catch (_) {
+    appState.myCharRefCountByProvider = { alibaba: 1, gemini: 4 };
+  }
   appState.alibabaModelId = safeGetLS('sc_alibabaModelId', DEFAULT_ALIBABA_MODELS[0].id);
   buildProviderModels('alibaba');
 
@@ -20598,6 +20788,9 @@ function saveMetaNow() {
   safeSetLS('sc_alibabaRegion', appState.alibabaRegion);
   safeSetLS('sc_alibabaBaseUrl', appState.alibabaBaseUrl);
   safeSetLS('sc_alibabaPromptExtend', String(!!appState.alibabaPromptExtend));
+  safeSetLS('sc_alibabaQwen35ConsistentEdit', String(!!appState.alibabaQwen35ConsistentEdit));
+  safeSetLS('sc_alibabaQwen35ForceRgba', String(!!appState.alibabaQwen35ForceRgba));
+  safeSetLS('sc_myCharRefCountByProvider', JSON.stringify(appState.myCharRefCountByProvider || { alibaba: 1, gemini: 4 }));
   safeSetLS('sc_alibabaModelId', appState.alibabaModelId);
   safeSetLS('sc_geminiModelId', appState.geminiModelId);
   safeSetLS('sc_geminiTransparentBg', String(!!appState.geminiTransparentBg));
@@ -22489,14 +22682,123 @@ async function pollAlibabaTask(baseUrl, apiKey, taskId, onStatus, signal = null)
   throw new Error('Alibaba 画像生成タスクがタイムアウトしました。時間をおいて再度お試しください。');
 }
 
-async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, extraRefImages, seed, aspect, overrideSize = null, timeoutMs = null, onStatus, signal }) {
+function isQwenImage35Model(modelId) {
+  const id = String(modelId || '').trim().toLowerCase();
+  return id === 'qwen-image-3.5' || id.startsWith('qwen-image-3.5-');
+}
+
+function isQwenImage35ActiveInStudio() {
+  return getActiveProviderId() === 'alibaba' && isQwenImage35Model(getActiveModelId('alibaba'));
+}
+
+function getAlibabaMaxRefImages(modelId) {
+  return isQwenImage35Model(modelId) ? 10 : 3;
+}
+
+function parseAlibabaSizePixels(sizeStr) {
+  const m = String(sizeStr || '').match(/(\d+)\s*[*x×]\s*(\d+)/i);
+  if (!m) return 0;
+  return (parseInt(m[1], 10) || 0) * (parseInt(m[2], 10) || 0);
+}
+
+function getQwenImage35OutputCost(sizeStr) {
+  const px = parseAlibabaSizePixels(sizeStr);
+  // 225万画素超 = 2K相当 ($0.024)、225万画素以下 = 1K相当 ($0.012)
+  return px > 2250000 ? 0.024 : 0.012;
+}
+
+function getProviderModelRefLimit(pid, modelId) {
+  if (pid === 'alibaba') return getAlibabaMaxRefImages(modelId);
+  if (pid === 'gemini') return 14;
+  return 1;
+}
+
+function getProviderRefInputUnitCost(pid, modelId) {
+  if (pid === 'alibaba') {
+    if (isQwenImage35Model(modelId)) return 0.008;
+    return 0.003;
+  }
+  if (pid === 'gemini') {
+    // Nano Banana 3 等 Gemini 画像モデル: 参照画像1枚あたり約1,120入力トークン ≒ $0.0017
+    return 0.0017;
+  }
+  return 0;
+}
+
+function getDefaultMyCharRefCountForProvider(pid) {
+  if (pid === 'alibaba') return 1;
+  if (pid === 'gemini') return 4;
+  return 1;
+}
+
+function getStudioManualRefCount(pid, modelId) {
+  if (pid === 'runpod') return 0;
+  const bundle = (typeof resolveRefPayloadForModel === 'function')
+    ? resolveRefPayloadForModel(pid, modelId)
+    : { ref1: null, ref2: null };
+  const s = new Set([bundle.ref1, bundle.ref2].filter(Boolean));
+  return s.size;
+}
+
+function getStudioEffectiveRefSummary(pid, modelId) {
+  const refUnitCost = getProviderRefInputUnitCost(pid, modelId);
+  const manualCount = getStudioManualRefCount(pid, modelId);
+  const char = (typeof myChar_getSelected === 'function') ? myChar_getSelected('studio') : null;
+  const regCount = (char && Array.isArray(char.images)) ? char.images.filter(x => x && x.dataUrl).length : 0;
+  const supportsMultiRefBilling = (pid === 'alibaba' || pid === 'gemini');
+  const modelTotalLimit = getProviderModelRefLimit(pid, modelId);
+  if (!supportsMultiRefBilling) {
+    return {
+      supportsSelector: false,
+      manualCount,
+      myCharCount: 0,
+      totalCount: manualCount,
+      maxMyCharAllowed: 0,
+      modelTotalLimit,
+      regCount,
+      refUnitCost: 0,
+      myCharRefCost: 0,
+      totalRefCost: 0
+    };
+  }
+  const remainingForMyChar = Math.max(0, modelTotalLimit - manualCount);
+  const providerMyCharCap = pid === 'alibaba'
+    ? modelTotalLimit
+    : (typeof myChar_STUDIO_MAX_REFS === 'number' ? myChar_STUDIO_MAX_REFS : 5);
+  const maxMyCharAllowed = Math.min(regCount, providerMyCharCap, remainingForMyChar);
+  const savedMap = appState.myCharRefCountByProvider || { alibaba: 1, gemini: 4 };
+  const rawSaved = Number(savedMap[pid]);
+  const desired = (Number.isFinite(rawSaved) && rawSaved >= 1)
+    ? Math.floor(rawSaved)
+    : getDefaultMyCharRefCountForProvider(pid);
+  const myCharCount = (regCount > 0 && maxMyCharAllowed > 0)
+    ? Math.max(1, Math.min(desired, maxMyCharAllowed))
+    : 0;
+  const totalCount = Math.min(modelTotalLimit, manualCount + myCharCount);
+  return {
+    supportsSelector: regCount > 0,
+    manualCount,
+    myCharCount,
+    totalCount,
+    maxMyCharAllowed,
+    modelTotalLimit,
+    regCount,
+    refUnitCost,
+    myCharRefCost: myCharCount * refUnitCost,
+    totalRefCost: totalCount * refUnitCost
+  };
+}
+
+async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImageDataUrl, refImage2DataUrl, extraRefImages, seed, aspect, overrideSize = null, consistentEdit = false, forceRgba = false, timeoutMs = null, onStatus, signal }) {
   const baseUrl = getAlibabaBaseUrl();
   const endpoint = `${baseUrl}/api/v1/services/aigc/multimodal-generation/generation`;
+  const isQwen35 = isQwenImage35Model(modelId);
+  const maxImages = getAlibabaMaxRefImages(modelId);
   const content = [];
   const seenImages = new Set();
   const pushAlibabaImage = (imgUrl) => {
     if (!imgUrl || typeof imgUrl !== 'string') return;
-    if (seenImages.size >= 3 || seenImages.has(imgUrl)) return;
+    if (seenImages.size >= maxImages || seenImages.has(imgUrl)) return;
     seenImages.add(imgUrl);
     content.push({ image: imgUrl });
   };
@@ -22512,8 +22814,19 @@ async function callAlibabaApi({ modelId, apiKey, prompt, negativePrompt, refImag
     prompt_extend: Boolean(appState.alibabaPromptExtend),
     size: overrideSize || aspect.alibabaSize
   };
-  if (negativePrompt) parameters.negative_prompt = negativePrompt;
+  // qwen-image-3.5 は negative_prompt 非対応のため除外
+  if (negativePrompt && !isQwen35) parameters.negative_prompt = negativePrompt;
   if (typeof seed === 'number' && Number.isFinite(seed)) parameters.seed = Math.floor(seed);
+  // qwen-image-3.5 専用排他オプション（両方OFF時および他モデル時は送信しない）
+  if (isQwen35) {
+    const useConsistentEdit = Boolean(consistentEdit) && !Boolean(forceRgba) && seenImages.size > 0;
+    const useForceRgba = Boolean(forceRgba) && !Boolean(consistentEdit);
+    if (useConsistentEdit) {
+      parameters.consistent_edit = true;
+    } else if (useForceRgba) {
+      parameters.force_rgba = true;
+    }
+  }
 
   const data = await safeFetchJson(endpoint, {
     method: 'POST',
@@ -27438,6 +27751,9 @@ function updateRefSingleModelNotice() {
       ? '※現在のモデルは単一画像参照のため自動補完モードで送信します（キャラ・被写体参照を優先添付し、画風条件をプロンプトで補完します）'
       : '※現在のモデルは単一画像参照のため自動補完モードで送信します（画風参照を適用強度・要素指示付きで送信します）';
   }
+  if (typeof myChar_updateStudioRefCountUI === 'function') myChar_updateStudioRefCountUI();
+  if (typeof updateQwen35StudioOptionsUI === 'function') updateQwen35StudioOptionsUI();
+  if (typeof updateGenCostEstimateUI === 'function') updateGenCostEstimateUI();
 }
 
 function syncRefRoleControlsUI() {
@@ -30294,6 +30610,8 @@ async function generateScene(seedOverride = null, triggerBtnId = null, queuedJob
     refBundleSnap = resolveRefPayloadForModel(pid, modelObj.id);
     geminiImageSizeSnap = appState.geminiImageSize || '1K';
     geminiTransparentBgSnap = !!appState.geminiTransparentBg;
+    const alibabaQ35ConsistentEditSnap = (pid === 'alibaba' && isQwenImage35Model(modelObj.id)) ? !!appState.alibabaQwen35ConsistentEdit : false;
+    const alibabaQ35ForceRgbaSnap = (pid === 'alibaba' && isQwenImage35Model(modelObj.id) && !alibabaQ35ConsistentEditSnap) ? !!appState.alibabaQwen35ForceRgba : false;
 
     sfGenQueue_enqueue({
       type: 'normal',
@@ -30307,6 +30625,8 @@ async function generateScene(seedOverride = null, triggerBtnId = null, queuedJob
         promptSnap, refBundle: refBundleSnap,
         geminiImageSize: geminiImageSizeSnap,
         geminiTransparentBg: geminiTransparentBgSnap,
+        alibabaQ35ConsistentEdit: alibabaQ35ConsistentEditSnap,
+        alibabaQ35ForceRgba: alibabaQ35ForceRgbaSnap,
         runpodParams: sfGenQueue_captureRunpodSnapshot()
       },
       runFn: (job) => generateScene(seedOverride, triggerBtnId, job)
@@ -30331,6 +30651,8 @@ async function generateScene(seedOverride = null, triggerBtnId = null, queuedJob
   refBundleSnap = snap.refBundle;
   geminiImageSizeSnap = snap.geminiImageSize || '1K';
   geminiTransparentBgSnap = !!snap.geminiTransparentBg;
+  const alibabaQ35ConsistentEditSnap = !!snap.alibabaQ35ConsistentEdit;
+  const alibabaQ35ForceRgbaSnap = !!snap.alibabaQ35ForceRgba && !alibabaQ35ConsistentEditSnap;
 
   const loading = document.getElementById('studioLoading');
   const loadingText = document.getElementById('studioLoadingText');
@@ -30386,7 +30708,10 @@ async function generateScene(seedOverride = null, triggerBtnId = null, queuedJob
           refImageDataUrl: refBundle.ref1,
           refImage2DataUrl: refBundle.ref2,
           extraRefImages: myCharExtraRefs,
-          seed: iterSeed, aspect, onStatus,
+          seed: iterSeed, aspect,
+          consistentEdit: alibabaQ35ConsistentEditSnap,
+          forceRgba: alibabaQ35ForceRgbaSnap,
+          onStatus,
           signal: singleAbortCtrl.signal
         });
       } else if (pid === 'gemini') {
@@ -30429,10 +30754,13 @@ async function generateScene(seedOverride = null, triggerBtnId = null, queuedJob
       }
 
       const img = await loadImage(dataUrl);
-      const isAlphaPng = (pid === 'gemini' && isNanoBanana3Model(modelObj.id) && appState.geminiTransparentBg && dataUrl.startsWith('data:image/png'))
+      const isAlphaPng = (pid === 'gemini' && isNanoBanana3Model(modelObj.id) && geminiTransparentBgSnap && dataUrl.startsWith('data:image/png'))
+        || (pid === 'alibaba' && isQwenImage35Model(modelObj.id) && alibabaQ35ForceRgbaSnap && dataUrl.startsWith('data:image/png'))
         || await detectImageHasAlpha(dataUrl);
+      const sentRefSet = new Set([refBundle.ref1, refBundle.ref2, ...(Array.isArray(myCharExtraRefs) ? myCharExtraRefs : [])].filter(Boolean));
+      const actualRefCount = Math.min(getProviderModelRefLimit(pid, modelObj.id), sentRefSet.size);
       appState.genCount += 1;
-      appState.estCost += getModelUnitCost(modelObj);
+      appState.estCost += getModelUnitCost(modelObj, { pid, refCount: actualRefCount, alibabaSize: aspect?.alibabaSize });
       saveMeta();
       updateStatsUI();
 
@@ -30811,6 +31139,7 @@ function selectAspectPreset(id) {
   saveMeta();
   renderAspectPresets();
   updateSafeMarginUI();
+  if (typeof updateGenCostEstimateUI === 'function') updateGenCostEstimateUI();
   updatePromptPreview();
 }
 
@@ -37509,14 +37838,83 @@ function getOperationUnitCost(opType, opts = {}) {
   }
 }
 
+function onQwen35ConsistentEditToggle(checked) {
+  const on = Boolean(checked);
+  appState.alibabaQwen35ConsistentEdit = on;
+  if (on && appState.alibabaQwen35ForceRgba) {
+    appState.alibabaQwen35ForceRgba = false;
+  }
+  saveMeta();
+  updateQwen35StudioOptionsUI();
+  updateGenCostEstimateUI();
+}
+
+function onQwen35ForceRgbaToggle(checked) {
+  const on = Boolean(checked);
+  appState.alibabaQwen35ForceRgba = on;
+  if (on && appState.alibabaQwen35ConsistentEdit) {
+    appState.alibabaQwen35ConsistentEdit = false;
+  }
+  saveMeta();
+  updateQwen35StudioOptionsUI();
+  updateGenCostEstimateUI();
+}
+
+function updateQwen35StudioOptionsUI() {
+  const activeQ35 = isQwenImage35ActiveInStudio();
+  const card = document.getElementById('qwen35StudioOptionsCard');
+  if (card) card.classList.toggle('visible', activeQ35);
+
+  // ネガティブプロンプト欄: Qwen-Image 3.5 選択時は非表示＋非対応明示
+  const negDetails = document.getElementById('negativePromptDetails');
+  const negNotice = document.getElementById('negativePromptUnsupportedNotice');
+  if (negDetails) negDetails.style.display = activeQ35 ? 'none' : '';
+  if (negNotice) negNotice.classList.toggle('visible', activeQ35);
+
+  // 排他整合ガード
+  if (appState.alibabaQwen35ConsistentEdit && appState.alibabaQwen35ForceRgba) {
+    appState.alibabaQwen35ForceRgba = false;
+  }
+  const ceToggle = document.getElementById('qwen35ConsistentEditToggle');
+  const rgbaToggle = document.getElementById('qwen35ForceRgbaToggle');
+  if (ceToggle) ceToggle.checked = !!appState.alibabaQwen35ConsistentEdit;
+  if (rgbaToggle) rgbaToggle.checked = !!appState.alibabaQwen35ForceRgba;
+
+  const refWarn = document.getElementById('qwen35ConsistentEditRefWarn');
+  if (refWarn) {
+    const pid = getActiveProviderId();
+    const mid = getActiveModelId(pid);
+    const refInfo = getStudioEffectiveRefSummary(pid, mid);
+    const showWarn = activeQ35 && !!appState.alibabaQwen35ConsistentEdit && refInfo.totalCount === 0;
+    refWarn.classList.toggle('visible', showWarn);
+  }
+}
+
 function getModelUnitCost(modelObj, opts = null) {
+  let baseCost;
   if (modelObj && isNanoBanana3Model(modelObj.id)) {
     const size = opts?.imageSize || appState.geminiImageSize || '1K';
-    return getNb3ResolutionCost(size);
+    baseCost = getNb3ResolutionCost(size);
+  } else if (modelObj && isQwenImage35Model(modelObj.id)) {
+    const ov = appState.modelCostOverrides && appState.modelCostOverrides[`alibaba::${modelObj.id}`];
+    if (typeof ov === 'number' && Number.isFinite(ov) && ov >= 0) {
+      baseCost = ov;
+    } else {
+      const sizeStr = opts?.alibabaSize || (typeof getActiveAspect === 'function' ? getActiveAspect()?.alibabaSize : '');
+      baseCost = getQwenImage35OutputCost(sizeStr);
+    }
+  } else {
+    baseCost = (modelObj && typeof modelObj.estCost === 'number' && Number.isFinite(modelObj.estCost))
+      ? modelObj.estCost
+      : getOperationUnitCost('modelFallback');
   }
-  return (modelObj && typeof modelObj.estCost === 'number' && Number.isFinite(modelObj.estCost))
-    ? modelObj.estCost
-    : getOperationUnitCost('modelFallback');
+  const refCount = (opts && typeof opts.refCount === 'number' && opts.refCount > 0) ? Math.floor(opts.refCount) : 0;
+  if (refCount > 0) {
+    const inferredPid = opts?.pid || (modelObj && isQwenImage35Model(modelObj.id) ? 'alibaba' : (modelObj && String(modelObj.id || '').startsWith('qwen-') ? 'alibaba' : (modelObj && String(modelObj.id || '').startsWith('gemini-') ? 'gemini' : '')));
+    const refUnit = getProviderRefInputUnitCost(inferredPid, modelObj?.id);
+    return baseCost + refCount * refUnit;
+  }
+  return baseCost;
 }
 
 function formatUnitCost(cost) {
@@ -37530,7 +37928,9 @@ function updateGenCostEstimateUI() {
   if (appState.genMode === 'draft4') {
     const resolved = resolveCuratedModelByKey('draft', appState.draftModelKey) || resolveCuratedModelByKey('draft', pickDefaultDraftModelKey());
     const isDraftNb3 = !!(resolved && resolved.pid === 'gemini' && isNanoBanana3Model(resolved.model?.id));
-    const unit = resolved ? (isDraftNb3 ? getOperationUnitCost('nb3', { imageSize: appState.geminiImageSize || '1K' }) : resolved.unitCost) : getOperationUnitCost('draftFallback');
+    const draftRefInfo = resolved ? getStudioEffectiveRefSummary(resolved.pid, resolved.model?.id) : { totalCount: 0, totalRefCost: 0 };
+    const draftBase = resolved ? (isDraftNb3 ? getOperationUnitCost('nb3', { imageSize: appState.geminiImageSize || '1K' }) : resolved.unitCost) : getOperationUnitCost('draftFallback');
+    const unit = draftBase + (draftRefInfo.totalRefCost || 0);
     const total = unit * 4;
     const resTag = isDraftNb3 ? ` [${appState.geminiImageSize || '1K'}]` : '';
     if (label) {
@@ -37553,9 +37953,17 @@ function updateGenCostEstimateUI() {
   const pid = getActiveProviderId();
   const m = getActiveModelObj(pid);
   const isNb3 = pid === 'gemini' && isNanoBanana3Model(m?.id);
-  const unit = getModelUnitCost(m);
+  const isQ35 = pid === 'alibaba' && isQwenImage35Model(m?.id);
+  const asp = (typeof getActiveAspect === 'function') ? getActiveAspect() : null;
+  const refInfo = getStudioEffectiveRefSummary(pid, m?.id);
+  const unit = getModelUnitCost(m, { pid, refCount: refInfo.totalCount, alibabaSize: asp?.alibabaSize });
   const count = [1, 2, 4].includes(appState.batchCount) ? appState.batchCount : 1;
-  const tag = isNb3 ? ` [${appState.geminiImageSize || '1K'}${appState.geminiTransparentBg ? '透過' : ''}]` : '';
+  const tags = [];
+  if (isNb3) tags.push(`${appState.geminiImageSize || '1K'}${appState.geminiTransparentBg ? '透過' : ''}`);
+  if (isQ35 && appState.alibabaQwen35ForceRgba) tags.push('透過PNG');
+  if (isQ35 && appState.alibabaQwen35ConsistentEdit && refInfo.totalCount > 0) tags.push('連続編集');
+  if (refInfo.totalCount > 0 && refInfo.totalRefCost > 0) tags.push(`参照${refInfo.totalCount}枚込`);
+  const tag = tags.length ? ` [${tags.join('・')}]` : '';
   if (count <= 1) {
     badge.textContent = `概算: 約${formatUnitCost(unit)}/枚${tag}`;
   } else {
@@ -37571,11 +37979,14 @@ function updateProviderStudioUI() {
   const m = getActiveModelObj(pid);
   const isNb3 = pid === 'gemini' && isNanoBanana3Model(m?.id);
   const nb3Size = appState.geminiImageSize || '1K';
-  const unitVal = getModelUnitCost(m);
+  const asp = (typeof getActiveAspect === 'function') ? getActiveAspect() : null;
+  const refInfo = getStudioEffectiveRefSummary(pid, m?.id);
+  const unitVal = getModelUnitCost(m, { pid, refCount: refInfo.totalCount, alibabaSize: asp?.alibabaSize });
   const unitStr = formatUnitCost(unitVal);
+  const refPillSuffix = (refInfo.totalCount > 0 && refInfo.totalRefCost > 0) ? `・参照${refInfo.totalCount}枚` : '';
   const pillText = isNb3
-    ? `[${meta.name}] ${m.name} ${nb3Size} (${unitStr}/枚)`
-    : `[${meta.name}] ${m.name} (${unitStr}/枚)`;
+    ? `[${meta.name}] ${m.name} ${nb3Size} (${unitStr}/枚${refPillSuffix})`
+    : `[${meta.name}] ${m.name} (${unitStr}/枚${refPillSuffix})`;
   document.getElementById('activeModelPill').textContent = pillText;
   const headerPillEl = document.getElementById('headerModelPill');
   if (headerPillEl) {
@@ -37583,6 +37994,7 @@ function updateProviderStudioUI() {
     headerPillEl.title = pillText;
   }
   updateNb3StudioOptionsUI();
+  updateQwen35StudioOptionsUI();
   updateGenCostEstimateUI();
 
   updateGenerateButtonUI();
@@ -38447,7 +38859,7 @@ function renderModelListFor(pid) {
       ? '<span class="cost-badge" title="解像度別の固定単価が適用されます">🔒 解像度別固定</span><span class="cost-badge cost-badge-detail">1K $0.034 / 2K $0.050 / 4K $0.113 / 8K $0.340</span>'
       : (pid === 'runpod' && unitCostVal === 0
         ? '<span class="cost-badge">自前GPU ($0 / API課金なし)</span>'
-        : `<span class="cost-badge">約${formatUnitCost(unitCostVal)}/枚</span>`);
+        : `<span class="cost-badge">約${formatUnitCost(unitCostVal)}/枚${(pid === 'alibaba' && typeof isQwenImage35Model === 'function' && isQwenImage35Model(m.id)) ? '〜' : ''}</span>`);
     const costEditBtnHtml = isNb3Fixed
       ? '<button type="button" class="btn btn-outline btn-xs model-cost-edit-btn" disabled title="Nano Banana 3 は解像度別固定単価のため編集できません" style="opacity:0.55; cursor:not-allowed;">🔒 固定</button>'
       : `<button type="button" class="btn btn-outline btn-xs model-cost-edit-btn" title="1枚あたりの単価を編集" onclick="openEditModelCostModal(event, '${pid}', '${escapeAttr(m.id)}')">✎ 単価</button>`;
@@ -46938,10 +47350,15 @@ async function callSingleProviderImage({ pid, modelId, apiKey, prompt, negativeP
     const effectivePrompt = myCharApplied.prompt;
     const myCharExtraRefs = myCharApplied.extraRefImages;
     if (pid === 'alibaba') {
+      const useQ35 = isQwenImage35Model(modelId);
+      const useQ35Ce = useQ35 && !!appState.alibabaQwen35ConsistentEdit;
+      const useQ35Rgba = useQ35 && !useQ35Ce && !!appState.alibabaQwen35ForceRgba;
       return await callAlibabaApi({
         modelId, apiKey, prompt: effectivePrompt, negativePrompt,
         refImageDataUrl, refImage2DataUrl, extraRefImages: myCharExtraRefs, seed, aspect,
         overrideSize: overrideAlibabaSize,
+        consistentEdit: useQ35Ce,
+        forceRgba: useQ35Rgba,
         timeoutMs,
         onStatus, signal
       });
@@ -55323,9 +55740,18 @@ function myChar_applyToStudioRequest({ pid, modelId, prompt, ref1, ref2 }) {
   const isAlibabaMulti = pid === 'alibaba';
   if ((isGeminiMulti || isAlibabaMulti) && hasImages) {
     const existingSet = new Set([ref1, ref2].filter(Boolean));
-    const totalLimit = isAlibabaMulti ? 3 : 14;
+    const totalLimit = (typeof getProviderModelRefLimit === 'function')
+      ? getProviderModelRefLimit(pid, modelId)
+      : (isAlibabaMulti ? 3 : 14);
     const remainingSlots = Math.max(0, totalLimit - existingSet.size);
-    const maxRefs = Math.min(isAlibabaMulti ? 3 : myChar_STUDIO_MAX_REFS, remainingSlots);
+    const providerCap = isAlibabaMulti ? totalLimit : myChar_STUDIO_MAX_REFS;
+    const savedMap = (typeof appState !== 'undefined' && appState.myCharRefCountByProvider) ? appState.myCharRefCountByProvider : {};
+    const rawDesired = Number(savedMap[pid]);
+    const defaultCount = (typeof getDefaultMyCharRefCountForProvider === 'function')
+      ? getDefaultMyCharRefCountForProvider(pid)
+      : (isAlibabaMulti ? 1 : 4);
+    const desiredCount = (Number.isFinite(rawDesired) && rawDesired >= 1) ? Math.floor(rawDesired) : defaultCount;
+    const maxRefs = Math.min(desiredCount, providerCap, remainingSlots);
     const extraRefImages = [];
     for (const item of char.images) {
       const url = item && item.dataUrl;
@@ -55578,6 +56004,7 @@ function myChar_updateInpaintNotice() {
 }
 
 function myChar_updateStudioNotice() {
+  if (typeof myChar_updateStudioRefCountUI === 'function') myChar_updateStudioRefCountUI();
   if (typeof syncAllPulidGuidanceBoxesUI === 'function') syncAllPulidGuidanceBoxesUI();
   if (typeof syncSharedRunpodPanelUI === 'function') {
     syncSharedRunpodPanelUI('studioRp', 'studio');
@@ -55608,12 +56035,17 @@ function myChar_updateStudioNotice() {
     return;
   }
   if (pid === 'alibaba') {
-    noticeEl.textContent = '✨ Alibaba マルチ画像参照：マイキャラ写真（最大3枚）＋外見プロファイルを自動送信します';
+    const refInfo = (typeof getStudioEffectiveRefSummary === 'function') ? getStudioEffectiveRefSummary(pid, m?.id) : null;
+    const maxLim = (typeof getAlibabaMaxRefImages === 'function') ? getAlibabaMaxRefImages(m?.id) : 3;
+    const sendCnt = refInfo ? refInfo.myCharCount : 1;
+    noticeEl.textContent = `✨ Alibaba マルチ画像参照：先頭${sendCnt}枚（モデル上限${maxLim}枚）＋外見プロファイルを送信します`;
     noticeEl.classList.add('visible', 'is-info');
     return;
   }
   if (pid === 'gemini') {
-    noticeEl.textContent = '✨ Gemini マルチ画像参照：マイキャラ写真（最大5枚）＋外見プロファイルを自動送信します';
+    const refInfo = (typeof getStudioEffectiveRefSummary === 'function') ? getStudioEffectiveRefSummary(pid, m?.id) : null;
+    const sendCnt = refInfo ? refInfo.myCharCount : 4;
+    noticeEl.textContent = `✨ Gemini マルチ画像参照：先頭${sendCnt}枚（最大${myChar_STUDIO_MAX_REFS}枚）＋外見プロファイルを送信します`;
     noticeEl.classList.add('visible', 'is-info');
     return;
   }
@@ -55621,10 +56053,89 @@ function myChar_updateStudioNotice() {
   noticeEl.classList.add('visible');
 }
 
+function myChar_selectStudioRefCount(pid, count) {
+  const safePid = (pid === 'alibaba' || pid === 'gemini') ? pid : getActiveProviderId();
+  const safeCnt = Math.max(1, Math.floor(Number(count) || 1));
+  appState.myCharRefCountByProvider = appState.myCharRefCountByProvider || { alibaba: 1, gemini: 4 };
+  appState.myCharRefCountByProvider[safePid] = safeCnt;
+  saveMeta();
+  myChar_updateStudioRefCountUI();
+  myChar_updateStudioNotice();
+  if (typeof updateGenCostEstimateUI === 'function') updateGenCostEstimateUI();
+  if (typeof updateProviderStudioUI === 'function') {
+    // activeModelPill の単価表示も即時同期
+    const activePid = getActiveProviderId();
+    const meta = getActiveProviderMeta(activePid);
+    const m = getActiveModelObj(activePid);
+    const isNb3 = activePid === 'gemini' && isNanoBanana3Model(m?.id);
+    const nb3Size = appState.geminiImageSize || '1K';
+    const asp = (typeof getActiveAspect === 'function') ? getActiveAspect() : null;
+    const refInfo = getStudioEffectiveRefSummary(activePid, m?.id);
+    const unitVal = getModelUnitCost(m, { pid: activePid, refCount: refInfo.totalCount, alibabaSize: asp?.alibabaSize });
+    const unitStr = formatUnitCost(unitVal);
+    const refPillSuffix = (refInfo.totalCount > 0 && refInfo.totalRefCost > 0) ? `・参照${refInfo.totalCount}枚` : '';
+    const pillEl = document.getElementById('activeModelPill');
+    if (pillEl) {
+      pillEl.textContent = isNb3
+        ? `[${meta.name}] ${m.name} ${nb3Size} (${unitStr}/枚${refPillSuffix})`
+        : `[${meta.name}] ${m.name} (${unitStr}/枚${refPillSuffix})`;
+    }
+  }
+}
+
+function myChar_updateStudioRefCountUI() {
+  const box = document.getElementById('myChar_studioRefCountBox');
+  if (!box) return;
+  const pid = typeof getActiveProviderId === 'function' ? getActiveProviderId() : 'alibaba';
+  const m = typeof getActiveModelObj === 'function' ? getActiveModelObj(pid) : null;
+  const refInfo = (typeof getStudioEffectiveRefSummary === 'function')
+    ? getStudioEffectiveRefSummary(pid, m?.id)
+    : { supportsSelector: false };
+  if (!refInfo.supportsSelector) {
+    box.classList.remove('visible');
+    return;
+  }
+  box.classList.add('visible');
+  const limitEl = document.getElementById('myChar_studioRefCountLimit');
+  if (limitEl) {
+    limitEl.textContent = `登録${refInfo.regCount}枚 / 選択上限${refInfo.maxMyCharAllowed}枚`;
+  }
+  const btnsEl = document.getElementById('myChar_studioRefCountBtns');
+  if (btnsEl) {
+    if (refInfo.maxMyCharAllowed <= 0) {
+      btnsEl.innerHTML = '<span style="font-size:0.70rem; color:#fca5a5;">手動参照で上限到達のため送信不可</span>';
+    } else {
+      let htmlBtns = '';
+      for (let n = 1; n <= refInfo.maxMyCharAllowed; n++) {
+        const isAct = n === refInfo.myCharCount;
+        htmlBtns += `<button type="button" class="myChar_refCountBtn${isAct ? ' active' : ''}" aria-pressed="${isAct ? 'true' : 'false'}" onclick="myChar_selectStudioRefCount('${pid}', ${n})">${n}枚</button>`;
+      }
+      btnsEl.innerHTML = htmlBtns;
+    }
+  }
+  const costEl = document.getElementById('myChar_studioRefCountCost');
+  if (costEl) {
+    const addCostStr = '$' + Number(refInfo.myCharRefCost || 0).toFixed(3);
+    costEl.textContent = `現在 ${refInfo.myCharCount}枚送信（参照追加コスト目安: +${addCostStr}）`;
+  }
+  const guardEl = document.getElementById('myChar_studioRefCountGuard');
+  if (guardEl) {
+    if (refInfo.manualCount > 0) {
+      guardEl.textContent = `※手動参照${refInfo.manualCount}枚と併用中（合計${refInfo.totalCount}/${refInfo.modelTotalLimit}枚・上限超過を自動ガード）`;
+      guardEl.classList.add('visible');
+    } else {
+      guardEl.textContent = '';
+      guardEl.classList.remove('visible');
+    }
+  }
+}
+
 function myChar_onStudioSelectChange(id) {
   myChar_state.studioSelectedId = id || '';
   myChar_syncBarVisuals('studio', myChar_state.studioSelectedId);
   myChar_updateStudioNotice();
+  if (typeof updateQwen35StudioOptionsUI === 'function') updateQwen35StudioOptionsUI();
+  if (typeof updateGenCostEstimateUI === 'function') updateGenCostEstimateUI();
   if (typeof updatePromptEnhancementControlsUI === 'function') updatePromptEnhancementControlsUI();
   if (typeof updateRefSingleModelNotice === 'function') updateRefSingleModelNotice();
   if (typeof scheduleDraftSave === 'function') scheduleDraftSave();
@@ -70265,9 +70776,13 @@ function sfGenQueue_captureStudioPromptSnapshot(pid, modelId) {
 async function sfGenQueue_confirmCommercialCostBeforeEnqueue({ pid, modelObj, count = 1, title = '生成の確認', overrideUnitCost = null }) {
   if (pid === 'runpod') return true;
   const safeCount = Math.max(1, Number(count) || 1);
+  const confirmRefInfo = (typeof getStudioEffectiveRefSummary === 'function' && modelObj)
+    ? getStudioEffectiveRefSummary(pid, modelObj.id)
+    : { totalCount: 0 };
+  const confirmAspect = (typeof getActiveAspect === 'function') ? getActiveAspect() : null;
   const unitCost = (overrideUnitCost !== null && overrideUnitCost !== undefined && Number.isFinite(Number(overrideUnitCost)))
     ? Number(overrideUnitCost)
-    : (typeof getModelUnitCost === 'function' && modelObj ? getModelUnitCost(modelObj) : 0);
+    : (typeof getModelUnitCost === 'function' && modelObj ? getModelUnitCost(modelObj, { pid, refCount: confirmRefInfo.totalCount, alibabaSize: confirmAspect?.alibabaSize }) : 0);
   const totalCost = unitCost * safeCount;
   const costText = totalCost >= 0.01 ? totalCost.toFixed(2) : totalCost.toFixed(3);
   const provName = (typeof getActiveProviderMeta === 'function' && AI_PROVIDERS[pid])
