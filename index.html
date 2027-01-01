@@ -29840,6 +29840,7 @@ async function cancelSingleGeneration() {
     try { appState.upscaleAbortController.abort(); } catch (_) {}
   }
   if (typeof sfLiState !== 'undefined' && sfLiState && sfLiState.abortController) {
+    sfLiState.abortController._userCancelled = true;
     try { sfLiState.abortController.abort(); } catch (_) {}
   }
   if (typeof beauty_state !== 'undefined' && beauty_state && beauty_state.abortController) {
@@ -69823,7 +69824,8 @@ function sfLocalInpaint_open(sourceType = 'studio', galleryScene = null) {
   }
 }
 
-function sfLocalInpaint_close(force = false) {
+function sfLocalInpaint_close(force = false, options = {}) {
+  const keepRunning = Boolean(options && options.keepRunning);
   if (!force) {
     if (sfLocalInpaint_isGenerating()) {
       if (!window.confirm('現在 Crop & Stitch を生成中です。中断して閉じますか？')) return;
@@ -69831,7 +69833,7 @@ function sfLocalInpaint_close(force = false) {
     } else if (sfLocalInpaint_hasUnsavedResult()) {
       if (!window.confirm('生成した画像はまだ保存されていません。このまま閉じますか？')) return;
     }
-  } else if (sfLocalInpaint_isGenerating()) {
+  } else if (sfLocalInpaint_isGenerating() && !keepRunning) {
     sfLocalInpaint_cancel();
   }
   if (sfInpaintFsOwner === 'local' && document.getElementById('inpaintFsModal')?.classList.contains('open')) {
@@ -69890,7 +69892,15 @@ function sfLocalInpaint_setError(msg) {
 function sfLocalInpaint_cancel() {
   const isActiveLocalInpaint = (typeof sfGenQueue !== 'undefined' && sfGenQueue.activeJob && sfGenQueue.activeJob.type === 'crop_stitch');
   const hasActiveAbortCtrl = !!(sfLiState.abortController && !sfLiState.abortController.signal.aborted);
+  if (isActiveLocalInpaint && sfGenQueue.activeJob) {
+    sfGenQueue.activeJob.cancelled = true;
+    if (sfGenQueue.activeJob.abortController) {
+      sfGenQueue.activeJob.abortController._userCancelled = true;
+      try { sfGenQueue.activeJob.abortController.abort(); } catch (_) {}
+    }
+  }
   if (sfLiState.abortController) {
+    sfLiState.abortController._userCancelled = true;
     try { sfLiState.abortController.abort(); } catch (_) {}
   }
   if (!isActiveLocalInpaint && !hasActiveAbortCtrl) {
@@ -70467,7 +70477,7 @@ async function sfLocalInpaint_run(forceReroll = false, queuedJob = null) {
       runFn: (job) => sfLocalInpaint_run(forceReroll, job)
     });
     if (enq) {
-      sfLocalInpaint_close(true);
+      sfLocalInpaint_close(true, { keepRunning: true });
     }
     return;
   }
@@ -70678,14 +70688,38 @@ async function sfLocalInpaint_run(forceReroll = false, queuedJob = null) {
       });
     }
   } catch (err) {
-    if (err && (err.name === 'AbortError' || err.isUserCancelled)) {
+    const isUnexpectedInternalAbort = Boolean(
+      ac && ac.signal && ac.signal.aborted && !ac._userCancelled && !(queuedJob && queuedJob.cancelled)
+    );
+    const isExplicitUserCancel = Boolean(
+      (ac && ac._userCancelled) ||
+      (queuedJob && queuedJob.cancelled) ||
+      (err && err.isUserCancelled && !isUnexpectedInternalAbort)
+    );
+    if (isExplicitUserCancel) {
       showToast('Crop & Stitch を中止しました');
-    } else if (sfGenQueue_hasWaitingJobs()) {
-      sfGenQueue_recordNonBlockingError('Crop & Stitch', err);
     } else {
-      console.error('Local Inpaint error:', err);
-      showToast('Crop & Stitch エラー: ' + sfLocalInpaint_formatComfyError(err), true);
-      showAiErrorModal('Crop & Stitch エラー', err);
+      let reportErr = err;
+      if (isUnexpectedInternalAbort || (err && err.name === 'AbortError')) {
+        const diagErr = new Error(
+          isUnexpectedInternalAbort
+            ? 'Crop & Stitch が内部中断されました（ユーザー操作以外による Abort）。再実行してください。'
+            : `Crop & Stitch の通信が中断またはタイムアウトしました（${err?.message || 'AbortError'}）。`
+        );
+        diagErr.providerId = (err && err.providerId) || 'runpod';
+        diagErr.httpStatus = (err && err.httpStatus) || (isUnexpectedInternalAbort ? 'INTERNAL_ABORT' : 'ABORTED');
+        diagErr.requestUrl = (err && err.requestUrl) || '';
+        diagErr.apiMessage = diagErr.message;
+        diagErr.rawResponse = (err && err.rawResponse) || String((err && (err.stack || err.message)) || err || '');
+        reportErr = diagErr;
+      }
+      if (sfGenQueue_hasWaitingJobs()) {
+        sfGenQueue_recordNonBlockingError('Crop & Stitch', reportErr);
+      } else {
+        console.error('Local Inpaint error:', reportErr);
+        showToast('Crop & Stitch エラー: ' + sfLocalInpaint_formatComfyError(reportErr), true);
+        showAiErrorModal('Crop & Stitch エラー', reportErr);
+      }
     }
   } finally {
     if (sfLiState.abortController === ac) sfLiState.abortController = null;
