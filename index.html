@@ -7028,6 +7028,23 @@ textarea.input-field {
 .myChar_notice.visible {
   display: block;
 }
+.myChar_notice.dismissible-tip.visible {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 6px 5px 8px;
+}
+.myChar_notice.dismissible-tip .dismissible-tip-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.myChar_notice.dismissible-tip .tip-close-btn {
+  color: currentColor;
+  opacity: 0.72;
+  margin-top: -1px;
+}
 .myChar_notice.is-info {
   color: #a5b4fc;
   background: rgba(99, 102, 241, 0.12);
@@ -14413,7 +14430,10 @@ button.runpod-lora1-trig-status {
             <div id="myChar_studioRefCountCost" class="myChar_refCountCostLine">現在 1枚送信（参照追加コスト目安: +$0.008）</div>
             <div id="myChar_studioRefCountGuard" class="myChar_refCountGuardNote"></div>
           </div>
-          <div id="myChar_studioNotice" class="myChar_notice">※複数枚顔参照はNano Banana 3選択時に有効です（他モデルでは外見プロファイルのみ反映）</div>
+          <div id="myChar_studioNotice" class="myChar_notice dismissible-tip" data-tip-id="tip_mychar_studio_notice">
+            <span id="myChar_studioNoticeText" class="dismissible-tip-text">※複数枚顔参照はNano Banana 3選択時に有効です（他モデルでは外見プロファイルのみ反映）</span>
+            <button type="button" class="tip-close-btn" title="このヒントを非表示" aria-label="ヒントを非表示" onclick="dismissTip('tip_mychar_studio_notice')">×</button>
+          </div>
         </div>
 
 
@@ -56012,6 +56032,7 @@ function myChar_updateStudioNotice() {
   }
   const noticeEl = document.getElementById('myChar_studioNotice');
   if (!noticeEl) return;
+  const noticeTextEl = document.getElementById('myChar_studioNoticeText') || noticeEl;
   const char = myChar_getSelected('studio');
   noticeEl.classList.remove('visible', 'is-info', 'is-success');
   if (!char) return;
@@ -56023,13 +56044,13 @@ function myChar_updateStudioNotice() {
     const mode = appState.runpodPulidMode || 'auto';
     const w = myChar_clampPulidWeight(appState.runpodPulidWeight, 0.85).toFixed(2);
     if (mode === 'off') {
-      noticeEl.textContent = '※RunPod PuLID-Flux が OFF のため、外見プロファイル（テキスト）のみ反映します';
+      noticeTextEl.textContent = '※RunPod PuLID-Flux が OFF のため、外見プロファイル（テキスト）のみ反映します';
       noticeEl.classList.add('visible');
     } else if (myChar_pulidCapsCache.supported && myChar_pulidCapsCache.podBaseUrl === getRunPodPodBaseUrl()) {
-      noticeEl.textContent = `✨ RunPod PuLID-Flux 有効（Weight ${w}）：マイキャラ1枚目の写真で顔固定して生成します`;
+      noticeTextEl.textContent = `✨ RunPod PuLID-Flux 有効（Weight ${w}）：マイキャラ1枚目の写真で顔固定して生成します`;
       noticeEl.classList.add('visible', 'is-success');
     } else {
-      noticeEl.textContent = `✨ RunPod PuLID-Flux 連携（${mode === 'on' ? '強制ON' : '自動'} / Weight ${w}）：生成時にPodのPuLIDを検出し、1枚目の写真で顔固定します`;
+      noticeTextEl.textContent = `✨ RunPod PuLID-Flux 連携（${mode === 'on' ? '強制ON' : '自動'} / Weight ${w}）：生成時にPodのPuLIDを検出し、1枚目の写真で顔固定します`;
       noticeEl.classList.add('visible', 'is-info');
     }
     return;
@@ -56038,18 +56059,18 @@ function myChar_updateStudioNotice() {
     const refInfo = (typeof getStudioEffectiveRefSummary === 'function') ? getStudioEffectiveRefSummary(pid, m?.id) : null;
     const maxLim = (typeof getAlibabaMaxRefImages === 'function') ? getAlibabaMaxRefImages(m?.id) : 3;
     const sendCnt = refInfo ? refInfo.myCharCount : 1;
-    noticeEl.textContent = `✨ Alibaba マルチ画像参照：先頭${sendCnt}枚（モデル上限${maxLim}枚）＋外見プロファイルを送信します`;
+    noticeTextEl.textContent = `✨ Alibaba マルチ画像参照：先頭${sendCnt}枚（モデル上限${maxLim}枚）＋外見プロファイルを送信します`;
     noticeEl.classList.add('visible', 'is-info');
     return;
   }
   if (pid === 'gemini') {
     const refInfo = (typeof getStudioEffectiveRefSummary === 'function') ? getStudioEffectiveRefSummary(pid, m?.id) : null;
     const sendCnt = refInfo ? refInfo.myCharCount : 4;
-    noticeEl.textContent = `✨ Gemini マルチ画像参照：先頭${sendCnt}枚（最大${myChar_STUDIO_MAX_REFS}枚）＋外見プロファイルを送信します`;
+    noticeTextEl.textContent = `✨ Gemini マルチ画像参照：先頭${sendCnt}枚（最大${myChar_STUDIO_MAX_REFS}枚）＋外見プロファイルを送信します`;
     noticeEl.classList.add('visible', 'is-info');
     return;
   }
-  noticeEl.textContent = '※fal.ai では外見プロファイル（テキスト）のみ反映されます（顔固定は Gemini NB3 または RunPod PuLID-Flux をご使用ください）';
+  noticeTextEl.textContent = '※fal.ai では外見プロファイル（テキスト）のみ反映されます（顔固定は Gemini NB3 または RunPod PuLID-Flux をご使用ください）';
   noticeEl.classList.add('visible');
 }
 
@@ -70015,16 +70036,37 @@ async function sfLocalInpaint_detectCropStitchCaps(podBaseUrl, signal = null) {
   if (sfLiState.capsCache.podBaseUrl === norm && sfLiState.capsCache.caps && (now - sfLiState.capsCache.checkedAt) < 120000) {
     return sfLiState.capsCache.caps;
   }
-  const [cropImpRes, cropLegRes, stitchImpRes, stitchLegRes, diffRes, unetRes, dualClipRes, vaeRes] = await Promise.all([
-    safeFetchJson(`${norm}/object_info/InpaintCropImproved`, { method: 'GET', signal }, 'runpod', 9000).catch(() => null),
-    safeFetchJson(`${norm}/object_info/InpaintCrop`, { method: 'GET', signal }, 'runpod', 9000).catch(() => null),
-    safeFetchJson(`${norm}/object_info/InpaintStitchImproved`, { method: 'GET', signal }, 'runpod', 9000).catch(() => null),
-    safeFetchJson(`${norm}/object_info/InpaintStitch`, { method: 'GET', signal }, 'runpod', 9000).catch(() => null),
-    safeFetchJson(`${norm}/object_info/DifferentialDiffusion`, { method: 'GET', signal }, 'runpod', 8000).catch(() => null),
-    safeFetchJson(`${norm}/object_info/UNETLoader`, { method: 'GET', signal }, 'runpod', 8000).catch(() => null),
-    safeFetchJson(`${norm}/object_info/DualCLIPLoader`, { method: 'GET', signal }, 'runpod', 8000).catch(() => null),
-    safeFetchJson(`${norm}/object_info/VAELoader`, { method: 'GET', signal }, 'runpod', 8000).catch(() => null)
+  const probeObjectInfo = async (nodeName, timeoutMs) => {
+    const reqUrl = `${norm}/object_info/${nodeName}`;
+    try {
+      const data = await safeFetchJson(reqUrl, { method: 'GET', signal }, 'runpod', timeoutMs);
+      return { ok: true, nodeName, url: reqUrl, data: (data && typeof data === 'object') ? data : {}, error: null };
+    } catch (err) {
+      if (err && (err.isUserCancelled || (err.name === 'AbortError' && signal && signal.aborted))) {
+        throw err;
+      }
+      return { ok: false, nodeName, url: reqUrl, data: null, error: err };
+    }
+  };
+  const [cropImpProbe, cropLegProbe, stitchImpProbe, stitchLegProbe, diffProbe, unetProbe, dualClipProbe, vaeProbe] = await Promise.all([
+    probeObjectInfo('InpaintCropImproved', 9000),
+    probeObjectInfo('InpaintCrop', 9000),
+    probeObjectInfo('InpaintStitchImproved', 9000),
+    probeObjectInfo('InpaintStitch', 9000),
+    probeObjectInfo('DifferentialDiffusion', 8000),
+    probeObjectInfo('UNETLoader', 8000),
+    probeObjectInfo('DualCLIPLoader', 8000),
+    probeObjectInfo('VAELoader', 8000)
   ]);
+
+  const cropImpRes = cropImpProbe.data;
+  const cropLegRes = cropLegProbe.data;
+  const stitchImpRes = stitchImpProbe.data;
+  const stitchLegRes = stitchLegProbe.data;
+  const diffRes = diffProbe.data;
+  const unetRes = unetProbe.data;
+  const dualClipRes = dualClipProbe.data;
+  const vaeRes = vaeProbe.data;
 
   const cropClass = (cropImpRes && cropImpRes.InpaintCropImproved)
     ? 'InpaintCropImproved'
@@ -70045,8 +70087,32 @@ async function sfLocalInpaint_detectCropStitchCaps(podBaseUrl, signal = null) {
   const dualClipInfo = (dualClipRes && dualClipRes.DualCLIPLoader) ? dualClipRes.DualCLIPLoader : null;
   const vaeInfo = (vaeRes && vaeRes.VAELoader) ? vaeRes.VAELoader : null;
 
+  const supported = !!(cropClass && stitchClass);
+  const missingGroups = [];
+  if (!cropClass) missingGroups.push('InpaintCropImproved / InpaintCrop');
+  if (!stitchClass) missingGroups.push('InpaintStitchImproved / InpaintStitch');
+
+  const csProbes = [cropImpProbe, cropLegProbe, stitchImpProbe, stitchLegProbe];
+  const failedCsProbes = csProbes.filter(p => !p.ok);
+  const okCsProbes = csProbes.filter(p => p.ok);
+  const coreReachable = !!(unetProbe.ok || dualClipProbe.ok || vaeProbe.ok);
+  const firstErrProbe = failedCsProbes[0] || null;
+  const cropProbesAllFailed = !cropClass && !cropImpProbe.ok && !cropLegProbe.ok;
+  const stitchProbesAllFailed = !stitchClass && !stitchImpProbe.ok && !stitchLegProbe.ok;
+
+  let failureKind = 'none';
+  if (!supported) {
+    if (okCsProbes.length === 0 && !coreReachable) {
+      failureKind = 'connection';
+    } else if (cropProbesAllFailed || stitchProbesAllFailed) {
+      failureKind = 'partial_error';
+    } else {
+      failureKind = 'missing_nodes';
+    }
+  }
+
   const caps = {
-    supported: !!(cropClass && stitchClass),
+    supported,
     cropClass,
     cropInfo,
     stitchClass,
@@ -70054,7 +70120,23 @@ async function sfLocalInpaint_detectCropStitchCaps(podBaseUrl, signal = null) {
     hasDifferentialDiffusion,
     unetInfo,
     dualClipInfo,
-    vaeInfo
+    vaeInfo,
+    diagnostics: {
+      podBaseUrl: norm,
+      failureKind,
+      missingGroups,
+      coreReachable,
+      failedProbeCount: failedCsProbes.length,
+      firstError: firstErrProbe ? firstErrProbe.error : null,
+      firstErrorUrl: firstErrProbe ? firstErrProbe.url : `${norm}/object_info/InpaintCropImproved`,
+      probeSummary: csProbes.map(p => ({
+        node: p.nodeName,
+        ok: p.ok,
+        found: !!(p.ok && p.data && p.data[p.nodeName]),
+        status: p.ok ? '200 OK' : String((p.error && (p.error.httpStatus || p.error.name)) || 'ERROR'),
+        message: p.ok ? '' : String((p.error && p.error.message) || '')
+      }))
+    }
   };
   if (caps.supported) {
     sfLiState.capsCache = { podBaseUrl: norm, checkedAt: now, caps };
@@ -70431,7 +70513,39 @@ async function sfLocalInpaint_run(forceReroll = false, queuedJob = null) {
     reportCsStatus('RunPod ComfyUI の Crop & Stitch ノードを確認中…');
     const caps = await sfLocalInpaint_detectCropStitchCaps(podBaseUrl, ac.signal);
     if (!caps || !caps.supported) {
-      throw new Error('RunPod側に ComfyUI-Inpaint-CropAndStitch が未導入です（ComfyUI Manager等から ComfyUI-Inpaint-CropAndStitch をインストールして再起動してください）。');
+      const diag = (caps && caps.diagnostics) ? caps.diagnostics : null;
+      const missingText = (diag && diag.missingGroups && diag.missingGroups.length)
+        ? diag.missingGroups.join(' および ')
+        : 'InpaintCropImproved / InpaintCrop および InpaintStitchImproved / InpaintStitch';
+      const firstErr = diag && diag.firstError ? diag.firstError : null;
+      const statusLabel = firstErr && firstErr.httpStatus ? String(firstErr.httpStatus) : '通信エラー';
+      const errReason = firstErr && firstErr.message ? String(firstErr.message) : '';
+      const normUrl = (diag && diag.podBaseUrl) ? diag.podBaseUrl : podBaseUrl;
+      let errMsg = '';
+      if (diag && diag.failureKind === 'connection') {
+        errMsg = `RunPod ComfyUI の Crop & Stitch ノード確認に失敗しました（${statusLabel}${errReason ? ': ' + errReason : ''}）。Podの起動状態・URL・CORS設定（--enable-cors-header）・通信環境を確認してください。`;
+      } else if (diag && diag.failureKind === 'partial_error') {
+        errMsg = `RunPod ComfyUI の Crop & Stitch ノード確認が一部失敗しました（未確認ノード: ${missingText} / 詳細: ${statusLabel}${errReason ? ': ' + errReason : ''}）。通信状態と ComfyUI-Inpaint-CropAndStitch の導入状況を確認してください。`;
+      } else {
+        const reachNote = (diag && diag.coreReachable) ? 'ComfyUI疎通OK・' : '';
+        errMsg = `RunPod側に ComfyUI-Inpaint-CropAndStitch が未導入、または読み込み失敗（IMPORT FAILED）の状態です（${reachNote}不足ノード: ${missingText} / 確認先: ${normUrl}/object_info/...）。ComfyUI Manager等から ComfyUI-Inpaint-CropAndStitch をインストールして再起動してください。`;
+      }
+      const capErr = new Error(errMsg);
+      capErr.providerId = 'runpod';
+      capErr.httpStatus = (diag && diag.failureKind === 'missing_nodes')
+        ? '200 OK (Node Missing)'
+        : statusLabel;
+      capErr.requestUrl = (diag && diag.firstErrorUrl) ? diag.firstErrorUrl : `${normUrl}/object_info/InpaintCropImproved`;
+      capErr.apiMessage = errMsg;
+      if (diag && diag.probeSummary) {
+        capErr.rawResponse = JSON.stringify({
+          failureKind: diag.failureKind,
+          coreReachable: diag.coreReachable,
+          missingGroups: diag.missingGroups,
+          probes: diag.probeSummary
+        }, null, 2);
+      }
+      throw capErr;
     }
 
     reportCsStatus('元画像と2値白黒マスクを RunPod へアップロード中…');
