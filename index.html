@@ -13893,6 +13893,511 @@ button.runpod-lora1-trig-status {
     cursor: pointer;
     touch-action: manipulation;
   }
+  /* === Header Queue Progress Pill & Queue Detail Modal (360px Mobile First) === */
+  .sf-header-qpill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: #131926;
+    color: #94a3b8;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-sizing: border-box;
+  }
+  .sf-header-qpill.is-running {
+    border-color: rgba(56, 189, 248, 0.65);
+    background: #1c2436;
+    color: #e0f2fe;
+  }
+  .sf-header-qpill.is-error {
+    border-color: rgba(239, 68, 68, 0.78);
+    background: rgba(127, 29, 29, 0.42);
+    color: #fecaca;
+  }
+  .sf-qpill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 6px rgba(56, 189, 248, 0.85);
+    flex-shrink: 0;
+    display: inline-block;
+  }
+  @media (max-width: 430px) {
+    header {
+      padding: 0 8px;
+      gap: 4px;
+    }
+    header .header-left {
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    header .brand {
+      font-size: 0.9rem;
+      gap: 5px;
+    }
+    header .header-controls {
+      gap: 4px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .header-pill-btn {
+      min-width: 0;
+      max-width: 96px;
+      flex-shrink: 1;
+      height: 26px;
+      padding: 0 6px;
+      font-size: 10.5px;
+    }
+    .global-back-btn {
+      height: 26px;
+      padding: 0 7px;
+      font-size: 10.5px;
+      flex-shrink: 0;
+    }
+    .sf-header-qpill {
+      padding: 0 7px;
+      font-size: 10.5px;
+    }
+  }
+
+  /* Queue Detail Modal */
+  .sf-qmodal-box {
+    max-width: 460px;
+    width: calc(100vw - 20px);
+    max-height: 88dvh;
+    overflow-y: auto;
+    background: #0b0f19;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 12px;
+    padding: 12px;
+    box-sizing: border-box;
+    color: var(--text);
+  }
+  .sf-qmodal-sec {
+    background: #131926;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 9px;
+    padding: 9px;
+    margin-bottom: 9px;
+    box-sizing: border-box;
+  }
+  .sf-qmodal-sec:last-child {
+    margin-bottom: 0;
+  }
+  .sf-qmodal-sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 7px;
+    min-width: 0;
+  }
+  .sf-qmodal-sec-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+  .sf-qmodal-empty {
+    font-size: 11px;
+    color: #94a3b8;
+    padding: 6px 2px;
+  }
+  .sf-qmodal-card {
+    background: #1c2436;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 6px;
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  .sf-qmodal-card:last-child {
+    margin-bottom: 0;
+  }
+  .sf-qmodal-card.is-running {
+    border-color: rgba(56, 189, 248, 0.5);
+  }
+  .sf-qmodal-card.is-error {
+    border-color: rgba(239, 68, 68, 0.5);
+  }
+  .sf-qmodal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .sf-qmodal-tags {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .sf-qmodal-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .sf-qmodal-badge.is-engine {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.32);
+  }
+  .sf-qmodal-badge.is-type {
+    background: rgba(148, 163, 184, 0.16);
+    color: #cbd5e1;
+  }
+  .sf-qmodal-badge.is-done {
+    background: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+  }
+  .sf-qmodal-badge.is-cancelled {
+    background: rgba(148, 163, 184, 0.22);
+    color: #cbd5e1;
+  }
+  .sf-qmodal-badge.is-error {
+    background: rgba(239, 68, 68, 0.22);
+    color: #fca5a5;
+  }
+  .sf-qmodal-stage {
+    margin-top: 6px;
+    padding: 5px 7px;
+    border-radius: 6px;
+    background: #0b0f19;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    font-size: 11px;
+    font-weight: 700;
+    color: #bae6fd;
+    line-height: 1.35;
+    word-break: break-word;
+  }
+  .sf-qmodal-prompt {
+    margin-top: 5px;
+    font-size: 11px;
+    color: #cbd5e1;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+  }
+  .sf-qmodal-err {
+    margin-top: 5px;
+    font-size: 10.5px;
+    color: #fca5a5;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+  }
+  .sf-qmodal-time {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .sf-qmodal-btn-danger {
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(248, 113, 113, 0.5);
+    background: rgba(127, 29, 29, 0.45);
+    color: #fecaca;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    touch-action: manipulation;
+  }
+  .sf-qmodal-btn-xs {
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: #131926;
+    color: #e2e8f0;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    touch-action: manipulation;
+  }
+  .sf-qmodal-btn-xs.is-danger {
+    border-color: rgba(248, 113, 113, 0.45);
+    background: rgba(127, 29, 29, 0.38);
+    color: #fecaca;
+  }
+  .sf-qmodal-btn-xs.is-primary {
+    border-color: rgba(56, 189, 248, 0.5);
+    background: rgba(14, 116, 144, 0.35);
+    color: #e0f2fe;
+  }
+  .sf-qmodal-hist-body {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+    min-width: 0;
+  }
+  .sf-qmodal-hist-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #0b0f19;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    flex-shrink: 0;
+  }
+
+  /* === Inpaint Single Reference Slot (360px Mobile First) === */
+  .sf-inpaint-sref-card {
+    background: #131926;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 8px;
+    padding: 7px 8px;
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  .sf-inpaint-sref-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+    min-width: 0;
+  }
+  .sf-inpaint-sref-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #e2e8f0;
+    white-space: nowrap;
+  }
+  .sf-inpaint-sref-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    min-width: 0;
+  }
+  .sf-inpaint-sref-btn {
+    height: 27px;
+    padding: 0 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: #1c2436;
+    color: #e2e8f0;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    touch-action: manipulation;
+    min-width: 0;
+  }
+  .sf-inpaint-sref-selected {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .sf-inpaint-sref-thumb {
+    width: 42px;
+    height: 42px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #0b0f19;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    flex-shrink: 0;
+  }
+  .sf-inpaint-sref-meta {
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sf-inpaint-sref-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #e0f2fe;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sf-inpaint-sref-sub {
+    font-size: 10px;
+    color: #94a3b8;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sf-inpaint-sref-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .sf-inpaint-sref-note {
+    margin-top: 5px;
+    font-size: 10px;
+    color: #94a3b8;
+    line-height: 1.35;
+  }
+
+  /* Single Ref Gallery Picker Modal */
+  .sf-sref-picker-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 8px;
+    min-width: 0;
+  }
+  .sf-sref-picker-tab {
+    height: 26px;
+    padding: 0 4px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: #131926;
+    color: #94a3b8;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sf-sref-picker-tab.active {
+    border-color: rgba(56, 189, 248, 0.65);
+    background: #1c2436;
+    color: #e0f2fe;
+  }
+  .sf-sref-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 54dvh;
+    overflow-y: auto;
+    min-width: 0;
+  }
+  .sf-sref-picker-item {
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 7px;
+    background: #131926;
+    padding: 3px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    text-align: left;
+  }
+  .sf-sref-picker-item img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 5px;
+    display: block;
+    background: #0b0f19;
+  }
+  .sf-sref-picker-cap {
+    font-size: 9.5px;
+    color: #cbd5e1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0 2px;
+  }
+
+  /* === Strict Mask Feather Width Preset Chips (3-column, 26px) === */
+  .sf-feather-preset-wrap {
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    min-width: 0;
+  }
+  .sf-feather-preset-wrap.is-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .sf-feather-preset-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sf-feather-preset-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    min-width: 0;
+  }
+  .sf-feather-chip {
+    height: 26px;
+    padding: 0 4px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: #131926;
+    color: #cbd5e1;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .sf-feather-chip.active {
+    border-color: rgba(110, 231, 183, 0.72);
+    background: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+  }
+
 </style>
 </head>
 <body>
@@ -13918,6 +14423,7 @@ button.runpod-lora1-trig-status {
     </nav>
   </div>
   <div class="header-controls">
+    <button type="button" id="headerQueuePill" class="sf-header-qpill" onclick="sfGenQueue_openDetailModal()" aria-label="キュー進捗と履歴を確認" title="キュー進捗と履歴を確認">キュー 0</button>
     <button type="button" id="headerModelPill" class="header-pill-btn" onclick="switchView('settings')" title="AIプロバイダ・モデルを変更"></button>
     <button type="button" id="globalBackBtn" class="global-back-btn" onclick="navigateBackGlobal()" disabled aria-label="前の画面に戻る" title="前の画面に戻る">← 戻る</button>
   </div>
@@ -18513,6 +19019,28 @@ button.runpod-lora1-trig-status {
         </div>
         <div id="myChar_inpaintNotice" class="myChar_notice">※マイキャラ複数枚顔参照は「Gemini (Nano Banana 3)」選択時に有効です（参照写真は最大4枚を自動送信）</div>
       </div>
+      <div id="inpaintSingleRefCard" class="sf-inpaint-sref-card">
+        <div class="sf-inpaint-sref-head">
+          <span class="sf-inpaint-sref-title">📎 単発参照画像（任意・1枚）</span>
+          <input type="file" id="inpaintSingleRefFileInput" accept="image/*" style="display:none;" onchange="inpaintSingleRef_onFileSelected(this)">
+        </div>
+        <div id="inpaintSingleRefEmpty" class="sf-inpaint-sref-grid">
+          <button type="button" class="sf-inpaint-sref-btn" onclick="inpaintSingleRef_pickDevice()">📁 端末から選択</button>
+          <button type="button" class="sf-inpaint-sref-btn" onclick="inpaintSingleRef_openGalleryPicker()">🖼 ギャラリーから選択</button>
+        </div>
+        <div id="inpaintSingleRefSelected" class="sf-inpaint-sref-selected" style="display:none;">
+          <img id="inpaintSingleRefThumb" class="sf-inpaint-sref-thumb" src="" alt="単発参照画像">
+          <div class="sf-inpaint-sref-meta">
+            <span class="sf-inpaint-sref-label">単発参照: 顔・パーツ差し替え用</span>
+            <span id="inpaintSingleRefSub" class="sf-inpaint-sref-sub"></span>
+          </div>
+          <div class="sf-inpaint-sref-actions">
+            <button type="button" class="sf-qmodal-btn-xs" onclick="inpaintSingleRef_openGalleryPicker()">変更</button>
+            <button type="button" class="sf-qmodal-btn-xs is-danger" onclick="inpaintSingleRef_clear()">✕ 解除</button>
+          </div>
+        </div>
+        <div id="inpaintSingleRefEngineNote" class="sf-inpaint-sref-note">✅ Gemini NB3 の参照画像として自動送信されます（マイキャラ併用可）</div>
+      </div>
 
       <div>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
@@ -18587,6 +19115,17 @@ button.runpod-lora1-trig-status {
             <span style="font-size:0.7rem; color:var(--text-muted);">赤く塗った範囲のみ生成結果を採用し、境界を滑らかに馴染ませてマスク外の画素変化を完全に防ぎます（全エンジン対応）。</span>
           </span>
         </label>
+        <div id="inpaintFeatherPresetRow" class="sf-feather-preset-wrap">
+          <div class="sf-feather-preset-label">
+            <span>🫧 境界フェザー幅プリセット</span>
+            <span id="inpaintFeatherPresetHint" style="font-size:10px; color:#94a3b8; font-weight:600;">二重輪郭・ぼやけ対策</span>
+          </div>
+          <div class="sf-feather-preset-grid" role="group" aria-label="境界フェザー幅プリセット">
+            <button type="button" class="sf-feather-chip" data-feather="2" onclick="setInpaintFeatherPreset(2)" aria-pressed="false">くっきり (2px)</button>
+            <button type="button" class="sf-feather-chip active" data-feather="6" onclick="setInpaintFeatherPreset(6)" aria-pressed="true">標準 (6px)</button>
+            <button type="button" class="sf-feather-chip" data-feather="12" onclick="setInpaintFeatherPreset(12)" aria-pressed="false">広め (12px)</button>
+          </div>
+        </div>
       </div>
       <div class="inpaint-strict-box" id="inpaintFaceCropBox">
         <label class="inpaint-strict-label" for="inpaintFaceCropToggle">
@@ -19567,6 +20106,60 @@ button.runpod-lora1-trig-status {
       <button type="button" class="btn btn-outline btn-sm" onclick="closeEditModelCostModal()">キャンセル</button>
       <button type="button" class="btn btn-primary btn-sm" onclick="saveEditingModelCost()">保存</button>
     </div>
+  </div>
+</div>
+
+<!-- Queue Detail Modal -->
+<div id="sfQueueDetailModal" class="modal-backdrop" style="z-index:295;" onclick="if(event.target===this) sfGenQueue_closeDetailModal()">
+  <div class="sf-qmodal-box" role="dialog" aria-modal="true" aria-labelledby="sfQueueDetailTitle">
+    <div class="modal-header" style="margin-bottom:9px;">
+      <div id="sfQueueDetailTitle" class="modal-title" style="font-size:0.92rem;">📋 キュー進捗・実行履歴</div>
+      <button type="button" class="modal-close-btn" onclick="sfGenQueue_closeDetailModal()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
+    </div>
+
+    <div class="sf-qmodal-sec">
+      <div class="sf-qmodal-sec-head">
+        <span class="sf-qmodal-sec-title">⏳ 実行中ジョブ</span>
+        <span id="sfQueueActiveElapsed" class="sf-qmodal-time"></span>
+      </div>
+      <div id="sfQueueActiveBody"></div>
+    </div>
+
+    <div class="sf-qmodal-sec">
+      <div class="sf-qmodal-sec-head">
+        <span class="sf-qmodal-sec-title">🕒 待機中ジョブ <span id="sfQueueWaitingCount" style="color:#94a3b8; font-weight:700;">(0)</span></span>
+        <button type="button" id="sfQueueCancelAllBtn" class="sf-qmodal-btn-xs is-danger" style="display:none;" onclick="sfGenQueue_cancelAllWaiting()">待機をすべて取消</button>
+      </div>
+      <div id="sfQueueWaitingBody"></div>
+    </div>
+
+    <div class="sf-qmodal-sec">
+      <div class="sf-qmodal-sec-head">
+        <span class="sf-qmodal-sec-title">🕘 直近の実行履歴（最新5件）</span>
+        <button type="button" id="sfQueueClearHistBtn" class="sf-qmodal-btn-xs" style="display:none;" onclick="sfGenQueue_clearHistory()">履歴クリア</button>
+      </div>
+      <div id="sfQueueHistoryBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Single Ref Gallery Picker Modal -->
+<div id="inpaintSingleRefPickerModal" class="modal-backdrop" style="z-index:296;" onclick="if(event.target===this) inpaintSingleRef_closeGalleryPicker()">
+  <div class="sf-qmodal-box" role="dialog" aria-modal="true" aria-labelledby="inpaintSingleRefPickerTitle">
+    <div class="modal-header" style="margin-bottom:8px;">
+      <div id="inpaintSingleRefPickerTitle" class="modal-title" style="font-size:0.9rem;">🖼 単発参照画像を選択</div>
+      <button type="button" class="modal-close-btn" onclick="inpaintSingleRef_closeGalleryPicker()" aria-label="閉じる" title="閉じる"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg></button>
+    </div>
+    <div style="margin-bottom:8px;">
+      <button type="button" class="sf-inpaint-sref-btn" style="width:100%;" onclick="inpaintSingleRef_pickDeviceFromPicker()">📁 端末のファイルから選択</button>
+    </div>
+    <div class="sf-sref-picker-tabs" id="inpaintSingleRefPickerTabs">
+      <button type="button" class="sf-sref-picker-tab active" data-tab="all" onclick="inpaintSingleRef_setPickerTab('all')">すべて</button>
+      <button type="button" class="sf-sref-picker-tab" data-tab="history" onclick="inpaintSingleRef_setPickerTab('history')">生成履歴</button>
+      <button type="button" class="sf-sref-picker-tab" data-tab="gallery" onclick="inpaintSingleRef_setPickerTab('gallery')">ギャラリー</button>
+      <button type="button" class="sf-sref-picker-tab" data-tab="refs" onclick="inpaintSingleRef_setPickerTab('refs')">スタジオ参照</button>
+    </div>
+    <div id="inpaintSingleRefPickerGrid" class="sf-sref-picker-grid"></div>
   </div>
 </div>
 
@@ -37701,6 +38294,9 @@ function formatAiErrorDetail(title, err) {
 }
 
 function showAiErrorModal(title, err) {
+  if (typeof sfGenQueue_markActiveJobError === 'function') {
+    sfGenQueue_markActiveJobError(err, title);
+  }
   document.getElementById('aiErrorModalTitle').textContent = title || 'AIエラー詳細';
   document.getElementById('aiErrorDetailPre').textContent = formatAiErrorDetail(title, err);
   document.getElementById('aiErrorModal').classList.add('open');
@@ -42666,8 +43262,61 @@ function computeAutoNb3FeatherPx(imgW, imgH, maskBox = null) {
   return Math.max(10, Math.min(24, rec));
 }
 
+function sfInpaint_clampFeatherForResolution(basePx, imgW, imgH) {
+  const p = Math.max(0, Math.min(48, Math.round(Number(basePx) || 6)));
+  const maxDim = Math.max(Number(imgW) || 1024, Number(imgH) || 1024);
+  const scale = Math.max(1, Math.min(1.5, maxDim / 1024));
+  if (p <= 2) return Math.max(1, Math.min(3, Math.round(p * scale)));
+  if (p <= 6) return Math.max(2, Math.min(10, Math.round(p * scale)));
+  if (p <= 12) return Math.max(4, Math.min(18, Math.round(p * scale)));
+  return Math.max(2, Math.min(32, Math.round(p * scale)));
+}
+
+function loadInpaintFeatherPreset() {
+  const raw = (typeof safeGetLS === 'function') ? safeGetLS('sf_inpaint_feather_px', '6') : '6';
+  const n = Math.round(Number(raw));
+  appState.inpaintFeatherPx = (n === 2 || n === 6 || n === 12) ? n : 6;
+  return appState.inpaintFeatherPx;
+}
+
+function syncInpaintFeatherPresetUI() {
+  const cur = (appState.inpaintFeatherPx === 2 || appState.inpaintFeatherPx === 6 || appState.inpaintFeatherPx === 12)
+    ? appState.inpaintFeatherPx
+    : loadInpaintFeatherPreset();
+  const wrap = document.getElementById('inpaintFeatherPresetRow');
+  if (wrap) {
+    wrap.classList.toggle('is-disabled', !appState.inpaintStrictMask);
+  }
+  document.querySelectorAll('#inpaintFeatherPresetRow .sf-feather-chip').forEach((btn) => {
+    const v = Number(btn.dataset.feather);
+    const active = v === cur;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+  const hint = document.getElementById('inpaintFeatherPresetHint');
+  if (hint) {
+    hint.textContent = cur === 2
+      ? '顔戻し・輪郭重視'
+      : (cur === 12 ? '肌・背景馴染ませ' : '標準バランス');
+  }
+}
+
+function setInpaintFeatherPreset(px) {
+  const val = (Number(px) === 2 || Number(px) === 12) ? Number(px) : 6;
+  appState.inpaintFeatherPx = val;
+  if (typeof safeSetLS === 'function') safeSetLS('sf_inpaint_feather_px', String(val));
+  appState.inpaintNb3FeatherMode = 'manual';
+  appState.inpaintNb3FeatherPx = val;
+  if (typeof safeSetLS === 'function') safeSetLS('sc_inpaintNb3FeatherPx', String(val));
+  syncInpaintFeatherPresetUI();
+  if (typeof syncNb3FeatherUI === 'function') syncNb3FeatherUI();
+}
+
 function getEffectiveNb3FeatherPx(imgW, imgH, maskBox = null, featherSnap = null) {
   const activeSnap = featherSnap || (typeof sfGenQueue !== 'undefined' && sfGenQueue.activeJob && sfGenQueue.activeJob.snapshot ? sfGenQueue.activeJob.snapshot : null);
+  if (activeSnap && Number.isFinite(Number(activeSnap.featherPx)) && Number(activeSnap.featherPx) > 0) {
+    return sfInpaint_clampFeatherForResolution(Number(activeSnap.featherPx), imgW, imgH);
+  }
   const mode = (activeSnap && activeSnap.inpaintNb3FeatherMode)
     ? activeSnap.inpaintNb3FeatherMode
     : (appState.inpaintNb3FeatherMode || 'auto');
@@ -42677,10 +43326,13 @@ function getEffectiveNb3FeatherPx(imgW, imgH, maskBox = null, featherSnap = null
       : appState.inpaintNb3FeatherPx;
     const manual = Math.round(Number(rawPx));
     if (Number.isFinite(manual) && manual >= 0) {
-      return Math.max(0, Math.min(48, manual));
+      return sfInpaint_clampFeatherForResolution(manual, imgW, imgH);
     }
   }
-  return computeAutoNb3FeatherPx(imgW, imgH, maskBox);
+  const presetPx = (appState.inpaintFeatherPx === 2 || appState.inpaintFeatherPx === 6 || appState.inpaintFeatherPx === 12)
+    ? appState.inpaintFeatherPx
+    : 6;
+  return sfInpaint_clampFeatherForResolution(presetPx, imgW, imgH);
 }
 
 function loadNb3FeatherSettings() {
@@ -42804,7 +43456,7 @@ function buildExactFeatheredAlphaBytes(binaryMaskBytes, w, h, featherPx, cropRec
   const clampTop = cropRect && cropRect.y > 0;
   const clampRight = cropRect && fullW > 0 && (cropRect.x + cropRect.w) < fullW;
   const clampBottom = cropRect && fullH > 0 && (cropRect.y + cropRect.h) < fullH;
-  const edgeFade = Math.max(6, Math.min(r, 16));
+  const edgeFade = Math.max(2, Math.min(r, 12));
 
   for (let y = 0; y < h; y++) {
     const row = y * w;
@@ -43814,6 +44466,7 @@ function resetInpaintCanvasView() {
 function onInpaintStrictMaskChange(checked) {
   appState.inpaintStrictMask = !!checked;
   safeSetLS('sc_inpaintStrictMask', appState.inpaintStrictMask ? '1' : '0');
+  if (typeof syncInpaintFeatherPresetUI === 'function') syncInpaintFeatherPresetUI();
 }
 
 function setInpaintBrushSizePreset(preset) {
@@ -43892,6 +44545,9 @@ function selectInpaintEngine(engine) {
   }
   if (typeof myChar_updateInpaintNotice === 'function') {
     myChar_updateInpaintNotice();
+  }
+  if (typeof inpaintSingleRef_updateEngineNote === 'function') {
+    inpaintSingleRef_updateEngineNote(appState.inpaintEngine);
   }
 }
 
@@ -44210,8 +44866,11 @@ async function openInpaintModal(sourceType, sceneObj) {
   const strictToggle = document.getElementById('inpaintStrictMaskToggle');
   if (strictToggle) strictToggle.checked = appState.inpaintStrictMask;
 
+  loadInpaintFeatherPreset();
   loadNb3FeatherSettings();
+  syncInpaintFeatherPresetUI();
   syncNb3FeatherUI();
+  if (typeof inpaintSingleRef_syncUI === 'function') inpaintSingleRef_syncUI();
   const fcToggle = document.getElementById('inpaintFaceCropToggle');
   if (fcToggle) fcToggle.checked = (appState.inpaintFaceCrop !== false);
 
@@ -44259,6 +44918,9 @@ function closeInpaintModal(force = false, options = {}) {
   if (!keepRunning && typeof myChar_state !== 'undefined' && myChar_state) {
     myChar_state.inpaintSelectedId = '';
     if (typeof myChar_syncBarVisuals === 'function') myChar_syncBarVisuals('inpaint', '');
+  }
+  if (typeof inpaintSingleRef_clear === 'function') {
+    inpaintSingleRef_clear(true);
   }
   const baseImg = document.getElementById('inpaintBaseImg');
   if (baseImg) {
@@ -44511,6 +45173,13 @@ async function runGeminiInpaint(sourceDataUrl, maskDataUrl, promptText, onStatus
     }
 
     const inpaintMyChar = typeof myChar_getSelected === 'function' ? myChar_getSelected('inpaint') : null;
+    const singleRefDataUrl = (typeof sfGenQueue !== 'undefined' && sfGenQueue.activeJob && sfGenQueue.activeJob.snapshot && sfGenQueue.activeJob.snapshot.singleRefDataUrl)
+      ? sfGenQueue.activeJob.snapshot.singleRefDataUrl
+      : ((typeof inpaintSingleRefState !== 'undefined' && inpaintSingleRefState.dataUrl) ? inpaintSingleRefState.dataUrl : null);
+    const singleRefMatch = (typeof singleRefDataUrl === 'string')
+      ? singleRefDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/)
+      : null;
+
     if (inpaintMyChar) {
       const charPayload = myChar_buildEditPayloadParts({
         baseB64: prep.baseB64,
@@ -44520,10 +45189,22 @@ async function runGeminiInpaint(sourceDataUrl, maskDataUrl, promptText, onStatus
         mode: myChar_state.inpaintMode || 'replace',
         userInstruction: promptText
       });
+      let totalRefCount = charPayload.refCount;
+      if (singleRefMatch && Array.isArray(charPayload.parts) && charPayload.parts.length > 0) {
+        const lastPart = charPayload.parts[charPayload.parts.length - 1];
+        const singleRefPart = { inlineData: { mimeType: singleRefMatch[1], data: singleRefMatch[2] } };
+        if (lastPart && typeof lastPart.text === 'string') {
+          charPayload.parts.splice(charPayload.parts.length - 1, 0, singleRefPart);
+          lastPart.text += '\nAdditionally, the last attached reference image is a specific target reference photo: faithfully match its facial identity, features, or target parts inside the masked area while keeping lighting and color tone seamless with the base photo.';
+        } else {
+          charPayload.parts.push(singleRefPart);
+        }
+        totalRefCount += 1;
+      }
       usedHardMask = !!prep.maskB64;
       const modeLabel = (myChar_state.inpaintMode === 'insert') ? '人物追加' : '人物差し替え';
       const maskTag = usedHardMask ? 'マスク領域限定・' : '';
-      if (onStatus) onStatus(`Gemini (${modelId}) マイキャラ「${inpaintMyChar.name}」${modeLabel}を実行中（${maskTag}参照${charPayload.refCount}枚）…${scaleNote}`);
+      if (onStatus) onStatus(`API送信中：Gemini (${modelId}) マイキャラ「${inpaintMyChar.name}」${modeLabel}（${maskTag}参照${totalRefCount}枚）…${scaleNote}`);
       reqBody = {
         contents: [{ parts: charPayload.parts }],
         safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
@@ -44534,43 +45215,92 @@ async function runGeminiInpaint(sourceDataUrl, maskDataUrl, promptText, onStatus
       };
     } else if (prep.maskB64) {
       usedHardMask = true;
-      if (onStatus) onStatus(`Gemini (${modelId}) 公式ハードマスクで部分修正中…${scaleNote}`);
-      const hardMaskInstruction = [
-        'Inside the white masked area only, apply the following edit seamlessly while keeping lighting, perspective, texture, and color tone completely consistent with the base image.',
-        'SYSTEM RULE (MANDATORY): The mask boundary is strictly an invisible editing region guide and is NOT part of the image. Output ZERO outline, border, dark gray/black edge, halo, stroke, or seam along the mask boundary. Blend skin, fabric, hair, shadows, lighting, and surface texture seamlessly into the surrounding unmasked area so the edit boundary is completely invisible.',
-        'Do not alter any pixels outside the white mask.',
-        `Edit instruction: ${promptText}`
-      ].join('\n');
-      reqBody = {
-        contents: [{
-          parts: [
-            { inlineData: { mimeType: 'image/png', data: prep.baseB64 }, imageMetadata: { referenceType: 'BASE_IMAGE' } },
-            { inlineData: { mimeType: 'image/png', data: prep.maskB64 }, imageMetadata: { referenceType: 'MASK' } },
-            { text: hardMaskInstruction }
-          ]
-        }],
-        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: {
-          responseModalities: ['TEXT', 'IMAGE'],
-          imageConfig
-        }
-      };
+      if (singleRefMatch) {
+        if (onStatus) onStatus(`API送信中：Gemini (${modelId}) 公式ハードマスク＋単発参照画像で部分修正中…${scaleNote}`);
+        const hardMaskWithRefInstruction = [
+          'Image 1 is the BASE PHOTO. Image 2 is the BINARY MASK (white = edit target area, black = strictly preserve unchanged). Image 3 is the REFERENCE PHOTO.',
+          'Inside the white masked area only, refer closely to the face, features, and visual details of Image 3 and apply them naturally into Image 1 while matching the lighting, skin tone, perspective, hair flow, shadows, and color tone of Image 1.',
+          'SYSTEM RULE (MANDATORY): The mask boundary is strictly an invisible editing region guide and is NOT part of the image. Output ZERO outline, border, dark gray/black edge, halo, stroke, or seam along the mask boundary. Blend skin, fabric, hair, shadows, lighting, and surface texture seamlessly into the surrounding unmasked area so the edit boundary is completely invisible.',
+          'Do not alter any pixels outside the white mask.',
+          promptText ? `Edit instruction: ${promptText}` : 'Edit instruction: Faithfully transfer and blend the facial identity / target part from Image 3 into the white masked area of Image 1.'
+        ].join('\n');
+        reqBody = {
+          contents: [{
+            parts: [
+              { inlineData: { mimeType: 'image/png', data: prep.baseB64 }, imageMetadata: { referenceType: 'BASE_IMAGE' } },
+              { inlineData: { mimeType: 'image/png', data: prep.maskB64 }, imageMetadata: { referenceType: 'MASK' } },
+              { inlineData: { mimeType: singleRefMatch[1], data: singleRefMatch[2] } },
+              { text: hardMaskWithRefInstruction }
+            ]
+          }],
+          safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+          generationConfig: {
+            responseModalities: ['TEXT', 'IMAGE'],
+            imageConfig
+          }
+        };
+      } else {
+        if (onStatus) onStatus(`API送信中：Gemini (${modelId}) 公式ハードマスクで部分修正中…${scaleNote}`);
+        const hardMaskInstruction = [
+          'Inside the white masked area only, apply the following edit seamlessly while keeping lighting, perspective, texture, and color tone completely consistent with the base image.',
+          'SYSTEM RULE (MANDATORY): The mask boundary is strictly an invisible editing region guide and is NOT part of the image. Output ZERO outline, border, dark gray/black edge, halo, stroke, or seam along the mask boundary. Blend skin, fabric, hair, shadows, lighting, and surface texture seamlessly into the surrounding unmasked area so the edit boundary is completely invisible.',
+          'Do not alter any pixels outside the white mask.',
+          `Edit instruction: ${promptText}`
+        ].join('\n');
+        reqBody = {
+          contents: [{
+            parts: [
+              { inlineData: { mimeType: 'image/png', data: prep.baseB64 }, imageMetadata: { referenceType: 'BASE_IMAGE' } },
+              { inlineData: { mimeType: 'image/png', data: prep.maskB64 }, imageMetadata: { referenceType: 'MASK' } },
+              { text: hardMaskInstruction }
+            ]
+          }],
+          safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+          generationConfig: {
+            responseModalities: ['TEXT', 'IMAGE'],
+            imageConfig
+          }
+        };
+      }
     } else {
       // Maskless language-directed editing fallback (must omit imageMetadata when no mask is provided)
-      if (onStatus) onStatus(`Gemini (${modelId}) マスクなし自然言語編集を実行中…${scaleNote}`);
-      reqBody = {
-        contents: [{
-          parts: [
-            { inlineData: { mimeType: 'image/png', data: prep.baseB64 } },
-            { text: promptText }
-          ]
-        }],
-        safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
-        generationConfig: {
-          responseModalities: ['TEXT', 'IMAGE'],
-          imageConfig
-        }
-      };
+      if (singleRefMatch) {
+        if (onStatus) onStatus(`API送信中：Gemini (${modelId}) 単発参照画像付き全体編集を実行中…${scaleNote}`);
+        const refMasklessText = [
+          'Image 1 is the BASE PHOTO to edit. Image 2 is a REFERENCE PHOTO.',
+          'Apply the requested edit to Image 1 using the face, features, or parts from Image 2 as reference while keeping the composition, lighting, and atmosphere of Image 1 natural and consistent.',
+          promptText ? `Edit instruction: ${promptText}` : 'Edit instruction: Match the target subject face/features in Image 1 to Image 2 naturally.'
+        ].join('\n');
+        reqBody = {
+          contents: [{
+            parts: [
+              { inlineData: { mimeType: 'image/png', data: prep.baseB64 } },
+              { inlineData: { mimeType: singleRefMatch[1], data: singleRefMatch[2] } },
+              { text: refMasklessText }
+            ]
+          }],
+          safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+          generationConfig: {
+            responseModalities: ['TEXT', 'IMAGE'],
+            imageConfig
+          }
+        };
+      } else {
+        if (onStatus) onStatus(`API送信中：Gemini (${modelId}) マスクなし自然言語編集を実行中…${scaleNote}`);
+        reqBody = {
+          contents: [{
+            parts: [
+              { inlineData: { mimeType: 'image/png', data: prep.baseB64 } },
+              { text: promptText }
+            ]
+          }],
+          safetySettings: GEMINI_RELAXED_SAFETY_SETTINGS,
+          generationConfig: {
+            responseModalities: ['TEXT', 'IMAGE'],
+            imageConfig
+          }
+        };
+      }
     }
   } else {
     if (onStatus) onStatus(`Gemini (${modelId}) で部分修正中…`);
@@ -44923,10 +45653,14 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
   const _qRpSnap = (typeof sfGenQueue_getActiveRunpodSnap === 'function') ? sfGenQueue_getActiveRunpodSnap() : null;
   let pulidConfig = null;
   const pulidMode = _qRpSnap ? (_qRpSnap.pulidMode || 'auto') : (appState.runpodPulidMode || 'auto');
-  const faceDataUrl = inpaintMyChar?.images?.[0]?.dataUrl || '';
+  const singleRefDataUrlRp = (typeof sfGenQueue !== 'undefined' && sfGenQueue.activeJob && sfGenQueue.activeJob.snapshot && sfGenQueue.activeJob.snapshot.singleRefDataUrl)
+    ? sfGenQueue.activeJob.snapshot.singleRefDataUrl
+    : null;
+  const faceDataUrl = inpaintMyChar?.images?.[0]?.dataUrl || singleRefDataUrlRp || '';
+  const hasFaceSource = !!faceDataUrl;
   const inpaintPulidStatus = _qRpSnap
-    ? { active: (pulidMode === 'on' || (pulidMode === 'auto' && !!(inpaintMyChar && faceDataUrl))) && !!(inpaintMyChar && faceDataUrl) }
-    : isPulidActuallyActive('inpaint', { faceImageAvailable: !!(inpaintMyChar && faceDataUrl) });
+    ? { active: (pulidMode === 'on' || (pulidMode === 'auto' && hasFaceSource)) && hasFaceSource }
+    : isPulidActuallyActive('inpaint', { faceImageAvailable: hasFaceSource });
   if (inpaintPulidStatus.active && faceDataUrl) {
     if (onStatus) onStatus('RunPod Pod の PuLID-Flux 対応を確認中…');
     const caps = await myChar_detectRunpodPulidCapabilities(podBaseUrl, signal);
@@ -44934,7 +45668,7 @@ async function runRunPodComfyInpaint(sourceDataUrl, maskDataUrl, promptText, str
       throw createUserCancelledError('runpod', '部分修正をユーザー操作により中断しました。');
     }
     if (caps.supported) {
-      if (onStatus) onStatus(`マイキャラ「${inpaintMyChar.name}」の顔写真をアップロード中…`);
+      if (onStatus) onStatus(inpaintMyChar ? `マイキャラ「${inpaintMyChar.name}」の顔写真をアップロード中…` : '単発参照画像を PuLID 顔参照としてアップロード中…');
       const faceRef = await uploadImageToRunPodComfy(podBaseUrl, faceDataUrl, `sceneflow_inp_face_${ts}.jpg`, { format: 'jpeg', quality: 0.92, signal });
       if (signal && signal.aborted) {
         throw createUserCancelledError('runpod', '部分修正をユーザー操作により中断しました。');
@@ -45397,7 +46131,13 @@ async function executeInpaint(queuedJob = null) {
     rawPrompt = inpaintEnOverride || (document.getElementById('inpaintPromptInput')?.value || '').trim();
     const selMyChar = myChar_getSelected('inpaint');
     inpaintMyCharId = selMyChar ? selMyChar.id : '';
-    if (!rawPrompt && !inpaintMyCharId) {
+    const singleRefSnapUrl = (typeof inpaintSingleRefState !== 'undefined' && inpaintSingleRefState.dataUrl)
+      ? String(inpaintSingleRefState.dataUrl)
+      : null;
+    const singleRefSnapLabel = (typeof inpaintSingleRefState !== 'undefined' && inpaintSingleRefState.label)
+      ? String(inpaintSingleRefState.label)
+      : '';
+    if (!rawPrompt && !inpaintMyCharId && !singleRefSnapUrl) {
       setInpaintError('修正指示プロンプトを入力してください（例：自然な笑顔に変える）。');
       showToast('修正指示を入力してください', true);
       return;
@@ -45431,6 +46171,9 @@ async function executeInpaint(queuedJob = null) {
       snapshot: {
         src, engine, isNb3GeminiInpaint, hasMask, rawPrompt, strength, maskDataUrl,
         faceCropEnabled, strictMask, isProtectedInpaintEn, inpaintMyCharId,
+        singleRefDataUrl: singleRefSnapUrl,
+        singleRefLabel: singleRefSnapLabel,
+        featherPx: (appState.inpaintFeatherPx === 2 || appState.inpaintFeatherPx === 6 || appState.inpaintFeatherPx === 12) ? appState.inpaintFeatherPx : 6,
         inpaintNb3FeatherMode: appState.inpaintNb3FeatherMode || 'auto',
         inpaintNb3FeatherPx: appState.inpaintNb3FeatherPx,
         runpodParams: sfGenQueue_captureRunpodSnapshot()
@@ -45468,6 +46211,7 @@ async function executeInpaint(queuedJob = null) {
 
   const reportInpaintStatus = (m) => {
     if (loadingText) loadingText.textContent = `[部分修正] ${m}`;
+    if (typeof sfQueue_setStage === 'function') sfQueue_setStage(queuedJob?.id, m);
   };
   const prevInpaintCharId = (typeof myChar_state !== 'undefined' && myChar_state) ? myChar_state.inpaintSelectedId : '';
   if (typeof myChar_state !== 'undefined' && myChar_state && inpaintMyCharId) {
@@ -45505,9 +46249,10 @@ async function executeInpaint(queuedJob = null) {
 
     let finalDataUrl = out.dataUrl;
     if (!usedFaceCropComposite && hasMask && snapshotPainter && (engine === 'gemini' || strictMask)) {
-      reportInpaintStatus(engine === 'gemini' ? 'NB3 境界フェザー合成中（マスク外を100%保護）…' : 'マスク外を厳密保護して合成中…');
+      reportInpaintStatus('フェザー合成中（マスク外を厳密保護）…');
       finalDataUrl = await compositeInpaintStrictMask(src.dataUrl, out.dataUrl, snapshotPainter);
     }
+    reportInpaintStatus('保存中…');
     out.dataUrl = finalDataUrl;
 
     const outImg = await loadImage(out.dataUrl);
@@ -70517,6 +71262,7 @@ async function sfLocalInpaint_run(forceReroll = false, queuedJob = null) {
 
   const reportCsStatus = (m) => {
     if (loadingText) loadingText.textContent = `[Crop & Stitch] ${m}`;
+    if (typeof sfQueue_setStage === 'function') sfQueue_setStage(queuedJob?.id, m);
   };
 
   try {
@@ -70866,10 +71612,13 @@ const sfGenQueue = {
   activeJob: null,
   waiting: [],
   notices: [],
+  history: [],
+  unackedErrorCount: 0,
   expanded: false,
   processing: false,
   seq: 0,
-  lastEnqueueAt: {}
+  lastEnqueueAt: {},
+  _tickerId: null
 };
 
 function sfGenQueue_hasWaitingJobs() {
@@ -70959,50 +71708,72 @@ async function sfGenQueue_createSnapshotPainter(binaryMaskDataUrl) {
     exportFeatheredAlphaMaskCanvas: (featherPx = 0, targetW = null, targetH = null, cropRect = null) => {
       const w = Math.max(1, Math.round(Number(targetW) || baseW));
       const h = Math.max(1, Math.round(Number(targetH) || baseH));
-      const fullCanvas = document.createElement('canvas');
-      fullCanvas.width = w;
-      fullCanvas.height = h;
-      const fctx = fullCanvas.getContext('2d', { willReadFrequently: true });
-      fctx.clearRect(0, 0, w, h);
-      fctx.drawImage(maskImg, 0, 0, w, h);
-      const imgData = fctx.getImageData(0, 0, w, h);
-      const d = imgData.data;
-      for (let i = 0; i < d.length; i += 4) {
-        const lum = d[i];
-        d[i] = 255;
-        d[i + 1] = 255;
-        d[i + 2] = 255;
-        d[i + 3] = lum > 127 ? 255 : 0;
-      }
-      fctx.putImageData(imgData, 0, 0);
-
-      const blurR = Math.max(0, Math.min(48, Math.round(Number(featherPx) || 0)));
-      let sourceForCrop = fullCanvas;
-      let blurredCanvas = null;
-      if (blurR > 0) {
-        blurredCanvas = document.createElement('canvas');
-        blurredCanvas.width = w;
-        blurredCanvas.height = h;
-        const bctx = blurredCanvas.getContext('2d', { willReadFrequently: true });
-        bctx.clearRect(0, 0, w, h);
-        try { bctx.filter = `blur(${blurR}px)`; } catch (_) {}
-        bctx.drawImage(fullCanvas, 0, 0, w, h);
-        try { bctx.filter = 'none'; } catch (_) {}
-        releaseCanvas(fullCanvas);
-        sourceForCrop = blurredCanvas;
+      const sampleCanvas = document.createElement('canvas');
+      let sData = null;
+      try {
+        sampleCanvas.width = w;
+        sampleCanvas.height = h;
+        const sctx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+        sctx.imageSmoothingEnabled = true;
+        sctx.imageSmoothingQuality = 'high';
+        sctx.clearRect(0, 0, w, h);
+        sctx.drawImage(maskImg, 0, 0, w, h);
+        sData = sctx.getImageData(0, 0, w, h).data;
+      } finally {
+        releaseCanvas(sampleCanvas);
       }
 
       if (cropRect && cropRect.w > 0 && cropRect.h > 0) {
+        const cw = cropRect.w;
+        const ch = cropRect.h;
+        const binBytes = new Uint8Array(cw * ch);
+        for (let cy = 0; cy < ch; cy++) {
+          const sy = cropRect.y + cy;
+          for (let cx = 0; cx < cw; cx++) {
+            const sx = cropRect.x + cx;
+            if (sx >= 0 && sx < w && sy >= 0 && sy < h) {
+              binBytes[cy * cw + cx] = sData[(sy * w + sx) * 4] > 127 ? 1 : 0;
+            }
+          }
+        }
+        const alphaBytes = buildExactFeatheredAlphaBytes(binBytes, cw, ch, featherPx, cropRect, w, h);
         const outCanvas = document.createElement('canvas');
-        outCanvas.width = cropRect.w;
-        outCanvas.height = cropRect.h;
-        const octx = outCanvas.getContext('2d', { willReadFrequently: true });
-        octx.clearRect(0, 0, cropRect.w, cropRect.h);
-        octx.drawImage(sourceForCrop, cropRect.x, cropRect.y, cropRect.w, cropRect.h, 0, 0, cropRect.w, cropRect.h);
-        releaseCanvas(sourceForCrop);
+        outCanvas.width = cw;
+        outCanvas.height = ch;
+        const outCtx = outCanvas.getContext('2d', { willReadFrequently: true });
+        const outImg = outCtx.createImageData(cw, ch);
+        const dst = outImg.data;
+        for (let i = 0; i < alphaBytes.length; i++) {
+          const p = i * 4;
+          dst[p] = 255;
+          dst[p + 1] = 255;
+          dst[p + 2] = 255;
+          dst[p + 3] = alphaBytes[i];
+        }
+        outCtx.putImageData(outImg, 0, 0);
         return outCanvas;
       }
-      return sourceForCrop;
+
+      const binBytes = new Uint8Array(w * h);
+      for (let i = 0; i < binBytes.length; i++) {
+        binBytes[i] = sData[i * 4] > 127 ? 1 : 0;
+      }
+      const alphaBytes = buildExactFeatheredAlphaBytes(binBytes, w, h, featherPx, null, w, h);
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = w;
+      outCanvas.height = h;
+      const outCtx = outCanvas.getContext('2d', { willReadFrequently: true });
+      const outImg = outCtx.createImageData(w, h);
+      const dst = outImg.data;
+      for (let i = 0; i < alphaBytes.length; i++) {
+        const p = i * 4;
+        dst[p] = 255;
+        dst[p + 1] = 255;
+        dst[p + 2] = 255;
+        dst[p + 3] = alphaBytes[i];
+      }
+      outCtx.putImageData(outImg, 0, 0);
+      return outCanvas;
     },
     release: () => {
       try { maskImg.src = ''; } catch (_) {}
@@ -71044,6 +71815,9 @@ function sfGenQueue_isViewingPastHistory() {
 
 function sfGenQueue_recordStudioResult(genRecord, options = {}) {
   if (!genRecord) return;
+  if (sfGenQueue.activeJob) {
+    sfGenQueue.activeJob._lastResultRecord = genRecord;
+  }
   const viewingPastHistory = sfGenQueue_isViewingPastHistory();
   appState.sessionHistory.unshift(genRecord);
   if (appState.sessionHistory.length > 12) appState.sessionHistory.length = 12;
@@ -71079,6 +71853,9 @@ function sfGenQueue_recordStudioResult(genRecord, options = {}) {
 
 function sfGenQueue_recordNonBlockingError(jobLabel, err) {
   const msg = (err && err.message) ? err.message : String(err || '通信失敗');
+  if (typeof sfGenQueue_markActiveJobError === 'function') {
+    sfGenQueue_markActiveJobError(err, jobLabel);
+  }
   sfGenQueue.notices.unshift({
     id: 'err_' + Date.now(),
     label: jobLabel,
@@ -71098,6 +71875,7 @@ function sfGenQueue_releaseJobMemory(job) {
       s.sourceDataUrl = null;
       s.baseDataUrl = null;
       s.maskDataUrl = null;
+      s.singleRefDataUrl = null;
       s.secondaryRef = null;
       s.ref1 = null;
       s.ref2 = null;
@@ -71173,15 +71951,24 @@ async function sfGenQueue_processNext() {
         continue;
       }
       job.abortController = new AbortController();
+      job.startedAt = Date.now();
+      job.stageText = '準備中…';
+      job._lastResultRecord = null;
+      job._lastError = null;
+      job._lastErrorTitle = '';
       sfGenQueue.activeJob = job;
+      sfGenQueue_startTicker();
       sfGenQueue_renderUI();
       try {
         await job.runFn(job);
       } catch (err) {
         console.error('sfGenQueue job uncaught error:', err);
+        job._lastError = err;
       } finally {
+        sfGenQueue_pushHistoryFromJob(job);
         sfGenQueue_releaseJobMemory(job);
         sfGenQueue.activeJob = null;
+        sfGenQueue_stopTicker();
         sfGenQueue_renderUI();
       }
     }
@@ -71231,6 +72018,7 @@ function sfGenQueue_cancelAllWaiting() {
 
 function sfGenQueue_dismissNotices() {
   sfGenQueue.notices.length = 0;
+  sfGenQueue.unackedErrorCount = 0;
   sfGenQueue_renderUI();
   if (typeof commitStudioLayoutAfterDomUpdate === 'function') {
     commitStudioLayoutAfterDomUpdate(document.getElementById('studioQueueWrap'));
@@ -71352,6 +72140,531 @@ function sfGenQueue_renderUI() {
     commitStudioLayoutAfterDomUpdate(wrap);
   }
 }
+
+// ==================== QUEUE STAGE HELPER, HEADER PILL & DETAIL MODAL ====================
+function sfQueue_setStage(jobId, stageText) {
+  const job = sfGenQueue.activeJob;
+  if (!job) return;
+  if (jobId && job.id !== jobId) return;
+  const clean = String(stageText || '').trim();
+  if (!clean) return;
+  job.stageText = clean;
+  job.progressLabel = clean;
+  sfGenQueue_renderUI();
+}
+
+function sfGenQueue_markActiveJobError(err, title = '') {
+  if (!sfGenQueue.activeJob) return;
+  sfGenQueue.activeJob._lastError = err || new Error(title || '処理に失敗しました');
+  sfGenQueue.activeJob._lastErrorTitle = String(title || '');
+}
+
+function sfGenQueue_classifyError(err) {
+  const raw = String((err && (err.apiMessage || err.message)) || err || '不明なエラー').trim();
+  const lower = raw.toLowerCase();
+  const finishReason = String((err && (err.finishReason || err.blockReason)) || '').toUpperCase();
+  const httpStatus = String((err && err.httpStatus) || '');
+  let kind = 'APIエラー';
+  if (finishReason.includes('SAFETY') || finishReason.includes('PROHIBITED') || finishReason.includes('IMAGE_SAFETY') || /safety|prohibited|filter|フィルタ|ブロック|ポリシー/.test(lower)) {
+    kind = 'フィルタ拒否';
+  } else if (/timeout|timed out|タイムアウト|abort/.test(lower)) {
+    kind = '通信タイムアウト';
+  } else if (/failed to fetch|network|cors|通信|offline|接続/.test(lower)) {
+    kind = '通信エラー';
+  } else if (/401|403|apiキー|unauthorized|forbidden/.test(lower) || httpStatus === '401' || httpStatus === '403') {
+    kind = '認証エラー';
+  } else if (/429|quota|rate|上限/.test(lower) || httpStatus === '429') {
+    kind = 'レート制限';
+  }
+  const detail = raw.replace(/\s+/g, ' ').slice(0, 140);
+  return { kind, detail };
+}
+
+function sfGenQueue_formatElapsedSec(startedAt) {
+  if (!startedAt) return 0;
+  return Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+}
+
+function sfGenQueue_formatMmSs(sec) {
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  const mm = String(Math.floor(s / 60)).padStart(2, '0');
+  const ss = String(s % 60).padStart(2, '0');
+  return `${mm}:${ss}`;
+}
+
+function sfGenQueue_formatClock(ts) {
+  const d = new Date(ts || Date.now());
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+function sfGenQueue_resolveEngineDisplay(job) {
+  if (!job) return '';
+  if (job.type === 'crop_stitch') return 'RunPod Crop&Stitch';
+  if (job.type === 'inpaint' && job.providerId === 'gemini') return 'NB3 マスク修正';
+  if (job.providerId === 'alibaba') return 'Alibaba / Qwen';
+  return job.providerLabel || job.providerId || 'AIエンジン';
+}
+
+function sfGenQueue_pushHistoryFromJob(job) {
+  if (!job) return;
+  const isCancelled = Boolean(
+    job.cancelled ||
+    (job.abortController && job.abortController._userCancelled) ||
+    (job._lastError && job._lastError.isUserCancelled)
+  );
+  const status = isCancelled ? 'cancelled' : (job._lastError ? 'error' : 'done');
+  const errInfo = status === 'error' ? sfGenQueue_classifyError(job._lastError) : { kind: '', detail: '' };
+  const rec = job._lastResultRecord || null;
+  const entry = {
+    id: 'qhist_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    finishedAt: Date.now(),
+    engineLabel: sfGenQueue_resolveEngineDisplay(job),
+    typeLabel: job.typeLabel || '生成',
+    promptPreview: job.summary || '',
+    status,
+    errorKind: errInfo.kind,
+    errorDetail: errInfo.detail,
+    recordId: rec ? (rec.id || '') : '',
+    thumbDataUrl: rec && rec.dataUrl ? rec.dataUrl : ''
+  };
+  sfGenQueue.history.unshift(entry);
+  if (sfGenQueue.history.length > 5) sfGenQueue.history.length = 5;
+  if (status === 'error') {
+    sfGenQueue.unackedErrorCount = Math.min(9, (sfGenQueue.unackedErrorCount || 0) + 1);
+  }
+}
+
+function sfGenQueue_startTicker() {
+  if (sfGenQueue._tickerId) return;
+  sfGenQueue._tickerId = setInterval(() => {
+    if (!sfGenQueue.activeJob) {
+      sfGenQueue_stopTicker();
+      return;
+    }
+    sfGenQueue_renderHeaderPill();
+    const modal = document.getElementById('sfQueueDetailModal');
+    if (modal && modal.classList.contains('open')) {
+      const el = document.getElementById('sfQueueActiveElapsed');
+      if (el) el.textContent = sfGenQueue_formatMmSs(sfGenQueue_formatElapsedSec(sfGenQueue.activeJob.startedAt));
+    }
+  }, 1000);
+}
+
+function sfGenQueue_stopTicker() {
+  if (sfGenQueue._tickerId) {
+    clearInterval(sfGenQueue._tickerId);
+    sfGenQueue._tickerId = null;
+  }
+}
+
+function sfGenQueue_renderHeaderPill() {
+  const pill = document.getElementById('headerQueuePill');
+  if (!pill) return;
+  const aj = sfGenQueue.activeJob;
+  const waitCount = sfGenQueue.waiting.length;
+  const errCount = sfGenQueue.unackedErrorCount || sfGenQueue.notices.length || 0;
+
+  pill.classList.remove('is-running', 'is-error');
+  if (aj) {
+    const total = 1 + waitCount;
+    const sec = sfGenQueue_formatElapsedSec(aj.startedAt);
+    pill.classList.add('is-running');
+    pill.innerHTML = `<span class="sf-qpill-dot" aria-hidden="true"></span><span>⏳ 実行 1/${total} (${sec}s)</span>`;
+  } else if (errCount > 0) {
+    pill.classList.add('is-error');
+    pill.textContent = `⚠ キュー失敗 (${errCount})`;
+  } else {
+    pill.textContent = 'キュー 0';
+  }
+}
+
+function sfGenQueue_openDetailModal() {
+  const modal = document.getElementById('sfQueueDetailModal');
+  if (!modal) return;
+  sfGenQueue.unackedErrorCount = 0;
+  sfGenQueue_renderHeaderPill();
+  sfGenQueue_renderDetailModal();
+  modal.classList.add('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+function sfGenQueue_closeDetailModal() {
+  const modal = document.getElementById('sfQueueDetailModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+async function sfGenQueue_cancelActiveJob() {
+  if (!sfGenQueue.activeJob) return;
+  sfGenQueue.activeJob.cancelled = true;
+  if (sfGenQueue.activeJob.abortController) {
+    sfGenQueue.activeJob.abortController._userCancelled = true;
+  }
+  if (typeof cancelSingleGeneration === 'function') {
+    await cancelSingleGeneration();
+  }
+  sfGenQueue_renderUI();
+}
+
+function sfGenQueue_clearHistory() {
+  sfGenQueue.history.length = 0;
+  sfGenQueue.notices.length = 0;
+  sfGenQueue.unackedErrorCount = 0;
+  sfGenQueue_renderUI();
+}
+
+function sfGenQueue_viewHistoryResult(histId) {
+  const item = sfGenQueue.history.find(h => h && h.id === histId);
+  if (!item) return;
+  let dataUrl = item.thumbDataUrl || '';
+  if (item.recordId && Array.isArray(appState.sessionHistory)) {
+    const found = appState.sessionHistory.find(r => r && r.id === item.recordId);
+    if (found) {
+      dataUrl = found.dataUrl || dataUrl;
+      appState.currentResult = found;
+      appState.previewTab = 'single';
+      sfGenQueue_closeDetailModal();
+      if (typeof switchView === 'function') switchView('studio');
+      if (typeof renderStudioPreviewStage === 'function') renderStudioPreviewStage();
+      if (typeof updateStudioPreviewTabsUI === 'function') updateStudioPreviewTabsUI();
+      if (typeof renderSessionHistory === 'function') renderSessionHistory();
+      return;
+    }
+  }
+  if (dataUrl && typeof openLightbox === 'function') {
+    sfGenQueue_closeDetailModal();
+    openLightbox(dataUrl);
+  } else {
+    showToast('結果画像が見つかりませんでした', true);
+  }
+}
+
+function sfGenQueue_renderDetailModal() {
+  const activeBody = document.getElementById('sfQueueActiveBody');
+  const activeElapsed = document.getElementById('sfQueueActiveElapsed');
+  const waitBody = document.getElementById('sfQueueWaitingBody');
+  const waitCountEl = document.getElementById('sfQueueWaitingCount');
+  const cancelAllBtn = document.getElementById('sfQueueCancelAllBtn');
+  const histBody = document.getElementById('sfQueueHistoryBody');
+  const clearHistBtn = document.getElementById('sfQueueClearHistBtn');
+  if (!activeBody || !waitBody || !histBody) return;
+
+  const aj = sfGenQueue.activeJob;
+  if (aj) {
+    if (activeElapsed) activeElapsed.textContent = sfGenQueue_formatMmSs(sfGenQueue_formatElapsedSec(aj.startedAt));
+    const eng = sfGenQueue_resolveEngineDisplay(aj);
+    const stage = aj.stageText || aj.progressLabel || '処理中…';
+    activeBody.innerHTML =
+      `<div class="sf-qmodal-card is-running">` +
+        `<div class="sf-qmodal-row">` +
+          `<div class="sf-qmodal-tags">` +
+            `<span class="sf-qmodal-badge is-engine">${escapeHtml(eng)}</span>` +
+            `<span class="sf-qmodal-badge is-type">${escapeHtml(aj.typeLabel || '生成')}</span>` +
+          `</div>` +
+          `<button type="button" class="sf-qmodal-btn-danger" onclick="sfGenQueue_cancelActiveJob()">このジョブを中止</button>` +
+        `</div>` +
+        `<div class="sf-qmodal-stage">▶ ${escapeHtml(stage)}</div>` +
+        `<div class="sf-qmodal-prompt">${escapeHtml(aj.summary || '（プロンプトなし）')}</div>` +
+      `</div>`;
+  } else {
+    if (activeElapsed) activeElapsed.textContent = '';
+    activeBody.innerHTML = `<div class="sf-qmodal-empty">現在実行中のジョブはありません</div>`;
+  }
+
+  const waiting = sfGenQueue.waiting || [];
+  if (waitCountEl) waitCountEl.textContent = `(${waiting.length})`;
+  if (cancelAllBtn) cancelAllBtn.style.display = waiting.length > 0 ? 'inline-flex' : 'none';
+  if (waiting.length === 0) {
+    waitBody.innerHTML = `<div class="sf-qmodal-empty">待機中のジョブはありません</div>`;
+  } else {
+    waitBody.innerHTML = waiting.map((wj, idx) => {
+      const eng = sfGenQueue_resolveEngineDisplay(wj);
+      return (
+        `<div class="sf-qmodal-card">` +
+          `<div class="sf-qmodal-row">` +
+            `<div class="sf-qmodal-tags">` +
+              `<span class="sf-qmodal-badge is-type">#${idx + 1}</span>` +
+              `<span class="sf-qmodal-badge is-engine">${escapeHtml(eng)}</span>` +
+              `<span class="sf-qmodal-badge is-type">${escapeHtml(wj.typeLabel || '生成')}</span>` +
+            `</div>` +
+            `<button type="button" class="sf-qmodal-btn-xs is-danger" onclick="sfGenQueue_cancelWaitingJob('${escapeHtml(wj.id)}')">取消</button>` +
+          `</div>` +
+          `<div class="sf-qmodal-prompt">${escapeHtml(wj.summary || '待機中')}</div>` +
+        `</div>`
+      );
+    }).join('');
+  }
+
+  const hist = sfGenQueue.history || [];
+  if (clearHistBtn) clearHistBtn.style.display = hist.length > 0 ? 'inline-flex' : 'none';
+  if (hist.length === 0) {
+    histBody.innerHTML = `<div class="sf-qmodal-empty">このセッションの実行履歴はまだありません</div>`;
+  } else {
+    histBody.innerHTML = hist.map((h) => {
+      const badgeCls = h.status === 'done' ? 'is-done' : (h.status === 'cancelled' ? 'is-cancelled' : 'is-error');
+      const badgeText = h.status === 'done' ? '完了' : (h.status === 'cancelled' ? '中止' : 'エラー');
+      const cardCls = h.status === 'error' ? ' is-error' : '';
+      let bodyHtml = '';
+      if (h.status === 'error') {
+        bodyHtml = `<div class="sf-qmodal-err">⚠ [${escapeHtml(h.errorKind || 'エラー')}] ${escapeHtml(h.errorDetail || '詳細不明')}</div>`;
+      } else if (h.status === 'done' && (h.thumbDataUrl || h.recordId)) {
+        bodyHtml =
+          `<div class="sf-qmodal-hist-body">` +
+            (h.thumbDataUrl ? `<img class="sf-qmodal-hist-thumb" src="${h.thumbDataUrl}" alt="結果">` : '') +
+            `<div class="sf-qmodal-prompt" style="margin-top:0; flex:1 1 auto;">${escapeHtml(h.promptPreview || '生成完了')}</div>` +
+            `<button type="button" class="sf-qmodal-btn-xs is-primary" onclick="sfGenQueue_viewHistoryResult('${escapeHtml(h.id)}')">結果を見る</button>` +
+          `</div>`;
+      } else {
+        bodyHtml = `<div class="sf-qmodal-prompt">${escapeHtml(h.promptPreview || '—')}</div>`;
+      }
+      return (
+        `<div class="sf-qmodal-card${cardCls}">` +
+          `<div class="sf-qmodal-row">` +
+            `<div class="sf-qmodal-tags">` +
+              `<span class="sf-qmodal-badge ${badgeCls}">${badgeText}</span>` +
+              `<span class="sf-qmodal-badge is-engine">${escapeHtml(h.engineLabel)}</span>` +
+              `<span class="sf-qmodal-badge is-type">${escapeHtml(h.typeLabel)}</span>` +
+            `</div>` +
+            `<span class="sf-qmodal-time">${escapeHtml(sfGenQueue_formatClock(h.finishedAt))}</span>` +
+          `</div>` +
+          bodyHtml +
+        `</div>`
+      );
+    }).join('');
+  }
+}
+
+// Wrap sfGenQueue_renderUI so header pill and detail modal always stay 100% synced with #studioQueueWrap
+(function wrapSfGenQueueRenderUI() {
+  const _origRenderUI = sfGenQueue_renderUI;
+  sfGenQueue_renderUI = function syncedSfGenQueueRenderUI() {
+    _origRenderUI();
+    sfGenQueue_renderHeaderPill();
+    const modal = document.getElementById('sfQueueDetailModal');
+    if (modal && modal.classList.contains('open')) {
+      sfGenQueue_renderDetailModal();
+    }
+  };
+})();
+
+// ==================== INPAINT SINGLE REFERENCE IMAGE SLOT ====================
+const inpaintSingleRefState = {
+  dataUrl: null,
+  label: '',
+  thumbObjectUrl: null,
+  pickerTab: 'all'
+};
+
+function inpaintSingleRef_revokeThumbUrl() {
+  if (inpaintSingleRefState.thumbObjectUrl) {
+    try { URL.revokeObjectURL(inpaintSingleRefState.thumbObjectUrl); } catch (_) {}
+    inpaintSingleRefState.thumbObjectUrl = null;
+  }
+}
+
+function inpaintSingleRef_dataUrlToBlob(dataUrl) {
+  try {
+    const parts = String(dataUrl || '').split(',');
+    if (parts.length < 2) return null;
+    const mimeMatch = parts[0].match(/data:([^;]+);base64/);
+    const mime = mimeMatch ? mimeMatch[1] : 'image/png';
+    const bin = atob(parts[1]);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  } catch (_) {
+    return null;
+  }
+}
+
+function inpaintSingleRef_updateEngineNote(engine) {
+  const note = document.getElementById('inpaintSingleRefEngineNote');
+  if (!note) return;
+  const eng = engine || appState.inpaintEngine || 'gemini';
+  if (eng === 'gemini') {
+    note.textContent = '✅ Gemini NB3 の参照画像として自動送信されます（マイキャラ併用可）';
+  } else if (eng === 'runpod') {
+    note.textContent = '✅ RunPod PuLID-Flux 有効時に顔参照として適用されます（マイキャラ未選択時）';
+  } else {
+    note.textContent = 'ℹ️ 単発参照画像は Gemini NB3 / RunPod(PuLID) のみ適用されます';
+  }
+}
+
+function inpaintSingleRef_syncUI() {
+  const emptyEl = document.getElementById('inpaintSingleRefEmpty');
+  const selEl = document.getElementById('inpaintSingleRefSelected');
+  const thumbEl = document.getElementById('inpaintSingleRefThumb');
+  const subEl = document.getElementById('inpaintSingleRefSub');
+  const hasRef = !!inpaintSingleRefState.dataUrl;
+  if (emptyEl) emptyEl.style.display = hasRef ? 'none' : 'grid';
+  if (selEl) selEl.style.display = hasRef ? 'flex' : 'none';
+  if (thumbEl) {
+    thumbEl.src = hasRef ? (inpaintSingleRefState.thumbObjectUrl || inpaintSingleRefState.dataUrl) : '';
+  }
+  if (subEl) {
+    subEl.textContent = hasRef ? (inpaintSingleRefState.label || '選択済み') : '';
+  }
+  inpaintSingleRef_updateEngineNote(appState.inpaintEngine || 'gemini');
+}
+
+async function inpaintSingleRef_setDataUrl(dataUrl, label = '参照画像') {
+  if (!dataUrl || typeof dataUrl !== 'string') return;
+  let finalUrl = dataUrl;
+  // Guard against oversized raw photos (>2048px) on Android Chrome
+  try {
+    const img = await loadImage(dataUrl);
+    const w = img.naturalWidth || img.width || 0;
+    const h = img.naturalHeight || img.height || 0;
+    const maxEdge = Math.max(w, h);
+    if (maxEdge > 1536) {
+      const ratio = 1536 / maxEdge;
+      const tw = Math.max(64, Math.round(w * ratio));
+      const th = Math.max(64, Math.round(h * ratio));
+      const c = document.createElement('canvas');
+      try {
+        c.width = tw;
+        c.height = th;
+        c.getContext('2d').drawImage(img, 0, 0, tw, th);
+        finalUrl = c.toDataURL('image/jpeg', 0.92);
+      } finally {
+        releaseCanvas(c);
+      }
+    }
+  } catch (_) {}
+
+  inpaintSingleRef_revokeThumbUrl();
+  inpaintSingleRefState.dataUrl = finalUrl;
+  inpaintSingleRefState.label = String(label || '参照画像').trim();
+  const blob = inpaintSingleRef_dataUrlToBlob(finalUrl);
+  if (blob) {
+    try { inpaintSingleRefState.thumbObjectUrl = URL.createObjectURL(blob); } catch (_) {}
+  }
+  inpaintSingleRef_syncUI();
+}
+
+function inpaintSingleRef_clear(silent = false) {
+  inpaintSingleRef_revokeThumbUrl();
+  inpaintSingleRefState.dataUrl = null;
+  inpaintSingleRefState.label = '';
+  const fi = document.getElementById('inpaintSingleRefFileInput');
+  if (fi) fi.value = '';
+  inpaintSingleRef_syncUI();
+  if (!silent) showToast('単発参照画像を解除しました');
+}
+
+function inpaintSingleRef_pickDevice() {
+  const fi = document.getElementById('inpaintSingleRefFileInput');
+  if (fi) {
+    fi.value = '';
+    fi.click();
+  }
+}
+
+function inpaintSingleRef_pickDeviceFromPicker() {
+  inpaintSingleRef_closeGalleryPicker();
+  inpaintSingleRef_pickDevice();
+}
+
+async function inpaintSingleRef_onFileSelected(inputEl) {
+  const file = inputEl && inputEl.files && inputEl.files[0];
+  if (!file) return;
+  try {
+    const reader = new FileReader();
+    const dataUrl = await new Promise((resolve, reject) => {
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('画像の読み込みに失敗しました'));
+      reader.readAsDataURL(file);
+    });
+    await inpaintSingleRef_setDataUrl(dataUrl, file.name || '端末の画像');
+    showToast('単発参照画像をセットしました');
+  } catch (err) {
+    showToast('単発参照画像の読み込みに失敗しました', true);
+  } finally {
+    if (inputEl) inputEl.value = '';
+  }
+}
+
+function inpaintSingleRef_openGalleryPicker() {
+  const modal = document.getElementById('inpaintSingleRefPickerModal');
+  if (!modal) return;
+  inpaintSingleRef_renderPickerGrid();
+  modal.classList.add('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+function inpaintSingleRef_closeGalleryPicker() {
+  const modal = document.getElementById('inpaintSingleRefPickerModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+}
+
+function inpaintSingleRef_setPickerTab(tab) {
+  inpaintSingleRefState.pickerTab = tab || 'all';
+  document.querySelectorAll('#inpaintSingleRefPickerTabs .sf-sref-picker-tab').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.tab === inpaintSingleRefState.pickerTab);
+  });
+  inpaintSingleRef_renderPickerGrid();
+}
+
+function inpaintSingleRef_collectPickerItems() {
+  const tab = inpaintSingleRefState.pickerTab || 'all';
+  const items = [];
+  const seen = new Set();
+  const pushItem = (dataUrl, label) => {
+    if (!dataUrl || typeof dataUrl !== 'string' || seen.has(dataUrl)) return;
+    seen.add(dataUrl);
+    items.push({ dataUrl, label: String(label || '画像').slice(0, 24) });
+  };
+  if (tab === 'all' || tab === 'refs') {
+    if (appState.refImageDataUrl) pushItem(appState.refImageDataUrl, 'スタジオ参照1');
+    if (appState.refImage2DataUrl) pushItem(appState.refImage2DataUrl, 'スタジオ参照2');
+  }
+  if (tab === 'all' || tab === 'history') {
+    (Array.isArray(appState.sessionHistory) ? appState.sessionHistory : []).forEach((h, i) => {
+      if (h && h.dataUrl) pushItem(h.dataUrl, h.title || `履歴 #${i + 1}`);
+    });
+  }
+  if (tab === 'all' || tab === 'gallery') {
+    (Array.isArray(appState.scenes) ? appState.scenes : []).slice(0, 24).forEach((s, i) => {
+      if (s && s.dataUrl) pushItem(s.dataUrl, s.title || `ギャラリー #${i + 1}`);
+    });
+  }
+  return items;
+}
+
+window._sfSingleRefPickerCache = [];
+function inpaintSingleRef_renderPickerGrid() {
+  const grid = document.getElementById('inpaintSingleRefPickerGrid');
+  if (!grid) return;
+  const items = inpaintSingleRef_collectPickerItems();
+  window._sfSingleRefPickerCache = items;
+  if (!items.length) {
+    grid.innerHTML = `<div class="sf-qmodal-empty" style="grid-column:1/-1; text-align:center; padding:18px 6px;">選択できる画像がありません。上の「📁 端末のファイルから選択」をお使いください。</div>`;
+    return;
+  }
+  grid.innerHTML = items.map((item, idx) => (
+    `<button type="button" class="sf-sref-picker-item" onclick="inpaintSingleRef_selectFromPicker(${idx})">` +
+      `<img src="${item.dataUrl}" alt="${escapeHtml(item.label)}" loading="lazy">` +
+      `<span class="sf-sref-picker-cap">${escapeHtml(item.label)}</span>` +
+    `</button>`
+  )).join('');
+}
+
+async function inpaintSingleRef_selectFromPicker(idx) {
+  const item = Array.isArray(window._sfSingleRefPickerCache) ? window._sfSingleRefPickerCache[idx] : null;
+  if (!item || !item.dataUrl) return;
+  await inpaintSingleRef_setDataUrl(item.dataUrl, item.label);
+  inpaintSingleRef_closeGalleryPicker();
+  showToast(`単発参照をセット: ${item.label}`);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  try { sfGenQueue_renderHeaderPill(); } catch (_) {}
+  try { loadInpaintFeatherPreset(); syncInpaintFeatherPresetUI(); } catch (_) {}
+});
+
 </script>
 </body>
 </html>
